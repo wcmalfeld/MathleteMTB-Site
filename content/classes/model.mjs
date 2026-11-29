@@ -72,7 +72,8 @@ export function loadClasses() {
 
   // Which activities serve each topic (home topic first).
   topics.forEach(t => {
-    t.activities = activities.filter(a => t.skills.some(s => a.skillSet.has(s.id)))
+    // listed: false keeps an activity live and tracked but off the topic pages (e.g. a lab a newer one replaced there).
+    t.activities = activities.filter(a => a.listed !== false && t.skills.some(s => a.skillSet.has(s.id)))
       .sort((a, b) => (b.home === t.id) - (a.home === t.id));
   });
   courses.forEach(c => { c.activityIds = new Set(c.units.flatMap(u => u.topics.flatMap(t => t.activities.map(a => a.id)))); });

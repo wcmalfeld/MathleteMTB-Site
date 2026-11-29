@@ -538,6 +538,18 @@ const SPLIT_IDEAS = {
 };
 const splitQuestionSkills = Object.fromEntries(Object.entries(splitKinds()).map(([q, ideas]) => [q, [...new Set(ideas.flatMap(i => SPLIT_IDEAS[i] || []))]]));
 
+// Pump Track Architect: tracked ideas -> curriculum skills (learning-lab/pump-track-architect/logic/questions.js).
+import { questionKinds as ptaKinds } from '../../learning-lab/pump-track-architect/logic/questions.js';
+const GQ = 'alg1.graphing-quadratics.', VAS = 'alg1.vertex-and-axis-of-symmetry.', SQF = 'alg1.solving-quadratics-by-factoring.', QFM = 'alg1.quadratic-formula.', AQF = 'alg1.applications-of-quadratic-functions.';
+const PTA_IDEAS = {
+  recognize: [GQ + 'recognize-parabola'], direction: [GQ + 'graph-parabola'], 'effect-of-a': [GQ + 'effect-of-a'], intercepts: [GQ + 'read-features'], forms: [GQ + 'equation-forms', GQ + 'graph-parabola'],
+  'vertex-formula': [VAS + 'find-vertex'], axis: [VAS + 'axis-of-symmetry'], 'max-min': [VAS + 'interpret-vertex'], 'interpret-vertex': [VAS + 'interpret-vertex'],
+  'zero-product': [SQF + 'zero-product'], 'standard-first': [SQF + 'standard-form-first'], 'factor-solve': [SQF + 'zero-product'], 'interpret-roots': [SQF + 'interpret-roots'],
+  formula: [QFM + 'use-formula'], discriminant: [QFM + 'discriminant'], 'choose-method': [QFM + 'choose-method'],
+  optimize: [AQF + 'maximize-minimize'], projectile: [AQF + 'projectile-motion'], reasonable: [AQF + 'reasonable-answers']
+};
+const ptaQuestionSkills = Object.fromEntries(Object.entries(ptaKinds()).map(([q, ideas]) => [q, [...new Set(ideas.flatMap(i => PTA_IDEAS[i] || []))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -576,6 +588,9 @@ export const ACTIVITIES = [
     title: 'Jump Trajectory Lab',
     type: 'lab',
     status: 'live',
+    // Replaced on the five Quadratic Equations and Functions topic pages by Pump Track Architect
+    // (PRDs/Algebra1/pumpTrackArchitect.md); still live, tracked and used by the teacher curriculum.
+    listed: false,
     access: 'public',
     route: 'learning-lab/jump-trajectory-lab/',
     image: null,
@@ -989,6 +1004,37 @@ export const ACTIVITIES = [
       'alg1.lines-of-best-fit': { route: 'forecast', label: 'Mission 4: Race-Day Forecast' }
     },
     tracking: { gameId: 'split-report', questions: splitQuestionSkills }
+  },
+
+  {
+    id: 'pump-track-architect',
+    title: 'Pump Track Architect',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/pump-track-architect/',
+    image: null,
+    home: 'alg1.graphing-quadratics',
+    summary: 'Build the Flow: design a mountain bike pump-track roller, h(x) = −(1/24)x² + (1/2)x. Graph parabolas and their three forms, find the crest with the vertex, mark the trail by factoring, solve precision heights with the quadratic formula and discriminant, then optimize a construction zone and model a dirt roost.',
+    objectives: [
+      'Graph quadratics, describe how a changes the parabola, read intercepts, and connect standard, vertex and factored form',
+      'Find the vertex with x = −b/2a and the axis of symmetry, and interpret the crest as a maximum',
+      'Solve quadratics by factoring and the zero-product property, rewriting in standard form first',
+      'Use the quadratic formula and the discriminant to count and find real solutions, and choose a method',
+      'Apply quadratics to area optimization and projectile motion, and decide which solutions make sense'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '4 hours (5 lessons)',
+    parts: ['5 lessons', 'Profile designer and roller builder', 'Crest finder', 'Trail marker challenge', 'Discriminant explorer', 'Trail Builder’s Blueprint', 'Roost trajectory explorer', 'Final Design Challenge (12)', 'Roller Design Specification'],
+    skills: [...new Set(Object.values(ptaQuestionSkills).flat())],
+    stages: {
+      'alg1.graphing-quadratics': { route: 'graph', label: 'Lesson 1: Shape the Flow' },
+      'alg1.vertex-and-axis-of-symmetry': { route: 'crest', label: 'Lesson 2: Find the Flow' },
+      'alg1.solving-quadratics-by-factoring': { route: 'mark', label: 'Lesson 3: Find the Landing Points' },
+      'alg1.quadratic-formula': { route: 'precision', label: 'Lesson 4: The Precision Builder' },
+      'alg1.applications-of-quadratic-functions': { route: 'build', label: 'Lesson 5: Build the Ultimate Pump Track' }
+    },
+    tracking: { gameId: 'pump-track-architect', questions: ptaQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

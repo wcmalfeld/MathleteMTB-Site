@@ -1,0 +1,107 @@
+/* ============================================================
+   Pump Track Architect (Algebra 1, Quadratic Equations and Functions): a
+   trail designer's blueprint studio. Dark ground, blueprint grid, dirt
+   browns, a sky-blue roller line and a gold crest. Loaded after the lesson
+   kit, the Dream Line styles (workbench, badges, tutor panel) and Map the
+   Line's (tables). Scoped under .pta. The real roller is solid over a dirt
+   fill; the parabola beyond it is dashed, so colour isn't the only signal.
+   ============================================================ */
+.pta { --dirt: #8A6A45; --dirt2: #5C4630; --sky: #8EC5E0; --gold: #E8BC4E; --berm: #E0632F; --bp: #0E1A22; }
+
+/* ---------- shared ---------- */
+.pta .pta-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 8px 0 10px; }
+.pta .pta-tile { padding: 10px 12px; background: #0B100D; border: 1px solid rgba(142, 197, 224, 0.3); border-radius: 8px; min-width: 0; }
+.pta .pta-tile p { margin: 0; overflow-wrap: anywhere; }
+.pta .pta-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky); }
+.pta .pta-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
+.pta .pta-tile.is-best, .pta .pta-tile.is-pos { border-color: rgba(108, 195, 122, 0.7); }
+.pta .pta-tile.is-zero { border-color: var(--gold); }
+.pta .pta-tile.is-neg { border-color: var(--berm); border-style: dashed; }
+.pta .pta-eq, .pta .ms-live-eq { white-space: pre-line; overflow-wrap: anywhere; }
+.pta .pta-change { padding: 6px 10px; border-left: 3px solid var(--gold); background: rgba(232, 188, 78, 0.08); }
+.pta .pta-warn { padding: 20px 12px; text-align: center; border: 1px dashed var(--berm); border-radius: 10px; }
+.pta .pta-checks { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
+.pta .pta-checks li { color: var(--soft); } .pta .pta-checks li.is-ok { color: var(--ok); }
+.pta .pta-work { margin: 8px 0; padding-left: 1.4em; display: grid; gap: 4px; }
+.pta .pta-type { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; }
+.pta .pta-num { width: 6em; }
+.pta .pta-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+/* ---------- graphs ---------- */
+.pta .pta-math { stroke: var(--sky); stroke-width: 2; stroke-dasharray: 6 5; opacity: 0.6; }
+.pta .pta-roller { stroke: var(--sky); stroke-width: 4; }
+.pta .pta-dirt { fill: var(--dirt); fill-opacity: 0.55; stroke: none; }
+.pta .pta-ground { stroke: var(--dirt); stroke-width: 3; }
+.pta .pta-target { stroke: var(--berm); stroke-width: 2; stroke-dasharray: 8 4; }
+.pta .pta-axis { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.pta .pta-vertex { fill: var(--gold); }
+.pta .pta-int { fill: #0B100D; stroke: var(--sky); stroke-width: 3; }
+.pta .pta-yint { fill: #0B100D; stroke: var(--soft); stroke-width: 2; }
+.pta .pta-hit { fill: var(--berm); }
+.pta .pta-goal { fill: none; stroke: var(--ok); stroke-width: 2.5; stroke-dasharray: 3 2; }
+.pta .pta-marker { fill: var(--ink); stroke: var(--gold); stroke-width: 3; }
+.pta .pta-mirror { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.pta .pta-roost { stroke: var(--dirt); stroke-width: 3.5; }
+.pta .pta-dirtdot { fill: var(--dirt); stroke: var(--ink); stroke-width: 2; }
+
+/* ---------- the construction site ---------- */
+.pta .pta-site { display: block; width: 100%; height: auto; }
+.pta .pta-boundary { stroke: #9AA39E; stroke-width: 5; }
+.pta .pta-zone { fill: rgba(138, 106, 69, 0.35); transition: width 0.2s, height 0.2s; }
+.pta .pta-fence { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 6 3; }
+.pta .pta-site-t { font-family: var(--f-mono); font-size: 12px; fill: #ECEFE7; }
+
+/* ---------- opening art ---------- */
+.pta .pta-art { display: block; width: 100%; height: auto; }
+.pta .pta-art-bg { fill: var(--bp); }
+.pta .pta-art-grid { stroke: rgba(142, 197, 224, 0.08); }
+.pta .pta-art-dirt { fill: var(--dirt); fill-opacity: 0.6; }
+.pta .pta-art-curve { fill: none; stroke: var(--sky); stroke-width: 4; }
+.pta .pta-art-base { stroke: var(--dirt); stroke-width: 4; }
+.pta .pta-art-axis { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 4 4; }
+.pta .pta-art-pt { fill: var(--gold); stroke: var(--bp); stroke-width: 2; }
+.pta .pta-art-k { font-family: var(--f-mono); font-size: 14px; fill: #ECEFE7; }
+.pta .pta-art-eq { font-family: var(--f-mono); font-size: 22px; fill: var(--gold); }
+.pta .pta-art-loop { fill: none; stroke: var(--dirt); stroke-width: 14; }
+.pta .pta-art-roll { stroke: var(--sky); stroke-width: 3; }
+
+/* ---------- design studio ---------- */
+.pta .pta-studio { margin: 0 0 18px; padding: 16px; background: var(--bp); border: 1px solid rgba(142, 197, 224, 0.25); border-radius: 14px; }
+.pta .pta-brand { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.05em; color: var(--gold); }
+.pta .pta-sub { margin: 2px 0 10px; color: var(--sky); }
+.pta .pta-track { display: block; width: 100%; height: auto; margin: 6px 0 12px; }
+.pta .pta-track-dirt { fill: var(--dirt); fill-opacity: 0.7; }
+.pta .pta-track-line { stroke: var(--dirt2); stroke-width: 3; }
+.pta .pta-studio-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.pta .pta-checklist { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 4px; color: var(--soft); }
+.pta .pta-checklist li.is-done { color: var(--ok); }
+.pta .pta-career { margin: 12px 0; padding: 12px 14px; background: #0B100D; border: 1px dashed rgba(232, 188, 78, 0.45); border-radius: 10px; }
+.pta .pta-career p { margin: 0 0 6px; }
+.pta .pta-career-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+.pta .pta-career-n { font-family: var(--f-display); font-size: 20px; color: var(--ink); }
+
+/* ---------- spec sheet ---------- */
+.pta .pta-spec { display: grid; gap: 6px; margin: 10px 0; }
+.pta .pta-spec div { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(236, 239, 231, 0.08); }
+.pta .pta-spec dt { color: var(--sky); font-size: 13px; }
+.pta .pta-spec dd { margin: 0; overflow-wrap: anywhere; }
+.pta .pta-specsheet { display: grid; gap: 12px; }
+.pta .pta-spec-head { padding: 14px 16px; background: var(--bp); border-left: 4px solid var(--gold); border-radius: 10px; }
+.pta .pta-spec-head p { margin: 0; }
+.pta .pta-spec-sec.is-locked { opacity: 0.6; }
+.pta .pta-cert { padding: 16px; border: 2px dashed rgba(236, 239, 231, 0.25); border-radius: 12px; }
+.pta .pta-cert.is-on { border: 2px solid var(--gold); background: rgba(232, 188, 78, 0.06); }
+.pta .pta-cert p { margin: 0 0 6px; }
+.pta .pta-cert-h { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.08em; font-size: 20px; color: var(--gold); }
+
+@media (max-width: 720px) {
+  .pta .pta-spec div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pta .pta-studio { padding: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pta .pta-zone { transition: none; }
+}
+@media print {
+  .pta .pta-noprint, .pta .ls-top, .pta .ms-crumbs, .pta .ls-pager { display: none; }
+  .pta .pta-specsheet, .pta .pta-spec-head { background: #fff; color: #000; }
+}
