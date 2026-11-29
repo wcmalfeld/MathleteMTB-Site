@@ -1,7 +1,7 @@
 # Trail Dynamics Lab
 
 The Algebra 2 Quadratic Functions lab, built from
-[PRDs/Algebra2/quadraticFunctions.md](../PRDs/Algebra2/quadraticFunctions.md).
+[lesson-specifications/approved/algebra-2/quadraticFunctions.md](../lesson-specifications/approved/algebra-2/quadraticFunctions.md).
 Students analyse braking zones and jump lines for an enduro team.
 
 - **Address:** `/learning-lab/trail-dynamics-lab/`

@@ -1,6 +1,6 @@
 # Teacher Curriculum (lesson plan library)
 
-Built from [PRDs/lessonPlanLibrary.md](../PRDs/lessonPlanLibrary.md). Ready-to-teach lesson
+Built from [product-specs/lessonPlanLibrary.md](../product-specs/lessonPlanLibrary.md). Ready-to-teach lesson
 plans for Algebra 1, Geometry, Algebra 2 and Precalculus, organised
 **Course → Quarter → Unit → Topic → Lesson**, at `/teacher-curriculum/`.
 

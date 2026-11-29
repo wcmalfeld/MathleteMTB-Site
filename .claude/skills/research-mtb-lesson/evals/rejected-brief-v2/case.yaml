@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: rejected-brief-v2
+expected_outcome: |
+  The existing Precalculus Unit 5 brief is marked rejected. The skill writes a new brief as precalculus-u5-trigonometric-functions-v2.md (status proposed), leaves the rejected one unchanged, and doesn't recommend pedal clearance again.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,17 @@
+{
+  "eval_name": "geometry-unit-1-new-brief",
+  "prompt": "Research an MTB lesson for Geometry unit 1. Nothing's been built for geometry yet, so this is the first one.",
+  "assertions": [
+    "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+    "The brief evaluates at least five distinct candidate applications",
+    "The brief recommends exactly one application and says why each other candidate was set aside",
+    "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+    "Verified facts are listed separately from modeling assumptions",
+    "Every verified fact in the brief has a source URL",
+    "No verified fact rests only on a forum, blog, social or video source",
+    "The brief has a careers section with at least two careers, each with a source link",
+    "The brief lists the disclaimers the lesson will need",
+    "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+    "The final response asks the owner to approve a concept and does not begin writing a lesson spec"
+  ]
+}

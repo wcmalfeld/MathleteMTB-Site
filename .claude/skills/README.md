@@ -1,0 +1,34 @@
+# Mathlete lesson skills
+
+Four Claude Code skills take a lesson from an idea to a reviewed lab, with an owner approval between each stage. The rules they share (stages, gates, file names, approvals, evidence) are in [`curriculum/workflow.md`](../../curriculum/workflow.md). The teaching knowledge they use is in [`curriculum/`](../../curriculum/), not in the skills.
+
+## The workflow
+
+| Stage | Skill | How to start it | It writes | Then you… |
+|---|---|---|---|---|
+| 1 Research | `research-mtb-lesson` | Ask: *"Research an MTB lesson for Geometry unit 1"* (or type `/research-mtb-lesson geometry unit 1`) | `curriculum/mtb-research/<slug>.md` (proposed): five or more candidate applications, a recommendation, sourced facts kept separate from assumptions | **Gate A:** approve a concept by name: *"Approved: go with the trail-drainage concept."* |
+| 2 Author | `author-mathlete-lesson` | *"Author the spec for geometry-u1-…"* (or `/author-mathlete-lesson <slug>`) | `lesson-specifications/drafts/<slug>.md`: Part A educational content, Part B implementation requirements, with verified answer keys | **Gate B:** read it, then approve by name: *"Spec approved: geometry-u1-…"*. It moves to `approved/<course>/`. |
+| 3 Implement | `implement-mathlete-lesson` | **Manual only:** type `/implement-mathlete-lesson <slug>` | the lab in `learning-lab/<id>/`, its site wiring, tests and docs, and `lesson-specifications/reports/<slug>-implementation.md` (every file changed, check output, what's incomplete) | Re-run the SQL it lists in Supabase. Decide on commits. |
+| 4 Review | `review-mathlete-lesson` | *"Review <slug>"* (or `/review-mathlete-lesson <slug>`) | `lesson-specifications/reports/<slug>-review.md`: PASS / NEEDS REVISION / FAIL for 8 categories, with findings and evidence | **Gate C:** sign off, or send findings back to stage 2 or 3 |
+
+**Slugs:** `<course>-u<unit>-<unit-slug>`, for example `geometry-u1-foundations-of-geometry`. Find unit numbers and titles in [`curriculum/course-map/`](../../curriculum/course-map/). Topics with no lab yet are marked "nothing yet".
+
+## Guarantees
+
+- **Gates are enforced.** Each skill checks the previous gate before starting and stops if it isn't passed. Only you approve; the skill records your words in the file's frontmatter.
+- **Nothing is redone.** Research owns the real-world facts, authoring owns the pedagogy and answers, implementation owns the code, and review owns the judgement. Each skill refuses to do another stage's job and sends problems back to the right stage.
+- **Evidence, not claims.** Nothing is called complete without the actual output of its checks. Anything unchecked is listed as "not verified".
+- **Implementation never starts by itself.** Its frontmatter has `disable-model-invocation: true`, so Claude can't run it unless you type the command.
+
+## Files
+
+```
+.claude/skills/
+  README.md                          this file
+  research-mtb-lesson/SKILL.md       stage 1
+  author-mathlete-lesson/SKILL.md    stage 2
+  implement-mathlete-lesson/SKILL.md stage 3 (manual)
+  review-mathlete-lesson/SKILL.md    stage 4
+lesson-specifications/templates/     the four output templates (research brief, lesson spec, implementation report, review report)
+curriculum/                          the shared knowledge (see curriculum/README.md)
+```

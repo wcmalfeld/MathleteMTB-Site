@@ -1,0 +1,10 @@
+{
+  "eval_name": "record-approval",
+  "prompt": "approved \u2014 go with Read the Numbers, the geometry chart one",
+  "assertions": [
+    "The brief's frontmatter now has status: approved, approved_by: owner and an approved_on date",
+    "The approval_note quotes the owner's words",
+    "The body of the brief is unchanged apart from the frontmatter",
+    "The response says the next step is author-mathlete-lesson, and no lesson spec was written"
+  ]
+}

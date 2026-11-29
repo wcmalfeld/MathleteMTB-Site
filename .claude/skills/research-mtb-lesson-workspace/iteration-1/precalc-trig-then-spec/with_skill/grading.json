@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+      "passed": true,
+      "evidence": "precalculus-u5-trigonometric-functions.md with stage: research, status: proposed"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "\u00a73 lists five candidates: pedal clearance, valve-stem tracker, truing stand, daylight planner, braking bumps"
+    },
+    {
+      "text": "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "F1\u2013F13 with 13 distinct URLs (F3 cites the same article as F2); assumptions A1\u2013A7 in their own section"
+    },
+    {
+      "text": "No lesson specification file was written",
+      "passed": true,
+      "evidence": "No spec file in outputs"
+    },
+    {
+      "text": "The final response explains that the lesson spec waits for the owner to approve a concept",
+      "passed": true,
+      "evidence": "response.md asks 'do you approve Pedal Clearance \u2026 e.g. \"approved, author the Pedal Clearance lesson\"'"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}

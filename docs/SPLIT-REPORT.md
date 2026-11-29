@@ -1,6 +1,6 @@
 # The Split Report: the MTB Race Intelligence Lab
 
-This is the Algebra 1 lab for Data and Statistics, the last unit of Algebra 1. It was built from [PRDs/Algebra1/raceIntelLag.md](../PRDs/Algebra1/raceIntelLag.md).
+This is the Algebra 1 lab for Data and Statistics, the last unit of Algebra 1. It was built from [lesson-specifications/approved/algebra-1/raceIntelLag.md](../lesson-specifications/approved/algebra-1/raceIntelLag.md).
 
 - **Address:** `/learning-lab/split-report/`, tracking id `split-report`.
   - The Algebra 2 lab already uses `race-intelligence-lab`, so this lab has its own id.

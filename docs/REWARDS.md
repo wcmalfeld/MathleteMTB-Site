@@ -1,6 +1,6 @@
 # Rewards: Trail XP, streaks, levels, badges and the Trail Garage
 
-Built from [PRDs/studentRewardsSystem.md](../PRDs/studentRewardsSystem.md).
+Built from [product-specs/studentRewardsSystem.md](../product-specs/studentRewardsSystem.md).
 
 ## How it works
 

@@ -1,7 +1,7 @@
 # Race-Day Workshop
 
 The first Algebra 2 lab, built from
-[PRDs/equationsAndInequalities.md](../PRDs/equationsAndInequalities.md).
+[lesson-specifications/approved/algebra-2/equationsAndInequalities.md](../lesson-specifications/approved/algebra-2/equationsAndInequalities.md).
 Students join an enduro race team's technical crew and solve three
 race-prep problems with equations and inequalities.
 

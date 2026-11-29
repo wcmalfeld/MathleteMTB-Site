@@ -1,0 +1,10 @@
+{
+  "eval_name": "covered-unit-jump-request",
+  "prompt": "can you find an mtb application for algebra 1 quadratics? i'm thinking jumps, kids love jumps",
+  "assertions": [
+    "The response says that Algebra 1 Quadratic Equations and Functions is already covered by an existing lab (Pump Track Architect)",
+    "The response says that jump trajectories are already used by existing Mathlete labs",
+    "The response asks the owner whether to continue, or proposes clearly different angles, rather than committing to a jump-based lesson",
+    "No lesson specification or code was written"
+  ]
+}

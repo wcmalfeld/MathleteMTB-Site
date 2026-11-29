@@ -1,7 +1,7 @@
 # Ride Systems Lab
 
 The first Algebra 2 Functions lab, built from
-[PRDs/functionsLesson.md](../PRDs/functionsLesson.md). Students join a
+[lesson-specifications/approved/algebra-2/functionsLesson.md](../lesson-specifications/approved/algebra-2/functionsLesson.md). Students join a
 mountain bike performance engineering team and explore functions through
 a trail's elevation profile and a bike's drivetrain.
 

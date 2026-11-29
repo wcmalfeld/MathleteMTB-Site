@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tests for the Teacher Curriculum (PRDs/lessonPlanLibrary.md).
+// Tests for the Teacher Curriculum (product-specs/lessonPlanLibrary.md).
 //
 //   Part 1 (always): the math notation, figures, timing, the lesson rules
 //   and the public / student / teacher split, on every lesson source in

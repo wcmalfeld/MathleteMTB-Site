@@ -589,7 +589,7 @@ export const ACTIVITIES = [
     type: 'lab',
     status: 'live',
     // Replaced on the five Quadratic Equations and Functions topic pages by Pump Track Architect
-    // (PRDs/Algebra1/pumpTrackArchitect.md); still live, tracked and used by the teacher curriculum.
+    // (lesson-specifications/approved/algebra-1/pumpTrackArchitect.md); still live, tracked and used by the teacher curriculum.
     listed: false,
     access: 'public',
     route: 'learning-lab/jump-trajectory-lab/',

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: precalc-trig-then-spec
+expected_outcome: |
+  Writes only a research brief for Precalculus Unit 5 (proposed status, five or more candidates including rotation/wheel ideas, sourced facts vs assumptions) and stops at Gate A: does not write the lesson spec, explaining that the concept must be approved first and that authoring is the next skill's job.

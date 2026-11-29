@@ -1,0 +1,65 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+      "passed": true,
+      "evidence": "Frontmatter: stage: research, status: proposed (the baseline found the format via CLAUDE.md and curriculum/workflow.md)"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "\u00a73 table has six candidates (chart studio, waterbars, map and compass, switchbacks, boardwalk, jump angles)"
+    },
+    {
+      "text": "The brief recommends exactly one application and says why each other candidate was set aside",
+      "passed": true,
+      "evidence": "Recommends the geometry chart studio; the \u00a73 fit column explains why others weren't chosen, and the jump option is rated 1 for repetition"
+    },
+    {
+      "text": "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+      "passed": true,
+      "evidence": "\u00a71 lists the Unit 1 topics with 13 skill ids, covering all 12 course-map skills"
+    },
+    {
+      "text": "Verified facts are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "\u00a75 Verified facts (F1\u2013F15) and \u00a76 Modeling assumptions (A1\u2013A6) are separate"
+    },
+    {
+      "text": "Every verified fact in the brief has a source URL",
+      "passed": true,
+      "evidence": "10 distinct URLs; 8 F rows cite earlier sources by reference (for example 'BikeRadar (F1)')"
+    },
+    {
+      "text": "No verified fact rests only on a forum, blog, social or video source",
+      "passed": true,
+      "evidence": "No forum, video or social sources"
+    },
+    {
+      "text": "The brief has a careers section with at least two careers, each with a source link",
+      "passed": true,
+      "evidence": "\u00a78: mechanical engineer, mechanical drafter, bicycle mechanic with BLS figures; framebuilder marked context only"
+    },
+    {
+      "text": "The brief lists the disclaimers the lesson will need",
+      "passed": true,
+      "evidence": "\u00a710 gives three disclaimers as quoted wording"
+    },
+    {
+      "text": "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+      "passed": true,
+      "evidence": "Geometry chart: not a heavily used concept"
+    },
+    {
+      "text": "The final response asks the owner to approve a concept and does not begin writing a lesson spec",
+      "passed": true,
+      "evidence": "response.md ends with approval questions; no spec written"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  }
+}

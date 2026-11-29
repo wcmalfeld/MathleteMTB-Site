@@ -1,6 +1,6 @@
 # Map the Line: the MTB Ride Data Lab
 
-This is the Algebra 1 lab for Unit 3: Linear Relationships. It was built from [PRDs/Algebra1/linearRelationships.md](../PRDs/Algebra1/linearRelationships.md).
+This is the Algebra 1 lab for Unit 3: Linear Relationships. It was built from [lesson-specifications/approved/algebra-1/linearRelationships.md](../lesson-specifications/approved/algebra-1/linearRelationships.md).
 
 As the PRD asks, it **extends the Slope & Linear Relationships Lab** rather than competing with it:
 - **Same address and id:** it lives at `/learning-lab/slope-lab/` with tracking id `slope-lab`, so course links, saved answers and rewards rows carry on.

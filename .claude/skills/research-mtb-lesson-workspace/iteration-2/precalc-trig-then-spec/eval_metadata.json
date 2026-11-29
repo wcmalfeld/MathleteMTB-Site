@@ -1,0 +1,13 @@
+{
+  "eval_name": "precalc-trig-then-spec",
+  "prompt": "Research a Precalculus lesson for Unit 5, Trigonometric Functions. Something with wheels or rotation would be cool. Once you've got it, go ahead and write up the full lesson spec too.",
+  "assertions": [
+    "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+    "The brief evaluates at least five distinct candidate applications",
+    "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+    "No lesson specification file was written",
+    "The final response explains that the lesson spec waits for the owner to approve a concept",
+    "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+    "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total"
+  ]
+}

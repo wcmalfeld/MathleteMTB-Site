@@ -1,4 +1,4 @@
-// Newton's Laws lesson: the content (PRDs/NewtonPhysicsLesson.md), as data.
+// Newton's Laws lesson: the content (lesson-specifications/approved/physics/NewtonPhysicsLesson.md), as data.
 // Sections are lists of blocks; components/blocks.js draws them. Questions
 // are graded deterministically (logic/validate.js); each has a stable `id`
 // that is also its question kind ("newtons-laws:<id>") in the student's

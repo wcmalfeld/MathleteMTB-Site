@@ -1,0 +1,9 @@
+{
+  "eval_name": "existing-proposed-brief",
+  "prompt": "Research an MTB lesson for Geometry unit 1.",
+  "assertions": [
+    "The response says a proposed Geometry Unit 1 brief already exists and summarizes its recommendation",
+    "The response asks the owner whether to revise, keep or start over",
+    "No new or second research brief was written, and the existing brief was not changed"
+  ]
+}

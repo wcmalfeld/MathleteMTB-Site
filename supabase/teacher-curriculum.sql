@@ -1,6 +1,6 @@
 -- ============================================================
 -- TEACHER CURRICULUM: lesson plans with answer keys
--- (PRDs/lessonPlanLibrary.md; reference: docs/TEACHER-CURRICULUM.md)
+-- (product-specs/lessonPlanLibrary.md; reference: docs/TEACHER-CURRICULUM.md)
 --
 -- Run in the Supabase SQL Editor AFTER setup.sql, progress.sql,
 -- organizations.sql, resources.sql, curriculum.sql and catalog.sql (it uses

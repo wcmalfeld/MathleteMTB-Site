@@ -1,0 +1,41 @@
+# MTB concepts already used
+
+What existing labs already use as their central MTB scenario. Research checks this before recommending a concept, so lessons don't keep recycling the same few ideas. This list is maintained by hand: `implement-mathlete-lesson` adds a row when a lab ships. The full list of labs is in `../lesson-library/index.md`.
+
+**Heavily used (avoid as a central scenario unless there's a strong reason, stated in the brief):**
+
+| Concept | Used by |
+|---|---|
+| Jump trajectories, airtime, takeoffs and landings | Jump Lab (physics), Jump Trajectory Lab (Algebra 1, quadratics), Trail Dynamics Lab (Algebra 2, quadratics). Also the topic hooks: about 23 mentions in `content/classes/curriculum.mjs`, including most Geometry and Precalculus hooks. |
+| Race timing, splits and performance analytics | Enduro Race Intelligence Lab (Algebra 2, probability and statistics), The Split Report (Algebra 1, statistics), Strava Showdown (Learning Lab) |
+| Pump tracks and rollers | Pump Track Profile Lab (Algebra 2, polynomials), Pump Track Architect (Algebra 1, quadratics) |
+| Bike parks, trail crews and building features | The Dream Line Project (Algebra 1, foundations), Bike Park Blueprint Lab (Algebra 2, systems and matrices), Uplift (Algebra 1, systems: park operations), Trail Builder (Learning Lab) |
+
+**Used once (fine to revisit from a clearly different angle):**
+
+| Concept | Used by |
+|---|---|
+| Suspension, sag and damping | Suspension & Systems Lab (Algebra 2, exponentials and logarithms), Race-Day Workshop (sag window) |
+| Enduro route planning | Enduro Route Intelligence Lab (Algebra 2, rational and radical functions) |
+| Gearing and drivetrain | Gear Ratio Lab (physics), Ride Systems Lab (Algebra 2, functions) |
+| Berms and cornering | Berm Lab (physics) |
+| Race-day equations and constraints | Race-Day Workshop (Algebra 2, equations and inequalities) |
+| Trail profiles, slope and grade | Map the Line (Algebra 1, linear relationships) |
+| Filming and production budgets | Frame the Line (Algebra 1, linear equations and functions) |
+| Bike product development and depreciation | Project Evolve (Algebra 1, exponents) |
+| Frame protection film and graphics | Wrap Lab (Algebra 1, polynomials) |
+| Ski carving | Carve Lab (Mathlete Ski) |
+
+**Not yet used (candidates, unverified: research must source them):**
+
+- bike fit and frame geometry
+- wheels, rotation and tire contact
+- trail drainage and water bars
+- navigation, maps and bearings
+- lighting for night riding
+- tire pressure and volume
+- e-bike batteries and range
+- trail-count and usage surveys
+- materials and load testing
+- lift and shuttle logistics
+- weather and trail conditions

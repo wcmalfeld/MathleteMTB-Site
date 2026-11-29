@@ -1,6 +1,6 @@
 # Newton's Laws of Motion lesson (Mathlete MTB)
 
-Built from `PRDs/NewtonPhysicsLesson.md`, phases 1–5 plus most of phase 6.
+Built from `lesson-specifications/approved/physics/NewtonPhysicsLesson.md`, phases 1–5 plus most of phase 6.
 It lives at `learning-lab/newtons-laws/` and is the lesson for **Classes →
 Physics → Trail Physics → Unit 3 → Module 7**. It's public (no account
 needed); a signed-in student's answers are saved to their account.

@@ -1,6 +1,6 @@
 # Wrap Lab: the Custom MTB Frame Protection Studio
 
-This is the Algebra 1 lab for Polynomials and Factoring, built from [PRDs/Algebra1/WRAP_LAB.md](../PRDs/Algebra1/WRAP_LAB.md).
+This is the Algebra 1 lab for Polynomials and Factoring, built from [lesson-specifications/approved/algebra-1/WRAP_LAB.md](../lesson-specifications/approved/algebra-1/WRAP_LAB.md).
 
 - **Address:** `/learning-lab/wrap-lab/`, tracking id `wrap-lab` (the PRD's proposed route).
 - **Curriculum:**

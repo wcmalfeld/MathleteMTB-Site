@@ -1,6 +1,6 @@
 # Multi-organization platform: audit and plan (PRD 0)
 
-Response to [PRDs/Multi_Organizational.md](../PRDs/Multi_Organizational.md),
+Response to [product-specs/Multi_Organizational.md](../product-specs/Multi_Organizational.md),
 PRD 0. Inspection and planning only: nothing in the application was changed
 to produce this. Audited 2026-11-13.
 

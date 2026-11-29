@@ -1,6 +1,6 @@
 # Home page photo carousel
 
-Built from `PRDs/photoCarousel.md`. It's a 3:4 (portrait) photo window beside the
+Built from `product-specs/photoCarousel.md`. It's a 3:4 (portrait) photo window beside the
 logo on the home page (`index.html`), and drops below the logo on screens
 narrower than 860 px.
 

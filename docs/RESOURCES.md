@@ -1,6 +1,6 @@
 # Resources library
 
-From `PRDs/resourcesPage.md` (Phase 1, plus featured and recently added).
+From `product-specs/resourcesPage.md` (Phase 1, plus featured and recently added).
 
 | Page | What it is |
 |---|---|

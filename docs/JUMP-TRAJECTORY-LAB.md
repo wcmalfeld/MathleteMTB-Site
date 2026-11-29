@@ -1,7 +1,7 @@
 # Jump Trajectory Lab
 
 Quadratic functions from a mountain bike jump. Built from
-[PRDs/alg1JumpLab.md](../PRDs/alg1JumpLab.md) (where it's called "The Jump
+[lesson-specifications/approved/algebra-1/alg1JumpLab.md](../lesson-specifications/approved/algebra-1/alg1JumpLab.md) (where it's called "The Jump
 Lab"; renamed because the Lab already has a different game called Jump Lab,
 which is untouched).
 

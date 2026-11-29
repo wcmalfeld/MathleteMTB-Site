@@ -1,4 +1,4 @@
-// Home page photo carousel (PRDs/photoCarousel.md). A small, self-contained
+// Home page photo carousel (product-specs/photoCarousel.md). A small, self-contained
 // component with no dependencies:
 //   <div class="carousel" data-carousel aria-label="…"> + js/gallery-config.js
 // The first photo is in the HTML already (no layout shift, works without

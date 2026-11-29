@@ -1,7 +1,7 @@
 # Bike Park Blueprint Lab
 
 The first Algebra 2 Linear Systems and Matrices lab, built from
-[PRDs/Algebra2/linearSystems_Matricies.md](../PRDs/Algebra2/linearSystems_Matricies.md).
+[lesson-specifications/approved/algebra-2/linearSystems_Matricies.md](../lesson-specifications/approved/algebra-2/linearSystems_Matricies.md).
 Students design a bike park with a trail crew. Systems of equations give
 the build plan; matrices organize it and price it.
 

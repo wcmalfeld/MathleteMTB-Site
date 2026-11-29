@@ -1,7 +1,7 @@
 # Suspension & Systems Lab
 
 The Algebra 2 Exponential and Logarithmic Functions lab, built from
-[PRDs/Algebra2/exp_logFunctions.md](../PRDs/Algebra2/exp_logFunctions.md).
+[lesson-specifications/approved/algebra-2/exp_logFunctions.md](../lesson-specifications/approved/algebra-2/exp_logFunctions.md).
 Students investigate three systems:
 - a suspension's decaying rebound
 - a trail festival's growing registrations

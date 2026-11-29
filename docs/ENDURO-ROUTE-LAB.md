@@ -1,7 +1,7 @@
 # Enduro Route Intelligence Lab
 
 The Algebra 2 Rational and Radical Functions lab, built from
-[PRDs/Algebra2/rationalFunctions.md](../PRDs/Algebra2/rationalFunctions.md).
+[lesson-specifications/approved/algebra-2/rationalFunctions.md](../lesson-specifications/approved/algebra-2/rationalFunctions.md).
 Students analyse an enduro race course: stage timing with rational functions, then trail survey and wheel geometry with radicals.
 
 - **Address:** `/learning-lab/enduro-route-lab/`

@@ -1,6 +1,6 @@
 # The tutoring team: managing tutors and inquiries
 
-From the PRD in `PRDs/tutorsPRD.md`. Everything about each tutor lives in
+From the PRD in `product-specs/tutorsPRD.md`. Everything about each tutor lives in
 **one file**, `content/tutors/tutors.mjs`. A build script turns it into:
 
 | Page | What it is |

@@ -1,7 +1,7 @@
 # Pump Track Profile Lab
 
 The Algebra 2 Polynomial Functions lab, built from
-[PRDs/Algebra2/polynomialFunctions.md](../PRDs/Algebra2/polynomialFunctions.md).
+[lesson-specifications/approved/algebra-2/polynomialFunctions.md](../lesson-specifications/approved/algebra-2/polynomialFunctions.md).
 Students analyse the side profile of a new pump track section: its rollers, dips and transitions.
 
 - **Address:** `/learning-lab/pump-track-lab/`

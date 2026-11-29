@@ -1,0 +1,65 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+      "passed": true,
+      "evidence": "Frontmatter: slug geometry-u1-foundations-of-geometry, stage: research, status: proposed"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "\u00a73 table rows 1\u20135: geometry chart, waterbars, trail junctions/maps, boardwalks, suspension instant centre"
+    },
+    {
+      "text": "The brief recommends exactly one application and says why each other candidate was set aside",
+      "passed": true,
+      "evidence": "\u00a74 recommends 'Read the Numbers' (geometry chart); \u00a73 states why each other candidate was set aside"
+    },
+    {
+      "text": "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+      "passed": true,
+      "evidence": "\u00a71 lists the Unit 1 topics with 13 skill ids (course map has 12 skills; all present)"
+    },
+    {
+      "text": "Verified facts are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "\u00a75 Verified facts (13 rows F1\u2013F13) and \u00a76 Modeling assumptions (7 rows A1\u2013A7) are separate sections"
+    },
+    {
+      "text": "Every verified fact in the brief has a source URL",
+      "passed": true,
+      "evidence": "12 distinct URLs; the 4 F rows without a URL cite an earlier fact's source ('as F3')"
+    },
+    {
+      "text": "No verified fact rests only on a forum, blog, social or video source",
+      "passed": true,
+      "evidence": "No forum/Reddit/YouTube/social sources found in the brief; sources are trade press, a manufacturer and USFS"
+    },
+    {
+      "text": "The brief has a careers section with at least two careers, each with a source link",
+      "passed": true,
+      "evidence": "\u00a78: framebuilder (Bespoked link), bike fitter (Cycling Industry News link); a third career is marked not verified"
+    },
+    {
+      "text": "The brief lists the disclaimers the lesson will need",
+      "passed": true,
+      "evidence": "\u00a710 lists four disclaimers"
+    },
+    {
+      "text": "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+      "passed": true,
+      "evidence": "Bike geometry charts are on the 'not yet used' list in used-concepts.md"
+    },
+    {
+      "text": "The final response asks the owner to approve a concept and does not begin writing a lesson spec",
+      "passed": true,
+      "evidence": "response.md asks the owner to approve a concept by name and stops at Gate A; no spec written"
+    }
+  ],
+  "summary": {
+    "passed": 11,
+    "failed": 0,
+    "total": 11,
+    "pass_rate": 1.0
+  }
+}

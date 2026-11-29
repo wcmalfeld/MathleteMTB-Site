@@ -301,7 +301,16 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Berm Lab is listed on the Lab home and the Engineering Lab page, and its placeholder is gone', read('index.html').includes('learning-lab/berm-lab/') && read('learning-lab/engineering/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
 }
 
-// ---- Home page photo carousel (js/gallery-config.js, js/carousel.js; PRDs/photoCarousel.md) ----
+// ---- The knowledge base (CLAUDE.md, .claude/skills, curriculum/, lesson-specifications/) ----
+{
+  const wf = read('.github/workflows/static.yml');
+  check('The knowledge base is left out of the published site', ['/CLAUDE.md', '/.claude/', '/curriculum/', '/lesson-specifications/', '/product-specs/'].every(x => wf.includes(`--exclude '${x}'`)) && /path: '_site'/.test(wf));
+  check('The knowledge base has its philosophy, framework, workflow, rubric, templates, four skills and generated maps', ['CLAUDE.md', 'curriculum/mathlete-philosophy.md', 'curriculum/teaching-framework.md', 'lesson-specifications/templates/lesson-spec-template.md', 'lesson-specifications/templates/research-brief-template.md', 'lesson-specifications/templates/implementation-report-template.md', 'lesson-specifications/templates/review-report-template.md', 'curriculum/workflow.md', 'curriculum/review-rubric.md', 'curriculum/mtb-research/used-concepts.md', 'curriculum/mtb-research/source-guidelines.md', '.claude/skills/README.md', 'curriculum/course-map/algebra-1.md', 'curriculum/course-map/algebra-2.md', 'curriculum/course-map/geometry.md', 'curriculum/course-map/precalculus.md', 'curriculum/lesson-library/index.md', ...['research-mtb-lesson', 'author-mathlete-lesson', 'implement-mathlete-lesson', 'review-mathlete-lesson'].map(k => `.claude/skills/${k}/SKILL.md`)].every(f => existsSync(root + f)));
+  check('The implement skill can only be started by hand', /\ndisable-model-invocation: true\n/.test(read('.claude/skills/implement-mathlete-lesson/SKILL.md')));
+  check('Every approved spec the lesson library links to exists', [...read('curriculum/lesson-library/index.md').matchAll(/\]\(\.\.\/\.\.\/([^)]+)\)/g)].every(m => existsSync(root + m[1])));
+}
+
+// ---- Home page photo carousel (js/gallery-config.js, js/carousel.js; product-specs/photoCarousel.md) ----
 {
   const box = { window: {} };
   vm.runInNewContext(read('js/gallery-config.js'), box);
@@ -387,7 +396,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Classes: Algebra 1, Algebra 2, Geometry and Precalculus, 9 units each, every topic with skills',
     mathCourses.map(c => c.name).join() === 'Algebra 1,Algebra 2,Geometry,Precalculus' && mathCourses.every(c => c.units.length === 9) && model.topics.every(t => t.skills.length >= 2));
 
-  // Physics (content/classes/physics.mjs, PRDs/collegePhysics.md)
+  // Physics (content/classes/physics.mjs, lesson-specifications/approved/physics/collegePhysics.md)
   const P = model.pathway, pMods = P.courses.flatMap(c => c.units.flatMap(u => u.topics));
   check('Physics: Trail Physics (6 units, 17 modules) and Trail Technology (3 units, 11 modules), units numbered 1–9',
     P.courses.map(c => `${c.name}:${c.units.length}:${c.units.reduce((n, u) => n + u.topics.length, 0)}`).join() === 'Trail Physics:6:17,Trail Technology:3:11' &&
@@ -600,7 +609,7 @@ if (/http-equiv="refresh" content="0; url=tutoring\.html"/.test(read('college-be
   check('College & Beyond is hidden and nothing links to it', linksCb.length === 0, linksCb.join(', '));
 }
 const cb = read('college-beyond.html');
-// ---- About page (PRDs/aboutpage.md) ----
+// ---- About page (product-specs/aboutpage.md) ----
 const about = read('about.html');
 check('About page has exactly one <h1>, its canonical URL, and is indexable',
   (about.match(/<h1\b/g) || []).length === 1 &&

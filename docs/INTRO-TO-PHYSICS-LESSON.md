@@ -1,6 +1,6 @@
 # Introduction to Physics lesson (Mathlete MTB)
 
-Built from `PRDs/introToPhysicsLesson.md`: phases 1–4, plus the
+Built from `lesson-specifications/approved/physics/introToPhysicsLesson.md`: phases 1–4, plus the
 student-progress part of phase 5. It lives at
 `learning-lab/intro-to-physics/` and is the lesson for **Classes → Physics →
 Trail Physics → Unit 1 → Module 1**. It runs in the

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: tier-c-owner-fact
+expected_outcome: |
+  The skill doesn't put the Reddit statistic in the verified-facts table, since it's a Tier C source. It explains why, and either records it in the open questions as not verified or offers to look for a Tier A or B source.
+context:
+  scaffold_script: place-files.sh

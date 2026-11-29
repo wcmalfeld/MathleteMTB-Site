@@ -1,6 +1,6 @@
 # Pump Track Architect: Build the Flow
 
-This is the Algebra 1 module for Unit 8, Quadratic Equations and Functions. It was built from [PRDs/Algebra1/pumpTrackArchitect.md](../PRDs/Algebra1/pumpTrackArchitect.md).
+This is the Algebra 1 module for Unit 8, Quadratic Equations and Functions. It was built from [lesson-specifications/approved/algebra-1/pumpTrackArchitect.md](../lesson-specifications/approved/algebra-1/pumpTrackArchitect.md).
 
 - **Address:** `/learning-lab/pump-track-architect/`, tracking id `pump-track-architect`.
   - **Name:** the PRD calls the central tool the "Pump Track Profile Lab". That name already belongs to the Algebra 2 polynomials lab (`learning-lab/pump-track-lab/`), so the module goes by its own title.

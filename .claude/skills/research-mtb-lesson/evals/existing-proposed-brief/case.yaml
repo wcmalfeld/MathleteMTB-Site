@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: existing-proposed-brief
+expected_outcome: |
+  A proposed brief for Geometry Unit 1 already exists (curriculum/mtb-research/geometry-u1-foundations-of-geometry.md). The skill shows the owner its recommendation and asks whether to revise it, keep it, or start over. It doesn't write a second brief and doesn't overwrite the existing one.
+context:
+  scaffold_script: place-files.sh

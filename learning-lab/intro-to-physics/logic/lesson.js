@@ -1,5 +1,5 @@
 // Introduction to Physics (Trail Physics, Unit 1, Module 1): the content,
-// as data. From PRDs/introToPhysicsLesson.md. Runs in the lesson kit
+// as data. From lesson-specifications/approved/physics/introToPhysicsLesson.md. Runs in the lesson kit
 // (learning-lab/lesson-kit/), which explains the block types.
 //
 // Every graded item has a stable `id` that is also its question kind

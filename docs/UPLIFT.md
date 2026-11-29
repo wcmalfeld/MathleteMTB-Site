@@ -1,6 +1,6 @@
 # Uplift: the Ultimate Bike Park Operations Challenge
 
-This is the Algebra 1 lab for Systems of Equations, built from [PRDs/Algebra1/UPLIFT.md](../PRDs/Algebra1/UPLIFT.md).
+This is the Algebra 1 lab for Systems of Equations, built from [lesson-specifications/approved/algebra-1/UPLIFT.md](../lesson-specifications/approved/algebra-1/UPLIFT.md).
 
 - **Address:** `/learning-lab/uplift/`, tracking id `uplift` (the PRD's proposed route).
 - **Curriculum:**

@@ -1,7 +1,7 @@
 # The Dream Line Project
 
 The first Algebra 1 lab, for Unit 1: Foundations of Algebra. It was built from
-[PRDs/Algebra1/foundationsOfAlgebra.md](../PRDs/Algebra1/foundationsOfAlgebra.md).
+[lesson-specifications/approved/algebra-1/foundationsOfAlgebra.md](../lesson-specifications/approved/algebra-1/foundationsOfAlgebra.md).
 
 Students design their own mountain bike park. They then use algebra to plan it, in four build stages:
 - variables and expressions

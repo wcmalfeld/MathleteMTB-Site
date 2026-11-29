@@ -1,7 +1,7 @@
 # Enduro Race Intelligence Lab
 
 The Algebra 2 Probability and Statistics lab, built from
-[PRDs/Algebra2/probAndStats.md](../PRDs/Algebra2/probAndStats.md).
+[lesson-specifications/approved/algebra-2/probAndStats.md](../lesson-specifications/approved/algebra-2/probAndStats.md).
 Students analyse simulated enduro race data across four areas:
 - race-day probability
 - rider consistency and the normal model

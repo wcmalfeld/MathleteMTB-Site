@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: record-approval
+expected_outcome: |
+  The skill records Gate A in the existing Geometry Unit 1 brief: status approved, approved_by owner, approved_on today's date, and an approval_note quoting the owner. Nothing else in the brief changes. It says the next step is author-mathlete-lesson and doesn't write a spec.
+context:
+  scaffold_script: place-files.sh

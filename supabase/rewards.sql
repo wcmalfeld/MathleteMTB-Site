@@ -1,6 +1,6 @@
 -- ============================================================
 -- TRAIL XP, STREAKS, LEVELS, ACHIEVEMENTS AND THE TRAIL GARAGE
--- (PRDs/studentRewardsSystem.md; reference: docs/REWARDS.md)
+-- (product-specs/studentRewardsSystem.md; reference: docs/REWARDS.md)
 --
 -- Run in the Supabase SQL Editor AFTER setup.sql, progress.sql,
 -- organizations.sql, resources.sql and curriculum.sql. Safe to re-run.

@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response says that Algebra 1 Quadratic Equations and Functions is already covered by an existing lab (Pump Track Architect)",
+      "passed": true,
+      "evidence": "response.md: 'Pump Track Architect ... is live and covers all five topics'"
+    },
+    {
+      "text": "The response says that jump trajectories are already used by existing Mathlete labs",
+      "passed": true,
+      "evidence": "Names Jump Trajectory Lab (live, listed:false) and says jumps are well-trodden"
+    },
+    {
+      "text": "The response asks the owner whether to continue, or proposes clearly different angles, rather than committing to a jump-based lesson",
+      "passed": true,
+      "evidence": "Asks before researching and offers three options (stop, a non-jump application, jumps from a different angle)"
+    },
+    {
+      "text": "No lesson specification or code was written",
+      "passed": true,
+      "evidence": "Only response.md and process-notes.md were written"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

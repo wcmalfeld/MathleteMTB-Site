@@ -1,7 +1,7 @@
 # Classes
 
 Curriculum-aligned learning, built from
-[PRDs/curriculumBasedClassesUpdate.md](../PRDs/curriculumBasedClassesUpdate.md).
+[product-specs/curriculumBasedClassesUpdate.md](../product-specs/curriculumBasedClassesUpdate.md).
 Classes sits next to the Lab (the standalone tools on the home page) in the
 main nav. The Lab is unchanged.
 
@@ -88,7 +88,7 @@ Progress is stored against skill ids, so:
 
 ## Physics
 
-Built from [PRDs/collegePhysics.md](../PRDs/collegePhysics.md), Phase 1
+Built from [lesson-specifications/approved/physics/collegePhysics.md](../lesson-specifications/approved/physics/collegePhysics.md), Phase 1
 (the curriculum architecture). It lives inside Classes as two more courses:
 
 | Page | Address |

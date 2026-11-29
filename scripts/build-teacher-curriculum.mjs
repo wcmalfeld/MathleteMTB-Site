@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Builds the Teacher Curriculum (PRDs/lessonPlanLibrary.md):
+// Builds the Teacher Curriculum (product-specs/lessonPlanLibrary.md):
 //   node scripts/build-teacher-curriculum.mjs
 //
 // Reads

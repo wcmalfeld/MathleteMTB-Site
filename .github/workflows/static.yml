@@ -55,11 +55,19 @@ jobs:
           '
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      # The knowledge base (CLAUDE.md, .claude/, curriculum/, lesson-specifications/,
+      # product-specs/) lives in the repository but isn't part of the website, so
+      # it's left out of the published site. scripts/check-site.mjs checks this list.
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude '/.git/' --exclude '/.github/' --exclude '/_site/' \
+            --exclude '/CLAUDE.md' --exclude '/.claude/' --exclude '/curriculum/' \
+            --exclude '/lesson-specifications/' --exclude '/product-specs/' ./ _site/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
 
   deploy:
     needs: build

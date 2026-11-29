@@ -1,5 +1,5 @@
 -- ============================================================
--- Resources library (PRDs/resourcesPage.md, Phase 1)
+-- Resources library (product-specs/resourcesPage.md, Phase 1)
 --
 -- Run in the Supabase SQL Editor AFTER setup.sql, progress.sql and
 -- organizations.sql (it uses their roles and organizations). Safe to run

@@ -1,5 +1,5 @@
 // ============================================================
-// CLASSES: Physics (data only). From PRDs/collegePhysics.md.
+// CLASSES: Physics (data only). From lesson-specifications/approved/physics/collegePhysics.md.
 //
 //   Physics (a pathway)
 //     -> Course (Trail Physics, Trail Technology)

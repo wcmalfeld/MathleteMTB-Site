@@ -1,6 +1,6 @@
 # Frame the Line: the MTB Film Studio
 
-This is the Algebra 1 lab for Unit 4: Linear Equations and Functions. It was built from [PRDs/Algebra1/linearEquations_Functions.md](../PRDs/Algebra1/linearEquations_Functions.md).
+This is the Algebra 1 lab for Unit 4: Linear Equations and Functions. It was built from [lesson-specifications/approved/algebra-1/linearEquations_Functions.md](../lesson-specifications/approved/algebra-1/linearEquations_Functions.md).
 
 - **Address:** `/learning-lab/frame-the-line/`, tracking id `frame-the-line`. It is a new lab, not an extension of Map the Line: slope-lab is the Unit 3 lab now, and the PRD wants a separate film identity.
 - **Reuse:** it uses Map the Line's coordinate grid and point plotter, and the shared Algebra 1 workbench, prediction steps, tutor panel and report.

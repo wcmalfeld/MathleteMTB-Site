@@ -1,6 +1,6 @@
 # Berm Lab (Mathlete MTB)
 
-Built from `PRDs/bermLab.md`: phases 1–5, plus the student-progress part of
+Built from `lesson-specifications/approved/learning-lab/bermLab.md`: phases 1–5, plus the student-progress part of
 phase 6. It sits at `learning-lab/berm-lab/`, in The Lab → **Engineering Lab**,
 where it takes over the "Berm Lab" placeholder (catalog id `berm-lab`, now
 available). On the Lab home page it's featured second, after Jump Lab. It's

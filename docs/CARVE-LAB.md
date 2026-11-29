@@ -1,6 +1,6 @@
 # Carve Lab (Mathlete Ski)
 
-From `PRDs/carveLab.md`. The first Mathlete Ski learning tool: the science of
+From `lesson-specifications/approved/learning-lab/carveLab.md`. The first Mathlete Ski learning tool: the science of
 carving a turn. Phases 1–4 of the PRD are built, plus the student-progress
 part of Phase 5.
 

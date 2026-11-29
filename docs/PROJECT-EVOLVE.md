@@ -1,6 +1,6 @@
 # Project Evolve: the MTB Innovation Lab
 
-This is the Algebra 1 lab for Exponents and Exponential Relationships, built from [PRDs/Algebra1/EVOLVE.md](../PRDs/Algebra1/EVOLVE.md).
+This is the Algebra 1 lab for Exponents and Exponential Relationships, built from [lesson-specifications/approved/algebra-1/EVOLVE.md](../lesson-specifications/approved/algebra-1/EVOLVE.md).
 
 - **Address:** `/learning-lab/project-evolve/`, tracking id `project-evolve` (the PRD's proposed route).
 - **Curriculum:**

@@ -1,6 +1,6 @@
 # The Dream Line Goes Pro
 
-The Algebra 1 lab for Unit 2: Solving Equations and Inequalities. It was built from [PRDs/Algebra1/solvingEquationsandInequalities.md](../PRDs/Algebra1/solvingEquationsandInequalities.md). It continues [The Dream Line Project](DREAM-LINE-PROJECT.md): the student's park is now engineered, costed and approved.
+The Algebra 1 lab for Unit 2: Solving Equations and Inequalities. It was built from [lesson-specifications/approved/algebra-1/solvingEquationsandInequalities.md](../lesson-specifications/approved/algebra-1/solvingEquationsandInequalities.md). It continues [The Dream Line Project](DREAM-LINE-PROJECT.md): the student's park is now engineered, costed and approved.
 
 - **Address:** `/learning-lab/dream-line-goes-pro/`. Its id is `dream-line-goes-pro` and its root classes are `.dgp .dlp`.
 - **Curriculum:** Courses → Algebra 1 → Unit 2. Its home topic is One-Step Equations, and it covers all 16 skills in the unit's five topics.
