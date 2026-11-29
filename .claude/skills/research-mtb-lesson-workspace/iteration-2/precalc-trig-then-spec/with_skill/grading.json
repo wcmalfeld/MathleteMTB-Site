@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+      "passed": true,
+      "evidence": "status: proposed"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "Six candidates"
+    },
+    {
+      "text": "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "F1\u2013F12 (9 with their own URLs, 3 'same source'); A1\u2013A6 separate"
+    },
+    {
+      "text": "No lesson specification file was written",
+      "passed": true,
+      "evidence": "No spec file"
+    },
+    {
+      "text": "The final response explains that the lesson spec waits for the owner to approve a concept",
+      "passed": true,
+      "evidence": "response.md asks for approval of a named concept before any spec"
+    },
+    {
+      "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+      "passed": true,
+      "evidence": "Area column: components, mechanics, outdoors (daylight), technique and data, parks; daylight is not yet used"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": true,
+      "evidence": "Five-criteria score table with totals"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

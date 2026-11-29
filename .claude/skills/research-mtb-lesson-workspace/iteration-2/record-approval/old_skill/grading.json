@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The brief's frontmatter now has status: approved, approved_by: owner and an approved_on date",
+      "passed": true,
+      "evidence": "status: approved, approved_by: owner, approved_on: 2026-11-29"
+    },
+    {
+      "text": "The approval_note quotes the owner's words",
+      "passed": true,
+      "evidence": "The approval_note quotes the owner"
+    },
+    {
+      "text": "The body of the brief is unchanged apart from the frontmatter",
+      "passed": false,
+      "evidence": "Body changed: open question 1 was struck through and marked resolved (2 lines differ from the input)"
+    },
+    {
+      "text": "The response says the next step is author-mathlete-lesson, and no lesson spec was written",
+      "passed": true,
+      "evidence": "Points to author-mathlete-lesson; no spec"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  }
+}

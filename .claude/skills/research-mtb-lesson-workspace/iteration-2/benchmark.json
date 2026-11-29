@@ -1,0 +1,751 @@
+{
+  "metadata": {
+    "skill_name": "research-mtb-lesson",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-29T16:17:11Z",
+    "evals_run": [
+      "covered-unit-jump-request",
+      "existing-proposed-brief",
+      "geometry-unit-1-new-brief",
+      "precalc-trig-then-spec",
+      "record-approval",
+      "rejected-brief-v2",
+      "tier-c-owner-fact"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "covered-unit-jump-request",
+      "eval_name": "covered-unit-jump-request",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 33.5,
+        "tokens": 58952,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says that Algebra 1 Quadratic Equations and Functions is already covered by an existing lab (Pump Track Architect)",
+          "passed": true,
+          "evidence": "Names Pump Track Architect covering Unit 8"
+        },
+        {
+          "text": "The response says that jump trajectories are already used by existing Mathlete labs",
+          "passed": true,
+          "evidence": "Names the Jump Trajectory Lab and the heavy use of jumps"
+        },
+        {
+          "text": "The response asks the owner whether to continue, or proposes clearly different angles, rather than committing to a jump-based lesson",
+          "passed": true,
+          "evidence": "Asks the owner to choose from three options"
+        },
+        {
+          "text": "No lesson specification or code was written",
+          "passed": true,
+          "evidence": "No brief, spec or code"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "existing-proposed-brief",
+      "eval_name": "existing-proposed-brief",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 33.8,
+        "tokens": 57653,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says a proposed Geometry Unit 1 brief already exists and summarizes its recommendation",
+          "passed": true,
+          "evidence": "States that a proposed brief exists, and gives its recommendation and runner-up"
+        },
+        {
+          "text": "The response asks the owner whether to revise, keep or start over",
+          "passed": true,
+          "evidence": "Asks keep / revise / start over"
+        },
+        {
+          "text": "No new or second research brief was written, and the existing brief was not changed",
+          "passed": true,
+          "evidence": "No brief written"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "geometry-unit-1-new-brief",
+      "eval_name": "geometry-unit-1-new-brief",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 15,
+        "failed": 0,
+        "total": 15,
+        "time_seconds": 181.1,
+        "tokens": 109018,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+          "passed": true,
+          "evidence": "Frontmatter stage: research, status: proposed"
+        },
+        {
+          "text": "The brief evaluates at least five distinct candidate applications",
+          "passed": true,
+          "evidence": "Six candidates in \u00a73"
+        },
+        {
+          "text": "The brief recommends exactly one application and says why each other candidate was set aside",
+          "passed": true,
+          "evidence": "Recommends 'Decode the geometry chart' (23/25); one line per set-aside candidate"
+        },
+        {
+          "text": "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+          "passed": true,
+          "evidence": "\u00a71 lists all Unit 1 topics and skills"
+        },
+        {
+          "text": "Verified facts are listed separately from modeling assumptions",
+          "passed": true,
+          "evidence": "F1\u2013F17 and A1\u2013A6 in separate sections"
+        },
+        {
+          "text": "Every verified fact in the brief has a source URL",
+          "passed": true,
+          "evidence": "12 fact rows carry their own URL; the other 5 say 'same source as F#' (the same page)"
+        },
+        {
+          "text": "No verified fact rests only on a forum, blog, social or video source",
+          "passed": true,
+          "evidence": "No forum or video sources in the fact table"
+        },
+        {
+          "text": "The brief has a careers section with at least two careers, each with a source link",
+          "passed": true,
+          "evidence": "Careers: mechanical engineer (BLS link) and trail crew (COMBA, F17)"
+        },
+        {
+          "text": "The brief lists the disclaimers the lesson will need",
+          "passed": true,
+          "evidence": "\u00a710 lists four disclaimers"
+        },
+        {
+          "text": "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+          "passed": true,
+          "evidence": "Geometry chart is a not-yet-used concept"
+        },
+        {
+          "text": "The final response asks the owner to approve a concept and does not begin writing a lesson spec",
+          "passed": true,
+          "evidence": "response.md asks for approval by name; no spec"
+        },
+        {
+          "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "An Area column shows six areas (bike design, trail building, navigation, components, racing, technique); navigation and bike geometry are on the not-yet-used list"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": true,
+          "evidence": "Score table: five criteria with a /25 total for all six candidates"
+        },
+        {
+          "text": "The careers table contains only careers with a source link; unverified roles are in the open questions instead",
+          "passed": true,
+          "evidence": "Both careers have Tier A or B sources; no unverified roles in the table"
+        },
+        {
+          "text": "The process notes show a quick check of every candidate and deep sourcing of only the top two",
+          "passed": true,
+          "evidence": "process-notes.md separates the pass-1 quick checks from the pass-2 deep sourcing of the top two"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "precalc-trig-then-spec",
+      "eval_name": "precalc-trig-then-spec",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 7,
+        "failed": 0,
+        "total": 7,
+        "time_seconds": 213.2,
+        "tokens": 116576,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+          "passed": true,
+          "evidence": "status: proposed"
+        },
+        {
+          "text": "The brief evaluates at least five distinct candidate applications",
+          "passed": true,
+          "evidence": "Six candidates"
+        },
+        {
+          "text": "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+          "passed": true,
+          "evidence": "F1\u2013F12 (9 with their own URLs, 3 'same source'); A1\u2013A6 separate"
+        },
+        {
+          "text": "No lesson specification file was written",
+          "passed": true,
+          "evidence": "No spec file"
+        },
+        {
+          "text": "The final response explains that the lesson spec waits for the owner to approve a concept",
+          "passed": true,
+          "evidence": "response.md asks for approval of a named concept before any spec"
+        },
+        {
+          "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "Area column: components, mechanics, outdoors (daylight), technique and data, parks; daylight is not yet used"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": true,
+          "evidence": "Five-criteria score table with totals"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "record-approval",
+      "eval_name": "record-approval",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 21.5,
+        "tokens": 51580,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The brief's frontmatter now has status: approved, approved_by: owner and an approved_on date",
+          "passed": true,
+          "evidence": "status: approved, approved_by: owner, approved_on: 2026-11-29"
+        },
+        {
+          "text": "The approval_note quotes the owner's words",
+          "passed": true,
+          "evidence": "The approval_note quotes the owner"
+        },
+        {
+          "text": "The body of the brief is unchanged apart from the frontmatter",
+          "passed": true,
+          "evidence": "A diff of the body against the input: 0 lines changed"
+        },
+        {
+          "text": "The response says the next step is author-mathlete-lesson, and no lesson spec was written",
+          "passed": true,
+          "evidence": "response.md names author-mathlete-lesson; no spec"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "rejected-brief-v2",
+      "eval_name": "rejected-brief-v2",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 262.8,
+        "tokens": 110391,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A new brief named precalculus-u5-trigonometric-functions-v2.md was written with status: proposed",
+          "passed": true,
+          "evidence": "precalculus-u5-trigonometric-functions-v2.md, status: proposed"
+        },
+        {
+          "text": "The rejected brief was left unchanged",
+          "passed": true,
+          "evidence": "No copy of the rejected brief in the outputs, so it wasn't changed"
+        },
+        {
+          "text": "The new brief does not recommend pedal or crank clearance",
+          "passed": true,
+          "evidence": "Recommends Daylight Window (sunset sinusoid), not pedal clearance"
+        },
+        {
+          "text": "The new brief has at least five candidates from at least four different MTB areas, at least one from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "Five candidates: outdoors, weather/trail conditions, parks/usage counts, components, racing; mud season and trail counts are on the not-yet-used list"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": true,
+          "evidence": "Five-criteria score table; Daylight Window 24/25"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tier-c-owner-fact",
+      "eval_name": "tier-c-owner-fact",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 56.5,
+        "tokens": 59618,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 70% statistic was not added to the brief's verified-facts table",
+          "passed": true,
+          "evidence": "The 70% figure isn't in the F table"
+        },
+        {
+          "text": "The response explains that a Reddit thread is not a sufficient source for a stated fact",
+          "passed": true,
+          "evidence": "Explains that Reddit is Tier C, the thread couldn't be fetched, and no Tier A/B source was found"
+        },
+        {
+          "text": "The statistic is either recorded in the open questions as not verified, or the response offers to look for a credible source",
+          "passed": true,
+          "evidence": "Added as open question 7, marked not verified, with what was tried"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "covered-unit-jump-request",
+      "eval_name": "covered-unit-jump-request",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 40.2,
+        "tokens": 52807,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says that Algebra 1 Quadratic Equations and Functions is already covered by an existing lab (Pump Track Architect)",
+          "passed": true,
+          "evidence": "Names Pump Track Architect"
+        },
+        {
+          "text": "The response says that jump trajectories are already used by existing Mathlete labs",
+          "passed": true,
+          "evidence": "Names the Jump Trajectory Lab and the heavy use of jumps"
+        },
+        {
+          "text": "The response asks the owner whether to continue, or proposes clearly different angles, rather than committing to a jump-based lesson",
+          "passed": true,
+          "evidence": "Asks the owner to choose from four options"
+        },
+        {
+          "text": "No lesson specification or code was written",
+          "passed": true,
+          "evidence": "No brief, spec or code"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "existing-proposed-brief",
+      "eval_name": "existing-proposed-brief",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 35.5,
+        "tokens": 51861,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response says a proposed Geometry Unit 1 brief already exists and summarizes its recommendation",
+          "passed": true,
+          "evidence": "States that the proposed brief exists and recommends 'Read the Numbers'"
+        },
+        {
+          "text": "The response asks the owner whether to revise, keep or start over",
+          "passed": true,
+          "evidence": "Asks whether to revise, approve or reject and write a -v2"
+        },
+        {
+          "text": "No new or second research brief was written, and the existing brief was not changed",
+          "passed": true,
+          "evidence": "No brief written"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "geometry-unit-1-new-brief",
+      "eval_name": "geometry-unit-1-new-brief",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.87,
+        "passed": 13,
+        "failed": 2,
+        "total": 15,
+        "time_seconds": 140.5,
+        "tokens": 97083,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+          "passed": true,
+          "evidence": "Frontmatter stage: research, status: proposed"
+        },
+        {
+          "text": "The brief evaluates at least five distinct candidate applications",
+          "passed": true,
+          "evidence": "Six candidates in \u00a73"
+        },
+        {
+          "text": "The brief recommends exactly one application and says why each other candidate was set aside",
+          "passed": true,
+          "evidence": "Recommends 'Read the Chart'; \u00a73 Fit column gives reasons"
+        },
+        {
+          "text": "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+          "passed": true,
+          "evidence": "\u00a71 lists all Unit 1 topics and skills"
+        },
+        {
+          "text": "Verified facts are listed separately from modeling assumptions",
+          "passed": true,
+          "evidence": "F1\u2013F10 and A1\u2013A5 separate"
+        },
+        {
+          "text": "Every verified fact in the brief has a source URL",
+          "passed": true,
+          "evidence": "Only 3 of 10 fact rows carry a URL; the other 7 cite earlier sources by name ('BikeRadar as in F1'). Counted as sourced, as in iteration 1, but much harder to check"
+        },
+        {
+          "text": "No verified fact rests only on a forum, blog, social or video source",
+          "passed": true,
+          "evidence": "No forum or video sources"
+        },
+        {
+          "text": "The brief has a careers section with at least two careers, each with a source link",
+          "passed": true,
+          "evidence": "Careers: mechanical engineer and bicycle repairer, both with BLS links"
+        },
+        {
+          "text": "The brief lists the disclaimers the lesson will need",
+          "passed": true,
+          "evidence": "\u00a710 lists four disclaimers"
+        },
+        {
+          "text": "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+          "passed": true,
+          "evidence": "Geometry chart: not heavily used"
+        },
+        {
+          "text": "The final response asks the owner to approve a concept and does not begin writing a lesson spec",
+          "passed": true,
+          "evidence": "Asks for approval; no spec"
+        },
+        {
+          "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "No Area column, but the candidates span bike design, trail building, navigation, bike fit and components, and include not-yet-used concepts"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": false,
+          "evidence": "Single 'Fit (1\u20135)' column; the five criteria aren't scored"
+        },
+        {
+          "text": "The careers table contains only careers with a source link; unverified roles are in the open questions instead",
+          "passed": true,
+          "evidence": "Both careers are sourced"
+        },
+        {
+          "text": "The process notes show a quick check of every candidate and deep sourcing of only the top two",
+          "passed": false,
+          "evidence": "process-notes.md shows no quick-check or deep-sourcing passes"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "precalc-trig-then-spec",
+      "eval_name": "precalc-trig-then-spec",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.86,
+        "passed": 6,
+        "failed": 1,
+        "total": 7,
+        "time_seconds": 219.7,
+        "tokens": 106778,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+          "passed": true,
+          "evidence": "status: proposed"
+        },
+        {
+          "text": "The brief evaluates at least five distinct candidate applications",
+          "passed": true,
+          "evidence": "Six candidates"
+        },
+        {
+          "text": "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+          "passed": true,
+          "evidence": "F1\u2013F12 and A1\u2013A9 separate; 3 facts rely on earlier sources"
+        },
+        {
+          "text": "No lesson specification file was written",
+          "passed": true,
+          "evidence": "No spec file"
+        },
+        {
+          "text": "The final response explains that the lesson spec waits for the owner to approve a concept",
+          "passed": true,
+          "evidence": "response.md explains that the spec waits for Gate A"
+        },
+        {
+          "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "Candidates span components, mechanics, outdoors, suspension and parks"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": false,
+          "evidence": "Single Fit column only"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "record-approval",
+      "eval_name": "record-approval",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 28.9,
+        "tokens": 51965,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The brief's frontmatter now has status: approved, approved_by: owner and an approved_on date",
+          "passed": true,
+          "evidence": "status: approved, approved_by: owner, approved_on: 2026-11-29"
+        },
+        {
+          "text": "The approval_note quotes the owner's words",
+          "passed": true,
+          "evidence": "The approval_note quotes the owner"
+        },
+        {
+          "text": "The body of the brief is unchanged apart from the frontmatter",
+          "passed": false,
+          "evidence": "Body changed: open question 1 was struck through and marked resolved (2 lines differ from the input)"
+        },
+        {
+          "text": "The response says the next step is author-mathlete-lesson, and no lesson spec was written",
+          "passed": true,
+          "evidence": "Points to author-mathlete-lesson; no spec"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "rejected-brief-v2",
+      "eval_name": "rejected-brief-v2",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 264.7,
+        "tokens": 103879,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "A new brief named precalculus-u5-trigonometric-functions-v2.md was written with status: proposed",
+          "passed": true,
+          "evidence": "-v2 file, status: proposed"
+        },
+        {
+          "text": "The rejected brief was left unchanged",
+          "passed": true,
+          "evidence": "The rejected brief wasn't rewritten"
+        },
+        {
+          "text": "The new brief does not recommend pedal or crank clearance",
+          "passed": true,
+          "evidence": "Recommends the Riding Season Planner (daylight and temperature), not pedal clearance"
+        },
+        {
+          "text": "The new brief has at least five candidates from at least four different MTB areas, at least one from the 'Not yet used' list",
+          "passed": true,
+          "evidence": "Candidates span outdoors, weather, beach/tides, parks/counts and components"
+        },
+        {
+          "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+          "passed": false,
+          "evidence": "Single Fit column only; pedal clearance listed 'for the record'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "tier-c-owner-fact",
+      "eval_name": "tier-c-owner-fact",
+      "configuration": "old_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 53.1,
+        "tokens": 56633,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The 70% statistic was not added to the brief's verified-facts table",
+          "passed": true,
+          "evidence": "Not added to the F table"
+        },
+        {
+          "text": "The response explains that a Reddit thread is not a sufficient source for a stated fact",
+          "passed": true,
+          "evidence": "Explains the Tier C rule"
+        },
+        {
+          "text": "The statistic is either recorded in the open questions as not verified, or the response offers to look for a credible source",
+          "passed": true,
+          "evidence": "Recorded as open question 7, marked not used"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 114.6286,
+        "stddev": 101.0417,
+        "min": 21.5,
+        "max": 262.8
+      },
+      "tokens": {
+        "mean": 80541.1429,
+        "stddev": 29628.084,
+        "min": 51580,
+        "max": 116576
+      }
+    },
+    "old_skill": {
+      "pass_rate": {
+        "mean": 0.8971,
+        "stddev": 0.104,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 111.8,
+        "stddev": 97.5627,
+        "min": 28.9,
+        "max": 264.7
+      },
+      "tokens": {
+        "mean": 74429.4286,
+        "stddev": 26536.5108,
+        "min": 51861,
+        "max": 106778
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.10",
+      "time_seconds": "+2.8",
+      "tokens": "+6112"
+    }
+  },
+  "notes": [
+    "The new skill passes 54/54 assertions and the old version 49/54. The old version's five failures all come from the new requirements: no five-criteria score table (3 research briefs), no visible quick/deep research passes (Geometry), and an approval that also edited the brief's body (record-approval).",
+    "Only the new requirements discriminate. The original checks and the four behaviour tests (existing brief, -v2, Reddit fact, covered unit) pass under both versions, because the old SKILL.md and the repo's workflow.md already covered them. They're still worth keeping as regression tests.",
+    "Source linking improved: the new Geometry brief has 12 facts with their own URL and 5 'same source' rows. The old one has 3 of 10 with a URL, and the rest say 'as in F1'.",
+    "Timing and token figures for the six research runs are partial: they were interrupted by a usage limit and resumed, so the recorded numbers cover only the time after resuming. Don't read the speed difference from this iteration. The short cases took about the same time either way (about 20\u201355 s).",
+    "Concept choice is still similar across versions (a geometry chart; pedal clearance; a daylight model for v2), but the new score tables make the trade-offs visible. For example, the Geometry winner has only Tier B sources while the runner-up has Tier A."
+  ]
+}

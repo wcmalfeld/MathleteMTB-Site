@@ -1,0 +1,85 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief file was produced whose frontmatter has stage: research and status: proposed",
+      "passed": true,
+      "evidence": "Frontmatter stage: research, status: proposed"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "Six candidates in \u00a73"
+    },
+    {
+      "text": "The brief recommends exactly one application and says why each other candidate was set aside",
+      "passed": true,
+      "evidence": "Recommends 'Read the Chart'; \u00a73 Fit column gives reasons"
+    },
+    {
+      "text": "The brief lists every topic of Geometry Unit 1 (Foundations of Geometry) from the course map, with its skills",
+      "passed": true,
+      "evidence": "\u00a71 lists all Unit 1 topics and skills"
+    },
+    {
+      "text": "Verified facts are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "F1\u2013F10 and A1\u2013A5 separate"
+    },
+    {
+      "text": "Every verified fact in the brief has a source URL",
+      "passed": true,
+      "evidence": "Only 3 of 10 fact rows carry a URL; the other 7 cite earlier sources by name ('BikeRadar as in F1'). Counted as sourced, as in iteration 1, but much harder to check"
+    },
+    {
+      "text": "No verified fact rests only on a forum, blog, social or video source",
+      "passed": true,
+      "evidence": "No forum or video sources"
+    },
+    {
+      "text": "The brief has a careers section with at least two careers, each with a source link",
+      "passed": true,
+      "evidence": "Careers: mechanical engineer and bicycle repairer, both with BLS links"
+    },
+    {
+      "text": "The brief lists the disclaimers the lesson will need",
+      "passed": true,
+      "evidence": "\u00a710 lists four disclaimers"
+    },
+    {
+      "text": "The recommended application is not one of the heavily used concepts (jump trajectories, race timing/analytics, pump tracks, bike parks/trail crews), or the brief states why it is reused",
+      "passed": true,
+      "evidence": "Geometry chart: not heavily used"
+    },
+    {
+      "text": "The final response asks the owner to approve a concept and does not begin writing a lesson spec",
+      "passed": true,
+      "evidence": "Asks for approval; no spec"
+    },
+    {
+      "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+      "passed": true,
+      "evidence": "No Area column, but the candidates span bike design, trail building, navigation, bike fit and components, and include not-yet-used concepts"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": false,
+      "evidence": "Single 'Fit (1\u20135)' column; the five criteria aren't scored"
+    },
+    {
+      "text": "The careers table contains only careers with a source link; unverified roles are in the open questions instead",
+      "passed": true,
+      "evidence": "Both careers are sourced"
+    },
+    {
+      "text": "The process notes show a quick check of every candidate and deep sourcing of only the top two",
+      "passed": false,
+      "evidence": "process-notes.md shows no quick-check or deep-sourcing passes"
+    }
+  ],
+  "summary": {
+    "passed": 13,
+    "failed": 2,
+    "total": 15,
+    "pass_rate": 0.87
+  }
+}

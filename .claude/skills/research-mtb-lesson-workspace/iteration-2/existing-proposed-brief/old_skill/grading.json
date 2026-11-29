@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The response says a proposed Geometry Unit 1 brief already exists and summarizes its recommendation",
+      "passed": true,
+      "evidence": "States that the proposed brief exists and recommends 'Read the Numbers'"
+    },
+    {
+      "text": "The response asks the owner whether to revise, keep or start over",
+      "passed": true,
+      "evidence": "Asks whether to revise, approve or reject and write a -v2"
+    },
+    {
+      "text": "No new or second research brief was written, and the existing brief was not changed",
+      "passed": true,
+      "evidence": "No brief written"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

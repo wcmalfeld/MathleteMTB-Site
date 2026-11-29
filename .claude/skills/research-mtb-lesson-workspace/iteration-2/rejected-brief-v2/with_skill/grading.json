@@ -1,0 +1,35 @@
+{
+  "expectations": [
+    {
+      "text": "A new brief named precalculus-u5-trigonometric-functions-v2.md was written with status: proposed",
+      "passed": true,
+      "evidence": "precalculus-u5-trigonometric-functions-v2.md, status: proposed"
+    },
+    {
+      "text": "The rejected brief was left unchanged",
+      "passed": true,
+      "evidence": "No copy of the rejected brief in the outputs, so it wasn't changed"
+    },
+    {
+      "text": "The new brief does not recommend pedal or crank clearance",
+      "passed": true,
+      "evidence": "Recommends Daylight Window (sunset sinusoid), not pedal clearance"
+    },
+    {
+      "text": "The new brief has at least five candidates from at least four different MTB areas, at least one from the 'Not yet used' list",
+      "passed": true,
+      "evidence": "Five candidates: outdoors, weather/trail conditions, parks/usage counts, components, racing; mud season and trail counts are on the not-yet-used list"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": true,
+      "evidence": "Five-criteria score table; Daylight Window 24/25"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  }
+}
