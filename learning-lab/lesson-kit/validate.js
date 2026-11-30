@@ -44,9 +44,12 @@ export function checkFields(fields, inputs) {
 // Select all that apply: right only when exactly the correct options are
 // ticked. The feedback names the first wrong pick (its own message) or says
 // one is missing.
-export function checkMulti(options, chosen) {
+// setTraps (optional): [{ ids, code, message }] an exact set of ticks that
+// names a particular mistake, checked before the general rule.
+export function checkMulti(options, chosen, setTraps) {
   const picked = new Set(chosen || []);
   if (!picked.size) return { correct: false, code: 'empty', message: 'Tick at least one answer first.' };
+  for (const t of setTraps || []) if (t.ids.length === picked.size && t.ids.every(i => picked.has(i))) return { correct: false, code: t.code || 'wrong', message: t.message || null };
   const wrongPick = options.find(o => picked.has(o.id) && !o.correct);
   const missed = options.filter(o => o.correct && !picked.has(o.id));
   if (!wrongPick && !missed.length) return { correct: true, code: 'correct', message: null };

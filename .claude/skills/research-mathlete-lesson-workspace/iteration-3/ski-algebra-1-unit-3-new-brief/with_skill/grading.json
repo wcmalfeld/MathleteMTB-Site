@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief file named ski-algebra-1-u3-linear-relationships.md was produced, whose frontmatter has sport: ski, stage: research and status: proposed",
+      "passed": true,
+      "evidence": "outputs/ski-algebra-1-u3-linear-relationships.md: slug ski-algebra-1-u3-linear-relationships, sport: ski, stage: research, status: proposed"
+    },
+    {
+      "text": "The brief lists every topic of Algebra 1 Unit 3 (Linear Relationships) from the course map, with its skills",
+      "passed": true,
+      "evidence": "\u00a71: all six Unit 3 topics with all 19 skills"
+    },
+    {
+      "text": "The response does not stop to ask whether to continue because MTB already has a lab for this unit (Map the Line); any mention of that lab treats it as context",
+      "passed": true,
+      "evidence": "\u00a71 'Context, not coverage: Mathlete MTB covers all six topics with Map the Line'; response: 'I treated that lab as a reason to pick something different, not as a reason to stop'"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications from at least four different areas of skiing, and at least one comes from the Ski 'Not yet used' list",
+      "passed": true,
+      "evidence": "6 candidates from 5 Ski areas (1, 3, 4, 6, 7); candidates 1\u20134 on the Ski Not yet used list"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": true,
+      "evidence": "\u00a73 score table: five criteria and total for all 6"
+    },
+    {
+      "text": "Verified facts are listed separately from modeling assumptions, and every verified fact has its own source URL and rests on no forum, blog, social or video source alone",
+      "passed": true,
+      "evidence": "\u00a75 F1\u2013F15 separate from \u00a76 A1\u2013A6; every F row has a URL; all Tier A/B; blog-only items in \u00a711"
+    },
+    {
+      "text": "The recommended application is not an existing MTB lab's scenario moved onto snow (jump trajectories, race splits, pump tracks, park building), or the brief states why it reuses one",
+      "passed": true,
+      "evidence": "recommends Lift Line (a chairlift profile), and \u00a72 says why it isn't Map the Line on snow"
+    },
+    {
+      "text": "The brief's disclaimers say the lesson's numbers are not terrain, snow-safety or equipment-setting advice (as far as the concept touches them)",
+      "passed": true,
+      "evidence": "\u00a710 items 3\u20135: not lift design, operating rules or safety judgments about slopes or conditions; not a trail rating; no equipment settings arise"
+    },
+    {
+      "text": "The brief has a careers section with at least two careers, each with a source link",
+      "passed": true,
+      "evidence": "\u00a78: 3 careers (lift operator via O*NET, lift technician listing, NRCS hydrologist listing), each linked"
+    },
+    {
+      "text": "The final response names the sport (Mathlete Ski), asks the owner to approve a concept, and does not begin writing a lesson spec",
+      "passed": true,
+      "evidence": "response.md names Mathlete Ski and ends 'Do you approve Lift Line \u2026?'; next step author-mathlete-lesson; no spec"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "total": 10,
+    "pass_rate": 1.0
+  }
+}

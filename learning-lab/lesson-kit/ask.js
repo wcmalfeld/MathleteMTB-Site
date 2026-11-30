@@ -12,6 +12,8 @@
 //         'interval' (interval notation or an inequality, interval.js),
 //         'monomial' (one simplified term, powers.js: answer, vars, positive, traps), 'sci' (scientific notation, scinot.js: answer, form, traps),
 //         'factored' (a polynomial in factored form, factor.js: answer, vars, traps)
+//         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
+//   q.setTraps (multi): [{ ids: [...], code, message }] an exact set of ticks that names a mistake
 //   q.inline: choices laid out in a row (tokens of an expression, lines of working)
 //   o.revealAnytime: the solution can be shown before two tries (a tutor's choice)
 
@@ -24,6 +26,7 @@ import { checkInterval } from './interval.js';
 import { checkMonomial } from './powers.js';
 import { checkFactored } from './factor.js';
 import { checkSci, parseSci, sciText, plainText } from './scinot.js';
+import { checkPoints, pointsGrid, pointsText } from './points.js';
 
 const digitsFor = tol => (tol >= 1 ? 0 : tol >= 0.1 ? 1 : 2);
 
@@ -56,6 +59,12 @@ export function ask(q, o) {
     read = () => [...fs.querySelectorAll('input:checked')].map(i => i.value);
     lock = () => fs.querySelectorAll('input').forEach(i => { i.disabled = true; });
     answerText = v => q.options.filter(x => v.includes(x.id)).map(x => x.text).join('; ');
+  } else if (q.type === 'points') {
+    const G = pointsGrid(q, {});
+    area.appendChild(G.node);
+    read = () => G.get();
+    lock = () => G.lock();
+    answerText = v => pointsText(v);
   } else if (q.type === 'expression' || q.type === 'equation' || q.type === 'inequality' || q.type === 'line' || q.type === 'interval' || q.type === 'monomial' || q.type === 'sci' || q.type === 'factored') {
     const rel = q.type !== 'expression' && q.type !== 'interval' && q.type !== 'monomial' && q.type !== 'sci' && q.type !== 'factored';
     const iid = uid('x'), pid = uid('xp');
@@ -127,6 +136,7 @@ export function ask(q, o) {
   function correctText() {
     if (q.type === 'choice') return (q.options.find(x => x.correct) || {}).text || '';
     if (q.type === 'multi') return q.options.filter(x => x.correct).map(x => x.text).join('; ');
+    if (q.type === 'points') return pointsText(q.answer);
     if (q.type === 'expression') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'monomial' || q.type === 'factored') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'sci') { const v = parseSci(String(q.answer)); return v ? (q.form === 'standard' ? plainText(v.value) : sciText(v.value)) : String(q.answer); }
@@ -143,7 +153,8 @@ export function ask(q, o) {
   }
   function grade(ans) {
     if (q.type === 'choice') return checkChoice(q.options, ans);
-    if (q.type === 'multi') return checkMulti(q.options, ans);
+    if (q.type === 'multi') return checkMulti(q.options, ans, q.setTraps);
+    if (q.type === 'points') return checkPoints(q, ans);
     if (q.type === 'expression') return checkExpression(q, ans);
     if (q.type === 'equation') return checkEquation(q, ans);
     if (q.type === 'inequality') return checkInequality(q, ans);

@@ -13,6 +13,7 @@
 //
 // LAB = {
 //   id, title, eventPrefix, rootClass, noun,            // noun: 'workshop', 'lab' (used in words)
+//   brand?,                                             // the logo's second word: 'MTB' (default), 'Ski', …
 //   questions, kinds: { id: [ideas] }, ideas: { idea: label }, reportIdeas: [...], misconceptions: { code: label },
 //   open: { kicker, lines: [..], accent, lede, body, enter, back, meta, art: () => element },
 //   board: { title, hook, refsNote, refs: [[title, url]] },
@@ -146,7 +147,7 @@ export function mountMissions(target, L, opts = {}) {
   const root = el('div', { class: 'lsn ' + (L.rootClass || '') },
     el('a', { class: 'ls-skip', href: '#ms-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the ' + NOUN),
     el('header', { class: 'ls-top' }, el('div', { class: 'ls-wrap ls-top-row' },
-      el('div', { class: 'ls-top-left' }, el('p', { class: 'ls-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), 'MTB'), link(opts.courseLink, 'ls-back', true)),
+      el('div', { class: 'ls-top-left' }, el('p', { class: 'ls-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), L.brand || 'MTB'), link(opts.courseLink, 'ls-back', true)),
       el('a', { class: 'ls-titlebar ms-titlebar', href: '#board' }, L.title),
       el('div', { class: 'ls-top-right' }, meter, link(opts.backLink ? { ...opts.backLink, label: 'Exit' } : null, 'ls-back ms-exit')))),
     el('div', { class: 'ls-wrap' }, opts.breadcrumb ? el('nav', { class: 'ms-crumbs', 'aria-label': 'Breadcrumb' }, el('ol', null, opts.breadcrumb.map((c, i, a) => el('li', null,

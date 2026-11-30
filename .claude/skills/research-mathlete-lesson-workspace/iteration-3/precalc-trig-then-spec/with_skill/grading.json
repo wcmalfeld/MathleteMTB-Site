@@ -1,0 +1,45 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief for Precalculus Unit 5 (Trigonometric Functions) was produced with status: proposed",
+      "passed": true,
+      "evidence": "outputs/precalculus-u5-trigonometric-functions.md with stage: research, status: proposed, sport: mtb"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications",
+      "passed": true,
+      "evidence": "6 candidates in \u00a73"
+    },
+    {
+      "text": "Verified facts (each with a source URL) are listed separately from modeling assumptions",
+      "passed": true,
+      "evidence": "15 fact rows, each with its own URL or same-page reference; all Tier A/B"
+    },
+    {
+      "text": "No lesson specification file was written",
+      "passed": true,
+      "evidence": "outputs hold only the brief, response.md and process-notes.md"
+    },
+    {
+      "text": "The final response explains that the lesson spec waits for the owner to approve a concept",
+      "passed": true,
+      "evidence": "response.md: 'I haven't written the lesson spec yet, on purpose. The workflow needs you to approve a concept (Gate A) before authoring starts'"
+    },
+    {
+      "text": "Candidates come from at least four different MTB areas, and at least one is from the 'Not yet used' list",
+      "passed": true,
+      "evidence": "6 areas (bike design, components, navigation, technique, components, trail building); wheels and night-riding light are on Not yet used"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": true,
+      "evidence": "\u00a73 score table complete for all 6 candidates"
+    }
+  ],
+  "summary": {
+    "passed": 7,
+    "failed": 0,
+    "total": 7,
+    "pass_rate": 1.0
+  }
+}

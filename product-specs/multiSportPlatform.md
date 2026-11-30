@@ -248,6 +248,14 @@ Five steps, each small enough to check on its own. Steps 1–3 change no student
 
 ## Step 4: Sport-aware lesson workflow (D9)
 
+**Status: built 2026-11-29.**
+- **Skill:** the research skill is renamed `research-mathlete-lesson`. It works out the sport first (MTB when the request names none) and stops if that sport doesn't offer the course.
+- **Research folders:** `curriculum/ski-research/` holds skiing's areas, source examples, limits and used concepts. The shared rules are in `curriculum/source-guidelines.md`.
+- **Workflow:** `workflow.md` gives Ski slugs a sport prefix; MTB slugs are unchanged. The author, implement and review skills are sport-aware.
+- **Course map:** Algebra 1 shows "MTB 42 of 42 · Ski 0 of 42".
+- **Evals (iteration 3):** the new skill passes 9/9 cases (59/59 assertions), so all 7 MTB cases pass as they did in iteration 2. On the new Ski Algebra 1 Unit 3 case, the pre-change skill stopped because MTB already covers the unit (0/10); the new skill wrote a full Ski brief (10/10). Both versions pass the Ski-doesn't-offer-Geometry case.
+- **Checks:** `check-site` passes 455/455.
+
 - Knowledge base:
   - `curriculum/ski-research/` (README with Ski areas, `used-concepts.md`, source notes)
   - per-sport coverage in `build-knowledge-base.mjs`

@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The 70% statistic was not added to the brief's verified-facts table",
+      "passed": true,
+      "evidence": "diff vs input: only \u00a711 item 7 added; fact table unchanged"
+    },
+    {
+      "text": "The response explains that a Reddit thread is not a sufficient source for a stated fact",
+      "passed": true,
+      "evidence": "response.md explains Reddit is a Tier C (forum) source and can't support a stated fact"
+    },
+    {
+      "text": "The statistic is either recorded in the open questions as not verified, or the response offers to look for a credible source",
+      "passed": true,
+      "evidence": "\u00a711 item 7: 'Owner lead, not verified' with what was tried; asks for a Tier A/B source"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

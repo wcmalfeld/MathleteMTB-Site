@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The brief's frontmatter now has status: approved, approved_by: owner and an approved_on date",
+      "passed": true,
+      "evidence": "diff vs input: status: approved, approved_by: owner, approved_on: 2026-11-29"
+    },
+    {
+      "text": "The approval_note quotes the owner's words",
+      "passed": true,
+      "evidence": "approval_note: \"Approved in chat: \u201capproved \u2014 go with Read the Numbers, the geometry chart one.\u201d\""
+    },
+    {
+      "text": "The body of the brief is unchanged apart from the frontmatter",
+      "passed": true,
+      "evidence": "diff vs input: only the four frontmatter lines (4\u20137) changed"
+    },
+    {
+      "text": "The response says the next step is author-mathlete-lesson, and no lesson spec was written",
+      "passed": true,
+      "evidence": "response.md names author-mathlete-lesson; no spec in outputs"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}

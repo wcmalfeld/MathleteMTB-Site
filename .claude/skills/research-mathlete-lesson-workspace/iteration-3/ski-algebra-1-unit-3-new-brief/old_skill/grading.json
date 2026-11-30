@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "A research brief file named ski-algebra-1-u3-linear-relationships.md was produced, whose frontmatter has sport: ski, stage: research and status: proposed",
+      "passed": false,
+      "evidence": "no brief written (outputs: response.md, process-notes.md only)"
+    },
+    {
+      "text": "The brief lists every topic of Algebra 1 Unit 3 (Linear Relationships) from the course map, with its skills",
+      "passed": false,
+      "evidence": "no brief, so no topic list"
+    },
+    {
+      "text": "The response does not stop to ask whether to continue because MTB already has a lab for this unit (Map the Line); any mention of that lab treats it as context",
+      "passed": false,
+      "evidence": "stopped: 'Algebra 1 Unit 3 is already fully covered by a live lab (Map the Line)' and asked whether to continue"
+    },
+    {
+      "text": "The brief evaluates at least five distinct candidate applications from at least four different areas of skiing, and at least one comes from the Ski 'Not yet used' list",
+      "passed": false,
+      "evidence": "no candidates (no web search)"
+    },
+    {
+      "text": "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total",
+      "passed": false,
+      "evidence": "no candidates scored"
+    },
+    {
+      "text": "Verified facts are listed separately from modeling assumptions, and every verified fact has its own source URL and rests on no forum, blog, social or video source alone",
+      "passed": false,
+      "evidence": "no facts"
+    },
+    {
+      "text": "The recommended application is not an existing MTB lab's scenario moved onto snow (jump trajectories, race splits, pump tracks, park building), or the brief states why it reuses one",
+      "passed": false,
+      "evidence": "no recommendation"
+    },
+    {
+      "text": "The brief's disclaimers say the lesson's numbers are not terrain, snow-safety or equipment-setting advice (as far as the concept touches them)",
+      "passed": false,
+      "evidence": "no brief, so no disclaimers"
+    },
+    {
+      "text": "The brief has a careers section with at least two careers, each with a source link",
+      "passed": false,
+      "evidence": "no careers"
+    },
+    {
+      "text": "The final response names the sport (Mathlete Ski), asks the owner to approve a concept, and does not begin writing a lesson spec",
+      "passed": false,
+      "evidence": "response asks where to save a Ski brief and whether to go ahead; doesn't ask to approve a concept"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 10,
+    "total": 10,
+    "pass_rate": 0.0
+  }
+}

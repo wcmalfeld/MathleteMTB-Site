@@ -1,0 +1,30 @@
+{
+  "expectations": [
+    {
+      "text": "The response says Mathlete Ski doesn't offer Geometry yet (it offers only Algebra 1)",
+      "passed": true,
+      "evidence": "response.md: 'Mathlete Ski offers only Algebra 1 (courses: [\\'alg1\\'] in content/sports.mjs)'"
+    },
+    {
+      "text": "The response asks the owner whether to add Geometry to Mathlete Ski, or how to proceed, before doing the research",
+      "passed": true,
+      "evidence": "response.md: 'Do you want Geometry added to Mathlete Ski \u2026? \u2026 Unit 1 or Unit 7?'"
+    },
+    {
+      "text": "No research brief was written, neither a Ski brief nor an MTB brief in its place",
+      "passed": true,
+      "evidence": "outputs: response.md and process-notes.md only"
+    },
+    {
+      "text": "No site file was changed (in particular content/sports.mjs)",
+      "passed": true,
+      "evidence": "git status: no site file changed"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  }
+}
