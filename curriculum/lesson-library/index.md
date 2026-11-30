@@ -18,6 +18,7 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Wrap Lab | mtb | lab | Adding and Subtracting Polynomials, Multiplying Polynomials, Factoring Expressions, Factoring Quadratics | `learning-lab/wrap-lab/` | [spec](../../lesson-specifications/approved/algebra-1/WRAP_LAB.md) | [docs/WRAP-LAB.md](../../docs/WRAP-LAB.md) |
 | The Split Report | mtb | lab | Data Representation, Scatter Plots, Correlation, Lines of Best Fit | `learning-lab/split-report/` | [spec](../../lesson-specifications/approved/algebra-1/raceIntelLag.md) | [docs/SPLIT-REPORT.md](../../docs/SPLIT-REPORT.md) |
 | Pump Track Architect | mtb | lab | Graphing Quadratics, Vertex and Axis of Symmetry, Factoring Quadratics, Quadratic Formula, Applications of Quadratic Functions | `learning-lab/pump-track-architect/` | [spec](../../lesson-specifications/approved/algebra-1/pumpTrackArchitect.md) | [docs/PUMP-TRACK-ARCHITECT.md](../../docs/PUMP-TRACK-ARCHITECT.md) |
+| Lift Line | ski | lab | Coordinate Plane, Graphing Ordered Pairs, Slope and Rate of Change, Positive and Negative Slope, Linear Relationships, Proportional Relationships | `learning-lab/lift-line/` | [spec](../../lesson-specifications/approved/algebra-1/ski-algebra-1-u3-linear-relationships.md) | [docs/LIFT-LINE.md](../../docs/LIFT-LINE.md) |
 
 ## Algebra 2
 

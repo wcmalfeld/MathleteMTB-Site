@@ -137,3 +137,8 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [Common Core: Interpreting Functions, key features and forms of quadratics (HSF-IF.B.4, C.7a, C.8a)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [Common Core: Reasoning with Equations, solving quadratics (HSA-REI.B.4)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [OpenStax Elementary Algebra 2e: Solve quadratic equations using the quadratic formula](https://openstax.org/books/elementary-algebra-2e/pages/10-3-solve-quadratic-equations-using-the-quadratic-formula)
+
+## Lift Line
+
+- [OpenStax Elementary Algebra 2e: Understand Slope of a Line](https://openstax.org/books/elementary-algebra-2e/pages/4-4-understand-slope-of-a-line)
+- [Common Core State Standards: Grade 6 Number System, Grade 7 Ratios, Grade 8 Expressions and Functions, High School Functions](https://www.thecorestandards.org/Math/Content/8/EE/)

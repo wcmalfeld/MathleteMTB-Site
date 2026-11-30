@@ -170,7 +170,7 @@ export function surveyPractice(n) {
     sheet: W,
     'twx-plot': points(W.towers, grid, { ideas: ['table-to-graph', 'plot-points'], level: 'intermediate', prompt: `Plot the four towers: ${W.towers.map((p, i) => `T${i + 1} ${pair(p)}`).join(', ')}.`, traps: [{ points: W.towers.map(p => [p[1], p[0]]), code: 'coord-swap', message: 'Each row is (across, elevation).' }],
       hints: H('One row is one point: across first.', `Each tower is ${W.dx} m further across.`, `And ${W.climb} m higher.`), solution: 'Plot each (x, E) pair: ' + W.towers.map(pair).join(', ') + '.' }),
-    'twx-next': num(W.next[1], { ideas: ['describe-patterns'], level: 'beginner', unit: 'm', prompt: `Predict the fifth tower, ${W.next[0]} m across. What’s its elevation?`, traps: [trap(W.next[1] + W.climb, 'count-off', 'That’s two steps on. The fifth tower is one step after T4.'), trap(W.towers[3][1] + W.dx, 'pattern-swap', `${W.dx} m is the step across; the step up is ${W.climb} m.`)],
+    'twx-next': num(W.next[1], { ideas: ['describe-patterns'], level: 'beginner', unit: 'm', prompt: `Predict the fifth tower, ${W.next[0]} m across. What’s its elevation?`, traps: [trap(W.next[1] + W.climb, 'count-off', 'That’s two steps on. The fifth tower is one step after T4.'), ...(Math.abs(W.dx - 2 * W.climb) > Math.max(0.01, (W.next[1] + W.climb) * 0.015) ? [trap(W.towers[3][1] + W.dx, 'pattern-swap', `${W.dx} m is the step across; the step up is ${W.climb} m.`)] : [])],
       hints: H(`Each tower is ${W.dx} m further across.`, `And ${W.climb} m higher.`, `${thousands(W.towers[3][1])} + ${W.climb}.`), solution: `${thousands(W.towers[3][1])} + ${W.climb} = ${thousands(W.next[1])} m.` })
   };
 }
@@ -248,8 +248,6 @@ const L4 = {
   'kc-sg-3': num(slopeBetween([100, 2600], [400, 2500]), { ideas: ['direction'], level: 'intermediate', tolerance: 0.001, label: 'Slope', prompt: 'Find the slope from (100, 2600) to (400, 2500).', traps: [trap(slopeBetween([100, 2600], [400, 2500]).neg(), 'sign-dropped', 'It goes down.')],
     hints: H('Rise −100.', 'Run 300.', 'Simplify.'), solution: `−100/300 = ${frac(slopeBetween([100, 2600], [400, 2500]))}.` })
 };
-// The sorting trap lives on the question itself (ask.js reads q.setTraps).
-L4['sg-sort'] = { ...L4['sg-sort'] }; L4['sg-sort'].setTraps = L4['sg-sort'].setTraps; delete L4.setTraps;
 export const SEGMENT_IDS = ['sgx-1', 'sgx-2', 'sgx-3', 'sgx-4', 'sgx-m'];
 export function segmentPractice(n) {
   const W = segmentSheet(n), kinds = ['positive', 'negative', 'zero', 'undefined'];
@@ -283,7 +281,7 @@ const L5 = {
     hints: H('Where does the chair start?', '2,400 m, climbing 2 m/s.', 'E = start + rate × t.'), solution: 'E = 2400 + 2t.' }),
   'ln-match': choice('Which graph matches “starts at 2,400 m and climbs 2 m each second”?', 'a line through (0, 2400) with slope 2', [['a line through (0, 0) with slope 2', 'start-forgotten', 'It starts at 2,400 m, not 0.'], ['a line through (0, 2400) with slope 5.2', 'wrong-quantity', '5.2 is the cable speed, not the climb rate.']],
     { ideas: ['compare-representations'], level: 'intermediate', hints: H('The start is where the graph meets the vertical axis.', 'The rate is the slope.', '(0, 2400), slope 2.'), solution: 'Start → intercept; rate → slope.' }),
-  'ln-real': num(jdiff, { ideas: ['constant-rate', 'linear-from-table'], level: 'advanced', tolerance: 0.2, unit: 's', prompt: `${jordan.name} (F1, F7): ${thousands(jordan.incl)} m of cable at ${D(jordan.v, 1)}.0 m/s; Sunday River says the ride takes 4.5 minutes. How many seconds longer is the real ride than the constant-speed model, to the nearest tenth?`.replace('6.0.0', '6.0'),
+  'ln-real': num(jdiff, { ideas: ['constant-rate', 'linear-from-table'], level: 'advanced', tolerance: 0.2, unit: 's', prompt: `${jordan.name} (F1, F7): ${thousands(jordan.incl)} m of cable at ${jordan.v.toFixed(1)} m/s; Sunday River says the ride takes 4.5 minutes. How many seconds longer is the real ride than the constant-speed model, to the nearest tenth?`,
     traps: [trap(4.5 - dp(jt.div(60), 1), 'units-mixed', 'Convert 4.5 minutes to seconds first.'), trap(dp(jt, 1), 'wrong-quantity', 'That’s the model’s time. Subtract it from 270.')],
     hints: H(`Model: ${thousands(jordan.incl)} ÷ 6.0.`, `≈ ${D(jt, 1)} s.`, '4.5 min = 270 s.'), solution: `270 − ${D(jt, 2)} ≈ ${D(jdiff, 1)} s, the time chairs spend slowed down in the terminals (A3).` }),
   'kc-ln-1': num(tableRate([[0, 2400], [30, 2460]]), { ideas: ['constant-rate'], level: 'beginner', unit: 'm/s', prompt: 'From (0, 2400) to (30, 2460), what’s the rate of change?', traps: [trap(30, 'rate-inverted', 'Divide the change in E by the change in t.')],

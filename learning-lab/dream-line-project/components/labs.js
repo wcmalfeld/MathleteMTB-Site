@@ -34,7 +34,7 @@ export function workbench(ctx, key) {
     put(body, mode === 'simple'
       ? [el('p', { class: 'dl-wb-concept' }, X.concept), el('p', null, X.plain), el('p', { class: 'dl-wb-formula' }, X.formula),
         el('dl', { class: 'dl-wb-vars' }, X.vars.map(([a, b]) => el('div', null, el('dt', null, a), el('dd', null, b)))),
-        el('p', null, el('b', null, 'Example: '), X.example), el('p', { class: 'ls-small' }, el('b', null, 'In your park: '), X.park)]
+        el('p', null, el('b', null, 'Example: '), X.example), el('p', { class: 'ls-small' }, el('b', null, (W.contextLabel || 'In your park') + ': '), X.park)]
       : [el('p', { class: 'dl-wb-formula' }, X.full), el('p', { class: 'dl-wb-sub' }, X.sub), el('ol', { class: 'ms-steps' }, X.steps.map(s => el('li', null, s))),
         X.props.length ? el('ul', { class: 'dl-wb-props' }, X.props.map(s => el('li', null, s))) : null,
         el('p', { class: 'dl-wb-err-h' }, 'Common errors'), el('ul', { class: 'dl-wb-errs' }, X.errors.map(s => el('li', null, s)))]);

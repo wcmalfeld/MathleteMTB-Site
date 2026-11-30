@@ -1,0 +1,114 @@
+/* ============================================================
+   Lift Line (Mathlete Ski, Algebra 1, Linear Relationships): a lift
+   planner's office. Dark Mathlete Lab ground with the Ski ice-blue
+   accent (as Carve Lab and body.lab--ski); the map and the art are
+   bright groomed snow. Loaded after the lesson kit, its mission-shell
+   styles, the Dream Line styles (workbench, badges, tutor panel) and
+   Map the Line's (tables). Everything is scoped under .lift.
+   The cable is solid ice blue; the ground under the towers is dashed
+   brown; the chair is gold; a fictional real-ride table is dashed.
+   Kinds of slope are words and arrows (↗ ↘ → ↑), never colour alone.
+   ============================================================ */
+.lift {
+  --bg: #0F1519; --panel: #141C21; --card: #19232A; --deep: #0A0F12;
+  --ink: #EAF0F2; --soft: #A3B3BA; --text: #CFD9DD;
+  --rule: rgba(234, 240, 242, 0.14); --rule-soft: rgba(234, 240, 242, 0.07); --tint: rgba(234, 240, 242, 0.05);
+  --ice: #8EC5E0; --ice-deep: #5FA8CC; --gold: #E8BC4E; --snowy: #EEF3F6; --rock: #6E7F8A; --earth: #A57C55;
+  background: var(--bg);
+}
+.lift .ls-logo span { color: var(--ice); }
+
+/* ---------- shared bits ---------- */
+.lift .lift-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.lift .lift-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(142, 197, 224, 0.3); border-radius: 8px; min-width: 0; }
+.lift .lift-tile p { margin: 0; overflow-wrap: anywhere; }
+.lift .lift-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); }
+.lift .lift-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
+.lift .lift-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.lift .lift-presets .ls-btn { min-height: 44px; }
+.lift .lift-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 8px 0; }
+.lift .lift-two select { width: 100%; min-height: 44px; }
+.lift .lift-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--ice); background: rgba(142, 197, 224, 0.06); }
+.lift .lift-note { margin: 4px 0; }
+.lift .lift-fig { margin: 10px 0; }
+.lift .lift-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.lift .lift-graphs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.lift .lift-pad { display: block; max-width: 520px; border-radius: 8px; cursor: crosshair; touch-action: none; }
+.lift .lift-pad:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- the map ---------- */
+.lift .lift-map { display: block; width: 100%; height: auto; max-width: 520px; }
+.lift .lift-map-snow { fill: var(--snowy); }
+.lift .lift-map-grid { stroke: rgba(40, 70, 90, 0.18); }
+.lift .lift-map-axis { stroke: #33505F; stroke-width: 2; }
+.lift .lift-map-tick { fill: #33505F; font-family: var(--f-mono); font-size: 11px; }
+.lift .lift-map-lab { fill: #33505F; font-family: var(--f-mono); font-size: 11px; }
+.lift .lift-map-quad { fill: rgba(51, 80, 95, 0.45); font-family: var(--f-display); font-size: 22px; font-weight: 800; }
+.lift .lift-map-lift { stroke: #1A5FA8; stroke-width: 4; }
+.lift .lift-map-pt { fill: #C3361C; stroke: #fff; stroke-width: 2; }
+.lift .lift-map-name { fill: #102633; font-family: var(--f-body); font-size: 12px; font-weight: 600; }
+.lift .lift-cursor { fill: none; stroke: #8A5A00; stroke-width: 3; stroke-dasharray: 4 3; }
+
+/* ---------- plots ---------- */
+.lift .lift-cable { stroke: var(--ice); stroke-width: 3.5; }
+.lift .lift-ground { stroke: var(--earth); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.lift .lift-run { stroke: var(--ice-deep); stroke-width: 3.5; stroke-dasharray: 10 4; }
+.lift .lift-tri { stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.lift .lift-tower { stroke: var(--rock); stroke-width: 3; }
+.lift .lift-top { fill: var(--ice); }
+.lift .lift-gpt { fill: var(--earth); }
+.lift .lift-chair { fill: var(--gold); }
+.lift .lift-anim .lift-chair { transition: cx 0.3s ease, cy 0.3s ease; }
+.lift .lift-real { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--earth); border-radius: 8px; }
+
+/* ---------- real-lift bars ---------- */
+.lift .lift-bars { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 6px; }
+.lift .lift-bars li { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 3.5rem; gap: 8px; align-items: center; font-size: 14px; }
+.lift .lift-bar-track { height: 14px; background: var(--tint); border-radius: 4px; overflow: hidden; }
+.lift .lift-bar { display: block; height: 100%; background: var(--ice-deep); }
+.lift .lift-bars li.is-ours .lift-bar { background: repeating-linear-gradient(45deg, var(--gold), var(--gold) 6px, #B8902F 6px, #B8902F 12px); }
+.lift .lift-bars b { font-family: var(--f-mono); font-weight: 500; text-align: right; }
+
+/* ---------- sorting board ---------- */
+.lift .lift-sort { display: grid; gap: 12px; }
+.lift .lift-sort-row { padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.lift .lift-sort-h { margin: 0 0 8px; }
+.lift .lift-sort .ls-seg { min-height: 44px; }
+.lift .lift-sort-res { margin: 8px 0 0; }
+.lift .lift-sort-res.is-ok { color: var(--right); }
+.lift .lift-sort-res.is-no { color: var(--wrong); }
+
+/* ---------- opening art ---------- */
+.lift .lift-open-art { display: block; width: 100%; height: auto; border-radius: 12px; background: linear-gradient(#18303D, #2B475B); }
+.lift .lift-art-mtn { fill: var(--snowy); }
+.lift .lift-art-cap { fill: #FFFFFF; }
+.lift .lift-art-base { fill: #DCE6EB; }
+.lift .lift-art-tower { stroke: #4C5E69; stroke-width: 3; }
+.lift .lift-art-cable { stroke: #1A5FA8; stroke-width: 2.5; }
+.lift .lift-art-term { fill: #4C5E69; }
+.lift .lift-art-hanger { stroke: #33505F; stroke-width: 2; }
+.lift .lift-art-chair { fill: #C3361C; }
+.lift .lift-art-label { fill: #102633; font-family: var(--f-mono); font-size: 13px; }
+.lift .lift-open-notes { margin-top: 12px; }
+
+/* ---------- the proposal ---------- */
+.lift .lift-proposal section { margin: 14px 0; }
+.lift .lift-prop-list dd { overflow-wrap: anywhere; }
+.lift .lift-prop-notes { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+@media (max-width: 640px) {
+  .lift .lift-bars li { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 3rem; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .lift .lift-anim .lift-chair { transition: none; } }
+@media print {
+  .lift .ls-top, .lift .ms-crumbs, .lift .ls-section-foot, .lift .lift-noprint, .lift .ms-mission > .ls-section-head { display: none; }
+  .lift, .lift .ls-card { background: #fff; color: #000; }
+}
+
+/* ---------- touch targets and narrow screens ---------- */
+.lift .ls-seg { min-height: 44px; }
+.lift .lift-proposal select, .lift .lift-proposal .ls-field { width: 100%; max-width: 100%; min-width: 0; }
+.lift .lift-proposal select { min-height: 44px; }
+.lift .lift-proposal, .lift .lift-proposal * { min-width: 0; }
+.lift .lift-proposal .ms-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.lift .lift-art-label--sky { fill: var(--ink); }

@@ -553,6 +553,10 @@ const PTA_IDEAS = {
 };
 const ptaQuestionSkills = Object.fromEntries(Object.entries(ptaKinds()).map(([q, ideas]) => [q, [...new Set(ideas.flatMap(i => PTA_IDEAS[i] || []))]]));
 
+// Lift Line (Mathlete Ski): tracked ideas are the unit's skill ids themselves (learning-lab/lift-line/logic/questions.js).
+import { questionKinds as liftKinds, skillOf as liftSkill } from '../../learning-lab/lift-line/logic/questions.js';
+const liftQuestionSkills = Object.fromEntries(Object.entries(liftKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(liftSkill))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -1038,6 +1042,41 @@ export const ACTIVITIES = [
       'alg1.applications-of-quadratic-functions': { route: 'build', label: 'Lesson 5: Build the Ultimate Pump Track' }
     },
     tracking: { gameId: 'pump-track-architect', questions: ptaQuestionSkills }
+  },
+
+  // ---------- Mathlete Ski ----------
+  {
+    id: 'lift-line',
+    title: 'Lift Line',
+    type: 'lab',
+    status: 'live',
+    sport: 'ski',
+    access: 'public',
+    route: 'learning-lab/lift-line/',
+    image: null,
+    home: 'alg1.slope-and-rate-of-change',
+    summary: 'Plan the Summit Express: as the junior lift planner at a fictional ski resort, read the mountain map, plot the tower survey, measure slope and percent grade, sort the ride up, the run down, the unload ramp and a tower by slope, model the chair at a constant 5.2 m/s, and work out the lift’s capacity with R = 40m. Ends with a printable proposal.',
+    objectives: [
+      'Name the axes, origin and quadrants, read coordinates, and read a profile with unequal scales',
+      'Plot ordered pairs and a survey table, and describe and extend the pattern',
+      'Calculate slope from any two points, read it as a rate, and turn it into a percent grade',
+      'Classify positive, negative, zero and undefined slopes and explain why a vertical line has no slope',
+      'Recognize a constant rate and connect a table, graph, equation and words for the same ride',
+      'Find the constant of proportionality, tell proportional from linear, and write y = kx'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (6 lessons)',
+    parts: ['6 lessons', 'Mountain map and profile readers', 'Tower survey plot', 'Slope triangle and real-lift comparison', 'Slope sorting board', 'Ride simulator', 'Capacity planner', 'Lift Planner Certification (12)', 'Summit Express proposal'],
+    skills: [...new Set(Object.values(liftQuestionSkills).flat())],
+    stages: {
+      'alg1.coordinate-plane': { route: 'map', label: 'Lesson 1: Read the Mountain Map' },
+      'alg1.graphing-ordered-pairs': { route: 'towers', label: 'Lesson 2: Survey the Towers' },
+      'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Lesson 3: How Steep Is the Line?' },
+      'alg1.positive-and-negative-slope': { route: 'signs', label: 'Lesson 4: Up, Down, Flat, Straight Up' },
+      'alg1.linear-relationships': { route: 'speed', label: 'Lesson 5: Constant Cable Speed' },
+      'alg1.proportional-relationships': { route: 'capacity', label: 'Lesson 6: Riders per Minute' }
+    },
+    tracking: { gameId: 'lift-line', questions: liftQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

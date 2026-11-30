@@ -20,7 +20,7 @@
 //   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements] }],
 //   practice?: { ids, count, questions(n) -> { brief, [id]: question }, button, note, kicker },   // used by missions with practice: true
 //   extension?: { kicker, title, blurb, hook, page: ctx => [elements] },
-//   final: { ids, passMark, sets, questions(round) -> { [id]: question }, title, blurb, hook, lockedHook,
+//   final: { ids, passMark, firstTry?, sets, questions(round) -> { [id]: question }, title, blurb, hook, lockedHook,   // firstTry: count only answers right on the first attempt
 //            doneShort, doneTitle, doneLede, notYet(state) -> text, page: (ctx, F, key) => [elements] },
 //   report: { kicker },
 //   summaryExtra?(progress) -> { … }   extra fields merged into the summary (e.g. row operations performed)
@@ -33,7 +33,8 @@
 //   practiceBox(missionId?)   the current mission's practice set, with a "new numbers" button
 //   live(draw)                an element redrawn after every answer (e.g. reveal a graph once a question is done) }
 // Pass mark: a round passes when every question is answered and at least
-// passMark are right without the solution shown. Passing once records the
+// passMark are right without the solution shown (with final.firstTry: right
+// on the first attempt, so a retry doesn't count). Passing once records the
 // certification (and fires onComplete); it is never a mastery claim.
 
 import { el, clear, put, button } from './dom.js';
@@ -94,7 +95,9 @@ export function mountMissions(target, L, opts = {}) {
     const done = FINAL.ids.filter(id => P.done(id, key)).length;
     const right = FINAL.ids.filter(id => P.earned(id, key)).length;
     const firstTry = recs.filter(x => x && x.correct && !x.revealed && x.attempts === 1 && !x.hints).length;
-    return { round: r, key, done, total: FINAL.ids.length, right, firstTry, complete: done === FINAL.ids.length, passed: done === FINAL.ids.length && right >= FINAL.passMark };
+    const firstAttempt = recs.filter(x => x && x.correct && !x.revealed && x.attempts === 1).length;   // hints allowed, one attempt
+    const counted = FINAL.firstTry ? firstAttempt : right;
+    return { round: r, key, done, total: FINAL.ids.length, right: counted, firstTry, complete: done === FINAL.ids.length, passed: done === FINAL.ids.length && counted >= FINAL.passMark };
   }
   const unlocked = () => MISSIONS.every(m => missionState(m).complete);
 
@@ -288,7 +291,7 @@ export function mountMissions(target, L, opts = {}) {
     const score = el('div', { class: 'ms-score', 'aria-live': 'polite' }), done = el('div');
     const drawScore = () => {
       const x = finalState(), cert = P.getData('certified', null);
-      put(score, el('p', { class: 'ms-score-n' }, `${x.right} / ${x.total}`), el('p', { class: 'ls-small' }, `Round ${x.round} · ${x.done} of ${x.total} answered · ${x.firstTry} right first try with no hints · pass mark ${FINAL.passMark} of ${x.total} right without the solution`));
+      put(score, el('p', { class: 'ms-score-n' }, `${x.right} / ${x.total}`), el('p', { class: 'ls-small' }, `Round ${x.round} · ${x.done} of ${x.total} answered · ${x.firstTry} right first try with no hints · pass mark ${FINAL.passMark} of ${x.total} right ${FINAL.firstTry ? 'on the first try' : 'without the solution'}`));
       put(done, x.passed || cert ? completion(cert) : x.complete ? el('div', { class: 'ms-retry' },
         el('p', null, FINAL.notYet ? FINAL.notYet(x) : `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with new numbers.`),
         button('Start a new round', () => { P.setData('finalRound', x.round + 1); rerender(); }, 'ls-btn--primary')) : null);

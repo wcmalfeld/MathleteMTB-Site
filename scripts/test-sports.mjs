@@ -67,9 +67,10 @@ ok('MTB offers every course at classes/…; Ski offers Algebra 1 only', mtbV.cou
 ok('MTB hrefs are unchanged', mtbV.courseHref(alg1) === 'classes/algebra-1/' && mtbV.topicHref(slope) === 'classes/algebra-1/slope-and-rate-of-change/' && mtbV.classes === 'classes/');
 ok('Ski hrefs are under ski/classes/', skiV.classes === 'ski/classes/' && skiV.courseHref(alg1) === 'ski/classes/algebra-1/' && skiV.topicHref(slope) === 'ski/classes/algebra-1/slope-and-rate-of-change/');
 ok('A course Ski doesn’t offer links to the shared page', skiV.courseHref(geo) === 'classes/geometry/');
-ok('Ski has no activities of its own yet; MTB’s show under “Also in Mountain Biking”', skiV.own(slope).length === 0 && skiV.others(slope).length === 1 && skiV.others(slope)[0].sport.id === 'mtb' && skiV.others(slope)[0].acts.length === slope.activities.length);
-ok('On MTB pages every activity is MTB’s own, with nothing under “Also in”', model.topics.every(t => mtbV.own(t).length === t.activities.length && mtbV.others(t).length === 0));
-ok('MTB counts the same activities per course as before', model.courses.every(c => same([...mtbV.courseActs(c)].sort(), [...c.activityIds].sort())));
+const UNIT3 = ['coordinate-plane', 'graphing-ordered-pairs', 'slope-and-rate-of-change', 'positive-and-negative-slope', 'linear-relationships', 'proportional-relationships'].map(t => 'alg1.' + t);
+ok('Ski’s only activity is the pilot, Lift Line, on the six Unit 3 topics; MTB’s show under “Also in Mountain Biking”', model.topics.every(t => skiV.own(t).map(a => a.id).join() === (UNIT3.includes(t.id) ? 'lift-line' : '')) && skiV.others(slope).length === 1 && skiV.others(slope)[0].sport.id === 'mtb' && skiV.others(slope)[0].acts.length === slope.activities.length - 1);
+ok('On MTB pages every activity is MTB’s own except Lift Line, which is under “Also in Skiing” on the Unit 3 topics', model.topics.every(t => mtbV.own(t).length === t.activities.filter(a => a.sport !== 'ski').length && (UNIT3.includes(t.id) ? mtbV.others(t).length === 1 && mtbV.others(t)[0].sport.id === 'ski' && mtbV.others(t)[0].acts.map(a => a.id).join() === 'lift-line' : mtbV.others(t).length === 0)));
+ok('MTB counts the same activities per course as before (its own: everything but the Ski lab)', model.courses.every(c => same([...mtbV.courseActs(c)].sort(), [...c.activityIds].filter(id => id !== 'lift-line').sort())));
 const pages = render();
 const skiPages = Object.keys(pages).filter(p => p.startsWith('ski/'));
 ok('render() writes 44 Ski pages: a Classes home, Algebra 1 and its 42 topics', skiPages.length === 44 && pages['ski/classes/index.html'] && pages['ski/classes/algebra-1/index.html']);
@@ -79,7 +80,7 @@ ok('…shows no MTB hook, and lists Map the Line under “Also in Mountain Bikin
 ok('…sends the lab back to the Ski topic page', skiSlope.includes('learning-lab/slope-lab/?from=' + encodeURIComponent('ski/classes/algebra-1/slope-and-rate-of-change/')));
 ok('…keeps the pager and crumbs inside Mathlete Ski', skiSlope.includes('href="ski/classes/algebra-1/positive-and-negative-slope/"') && skiSlope.includes('<li><a href="ski/">Mathlete Ski</a></li><li><a href="ski/classes/">Courses</a></li>'));
 const skiCourse = pages['ski/classes/algebra-1/index.html'];
-ok('The Ski course page marks all 9 units “Coming to Mathlete Ski” and uses the shared copy', (skiCourse.match(/Coming to Mathlete Ski<\/span>/g) || []).length === 9 && skiCourse.includes(alg1.base.intro) && !skiCourse.includes(alg1.copy.mtb.intro));
+ok('The Ski course page marks 8 of 9 units “Coming to Mathlete Ski” (not Unit 3, Lift Line’s) and uses the shared copy', (skiCourse.match(/Coming to Mathlete Ski<\/span>/g) || []).length === 8 && !(h => h.slice(h.indexOf('id="linear-relationships"'), h.indexOf('</summary>', h.indexOf('id="linear-relationships"'))))(skiCourse).includes('Coming to Mathlete Ski') && skiCourse.includes(alg1.base.intro) && !skiCourse.includes(alg1.copy.mtb.intro));
 
 // ---- 6. Catalog and access (scripts/build-catalog.mjs, Step 3) ----
 const { buildCatalog } = await import('./build-catalog.mjs');

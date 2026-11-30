@@ -5,13 +5,13 @@
 Learn the fundamentals of algebra: expressions, equations and inequalities, linear functions, systems, exponents, polynomials, quadratics and statistics.
 
 - **Course id:** `alg1` · **Pages:** `classes/algebra-1/` (MTB), `ski/classes/algebra-1/` (Ski)
-- **Units:** 9 · **Topics:** 42 · **Topics with a live activity:** MTB 42 of 42 · Ski 0 of 42
+- **Units:** 9 · **Topics:** 42 · **Topics with a live activity:** MTB 42 of 42 · Ski 6 of 42
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Foundations of Algebra | 4 | The Dream Line Project | — |
 | 2 | Solving Equations and Inequalities | 5 | The Dream Line Goes Pro | — |
-| 3 | Linear Relationships | 6 | Map the Line | — |
+| 3 | Linear Relationships | 6 | Map the Line | Lift Line |
 | 4 | Linear Equations and Functions | 6 | Frame the Line, Map the Line | — |
 | 5 | Systems of Equations | 4 | Uplift | — |
 | 6 | Exponents and Exponential Relationships | 4 | Project Evolve | — |
@@ -192,7 +192,8 @@ Locate points using an x- and y-axis, and describe the four quadrants.
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 1: Scout the Mountain (`#scout`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) → Lesson 1: Read the Mountain Map (`#map`)
 
 ### Graphing Ordered Pairs
 
@@ -209,7 +210,8 @@ Plot points from ordered pairs and tables, and read patterns in them.
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 2: Plot Your Line (`#plot`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) → Lesson 2: Survey the Towers (`#towers`)
 
 ### Slope and Rate of Change
 
@@ -227,7 +229,8 @@ Slope measures how much one quantity changes for each unit of change in another:
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) (home topic) → Stage 3: Measure the Grade (`#grade`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) (home topic) → Lesson 3: How Steep Is the Line? (`#grade`)
 
 ### Positive and Negative Slope
 
@@ -244,7 +247,8 @@ Classify slopes as positive, negative, zero or undefined, and connect each to th
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 4: Read the Terrain (`#terrain`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) → Lesson 4: Up, Down, Flat, Straight Up (`#signs`)
 
 ### Linear Relationships
 
@@ -261,7 +265,8 @@ Recognize a constant rate of change in tables, graphs, equations and situations.
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 5: Analyze Rider Data (`#data`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) → Lesson 5: Constant Cable Speed (`#speed`)
 
 ### Proportional Relationships
 
@@ -278,7 +283,8 @@ Relationships of the form y = kx: a constant ratio, and a line through the origi
 
 **Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 6: Find Your Flow (`#flow`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Lift Line (`learning-lab/lift-line/`) → Lesson 6: Riders per Minute (`#capacity`)
 
 ## Unit 4: Linear Equations and Functions
 

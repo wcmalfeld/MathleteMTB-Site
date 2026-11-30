@@ -4,4 +4,9 @@
 
 The real-world sources each Mathlete Ski lab cites: events, guides, research, manufacturers’ public documents and career references. Every lab labels its own numbers as fictional or simplified where they are, and names these sources as context, never as affiliation. Research notes for new lessons go beside this file (see `README.md`).
 
-No Mathlete Ski course lab cites sources yet.
+## Lift Line
+
+- [Sunday River: Signature Lifts (Jordan 8’s 4.5-minute ride)](https://www.sundayriver.com/the-mountain/signature-lifts)
+- [USDA Forest Service: a ski area’s Master Development Plan appendix (what planners record: slope length, vertical rise, percent grade)](https://www.fs.usda.gov/media/233337)
+- [O*NET OnLine 39-3091.00: Amusement and Recreation Attendants (sample title: Ski Lift Operator)](https://www.onetonline.org/link/summary/39-3091.00)
+- [Lutsen Mountains: Lift Technician job listing](https://www.lutsen.com/employment/lift-technician-1)

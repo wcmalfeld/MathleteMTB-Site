@@ -11,6 +11,7 @@ Mountain biking labs for the same math are context, not repetition: a Ski brief 
 | Concept | Used by |
 |---|---|
 | Ski carving: sidecut, turn radius, edge angle and the forces of a carved turn | Carve Lab (Ski → Tuning Bench, a standalone Lab tool, not yet linked to a course) |
+| Chairlift planning: lift profile, tower survey, slope and percent grade, cable speed and hourly capacity | Lift Line (Algebra 1, Unit 3: Linear Relationships) |
 
 **Planned as Ski Lab tools (named in `js/lab-categories.js`, not built):** a course lab may use one of these, but say so in the brief, since the owner may want them kept distinct.
 
@@ -24,7 +25,7 @@ Mountain biking labs for the same math are context, not repetition: a Ski brief 
 
 **Not yet used (candidates, unverified: research must source them):**
 
-- lift capacity, line speed and queues
+- lift-line queues and wait times (lift capacity and cable speed are used by Lift Line)
 - grooming, snow depth and snowpack measurements
 - trail difficulty ratings and slope angle on trail maps
 - snowfall and temperature records (weather station or SNOTEL data)
