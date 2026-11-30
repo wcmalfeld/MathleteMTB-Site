@@ -121,3 +121,8 @@
 @media (max-width: 640px) {
   .wrp .wrp-canvas, .wrp .wrp-gcols { grid-template-columns: 1fr; }
 }
+
+/* Stage photos (logic/studio.js PHOTOS): real installs, shown for context. */
+.wrp .wrp-photo { margin: 0 0 16px; }
+.wrp .wrp-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); }
+.wrp .wrp-photo figcaption { margin-top: 6px; }

@@ -18,7 +18,7 @@ import { mountMissions } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS,
   SHUTTLE_PRACTICE, SHUTTLE_PRACTICE_IDS, shuttlePractice, FLEET_PRACTICE, FLEET_PRACTICE_IDS, fleetPractice, WORKSHOP_PRACTICE, WORKSHOP_PRACTICE_IDS, workshopPractice, MOUNTAIN_PRACTICE, MOUNTAIN_PRACTICE_IDS, mountainPractice } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
-import { PRICE_NOTE, SOIL_NOTE, CREW_NOTE, WHOLE_NOTE, DEPARTMENTS } from './logic/park.js';
+import { PRICE_NOTE, SOIL_NOTE, CREW_NOTE, WHOLE_NOTE, DEPARTMENTS, PHOTO_NOTE } from './logic/park.js';
 import { tableEl } from '../slope-lab/components/figures.js';
 import { plotPoints } from '../slope-lab/components/labs.js';
 import { linePlot } from '../frame-the-line/components/labs.js';
@@ -56,7 +56,7 @@ function badgeNote(ctx, mid) {
   });
 }
 const WB = k => WORKBENCH[k];
-const photo = id => { const D = DEPARTMENTS.find(d => d.id === id); return D && D.photo ? el('figure', { class: 'upl-photo' }, el('img', { src: D.photo, alt: D.alt, loading: 'lazy', width: 800, height: 500, onerror: e => { e.target.closest('figure').remove(); } })) : null; };
+const photo = id => { const D = DEPARTMENTS.find(d => d.id === id); return D && D.photo ? el('figure', { class: 'upl-photo' }, el('img', { src: D.photo, alt: D.alt, loading: 'lazy', decoding: 'async', width: D.w, height: D.h, onerror: e => { e.target.closest('figure').remove(); } }), el('figcaption', { class: 'ls-small' }, D.caption)) : null; };
 const where = ctx => { const D = destOf(ctx.progress); return D ? D.hub : 'the shuttle hub'; };
 
 // ================================================================ Stage 01: The Uplift Showdown
@@ -194,7 +194,7 @@ export const LAB = {
     art: () => openingArt()
   },
   board: { title: 'Operations HQ', hook: 'Four departments, one opening day. Each stage earns a badge; all four unlock the Mountain Operations Certification.',
-    extra: ctx => el('div', null, hq(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: PRICE_NOTE + ' ' + SOIL_NOTE + ' ' + CREW_NOTE, refs: REFS },
+    extra: ctx => el('div', null, hq(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: PRICE_NOTE + ' ' + SOIL_NOTE + ' ' + CREW_NOTE + ' ' + PHOTO_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
   extension: { kicker: 'Opening day', title: 'Opening Day Command Center', blurb: 'Review all four departments, approve their numbers, and open the mountain.', hook: 'Every department has solved its problem. Check that each answer satisfies both of its conditions, then approve it.', page: ctx => [ctx.card(null, null, commandCenter(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {

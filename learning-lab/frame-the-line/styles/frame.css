@@ -101,3 +101,8 @@
 .ftl .ftl-film-title { margin: 10px 0 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 5vw, 40px); line-height: 1.05; color: var(--ink); letter-spacing: 0.02em; overflow-wrap: anywhere; }
 .ftl .ftl-checks li.is-off { color: var(--soft); opacity: 0.75; }
 .ftl .ftl-fig svg { width: 100%; height: auto; }
+
+/* Stage photos (logic/film.js PHOTOS): real shoots, shown for context. */
+.ftl .ftl-photo { margin: 0 0 16px; }
+.ftl .ftl-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); }
+.ftl .ftl-photo figcaption { margin-top: 6px; }

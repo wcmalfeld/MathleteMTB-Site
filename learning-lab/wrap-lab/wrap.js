@@ -17,7 +17,7 @@ import { mountMissions } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS,
   ADDSUB_PRACTICE, ADDSUB_IDS, addsubPractice, EXPAND_PRACTICE, EXPAND_IDS, expandPractice, CUT_PRACTICE, CUT_IDS, cutPractice, QUAD_PRACTICE, QUAD_IDS, quadPractice } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
-import { MODEL_NOTE, UNIT_NOTE, DOS_NOTE } from './logic/studio.js';
+import { MODEL_NOTE, UNIT_NOTE, DOS_NOTE, PHOTOS, PHOTO_NOTE } from './logic/studio.js';
 import { tableEl } from '../slope-lab/components/figures.js';
 import { tileOrganizer, sorter, negFlip, areaModel, polyGrid, cutOut, gcfBoard, groupingBoard, pairFinder, tileBuilder, designStudio, blueprint } from './components/labs.js';
 import { openingArt } from './components/visuals.js';
@@ -47,11 +47,14 @@ function badgeNote(ctx, mid) {
   });
 }
 const WB = k => WORKBENCH[k];
+// A stage photo (logic/studio.js); a missing file removes its figure rather than leaving a broken image.
+const photo = k => { const X = PHOTOS[k]; return el('figure', { class: 'wrp-photo' }, el('img', { src: X.src, alt: X.alt, width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: e => { e.target.closest('figure').remove(); } }), el('figcaption', { class: 'ls-small' }, X.caption)); };
 
 // ================================================================ Stage 01: Design the Protection Kit
 function designPage(ctx) {
   const { note, sim, para: Pa, eq, practiceBox } = ctx;
   const out = [
+    photo('design'),
     act(ctx, 'wr-d-1', 'Activity 1', 'Classify the design patterns', workbench(ctx, WB('classify')), Pa('You’re the lead pattern designer. Every protective panel card carries an area expression: sort the cards by their number of terms, then classify each by degree and terms.'),
       note('key', 'design units', UNIT_NOTE), sim('Panel card sorter', sorter(ctx)), Qs(ctx, ['cl-1', 'cl-2', 'cl-3', 'cl-4', 'cl-5', 'cl-6', 'cl-np'])),
     act(ctx, 'wr-d-2', 'Activity 2', 'Combine the protection panels', workbench(ctx, WB('add')), eq('A(x) + B(x) = (3x² + 4x + 2) + (2x² + 5x + 1)'), sim('Polynomial tile organizer', tileOrganizer(ctx)), Qs(ctx, ['ad-like', 'ad-1', 'ad-why'])),
@@ -69,6 +72,7 @@ function designPage(ctx) {
 function expandPage(ctx) {
   const { note, sim, para: Pa, eq, practiceBox } = ctx;
   const out = [
+    photo('expand'),
     act(ctx, 'wr-e-1', 'Activity 1', 'The area model', workbench(ctx, WB('area')), Pa('The pattern layout is done. Now expand each graphic panel into its sections for production, starting with a panel x + 3 by x + 4.'),
       predict(ctx, 'area', { prompt: 'What do you think the area of an (x + 3) by (x + 4) panel is?', options: [{ id: 'right', text: 'x² + 7x + 12', right: true }, { id: 'no-mid', text: 'x² + 12', right: false }, { id: 'add', text: 'x² + 7x + 7', right: false }],
         reveal: () => [sim('Binomial area model', areaModel(ctx)), Q(ctx, 'am-1')] })),
@@ -89,6 +93,7 @@ function expandPage(ctx) {
 function cutsheetPage(ctx) {
   const { note, sim, para: Pa, eq, practiceBox } = ctx;
   const out = [
+    photo('cutsheet'),
     act(ctx, 'wr-c-1', 'Activity 1', 'Find the greatest common factor', workbench(ctx, WB('gcf')), Pa('The production team wants efficient cut sheets: patterns with shared factors can be cut as identical groups. Factoring reverses multiplication.'),
       sim('GCF grouping board', gcfBoard(ctx)), Qs(ctx, ['gc-1', 'gc-1f'])),
     act(ctx, 'wr-c-2', 'Activity 2', 'Factor more complex expressions', Pa('For each: the number GCF, the variable GCF, factor it out, then check by multiplying back.'), Qs(ctx, ['gc-2', 'gc-3', 'gc-4', 'gc-5', 'gc-6'])),
@@ -161,7 +166,7 @@ export const LAB = {
     art: () => openingArt()
   },
   board: { title: 'The design studio', hook: 'Four stages, one custom kit. Each earns a badge; all four unlock the Custom Frame Designer Certification.',
-    extra: ctx => el('div', null, designStudio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MODEL_NOTE, refs: REFS },
+    extra: ctx => el('div', null, designStudio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MODEL_NOTE + ' ' + PHOTO_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
   extension: { kicker: 'Your kit', title: 'Custom MTB Armor Blueprint', blurb: 'Your bike, coverage and pattern, with the polynomial areas, expansions, factorizations and material summary.', hook: 'Name your kit and see the whole design, maths included.', page: ctx => [ctx.card(null, null, blueprint(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {

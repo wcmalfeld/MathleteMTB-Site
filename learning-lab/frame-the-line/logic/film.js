@@ -8,6 +8,17 @@ import { Frac } from '../../lesson-kit/frac.js';
 export const MONEY_NOTE = 'All costs in this lab are fictional classroom production credits shown in dollars, not real film-industry rates.';
 export const STORAGE_NOTE = 'The storage model is simplified: real cameras use space at different rates depending on codec, frame rate, audio and compression.';
 
+// Stage photos: the owner's own files, from real mountain bike film shoots.
+// The studio, its films and its crew are fictional, so no photo is presented
+// as this lab's production, and no rider, crew member or brand is named.
+const PH = '../../assets/photos/Alg1_LinearEquations/';
+export const PHOTO_NOTE = 'Photos from real mountain bike film shoots, shown for context. The studio, its films and its crew in this lab are fictional.';
+export const PHOTOS = {
+  plan: { src: PH + 'image1.jpeg', w: 2000, h: 1334, alt: 'In thick fog, a camera operator crouches on a dirt jump filming a rider who is high in the air above it', caption: 'Every shot starts with a plan: where the camera goes, how many takes, and how many shoot days it will take.' },
+  budget: { src: PH + 'image3.jpeg', w: 1600, h: 900, alt: 'A helicopter with its side door open flies low beside a rider in mid-air above a dirt jump, a photographer leaning out to film', caption: 'Some shots cost far more per hour than others, like filming from a helicopter. That is a rate, the slope of a budget line.' },
+  checkpoint: { src: PH + 'image2.jpeg', w: 1600, h: 1067, alt: 'A rider flips upside down above a dirt jump while a sound recordist holds out a boom microphone and a camera operator films, with the crew watching', caption: 'Mid-shoot, the crew knows what has been spent so far, not what the first day cost: the job point-slope form was made for.' }
+};
+
 // The budget: C(d) = 1800 + 420d for d shoot days, approved for up to 8 days.
 export const BUDGET = { fixed: 1800, daily: 420, maxDays: 8 };
 export const C = d => BUDGET.fixed + BUDGET.daily * d;

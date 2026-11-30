@@ -27,10 +27,14 @@ export const MIX = { total: 10, target: 70, pa: 90, pb: 50 };
 export const CREWS = { a: { name: 'Crew A', start: 300, rate: 120 }, b: { name: 'Crew B', start: 0, rate: 160 } };
 
 // The four departments of Operations HQ, with the stage that runs each, and a photo where there is one.
+// The photos are the owner's own files from real bike parks and trail crews. The park, its
+// staff and its prices are fictional, so no photo is presented as this park, and no rider,
+// crew member or brand is named.
 const PHOTO = '../../assets/photos/Alg1_SystemsofEquations/';
+export const PHOTO_NOTE = 'Photos from real bike parks and trail crews, shown for context. The park, its staff and its prices in this lab are fictional.';
 export const DEPARTMENTS = [
-  { id: 'uplift', name: 'Uplift Operations', mission: 'shuttle', photo: PHOTO + 'image1.jpeg', alt: 'Riders step off a shuttle bus at a forest trailhead while others unload bikes from a trailer' },
-  { id: 'fleet', name: 'Rental Fleet', mission: 'fleet', photo: PHOTO + 'image2.jpeg', alt: 'Rows of blue rental mountain bikes lined up in a rack' },
+  { id: 'uplift', name: 'Uplift Operations', mission: 'shuttle', photo: PHOTO + 'image1.jpeg', w: 1500, h: 1000, caption: 'Shuttle day: riders choose how to pay for their runs. Where two plans cost the same is where their lines cross.', alt: 'Riders step off a shuttle bus at a forest trailhead while others unload bikes from a trailer' },
+  { id: 'fleet', name: 'Rental Fleet', mission: 'fleet', photo: PHOTO + 'image2.jpeg', w: 1280, h: 1080, caption: 'A rental fleet: two facts about the same bikes, like how many there are and what they earn, make a system.', alt: 'Rows of blue rental mountain bikes lined up in a rack' },
   { id: 'workshop', name: 'Workshop', mission: 'workshop', photo: null, alt: '' },
-  { id: 'trails', name: 'Trail Construction', mission: 'mountain', photo: PHOTO + 'image3.jpeg', alt: 'A trail crew in high-visibility shirts shovels dirt to shape a berm in a forest' }
+  { id: 'trails', name: 'Trail Construction', mission: 'mountain', photo: PHOTO + 'image3.jpeg', w: 800, h: 533, caption: 'Trail crews mix soils and pace their work: two conditions that both have to hold at once.', alt: 'A trail crew in high-visibility shirts shovels dirt to shape a berm in a forest' }
 ];
