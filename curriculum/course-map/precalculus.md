@@ -2,12 +2,13 @@
 
 # Precalculus
 
-Explore advanced mathematical relationships, trigonometry, functions, and mathematical modeling through the physics and geometry of mountain biking.
+Explore advanced mathematical relationships, trigonometry, functions and mathematical modeling, in preparation for calculus.
 
-- **Course id:** `precalc` · **Page:** `classes/precalculus/`
-- **Units:** 9 · **Topics:** 41 · **Topics with a live activity:** 0 of 41
+- **Course id:** `precalc` · **Pages:** `classes/precalculus/` (MTB)
+- **Units:** 9 · **Topics:** 41 · **Topics with a live activity:** MTB 0 of 41
+- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
-| # | Unit | Topics | Activities |
+| # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Advanced Functions | 5 | — |
 | 2 | Polynomial and Rational Functions | 5 | — |
@@ -32,7 +33,7 @@ Combine shifts, stretches and reflections of any parent function.
 - `combined-transformations`: Apply combinations of transformations
 - `transformation-from-graph`: Write a transformed function from a graph
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Polynomial Functions
 
@@ -45,7 +46,7 @@ Review polynomial functions, their graphs and modeling uses.
 - `polynomial-models`: Model data with polynomial functions
 - `polynomial-inequalities`: Solve polynomial inequalities
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Rational Functions
 
@@ -58,7 +59,7 @@ Recognize rational functions and their domains as a family of functions.
 - `rational-domain`: Find domains of rational functions
 - `rational-models`: Use rational functions in models
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Inverse Functions
 
@@ -71,7 +72,7 @@ Find inverses, restrict domains, and connect graphs by reflection in y = x.
 - `restrict-domain`: Restrict a domain so an inverse exists
 - `inverse-graphs`: Graph inverses
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Composition of Functions
 
@@ -86,7 +87,7 @@ Compose and decompose functions, with domains.
 - `decompose-functions`: Decompose functions
 - `chain-of-models`: Build chained real-world models
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 2: Polynomial and Rational Functions
 
@@ -101,7 +102,7 @@ Increasing and decreasing intervals, local extrema and turning points.
 - `local-extrema`: Estimate local maxima and minima
 - `sketch-polynomials`: Sketch polynomial functions
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Roots and Zeros
 
@@ -114,7 +115,7 @@ Find all zeros, real and complex, and use them to factor.
 - `complex-zeros`: Find complex zeros and conjugate pairs
 - `zeros-to-factors`: Write a polynomial in factored form
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### End Behavior
 
@@ -127,7 +128,7 @@ Describe what a function does as x → ±∞.
 - `rational-end`: Describe rational end behavior
 - `limit-notation`: Write end behavior with limit notation
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Rational Functions
 
@@ -140,7 +141,7 @@ Analyze and graph rational functions fully.
 - `graph-rational`: Graph rational functions
 - `rational-inequalities`: Solve rational inequalities
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Asymptotes
 
@@ -153,7 +154,7 @@ Vertical, horizontal and oblique asymptotes, and behavior near them.
 - `behavior-near`: Describe behavior near a vertical asymptote
 - `cross-horizontal`: Decide whether a graph crosses its horizontal asymptote
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 3: Exponential and Logarithmic Functions
 
@@ -168,7 +169,7 @@ Build and use exponential models, including continuous growth.
 - `continuous-growth`: Use continuous growth models
 - `interpret-parameters`: Interpret parameters in context
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Logarithmic Models
 
@@ -181,7 +182,7 @@ Use logarithmic functions to model and linearize data.
 - `linearize`: Linearize exponential data with logarithms
 - `log-scales`: Work with logarithmic scales
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Logarithmic Properties
 
@@ -194,7 +195,7 @@ Use log properties to solve equations.
 - `solve-exponential`: Solve exponential equations
 - `solve-logarithmic`: Solve logarithmic equations
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Applications
 
@@ -207,7 +208,7 @@ Apply exponential and logarithmic models to growth, decay and cooling.
 - `newtons-cooling`: Use Newton’s law of cooling
 - `logistic`: Interpret logistic growth
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 4: Trigonometry
 
@@ -224,7 +225,7 @@ Measure angles in radians and convert between units.
 - `arc-length-radians`: Use s = rθ
 - `angular-speed`: Find angular and linear speed
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Unit Circle
 
@@ -239,7 +240,7 @@ Define sine and cosine as coordinates on the unit circle.
 - `reference-angles`: Use reference angles
 - `signs-by-quadrant`: Determine signs by quadrant
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Sine, Cosine, and Tangent
 
@@ -252,7 +253,7 @@ The six trigonometric functions of any angle.
 - `exact-values`: Find exact values for special angles
 - `calculator-values`: Use a calculator in degree and radian mode
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Right Triangle Trigonometry
 
@@ -267,7 +268,7 @@ SOH-CAH-TOA: find sides and angles of right triangles.
 - `inverse-trig-angles`: Find angles with inverse trig
 - `elevation-depression`: Solve angle of elevation and depression problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Trigonometric Identities
 
@@ -280,7 +281,7 @@ Prove and use fundamental identities.
 - `sum-difference`: Use sum and difference formulas
 - `double-angle`: Use double-angle formulas
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 5: Trigonometric Functions
 
@@ -297,7 +298,7 @@ Graph y = a sin(b(x − h)) + k and y = a cos(b(x − h)) + k.
 - `key-points`: Use key points to sketch a period
 - `write-from-graph`: Write an equation from a graph
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Periodic Functions
 
@@ -312,7 +313,7 @@ Recognize and model repeating behavior.
 - `model-periodic`: Model periodic data
 - `other-trig-graphs`: Graph tangent and the reciprocal functions
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Amplitude and Period
 
@@ -327,7 +328,7 @@ Find and interpret amplitude and period.
 - `period`: Find and interpret period
 - `frequency`: Relate period and frequency
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Phase Shifts
 
@@ -342,7 +343,7 @@ Horizontal and vertical shifts of trig graphs.
 - `midline`: Find the midline
 - `combine-shifts`: Graph with combined shifts
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Inverse Trigonometric Functions
 
@@ -355,7 +356,7 @@ Evaluate and graph inverse sine, cosine and tangent with restricted domains.
 - `restricted-domains`: Explain the restricted domains
 - `solve-trig-equations`: Solve trigonometric equations
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 6: Trigonometric Applications
 
@@ -370,7 +371,7 @@ Solve non-right triangles with a/sin A = b/sin B = c/sin C, including the ambigu
 - `ambiguous-case`: Handle the ambiguous SSA case
 - `sines-applications`: Solve applied problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Law of Cosines
 
@@ -385,7 +386,7 @@ c² = a² + b² − 2ab cos C for any triangle.
 - `find-angles-sss`: Find angles from three sides
 - `triangle-area-trig`: Find triangle area with ½ab sin C
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Solving Triangles
 
@@ -398,7 +399,7 @@ Choose the right tool to find every side and angle.
 - `solve-completely`: Solve triangles completely
 - `check-reasonableness`: Check that a solution is reasonable
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Bearings and Angles
 
@@ -413,7 +414,7 @@ Navigation with bearings.
 - `bearing-triangles`: Solve bearing problems with triangles
 - `navigation`: Plan a route with bearings
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Applications of Trigonometry
 
@@ -428,7 +429,7 @@ Heights, distances and angles in real situations.
 - `angle-problems`: Solve multi-step angle problems
 - `model-with-trig`: Choose a trig model for a situation
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 7: Vectors
 
@@ -445,7 +446,7 @@ Break a vector into horizontal and vertical parts.
 - `component-form`: Write vectors in component form
 - `components-in-context`: Interpret components in context
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Vector Magnitude
 
@@ -458,7 +459,7 @@ Find the length and direction of a vector.
 - `direction-angle`: Find direction angle
 - `unit-vectors`: Find unit vectors
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Vector Addition
 
@@ -471,7 +472,7 @@ Add and subtract vectors graphically and with components.
 - `add-components`: Add vectors with components
 - `resultant`: Find a resultant
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Direction and Velocity
 
@@ -486,7 +487,7 @@ Use vectors for velocity and force problems.
 - `force-vectors`: Solve force problems
 - `dot-product`: Use the dot product to find angles
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 8: Parametric and Polar Functions
 
@@ -503,7 +504,7 @@ Describe motion with x(t) and y(t).
 - `eliminate-parameter`: Eliminate the parameter
 - `projectile-parametric`: Model projectile motion parametrically
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Parametric Graphs
 
@@ -518,7 +519,7 @@ Graph parametric curves and read direction and timing.
 - `orientation`: Show direction of motion
 - `cycloid`: Describe the cycloid
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Polar Coordinates
 
@@ -531,7 +532,7 @@ Locate points with (r, θ) and convert to and from rectangular form.
 - `convert-points`: Convert points between polar and rectangular
 - `convert-equations`: Convert equations between forms
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Polar Graphs
 
@@ -544,7 +545,7 @@ Graph circles, roses, cardioids and spirals.
 - `polar-families`: Recognize roses, limaçons and cardioids
 - `polar-symmetry`: Use symmetry to graph
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 9: Sequences, Series, and Limits
 
@@ -559,7 +560,7 @@ Rules, terms and recursive definitions.
 - `identify-type`: Identify the type of sequence
 - `sequence-models`: Model with sequences
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Series
 
@@ -572,7 +573,7 @@ Sums of finite and infinite series; sigma notation.
 - `infinite-geometric`: Find infinite geometric sums
 - `sigma`: Use sigma notation
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Mathematical Limits
 
@@ -587,7 +588,7 @@ What value a function approaches; one-sided limits and limits at infinity.
 - `one-sided`: Find one-sided limits
 - `limits-at-infinity`: Find limits at infinity
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Introduction to Calculus Concepts
 
@@ -602,5 +603,5 @@ Instantaneous rate of change and area under a curve.
 - `tangent-lines`: Interpret the slope of a tangent line
 - `area-under-curve`: Estimate area under a curve
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 

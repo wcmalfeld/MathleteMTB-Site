@@ -1,0 +1,38 @@
+# Ski concepts already used
+
+What existing Mathlete Ski labs already use as their central scenario, and the Ski Lab tools already planned. Research checks this before recommending a concept, so lessons don't keep recycling the same few ideas. This list is maintained by hand: `implement-mathlete-lesson` adds a row when a Ski lab ships. The full list of labs is in `../lesson-library/index.md`; MTB's concepts are in `../mtb-research/used-concepts.md`.
+
+Mountain biking labs for the same math are context, not repetition: a Ski brief may cover a unit MTB already covers. Avoid copying an MTB lab's scenario onto snow (a ski "jump trajectory" lab when three MTB labs already do jumps), unless the brief states why.
+
+**Heavily used:** none yet.
+
+**Used once (fine to revisit from a clearly different angle):**
+
+| Concept | Used by |
+|---|---|
+| Ski carving: sidecut, turn radius, edge angle and the forces of a carved turn | Carve Lab (Ski → Tuning Bench, a standalone Lab tool, not yet linked to a course) |
+
+**Planned as Ski Lab tools (named in `js/lab-categories.js`, not built):** a course lab may use one of these, but say so in the brief, since the owner may want them kept distinct.
+
+| Planned tool | Ski Lab category |
+|---|---|
+| Gravity & Friction Run | Slope Physics |
+| Kicker Air Time | Slope Physics |
+| Slope Angle Finder | Mountain Ops |
+| Snowmaking Planner | Mountain Ops |
+| Gate Timing Challenge | Race Room |
+
+**Not yet used (candidates, unverified: research must source them):**
+
+- lift capacity, line speed and queues
+- grooming, snow depth and snowpack measurements
+- trail difficulty ratings and slope angle on trail maps
+- snowfall and temperature records (weather station or SNOTEL data)
+- ski length, flex and fit
+- wax and snow temperature
+- lift-ticket and season-pass pricing
+- ski jumping and halfpipe geometry
+- alpine race scoring and FIS points
+- terrain-park feature design
+- snowmaking water and energy use
+- ski patrol and resort staffing

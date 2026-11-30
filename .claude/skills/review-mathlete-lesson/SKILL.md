@@ -1,6 +1,6 @@
 ---
 name: review-mathlete-lesson
-description: Stage 4 of the Mathlete lesson workflow. Independently audit a completed Mathlete lesson against its approved specification and research brief (mathematical accuracy, answer keys, instructional quality, MTB authenticity, curriculum alignment, functionality, accessibility, student experience), rating each PASS, NEEDS REVISION or FAIL with evidence, and write a review report. Use when asked to review, audit, QA or check a built Mathlete lesson or lab. Reports findings; makes no significant changes without approval.
+description: Stage 4 of the Mathlete lesson workflow. Independently audit a completed Mathlete lesson against its approved specification and research brief (mathematical accuracy, answer keys, instructional quality, sport authenticity (MTB, Ski, …), curriculum alignment, functionality, accessibility, student experience), rating each PASS, NEEDS REVISION or FAIL with evidence, and write a review report. Use when asked to review, audit, QA or check a built Mathlete lesson or lab. Reports findings; makes no significant changes without approval.
 argument-hint: <slug> (of an implemented lesson)
 ---
 
@@ -18,7 +18,7 @@ argument-hint: <slug> (of an implemented lesson)
 - `curriculum/workflow.md`
 - `curriculum/review-rubric.md`: the eight categories and what PASS, NEEDS REVISION and FAIL mean.
 - `curriculum/teaching-framework.md`, `curriculum/mathlete-philosophy.md`
-- `curriculum/mtb-research/source-guidelines.md`
+- `curriculum/source-guidelines.md`, and the sport's `curriculum/<sport>-research/README.md` (its limits) and `used-concepts.md`. The sport is the spec's `sport` (MTB when it has none).
 - The approved spec, its research brief (`previous:` in the spec), and the implementation report.
 - `curriculum/course-map/<course>.md`
 - The template: `lesson-specifications/templates/review-report-template.md`
@@ -40,7 +40,7 @@ Work through the rubric's eight categories in order. Record the evidence for eac
 1. **Mathematical accuracy:** recompute every spec A10 value, plus a sample from every practice set and final round, in Node with the kit's engines, independently of the lab's own tests. Then check that the lab's computed answers match.
 2. **Answer keys and checking:** for each question type, run its answer checker on the right answer, the equivalent forms, each trap and a random wrong value.
 3. **Instructional quality:** check each lesson against the framework's sequence and the spec's A6 and A7.
-4. **MTB authenticity:** check every real-world statement in the lab and spec against the brief's sources (open the links), that each disclaimer appears where students see it, and the scenario against `used-concepts.md`.
+4. **Sport authenticity:** check every real-world statement in the lab and spec against the brief's sources (open the links), that each disclaimer appears where students see it, that nothing breaks the sport's limits (for skiing: no terrain, snow-safety or equipment-setting decisions), and the scenario against that sport's `used-concepts.md`.
 5. **Curriculum alignment:**
    - Every skill in the unit is practised and tracked: compare `questionKinds()` with `content/classes/activities.mjs` and the course map.
    - Standards links resolve and are relevant.

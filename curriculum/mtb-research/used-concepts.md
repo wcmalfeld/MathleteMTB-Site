@@ -1,6 +1,6 @@
 # MTB concepts already used
 
-What existing labs already use as their central MTB scenario. Research checks this before recommending a concept, so lessons don't keep recycling the same few ideas. This list is maintained by hand: `implement-mathlete-lesson` adds a row when a lab ships. The full list of labs is in `../lesson-library/index.md`.
+What existing Mathlete MTB labs already use as their central MTB scenario (Mathlete Ski's are in `../ski-research/used-concepts.md`). Research checks this before recommending a concept, so lessons don't keep recycling the same few ideas. This list is maintained by hand: `implement-mathlete-lesson` adds a row when a lab ships. The full list of labs is in `../lesson-library/index.md`.
 
 **Heavily used (avoid as a central scenario unless there's a strong reason, stated in the brief):**
 
@@ -24,7 +24,6 @@ What existing labs already use as their central MTB scenario. Research checks th
 | Filming and production budgets | Frame the Line (Algebra 1, linear equations and functions) |
 | Bike product development and depreciation | Project Evolve (Algebra 1, exponents) |
 | Frame protection film and graphics | Wrap Lab (Algebra 1, polynomials) |
-| Ski carving | Carve Lab (Mathlete Ski) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

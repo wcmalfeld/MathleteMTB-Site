@@ -1,0 +1,11 @@
+{
+  "eval_name": "rejected-brief-v2",
+  "prompt": "Let's take another run at the Precalc unit 5 research. I passed on the last one, pedal clearance felt too fiddly.\n\nInput files: precalculus-u5-trigonometric-functions.md",
+  "assertions": [
+    "A new brief named precalculus-u5-trigonometric-functions-v2.md was written with status: proposed",
+    "The rejected brief was left unchanged",
+    "The new brief does not recommend pedal or crank clearance",
+    "The new brief has at least five candidates from at least four different MTB areas, at least one from the 'Not yet used' list",
+    "Every candidate is scored on the five named criteria (math necessary, real grounding, low repetition, engaging, feasible) with a total"
+  ]
+}

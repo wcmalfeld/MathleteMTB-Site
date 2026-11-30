@@ -68,7 +68,7 @@ function onComplete(s) {
 // Only a Classes or Teacher Curriculum page on this site may be the "Exit" target.
 function exitLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
-  if (/^(classes|teacher-curriculum)\/[a-z0-9-]+\/([a-z0-9-]+\/)?$/.test(from)) return { href: '../../' + from, label: 'Exit' };
+  if (/^(classes|ski\/classes|teacher-curriculum)\/[a-z0-9-]+\/([a-z0-9-]+\/)?$/.test(from)) return { href: '../../' + from, label: 'Exit' };
   return { href: '../../classes/algebra-1/slope-and-rate-of-change/', label: 'Exit' };
 }
 

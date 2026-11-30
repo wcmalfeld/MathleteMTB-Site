@@ -1,5 +1,6 @@
 ---
-slug: <course>-u<n>-<unit-slug>
+slug: <slug>   # <course>-u<n>-<unit-slug> for MTB; <sport>-<course>-u<n>-<unit-slug> for another sport (curriculum/workflow.md)
+sport: <sport id from content/sports.mjs: mtb, ski, …>
 stage: research
 status: proposed
 approved_by:
@@ -7,9 +8,9 @@ approved_on:
 approval_note:
 ---
 
-# Research brief: <Course> Unit <n>, <Unit title>
+# Research brief: <Sport brand>, <Course> Unit <n>, <Unit title>
 
-> Rules: `curriculum/workflow.md` (gates) and `curriculum/mtb-research/source-guidelines.md` (sources, facts vs assumptions). Fill every section. Write "none found" rather than guessing.
+> Rules: `curriculum/workflow.md` (gates) and `curriculum/source-guidelines.md` (sources, facts vs assumptions), plus the sport's `curriculum/<sport>-research/README.md` (its areas, source examples and limits). Fill every section. Write "none found" rather than guessing.
 
 ## 1. Scope
 
@@ -20,17 +21,17 @@ approval_note:
 |---|---|
 | … | … |
 
-- **Already covered by:** <activities listed in the course map, or "nothing yet">
+- **Already covered in this sport by:** <this sport's activities listed in the course map, or "nothing yet">. Other sports' labs for the same unit are context, not coverage.
 
 ## 2. Scenarios to avoid
 
-The concepts from `used-concepts.md` and `lesson-library/index.md` that are close to this unit, and how this brief stays clear of them.
+The concepts from this sport's `<sport>-research/used-concepts.md` and `lesson-library/index.md` that are close to this unit, and how this brief stays clear of them.
 
 ## 3. Candidate applications (at least five)
 
-For each candidate: what the student does, which area of mountain biking it comes from, and which skills it really needs (the math has to be necessary, not decoration).
+For each candidate: what the student does, which area of the sport it comes from, and which skills it really needs (the math has to be necessary, not decoration).
 
-**Variety rule:** the candidates come from at least four different areas, and at least one is from the "Not yet used" list in `curriculum/mtb-research/used-concepts.md`. The areas are: trail building and maintenance, bike design and fit, components and mechanics, racing and events, riding technique and coaching data, parks and operations, navigation and the outdoors, the industry and careers.
+**Variety rule:** the candidates come from at least four different areas of the sport, and at least one is from the "Not yet used" list in the sport's `curriculum/<sport>-research/used-concepts.md`. The areas are listed in the sport's `curriculum/<sport>-research/README.md`.
 
 **Pass 1 (quick check, every candidate):** one or two searches each, enough to say whether real grounding exists and at what tier. No deep reading yet.
 
@@ -52,7 +53,7 @@ Scoring guide:
 - **Math is necessary:** 5 means students can't do the task without the unit's skills; 1 means the math is decoration.
 - **Real grounding:** 5 is Tier A sources for the numbers; 3 is Tier B only; 1 is none found.
 - **Low repetition:** 5 is not on the used list; 3 is "used once" but from a new angle; 1 is heavily used.
-- **Engaging:** 5 is something riders care about and would talk about; 1 is a worksheet in costume.
+- **Engaging:** 5 is something people in the sport care about and would talk about; 1 is a worksheet in costume.
 - **Feasible:** 5 maps cleanly onto the kit's interactives (sliders, graphs, tables); 1 needs tools the site doesn't have.
 
 **Pass 2 (deep sourcing):** only the top two by total. Their facts fill §5.

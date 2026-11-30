@@ -9,6 +9,9 @@
 //
 // type: 'lab' | 'guided' | 'game' | 'practice'
 // status: 'live' (shown) | 'draft' (hidden everywhere)
+// sport: an id from content/sports.mjs (optional; 'mtb' when left out).
+//        The sport whose course pages list it first. Its skills are the
+//        shared ones, so its answers count the same for every sport.
 //
 // tracking: how the activity reports student attempts (optional).
 //   gameId:    the game id used with js/progress.js

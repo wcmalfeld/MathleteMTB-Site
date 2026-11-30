@@ -305,7 +305,17 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
 {
   const wf = read('.github/workflows/static.yml');
   check('The knowledge base is left out of the published site', ['/CLAUDE.md', '/.claude/', '/curriculum/', '/lesson-specifications/', '/product-specs/'].every(x => wf.includes(`--exclude '${x}'`)) && /path: '_site'/.test(wf));
-  check('The knowledge base has its philosophy, framework, workflow, rubric, templates, four skills and generated maps', ['CLAUDE.md', 'curriculum/mathlete-philosophy.md', 'curriculum/teaching-framework.md', 'lesson-specifications/templates/lesson-spec-template.md', 'lesson-specifications/templates/research-brief-template.md', 'lesson-specifications/templates/implementation-report-template.md', 'lesson-specifications/templates/review-report-template.md', 'curriculum/workflow.md', 'curriculum/review-rubric.md', 'curriculum/mtb-research/used-concepts.md', 'curriculum/mtb-research/source-guidelines.md', '.claude/skills/README.md', 'curriculum/course-map/algebra-1.md', 'curriculum/course-map/algebra-2.md', 'curriculum/course-map/geometry.md', 'curriculum/course-map/precalculus.md', 'curriculum/lesson-library/index.md', ...['research-mtb-lesson', 'author-mathlete-lesson', 'implement-mathlete-lesson', 'review-mathlete-lesson'].map(k => `.claude/skills/${k}/SKILL.md`)].every(f => existsSync(root + f)));
+  check('The knowledge base has its philosophy, framework, workflow, rubric, templates, four skills and generated maps', ['CLAUDE.md', 'curriculum/mathlete-philosophy.md', 'curriculum/teaching-framework.md', 'lesson-specifications/templates/lesson-spec-template.md', 'lesson-specifications/templates/research-brief-template.md', 'lesson-specifications/templates/implementation-report-template.md', 'lesson-specifications/templates/review-report-template.md', 'curriculum/workflow.md', 'curriculum/review-rubric.md', 'curriculum/mtb-research/used-concepts.md', 'curriculum/source-guidelines.md', '.claude/skills/README.md', 'curriculum/course-map/algebra-1.md', 'curriculum/course-map/algebra-2.md', 'curriculum/course-map/geometry.md', 'curriculum/course-map/precalculus.md', 'curriculum/lesson-library/index.md', ...['research-mathlete-lesson', 'author-mathlete-lesson', 'implement-mathlete-lesson', 'review-mathlete-lesson'].map(k => `.claude/skills/${k}/SKILL.md`)].every(f => existsSync(root + f)));
+  // Sports in the lesson workflow (product-specs/multiSportPlatform.md D9).
+  const { SPORTS: KB_SPORTS } = await import('../content/sports.mjs');
+  const kbSports = KB_SPORTS.filter(sp => sp.status === 'available');
+  const noFolder = kbSports.filter(sp => !['README.md', 'used-concepts.md', 'sources.md'].every(f => existsSync(root + `curriculum/${sp.id}-research/${f}`))).map(sp => sp.id);
+  check('Every available sport has a research folder (README with its areas, used-concepts.md, generated sources.md)', noFolder.length === 0 && kbSports.every(sp => /## Areas of /.test(read(`curriculum/${sp.id}-research/README.md`))), noFolder.join(', '));
+  const alg1Map = read('curriculum/course-map/algebra-1.md');
+  check('The course map lists coverage for each sport that offers the course (Algebra 1: MTB and Ski)', /Topics with a live activity:\*\* MTB \d+ of 42 · Ski \d+ of 42/.test(alg1Map) && alg1Map.includes('**Covered by (Ski):**'));
+  check('The workflow gives every sport its slug and folder, and no skill points at the old MTB-only research skill or guidelines path',
+    /`<sport>-<course>-u<unit number>-<unit slug>`/.test(read('curriculum/workflow.md')) && !existsSync(root + '.claude/skills/research-mtb-lesson') && !existsSync(root + 'curriculum/mtb-research/source-guidelines.md') &&
+    ['research-mathlete-lesson', 'author-mathlete-lesson', 'implement-mathlete-lesson', 'review-mathlete-lesson'].every(k => !/research-mtb-lesson|mtb-research\/source-guidelines/.test(read(`.claude/skills/${k}/SKILL.md`))));
   check('The implement skill can only be started by hand', /\ndisable-model-invocation: true\n/.test(read('.claude/skills/implement-mathlete-lesson/SKILL.md')));
   check('Every approved spec the lesson library links to exists', [...read('curriculum/lesson-library/index.md').matchAll(/\]\(\.\.\/\.\.\/([^)]+)\)/g)].every(m => existsSync(root + m[1])));
 }
@@ -390,6 +400,74 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   const model = loadClasses();
   check('Classes content has no id or reference problems', model.errors.length === 0, model.errors.slice(0, 5).join('; '));
   const want = renderClasses();
+
+  // Sports (content/sports.mjs, product-specs/multiSportPlatform.md D7): one list for the Lab, the catalog and Classes.
+  const { SPORT_IDS } = await import('../content/sports.mjs');
+  const { categories: labCats } = loadRegistry();
+  const catalogSports = [...read('supabase/catalog.sql').matchAll(/\('sport\.([a-z0-9-]+)', '\1', /g)].map(m => m[1]);
+  const strays = [...Object.keys(SPORTS), ...labCats.map(c => c.sport), ...catalogSports].filter(s => !SPORT_IDS.includes(s));
+  check('Every Lab and catalog sport is in content/sports.mjs, and the catalog lists every sport there',
+    strays.length === 0 && catalogSports.slice().sort().join() === SPORT_IDS.slice().sort().join(), [...new Set(strays)].join(', ') || catalogSports.join(','));
+  const toolSport = Object.fromEntries(tools.map(t => [t.id, (labCats.find(c => c.id === t.category) || {}).sport || 'mtb']));
+  const sportClash = model.activities.filter(a => a.tool && toolSport[a.tool] !== a.sport).map(a => `${a.id} (${a.sport} vs ${toolSport[a.tool]})`);
+  check('A Classes activity that is a Lab tool has the same sport as the tool', sportClash.length === 0, sportClash.join(', '));
+  check('Every course has copy for every sport (its own or the shared copy)', model.courses.every(c => SPORT_IDS.every(s => c.copy[s] && c.copy[s].card && c.copy[s].description && c.copy[s].intro)));
+
+  // Catalog and access per sport (spec D5, D6).
+  const { SPORTS: SPORT_LIST_FOR_PAGES } = await import('../content/sports.mjs');
+  const { buildCatalog } = await import('./build-catalog.mjs');
+  const cat = buildCatalog();
+  const catById = new Map(cat.resources.map(r => [r.id, r]));
+  const badActSport = model.activities.filter(a => !a.tool).filter(a => (catById.get(a.id) || {}).sport !== a.sport ||
+    !cat.relations.some(([r, to, rel]) => r === a.id && to === 'sport.' + a.sport && rel === 'requires') ||
+    cat.relations.some(([r, to, rel]) => r === a.id && rel === 'requires' && to !== 'sport.' + a.sport)).map(a => a.id);
+  check('Catalog: each Classes activity has its own sport and requires only that sport’s context', badActSport.length === 0, badActSport.join(', '));
+  const sportyCourse = model.courses.filter(c => !c.pathway).filter(c => { const r = catById.get('course.' + c.id); return !r || r.sport !== null || r.description !== c.base.description || /mountain bik|\bMTB\b/i.test(r.description); }).map(c => c.id);
+  check('Catalog: math courses are sport-neutral (no sport, their shared description)', sportyCourse.length === 0, sportyCourse.join(', '));
+  const pageSport = Object.entries(want).filter(([p]) => p.endsWith('.html')).filter(([p, h]) => {
+    const m = h.match(/<body class="[^"]*" data-sport="([a-z]+)" data-sport-name="([^"]+)">/);
+    const sp = SPORT_LIST_FOR_PAGES.find(s => p.startsWith(s.home + 'classes/')) || SPORT_LIST_FOR_PAGES[0];
+    return p !== 'index.html' && (!m || m[1] !== sp.id || m[2] !== sp.brand);
+  }).map(([p]) => p);
+  check('Every Classes page names its sport for the school-plan note (<body data-sport>)', pageSport.length === 0, pageSport.slice(0, 5).join(', '));
+  const alsoNoSport = Object.entries(want).filter(([, h]) => /<h3 class="label">Also in /.test(h) && /<div class="lab-section-head"><h3 class="label">Also in /.test(h)).map(([p]) => p);
+  check('Every “Also in …” group names its sport', alsoNoSport.length === 0, alsoNoSport.slice(0, 5).join(', '));
+  const classesJs = read('js/classes.js');
+  check('Students in a school see a note where its plan leaves out a sport', /querySelectorAll\('\[data-sport\]'\)/.test(classesJs) && /on\['sport\.' \+ sport\]/.test(classesJs));
+  const rewardsText = read('supabase/rewards.sql');
+  check('Rewards: Lab Rat counts labs of every sport, and its old MTB wording is replaced on re-run',
+    /\('lab-rat',\s*'Lab Rat',\s*'Complete five interactive labs\.'/.test(rewardsText) && /update public\.reward_achievements set description = 'Complete five interactive labs\.'\s*where id = 'lab-rat' and description = 'Complete five interactive MTB labs\.'/.test(rewardsText) && !/'MTB labs completed'/.test(read('js/rewards.js')));
+
+  // Each other sport's Classes pages (spec D3, D8), e.g. ski/classes/.
+  const { sportView } = await import('./build-classes.mjs');
+  const { SPORTS: SPORT_LIST, DEFAULT_SPORT } = await import('../content/sports.mjs');
+  const mainSport = SPORT_LIST.find(s => s.id === DEFAULT_SPORT);
+  const exists = p => want[p] !== undefined || existsSync(root + p);
+  for (const sp of SPORT_LIST.filter(s => s.id !== DEFAULT_SPORT && s.status === 'available' && s.home && (s.courses || []).length)) {
+    const v = sportView(sp.id, model);
+    const topics = v.courses.flatMap(c => c.units.flatMap(u => u.topics));
+    const paths = [v.classes, ...v.courses.map(c => v.courseHref(c)), ...topics.map(t => v.topicHref(t))].map(p => p + 'index.html');
+    check(`${sp.brand}: a Classes home, ${v.courses.length} course page(s) and ${topics.length} topic pages under ${v.classes}`, paths.every(p => want[p]) && paths.every(p => p.startsWith(v.classes)));
+    const foreignHook = topics.filter(t => { const h = want[v.topicHref(t) + 'index.html']; return h.includes(mainSport.hookHeading) || (t.hooks[DEFAULT_SPORT] && !t.hooks[sp.id] && h.includes(t.hooks[DEFAULT_SPORT].replace(/&/g, '&amp;'))); }).map(t => t.id);
+    check(`${sp.brand} topic pages show only ${sp.name} hooks (never another sport’s as their own)`, foreignHook.length === 0, foreignHook.slice(0, 5).join(', '));
+    const broken = paths.flatMap(p => [...want[p].matchAll(/(?<!<base )href="([^"]+)"/g)].map(m => m[1])
+      .filter(h => !/^(https?:|mailto:|#|\/)/.test(h)).map(h => h.replace(/[?#].*$/, '')).map(h => h.endsWith('/') || h === '' ? h + 'index.html' : h)
+      .filter(h => !exists(h)).map(h => `${p} → ${h}`));
+    check(`Every link on the ${sp.brand} Classes pages resolves`, broken.length === 0, [...new Set(broken)].slice(0, 5).join('; '));
+    const unitsNoOwn = v.courses.flatMap(c => c.units.filter(u => !u.topics.some(t => v.own(t).length)).map(u => [c, u]));
+    check(`${sp.brand} course pages mark every unit without a ${sp.name} activity “Coming to ${sp.brand}”`,
+      unitsNoOwn.every(([c, u]) => new RegExp(`id="${u.slug}"[\\s\\S]*?Coming to ${sp.brand}[\\s\\S]*?</summary>`).test(want[v.courseHref(c) + 'index.html'])));
+    check(`${sp.home}index.html links to ${v.classes}`, read(sp.home + 'index.html').includes(`href="${v.classes}"`));
+    // The labs listed there accept the topic page as their back link (each lab's main.js).
+    const listedActs = [...new Map(topics.flatMap(t => t.activities.map(a => [a.id + ' ' + t.id, [a, t]]))).values()];
+    const noBack = listedActs.filter(([a, t]) => {
+      const f = a.route.replace(/\?.*$/, '') + 'main.js';
+      if (!existsSync(root + f)) return false;
+      const m = read(f).match(/if \((\/\^.*?\$\/)\.test\(from\)\)/);
+      return !m || !new RegExp(m[1].slice(1, -1)).test(v.topicHref(t));
+    }).map(([a]) => a.id);
+    check(`Labs on the ${sp.brand} Classes pages link back to them (their ?from= rule accepts ${v.classes}…)`, noBack.length === 0, [...new Set(noBack)].join(', '));
+  }
   const staleC = Object.entries(want).filter(([p, h]) => !existsSync(root + p) || read(p) !== h).map(([p]) => p);
   check('Classes pages and supabase/curriculum.sql are up to date (node scripts/build-classes.mjs)', staleC.length === 0, staleC.slice(0, 5).join(', '));
   const mathCourses = model.courses.filter(c => !c.pathway);

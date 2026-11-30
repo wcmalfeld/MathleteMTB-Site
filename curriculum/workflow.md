@@ -14,16 +14,24 @@ How a Mathlete lesson goes from an idea to a reviewed lab. All four skills follo
 
 | # | Stage | Skill | Writes | Ends when |
 |---|---|---|---|---|
-| 1 | Research | `research-mtb-lesson` | `curriculum/mtb-research/<slug>.md` (`status: proposed`) | **Gate A:** the owner approves one concept, and the brief becomes `status: approved` |
+| 1 | Research | `research-mathlete-lesson` | `curriculum/<sport>-research/<slug>.md` (`status: proposed`) | **Gate A:** the owner approves one concept, and the brief becomes `status: approved` |
 | 2 | Author | `author-mathlete-lesson` | `lesson-specifications/drafts/<slug>.md` (`status: draft`) | **Gate B:** the owner approves the spec; it moves to `approved/<course>/<slug>.md` with `status: approved` |
 | 3 | Implement | `implement-mathlete-lesson` (manual only) | the lab, plus `lesson-specifications/reports/<slug>-implementation.md` | every required check has run, with its output recorded in the report |
 | 4 | Review | `review-mathlete-lesson` | `lesson-specifications/reports/<slug>-review.md` | **Gate C:** the owner reads the verdict and signs off or asks for revisions |
 
 A skill **must not start** until the previous stage's gate is passed. On starting, it checks the gate and **stops and says so** if the gate isn't passed. It never works around a missing approval.
 
+## Sports
+
+Every lesson is for one sport (`content/sports.mjs`: `mtb`, `ski`, …). All sports share the same courses, units, topics and skill ids (`product-specs/multiSportPlatform.md`); a sport adds its own labs, hooks and research. When a request doesn't name a sport, it's Mathlete MTB, the default; say so.
+
+- A sport can only have lessons for the courses it offers (`courses` in `content/sports.mjs`). Ski offers Algebra 1 for now.
+- Each sport has its own research folder, `curriculum/<sport>-research/`, with its areas of the sport, its source examples and limits (`README.md`) and its own `used-concepts.md`. The source rules for every sport are in `curriculum/source-guidelines.md`.
+- Coverage is per sport. A unit another sport already covers is still open for this one; that sport's labs are context, not repetition.
+
 ## The lesson slug
 
-One slug identifies a lesson through every stage: `<course>-u<unit number>-<unit slug>`. For example, `geometry-u1-foundations-of-geometry` or `algebra-2-u7-sequences-and-series`.
+One slug identifies a lesson through every stage: `<course>-u<unit number>-<unit slug>` for Mathlete MTB, and `<sport>-<course>-u<unit number>-<unit slug>` for any other sport. For example, `geometry-u1-foundations-of-geometry`, `algebra-2-u7-sequences-and-series` or `ski-algebra-1-u3-linear-relationships`. MTB slugs have no prefix because MTB came first; every slug written before Mathlete Ski stays valid.
 
 - Course and unit come from `curriculum/course-map/<course>.md`.
 - One slug covers one unit, which may contain several topics or lessons.
@@ -36,6 +44,7 @@ Every workflow file starts with YAML frontmatter:
 ```yaml
 ---
 slug: geometry-u1-foundations-of-geometry
+sport: mtb                                    # mtb when left out (files from before Mathlete Ski)
 stage: research | spec | implementation | review
 status: proposed | approved | rejected        # research
 status: draft | approved | superseded         # spec
@@ -44,7 +53,7 @@ verdict: pass | needs-revision | fail         # review
 approved_by: owner                            # gates A and B only
 approved_on: 2026-11-28
 approval_note: "Approved in chat: “go with the berm-drainage concept.”"
-previous: curriculum/mtb-research/<slug>.md   # the file this stage built on
+previous: curriculum/<sport>-research/<slug>.md   # the file this stage built on
 ---
 ```
 

@@ -1,6 +1,6 @@
 ---
 name: author-mathlete-lesson
-description: Stage 2 of the Mathlete lesson workflow. Turn an APPROVED research brief into a complete lesson specification (metadata, standards and objectives, prerequisites, MTB context, concepts, teaching sequence, worked examples, practice, interactive requirements, a question bank with hints, solutions and verified answer keys, assessment and mastery criteria, sources, acceptance criteria), with educational content kept separate from software requirements. Use when asked to write, draft or author a Mathlete lesson spec or PRD. Requires an approved research brief; does not research or write code.
+description: Stage 2 of the Mathlete lesson workflow. Turn an APPROVED research brief into a complete lesson specification (metadata, standards and objectives, prerequisites, sport context (MTB, Ski, …), concepts, teaching sequence, worked examples, practice, interactive requirements, a question bank with hints, solutions and verified answer keys, assessment and mastery criteria, sources, acceptance criteria), with educational content kept separate from software requirements. Use when asked to write, draft or author a Mathlete lesson spec or PRD. Requires an approved research brief; does not research or write code.
 argument-hint: <slug> (from an approved research brief)
 ---
 
@@ -24,12 +24,13 @@ argument-hint: <slug> (from an approved research brief)
 
 ## Inputs
 
-- **Required:** the slug of an approved research brief, `curriculum/mtb-research/<slug>.md`.
+- **Required:** the slug of an approved research brief, `curriculum/<sport>-research/<slug>.md` (MTB slugs have no prefix; another sport's start with it, e.g. `ski-algebra-1-u3-…`: `curriculum/workflow.md` → Sports).
+- **The sport** comes from the brief's `sport` (MTB when it has none). Copy it into the spec's frontmatter; the spec's context (A4), roles and disclaimers are that sport's, including its limits in `curriculum/<sport>-research/README.md`.
 - **Optional:** the owner's notes on length, difficulty or emphasis.
 
 ## Gate check (stop if it fails)
 
-1. **The brief must be approved.** It needs `status: approved`, `approved_on` and an `approval_note`. If it's `proposed` or missing, stop: say research or approval is needed, and offer `research-mtb-lesson`. Never treat a proposed brief as approved.
+1. **The brief must be approved.** It needs `status: approved`, `approved_on` and an `approval_note`. If it's `proposed` or missing, stop: say research or approval is needed, and offer `research-mathlete-lesson`. Never treat a proposed brief as approved.
 2. **Don't repeat a spec:**
    - `lesson-specifications/drafts/<slug>.md` exists: ask whether to revise it.
    - `approved/<course>/<slug>.md` exists: stop, since it's already approved, and point to implementation.

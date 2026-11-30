@@ -16,17 +16,14 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { loadClasses } from '../content/classes/model.mjs';
+import { SPORTS as SPORT_LIST } from '../content/sports.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const read = f => readFileSync(root + f, 'utf8');
 const SITE = 'https://www.mathletemtb.com/';
 
-const SPORTS = {
-  mtb: { name: 'Mountain Biking', description: 'Math and physics through trails, jumps, bikes and racing.', status: 'available' },
-  ski: { name: 'Skiing', description: 'Math and physics on the mountain: slopes, snow, speed and air.', status: 'available' },
-  surf: { name: 'Surfing', description: 'Waves, tides and boards.', status: 'coming_soon' },
-  climb: { name: 'Climbing', description: 'Angles, forces and routes on the wall.', status: 'coming_soon' }
-};
+// Sport contexts come from the one list of sports (content/sports.mjs, spec D7).
+const SPORTS = Object.fromEntries(SPORT_LIST.map(s => [s.id, { name: s.name, description: s.catalog, status: s.status }]));
 const FEATURES = [
   { id: 'feature.practice-engine', name: 'Academic Practice Engine',
     description: 'Saves every answer, the student dashboard, Review My Mistakes and goals. Without it, work in this organization isn’t saved.' },
@@ -57,7 +54,8 @@ export function buildCatalog() {
   Object.entries(SPORTS).forEach(([id, s], i) => add({ id: 'sport.' + id, slug: id, type: 'sport', sport: id, sort_order: 10 + i, ...s }));
   courses.forEach(c => add({
     id: 'course.' + c.id, slug: c.slug, name: c.name, type: 'course', subject: c.subject, course_id: c.id,
-    description: c.description, objectives: c.units.map(u => u.title), url: `classes/${c.slug}/`, sort_order: 100 + c.order
+    // Courses are sport-neutral (spec D5): their shared copy, not any sport's.
+    description: c.base.description || c.description, objectives: c.units.map(u => u.title), url: `classes/${c.slug}/`, sort_order: 100 + c.order
   }));
   // Live public labs from the Learning Lab.
   tools.filter(t => t.status === 'live' && t.access === 'public').forEach((t, i) => {
@@ -79,11 +77,11 @@ export function buildCatalog() {
       return;
     }
     add({
-      id: a.id, slug: a.id, name: a.title, type: a.type === 'lab' ? 'lab' : 'module', sport: 'mtb', description: a.summary,
+      id: a.id, slug: a.id, name: a.title, type: a.type === 'lab' ? 'lab' : 'module', sport: a.sport, description: a.summary,
       subject: courses.find(c => c.id === home).subject, course_id: home, objectives: a.objectives || [], skills: a.skills || [],
       game_ids: a.tracking ? [a.tracking.gameId] : [], thumbnail: a.image || null, url: a.route, sort_order: 300 + i
     });
-    rel.push([a.id, 'sport.mtb', 'requires']);
+    rel.push([a.id, 'sport.' + a.sport, 'requires']);
     rel.push([a.id, 'course.' + home, 'part_of']);
   });
   // Labs still being built: listed as coming soon, so plans can include them ahead of time.

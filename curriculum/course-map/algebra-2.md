@@ -4,10 +4,11 @@
 
 Build on Algebra 1 by exploring more advanced equations, functions, polynomials, and mathematical relationships.
 
-- **Course id:** `alg2` · **Page:** `classes/algebra-2/`
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** 41 of 43
+- **Course id:** `alg2` · **Pages:** `classes/algebra-2/` (MTB)
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 41 of 43
+- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
-| # | Unit | Topics | Activities |
+| # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Equations and Inequalities | 6 | Race-Day Workshop, Trail Dynamics Lab, Enduro Route Intelligence Lab |
 | 2 | Functions | 5 | Ride Systems Lab |
@@ -635,7 +636,7 @@ Sequences with a common difference: explicit and recursive rules.
 - `explicit-rule`: Write the explicit rule aₙ = a₁ + (n − 1)d
 - `recursive-rule`: Write a recursive rule
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Geometric Sequences
 
@@ -681,7 +682,7 @@ Read and write sums with sigma notation.
 - `write-sigma`: Write a series in sigma notation
 - `sigma-properties`: Use properties of sums
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 9: Probability and Statistics
 

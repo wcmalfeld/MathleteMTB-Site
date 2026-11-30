@@ -34,15 +34,15 @@ Checked against `teaching-framework.md`:
 - Feedback names the specific misconception.
 - The final assessment covers every topic, and its pass mark is stated.
 
-## 4. MTB authenticity and honesty
+## 4. Sport authenticity and honesty
 
 Checked against `mathlete-philosophy.md` → Honesty:
 - Every real-world claim traces to the approved research brief and its sources.
 - Verified facts and modeling assumptions are labelled as such.
 - Fictional data and organizations are labelled, and no real brand or person is presented as fictional.
 - The required disclaimers are visible to students.
-- There is no riding, setup, construction, training, medical or diagnostic advice.
-- The scenario doesn't repeat one in `mtb-research/used-concepts.md` without a stated reason.
+- There is no riding, skiing, setup, construction, training, medical or diagnostic advice, and nothing that reads as a decision about real terrain or conditions.
+- The scenario doesn't repeat one in the sport's `<sport>-research/used-concepts.md` without a stated reason.
 
 ## 5. Curriculum alignment
 

@@ -6,12 +6,14 @@ Four Claude Code skills take a lesson from an idea to a reviewed lab, with an ow
 
 | Stage | Skill | How to start it | It writes | Then you… |
 |---|---|---|---|---|
-| 1 Research | `research-mtb-lesson` | Ask: *"Research an MTB lesson for Geometry unit 1"* (or type `/research-mtb-lesson geometry unit 1`) | `curriculum/mtb-research/<slug>.md` (proposed): five or more candidate applications, a recommendation, sourced facts kept separate from assumptions | **Gate A:** approve a concept by name: *"Approved: go with the trail-drainage concept."* |
+| 1 Research | `research-mathlete-lesson` | Ask: *"Research an MTB lesson for Geometry unit 1"* or *"Research a Mathlete Ski lesson for Algebra 1 unit 3"* (or type `/research-mathlete-lesson ski algebra 1 unit 3`) | `curriculum/<sport>-research/<slug>.md` (proposed): five or more candidate applications, a recommendation, sourced facts kept separate from assumptions | **Gate A:** approve a concept by name: *"Approved: go with the trail-drainage concept."* |
 | 2 Author | `author-mathlete-lesson` | *"Author the spec for geometry-u1-…"* (or `/author-mathlete-lesson <slug>`) | `lesson-specifications/drafts/<slug>.md`: Part A educational content, Part B implementation requirements, with verified answer keys | **Gate B:** read it, then approve by name: *"Spec approved: geometry-u1-…"*. It moves to `approved/<course>/`. |
 | 3 Implement | `implement-mathlete-lesson` | **Manual only:** type `/implement-mathlete-lesson <slug>` | the lab in `learning-lab/<id>/`, its site wiring, tests and docs, and `lesson-specifications/reports/<slug>-implementation.md` (every file changed, check output, what's incomplete) | Re-run the SQL it lists in Supabase. Decide on commits. |
 | 4 Review | `review-mathlete-lesson` | *"Review <slug>"* (or `/review-mathlete-lesson <slug>`) | `lesson-specifications/reports/<slug>-review.md`: PASS / NEEDS REVISION / FAIL for 8 categories, with findings and evidence | **Gate C:** sign off, or send findings back to stage 2 or 3 |
 
-**Slugs:** `<course>-u<unit>-<unit-slug>`, for example `geometry-u1-foundations-of-geometry`. Find unit numbers and titles in [`curriculum/course-map/`](../../curriculum/course-map/). Topics with no lab yet are marked "nothing yet".
+**Sports:** every lesson is for one sport (`content/sports.mjs`); a request that names none is Mathlete MTB. Each sport has its own research folder (`curriculum/<sport>-research/`) and its own coverage in the course map.
+
+**Slugs:** `<course>-u<unit>-<unit-slug>` for MTB, for example `geometry-u1-foundations-of-geometry`; `<sport>-<course>-u<unit>-<unit-slug>` for another sport, for example `ski-algebra-1-u3-linear-relationships`. Find unit numbers and titles in [`curriculum/course-map/`](../../curriculum/course-map/). Topics with no lab yet are marked "nothing yet".
 
 ## Guarantees
 
@@ -25,7 +27,7 @@ Four Claude Code skills take a lesson from an idea to a reviewed lab, with an ow
 ```
 .claude/skills/
   README.md                          this file
-  research-mtb-lesson/SKILL.md       stage 1
+  research-mathlete-lesson/SKILL.md  stage 1 (any sport)
   author-mathlete-lesson/SKILL.md    stage 2
   implement-mathlete-lesson/SKILL.md stage 3 (manual)
   review-mathlete-lesson/SKILL.md    stage 4

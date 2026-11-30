@@ -302,7 +302,7 @@
     return el('ul', { class: 'stat-row' },
       el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Problems solved'), el('p', { class: 'stat-value' }, String(s.problems))),
       el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Lessons completed'), el('p', { class: 'stat-value' }, String(s.lessons))),
-      el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'MTB labs completed'), el('p', { class: 'stat-value' }, String(s.labs))),
+      el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Labs completed'), el('p', { class: 'stat-value' }, String(s.labs))),
       el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Units explored'), el('p', { class: 'stat-value' }, String(m.units_practiced))),
       el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Courses in progress'), el('p', { class: 'stat-value' }, String(m.courses))),
       el('li', { class: 'stat' }, el('p', { class: 'stat-label' }, 'Goal days'), el('p', { class: 'stat-value' }, String(s.goal_days))));

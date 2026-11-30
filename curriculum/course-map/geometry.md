@@ -2,12 +2,13 @@
 
 # Geometry
 
-Discover how geometry explains mountain bike design, trail construction, angles, jumps, distances, and three-dimensional objects.
+Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
-- **Course id:** `geo` · **Page:** `classes/geometry/`
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** 1 of 43
+- **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB)
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 1 of 43
+- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
-| # | Unit | Topics | Activities |
+| # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Foundations of Geometry | 4 | — |
 | 2 | Reasoning and Proof | 4 | — |
@@ -32,7 +33,7 @@ Use the undefined terms of geometry and the notation for naming figures.
 - `intersections`: Describe intersections of lines and planes
 - `postulates`: Use basic postulates about points, lines and planes
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Segments and Angles
 
@@ -47,7 +48,7 @@ Measure and construct segments and angles; use the segment and angle addition po
 - `measure-angles`: Measure and classify angles
 - `angle-addition`: Use the angle addition postulate
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Angle Relationships
 
@@ -62,7 +63,7 @@ Complementary, supplementary, vertical and linear-pair angles.
 - `vertical-angles`: Use vertical angles
 - `solve-angle-equations`: Write and solve equations from angle relationships
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Parallel and Perpendicular Lines
 
@@ -75,7 +76,7 @@ Angles formed by a transversal, and conditions that make lines parallel or perpe
 - `prove-parallel`: Use angle pairs to show lines are parallel
 - `perpendicular`: Use properties of perpendicular lines
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 2: Reasoning and Proof
 
@@ -90,7 +91,7 @@ Inductive and deductive reasoning, and counterexamples.
 - `counterexamples`: Disprove a conjecture with a counterexample
 - `deductive`: Draw conclusions by deductive reasoning
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Conditional Statements
 
@@ -103,7 +104,7 @@ If-then statements, their converse, inverse and contrapositive, and biconditiona
 - `related-conditionals`: Write converse, inverse and contrapositive
 - `truth-values`: Decide whether statements are true
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Geometric Proofs
 
@@ -116,7 +117,7 @@ Write two-column and paragraph proofs using definitions, postulates and theorems
 - `two-column`: Write two-column proofs
 - `paragraph-proofs`: Write paragraph proofs
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Congruence Statements
 
@@ -129,7 +130,7 @@ Write congruence statements and use corresponding parts.
 - `corresponding-parts`: Identify corresponding parts
 - `cpctc`: Use CPCTC in proofs
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 3: Triangles
 
@@ -146,7 +147,7 @@ Classify triangles by sides and by angles.
 - `by-angles`: Classify triangles by angles
 - `triangle-inequality`: Use the triangle inequality
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Triangle Angle Relationships
 
@@ -161,7 +162,7 @@ Angle sum and exterior angle theorems.
 - `exterior-angle`: Use the exterior angle theorem
 - `isosceles-angles`: Use base angles of isosceles triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Triangle Congruence
 
@@ -174,7 +175,7 @@ Prove triangles congruent with SSS, SAS, ASA, AAS and HL.
 - `prove-congruent`: Prove triangles congruent
 - `use-congruence`: Use congruent triangles to find measures
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Similar Triangles
 
@@ -189,7 +190,7 @@ Prove triangles similar (AA, SAS~, SSS~) and use proportions.
 - `proportions`: Use proportional sides to find lengths
 - `indirect-measurement`: Solve indirect-measurement problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Pythagorean Theorem
 
@@ -204,7 +205,7 @@ a² + b² = c² for right triangles, and its converse.
 - `converse`: Use the converse to test for right triangles
 - `pythagorean-applications`: Solve distance and length problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Special Right Triangles
 
@@ -217,7 +218,7 @@ a² + b² = c² for right triangles, and its converse.
 - `thirty-sixty`: Use 30-60-90 ratios
 - `special-applications`: Solve problems with special right triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 4: Quadrilaterals and Polygons
 
@@ -232,7 +233,7 @@ Classify quadrilaterals and use their properties.
 - `quadrilateral-hierarchy`: Explain how quadrilateral types are related
 - `trapezoids-kites`: Use properties of trapezoids and kites
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Parallelograms
 
@@ -247,7 +248,7 @@ Properties of parallelograms and ways to prove a quadrilateral is one.
 - `prove-parallelogram`: Prove a quadrilateral is a parallelogram
 - `coordinate-parallelograms`: Check parallelograms on a coordinate grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Rectangles and Rhombuses
 
@@ -260,7 +261,7 @@ Special parallelograms: rectangles, rhombuses and squares.
 - `rhombus-properties`: Use properties of rhombuses
 - `square-properties`: Use properties of squares
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Regular Polygons
 
@@ -275,7 +276,7 @@ Name polygons and find measures in regular polygons.
 - `regular-angle-measures`: Find angle measures in regular polygons
 - `regular-area`: Find the area of regular polygons
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Interior and Exterior Angles
 
@@ -288,7 +289,7 @@ Polygon angle-sum theorems.
 - `exterior-sum`: Use the 360° exterior angle sum
 - `find-n`: Find the number of sides from an angle measure
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 5: Transformations
 
@@ -303,7 +304,7 @@ Slide figures with vectors and coordinate rules.
 - `translation-rules`: Write translation rules
 - `vector-notation`: Describe translations with vectors
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Reflections
 
@@ -316,7 +317,7 @@ Reflect figures over lines, including the axes and y = x.
 - `reflection-rules`: Use coordinate rules for reflections
 - `compose-reflections`: Compose reflections
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Rotations
 
@@ -331,7 +332,7 @@ Rotate figures about a point.
 - `rotation-rules`: Use rules for 90°, 180° and 270° rotations
 - `rotational-symmetry`: Find rotational symmetry
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Dilations
 
@@ -344,7 +345,7 @@ Enlarge or reduce figures by a scale factor from a center.
 - `scale-factor`: Find a scale factor
 - `dilation-properties`: Explain what dilations preserve
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Symmetry
 
@@ -357,7 +358,7 @@ Line and rotational symmetry.
 - `rotational-order`: Find the order of rotational symmetry
 - `symmetry-in-design`: Use symmetry in design
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 6: Similarity and Scale
 
@@ -372,7 +373,7 @@ Use scale factors to relate similar figures and their perimeters, areas and volu
 - `perimeter-area-ratios`: Use ratios of perimeters and areas
 - `volume-ratios`: Use ratios of volumes
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Proportional Reasoning
 
@@ -385,7 +386,7 @@ Set up and solve proportions in geometric situations.
 - `side-splitter`: Use the triangle proportionality theorem
 - `proportion-applications`: Solve real-world proportion problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Similar Figures
 
@@ -398,7 +399,7 @@ Decide whether figures are similar and find missing measures.
 - `missing-measures`: Find missing sides and angles
 - `similarity-transformations`: Describe similarity transformations
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Scale Drawings
 
@@ -413,7 +414,7 @@ Read and make scale drawings and maps.
 - `make-scale-drawing`: Make a scale drawing
 - `map-distances`: Find distances on maps
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 7: Circles
 
@@ -430,7 +431,7 @@ C = πd: the distance around a circle.
 - `find-radius`: Find radius from circumference
 - `rolling-distance`: Solve rolling-distance problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Area of Circles
 
@@ -443,7 +444,7 @@ A = πr² and areas of sectors.
 - `sector-area`: Find the area of a sector
 - `composite-circles`: Find areas of shapes made with circles
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Arc Length
 
@@ -458,7 +459,7 @@ Find the length of part of a circle from its central angle.
 - `arc-measure`: Find arc measures
 - `arc-applications`: Solve arc-length problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Central and Inscribed Angles
 
@@ -471,7 +472,7 @@ Relationships between central angles, inscribed angles and their arcs.
 - `inscribed-angles`: Use the inscribed angle theorem
 - `inscribed-polygons`: Use inscribed quadrilaterals and triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Tangents and Secants
 
@@ -486,7 +487,7 @@ Properties of tangent lines and angles and segments formed by secants.
 - `tangent-segments`: Use congruent tangent segments
 - `secant-angles-segments`: Use angle and segment relationships for secants
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 8: Area and Volume
 
@@ -503,7 +504,7 @@ Areas of triangles, quadrilaterals and other polygons.
 - `area-formulas`: Choose and apply area formulas
 - `area-on-grid`: Find areas on a coordinate grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Surface Area
 
@@ -516,7 +517,7 @@ Surface areas of prisms, cylinders, pyramids, cones and spheres.
 - `pyramids-cones`: Find surface areas of pyramids and cones
 - `spheres`: Find surface areas of spheres
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Volume
 
@@ -531,7 +532,7 @@ Volumes of prisms, cylinders, pyramids, cones and spheres.
 - `pyramid-cone-volume`: Find volumes of pyramids and cones
 - `sphere-volume`: Find volumes of spheres
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Composite Figures
 
@@ -546,7 +547,7 @@ Break complicated shapes and solids into simpler ones.
 - `decompose-3d`: Find volumes of composite solids
 - `subtract-regions`: Subtract regions to find areas and volumes
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Three-Dimensional Geometry
 
@@ -559,7 +560,7 @@ Cross-sections, nets and solids of revolution.
 - `nets`: Match nets to solids
 - `solids-of-revolution`: Identify solids of revolution
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 9: Coordinate Geometry
 
@@ -576,7 +577,7 @@ d = √((x₂ − x₁)² + (y₂ − y₁)²), the Pythagorean theorem on a gri
 - `distance-and-pythagoras`: Connect the distance formula to the Pythagorean theorem
 - `perimeter-on-grid`: Find perimeters on a grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Midpoint Formula
 
@@ -591,7 +592,7 @@ The midpoint of a segment and finding an endpoint from a midpoint.
 - `find-endpoint`: Find an endpoint from a midpoint
 - `midpoint-applications`: Use midpoints in problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Slope Review
 
@@ -620,7 +621,7 @@ Write equations of lines, including parallel and perpendicular lines.
 - `parallel-perpendicular-lines`: Write equations of parallel and perpendicular lines
 - `perpendicular-bisectors`: Find perpendicular bisectors
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Coordinate Proofs
 
@@ -633,5 +634,5 @@ Prove geometric properties with coordinates.
 - `prove-with-coordinates`: Prove properties using distance, midpoint and slope
 - `classify-on-grid`: Classify triangles and quadrilaterals on a grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 

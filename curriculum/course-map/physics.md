@@ -4,10 +4,11 @@
 
 Trail Physics: the mechanics of mountain biking. Kinematics, vectors, projectile motion, Newton’s laws, friction, circular motion, energy, momentum, rotation, fluids, oscillations, waves and thermodynamics.
 
-- **Course id:** `phys1` · **Page:** `classes/trail-physics/`
-- **Units:** 6 · **Topics:** 17 · **Topics with a live activity:** 9 of 17
+- **Course id:** `phys1` · **Pages:** `classes/trail-physics/` (MTB)
+- **Units:** 6 · **Topics:** 17 · **Topics with a live activity:** MTB 9 of 17
+- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
-| # | Unit | Topics | Activities |
+| # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Physics Foundations | 3 | Introduction to Physics, Berm Lab |
 | 2 | Understanding Motion | 3 | Newton’s Laws of Motion, Jump Lab |
@@ -96,7 +97,7 @@ Position, displacement, velocity and acceleration, and the graphs and equations 
 - `motion-graphs`: Read and sketch position-, velocity- and acceleration-time graphs
 - `free-fall`: Describe free fall, with g ≈ 9.8 m/s²
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Vectors
 
@@ -211,7 +212,7 @@ Kinetic, gravitational and elastic potential energy, conservation of mechanical 
 - `energy-losses`: Account for energy lost to friction and other non-conservative forces
 - `gravitation`: Describe Newton’s law of gravitation and gravitational fields
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Work and Power
 
@@ -228,7 +229,7 @@ Work, the work-energy theorem, power and efficiency: what it costs to ride a tra
 - `power-to-weight`: Compare riders using power-to-weight ratio
 - `efficiency`: Calculate and interpret energy efficiency
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Momentum and Collisions
 
@@ -245,7 +246,7 @@ Momentum, impulse and conservation of momentum, and why stretching out a collisi
 - `conservation`: Use conservation of momentum in a collision
 - `collision-types`: Tell elastic and inelastic collisions apart
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 5: Bike Mechanics
 
@@ -284,7 +285,7 @@ Density, pressure, Pascal’s principle and hydraulics, buoyancy, flow and air r
 - `continuity`: Use the continuity equation for steady flow
 - `bernoulli-drag`: Describe Bernoulli’s principle and air resistance
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Oscillations
 
@@ -301,7 +302,7 @@ Restoring forces, simple harmonic motion, period and frequency, energy in a spri
 - `energy-in-shm`: Track spring and kinetic energy through an oscillation
 - `damping`: Describe how damping changes an oscillation
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 6: Waves & Temperature
 
@@ -320,7 +321,7 @@ Wave motion, wavelength, frequency and speed, superposition and interference, so
 - `interference`: Predict constructive and destructive interference
 - `sound`: Describe sound as a wave, and resonance
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Thermodynamics
 
@@ -338,7 +339,7 @@ Temperature, heat and thermal energy, heat transfer, the ideal gas law and the f
 - `first-law`: Apply the first law of thermodynamics with a stated sign convention
 - `second-law`: Explain the second law and why no engine is 100% efficient
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 
 ---
@@ -347,10 +348,11 @@ Temperature, heat and thermal energy, heat transfer, the ideal gas law and the f
 
 Trail Technology: electricity, magnetism and optics through e-bike motors and batteries, circuits, sensors, wireless bike computers, lights and eyewear.
 
-- **Course id:** `phys2` · **Page:** `classes/trail-technology/`
-- **Units:** 3 · **Topics:** 11 · **Topics with a live activity:** 0 of 11
+- **Course id:** `phys2` · **Pages:** `classes/trail-technology/` (MTB)
+- **Units:** 3 · **Topics:** 11 · **Topics with a live activity:** MTB 0 of 11
+- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
-| # | Unit | Topics | Activities |
+| # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Electricity | 5 | — |
 | 2 | Magnetism & Wireless Technology | 3 | — |
@@ -371,7 +373,7 @@ How mechanics connects to the electrical systems on a modern bike.
 - `energy-chain`: Trace energy from battery to motor to wheel
 - `mechanics-to-electricity`: Connect force, energy and power to their electrical versions
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Electric Charge and Electric Field
 
@@ -387,7 +389,7 @@ Charge, conductors and insulators, Coulomb’s law and electric fields.
 - `coulombs-law`: Use Coulomb’s law
 - `fields`: Draw and interpret electric field lines
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Electric Potential and Capacitors
 
@@ -403,7 +405,7 @@ Voltage as energy per charge, potential energy, equipotentials and capacitors.
 - `capacitors`: Calculate capacitance and the energy a capacitor stores
 - `equipotentials`: Interpret equipotential lines and field strength
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Current, Resistance and Ohm’s Law
 
@@ -420,7 +422,7 @@ Current, resistance and resistivity, Ohm’s law, electrical power and heating, 
 - `resistivity`: Explain how material, length and thickness set resistance
 - `ac-dc`: Tell alternating and direct current apart
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Circuits and DC Instruments
 
@@ -437,7 +439,7 @@ Series and parallel circuits, voltage drops, internal resistance, meters and cap
 - `meters`: Describe how to measure current and voltage
 - `rc-circuits`: Describe how a capacitor charges and discharges in a circuit
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 2: Magnetism & Wireless Technology
 
@@ -456,7 +458,7 @@ Magnetic poles and fields, the force on a moving charge and on a current, and ho
 - `motors`: Explain how an electric motor turns current into rotation
 - `sensors`: Explain how a magnet and sensor measure wheel speed
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Electromagnetic Induction
 
@@ -473,7 +475,7 @@ Magnetic flux, Faraday’s and Lenz’s laws, generators, eddy currents, transfo
 - `generators`: Explain how a generator or dynamo makes electricity
 - `transformers-ac`: Describe transformers and AC
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Electromagnetic Waves
 
@@ -489,7 +491,7 @@ Electromagnetic waves, the spectrum, frequency, wavelength and energy, and how t
 - `wireless`: Explain how radio waves carry signals for GPS and Bluetooth
 - `energy`: Relate a wave’s frequency to the energy it carries
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ## Unit 3: Light & Optics
 
@@ -508,7 +510,7 @@ Reflection, refraction and total internal reflection, mirrors and lenses, focal 
 - `thin-lens`: Use the thin-lens equation to locate an image
 - `magnification`: Calculate magnification
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Vision and Optical Instruments
 
@@ -524,7 +526,7 @@ The eye as an optical system, accommodation, peripheral vision, corrective lense
 - `correction`: Explain how corrective lenses work
 - `instruments`: Describe how lenses combine in cameras and other instruments
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
 ### Wave Optics
 
@@ -540,5 +542,5 @@ Light as a wave: interference, diffraction, polarization and thin films.
 - `polarization`: Explain polarization and how polarized lenses cut glare
 - `thin-film`: Explain thin-film interference in lens coatings
 
-**Covered by:** nothing yet (a gap: a candidate for the next lesson).
+**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 

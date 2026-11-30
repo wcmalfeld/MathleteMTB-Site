@@ -32,6 +32,7 @@ disable-model-invocation: true
 | Exact roots | `learning-lab/trail-dynamics-lab/` |
 
   Read that lab's `docs/<ID>.md` too.
+- **For another sport (the spec's `sport`, e.g. Ski):** build the lab the same way, from the same references. For its look, see Carve Lab (`learning-lab/carve-lab/`, `docs/CARVE-LAB.md`) and the Ski styling (`body.lab--ski` in `css/lab.css`). Labs of every sport live in `learning-lab/<id>/`; the `sport` field decides where they're listed (`product-specs/multiSportPlatform.md` D4).
 - **Note for Geometry and Precalculus:** no lab exists yet. The kit has no geometry or construction engine and no trigonometry or unit-circle engine. Plan any new kit module in the report before writing it, and keep the kit free of lab names.
 
 ## Gate check (stop if it fails)
@@ -53,13 +54,14 @@ disable-model-invocation: true
    - **Ids:** question ids are lowercase and unique.
    - **Isolation:** only `main.js` touches the site, and CSS is scoped under the root class.
 4. **Wire it into the site** (and only these places):
-   1. Add the activity and its skills map in `content/classes/activities.mjs`.
+   1. Add the activity and its skills map in `content/classes/activities.mjs`, with `sport: '<sport>'` for any sport other than MTB. It then appears first on that sport's topic pages (e.g. `ski/classes/…`) and under "Also in …" on the others'.
    2. If the spec says it replaces something, set `listed: false` on the old activity.
-   3. Update `mtb` hooks in `content/classes/curriculum.mjs` only if the spec says so.
+   3. Update the topic hooks in `content/classes/curriculum.mjs` (`{ mtb: '…', ski: '…' }`) only if the spec says so.
    4. Run `node scripts/build-classes.mjs` and `node scripts/build-catalog.mjs`.
    5. Add the activity row and the `<id>.final` assessment row to `supabase/rewards.sql`.
    6. In `scripts/check-site.mjs`: the `LABS` entry, a disclaimer check (the B6 strings), the topic → lesson link check, and the kit-coupling list.
-   7. Run `node scripts/build-knowledge-base.mjs`, and add a row to `curriculum/mtb-research/used-concepts.md`.
+   7. Run `node scripts/build-knowledge-base.mjs`, and add a row to the sport's `curriculum/<sport>-research/used-concepts.md`.
+   8. For another sport, check the lab's `main.js` back link accepts that sport's topic pages (`?from=ski/classes/…`): check-site tests it.
 5. **Test.**
    - **Unit tests,** `scripts/test-<id>.mjs`: every A10 value, every question in every practice set and final round (well-formed, accepts its own answer, no trap equals the answer, every misconception code named), presets, and the curriculum mapping.
    - Run `node scripts/check-site.mjs` and every **offline** unit suite. Don't run the live-Supabase suites listed in `CLAUDE.md`.

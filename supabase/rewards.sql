@@ -191,12 +191,17 @@ insert into public.reward_achievements (id, name, description, category, metric,
   ('trail-explorer-badge','Trail Explorer',     'Practice in three different units.',                   'exploration', 'units_practiced', 3, 'map', 40),
   ('course-conqueror',   'Course Conqueror',    'Solve a problem for every skill Mathlete covers in a unit.', 'exploration', 'units_completed', 1, 'map', 41),
   ('all-mountain-rider', 'All-Mountain Rider',  'Complete lessons or labs in three different courses.', 'exploration', 'courses', 3, 'map', 42),
-  ('lab-rat',            'Lab Rat',             'Complete five interactive MTB labs.',                  'exploration', 'labs', 5, 'flask', 43),
+  ('lab-rat',            'Lab Rat',             'Complete five interactive labs.',                      'exploration', 'labs', 5, 'flask', 43),
   ('comeback-rider',     'Comeback Rider',      'Come back to practice after seven days away.',         'persistence', 'event', 1, 'arrow', 50),
   ('never-give-up',      'Never Give Up',       'Solve a challenge problem you’d missed before.',       'persistence', 'event', 1, 'arrow', 51),
   ('mastery-rider',      'Mastery Rider',       'Get 4 of your last 5 first tries right on a skill.',   'persistence', 'mastery', 1, 'star', 52),
   ('consistency-champion','Consistency Champion','Reach your daily goal on five days in one week.',     'persistence', 'week_goals', 5, 'calendar', 53)
 on conflict (id) do nothing;
+-- Labs of every sport count toward Lab Rat (product-specs/multiSportPlatform.md
+-- D6). Rows above are only inserted once, so replace the old default text
+-- here, and only if nobody has changed it since.
+update public.reward_achievements set description = 'Complete five interactive labs.'
+ where id = 'lab-rat' and description = 'Complete five interactive MTB labs.';
 
 -- The Trail Garage: cosmetic items, unlocked by level (or a badge).
 -- type: avatar | jersey | frame | background | title | badge | theme

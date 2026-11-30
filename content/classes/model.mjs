@@ -3,8 +3,40 @@
 import { COURSES as MATH_COURSES } from './curriculum.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { PHYSICS_COURSES, PATHWAY, LABS, STATUSES, CATEGORIES } from './physics.mjs';
+import { SPORTS, SPORT_IDS, DEFAULT_SPORT, SPORT_COPY_FIELDS } from '../sports.mjs';
 
-export { STATUSES, CATEGORIES, PATHWAY };
+export { STATUSES, CATEGORIES, PATHWAY, SPORTS, DEFAULT_SPORT };
+
+// A topic's hooks, one per sport (content/sports.mjs). Curriculum topics
+// give `hooks` (a plain string is the default sport's); Physics modules give
+// `mtb`. Returns { <sport>: text } with only the sports that have one.
+export function topicHooks(t, id, errors) {
+  if (t.hooks != null && t.mtb != null) errors.push(`${id} gives both hooks and mtb`);
+  const raw = t.hooks != null ? t.hooks : t.mtb;
+  if (raw == null) return {};
+  if (typeof raw === 'string') return raw ? { [DEFAULT_SPORT]: raw } : {};
+  if (typeof raw !== 'object') { errors.push(`${id}: hooks must be a string or { sport: text }`); return {}; }
+  const out = {};
+  Object.entries(raw).forEach(([sport, text]) => {
+    if (!SPORT_IDS.includes(sport)) errors.push(`${id}: hook for unknown sport ${sport}`);
+    else if (typeof text !== 'string' || !text.trim()) errors.push(`${id}: empty ${sport} hook (leave the sport out instead)`);
+    else out[sport] = text;
+  });
+  return out;
+}
+
+// A course's copy for every sport: its top-level fields, overridden by its
+// `sports.<id>` block.
+export function courseCopy(c, errors) {
+  const base = Object.fromEntries(SPORT_COPY_FIELDS.filter(f => c[f] !== undefined).map(f => [f, c[f]]));
+  const blocks = c.sports || {};
+  Object.entries(blocks).forEach(([sport, block]) => {
+    if (!SPORT_IDS.includes(sport)) errors.push(`${c.id}: copy for unknown sport ${sport}`);
+    Object.keys(block || {}).filter(f => !SPORT_COPY_FIELDS.includes(f)).forEach(f => errors.push(`${c.id}: ${sport} copy has unknown field ${f}`));
+  });
+  const copy = Object.fromEntries(SPORT_IDS.map(sport => [sport, { ...base, ...(blocks[sport] || {}) }]));
+  return { base, copy };
+}
 const COURSES = [...MATH_COURSES, ...PHYSICS_COURSES];
 
 export const ACTIVITY_TYPES = { lesson: 'Interactive lesson', lab: 'Interactive lab', guided: 'Guided activity', game: 'Game', practice: 'Practice' };
@@ -18,7 +50,12 @@ export function loadClasses() {
 
   [...COURSES].sort((a, b) => a.order - b.order).forEach(c => {
     claim(c.id, 'course');
-    const course = { ...c, subject: c.subject || 'Mathematics', pathway: c.pathway || null, units: [], href: `classes/${c.slug}/` };
+    // course.card, .description, .intro, .cover and .art are the default
+    // sport's copy (what the existing pages show); course.base is the
+    // sport-neutral copy and course.copy[sport] each sport's.
+    const { base, copy } = courseCopy(c, errors);
+    const course = { ...c, ...copy[DEFAULT_SPORT], base, copy, subject: c.subject || 'Mathematics', pathway: c.pathway || null, units: [], href: `classes/${c.slug}/` };
+    delete course.sports;
     const slugs = new Set();
     let moduleN = 0;
     c.units.forEach((u, ui) => {
@@ -30,7 +67,9 @@ export function loadClasses() {
         if (slugs.has(t.slug)) errors.push(`topic slug ${t.slug} used twice in ${c.name}`);
         slugs.add(t.slug);
         if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.slug)) errors.push(`bad topic slug ${t.slug}`);
-        const topic = { id, slug: t.slug, title: t.title, desc: t.desc, mtb: t.mtb, prereq: t.prereq || [], number: ti + 1,
+        // topic.hooks: one per sport; topic.mtb: the default sport's (what the existing pages show).
+        const hooks = topicHooks(t, id, errors);
+        const topic = { id, slug: t.slug, title: t.title, desc: t.desc, hooks, mtb: hooks[DEFAULT_SPORT] || null, prereq: t.prereq || [], number: ti + 1,
           unit, course, href: `classes/${c.slug}/${t.slug}/`, skills: [] };
         if (course.pathway) {
           // A Physics module: numbered through its course, with a content status.
@@ -56,6 +95,7 @@ export function loadClasses() {
     courses.push(course);
   });
 
+  SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id && !c.pathway)) errors.push(`sport ${s.id} offers unknown math course ${id}`); }));
   const skillById = new Map(skills.map(s => [s.id, s]));
   const topicById = new Map(topics.map(t => [t.id, t]));
   topics.forEach(t => t.prereq.forEach(p => { if (!topicById.has(p)) errors.push(`${t.id}: unknown prerequisite ${p}`); }));
@@ -67,7 +107,9 @@ export function loadClasses() {
     if (missing.length) errors.push(`${a.id}: unknown skills ${missing.join(', ')}`);
     if (a.tracking) Object.entries(a.tracking.questions).forEach(([q, ss]) => ss.forEach(s => { if (!skillById.has(s)) errors.push(`${a.id}:${q}: unknown skill ${s}`); }));
     if (!topicById.has(a.home)) errors.push(`${a.id}: unknown home topic ${a.home}`);
-    return { ...a, skillSet: new Set(a.skills) };
+    const sport = a.sport === undefined ? DEFAULT_SPORT : a.sport;
+    if (!SPORT_IDS.includes(sport)) errors.push(`${a.id}: unknown sport ${a.sport}`);
+    return { ...a, sport, skillSet: new Set(a.skills) };
   });
 
   // Which activities serve each topic (home topic first).

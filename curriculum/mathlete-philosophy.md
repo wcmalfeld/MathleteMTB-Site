@@ -53,9 +53,9 @@ The deeper outcomes are problem solving, reasoning, persistence and confidence: 
 
 ## Honesty about the real world
 
-The MTB connection must be authentic, and it must never mislead.
+The sport connection (mountain biking, skiing, …) must be authentic, and it must never mislead.
 
-- **Real context, honestly sourced.** Real events, guides, research and careers are cited as context with links (see `mtb-research/`), never as affiliation. Nothing is invented and presented as real: no made-up professional jobs, events or construction specifications.
+- **Real context, honestly sourced.** Real events, guides, research and careers are cited as context with links (see each sport's `<sport>-research/` and `source-guidelines.md`), never as affiliation. Nothing is invented and presented as real: no made-up professional jobs, events or construction specifications.
 - **Fictional numbers are labelled fictional.** Teams, riders, prices, datasets and products are fictional and say so. No real athlete's data is used. No real brand is presented as one of our fictional products.
 - **Models are labelled models.** A parabola isn't a real jump; a classroom pump-track equation isn't a construction plan; a regression isn't a race prediction; an association isn't proof of cause. Each lab states its simplifications where students see them.
-- **Safety and advice.** Labs don't give riding, setup, training or construction advice. Where a topic touches these, the lab says the numbers aren't recommendations.
+- **Safety and advice.** Labs don't give riding, skiing, setup, training or construction advice, or make decisions about real terrain or conditions. Where a topic touches these, the lab says the numbers aren't recommendations.

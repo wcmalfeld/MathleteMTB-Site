@@ -7,8 +7,8 @@
 //    curriculum skills they practice. Math topics never claim mastery.
 //  - Physics modules ([data-module]) get one of four states
 //    (PRD 8.4), worked out by moduleState() below from the same data.
-//  - For a student working in a school: which courses its plan leaves out,
-//    and which topics it recommends.
+//  - For a student working in a school: which courses and sports
+//    ([data-sport]) its plan leaves out, and which topics it recommends.
 // Guests see the pages exactly as generated. Text is set as text only.
 (function () {
   'use strict';
@@ -139,6 +139,18 @@
         p.parentNode.insertBefore(n, p);
         var card = p.closest('.cls-course');
         if (card) card.classList.add('cls-course--off');
+      });
+      // Sports outside the plan (product-specs/multiSportPlatform.md D5):
+      // the page's own sport (on <body>) and any "Also in …" group of
+      // another sport's activities. A sport's labs need its context too.
+      document.querySelectorAll('[data-sport]').forEach(function (el) {
+        var sport = el.getAttribute('data-sport');
+        if (!sport || on['sport.' + sport]) return;
+        var n = document.createElement('p');
+        n.className = 'cls-school-note';
+        n.textContent = (el.getAttribute('data-sport-name') || 'This sport') + ' isn’t part of ' + name + '’s Mathlete plan.';
+        if (el === document.body) { var head = document.querySelector('.cls-head .wrap'); if (head) head.appendChild(n); }
+        else el.parentNode.insertBefore(n, el.nextSibling);
       });
       var badge = function () { var b = document.createElement('span'); b.className = 'cls-school-badge'; b.textContent = 'Recommended by ' + name; return b; };
       document.querySelectorAll('.cls-topic[data-topic]').forEach(function (li) {

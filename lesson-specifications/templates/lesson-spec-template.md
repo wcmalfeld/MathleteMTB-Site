@@ -1,11 +1,12 @@
 ---
-slug: <course>-u<n>-<unit-slug>
+slug: <slug>   # <course>-u<n>-<unit-slug> for MTB; <sport>-<course>-u<n>-<unit-slug> for another sport
+sport: <sport id from content/sports.mjs>
 stage: spec
 status: draft
 approved_by:
 approved_on:
 approval_note:
-previous: curriculum/mtb-research/<slug>.md
+previous: curriculum/<sport>-research/<slug>.md
 ---
 
 # Lesson specification: <Module name>
@@ -43,7 +44,7 @@ Every skill of every topic must appear. If a standard can't be confirmed from th
 
 What students need first, each linked to the course-map topic that teaches it, and how the lesson helps students who lack it.
 
-## A4. Real-world MTB context
+## A4. Real-world sport context
 
 The scenario and stakes, using the brief's verified facts (F#) and modeling assumptions (A#), each labelled. List the fictional elements and the disclaimers (word for word).
 

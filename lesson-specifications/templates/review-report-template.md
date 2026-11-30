@@ -17,7 +17,7 @@ reviewed_on: <YYYY-MM-DD>
 | 1 | Mathematical accuracy | PASS / NEEDS REVISION / FAIL | … |
 | 2 | Answer keys and checking | | |
 | 3 | Instructional quality | | |
-| 4 | MTB authenticity and honesty | | |
+| 4 | Sport authenticity and honesty | | |
 | 5 | Curriculum alignment | | |
 | 6 | Functionality | | |
 | 7 | Accessibility | | |

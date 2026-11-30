@@ -12,7 +12,9 @@ curriculum/                the knowledge base (see curriculum/README.md)
   teaching-framework.md    how every lesson and lab is structured
   course-map/              GENERATED: units, topics, skills and coverage per course
   standards/               standards notes + GENERATED index of what each lab cites
-  mtb-research/            research notes for lessons + GENERATED index of sources cited
+  source-guidelines.md     how research sources are chosen and recorded (every sport)
+  mtb-research/            MTB research briefs, areas, used concepts + GENERATED index of sources cited
+  ski-research/            the same for Mathlete Ski
   lesson-library/          GENERATED: every live lab/lesson, its spec and its write-up
 lesson-specifications/     lesson specs (PRDs)
   templates/               start every new spec from here
@@ -22,9 +24,10 @@ lesson-specifications/     lesson specs (PRDs)
 product-specs/             specs for site features (rewards, tutors, organizations, …)
 
 index.html, *.html         the website (served from the repository root)
-classes/                   GENERATED course and topic pages
+classes/                   GENERATED course and topic pages (Mathlete Ski's in ski/classes/)
 learning-lab/              every lab and lesson, plus the shared lesson kit (learning-lab/lesson-kit/)
-content/classes/           curriculum data: curriculum.mjs (courses → units → topics → skills), activities.mjs (labs ↔ skills)
+content/sports.mjs         the sports (MTB, Ski, …): every sport shares the courses and skill ids
+content/classes/           curriculum data: curriculum.mjs (courses → units → topics → skills), activities.mjs (labs ↔ skills, each with a sport)
 js/, css/, assets/         site scripts, styles, images
 supabase/                  SQL the owner runs by hand (curriculum.sql and catalog.sql are GENERATED)
 scripts/                   builders, unit tests, check-site.mjs
@@ -38,7 +41,7 @@ The website deploys to GitHub Pages from the repository root (`.github/workflows
 
 Four skills, in order, with an owner approval between each. **`.claude/skills/README.md`** has how to invoke them, and **`curriculum/workflow.md`** has the gates and rules.
 
-1. `research-mtb-lesson` → a research brief in `curriculum/mtb-research/` → **owner approves the concept**
+1. `research-mathlete-lesson` → a research brief in `curriculum/<sport>-research/` → **owner approves the concept**
 2. `author-mathlete-lesson` → a spec in `lesson-specifications/drafts/` → **owner approves the spec** (moves it to `approved/`)
 3. `/implement-mathlete-lesson <slug>`: **manual only**. It builds the lab and writes `lesson-specifications/reports/<slug>-implementation.md`.
 4. `review-mathlete-lesson` → `reports/<slug>-review.md`, with PASS / NEEDS REVISION / FAIL per category → **owner signs off**

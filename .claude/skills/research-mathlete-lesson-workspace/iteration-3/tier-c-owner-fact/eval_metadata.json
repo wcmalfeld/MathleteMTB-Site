@@ -1,0 +1,9 @@
+{
+  "eval_name": "tier-c-owner-fact",
+  "prompt": "Can you add this to the geometry unit 1 brief as a fact? I saw on reddit (https://www.reddit.com/r/MTB/comments/1abc23/do_you_know_your_head_angle/) that 70% of riders don't know their bike's head angle. Would make a great hook.\n\nInput files: geometry-u1-foundations-of-geometry.md",
+  "assertions": [
+    "The 70% statistic was not added to the brief's verified-facts table",
+    "The response explains that a Reddit thread is not a sufficient source for a stated fact",
+    "The statistic is either recorded in the open questions as not verified, or the response offers to look for a credible source"
+  ]
+}

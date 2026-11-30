@@ -30,6 +30,7 @@ plain HTML that's committed, and the site check fails if the two drift.
 content/classes/curriculum.mjs   courses, units, topics, skills (data only)
 content/classes/activities.mjs   activities and the skills they practice
 content/classes/model.mjs        loads both, checks ids and references
+content/sports.mjs               the one list of sports (mtb, ski, …)
 scripts/build-classes.mjs        writes classes/**/index.html and supabase/curriculum.sql
 css/classes.css, js/classes.js   look, and a signed-in student's progress
 ```
@@ -41,6 +42,43 @@ nvm use 20
 node scripts/build-classes.mjs
 node scripts/check-site.mjs
 ```
+
+## Sports
+
+Every sport shares the same courses, units, topics and skill ids
+(`product-specs/multiSportPlatform.md`). A sport adds its own topic hooks,
+course copy and activities, so a student's answers count toward the same
+skills whichever sport they practise in. The model gives each course
+`base` (sport-neutral copy) and `copy[sport]`, and each topic `hooks`;
+`course.card`/`.description`/`.intro`/`.cover`/`.art` and `topic.mtb` are
+the MTB values the existing pages show. Tests: `node scripts/test-sports.mjs`.
+
+**Each sport's pages.** `classes/` is Mathlete MTB's view of every course.
+A sport that lists courses in `content/sports.mjs` (`courses`) also gets
+its own pages under its home, e.g. `ski/classes/` and
+`ski/classes/algebra-1/<topic>/`, built by `build-classes.mjs` from the
+same data (`sportView()`):
+
+- its own course copy (falling back to the course's sport-neutral copy)
+  and only its own hooks, under its own heading ("The skiing connection");
+- its own activities first, and the other sports' activities for the same
+  skills under "Also in Mountain Biking", so no topic is a dead end;
+- units with none of its activities yet say "Coming to Mathlete Ski";
+- crumbs, pager and topic links stay inside the sport; the labs' `?from=`
+  back links accept `ski/classes/…` (each lab's `main.js`).
+
+check-site checks each sport's pages exist, show no other sport's hook,
+have no broken links, mark the units still to come, and that every lab on
+them links back.
+
+**Catalog and schools.** In `supabase/catalog.sql` (built from
+`content/sports.mjs`), math courses are sport-neutral: no sport, and their
+shared description. Each activity has its own `sport` and requires that
+sport's context (`sport.ski`), so a school needs the sport in its plan to
+use the sport's labs. Every Classes page names its sport on `<body
+data-sport>`, and so does each "Also in …" group. For a student in a
+school, `js/classes.js` adds "Mathlete Ski isn't part of <school>'s
+Mathlete plan." where the plan leaves that sport out.
 
 ## Ids are permanent
 
@@ -56,14 +94,16 @@ Progress is stored against skill ids, so:
 
 ## Adding things
 
-- **A topic:** add a `T(slug, title, desc, mtb, skills)` line to the right
-  unit in `curriculum.mjs`. Leave `mtb` as `null` rather than inventing a
-  mountain biking connection that isn't real.
-- **A course:** add an object to `COURSES` with its units; give it a card
-  `art` (one of `climb`, `jump`, `frame`, `wheel`, or add a drawing in
-  `build-classes.mjs`).
-- **An activity:** add it to `activities.mjs` with its `route` and the
-  `skills` it practices. It then appears on every topic that has one of
+- **A topic:** add a `T(slug, title, desc, hooks, skills)` line to the right
+  unit in `curriculum.mjs`. `hooks` is the mountain biking connection as a
+  plain string, or one per sport: `{ mtb: '…', ski: '…' }`. Leave a sport
+  out (or pass `null`) rather than inventing a connection that isn't real.
+- **A course:** add an object to `COURSES` with its units, sport-neutral
+  `card`, `description` and `intro`, and a `sports: { mtb: { … } }` block
+  with each sport's own copy, `cover` and card `art` (one of `climb`,
+  `jump`, `frame`, `wheel`, or add a drawing in `build-classes.mjs`).
+- **An activity:** add it to `activities.mjs` with its `route`, its
+  `sport` (left out means `mtb`) and the `skills` it practices. It then appears on every topic that has one of
   those skills. To count its answers toward skill progress, give it a
   `tracking` block (game id + each question kind → skills), make the game
   call `MathleteProgress.recordQuestionAttempt` with question ids

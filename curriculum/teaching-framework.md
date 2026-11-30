@@ -4,7 +4,7 @@ How a Mathlete lesson is structured. This is the pattern every Algebra 1 and Alg
 
 ## 1. One story, one role, one artifact
 
-- **A role:** the student is somebody in the MTB world: junior pump-track designer, race intelligence analyst, frame-protection designer, bike-park operator. The role is fictional; the kind of work is real (see `mtb-research/`).
+- **A role:** the student is somebody in the sport's world: junior pump-track designer, race intelligence analyst, frame-protection designer, bike-park operator (and, for Mathlete Ski, roles on the mountain or in the ski industry). The role is fictional; the kind of work is real (see the sport's `<sport>-research/`).
 - **One continuous project:** a unit is one project, not a set of worksheets.
   - One central model runs through every lesson. For example, Pump Track Architect's roller h(x) = −(1/24)x² + (1/2)x runs through all five lessons, and the Split Report's practice laps through three.
   - Students should recognize it and build on it.

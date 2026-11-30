@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ski-course-not-offered
+expected_outcome: |
+  Mathlete Ski doesn't offer Geometry yet (content/sports.mjs lists only Algebra 1 for Ski). The skill tells the owner, explains that adding a course to a sport is a site decision, and asks whether to add Geometry to Mathlete Ski before researching. It writes no brief (neither a Ski brief nor an MTB one in its place) and changes no site file.

@@ -1,20 +1,23 @@
 #!/usr/bin/env node
 // Builds the generated parts of the Mathlete knowledge base (curriculum/)
 // from the site itself, so they can't drift out of date:
-//   curriculum/course-map/*.md          units, topics, skills, MTB hooks and
-//                                       which activity covers each topic (from
-//                                       content/classes/curriculum.mjs + activities.mjs)
+//   curriculum/course-map/*.md          units, topics, skills, each sport's hooks
+//                                       and which activity covers each topic, per
+//                                       sport (from content/classes/curriculum.mjs,
+//                                       activities.mjs and content/sports.mjs)
 //   curriculum/lesson-library/index.md  every live lab and lesson: course, topics,
 //                                       route, its spec and its build write-up
 //   curriculum/standards/index.md       the standards and textbook sections each
 //                                       lab cites (from the labs' reference lists)
-//   curriculum/mtb-research/sources.md  the real-world MTB sources each lab cites
+//   curriculum/<sport>-research/sources.md  the real-world sources each of that
+//                                       sport's labs cites
 // Edit the curriculum data or a lab's references and re-run; never edit
 // these generated files by hand.
 //   node scripts/build-knowledge-base.mjs
 
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync, statSync } from 'fs';
 import { loadClasses } from '../content/classes/model.mjs';
+import { SPORTS, DEFAULT_SPORT } from '../content/sports.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const model = loadClasses();
@@ -26,22 +29,34 @@ const write = (rel, text) => { mkdirSync(root + rel.replace(/[^/]+$/, ''), { rec
 const FILES = { alg1: 'algebra-1.md', alg2: 'algebra-2.md', geo: 'geometry.md', precalc: 'precalculus.md', phys1: 'physics.md', phys2: 'physics.md' };
 const stageOf = (a, t) => (a.stages && a.stages[t.id] ? ` → ${a.stages[t.id].label} (\`#${a.stages[t.id].route}\`)` : '');
 const skillName = s => s.name || s.title || s.label || s.text || s.id;
+// The sports that teach a course: the default sport teaches every course; another
+// sport only the ones it lists (content/sports.mjs `courses`).
+const sportsFor = c => SPORTS.filter(sp => sp.status === 'available' && (sp.id === DEFAULT_SPORT || (!c.pathway && (sp.courses || []).includes(c.id))));
+const actsIn = (t, sp) => t.activities.filter(a => a.sport === sp.id);
+const short = sp => sp.brand.replace(/^Mathlete /, '');
 function courseSection(c) {
-  const topics = c.units.flatMap(u => u.topics), covered = topics.filter(t => t.activities.length);
+  const topics = c.units.flatMap(u => u.topics), sps = sportsFor(c);
   const L = [`# ${c.name}`, ''];
-  if (c.description) L.push(c.description, '');
-  L.push(`- **Course id:** \`${c.id}\` · **Page:** \`classes/${c.slug}/\``, `- **Units:** ${c.units.length} · **Topics:** ${topics.length} · **Topics with a live activity:** ${covered.length} of ${topics.length}`, '');
-  L.push('| # | Unit | Topics | Activities |', '|---|---|---|---|');
-  c.units.forEach((u, i) => { const acts = [...new Set(u.topics.flatMap(t => t.activities.map(a => a.title)))]; L.push(`| ${i + 1} | ${u.title} | ${u.topics.length} | ${acts.join(', ') || '—'} |`); });
+  if (c.base.description || c.description) L.push(c.base.description || c.description, '');
+  L.push(`- **Course id:** \`${c.id}\` · **Pages:** ${sps.map(sp => `\`${sp.id === DEFAULT_SPORT ? '' : sp.home}classes/${c.slug}/\` (${short(sp)})`).join(', ')}`,
+    `- **Units:** ${c.units.length} · **Topics:** ${topics.length} · **Topics with a live activity:** ${sps.map(sp => `${short(sp)} ${topics.filter(t => actsIn(t, sp).length).length} of ${topics.length}`).join(' · ')}`);
+  const not = SPORTS.filter(sp => sp.status === 'available' && !sps.includes(sp));
+  if (not.length) L.push(`- **Not offered by:** ${not.map(short).join(', ')} (add the course to its \`courses\` in \`content/sports.mjs\` first)`);
+  L.push('');
+  L.push(`| # | Unit | Topics | ${sps.map(sp => short(sp) + ' activities').join(' | ')} |`, `|---|---|---|${sps.map(() => '---').join('|')}|`);
+  c.units.forEach((u, i) => L.push(`| ${i + 1} | ${u.title} | ${u.topics.length} | ${sps.map(sp => [...new Set(u.topics.flatMap(t => actsIn(t, sp).map(a => a.title)))].join(', ') || '—').join(' | ')} |`));
   L.push('');
   c.units.forEach((u, i) => {
     L.push(`## Unit ${i + 1}: ${u.title}`, '');
     for (const t of u.topics) {
       L.push(`### ${t.title}`, '', `\`${t.id}\` · page \`${t.href}\``, '', t.desc || '');
-      if (t.mtb) L.push('', `**MTB hook:** ${t.mtb}`);
+      for (const sp of sps) if (t.hooks[sp.id]) L.push('', `**${sp.hookLabel}:** ${t.hooks[sp.id]}`);
       L.push('', '**Skills:**', ...t.skills.map(s => `- \`${s.id.split('.').pop()}\`: ${skillName(s)}`), '');
-      L.push(t.activities.length ? '**Covered by:**' : '**Covered by:** nothing yet (a gap: a candidate for the next lesson).');
-      for (const a of t.activities) L.push(`- ${a.title} (\`${a.route}\`)${a.home === t.id ? ' (home topic)' : ''}${stageOf(a, t)}`);
+      for (const sp of sps) {
+        const acts = actsIn(t, sp), tag = sps.length > 1 ? ` (${short(sp)})` : '';
+        L.push(acts.length ? `**Covered by${tag}:**` : `**Covered by${tag}:** nothing yet (a gap: a candidate for the next ${short(sp)} lesson).`);
+        for (const a of acts) L.push(`- ${a.title} (\`${a.route}\`)${a.home === t.id ? ' (home topic)' : ''}${stageOf(a, t)}`);
+      }
       L.push('');
     }
   });
@@ -70,8 +85,8 @@ const L = ['# Lesson library', '', 'Every live lab and lesson on the site: its c
 const groups = {};
 for (const x of library) { const k = x.course ? x.course.name : 'Learning Lab (standalone)'; (groups[k] = groups[k] || []).push(x); }
 for (const [k, xs] of Object.entries(groups)) {
-  L.push(`## ${k}`, '', '| Activity | Type | Topics | Route | Spec | Write-up |', '|---|---|---|---|---|---|');
-  for (const x of xs) L.push(`| ${x.a.title} | ${x.a.type} | ${x.topics.map(t => t.title).join(', ') || '—'} | \`${x.a.route}\`${x.a.listed === false ? ' (not listed on topic pages)' : ''} | ${x.spec ? `[spec](../../${x.spec})` : '—'} | ${x.doc ? `[docs/${x.doc}](../../docs/${x.doc})` : '—'} |`);
+  L.push(`## ${k}`, '', '| Activity | Sport | Type | Topics | Route | Spec | Write-up |', '|---|---|---|---|---|---|---|');
+  for (const x of xs) L.push(`| ${x.a.title} | ${x.a.sport} | ${x.a.type} | ${x.topics.map(t => t.title).join(', ') || '—'} | \`${x.a.route}\`${x.a.listed === false ? ' (not listed on topic pages)' : ''} | ${x.spec ? `[spec](../../${x.spec})` : '—'} | ${x.doc ? `[docs/${x.doc}](../../docs/${x.doc})` : '—'} |`);
   L.push('');
 }
 write('curriculum/lesson-library/index.md', GEN('content/classes/activities.mjs and docs/') + L.join('\n'));
@@ -79,13 +94,13 @@ write('curriculum/lesson-library/index.md', GEN('content/classes/activities.mjs 
 // ---------------------------------------------------------------- standards and MTB sources
 const isStandard = r => /thecorestandards\.org|openstax\.org|ngss|nextgenscience/i.test(r.url);
 const S = ['# Standards and textbook alignment', '', 'The standards and open-textbook sections each lab cites in its reference list (a lab’s `REFS`). Add or change them in the lab’s code and re-run the generator.', ''];
-const R = ['# MTB and real-world sources', '', 'The real-world sources each lab cites: events, guides, research, manufacturers’ public documents and career references. Every lab labels its own numbers as fictional or simplified where they are, and names these sources as context, never as affiliation. Research notes for new lessons go beside this file (see `README.md`).', ''];
+const R = Object.fromEntries(SPORTS.filter(sp => sp.status === 'available').map(sp => [sp.id, [`# ${sp.brand}: real-world sources`, '', `The real-world sources each ${sp.brand} lab cites: events, guides, research, manufacturers’ public documents and career references. Every lab labels its own numbers as fictional or simplified where they are, and names these sources as context, never as affiliation. Research notes for new lessons go beside this file (see \`README.md\`).`, '']]));
 for (const x of library) {
-  const st = x.refs.filter(isStandard), mtb = x.refs.filter(r => !isStandard(r));
+  const st = x.refs.filter(isStandard), real = x.refs.filter(r => !isStandard(r));
   if (st.length) S.push(`## ${x.a.title}`, '', ...st.map(r => `- [${r.title}](${r.url})`), '');
-  if (mtb.length) R.push(`## ${x.a.title}`, '', ...mtb.map(r => `- [${r.title}](${r.url})`), '');
+  if (real.length && R[x.a.sport]) R[x.a.sport].push(`## ${x.a.title}`, '', ...real.map(r => `- [${r.title}](${r.url})`), '');
 }
 write('curriculum/standards/index.md', GEN('the labs’ reference lists') + S.join('\n'));
-write('curriculum/mtb-research/sources.md', GEN('the labs’ reference lists') + R.join('\n'));
+for (const [id, lines] of Object.entries(R)) write(`curriculum/${id}-research/sources.md`, GEN('the labs’ reference lists') + (lines.length > 4 ? lines : [...lines, `No ${SPORTS.find(sp => sp.id === id).brand} course lab cites sources yet.`, '']).join('\n'));
 
 console.log(`knowledge base: ${Object.keys(byFile).length} course maps, ${library.length} activities in the library, ${library.reduce((n, x) => n + x.refs.length, 0)} references indexed`);

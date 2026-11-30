@@ -2,22 +2,22 @@
 
 # Algebra 1
 
-Learn the fundamentals of algebra through real-world mountain biking problems involving speed, elevation, distance, jumps, and trail design.
+Learn the fundamentals of algebra: expressions, equations and inequalities, linear functions, systems, exponents, polynomials, quadratics and statistics.
 
-- **Course id:** `alg1` · **Page:** `classes/algebra-1/`
-- **Units:** 9 · **Topics:** 42 · **Topics with a live activity:** 42 of 42
+- **Course id:** `alg1` · **Pages:** `classes/algebra-1/` (MTB), `ski/classes/algebra-1/` (Ski)
+- **Units:** 9 · **Topics:** 42 · **Topics with a live activity:** MTB 42 of 42 · Ski 0 of 42
 
-| # | Unit | Topics | Activities |
-|---|---|---|---|
-| 1 | Foundations of Algebra | 4 | The Dream Line Project |
-| 2 | Solving Equations and Inequalities | 5 | The Dream Line Goes Pro |
-| 3 | Linear Relationships | 6 | Map the Line |
-| 4 | Linear Equations and Functions | 6 | Frame the Line, Map the Line |
-| 5 | Systems of Equations | 4 | Uplift |
-| 6 | Exponents and Exponential Relationships | 4 | Project Evolve |
-| 7 | Polynomials and Factoring | 4 | Wrap Lab |
-| 8 | Quadratic Equations and Functions | 5 | Pump Track Architect |
-| 9 | Data and Statistics | 4 | The Split Report |
+| # | Unit | Topics | MTB activities | Ski activities |
+|---|---|---|---|---|
+| 1 | Foundations of Algebra | 4 | The Dream Line Project | — |
+| 2 | Solving Equations and Inequalities | 5 | The Dream Line Goes Pro | — |
+| 3 | Linear Relationships | 6 | Map the Line | — |
+| 4 | Linear Equations and Functions | 6 | Frame the Line, Map the Line | — |
+| 5 | Systems of Equations | 4 | Uplift | — |
+| 6 | Exponents and Exponential Relationships | 4 | Project Evolve | — |
+| 7 | Polynomials and Factoring | 4 | Wrap Lab | — |
+| 8 | Quadratic Equations and Functions | 5 | Pump Track Architect | — |
+| 9 | Data and Statistics | 4 | The Split Report | — |
 
 ## Unit 1: Foundations of Algebra
 
@@ -34,8 +34,9 @@ Use letters to stand for quantities that change, and write expressions that desc
 - `identify-parts`: Identify variables, coefficients, constants and terms
 - `interpret-expressions`: Explain what an expression means in context
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Project (`learning-lab/dream-line-project/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Evaluating Expressions
 
@@ -50,8 +51,9 @@ Substitute values for variables and work out the result.
 - `evaluate-with-negatives`: Evaluate expressions with negatives, fractions and decimals
 - `evaluate-formulas`: Evaluate real-world formulas
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Project (`learning-lab/dream-line-project/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Order of Operations
 
@@ -66,8 +68,9 @@ Apply the agreed order (grouping, exponents, multiplication and division, additi
 - `grouping-symbols`: Work with parentheses, brackets and fraction bars
 - `spot-errors`: Find and fix order-of-operations mistakes
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Project (`learning-lab/dream-line-project/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Properties of Real Numbers
 
@@ -80,8 +83,9 @@ Use the commutative, associative, distributive, identity and inverse properties 
 - `name-properties`: Identify and use the commutative, associative and identity properties
 - `distributive-property`: Use the distributive property to expand and combine like terms
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Project (`learning-lab/dream-line-project/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Solving Equations and Inequalities
 
@@ -98,8 +102,9 @@ Undo a single operation to find the value of a variable.
 - `check-solutions`: Check a solution by substitution
 - `write-one-step`: Write and solve a one-step equation from a situation
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Goes Pro (`learning-lab/dream-line-goes-pro/`) (home topic) → Stage 1: The Setup Garage (`#garage`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Multi-Step Equations
 
@@ -114,8 +119,9 @@ Combine like terms, distribute and undo operations in order to solve equations w
 - `distribute-and-combine`: Distribute and combine like terms before solving
 - `model-and-solve`: Write and solve multi-step equations from situations
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Goes Pro (`learning-lab/dream-line-goes-pro/`) → Stage 2: The Build Crew (`#crew`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Variables on Both Sides
 
@@ -130,8 +136,9 @@ Collect variable terms on one side to solve equations where the variable appears
 - `special-cases`: Recognize equations with no solution or infinitely many solutions
 - `catch-up-problems`: Solve “when are they equal” problems
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Goes Pro (`learning-lab/dream-line-goes-pro/`) → Stage 3: The Design Showdown (`#showdown`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Literal Equations
 
@@ -146,8 +153,9 @@ Rearrange a formula to solve for a different variable.
 - `rearrange-formulas`: Rearrange real-world formulas (d = rt, grade = rise / run)
 - `use-rearranged`: Use a rearranged formula to answer a question
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Goes Pro (`learning-lab/dream-line-goes-pro/`) → Stage 4: The Formula Garage (`#formula`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Inequalities
 
@@ -163,8 +171,9 @@ Solve and graph inequalities, remembering to flip the sign when multiplying or d
 - `compound-inequalities`: Solve and interpret compound inequalities
 - `model-constraints`: Write inequalities for real-world limits
 
-**Covered by:**
+**Covered by (MTB):**
 - The Dream Line Goes Pro (`learning-lab/dream-line-goes-pro/`) → Stage 5: Park Operations (`#operations`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Linear Relationships
 
@@ -181,8 +190,9 @@ Locate points using an x- and y-axis, and describe the four quadrants.
 - `name-points`: Read the coordinates of a point
 - `scales`: Read graphs whose axes use different scales
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 1: Scout the Mountain (`#scout`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Graphing Ordered Pairs
 
@@ -197,8 +207,9 @@ Plot points from ordered pairs and tables, and read patterns in them.
 - `table-to-graph`: Graph a table of values
 - `describe-patterns`: Describe a pattern in plotted points
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 2: Plot Your Line (`#plot`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slope and Rate of Change
 
@@ -214,8 +225,9 @@ Slope measures how much one quantity changes for each unit of change in another:
 - `interpret-sign`: Interpret positive and negative slope
 - `real-world-slope`: Understand slope in real-world scenarios, including percentage grade
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) (home topic) → Stage 3: Measure the Grade (`#grade`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Positive and Negative Slope
 
@@ -230,8 +242,9 @@ Classify slopes as positive, negative, zero or undefined, and connect each to th
 - `direction`: Connect the sign of slope to the direction of a line
 - `undefined-slope`: Explain why a vertical line has undefined slope
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 4: Read the Terrain (`#terrain`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Linear Relationships
 
@@ -246,8 +259,9 @@ Recognize a constant rate of change in tables, graphs, equations and situations.
 - `linear-from-table`: Decide whether a table is linear
 - `compare-representations`: Connect tables, graphs, equations and words
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 5: Analyze Rider Data (`#data`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Proportional Relationships
 
@@ -262,8 +276,9 @@ Relationships of the form y = kx: a constant ratio, and a line through the origi
 - `proportional-or-not`: Decide whether a relationship is proportional
 - `write-y-equals-kx`: Write and use y = kx
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`) → Stage 6: Find Your Flow (`#flow`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Linear Equations and Functions
 
@@ -280,9 +295,10 @@ Write the equation of a line from a slope and a point, two points, a table, a gr
 - `from-two-points`: Write an equation from two points
 - `from-context`: Write an equation from a real-world description
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame the Line (`learning-lab/frame-the-line/`) (home topic) → Stage 1: Plan the Production (`#plan`)
 - Map the Line (`learning-lab/slope-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slope-Intercept Form
 
@@ -297,9 +313,10 @@ y = mx + b: read the slope m and y-intercept b, and use them to graph.
 - `interpret-m-and-b`: Explain what m and b mean in context
 - `rewrite-to-slope-intercept`: Rewrite an equation in slope-intercept form
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`)
 - Frame the Line (`learning-lab/frame-the-line/`) → Stage 2: Understand the Budget (`#budget`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Point-Slope Form
 
@@ -314,8 +331,9 @@ y − y₁ = m(x − x₁): write a line from any point on it and its slope.
 - `convert-forms`: Convert between point-slope and slope-intercept form
 - `choose-a-form`: Choose a useful form for a problem
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame the Line (`learning-lab/frame-the-line/`) → Stage 3: Calculate Mid-Project Costs (`#checkpoint`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Graphing Linear Equations
 
@@ -330,9 +348,10 @@ Graph lines from slope and intercept, from intercepts, or from a table.
 - `graph-intercepts`: Graph using x- and y-intercepts
 - `horizontal-vertical`: Graph horizontal and vertical lines
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`)
 - Frame the Line (`learning-lab/frame-the-line/`) → Stage 4: Build the Production Graph (`#graph`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Domain and Range
 
@@ -347,8 +366,9 @@ Describe the inputs and outputs that make sense for a function.
 - `reasonable-domain`: Choose a reasonable domain for a real-world model
 - `interval-notation`: Write domain and range with inequalities or interval notation
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame the Line (`learning-lab/frame-the-line/`) → Stage 5: Manage the Production Limits (`#limits`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Function Notation
 
@@ -363,8 +383,9 @@ Use f(x) to name functions, evaluate them, and interpret statements like f(3) = 
 - `evaluate-f-of-x`: Evaluate functions written in f(x) notation
 - `interpret-notation`: Interpret function notation in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame the Line (`learning-lab/frame-the-line/`) → Stage 6: Direct the Film (`#direct`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Systems of Equations
 
@@ -381,8 +402,9 @@ Solve two linear equations at once by finding where their graphs meet.
 - `number-of-solutions`: Recognize systems with one, none or infinitely many solutions
 - `interpret-intersection`: Interpret the intersection point in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Uplift (`learning-lab/uplift/`) (home topic) → Stage 1: The Uplift Showdown (`#shuttle`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Substitution
 
@@ -395,8 +417,9 @@ Solve a system by replacing one variable with an expression from the other equat
 - `choose-variable`: Choose which variable to substitute
 - `check-system-solution`: Check a solution in both equations
 
-**Covered by:**
+**Covered by (MTB):**
 - Uplift (`learning-lab/uplift/`) → Stage 2: Build the Rental Fleet (`#fleet`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Elimination
 
@@ -409,8 +432,9 @@ Add or subtract equations (after scaling if needed) to eliminate a variable.
 - `scale-equations`: Multiply equations to line up coefficients
 - `choose-method`: Choose between graphing, substitution and elimination
 
-**Covered by:**
+**Covered by (MTB):**
 - Uplift (`learning-lab/uplift/`) → Stage 3: Stock the Workshop (`#workshop`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications of Systems
 
@@ -425,8 +449,9 @@ Model situations with two unknowns and solve them.
 - `break-even`: Solve break-even and comparison problems
 - `mixture-and-rate`: Solve mixture and rate problems
 
-**Covered by:**
+**Covered by (MTB):**
 - Uplift (`learning-lab/uplift/`) → Stage 4: Run the Mountain (`#mountain`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Exponents and Exponential Relationships
 
@@ -441,8 +466,9 @@ Multiply, divide and raise powers; work with zero and negative exponents.
 - `power-rules`: Use power of a power and power of a product
 - `zero-negative-exponents`: Simplify zero and negative exponents
 
-**Covered by:**
+**Covered by (MTB):**
 - Project Evolve (`learning-lab/project-evolve/`) (home topic) → Stage 1: Prototype Design Lab (`#prototype`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Scientific Notation
 
@@ -455,8 +481,9 @@ Write very large and very small numbers as a × 10ⁿ, and compute with them.
 - `compute-scientific`: Multiply and divide in scientific notation
 - `compare-magnitudes`: Compare quantities in scientific notation
 
-**Covered by:**
+**Covered by (MTB):**
 - Project Evolve (`learning-lab/project-evolve/`) → Stage 2: Engineering Test Lab (`#testlab`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Exponential Growth
 
@@ -471,8 +498,9 @@ Model quantities that grow by the same percent each period: y = a(1 + r)ˣ.
 - `write-growth-model`: Write a growth model from a starting value and rate
 - `linear-vs-exponential`: Tell linear growth from exponential growth
 
-**Covered by:**
+**Covered by (MTB):**
 - Project Evolve (`learning-lab/project-evolve/`) → Stage 3: Product Launch (`#launch`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Exponential Decay
 
@@ -487,8 +515,9 @@ Model quantities that shrink by the same percent each period: y = a(1 − r)ˣ.
 - `write-decay-model`: Write a decay model
 - `half-life-style`: Estimate when a decaying quantity reaches a target
 
-**Covered by:**
+**Covered by (MTB):**
 - Project Evolve (`learning-lab/project-evolve/`) → Stage 4: The Used Market (`#market`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Polynomials and Factoring
 
@@ -503,8 +532,9 @@ Name polynomials by degree and number of terms, and add or subtract them.
 - `add-polynomials`: Add polynomials
 - `subtract-polynomials`: Subtract polynomials, distributing the negative
 
-**Covered by:**
+**Covered by (MTB):**
 - Wrap Lab (`learning-lab/wrap-lab/`) (home topic) → Stage 1: Design the Protection Kit (`#design`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Multiplying Polynomials
 
@@ -517,8 +547,9 @@ Multiply monomials, binomials and polynomials, including special products.
 - `special-products`: Use square-of-a-sum and difference-of-squares patterns
 - `multiply-polynomials`: Multiply polynomials with more terms
 
-**Covered by:**
+**Covered by (MTB):**
 - Wrap Lab (`learning-lab/wrap-lab/`) → Stage 2: Expand the Graphics (`#expand`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Factoring Expressions
 
@@ -531,8 +562,9 @@ Factor out the greatest common factor and factor by grouping.
 - `grouping`: Factor by grouping
 - `check-factoring`: Check factoring by multiplying back
 
-**Covered by:**
+**Covered by (MTB):**
 - Wrap Lab (`learning-lab/wrap-lab/`) → Stage 3: Optimize the Cut Sheets (`#cutsheet`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Factoring Quadratics
 
@@ -545,8 +577,9 @@ Factor trinomials like x² + bx + c and ax² + bx + c, and special patterns.
 - `factor-ax2-bx-c`: Factor ax² + bx + c
 - `special-patterns`: Factor perfect squares and differences of squares
 
-**Covered by:**
+**Covered by (MTB):**
 - Wrap Lab (`learning-lab/wrap-lab/`) → Stage 4: Reverse Engineer the Panel (`#reverse`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Quadratic Equations and Functions
 
@@ -565,8 +598,9 @@ Graph y = ax² + bx + c and describe its parabola: opening direction, width, int
 - `recognize-parabola`: Recognize a quadratic function and its parabola
 - `equation-forms`: Connect vertex, standard and factored form to the same graph
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Architect (`learning-lab/pump-track-architect/`) (home topic) → Lesson 1: Shape the Flow (`#graph`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Vertex and Axis of Symmetry
 
@@ -581,8 +615,9 @@ Find the vertex and axis of symmetry of a parabola, and interpret the vertex as 
 - `axis-of-symmetry`: Find and use the axis of symmetry
 - `interpret-vertex`: Interpret the vertex in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Architect (`learning-lab/pump-track-architect/`) → Lesson 2: Find the Flow (`#crest`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Factoring Quadratics
 
@@ -597,8 +632,9 @@ Solve quadratic equations by factoring and the zero-product property.
 - `standard-form-first`: Rewrite in standard form before factoring
 - `interpret-roots`: Interpret the solutions in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Architect (`learning-lab/pump-track-architect/`) → Lesson 3: Find the Landing Points (`#mark`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Quadratic Formula
 
@@ -613,8 +649,9 @@ Solve any quadratic with x = (−b ± √(b² − 4ac)) / 2a, and use the discri
 - `discriminant`: Use the discriminant to count real solutions
 - `choose-method`: Choose a solving method
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Architect (`learning-lab/pump-track-architect/`) → Lesson 4: The Precision Builder (`#precision`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications of Quadratic Functions
 
@@ -629,8 +666,9 @@ Use quadratic models for projectile motion, area and optimization.
 - `maximize-minimize`: Find maximum and minimum values in context
 - `reasonable-answers`: Decide which solutions make sense
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Architect (`learning-lab/pump-track-architect/`) → Lesson 5: Build the Ultimate Pump Track (`#build`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Data and Statistics
 
@@ -647,8 +685,9 @@ Display and summarize data with dot plots, histograms and box plots, using cente
 - `center-and-spread`: Find mean, median, range and interquartile range
 - `compare-distributions`: Compare two data sets
 
-**Covered by:**
+**Covered by (MTB):**
 - The Split Report (`learning-lab/split-report/`) (home topic) → Mission 1: The Consistency Audit (`#audit`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Scatter Plots
 
@@ -663,8 +702,9 @@ Plot paired data to look for relationships between two variables.
 - `describe-association`: Describe the direction and form of an association
 - `outliers`: Spot outliers and clusters
 
-**Covered by:**
+**Covered by (MTB):**
 - The Split Report (`learning-lab/split-report/`) → Mission 2: The Pattern Scan (`#scan`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Correlation
 
@@ -677,8 +717,9 @@ Describe how strongly two variables move together, and why correlation is not ca
 - `correlation-coefficient`: Interpret a correlation coefficient
 - `not-causation`: Explain why correlation doesn’t prove causation
 
-**Covered by:**
+**Covered by (MTB):**
 - The Split Report (`learning-lab/split-report/`) → Mission 3: Signal or Noise? (`#signal`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Lines of Best Fit
 
@@ -693,6 +734,7 @@ Fit a line to data, interpret its slope and intercept, and use it to predict.
 - `interpret-fit`: Interpret its slope and intercept in context
 - `predict-and-residuals`: Make predictions and judge them with residuals
 
-**Covered by:**
+**Covered by (MTB):**
 - The Split Report (`learning-lab/split-report/`) → Mission 4: Race-Day Forecast (`#forecast`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

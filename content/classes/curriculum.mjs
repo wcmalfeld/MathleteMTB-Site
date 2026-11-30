@@ -18,24 +18,39 @@
 //
 // Topic fields:
 //   slug, title, desc (one or two sentences),
-//   mtb  (the mountain biking connection; left out where there isn't an
-//         honest one rather than invented),
+//   hooks (the connection to each sport, content/sports.mjs): a plain
+//         string is the mountain biking hook; { mtb: '…', ski: '…' } gives
+//         one per sport. Leave a sport out where there isn't an honest
+//         connection rather than invent one,
 //   skills: ['slug: What the student will be able to do', ...]
 //   prereq?: [topic ids] that help to know first
+//
+// SPORTS (product-specs/multiSportPlatform.md): every sport shares these
+// courses, units, topics and skill ids. A course's top-level card,
+// description and intro describe the math, for any sport; its `sports`
+// block overrides them per sport (fields in SPORT_COPY_FIELDS).
 // ============================================================
 
-const T = (slug, title, desc, mtb, skills, extra) => ({ slug, title, desc, mtb: mtb || null, skills, ...(extra || {}) });
+const T = (slug, title, desc, hooks, skills, extra) => ({ slug, title, desc, hooks: hooks || null, skills, ...(extra || {}) });
 
 export const COURSES = [
   // ======================================================== ALGEBRA 1
   {
-    id: 'alg1', slug: 'algebra-1', name: 'Algebra 1', order: 1, art: 'climb',
-    // A course can have a photo cover instead of its line drawing (any shape; shown whole), in assets/classes/.
-    cover: { src: 'assets/classes/algebra-1-cover.jpg', width: 1200, height: 800,
-      alt: 'Algebra 1 cover: a rider flips a mountain bike at sunset at the top of a parabola drawn over a dirt jump, with its vertex marked, while two riders watch, beside the topics quadratic functions, vertex, max and min, and graphing' },
-    card: 'Explore equations, variables, functions, graphs, and linear relationships through trail gradients, speed, distance, elevation, and riding scenarios.',
-    description: 'Learn the fundamentals of algebra through real-world mountain biking problems involving speed, elevation, distance, jumps, and trail design.',
-    intro: 'Explore Algebra 1 through the world of mountain biking. Learn how equations, graphs, and mathematical relationships help explain speed, elevation, jumps, and trail design.',
+    id: 'alg1', slug: 'algebra-1', name: 'Algebra 1', order: 1,
+    card: 'Explore equations, variables, functions, graphs and linear relationships, from expressions and systems to exponents, quadratics and statistics.',
+    description: 'Learn the fundamentals of algebra: expressions, equations and inequalities, linear functions, systems, exponents, polynomials, quadratics and statistics.',
+    intro: 'Learn how equations, graphs and mathematical relationships describe the way things change, one unit at a time.',
+    sports: {
+      mtb: {
+        art: 'climb',
+        // A course can have a photo cover instead of its line drawing (any shape; shown whole), in assets/classes/.
+        cover: { src: 'assets/classes/algebra-1-cover.jpg', width: 1200, height: 800,
+          alt: 'Algebra 1 cover: a rider flips a mountain bike at sunset at the top of a parabola drawn over a dirt jump, with its vertex marked, while two riders watch, beside the topics quadratic functions, vertex, max and min, and graphing' },
+        card: 'Explore equations, variables, functions, graphs, and linear relationships through trail gradients, speed, distance, elevation, and riding scenarios.',
+        description: 'Learn the fundamentals of algebra through real-world mountain biking problems involving speed, elevation, distance, jumps, and trail design.',
+        intro: 'Explore Algebra 1 through the world of mountain biking. Learn how equations, graphs, and mathematical relationships help explain speed, elevation, jumps, and trail design.'
+      }
+    },
     concepts: ['Expressions', 'Equations', 'Linear functions', 'Systems', 'Exponents', 'Quadratics', 'Statistics'],
     units: [
       { slug: 'foundations-of-algebra', title: 'Foundations of Algebra', topics: [
@@ -188,12 +203,19 @@ export const COURSES = [
 
   // ======================================================== ALGEBRA 2
   {
-    id: 'alg2', slug: 'algebra-2', name: 'Algebra 2', order: 2, art: 'jump',
-    cover: { src: 'assets/classes/algebra-2-cover.jpg', width: 1200, height: 800,
-      alt: 'Algebra 2 cover: an enduro racer rides a narrow rock chute between granite boulders, beside an exponential curve and the topics exponentials and logs, polynomials, rational functions and complex numbers' },
-    card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships, and mathematical modeling through jump trajectories, suspension behavior, speed, and performance data.',
+    id: 'alg2', slug: 'algebra-2', name: 'Algebra 2', order: 2,
+    card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships and mathematical modeling.',
     description: 'Build on Algebra 1 by exploring more advanced equations, functions, polynomials, and mathematical relationships.',
-    intro: 'Explore Algebra 2 through jump trajectories, suspension, speed and performance data: the same functions engineers and coaches use to describe how bikes and riders behave.',
+    intro: 'Explore Algebra 2: the functions engineers, scientists and coaches use to describe how things change.',
+    sports: {
+      mtb: {
+        art: 'jump',
+        cover: { src: 'assets/classes/algebra-2-cover.jpg', width: 1200, height: 800,
+          alt: 'Algebra 2 cover: an enduro racer rides a narrow rock chute between granite boulders, beside an exponential curve and the topics exponentials and logs, polynomials, rational functions and complex numbers' },
+        card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships, and mathematical modeling through jump trajectories, suspension behavior, speed, and performance data.',
+        intro: 'Explore Algebra 2 through jump trajectories, suspension, speed and performance data: the same functions engineers and coaches use to describe how bikes and riders behave.'
+      }
+    },
     concepts: ['Functions', 'Quadratics', 'Polynomials', 'Rational functions', 'Logarithms', 'Sequences', 'Probability'],
     units: [
       { slug: 'equations-and-inequalities', title: 'Equations and Inequalities', topics: [
@@ -382,12 +404,20 @@ export const COURSES = [
 
   // ======================================================== GEOMETRY
   {
-    id: 'geo', slug: 'geometry', name: 'Geometry', order: 3, art: 'frame',
-    cover: { src: 'assets/classes/geometry-cover.jpg', width: 1200, height: 1029,
-      alt: 'Geometry cover: a mountain bike in front of a dirt jump, with triangle ABC drawn on its frame and a 64° head angle marked, beside the topics angles and triangles, circles, area and volume, and proofs' },
-    card: 'Explore angles, triangles, circles, transformations, area, volume, and spatial reasoning through bike design, trail construction, jump shapes, and mountain bike geometry.',
-    description: 'Discover how geometry explains mountain bike design, trail construction, angles, jumps, distances, and three-dimensional objects.',
-    intro: 'Explore Geometry through bike frames, wheels, berms and jumps. Angles, triangles and circles are in every part of the bike and every feature on the trail.',
+    id: 'geo', slug: 'geometry', name: 'Geometry', order: 3,
+    card: 'Explore angles, triangles, circles, transformations, area, volume and spatial reasoning.',
+    description: 'Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.',
+    intro: 'Explore Geometry: angles, triangles and circles, and the reasoning that proves what is true about them.',
+    sports: {
+      mtb: {
+        art: 'frame',
+        cover: { src: 'assets/classes/geometry-cover.jpg', width: 1200, height: 1029,
+          alt: 'Geometry cover: a mountain bike in front of a dirt jump, with triangle ABC drawn on its frame and a 64° head angle marked, beside the topics angles and triangles, circles, area and volume, and proofs' },
+        card: 'Explore angles, triangles, circles, transformations, area, volume, and spatial reasoning through bike design, trail construction, jump shapes, and mountain bike geometry.',
+        description: 'Discover how geometry explains mountain bike design, trail construction, angles, jumps, distances, and three-dimensional objects.',
+        intro: 'Explore Geometry through bike frames, wheels, berms and jumps. Angles, triangles and circles are in every part of the bike and every feature on the trail.'
+      }
+    },
     concepts: ['Angles', 'Proof', 'Triangles', 'Transformations', 'Similarity', 'Circles', 'Area and volume'],
     units: [
       { slug: 'foundations-of-geometry', title: 'Foundations of Geometry', topics: [
@@ -543,12 +573,20 @@ export const COURSES = [
 
   // ======================================================== PRECALCULUS
   {
-    id: 'precalc', slug: 'precalculus', name: 'Precalculus', order: 4, art: 'wheel',
-    cover: { src: 'assets/classes/precalculus-cover.jpg', width: 1200, height: 675,
-      alt: 'Pre-Calculus cover: a mountain bike wheel in dry grass, with a unit-circle triangle drawn from the hub showing angle θ, cos θ, sin θ and the point (cos θ, sin θ), beside the topics functions, trigonometry, the unit circle, and sequences and series' },
-    card: 'Explore advanced functions, trigonometry, periodic behavior, vectors, and mathematical modeling through jumps, trail profiles, rotational movement, and mountain biking physics.',
-    description: 'Explore advanced mathematical relationships, trigonometry, functions, and mathematical modeling through the physics and geometry of mountain biking.',
-    intro: 'Explore Precalculus through jumps, wheels and trail profiles: rotation is trigonometry, speed off a lip is a vector, and a rolling wheel traces a parametric curve.',
+    id: 'precalc', slug: 'precalculus', name: 'Precalculus', order: 4,
+    card: 'Explore advanced functions, trigonometry, periodic behavior, vectors and mathematical modeling.',
+    description: 'Explore advanced mathematical relationships, trigonometry, functions and mathematical modeling, in preparation for calculus.',
+    intro: 'Explore Precalculus: rotation is trigonometry, motion is a vector, and change over time is a function.',
+    sports: {
+      mtb: {
+        art: 'wheel',
+        cover: { src: 'assets/classes/precalculus-cover.jpg', width: 1200, height: 675,
+          alt: 'Pre-Calculus cover: a mountain bike wheel in dry grass, with a unit-circle triangle drawn from the hub showing angle θ, cos θ, sin θ and the point (cos θ, sin θ), beside the topics functions, trigonometry, the unit circle, and sequences and series' },
+        card: 'Explore advanced functions, trigonometry, periodic behavior, vectors, and mathematical modeling through jumps, trail profiles, rotational movement, and mountain biking physics.',
+        description: 'Explore advanced mathematical relationships, trigonometry, functions, and mathematical modeling through the physics and geometry of mountain biking.',
+        intro: 'Explore Precalculus through jumps, wheels and trail profiles: rotation is trigonometry, speed off a lip is a vector, and a rolling wheel traces a parametric curve.'
+      }
+    },
     concepts: ['Functions', 'Trigonometry', 'Periodic functions', 'Vectors', 'Parametric equations', 'Polar', 'Limits'],
     units: [
       { slug: 'advanced-functions', title: 'Advanced Functions', topics: [
