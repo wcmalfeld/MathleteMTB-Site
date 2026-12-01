@@ -69,7 +69,7 @@
       'Parent/guardian name and phone: '
     ].join('\n');
     fallbackLink.href = 'mailto:' + OWNER_EMAIL +
-      '?subject=' + encodeURIComponent('Tutoring session request: ' + subject.name) +
+      '?subject=' + encodeURIComponent('Math coaching session request: ' + subject.name) +
       '&body=' + encodeURIComponent(body);
     document.getElementById('book-fallback-reason').textContent = reason;
     fallback.hidden = false;

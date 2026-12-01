@@ -157,7 +157,7 @@ function page({ path, depth, title, description, body, sport = 'mtb' }) {
       <li><a href="index.html"${sport === 'mtb' ? ' class="active"' : ''}>The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/"${sport === 'ski' ? ' class="active"' : ''}>Ski</a></li>
-      <li><a href="tutoring.html"><span class="nav-long">Private </span>Tutoring</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
       <li><a href="resources/">Resources</a></li>
       <li><a href="about.html">About</a></li>
       <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>
@@ -173,13 +173,13 @@ ${body}
 <section class="section lab-cta" aria-labelledby="lab-cta-title">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Private Tutoring</p>
-      <h2 class="lab-cta-title" id="lab-cta-title">Work with a tutor one-on-one</h2>
-      <p>Every tool here was built for real tutoring sessions. Book a private online session in Math, Physics or SAT prep, and we&rsquo;ll work through the ideas behind these challenges together.</p>
+      <p class="eyebrow">Math Coaching</p>
+      <h2 class="lab-cta-title" id="lab-cta-title">Work with a math coach one-on-one</h2>
+      <p>Every tool here was built for real math coaching sessions. Book a private online session in Math, Physics or SAT prep, and we&rsquo;ll work through the ideas behind these challenges together.</p>
     </div>
     <div class="lab-cta-actions">
       <a class="button" href="book.html" data-track="book_cta_lab">Book a Session</a>
-      <a class="read-link" href="tutoring.html">Private tutoring <span aria-hidden="true">&rarr;</span></a>
+      <a class="read-link" href="tutoring.html">Math coaching <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>

@@ -40,8 +40,8 @@
       empty.hidden = shown > 0;
       var any = selects.some(function (s) { return s.value; });
       count.textContent = any
-        ? (shown === 1 ? '1 tutor matches.' : shown + ' tutors match.')
-        : (cards.length === 1 ? '1 tutor.' : cards.length + ' tutors.');
+        ? (shown === 1 ? '1 math coach matches.' : shown + ' math coaches match.')
+        : (cards.length === 1 ? '1 math coach.' : cards.length + ' math coaches.');
       if (fromUser) {
         var q = new URLSearchParams();
         selects.forEach(function (s) { if (s.value) q.set(s.getAttribute('data-filter'), s.value); });
@@ -164,19 +164,19 @@
   function mailtoLink(label) {
     var d = collect();
     var lines = [
-      'Tutoring inquiry',
+      'Math coaching inquiry',
       'Name: ' + d.name,
       'Email: ' + d.email,
       'Level: ' + chosenText('student_level'),
       'Subject: ' + chosenText('subject'),
-      'Preferred tutor: ' + chosenText('preferred_tutor'),
+      'Preferred math coach: ' + chosenText('preferred_tutor'),
       'Format: ' + chosenText('format'),
       '',
       d.help_with
     ];
     if (d.additional_info) lines.push('', d.additional_info);
     var a = document.createElement('a');
-    a.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('Tutoring inquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
+    a.href = 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('Math coaching inquiry') + '&body=' + encodeURIComponent(lines.join('\n'));
     a.textContent = label;
     return a;
   }
@@ -205,7 +205,7 @@
     book.setAttribute('data-track', 'book_cta_tutor_inquiry_done');
     show('success', [
       Object.assign(document.createElement('strong'), { textContent: 'Thanks for reaching out! ' }),
-      text('The Mathlete team will be in touch soon to learn a little more about what you’re looking for and help find the right tutoring fit. If you’d rather pick a time now, you can also '),
+      text('The Mathlete team will be in touch soon to learn a little more about what you’re looking for and help find the right coaching fit. If you’d rather pick a time now, you can also '),
       book,
       text('.')
     ]);

@@ -60,7 +60,7 @@ function page({ path, depth, title, description, body, scripts, noindex }) {
       <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/">Ski</a></li>
-      <li><a href="tutoring.html"><span class="nav-long">Private </span>Tutoring</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
       <li><a href="resources/" class="active"${depth === 1 ? ' aria-current="page"' : ''}>Resources</a></li>
       <li><a href="about.html">About</a></li>
       <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>

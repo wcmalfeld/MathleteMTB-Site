@@ -117,7 +117,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
       <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/"${main ? ` class="active"${depth === 1 ? ' aria-current="page"' : ''}` : ''}>Courses</a></li>
       <li><a href="ski/"${sport === 'ski' ? ' class="active"' : ''}>Ski</a></li>
-      <li><a href="tutoring.html"><span class="nav-long">Private </span>Tutoring</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
       <li><a href="resources/">Resources</a></li>
       <li><a href="about.html">About</a></li>
       <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>

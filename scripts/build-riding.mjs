@@ -70,7 +70,7 @@ function page({ path, depth, title, description, body }) {
       <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/">Ski</a></li>
-      <li><a href="tutoring.html"><span class="nav-long">Private </span>Tutoring</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
       <li><a href="resources/">Resources</a></li>
       <li><a href="about.html">About</a></li>
     </ul>

@@ -127,7 +127,7 @@ function page({ path, depth, title, description, image, body, scripts = [], noin
       <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/">Ski</a></li>
-      <li><a href="tutoring.html" class="active"><span class="nav-long">Private </span>Tutoring</a></li>
+      <li><a href="tutoring.html" class="active"><span class="nav-long">Math </span>Coaching</a></li>
       <li><a href="resources/">Resources</a></li>
       <li><a href="about.html">About</a></li>
       <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>
@@ -192,7 +192,7 @@ export function tutorCard(t, heading = 'h3') {
         </dl>
         <div class="tutor-card-actions">
           <a class="button" href="${profileHref(t)}" data-track="tutor_card_meet">Meet ${fn}</a>
-          <a class="read-link" href="${esc(inquireHref(t))}" data-track="tutor_card_inquire">Inquire About Tutoring<span class="visually-hidden"> with ${esc(t.name)}</span></a>
+          <a class="read-link" href="${esc(inquireHref(t))}" data-track="tutor_card_inquire">Inquire About Math Coaching<span class="visually-hidden"> with ${esc(t.name)}</span></a>
         </div>
       </div>
     </article>`;
@@ -216,24 +216,24 @@ function directory(model) {
     o.subjectFilters.length ? selectFilter('subject', 'Subject', o.subjectFilters) : '',
     o.levels.length ? selectFilter('level', 'Academic level', o.levels) : '',
     // A format filter with one choice can't narrow anything; it appears once tutors differ.
-    o.formats.length > 1 ? selectFilter('format', 'Tutoring format', o.formats) : ''
+    o.formats.length > 1 ? selectFilter('format', 'Coaching format', o.formats) : ''
   ].join('');
   const body = `
 <header class="page-head tutor-head">
   ${contour}
   <div class="wrap">
-    ${crumbs([{ href: 'tutoring.html', label: 'Private Tutoring' }, { label: 'Tutors' }])}
+    ${crumbs([{ href: 'tutoring.html', label: 'Math Coaching' }, { label: 'Math Coaches' }])}
     <p class="eyebrow">The Mathlete Team</p>
     <h1 class="page-title">Meet the Mathlete Team</h1>
-    <p class="hero-lede">Great tutoring starts with a great connection. Get to know the people behind Mathlete and find someone whose experience, personality, and interests align with yours.</p>
+    <p class="hero-lede">Great coaching starts with a great connection. Get to know the people behind Mathlete and find someone whose experience, personality, and interests align with yours.</p>
   </div>
 </header>
 
 <section class="section" id="team" aria-labelledby="team-title">
   <div class="wrap">
-    <h2 class="visually-hidden" id="team-title">Tutors</h2>
+    <h2 class="visually-hidden" id="team-title">Math Coaches</h2>
     <!-- Filters work in the browser (js/tutors.js); without JavaScript every tutor is listed. -->
-    <form class="tutor-filters" id="tutor-filters" aria-label="Filter tutors" hidden>
+    <form class="tutor-filters" id="tutor-filters" aria-label="Filter math coaches" hidden>
       <div class="tutor-filter-row">${filters}
         <button class="read-link tutor-filter-clear" type="reset">Clear filters</button>
       </div>
@@ -242,16 +242,16 @@ function directory(model) {
     <div class="tutor-grid" id="tutor-grid">${tutors.map(t => tutorCard(t, 'h3')).join('')}
     </div>
     <div class="tutor-empty" id="tutor-empty" hidden>
-      <p><strong>No tutors match all of those yet.</strong> Try fewer filters, or tell us what you&rsquo;re looking for and we&rsquo;ll help find the right fit.</p>
-      <a class="button" href="tutors/inquire/" data-track="tutor_directory_empty_inquire">Inquire About Tutoring</a>
+      <p><strong>No math coaches match all of those yet.</strong> Try fewer filters, or tell us what you&rsquo;re looking for and we&rsquo;ll help find the right fit.</p>
+      <a class="button" href="tutors/inquire/" data-track="tutor_directory_empty_inquire">Inquire About Math Coaching</a>
     </div>
   </div>
 </section>
 ${ctaBand({ title: 'Not sure who to pick?', lede: 'Tell us what the student needs and we&rsquo;ll help find the right fit.', href: 'tutors/inquire/', track: 'tutor_directory_inquire' })}`;
   return page({
     path: 'tutors/', depth: 1,
-    title: 'Meet the Mathlete Tutors | Math & Physics Tutoring | Mathlete',
-    description: 'Meet the Mathlete tutoring team. Find a math or physics tutor by subject and level, and learn about each tutor’s background, teaching approach and interests.',
+    title: 'Meet the Mathlete Math Coaches | Math & Physics Coaching | Mathlete',
+    description: 'Meet the Mathlete math coaching team. Find a math or physics coach by subject and level, and learn about each math coach’s background, teaching approach and interests.',
     body, scripts: ['js/tutors.js?v=1']
   });
 }
@@ -265,7 +265,7 @@ function ctaBand({ title, lede, href, track, book = true }) {
     <h2 class="contact-title" id="tutor-cta-title">${title}</h2>
     <p class="tutor-cta-lede">${lede}</p>
     <div class="contact-links">
-      <a class="button" href="${esc(href)}" data-track="${track}">Inquire About Tutoring</a>${book ? `
+      <a class="button" href="${esc(href)}" data-track="${track}">Inquire About Math Coaching</a>${book ? `
       <a href="book.html" data-track="book_cta_tutors">Or book a session</a>` : ''}
     </div>
   </div>
@@ -286,13 +286,13 @@ function profile(t, model) {
       <img src="${esc(t.image)}" alt="${esc(t.imageAlt)}" width="600" height="750" fetchpriority="high" decoding="async">
     </figure>
     <div class="tutor-profile-intro">
-      ${crumbs([{ href: 'tutoring.html', label: 'Private Tutoring' }, { href: 'tutors/', label: 'Tutors' }, { label: t.name }])}
-      <p class="eyebrow">Mathlete Tutor</p>
+      ${crumbs([{ href: 'tutoring.html', label: 'Math Coaching' }, { href: 'tutors/', label: 'Math Coaches' }, { label: t.name }])}
+      <p class="eyebrow">Mathlete Math Coach</p>
       <h1 class="page-title tutor-name">${esc(t.name)}</h1>
       <p class="tutor-profile-title">${esc(t.title)}</p>
       <p class="hero-lede">${esc(t.shortBio)}</p>
       <div class="hero-actions">
-        <a class="button" href="${esc(inquireHref(t))}" data-track="tutor_profile_inquire">Inquire About Tutoring</a>
+        <a class="button" href="${esc(inquireHref(t))}" data-track="tutor_profile_inquire">Inquire About Math Coaching</a>
         <a class="read-link" href="${profileHref(t)}#about">More about ${fn} <span aria-hidden="true">&darr;</span></a>
       </div>
       <dl class="tutor-quick">
@@ -343,7 +343,7 @@ ${t.specialties.map(s => `          <li>${esc(s)}</li>`).join('\n')}
         <ul class="tutor-interests">${t.interests.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
       </div>
       <div class="tutor-detail">
-        <h3 class="label">Tutoring Format</h3>
+        <h3 class="label">Coaching Format</h3>
         <dl class="tutor-format">
           <div><dt>Format</dt><dd>${esc(formatLine)}${t.formatNote ? `<br><span class="tutor-format-note">${esc(t.formatNote)}</span>` : ''}</dd></div>${t.location ? `
           <div><dt>Location</dt><dd>${esc(t.location)}</dd></div>` : ''}
@@ -361,7 +361,7 @@ ${ctaBand({ title: 'Let&rsquo;s find a learning approach that works for you.', l
   return page({
     path: profileHref(t), depth: 2,
     title: `${t.name} | ${t.title.replace(/^Founder & /, '').replace(/ and /, ' & ')} | Mathlete`,
-    description: `Meet ${t.name}, a Mathlete ${descSubjects} tutor who connects academic concepts to real-world interests and experiences.`,
+    description: `Meet ${t.name}, a Mathlete ${descSubjects} coach who connects academic concepts to real-world interests and experiences.`,
     image: t.image, body
   });
 }
@@ -374,10 +374,10 @@ function inquiry(model) {
 <header class="page-head tutor-head tutor-head--short">
   ${contour}
   <div class="wrap">
-    ${crumbs([{ href: 'tutoring.html', label: 'Private Tutoring' }, { href: 'tutors/', label: 'Tutors' }, { label: 'Inquire' }])}
-    <p class="eyebrow">Inquire About Tutoring</p>
+    ${crumbs([{ href: 'tutoring.html', label: 'Math Coaching' }, { href: 'tutors/', label: 'Math Coaches' }, { label: 'Inquire' }])}
+    <p class="eyebrow">Inquire About Math Coaching</p>
     <h1 class="page-title">Let&rsquo;s find the right fit.</h1>
-    <p class="hero-lede">Tell us a little about the student and what they need. We&rsquo;ll reply to talk it through and help find the right tutor. This doesn&rsquo;t book a session.</p>
+    <p class="hero-lede">Tell us a little about the student and what they need. We&rsquo;ll reply to talk it through and help find the right math coach. This doesn&rsquo;t book a session.</p>
   </div>
 </header>
 
@@ -442,7 +442,7 @@ ${o.subjects.map(s => `            <option value="${s.id}">${esc(s.name)}</optio
         </div>
 
         <div class="field">
-          <label for="ti-tutor">Preferred tutor <span class="optional">(optional)</span></label>
+          <label for="ti-tutor">Preferred math coach <span class="optional">(optional)</span></label>
           <select class="input" id="ti-tutor" name="preferred_tutor">
             <option value="no-preference">No preference</option>
 ${tutors.map(t => `            <option value="${esc(t.slug)}">${esc(t.name)}</option>`).join('\n')}
@@ -457,12 +457,12 @@ ${tutors.map(t => `            <option value="${esc(t.slug)}">${esc(t.name)}</op
         </div>
 
         <fieldset class="field choice-group" id="ti-format">
-          <legend>Preferred tutoring format</legend>
+          <legend>Preferred coaching format</legend>
           <div class="choices choices--row">
 ${formats.map(f => `            <label class="choice"><input type="radio" name="format" value="${f.id}"> ${esc(f.name)}</label>`).join('\n')}
             <label class="choice"><input type="radio" name="format" value="no-preference" checked> No preference</label>
           </div>${formats.length === 1 ? `
-          <p class="field-hint">Tutoring is currently ${esc(formats[0].name.toLowerCase())}.</p>` : ''}
+          <p class="field-hint">Coaching is currently ${esc(formats[0].name.toLowerCase())}.</p>` : ''}
         </fieldset>
 
         <div class="field">
@@ -485,8 +485,8 @@ ${formats.map(f => `            <label class="choice"><input type="radio" name="
 </section>`;
   return page({
     path: 'tutors/inquire/', depth: 2,
-    title: 'Inquire About Tutoring | Mathlete',
-    description: 'Tell the Mathlete team about the student and the subject they need help with, and we’ll help find the right tutor.',
+    title: 'Inquire About Math Coaching | Mathlete',
+    description: 'Tell the Mathlete team about the student and the subject they need help with, and we’ll help find the right math coach.',
     body, scripts: ['js/tutors.js?v=1']
   });
 }
