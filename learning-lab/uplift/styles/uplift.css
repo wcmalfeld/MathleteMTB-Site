@@ -128,7 +128,7 @@
 .upl .upl-dept-dl dd.is-off { font-family: inherit; color: var(--soft); opacity: 0.7; font-style: italic; }
 .upl .upl-photo { margin: 0 0 12px; }
 .upl .upl-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; }   /* the whole photo, never cropped */
-.upl .upl-photo figcaption { margin-top: 6px; }
+.upl .upl-photo figcaption { margin-top: 6px; text-align: center; }
 
 /* ---------- scenes ---------- */
 .upl .upl-sky-rain { fill: #16302A; } .upl .upl-canopy { fill: #2C6B47; } .upl .upl-canopy.is-b { fill: #1F5538; } .upl .upl-trunk { fill: #4A3524; } .upl .upl-fern { fill: #24503A; }

@@ -125,4 +125,4 @@
 /* Stage photos (logic/studio.js PHOTOS): real installs, shown for context. */
 .wrp .wrp-photo { margin: 0 0 16px; }
 .wrp .wrp-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; border: 1px solid var(--rule); }   /* the whole photo, never cropped */
-.wrp .wrp-photo figcaption { margin-top: 6px; }
+.wrp .wrp-photo figcaption { margin-top: 6px; text-align: center; }
