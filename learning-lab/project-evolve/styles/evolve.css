@@ -99,7 +99,7 @@
 .pev .pev-cert { font-family: var(--f-mono); letter-spacing: 0.1em; color: var(--unk); }
 .pev .pev-scene { margin: 0 0 12px; max-width: 520px; }
 .pev .pev-photo { margin: 0 0 12px; }
-.pev .pev-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 10px; }
+.pev .pev-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; }   /* the whole photo, never cropped */
 .pev .pev-photo figcaption { margin-top: 4px; }
 
 /* ---------- the bike ---------- */

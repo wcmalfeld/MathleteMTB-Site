@@ -104,5 +104,5 @@
 
 /* Stage photos (logic/film.js PHOTOS): real shoots, shown for context. */
 .ftl .ftl-photo { margin: 0 0 16px; }
-.ftl .ftl-photo img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); }
+.ftl .ftl-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; border: 1px solid var(--rule); }   /* the whole photo, never cropped */
 .ftl .ftl-photo figcaption { margin-top: 6px; }
