@@ -807,6 +807,15 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
     const missing = cur.filter(t => !t.lesson || t.lesson.status !== 'published').map(t => t.id);
     check(`Every topic in the current quarter (${CURRENT_QUARTER}) has a published lesson plan`, missing.length === 0, `${missing.length} missing: ${missing.slice(0, 6).join(', ')}`);
     const lessons = model.courses.flatMap(c => c.quarters.flatMap(q => q.units.flatMap(u => u.topics.filter(t => t.lesson))));
+    // Lessons and topics are tied to the student curriculum's labs: each topic lists its Classes
+    // labs (opening at the topic's stage), and a lesson's lab is one that covers its topic.
+    const tcTopics = model.courses.flatMap(c => c.quarters.flatMap(q => q.units.flatMap(u => u.topics)));
+    const coursePages = Object.fromEntries(model.courses.map(c => [c.id, pages[c.href + 'index.html'] || '']));
+    const unlisted = tcTopics.filter(t => t.labs.some(lab => !coursePages[t.course.id].includes(`href="${lab.route}?from=${encodeURIComponent(t.course.href)}${lab.stage ? '#' + lab.stage.route : ''}"`))).map(t => t.id);
+    check('Teacher Curriculum: every topic lists the labs students use for it, each opening at the topic’s own stage', unlisted.length === 0, unlisted.slice(0, 5).join(', '));
+    const offTopicLab = lessons.filter(t => ['lab', 'tool'].includes(t.lesson.activity.kind) && !t.labs.some(l => l.id === t.lesson.activity.tool) && !TOOLS[t.lesson.activity.tool]).map(t => t.id);
+    const unlaunched = lessons.filter(t => { const lab = t.labs.find(l => l.id === t.lesson.activity.tool); return lab && lab.stage && !(pages[t.lesson.href + 'index.html'] || '').includes('#' + lab.stage.route + '" target="_blank"'); }).map(t => t.id);
+    check('Teacher Curriculum: every lesson’s lab covers its topic, and its launch button opens the topic’s stage', offTopicLab.length === 0 && unlaunched.length === 0, [...offTopicLab, ...unlaunched].slice(0, 5).join(', '));
     const live = (() => { const box = { window: {} }; vm.runInNewContext(read('js/tools-config.js'), box); return box.window.MATHLETE_TOOLS || []; })();
     const badTools = Object.entries(TOOLS).filter(([id, t]) => !existsSync(root + t.route + 'index.html')
       || (live.some(x => x.id === id) && !live.some(x => x.id === id && x.access === 'public' && x.status === 'live'))).map(([id]) => id);

@@ -74,8 +74,12 @@ export const TEACHER_COURSES = [
 // Mathlete tools a lesson's activity may launch, by stable id. A lesson
 // names a tool by id only; the address comes from here, so there are no
 // hand-typed URLs to break. Only live, public tools belong here.
+// Standalone tools (and older labs) a lesson can open. Course labs, the labs
+// in content/classes/activities.mjs, don't need listing here: a lesson can name
+// any course lab that covers its topic, and the teacher pages take its name,
+// route and the topic's stage from the Classes data.
 export const TOOLS = {
-  'slope-lab':           { name: 'Slope & Linear Relationships Lab', route: 'learning-lab/slope-lab/', kind: 'lab', returns: true },
+  'slope-lab':           { name: 'Map the Line', route: 'learning-lab/slope-lab/', kind: 'lab', returns: true },
   'jump-trajectory-lab': { name: 'Jump Trajectory Lab', route: 'learning-lab/jump-trajectory-lab/', kind: 'lab', returns: true },
   'jump-lab':            { name: 'Jump Lab', route: 'learning-lab/jump-lab/', kind: 'lab' },
   'berm-lab':            { name: 'Berm Lab', route: 'learning-lab/berm-lab/', kind: 'lab' },

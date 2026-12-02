@@ -28,6 +28,26 @@ import { ART } from './build-classes.mjs';
 import { TEACHER_COURSES, CURRENT_QUARTER, QUARTER_DATES, SCHOOL_YEAR, TOOLS, ACTIVITY_KINDS } from '../content/teacher-curriculum/quarters.mjs';
 import { checkLesson, publicPart, LESSON_STATUSES } from '../content/teacher-curriculum/schema.mjs';
 import { parseRich } from '../js/teacher-curriculum/math.js';
+import { SPORTS, DEFAULT_SPORT } from '../content/sports.mjs';
+
+// The labs students use for a topic: the Classes activities listed on it, each
+// opening at the topic's own stage. A lesson's lab or tool is one of these (named
+// by its activity id) or a standalone tool in quarters.mjs TOOLS.
+const sportBrand = id => (SPORTS.find(x => x.id === id) || {}).brand || '';
+const labHref = (lab, from) => lab.route + '?from=' + encodeURIComponent(from) + (lab.stage ? '#' + lab.stage.route : '');
+function toolOf(t, from) {
+  const id = t.lesson && t.lesson.activity && t.lesson.activity.tool;
+  if (!id) return null;
+  const lab = (t.labs || []).find(x => x.id === id);
+  if (lab) return { name: lab.title, href: labHref(lab, from), stage: lab.stage };
+  const tool = TOOLS[id];
+  return tool ? { name: tool.name, href: tool.route + (tool.returns ? '?from=' + encodeURIComponent(from) : ''), stage: null } : null;
+}
+function labsLine(t, from) {
+  if (!t.labs || !t.labs.length) return '';
+  return `<p class="tc-topic-labs"><span class="tc-topic-labs-k">Students practise this in</span> ${t.labs.map(lab =>
+    `<a href="${esc(labHref(lab, from))}">${esc(lab.title)}</a>${lab.sport !== DEFAULT_SPORT ? ` <span class="tc-topic-labs-sport">(${esc(sportBrand(lab.sport))})</span>` : ''}${lab.stage ? `: ${esc(lab.stage.label)}` : ''}`).join(' · ')}</p>`;
+}
 
 const root = new URL('..', import.meta.url).pathname;
 const SITE = 'https://www.mathletemtb.com/';
@@ -37,7 +57,7 @@ const MANIFEST = 'content/teacher-curriculum/lessons.json';
 const BUNDLE = 'private-content/build/teacher-lessons.json';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-const V = { site: 16, lab: 10, classes: 3, tc: 1 };
+const V = { site: 16, lab: 10, classes: 3, tc: 2 };
 
 // ---------- rich text to HTML (same markup as js/teacher-curriculum/math.js) ----------
 const SPECIAL = { frac: 1, sqrt: 1, sup: 1, sub: 1, over: 1, arrow: 1, grp: 1 };
@@ -126,7 +146,8 @@ export async function buildModel() {
         const unit = { id: u.id, slug: u.slug, title: u.title, number: u.number, quarter, topics: [] };
         for (const t of u.topics) {
           const hit = byTopic.get(t.id);
-          unit.topics.push({ id: t.id, slug: t.slug, title: t.title, desc: t.desc, classesHref: t.href, unit, quarter, course,
+          const labs = (t.activities || []).map(a => ({ id: a.id, title: a.title, sport: a.sport, route: a.route, stage: (a.stages && a.stages[t.id]) || null }));
+          unit.topics.push({ id: t.id, slug: t.slug, title: t.title, desc: t.desc, classesHref: t.href, labs, unit, quarter, course,
             lesson: hit ? { ...hit.pub, href: BASE + c.slug + '/' + t.slug + '/' } : null, full: hit && hit.full });
         }
         quarter.units.push(unit);
@@ -288,7 +309,7 @@ function landing(model) {
 // ---------- course ----------
 function resourcesOf(t) {
   const L = t.lesson; if (!L) return '';
-  const tool = L.activity.tool && TOOLS[L.activity.tool];
+  const tool = toolOf(t, L.href);
   return `<ul class="tc-res" aria-label="In this lesson">
                 <li class="tc-res-item tc-res--${tool ? 'tool' : 'activity'}">${tool ? esc(tool.name) : esc(ACTIVITY_KINDS[L.activity.kind])}</li>
                 <li class="tc-res-item">Worksheet</li>
@@ -303,6 +324,7 @@ function topicRow(t, qi) {
               <div class="tc-topic-main">
                 <h4 class="tc-topic-title">${esc(t.title)}</h4>
                 <p class="tc-topic-desc">${esc(t.desc)}</p>
+                ${labsLine(t, t.course.href)}
               </div>
               <div class="tc-topic-side">
                 <span class="tc-state tc-state--planned">Lesson plan planned</span>
@@ -317,6 +339,7 @@ function topicRow(t, qi) {
                 <h4 class="tc-topic-title"><a href="${L.href}">${rich(L.title)}</a></h4>
                 <p class="tc-topic-hook">${rich(L.hook)}</p>
                 ${resourcesOf(t)}
+                ${labsLine(t, t.course.href)}
               </div>
               <div class="tc-topic-side">
                 <span class="tc-state tc-state--${esc(L.status)}">${esc(LESSON_STATUSES[L.status])}</span>
@@ -405,8 +428,8 @@ const SECTIONS = [
 ];
 function lessonPage(t, prev, next) {
   const L = t.lesson, c = t.course, q = t.quarter, u = t.unit;
-  const tool = L.activity.tool ? TOOLS[L.activity.tool] : null;
-  const launch = tool ? `${tool.route}${tool.returns ? '?from=' + encodeURIComponent(L.href) : ''}` : null;
+  const tool = toolOf(t, L.href);
+  const launch = tool ? tool.href : null;
   const toc = SECTIONS.map(([id, label], i) => `<li><a href="${L.href}#${id}" data-toc="${id}"><span class="tc-toc-n">${i + 2}</span>${label}</a></li>`).join('');
   const nav = (x, dir) => x ? `<a class="tc-pn tc-pn--${dir}" href="${x.lesson.href}"><span class="tc-pn-dir">${dir === 'prev' ? '&larr; Previous lesson' : 'Next lesson &rarr;'}</span><span class="tc-pn-title">${rich(x.lesson.title)}</span><span class="tc-pn-where">${esc(x.course.name)} &middot; Quarter ${x.quarter.n} &middot; ${esc(x.unit.title)}</span></a>` : '<span></span>';
   return page({
@@ -458,7 +481,8 @@ function lessonPage(t, prev, next) {
         <h3 class="tc-launch-title">${rich(L.activity.title)}</h3>
         <p>${rich(L.activity.objective)}</p>
         <p class="tc-launch-materials"><strong>You’ll need:</strong> ${L.activity.materials.map(rich).join('; ')}</p>
-        ${launch ? `<a class="button" href="${esc(launch)}" target="_blank" rel="noopener">Open ${esc(tool.name)} <span aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>` : ''}
+        ${launch ? `<a class="button" href="${esc(launch)}" target="_blank" rel="noopener">Open ${esc(tool.name)}${tool.stage ? ` at ${esc(tool.stage.label)}` : ''} <span aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>` : ''}
+        ${labsLine(t, L.href)}
       </article>
     </section>
     <section class="tc-sec tc-locked" data-locked aria-labelledby="locked-h">
@@ -493,9 +517,10 @@ export async function render() {
       manifest.push(pub);
       if (t.full) {
         const { _file, ...L } = t.full;
-        const tool = L.activity.tool ? TOOLS[L.activity.tool] : null;
+        const tool = toolOf(t, t.lesson.href);
         const content = { ...L, context: { course: c.name, quarter: t.quarter.n, unit: t.unit.title, topic: t.title,
-          tool: tool ? { name: tool.name, route: tool.route + (tool.returns ? '?from=' + encodeURIComponent(t.lesson.href) : '') } : null } };
+          tool: tool ? { name: tool.name, route: tool.href, stage: tool.stage ? tool.stage.label : null } : null,
+          labs: t.labs.map(lab => ({ name: lab.title, sport: sportBrand(lab.sport), stage: lab.stage ? lab.stage.label : null, route: labHref(lab, t.lesson.href) })) } };
         const json = JSON.stringify(content);
         bundle.push({ id: L.id, course_id: c.id, quarter: t.quarter.n, topic_id: t.id, title: plain(L.title), status: L.status,
           content, content_hash: createHash('sha256').update(json).digest('hex').slice(0, 32) });

@@ -354,3 +354,10 @@ html:not(.tc-has-plan) .tc-toc a[data-toc="exit"], html:not(.tc-has-plan) .tc-to
   .tc-print-worksheet .tc-exit { display: block; }
   .tc-print-worksheet .tc-exit-card { margin-bottom: 8pt; }
 }
+
+/* The labs students use for a topic (build-teacher-curriculum.mjs labsLine): each opens at the topic's own stage. */
+.tc-topic-labs { margin: 8px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text); }
+.tc-topic-labs-k { font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-soft); margin-right: 4px; }
+.tc-topic-labs a { color: var(--ink); }
+.tc-topic-labs-sport { color: var(--ink-soft); }
+.tc-launch .tc-topic-labs { margin-top: 12px; }

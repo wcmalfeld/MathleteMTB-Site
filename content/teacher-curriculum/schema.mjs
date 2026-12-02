@@ -65,7 +65,11 @@ export function checkLesson(L, topic) {
   // 7. activity
   const A = L.activity || {};
   need(ACTIVITY_KINDS[A.kind], `activity.kind must be one of ${Object.keys(ACTIVITY_KINDS).join(', ')}`);
-  if (A.kind === 'tool' || A.kind === 'lab') need(TOOLS[A.tool], `activity.tool "${A.tool}" isn't a Mathlete tool in quarters.mjs TOOLS`);
+  // A lab or tool is either a course lab that covers this topic (any live activity in
+  // content/classes/activities.mjs listed on the topic, e.g. frame-the-line), which then
+  // opens at the topic's own stage, or a standalone tool in quarters.mjs TOOLS.
+  const courseLab = topic && (topic.activities || []).some(a => a.id === A.tool);
+  if (A.kind === 'tool' || A.kind === 'lab') need(courseLab || TOOLS[A.tool], `activity.tool "${A.tool}" isn't a course lab for this topic (${((topic && topic.activities) || []).map(a => a.id).join(', ') || 'none'}) or a tool in quarters.mjs TOOLS`);
   else need(!A.tool, 'only tool and lab activities name a tool');
   for (const k of ['title', 'objective', 'connection']) need(str(A[k]), `activity.${k} missing`);
   for (const k of ['materials', 'teacher', 'students', 'investigate', 'outcomes']) need(arr(A[k]), `activity.${k} missing`);

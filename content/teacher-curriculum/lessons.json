@@ -45,14 +45,14 @@
    ]
   },
   "activity": {
-   "kind": "classroom",
-   "tool": null,
-   "title": "Bike Park Grid Map",
-   "objective": "Use coordinates to locate, plot and describe features of a bike park relative to the trailhead.",
+   "kind": "lab",
+   "tool": "slope-lab",
+   "title": "Scout the Mountain",
+   "objective": "Use Map the Line’s mountain map to name the origin and quadrants, read and place features as ordered pairs, and read a map whose axes use different scales.",
    "materials": [
-    "The bike park map projected or printed (the figure in the Mathematical foundation, with labels covered)",
-    "Grid paper",
-    "Colored pencils"
+    "One laptop or tablet per pair",
+    "Map the Line (no login needed; signed-in students’ answers save to their progress)",
+    "Notebook for the investigation questions"
    ]
   },
   "counts": {
@@ -108,14 +108,14 @@
    ]
   },
   "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "Two Rides, One Graph",
-   "objective": "Plot two sets of ride data on the same axes and use the graph to compare the rides.",
+   "kind": "lab",
+   "tool": "slope-lab",
+   "title": "Plot Your Line",
+   "objective": "Plot a ride’s GPS readings and elevation table in Map the Line, read the finished profile, and describe the pattern in the points.",
    "materials": [
-    "Grid paper",
-    "Two colored pencils",
-    "The two ride tables below (copy onto the board)"
+    "One laptop or tablet per pair",
+    "Map the Line (no login needed; signed-in students’ answers save to their progress)",
+    "Notebook for the investigation questions"
    ]
   },
   "counts": {
@@ -181,11 +181,11 @@
   "activity": {
    "kind": "lab",
    "tool": "slope-lab",
-   "title": "Trail Slope Explorer",
-   "objective": "Design trails in the Trail Designer and discover how the rise and the run together set the slope and percent grade.",
+   "title": "Measure the Grade",
+   "objective": "As the lab’s technical trail analyst, measure how steep each section of a fictional trail profile is: find rise, run, slope and percent grade for a climb and a descent, and use the rise over run visualizer to see how the rise and the run together set the slope.",
    "materials": [
     "One laptop or tablet per pair",
-    "The Slope & Linear Relationships Lab (no login needed)",
+    "Map the Line, Stage 3: Measure the Grade (no login needed)",
     "Notebook or recording sheet for predictions"
    ]
   },
@@ -248,12 +248,12 @@
   "activity": {
    "kind": "lab",
    "tool": "slope-lab",
-   "title": "Climb, Descent or Flat?",
-   "objective": "Build trails with positive, negative and zero slope, and see why a vertical trail has no defined slope.",
+   "title": "Read the Terrain",
+   "objective": "Classify trail-profile slopes in Map the Line as positive, negative, zero or undefined, calculate each one, and explain what the sign and size of a slope say about the trail.",
    "materials": [
     "One laptop or tablet per pair",
-    "The Slope & Linear Relationships Lab",
-    "Recording sheet: kind of slope, start, end, run, slope"
+    "Map the Line (no login needed; signed-in students’ answers save to their progress)",
+    "Four-box organizer: positive, negative, zero, undefined"
    ]
   },
   "counts": {
@@ -311,12 +311,12 @@
   "activity": {
    "kind": "lab",
    "tool": "slope-lab",
-   "title": "Steady Climb Detector",
-   "objective": "Use the Slope Lab’s table lesson and trail tables to decide which climbs have a constant grade.",
+   "title": "Analyze Rider Data",
+   "objective": "Use Map the Line’s ride data to find a constant rate of change, decide which tables are linear, and connect the words, tables, graphs and equations of a linear relationship.",
    "materials": [
     "One device per pair",
-    "The Slope & Linear Relationships Lab",
-    "The three trail tables below"
+    "Map the Line (no login needed; signed-in students’ answers save to their progress)",
+    "Notebook with a “differences” row and a “rate” row for each table"
    ]
   },
   "counts": {
@@ -372,14 +372,14 @@
    ]
   },
   "activity": {
-   "kind": "tool",
-   "tool": "gear-ratio-lab",
-   "title": "Gear Ratios Are Proportions",
-   "objective": "Use real bike setups to show that wheel turns are proportional to pedal turns, with the gear ratio as the constant.",
+   "kind": "lab",
+   "tool": "slope-lab",
+   "title": "Find Your Flow",
+   "objective": "Use Map the Line’s ride data to find the constant of proportionality, decide whether a relationship is proportional, and write and use $y = kx$.",
    "materials": [
     "One device per pair",
-    "The Gear Ratio Lab",
-    "A table with columns: pedal turns, wheel turns, ratio"
+    "Map the Line (no login needed; signed-in students’ answers save to their progress)",
+    "A table with columns: time, distance, distance ÷ time"
    ]
   },
   "counts": {
@@ -435,14 +435,14 @@
    ]
   },
   "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "Design the Ridge Climb",
-   "objective": "Write linear models for two proposed trail routes and use them to decide which meets the trail crew’s rules.",
+   "kind": "lab",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 1: Plan the Production",
+   "objective": "Write the budget equation of a fictional mountain bike film from a description, a slope and a point, two checkpoints, a table and a graph, then model four more parts of the production.",
    "materials": [
-    "The route sheet (copy from the questions)",
-    "Graph paper",
-    "Calculator"
+    "One device per pair, with Frame the Line open at Stage 1",
+    "Notebook or recording sheet",
+    "Calculator (optional)"
    ]
   },
   "counts": {
@@ -459,7 +459,7 @@
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students identify the slope and $y$-intercept from $y = mx + b$, interpret both in context, rewrite equations in slope-intercept form, and use the Slope Lab’s sliders to see how each changes the line.",
+  "summary": "Students identify the slope and $y$-intercept from $y = mx + b$, interpret both in context, rewrite equations in slope-intercept form, and use Frame the Line’s production budget explorer to see how each changes the line.",
   "standards": [
    "8.F.B.4",
    "HSF-LE.B.5",
@@ -499,13 +499,13 @@
   },
   "activity": {
    "kind": "lab",
-   "tool": "slope-lab",
-   "title": "Slider Detective",
-   "objective": "Use the Slope Lab’s $y = mx + b$ sliders to discover how $m$ and $b$ control a line, then connect them to trail designs.",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 2: Understand the Budget",
+   "objective": "Read and interpret the slope and $y$-intercept of a fictional film’s budget, $C = 420d + 1800$, explore how changing each one changes the budget line, and rewrite production equations in slope-intercept form.",
    "materials": [
-    "One device per pair",
-    "The Slope & Linear Relationships Lab",
-    "Recording sheet"
+    "One device per pair, with Frame the Line open at Stage 2",
+    "Recording sheet",
+    "Calculator (optional)"
    ]
   },
   "counts": {
@@ -561,14 +561,14 @@
    ]
   },
   "activity": {
-   "kind": "classroom",
-   "tool": null,
-   "title": "Trail Sign Relay",
-   "objective": "Turn trail-sign information into point-slope models, convert them, and predict elevations.",
+   "kind": "lab",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 3: Calculate Mid-Project Costs",
+   "objective": "Write point-slope equations from mid-production checkpoints of a fictional mountain bike film, convert them to slope-intercept form, and choose the form that fits the information given.",
    "materials": [
-    "Sign cards (from the questions below)",
-    "Mini whiteboards",
-    "Calculator"
+    "One device per pair, with Frame the Line open at Stage 3",
+    "Mini whiteboards or notebook",
+    "Calculator (optional)"
    ]
   },
   "counts": {
@@ -625,13 +625,13 @@
   },
   "activity": {
    "kind": "lab",
-   "tool": "slope-lab",
-   "title": "Race to the Ridge",
-   "objective": "Build two trails in the Trail Designer, graph both models together and find where they reach the same elevation.",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 4: Build the Production Graph",
+   "objective": "Graph the production models of a fictional mountain bike film from slope and intercept and from intercepts, graph horizontal and vertical lines, and interpret what points and intercepts mean.",
    "materials": [
-    "One device per pair",
-    "The Slope & Linear Relationships Lab",
-    "Graph paper"
+    "One device per pair, with Frame the Line open at Stage 4",
+    "Graph paper",
+    "Calculator (optional)"
    ]
   },
   "counts": {
@@ -687,14 +687,14 @@
    ]
   },
   "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "Model the Whole Ride",
-   "objective": "Describe a three-part ride with linear models and give each model a sensible domain and range.",
+   "kind": "lab",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 5: Manage the Production Limits",
+   "objective": "Choose reasonable domains and ranges for the production models of a fictional mountain bike film, discrete or continuous, find domain and range from graphs, points and tables, and write them in interval, inequality and set notation.",
    "materials": [
-    "The ride description (below)",
-    "Graph paper",
-    "Calculator"
+    "One device per pair, with Frame the Line open at Stage 5",
+    "Number-line strip or notebook",
+    "Calculator (optional)"
    ]
   },
   "counts": {
@@ -750,13 +750,14 @@
    ]
   },
   "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "Ride Data in Function Notation",
-   "objective": "Read, evaluate and interpret functions describing a real ride.",
+   "kind": "lab",
+   "tool": "frame-the-line",
+   "title": "Frame the Line, Stage 6: Direct the Film",
+   "objective": "Evaluate and interpret the production functions of a fictional mountain bike film in $f(x)$ notation, and decide whether a relation is a function.",
    "materials": [
-    "The ride table (below)",
-    "Calculator"
+    "One device per pair, with Frame the Line open at Stage 6",
+    "Notebook or two-column chart (input → output)",
+    "Calculator (optional)"
    ]
   },
   "counts": {
