@@ -1,0 +1,156 @@
+/* ============================================================
+   Wayfinder (Mathlete MTB, Geometry, Quadrilaterals and Polygons): a
+   fictional trail network's sign set. Dark Mathlete Lab ground with the
+   MTB orange accent; the drawings are a light design sheet.
+   Loaded after the lesson kit, its mission-shell styles, the Dream Line
+   styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .wayf.
+   Signs are plain outlines in the lab's palette, never MUTCD colours or
+   legends (B8). Equal sides carry tick marks, right angles a square,
+   parallel sides arrow marks and bisected diagonals ticks on each half,
+   always with words in the caption, never colour alone.
+   ============================================================ */
+/* Public Sans has no ∠ or √: these few symbols come from a system math font (spec B2). */
+@font-face {
+  font-family: 'Wayfinder Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2220, U+221A, U+2248, U+2245, U+2282, U+2260, U+2081, U+2082;
+}
+.wayf {
+  --f-body: 'Wayfinder Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Wayfinder Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #C2410C; --map: #E8E4D2;
+  background: var(--bg);
+}
+.wayf .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.wayf .wf-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.wayf .wf-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.wayf .wf-tile.is-on { border-color: var(--gold); }
+.wayf .wf-tile.is-warn { border-color: #D9534F; border-style: dashed; }
+.wayf .wf-tile p { margin: 0; overflow-wrap: anywhere; }
+.wayf .wf-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.wayf .wf-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
+.wayf .wf-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.wayf .wf-presets .ls-btn { min-height: 44px; }
+.wayf .wf-sliders { display: grid; gap: 4px 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.wayf .wf-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.wayf .wf-note { margin: 4px 0; }
+.wayf .wf-notes p { overflow-wrap: anywhere; }
+.wayf .wf-facts { margin: 10px 0 0; }
+.wayf .wf-recap { margin: 6px 0 0; }
+.wayf .wf-fig { margin: 10px 0; }
+.wayf .wf-fig--small .wf-draw { max-width: 520px; }
+.wayf .wf-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.wayf .wf-pad { display: block; max-width: 760px; border-radius: 8px; margin: 8px 0; }
+.wayf .wf-pad[tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wayf .wf-desc { margin-top: 8px; }
+.wayf .wf-live { min-width: 0; }
+.wayf .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.wayf .ls-top .ls-back, .wayf .ls-skip { min-height: 44px; display: inline-flex; align-items: center; }
+.wayf .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.wayf .ls-range { min-height: 44px; }
+
+/* ---------- the shape sorter ---------- */
+.wayf .wf-shapes { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.wayf .wf-shape { display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 6px 10px; text-align: left; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; font: inherit; }
+.wayf .wf-shape.is-picked { border: 2px solid var(--gold); background: rgba(232, 188, 78, 0.12); }
+.wayf .wf-shape:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.wayf .wf-thumb { width: 44px; height: 44px; flex: none; background: var(--paper); border-radius: 4px; }
+.wayf .wf-tree { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 8px 0; }
+.wayf .wf-fam { padding: 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--tint); min-width: 0; }
+.wayf .wf-fam-btn { width: 100%; min-height: 44px; text-transform: capitalize; }
+.wayf .wf-fam-needs { margin: 6px 0; }
+.wayf .wf-fam-list { margin: 0; padding-left: 18px; font-size: 14px; color: var(--ink); }
+.wayf .wf-proof ul { list-style: none; padding: 0; margin: 6px 0; }
+.wayf .wf-proof li { padding: 6px 0; border-bottom: 1px solid var(--rule-soft); color: var(--soft); }
+.wayf .wf-proof li.is-on { color: var(--ink); font-weight: 600; }
+
+/* ---------- the drawings ---------- */
+.wayf .wf-draw { display: block; width: 100%; height: auto; max-width: 760px; border-radius: 8px; touch-action: pan-y; }
+.wayf .wf-draw--grid, .wayf .wf-draw--loop, .wayf .wf-draw--oct, .wayf .wf-draw--regular, .wayf .wf-draw--rhombus, .wayf .wf-draw--diamond, .wayf .wf-draw--post, .wayf .wf-draw--yield, .wayf .wf-draw--rect { max-width: 520px; }
+.wayf .wf-draw--symbols { max-width: 420px; }
+.wayf .wf-paper { fill: var(--paper); }
+.wayf .wf-map { fill: var(--map); }
+.wayf .wf-grid { stroke: rgba(35, 49, 58, 0.16); stroke-width: 1; }
+.wayf .wf-axis { stroke: rgba(35, 49, 58, 0.5); stroke-width: 1.5; }
+.wayf .wf-sign { fill: rgba(29, 92, 140, 0.08); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.wayf .wf-blank { fill: none; stroke: #7C8A91; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.wayf .wf-corner { fill: rgba(194, 65, 12, 0.18); stroke: none; }
+.wayf .wf-marker { fill: rgba(232, 188, 78, 0.28); stroke: var(--line); stroke-width: 3; stroke-linejoin: round; }
+.wayf .wf-marker--open { fill: none; }
+.wayf .wf-symbol { fill: rgba(29, 92, 140, 0.2); stroke: var(--line); stroke-width: 2.5; }
+.wayf .wf-symbol--dark { fill: rgba(16, 26, 32, 0.55); }
+.wayf .wf-loop { fill: rgba(232, 188, 78, 0.15); stroke: #6B4F33; stroke-width: 4; stroke-linejoin: round; stroke-dasharray: 12 4; }
+.wayf .wf-quarter { fill: rgba(29, 92, 140, 0.12); stroke: rgba(29, 92, 140, 0.5); stroke-width: 1; }
+.wayf .wf-quarter--b { fill: rgba(232, 188, 78, 0.25); }
+.wayf .wf-diag { stroke: var(--hi); stroke-width: 2.5; stroke-dasharray: 9 5; }
+.wayf .wf-mid { stroke: var(--blue); stroke-width: 2.5; stroke-dasharray: 8 5; }
+.wayf .wf-height { stroke: #4B5A62; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.wayf .wf-ext { stroke: var(--blue); stroke-width: 2; stroke-dasharray: 6 5; }
+.wayf .wf-par { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.wayf .wf-square { fill: none; stroke: var(--line); stroke-width: 2; }
+.wayf .wf-tick { stroke: var(--line); stroke-width: 2.5; }
+.wayf .wf-arc { fill: none; stroke: #8A6A12; stroke-width: 2; }
+.wayf .wf-arc--ext { stroke: var(--blue); stroke-dasharray: 4 3; }
+.wayf .wf-ang-t { fill: #4A3500; font-family: var(--f-mono); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.wayf .wf-ang-t--ext { fill: #0E3A5C; }
+.wayf .wf-pt { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.wayf .wf-pt--sel { fill: var(--gold); stroke-width: 3; }
+.wayf .wf-pt--m, .wayf .wf-pt--q { fill: var(--hi); }
+.wayf .wf-rider { fill: var(--orange); stroke: var(--line); stroke-width: 2.5; }
+.wayf .wf-letter { fill: #101A20; font-family: var(--f-body); font-size: 15px; font-weight: 700; text-anchor: middle; }
+.wayf .wf-len { fill: #0E3A5C; font-family: var(--f-mono); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.wayf .wf-len--cut { fill: var(--hi); }
+.wayf .wf-small-t { fill: #4B5A62; font-family: var(--f-body); font-size: 12px; text-anchor: middle; }
+.wayf .wf-dim { stroke: #4B5A62; stroke-width: 1.5; }
+.wayf .wf-ground { stroke: #6B4F33; stroke-width: 3; }
+.wayf .wf-postline { stroke: #6B4F33; stroke-width: 6; }
+
+/* ---------- opening art ---------- */
+.wayf .wf-open-fig { margin: 0; }
+.wayf .wf-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.wayf .wf-open-notes { margin-top: 12px; }
+
+/* ---------- the sign schedule ---------- */
+.wayf .wf-sheet section { margin: 14px 0; }
+.wayf .wf-sheet, .wayf .wf-sheet * { min-width: 0; }
+.wayf .wf-sheet dd, .wayf .wf-sheet li, .wayf .wf-sheet td { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .wayf .wf-letter { font-size: 19px; }
+  .wayf .wf-len { font-size: 19px; }
+  .wayf .wf-ang-t { font-size: 18px; }
+  .wayf .wf-draw--signs .wf-small-t { font-size: 18px; }
+}
+@page { size: letter; margin: 0.45in; }
+@media print {
+  .wayf .ls-top, .wayf .ms-crumbs, .wayf .ls-section-foot, .wayf .wf-noprint, .wayf .ms-mission > .ls-section-head, .wayf .ls-skip, .wayf .wf-sheet .wf-desc { display: none; }
+  .wayf, .wayf .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  /* The sign schedule on one Letter page, all text black (the screen theme's light heading colours would print near-white). */
+  .wayf .wf-sheet, .wayf .wf-sheet h2, .wayf .wf-sheet h3, .wayf .wf-sheet p, .wayf .wf-sheet b, .wayf .wf-sheet span, .wayf .wf-sheet th, .wayf .wf-sheet td, .wayf .wf-sheet caption, .wayf .wf-sheet figcaption, .wayf .wf-sheet li, .wayf .wf-sheet .ls-kicker, .wayf .wf-sheet .ls-small { color: #000 !important; }
+  .wayf .wf-sheet p, .wayf .wf-sheet b, .wayf .wf-sheet span, .wayf .wf-sheet th, .wayf .wf-sheet td, .wayf .wf-sheet caption, .wayf .wf-sheet figcaption, .wayf .wf-sheet li { font-size: 8.5pt; line-height: 1.18; }
+  .wayf .wf-sheet .ls-kicker { font-size: 7.5pt; margin: 0; }
+  .wayf .wf-sheet h2 { font-size: 15pt; line-height: 1.1; margin: 0 0 2px; }
+  .wayf .wf-sheet h3 { font-size: 10pt; margin: 0 0 3px; }
+  .wayf .wf-sheet section { margin: 5px 0 0; break-inside: avoid; }
+  .wayf .wf-sheet .wf-fig, .wayf .wf-sheet figure { margin: 0 0 3px; }
+  .wayf .wf-sheet svg { display: block; width: auto; max-width: 100%; max-height: 0.9in; }
+  .wayf .wf-sheet .ls-table th, .wayf .wf-sheet .ls-table td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 7.5pt; line-height: 1.15; }
+  .wayf .wf-sheet .ls-table td *, .wayf .wf-sheet .ls-table th * { font-size: inherit; }
+  .wayf .wf-sheet .ls-table thead th { font-size: 7pt; }
+  .wayf .wf-sheet-loop { display: grid; grid-template-columns: 2.3in 1fr; column-gap: 16px; align-items: start; }
+  .wayf .wf-sheet-loop > h3 { grid-column: 1 / -1; }
+  .wayf .wf-sheet-loop svg { max-height: 1.3in; }
+  .wayf .wf-sheet-sym { display: grid; grid-template-columns: 3in 1fr; column-gap: 16px; align-items: center; }
+  .wayf .wf-sheet-sym > h3 { grid-column: 1 / -1; }
+  .wayf .wf-sheet-sym svg { max-height: 0.55in; }
+  .wayf .wf-sheet .wf-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 6px; }
+  .wayf .wf-sheet .wf-notes p { font-size: 7pt; line-height: 1.15; margin: 0 0 1px; }
+}

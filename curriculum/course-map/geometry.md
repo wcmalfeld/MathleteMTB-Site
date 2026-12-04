@@ -5,14 +5,14 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 11 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 16 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Foundations of Geometry | 4 | Drawing Board | — |
 | 2 | Reasoning and Proof | 4 | — | — |
 | 3 | Triangles | 6 | Panel Point | — |
-| 4 | Quadrilaterals and Polygons | 5 | — | — |
+| 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
 | 5 | Transformations | 5 | — | — |
 | 6 | Similarity and Scale | 4 | — | — |
 | 7 | Circles | 5 | — | — |
@@ -276,7 +276,8 @@ Classify quadrilaterals and use their properties.
 - `quadrilateral-hierarchy`: Explain how quadrilateral types are related
 - `trapezoids-kites`: Use properties of trapezoids and kites
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Wayfinder (`learning-lab/wayfinder/`) (home topic) → Lesson 1: Sorting the Sign Shapes (`#quads`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Parallelograms
@@ -294,7 +295,8 @@ Properties of parallelograms and ways to prove a quadrilateral is one.
 - `prove-parallelogram`: Prove a quadrilateral is a parallelogram
 - `coordinate-parallelograms`: Check parallelograms on a coordinate grid
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Wayfinder (`learning-lab/wayfinder/`) → Lesson 2: The Slash Marker (`#parallelograms`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rectangles and Rhombuses
@@ -310,7 +312,8 @@ Special parallelograms: rectangles, rhombuses and squares.
 - `rhombus-properties`: Use properties of rhombuses
 - `square-properties`: Use properties of squares
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Wayfinder (`learning-lab/wayfinder/`) → Lesson 3: Square and True (`#rectangles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Regular Polygons
@@ -328,7 +331,8 @@ Name polygons and find measures in regular polygons.
 - `regular-angle-measures`: Find angle measures in regular polygons
 - `regular-area`: Find the area of regular polygons
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Wayfinder (`learning-lab/wayfinder/`) → Lesson 4: The STOP Octagon (`#regular`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Interior and Exterior Angles
@@ -344,7 +348,8 @@ Polygon angle-sum theorems.
 - `exterior-sum`: Use the 360° exterior angle sum
 - `find-n`: Find the number of sides from an angle measure
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Wayfinder (`learning-lab/wayfinder/`) → Lesson 5: Closing the Loop (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Transformations

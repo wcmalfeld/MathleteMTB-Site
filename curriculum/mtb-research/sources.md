@@ -84,3 +84,16 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [U.S. Forest Service: A Guide to Fiber-Reinforced Polymer Trail Bridges, 2006 (F4, F5)](https://www.fs.usda.gov/eng/pubs/htmlpubs/htm06232824/page04.htm)
 - [U.S. Forest Service: Locating Your Trail Bridge for Longevity, 2010, Appendix B (F6)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm10232808/page12.htm)
 - [U.S. Bureau of Labor Statistics: Civil Engineers (F7)](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)
+
+## Wayfinder
+
+- [MUTCD 11th Edition, Chapter 2A, Table 2A-1 “Use of Sign Shapes” (FHWA)](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2a.pdf)
+- [MUTCD 11th Edition, Part 9: bicycle facilities, Table 9A-1 and sign placement (FHWA)](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part9.pdf)
+- [MUTCD 2009 Edition, Section 2C.03: warning signs are diamond-shaped (FHWA)](https://mutcd.fhwa.dot.gov/htm/2009/part2/part2c.htm)
+- [MUTCD 11th Edition, Chapter 2B, Table 2B-1 (FHWA)](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2b.pdf)
+- [IMBA Canada, Trail Difficulty Rating System](https://imbacanada.com/trail-difficulty-rating-system/)
+- [IMBA Canada, Trail Rating Guidelines](https://imbacanada.com/trail-rating-guidelines/)
+- [Minnesota DNR, Skill level and trail difficulty](https://dnr.state.mn.us/ohv/difficulty.html)
+- [O*NET 53-6041.00, Traffic Technicians](https://www.onetonline.org/link/summary/53-6041.00)
+- [BLS Occupational Outlook Handbook: Graphic Designers](https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm)
+- [BLS Occupational Outlook Handbook: Civil Engineers](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)

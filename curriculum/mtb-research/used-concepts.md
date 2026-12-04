@@ -26,13 +26,14 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Frame protection film and graphics | Wrap Lab (Algebra 1, polynomials) |
 | Frame geometry: the side-view drawing and the geometry chart | Drawing Board (Geometry, foundations of geometry: a fictional frame-design studio) |
 | Trail bridges: a side truss's triangles, layout and scale model | Panel Point (Geometry, triangles: a fictional volunteer trail crew's creek crossing) |
+| Trail signs and wayfinding: sign shapes, markers and the loop on the trailhead map | Wayfinder (Geometry, quadrilaterals and polygons: a fictional trail network's sign set) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
 - bike fit (frame geometry is now used: Drawing Board)
 - wheels, rotation and tire contact
 - trail drainage and water bars
-- navigation, maps and bearings
+- navigation, maps and bearings (trail signs and a loop map are now used: Wayfinder; bearings are not)
 - lighting for night riding
 - tire pressure and volume
 - e-bike batteries and range

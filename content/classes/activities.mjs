@@ -562,6 +562,9 @@ const boardQuestionSkills = Object.fromEntries(Object.entries(boardKinds()).map(
 // Panel Point (Geometry Unit 3): tracked ideas are the unit's skill ids themselves (learning-lab/panel-point/logic/questions.js).
 import { questionKinds as panelKinds, skillOf as panelSkill } from '../../learning-lab/panel-point/logic/questions.js';
 const panelQuestionSkills = Object.fromEntries(Object.entries(panelKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(panelSkill))]]));
+// Wayfinder (Geometry Unit 4): tracked ideas are the unit's skill ids themselves (learning-lab/wayfinder/logic/questions.js).
+import { questionKinds as wayKinds, skillOf as waySkill } from '../../learning-lab/wayfinder/logic/questions.js';
+const wayQuestionSkills = Object.fromEntries(Object.entries(wayKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(waySkill))]]));
 
 export const ACTIVITIES = [
   {
@@ -1146,6 +1149,36 @@ export const ACTIVITIES = [
       'geo.special-right-triangles': { route: 'special', label: 'Lesson 6: Special Panels' }
     },
     tracking: { gameId: 'panel-point', questions: panelQuestionSkills }
+  },
+  {
+    id: 'wayfinder',
+    title: 'Wayfinder',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/wayfinder/',
+    image: null,
+    home: 'geo.properties-of-quadrilaterals',
+    summary: 'Sign the Basin Loop: design the sign set for a fictional mountain-bike trail network. Sort its signs into the quadrilateral family and use trapezoid and kite properties, prove the slash marker is a parallelogram on the design grid, check sign blanks by their diagonals, cut a STOP octagon from a square and find its area, and ride the loop on the trailhead map to find the angle sums. Ends with a printable sign schedule.',
+    objectives: [
+      'Classify quadrilaterals, use the family tree, and use trapezoid and kite properties',
+      'Use parallelogram properties and prove a parallelogram, on and off the grid',
+      'Use the diagonals of rectangles, rhombuses and squares',
+      'Name polygons, and find the angles and area of regular polygons',
+      'Use the interior and exterior angle sums, and find the number of sides'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2½ hours (5 lessons)',
+    parts: ['5 lessons', 'Shape sorter', 'Trapezoid stretcher', 'Grid builder', 'Diagonal tester', 'Corner cutter and polygon fan', 'Loop walker', 'Wayfinding Certified (10)', 'Basin Loop sign schedule'],
+    skills: [...new Set(Object.values(wayQuestionSkills).flat())],
+    stages: {
+      'geo.properties-of-quadrilaterals': { route: 'quads', label: 'Lesson 1: Sorting the Sign Shapes' },
+      'geo.parallelograms': { route: 'parallelograms', label: 'Lesson 2: The Slash Marker' },
+      'geo.rectangles-and-rhombuses': { route: 'rectangles', label: 'Lesson 3: Square and True' },
+      'geo.regular-polygons': { route: 'regular', label: 'Lesson 4: The STOP Octagon' },
+      'geo.interior-and-exterior-angles': { route: 'angles', label: 'Lesson 5: Closing the Loop' }
+    },
+    tracking: { gameId: 'wayfinder', questions: wayQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

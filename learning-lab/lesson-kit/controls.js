@@ -23,8 +23,10 @@ export function slider({ label, min, max, step, value, unit, onInput, describe, 
 // segs(label, [{ label, value }], current, onPick(value)) -> element
 export function segs(label, items, value, onPick) {
   const box = el('div', { class: 'ls-segs', role: 'radiogroup', 'aria-label': label });
-  const draw = cur => put(box, items.map(it => el('button', { type: 'button', role: 'radio', class: 'ls-seg', 'aria-checked': String(it.value === cur), onclick: () => { draw(it.value); onPick(it.value); } }, it.label)));
-  draw(value);
+  // The buttons are built once and only re-marked, so the one just pressed keeps keyboard focus.
+  const btns = items.map(it => el('button', { type: 'button', role: 'radio', class: 'ls-seg', onclick: () => { mark(it.value); onPick(it.value); } }, it.label));
+  const mark = cur => btns.forEach((b, i) => b.setAttribute('aria-checked', String(items[i].value === cur)));
+  mark(value); put(box, btns);
   return box;
 }
 

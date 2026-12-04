@@ -39,6 +39,7 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 |---|---|---|---|---|---|---|
 | Drawing Board | mtb | lab | Points, Lines, and Planes, Segments and Angles, Angle Relationships, Parallel and Perpendicular Lines | `learning-lab/drawing-board/` | [spec](../../lesson-specifications/approved/geometry/geometry-u1-foundations-of-geometry.md) | [docs/DRAWING-BOARD.md](../../docs/DRAWING-BOARD.md) |
 | Panel Point | mtb | lab | Triangle Classification, Triangle Angle Relationships, Triangle Congruence, Similar Triangles, Pythagorean Theorem, Special Right Triangles | `learning-lab/panel-point/` | [spec](../../lesson-specifications/approved/geometry/geometry-u3-triangles.md) | [docs/PANEL-POINT.md](../../docs/PANEL-POINT.md) |
+| Wayfinder | mtb | lab | Properties of Quadrilaterals, Parallelograms, Rectangles and Rhombuses, Regular Polygons, Interior and Exterior Angles | `learning-lab/wayfinder/` | [spec](../../lesson-specifications/approved/geometry/geometry-u4-quadrilaterals-and-polygons.md) | [docs/WAYFINDER.md](../../docs/WAYFINDER.md) |
 
 ## Trail Physics
 
