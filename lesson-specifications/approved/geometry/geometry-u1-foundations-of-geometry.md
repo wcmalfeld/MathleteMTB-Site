@@ -19,7 +19,7 @@ previous: curriculum/mtb-research/geometry-u1-foundations-of-geometry.md
 >
 > **Authoring decisions on the brief's open questions** (the owner can overrule any at Gate B):
 > - **One bike, not a comparison** (brief §11 Q3). The lessons use one fictional bike, Prototype P1. "Slacker" is made concrete by a head-angle slider (63–66°, F2's range) in Lesson 3, and the final's four rounds are four other fictional drafts.
-> - **The studio's name stays a working name**, "Contour Frame Studio", until the owner confirms it (brief §11 Q2, **not verified** against real brands). It appears in one place in the lab, so it's easy to change.
+> - **The studio's name** was drafted as the working name "Contour Frame Studio" (brief §11 Q2). **Owner decision, 2026-12-03:** it's "Frame Studio".
 > - **Stack has no value in millimetres.** The brief has no sourced range for it, and no skill needs one. Stack is drawn and named, and used only as a perpendicular.
 
 ---
@@ -35,7 +35,7 @@ previous: curriculum/mtb-research/geometry-u1-foundations-of-geometry.md
 | Unit | 1: Foundations of Geometry |
 | Lessons | 1. Points, Lines, and Planes (`geo.points-lines-and-planes`) · 2. Segments and Angles (`geo.segments-and-angles`) · 3. Angle Relationships (`geo.angle-relationships`) · 4. Parallel and Perpendicular Lines (`geo.parallel-and-perpendicular-lines`) |
 | Module name | **Drawing Board** (unique: no lab, lesson or file in `curriculum/lesson-library/`, `content/` or `learning-lab/` uses it). It's the first Geometry lab. |
-| Student role | Design intern at Contour Frame Studio (fictional, working name), drafting the side-view geometry drawing and geometry chart for a new fictional trail bike, **Prototype P1** |
+| Student role | Design intern at Frame Studio (fictional), drafting the side-view geometry drawing and geometry chart for a new fictional trail bike, **Prototype P1** |
 | Estimated time | 30 minutes per lesson (4 lessons), 20 minutes for the final, 10 for the geometry chart sheet: about 2½ hours |
 | Levels | Beginner · Intermediate · Advanced (the neutral labels Lift Line uses) |
 
@@ -73,7 +73,7 @@ No earlier Geometry unit is needed: this is Unit 1.
 
 ## A4. Real-world sport context
 
-**The scenario.** Contour Frame Studio, a fictional frame-design studio, is drafting **Prototype P1**, a fictional trail bike. The student is a design intern. The lead designer (fictional, unnamed) asks for the bike's side-view geometry drawing and its geometry chart: the table of numbers every bike maker publishes. The intern names every figure in the drawing, measures the angles, works out the lengths that aren't given, uses angle relationships to find hidden angles, and checks that the reference lines are really parallel. They finish with a printable **P1 geometry chart sheet**.
+**The scenario.** Frame Studio, a fictional frame-design studio, is drafting **Prototype P1**, a fictional trail bike. The student is a design intern. The lead designer (fictional, unnamed) asks for the bike's side-view geometry drawing and its geometry chart: the table of numbers every bike maker publishes. The intern names every figure in the drawing, measures the angles, works out the lengths that aren't given, uses angle relationships to find hidden angles, and checks that the reference lines are really parallel. They finish with a printable **P1 geometry chart sheet**.
 
 **What's real (from the brief):**
 - **Head angle** is the angle of the steering axis (the head tube and fork) measured from horizontal: "the angle between the ground and the head tube (and therefore the fork)" (F1, F2). Trail bikes typically run 64–66°, enduro bikes around 63° and downhill bikes "in the low 60s" (F2, as of 2020).
@@ -90,7 +90,7 @@ No earlier Geometry unit is needed: this is Unit 1.
 - **A4.** The steering axis is one straight line. The head angle is the same where it meets the ground and where it meets the reach line. Fork bend and offset are ignored.
 - **A5.** The bike is static, unweighted and on level ground: no rider, no sag, no suspension movement.
 
-**Fictional elements.** Contour Frame Studio (working name), Prototype P1 and every number about it, the drafts P2–P5 in the final, the lead designer, and the drawing's letters. The down-tube angle (45°) is a drawing value only, not a chart number. No real brand's geometry is reproduced. Real organizations (BikeRadar, MBR, Canyon, the U.S. Bureau of Labor Statistics, O*NET) are named only as the sources of definitions and careers.
+**Fictional elements.** Frame Studio, Prototype P1 and every number about it, the drafts P2–P5 in the final, the lead designer, and the drawing's letters. The down-tube angle (45°) is a drawing value only, not a chart number. No real brand's geometry is reproduced. Real organizations (BikeRadar, MBR, Canyon, the U.S. Bureau of Labor Statistics, O*NET) are named only as the sources of definitions and careers.
 
 **Disclaimers (word for word, from the brief §10):**
 1. "The studio, the bike and its numbers are fictional. The measurements are simplified, but they sit within the ranges real trail bikes use."

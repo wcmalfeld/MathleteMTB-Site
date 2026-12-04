@@ -27,10 +27,17 @@ function multi(options, o) {
   return { type: 'multi', ...o, options: options.map(([id, t, c, code, fb]) => opt(id, tx(t)[0], c, code, fb, tx(t)[1])),
     setTraps: parts.map(ids => ({ ids, code: 'missed-one', message: o.missed || 'Check every option.' })) };
 }
-// Choices are shown in a fixed shuffle (the right answer isn't always first).
+// Items with a natural order (acute → straight, segment → line, …) show it, so the right answer sits in its
+// natural place, never always first (review finding 1). Texts not listed keep their relative order.
+const NATURAL = ['acute', 'right', 'obtuse', 'straight', 'a segment', 'a ray', 'a line',
+  'in a line', 'in one point', 'in no point: they don’t meet', 'yes, close enough', 'no', 'can’t tell',
+  'a linear pair', 'vertical angles', 'complementary'];
+const rank = t => { const i = NATURAL.indexOf(t); return i < 0 ? NATURAL.length : i; };
+// Other choices are shown in a fixed shuffle (the right answer isn't always first).
 function arrange(qs, salt = '') {
   for (const [id, x] of Object.entries(qs)) {
-    if (!x || (x.type !== 'choice' && x.type !== 'multi') || x.keepOrder) continue;
+    if (!x || (x.type !== 'choice' && x.type !== 'multi')) continue;
+    if (x.keepOrder) { x.options = x.options.map((o, i) => [o, i]).sort((a, b) => rank(a[0].text) - rank(b[0].text) || a[1] - b[1]).map(([o]) => o); continue; }
     const k = [...(id + salt)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % x.options.length;
     x.options = x.options.slice(k).concat(x.options.slice(0, k));
   }
@@ -420,7 +427,12 @@ export function finalQuestions(roundNo) {
     'f-eq': num(R.x, { ideas: ideas('f-eq'), level: 'intermediate', prompt: `∠PSH = (${p}x${plus(c1)})° and ∠HSG = (${q2}x${plus(c2)})°. Find x.`, traps: [trap(equalX(p, c1, q2, c2), 'vertical-for-linear', 'These aren’t equal: they’re a linear pair, so they add to 180.')],
       hints: H('A linear pair adds to 180.', `${p + q2}x + ${c1 + c2} = 180.`, `${p + q2}x = ${180 - c1 - c2}.`), solution: `${p + q2}x + ${c1 + c2} = 180, x = ${S(R.x)}; ∠PSH = ${S(R.x.mul(p).add(c1))}°, ∠HSG = ${S(R.x.mul(q2).add(c2))}°.` }),
     'f-transversal': num(tAns, { ideas: ideas('f-transversal'), level: 'intermediate', unit: '°', fig: 'p1-angles', prompt: `r ∥ g and ∠5 = ${R.head}°. Find ∠${tn}.`, traps: [trap(supplement(tAns), 'pair-supp-wrong', tRule === 'congruent' ? 'This pair is equal when the lines are parallel.' : 'Check the pair: name it first, then decide equal or supplementary.')],
-      hints: H(`Name the pair ∠${tn} and ∠5.`, tName === 'none' ? `∠${tn} is at the other crossing: use ∠${tn} and its partner there.` : `They’re ${tName} angles.`, tRule === 'congruent' ? 'Equal.' : `180 − ${R.head}.`), solution: `∠${tn} and ∠5 ${tName === 'none' ? 'aren’t a named pair, but' : `are ${tName} angles, and`} ∠${tn} = ${tAns}°.` }),
+      hints: tName === 'none'
+        ? H(`∠${tn} and ∠5 aren’t a named pair: go through ∠${tn + 4}.`, `∠${tn} corresponds to ∠${tn + 4}, so they’re equal.`, `∠${tn + 4} and ∠5 are ${pairName(tn + 4, 5) === 'vertical' ? `vertical angles: ${R.head}°` : `a linear pair: 180 − ${R.head}`}.`)
+        : H(`Name the pair ∠${tn} and ∠5.`, `They’re ${tName} angles.`, tRule === 'congruent' ? 'Equal.' : `180 − ${R.head}.`),
+      solution: tName === 'none'
+        ? `∠${tn} = ∠${tn + 4} (corresponding) = ${pairName(tn + 4, 5) === 'vertical' ? R.head : `180 − ${R.head}`} = ${tAns}°.`
+        : `∠${tn} and ∠5 are ${tName} angles, and ∠${tn} = ${tAns}°.` }),
     'f-parallel': num(R.xp, { ideas: ideas('f-parallel'), level: 'advanced', prompt: `∠5 = ${R.head}° and ∠3 = (${k}x${plus(c)})°. What x makes r ∥ g?`, traps: [trap(equalX(k, c, 0, R.head), 'same-side-congruent', 'Same-side interior angles add to 180°; don’t set them equal.')],
       hints: H('∠3 and ∠5 are same-side interior.', 'Parallel needs them to add to 180.', `${k}x${plus(c + R.head)} = 180.`), solution: `${k}x${plus(c)} + ${R.head} = 180, ${k}x = ${180 - c - R.head}, x = ${S(R.xp)}.` }),
     'f-perp': num(d.seatComp, { ideas: ideas('f-perp'), level: 'intermediate', unit: '°', prompt: `Seat angle ${R.seat}°. The stack is perpendicular to the axle line. What’s the angle between the seat line and the stack?`, traps: [trap(d.seatFront, 'supplement-for-complement', 'The stack is at 90°: use 90, not 180.')],

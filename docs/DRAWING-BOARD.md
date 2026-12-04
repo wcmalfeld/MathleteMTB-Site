@@ -10,7 +10,7 @@ The spec's A10 script (A10.1) was run against the kit before coding: exit 0, all
 
 ## The experience
 
-The student is a design intern at Contour Frame Studio (fictional, a working name), drafting the side-view geometry drawing and the geometry chart for a fictional trail bike, Prototype P1: head angle 65°, seat angle 76°, rear-centre 440 mm, front-centre 800 mm, wheelbase 1240 mm, reach 480 mm, ground trail 100 mm. Stack is drawn but has no value.
+The student is a design intern at Frame Studio (fictional; name confirmed by the owner 2026-12-03), drafting the side-view geometry drawing and the geometry chart for a fictional trail bike, Prototype P1: head angle 65°, seat angle 76°, rear-centre 440 mm, front-centre 800 mm, wheelbase 1240 mm, reach 480 mm, ground trail 100 mm. Stack is drawn but has no value.
 
 | # | Route | Lesson | Interactive | Badge |
 |---|---|---|---|---|

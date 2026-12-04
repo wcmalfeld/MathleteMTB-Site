@@ -17,7 +17,7 @@ export const S = x => show(q(x)).replace(/^-/, '−');
 export const D = (x, n) => String(Number(Number(x).toFixed(n))).replace('-', '−');
 
 // ---------------------------------------------------------------- the studio (a working name: change it here only)
-export const STUDIO = 'Contour Frame Studio';
+export const STUDIO = 'Frame Studio';
 
 // ---------------------------------------------------------------- disclaimers (spec A4, B6), word for word
 export const FICTION_NOTE = 'The studio, the bike and its numbers are fictional. The measurements are simplified, but they sit within the ranges real trail bikes use.';

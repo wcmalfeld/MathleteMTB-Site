@@ -96,7 +96,8 @@ function angleMarks(which, L, tilt) {
   const up = seat ? R.seatUp : R.up, down = up - 180;
   const top = seat ? p.Z : p.H, bottom = seat ? p.B : p.S;
   const bis = (a, b) => { const v = add(dirOf(a), dirOf(b)); const n = Math.hypot(v[0], v[1]) || 1; return [v[0] / n, v[1] / n]; };
-  const at = (c, a, b, n) => { const pos = add(c, bis(a, b), 112); return [svg('circle', { cx: X(pos[0]), cy: Y(pos[1]), r: 24, class: 'db-angle-dot' }), tx(pos, String(n), 'db-angle-n', 0, 9)]; };
+  // ④ sits a little further out, clear of the K label at the foot of the head tube (review finding 4).
+  const at = (c, a, b, n) => { const pos = add(c, bis(a, b), n === 4 ? 150 : 112); return [svg('circle', { cx: X(pos[0]), cy: Y(pos[1]), r: 24, class: 'db-angle-dot' }), tx(pos, String(n), 'db-angle-n', 0, 9)]; };
   const out = [];
   [[top, R.rear, R.front, 0], [bottom, 180, 0, 4]].forEach(([c, rear, front, k]) => {
     out.push(...at(c, rear, up, k + 1), ...at(c, front, up, k + 2), ...at(c, rear, down, k + 3), ...at(c, front, down, k + 4));

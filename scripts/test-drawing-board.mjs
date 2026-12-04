@@ -173,7 +173,7 @@ const src = ['drawing-board.js', 'logic/model.js', 'components/labs.js', 'compon
 const B6 = ['The studio, the bike and its numbers are fictional. The measurements are simplified, but they sit within the ranges real trail bikes use.', 'This isn’t advice on choosing, sizing or setting up a bike. Fit depends on the rider, so talk to a qualified bike shop or fitter.',
   'The drawing is a model: tubes are drawn as straight lines, the ground is flat and the bike is standing still, with no rider and no suspension movement.', 'Real bike brands and magazines are mentioned as context only. Mathlete isn’t affiliated with them.'];
 ok('The four B6 disclaimer strings are the model’s, word for word', B6.join('|') === M.DISCLAIMERS.join('|') && B6.every(t => src.includes(t) || src.includes(t.replace(/’/g, '\\u2019'))));
-ok('The studio’s working name appears once (A1), as STUDIO', (src.match(/Contour Frame Studio/g) || []).length === 1 && M.STUDIO === 'Contour Frame Studio');
+ok('The studio’s name, Frame Studio (owner, 2026-12-03), appears once, as STUDIO', (src.match(/Frame Studio/g) || []).length === 1 && M.STUDIO === 'Frame Studio');
 
 // ---- 9. The curriculum mapping (B1, B4, B7) ----
 const act = ACTIVITIES.find(a => a.id === 'drawing-board');
@@ -185,6 +185,12 @@ ok('Each lesson’s questions practise only that lesson’s skills, and each fin
 ok('Mission routes (B1): #plane #chart #angles #parallel, one per topic', Object.entries(act.stages).map(([t, s]) => t + '#' + s.route).join() === Object.keys(Q.TOPICS).map((t, i) => t + '#' + ['plane', 'chart', 'angles', 'parallel'][i]).join() && Q.MISSIONS.map(m => m.id).join() === 'plane,chart,angles,parallel');
 ok('Badges (A6): Plane Reader, Chart Measurer, Angle Finder, Parallel Prover', Q.MISSIONS.map(m => m.badge).join() === 'Plane Reader,Chart Measurer,Angle Finder,Parallel Prover');
 ok('Question ids are lowercase and unique across lessons, practice and the final', (all => all.every(id => /^[a-z0-9-]+$/.test(id)) && new Set(all).size === all.length)([...Object.keys(QQ), ...Object.values(Q.PRACTICE).flatMap(p => p.ids), ...Q.FINAL_IDS]));
+
+// ---- 10. Option order (review finding 1): no final choice item keeps its right answer in one place every round ----
+const rightAt = x => x.options.findIndex(o => o.correct);
+ok('No final choice item shows its right answer in the same position in all four rounds', Q.FINAL_IDS.filter(id => Q.finalQuestions(1)[id].type === 'choice')
+  .every(id => new Set([1, 2, 3, 4].map(r => rightAt(Q.finalQuestions(r)[id]))).size > 1));
+ok('Across the final, the right answer is first in at most half the choice items', (xs => xs.filter(x => rightAt(x) === 0).length * 2 <= xs.length)([1, 2, 3, 4].flatMap(r => Object.values(Q.finalQuestions(r)).filter(x => x && x.type === 'choice'))));
 
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

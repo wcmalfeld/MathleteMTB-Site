@@ -14,7 +14,7 @@ export function openingArt() {
 }
 
 const saved = (P, id) => { const r = P.question(id); return r && (r.correct || r.attempts) ? { text: r.answer, right: !!r.correct } : null; };
-const cell = v => (v ? [v.text, v.right ? '' : ' (not yet right)'] : el('span', { class: 'ls-small' }, 'not answered yet'));
+const cell = (v, unit = '') => (v ? [v.text + unit, v.right ? '' : ' (not yet right)'] : el('span', { class: 'ls-small' }, 'not answered yet'));
 const blank = () => el('span', { class: 'db-blank', 'aria-label': 'blank: write it in' }, '______');
 
 export function chartSheet(ctx, cert) {
@@ -24,7 +24,7 @@ export function chartSheet(ctx, cert) {
     el('tbody', null,
       row('Head angle', `${P1.head}°`, 'the brief (given)'), row('Seat angle (effective)', `${P1.seat}°`, 'the brief (given)'),
       row('Rear-centre RB', `${P1.rc} mm`, 'the brief (given)'), row('Front-centre BF', `${P1.fc} mm`, 'the brief (given)'),
-      row('Wheelbase RF', cell(saved(P, 'sa-wheelbase')), 'your answer, Mission 2'), row('Ground trail QS', cell(saved(P, 'sa-trail')), 'your answer, Mission 2'),
+      row('Wheelbase RF', cell(saved(P, 'sa-wheelbase'), ' mm'), 'your answer, Mission 2'), row('Ground trail QS', cell(saved(P, 'sa-trail'), ' mm'), 'your answer, Mission 2'),
       row('Reach VH', `${P1.reach} mm`, 'the brief (given)'), row('Stack BV', 'drawn, no value', 'perpendicular to the reach')));
   const ang = [['∠1', 'pp-corresponding'], ['∠2', null], ['∠3', 'pp-same-side'], ['∠4', 'pp-alt-int'], ['∠5 (head angle, measured)', 'sa-measure-head'], ['∠6 (= ∠HSG)', 'ar-supp'], ['∠7', null], ['∠8 (= ∠GSU)', 'ar-vertical']];
   const atB = [['∠RBT (seat angle)', null, `${P1.seat}° (given)`], ['∠TBK', 'sa-angle-missing'], ['∠KBF (down tube)', null, `${P1.down}° (drawing value)`], ['∠RBK', 'sa-angle-add'], ['∠TBF', 'kc-sa-3']];
@@ -38,8 +38,8 @@ export function chartSheet(ctx, cert) {
     el('section', null, el('h3', { class: 'ls-h3' }, '2. The chart'), el('div', { class: 'ls-table-wrap' }, chart)),
     el('section', null, el('h3', { class: 'ls-h3' }, '3. The angles you found'),
       el('div', { class: 'db-two' },
-        el('div', null, el('p', { class: 'ls-kicker' }, 'Around the steering axis'), el('ul', { class: 'ms-miscon' }, ang.map(([k, id]) => el('li', null, `${k}: `, id ? cell(saved(P, id)) : blank())))),
-        el('div', null, el('p', { class: 'ls-kicker' }, 'At the bottom bracket'), el('ul', { class: 'ms-miscon' }, atB.map(([k, id, given]) => el('li', null, `${k}: `, id ? cell(saved(P, id)) : given))))),
+        el('div', null, el('p', { class: 'ls-kicker' }, 'Around the steering axis'), el('ul', { class: 'ms-miscon' }, ang.map(([k, id]) => el('li', null, `${k}: `, id ? cell(saved(P, id), '°') : blank())))),
+        el('div', null, el('p', { class: 'ls-kicker' }, 'At the bottom bracket'), el('ul', { class: 'ms-miscon' }, atB.map(([k, id, given]) => el('li', null, `${k}: `, id ? cell(saved(P, id), '°') : given))))),
       el('p', { class: 'ls-small' }, 'Blanks are angles no question asked for: fill them in from the angle pairs.')),
     el('section', null, el('h3', { class: 'ls-h3' }, '4. Why the reach line is parallel to the ground (your reason)'), el('p', { class: 'ls-p' }, prove ? cell(prove) : el('span', { class: 'ls-small' }, 'Not answered yet (Mission 4).'))),
     el('section', null, el('h3', { class: 'ls-h3' }, '5. Why slacker makes ∠HSG bigger (your words)'), el('p', { class: 'ls-p' }, P.written('ar-why') || el('span', { class: 'ls-small' }, 'Not written yet (Mission 3).'))),
