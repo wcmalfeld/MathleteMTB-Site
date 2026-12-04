@@ -8,6 +8,20 @@
 
 import { Frac, show } from '../../lesson-kit/frac.js';
 
+// Photos: the owner's own files, from real bike parks and trail builds (image6 is
+// shown from a web-sized copy, image6-web.jpg). The park, its crew and its numbers
+// are fictional, so no photo is presented as the student's park, and no rider,
+// crew member, venue or brand is named.
+const PH = '../../assets/photos/Alg1_Foundations/';
+export const PHOTO_NOTE = 'Photos from real bike parks and trail builds, shown for context. Your park, its crew and its numbers are fictional.';
+export const PHOTOS = {
+  board: { src: PH + 'image1.jpeg', w: 1200, h: 600, alt: 'Two riders in mid-air over big dirt jumps in front of snowy mountains, with a drone filming them and a spectator watching from the slope', caption: 'A real jump line: the kind of park you’re about to design.' },
+  blueprint: { src: PH + 'image5.jpeg', w: 1200, h: 802, alt: 'A bare, freshly cleared dirt site with rocks and branches, a forest and a green hillside behind it', caption: 'Every park starts like this: bare ground and a plan. An expression turns the plan into crew time you can predict.' },
+  plan: { src: PH + 'image2.jpeg', w: 1024, h: 682, alt: 'Two trail builders in helmets dig and shape a dirt trail in a tall forest with long-handled tools', caption: 'Crew time is real work. Substituting the numbers tells the crew how many hours a design will take.' },
+  materials: { src: PH + 'image3.jpeg', w: 2048, h: 1365, alt: 'Wooden posts set upright in the ground on a hillside, with a wheelbarrow, shovels and bags of concrete mix stacked beside them', caption: 'Posts, concrete and tools all have to be counted and ordered, and the order of operations decides whether the totals are right.' },
+  toolkit: { src: PH + 'image4.jpeg', w: 600, h: 600, alt: 'A rider in a helmet floats high above a dirt jump in a park lined with tall evergreen trees', caption: 'Heights, gaps and lengths: every measurement on a park is a real number, and the properties of real numbers make the math simpler.' },
+  finished: { src: PH + 'image6-web.jpg', w: 1600, h: 1066, alt: 'An aerial view of a large jump park cut into a forested hillside, with dirt jumps, ramps and trails winding down the slope', caption: 'A finished jump park from the air. Yours is planned by your own expression.' }
+};
 export const PLANNING_NOTE = 'Crew-hours in this lab are fictional classroom planning numbers, not real construction standards, and the map is a concept sketch, not a scaled construction plan. Nothing here is jump-building or safety guidance.';
 
 // Each feature: its letter in the build plan and its (fictional) crew-hours.

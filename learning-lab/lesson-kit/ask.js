@@ -14,6 +14,7 @@
 //         'factored' (a polynomial in factored form, factor.js: answer, vars, traps)
 //         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
 //   q.setTraps (multi): [{ ids: [...], code, message }] an exact set of ticks that names a mistake
+//   option.said (choice, multi): words a screen reader hears in place of the option's symbols
 //   q.inline: choices laid out in a row (tokens of an expression, lines of working)
 //   o.revealAnytime: the solution can be shown before two tries (a tutor's choice)
 
@@ -28,6 +29,8 @@ import { checkFactored } from './factor.js';
 import { checkSci, parseSci, sciText, plainText } from './scinot.js';
 import { checkPoints, pointsGrid, pointsText } from './points.js';
 
+// An option's text; op.said (optional) is what a screen reader hears instead, for notation such as ↔RF.
+const optText = op => (op.said ? el('span', null, el('span', { 'aria-hidden': 'true' }, op.text), el('span', { class: 'ls-sr' }, op.said)) : el('span', null, op.text));
 const digitsFor = tol => (tol >= 1 ? 0 : tol >= 0.1 ? 1 : 2);
 
 export function ask(q, o) {
@@ -47,14 +50,14 @@ export function ask(q, o) {
   if (q.type === 'choice') {
     const name = uid('c');
     const fs = el('fieldset', { class: 'ls-choices' + (q.inline ? ' ls-choices--inline' : ''), 'aria-labelledby': promptId }, el('legend', { class: 'ls-sr' }, 'Choose one'),
-      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'radio', id: oid, name, value: op.id }), el('span', null, op.text)); }));
+      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'radio', id: oid, name, value: op.id }), optText(op)); }));
     area.appendChild(fs);
     read = () => { const c = fs.querySelector('input:checked'); return c ? c.value : null; };
     lock = () => fs.querySelectorAll('input').forEach(i => { i.disabled = true; });
     answerText = v => (q.options.find(x => x.id === v) || {}).text || '';
   } else if (q.type === 'multi') {
     const fs = el('fieldset', { class: 'ls-choices' + (q.inline ? ' ls-choices--inline' : ''), 'aria-labelledby': promptId }, el('legend', { class: 'ls-sr' }, 'Tick every answer that applies'),
-      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'checkbox', id: oid, value: op.id }), el('span', null, op.text)); }));
+      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'checkbox', id: oid, value: op.id }), optText(op)); }));
     area.append(el('p', { class: 'ls-small' }, 'Tick every answer that applies.'), fs);
     read = () => [...fs.querySelectorAll('input:checked')].map(i => i.value);
     lock = () => fs.querySelectorAll('input').forEach(i => { i.disabled = true; });

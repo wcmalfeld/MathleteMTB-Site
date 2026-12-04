@@ -4,21 +4,20 @@
 
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
-- **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 1 of 43
-- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
+- **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 5 of 43 · Ski 0 of 43
 
-| # | Unit | Topics | MTB activities |
-|---|---|---|---|
-| 1 | Foundations of Geometry | 4 | — |
-| 2 | Reasoning and Proof | 4 | — |
-| 3 | Triangles | 6 | — |
-| 4 | Quadrilaterals and Polygons | 5 | — |
-| 5 | Transformations | 5 | — |
-| 6 | Similarity and Scale | 4 | — |
-| 7 | Circles | 5 | — |
-| 8 | Area and Volume | 5 | — |
-| 9 | Coordinate Geometry | 5 | Map the Line |
+| # | Unit | Topics | MTB activities | Ski activities |
+|---|---|---|---|---|
+| 1 | Foundations of Geometry | 4 | Drawing Board | — |
+| 2 | Reasoning and Proof | 4 | — | — |
+| 3 | Triangles | 6 | — | — |
+| 4 | Quadrilaterals and Polygons | 5 | — | — |
+| 5 | Transformations | 5 | — | — |
+| 6 | Similarity and Scale | 4 | — | — |
+| 7 | Circles | 5 | — | — |
+| 8 | Area and Volume | 5 | — | — |
+| 9 | Coordinate Geometry | 5 | Map the Line | — |
 
 ## Unit 1: Foundations of Geometry
 
@@ -28,12 +27,16 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 
 Use the undefined terms of geometry and the notation for naming figures.
 
+**Ski hook:** A slope’s surface is a plane, a fall line is a line on it, and a gate is a point.
+
 **Skills:**
 - `name-figures`: Name points, lines, rays, segments and planes
 - `intersections`: Describe intersections of lines and planes
 - `postulates`: Use basic postulates about points, lines and planes
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Drawing Board (`learning-lab/drawing-board/`) → Lesson 1: The Drawing Board (`#plane`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Segments and Angles
 
@@ -43,12 +46,16 @@ Measure and construct segments and angles; use the segment and angle addition po
 
 **MTB hook:** Head-tube and seat-tube angles are the first numbers on any bike geometry chart.
 
+**Ski hook:** A ski’s edge angle and the length of a run between two markers are an angle and a segment.
+
 **Skills:**
 - `segment-addition`: Use the segment addition postulate
 - `measure-angles`: Measure and classify angles
 - `angle-addition`: Use the angle addition postulate
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Drawing Board (`learning-lab/drawing-board/`) (home topic) → Lesson 2: The Geometry Chart (`#chart`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Angle Relationships
 
@@ -58,12 +65,16 @@ Complementary, supplementary, vertical and linear-pair angles.
 
 **MTB hook:** A slacker head angle changes the angle between fork and ground: supplementary angles at work.
 
+**Ski hook:** Where two trails cross, the angles they make are vertical, supplementary and complementary.
+
 **Skills:**
 - `complementary-supplementary`: Use complementary and supplementary angles
 - `vertical-angles`: Use vertical angles
 - `solve-angle-equations`: Write and solve equations from angle relationships
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Drawing Board (`learning-lab/drawing-board/`) → Lesson 3: Slacker by Degrees (`#angles`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Parallel and Perpendicular Lines
 
@@ -71,12 +82,16 @@ Complementary, supplementary, vertical and linear-pair angles.
 
 Angles formed by a transversal, and conditions that make lines parallel or perpendicular.
 
+**Ski hook:** Lift towers along a straight line are parallel to each other; a traverse can run perpendicular to the fall line.
+
 **Skills:**
 - `transversal-angles`: Name and use angle pairs formed by a transversal
 - `prove-parallel`: Use angle pairs to show lines are parallel
 - `perpendicular`: Use properties of perpendicular lines
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Drawing Board (`learning-lab/drawing-board/`) → Lesson 4: Parallel Lines, One Steering Axis (`#parallel`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Reasoning and Proof
 
@@ -91,7 +106,8 @@ Inductive and deductive reasoning, and counterexamples.
 - `counterexamples`: Disprove a conjecture with a counterexample
 - `deductive`: Draw conclusions by deductive reasoning
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conditional Statements
 
@@ -104,7 +120,8 @@ If-then statements, their converse, inverse and contrapositive, and biconditiona
 - `related-conditionals`: Write converse, inverse and contrapositive
 - `truth-values`: Decide whether statements are true
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Geometric Proofs
 
@@ -117,7 +134,8 @@ Write two-column and paragraph proofs using definitions, postulates and theorems
 - `two-column`: Write two-column proofs
 - `paragraph-proofs`: Write paragraph proofs
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Congruence Statements
 
@@ -130,7 +148,8 @@ Write congruence statements and use corresponding parts.
 - `corresponding-parts`: Identify corresponding parts
 - `cpctc`: Use CPCTC in proofs
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Triangles
 
@@ -142,12 +161,15 @@ Classify triangles by sides and by angles.
 
 **MTB hook:** A bike’s main frame is two triangles: the front triangle and the rear triangle.
 
+**Ski hook:** A slope’s rise, run and surface length make a right triangle.
+
 **Skills:**
 - `by-sides`: Classify triangles by sides
 - `by-angles`: Classify triangles by angles
 - `triangle-inequality`: Use the triangle inequality
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Angle Relationships
 
@@ -157,12 +179,15 @@ Angle sum and exterior angle theorems.
 
 **MTB hook:** Knowing two angles of a frame’s front triangle fixes the third.
 
+**Ski hook:** In a slope triangle, the slope angle and the angle at the top always add up to 90°.
+
 **Skills:**
 - `angle-sum`: Use the triangle angle sum theorem
 - `exterior-angle`: Use the exterior angle theorem
 - `isosceles-angles`: Use base angles of isosceles triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Congruence
 
@@ -175,7 +200,8 @@ Prove triangles congruent with SSS, SAS, ASA, AAS and HL.
 - `prove-congruent`: Prove triangles congruent
 - `use-congruence`: Use congruent triangles to find measures
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Triangles
 
@@ -185,12 +211,15 @@ Prove triangles similar (AA, SAS~, SSS~) and use proportions.
 
 **MTB hook:** Measure a tall tree for a trail feature using shadows and similar triangles.
 
+**Ski hook:** Any two points on the same straight slope make similar triangles, which is why its steepness is the same everywhere.
+
 **Skills:**
 - `similarity-criteria`: Prove triangles similar
 - `proportions`: Use proportional sides to find lengths
 - `indirect-measurement`: Solve indirect-measurement problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pythagorean Theorem
 
@@ -200,12 +229,15 @@ a² + b² = c² for right triangles, and its converse.
 
 **MTB hook:** A trail’s length along the surface is the hypotenuse of its rise and run.
 
+**Ski hook:** A lift’s horizontal run and vertical rise give its length along the cable by the Pythagorean theorem.
+
 **Skills:**
 - `find-sides`: Find a missing side of a right triangle
 - `converse`: Use the converse to test for right triangles
 - `pythagorean-applications`: Solve distance and length problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Special Right Triangles
 
@@ -213,12 +245,15 @@ a² + b² = c² for right triangles, and its converse.
 
 45-45-90 and 30-60-90 triangles and their side ratios.
 
+**Ski hook:** A slope at 30° or 45° has side ratios you can find without a calculator.
+
 **Skills:**
 - `forty-five`: Use 45-45-90 ratios
 - `thirty-sixty`: Use 30-60-90 ratios
 - `special-applications`: Solve problems with special right triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Quadrilaterals and Polygons
 
@@ -228,12 +263,15 @@ a² + b² = c² for right triangles, and its converse.
 
 Classify quadrilaterals and use their properties.
 
+**Ski hook:** A rectangular race start area and a trapezoid-shaped run section have properties you can use to measure them.
+
 **Skills:**
 - `classify-quadrilaterals`: Classify quadrilaterals
 - `quadrilateral-hierarchy`: Explain how quadrilateral types are related
 - `trapezoids-kites`: Use properties of trapezoids and kites
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Parallelograms
 
@@ -243,12 +281,15 @@ Properties of parallelograms and ways to prove a quadrilateral is one.
 
 **MTB hook:** A four-bar suspension linkage moves through a series of quadrilaterals.
 
+**Ski hook:** A strip of groomed corduroy between two parallel edges is a parallelogram.
+
 **Skills:**
 - `parallelogram-properties`: Use sides, angles and diagonals of parallelograms
 - `prove-parallelogram`: Prove a quadrilateral is a parallelogram
 - `coordinate-parallelograms`: Check parallelograms on a coordinate grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rectangles and Rhombuses
 
@@ -256,12 +297,15 @@ Properties of parallelograms and ways to prove a quadrilateral is one.
 
 Special parallelograms: rectangles, rhombuses and squares.
 
+**Ski hook:** A terrain-park box seen from above is a rectangle; its diagonals tell you if it’s square to the slope.
+
 **Skills:**
 - `rectangle-properties`: Use properties of rectangles
 - `rhombus-properties`: Use properties of rhombuses
 - `square-properties`: Use properties of squares
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Regular Polygons
 
@@ -271,12 +315,15 @@ Name polygons and find measures in regular polygons.
 
 **MTB hook:** A chainring’s teeth sit at the corners of a regular polygon.
 
+**Ski hook:** A hexagonal snowflake shape is a regular polygon with equal sides and angles.
+
 **Skills:**
 - `name-polygons`: Name and classify polygons
 - `regular-angle-measures`: Find angle measures in regular polygons
 - `regular-area`: Find the area of regular polygons
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Interior and Exterior Angles
 
@@ -284,12 +331,15 @@ Name polygons and find measures in regular polygons.
 
 Polygon angle-sum theorems.
 
+**Ski hook:** The turns around a closed loop trail have exterior angles that add up to 360°.
+
 **Skills:**
 - `interior-sum`: Use (n − 2) × 180°
 - `exterior-sum`: Use the 360° exterior angle sum
 - `find-n`: Find the number of sides from an angle measure
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Transformations
 
@@ -299,12 +349,15 @@ Polygon angle-sum theorems.
 
 Slide figures with vectors and coordinate rules.
 
+**Ski hook:** A trail-map icon moved along the map without turning is a translation.
+
 **Skills:**
 - `translate`: Translate figures on a grid
 - `translation-rules`: Write translation rules
 - `vector-notation`: Describe translations with vectors
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Reflections
 
@@ -312,12 +365,15 @@ Slide figures with vectors and coordinate rules.
 
 Reflect figures over lines, including the axes and y = x.
 
+**Ski hook:** A symmetric halfpipe wall reflects onto the other across its centre line.
+
 **Skills:**
 - `reflect`: Reflect figures over a line
 - `reflection-rules`: Use coordinate rules for reflections
 - `compose-reflections`: Compose reflections
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rotations
 
@@ -327,12 +383,15 @@ Rotate figures about a point.
 
 **MTB hook:** A wheel turning, a crank arm sweeping round: rotations about a center.
 
+**Ski hook:** A skier spinning on a jump rotates about an axis: 360°, 540°, 720° are rotations.
+
 **Skills:**
 - `rotate`: Rotate figures about the origin
 - `rotation-rules`: Use rules for 90°, 180° and 270° rotations
 - `rotational-symmetry`: Find rotational symmetry
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Dilations
 
@@ -340,12 +399,15 @@ Rotate figures about a point.
 
 Enlarge or reduce figures by a scale factor from a center.
 
+**Ski hook:** A resort map printed at a larger size is a dilation of the original.
+
 **Skills:**
 - `dilate`: Dilate figures by a scale factor
 - `scale-factor`: Find a scale factor
 - `dilation-properties`: Explain what dilations preserve
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Symmetry
 
@@ -353,12 +415,15 @@ Enlarge or reduce figures by a scale factor from a center.
 
 Line and rotational symmetry.
 
+**Ski hook:** A halfpipe has line symmetry; a snowflake has rotational symmetry.
+
 **Skills:**
 - `line-symmetry`: Find lines of symmetry
 - `rotational-order`: Find the order of rotational symmetry
 - `symmetry-in-design`: Use symmetry in design
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Similarity and Scale
 
@@ -368,12 +433,15 @@ Line and rotational symmetry.
 
 Use scale factors to relate similar figures and their perimeters, areas and volumes.
 
+**Ski hook:** A trail map’s scale factor turns map distances into real ones.
+
 **Skills:**
 - `find-scale-factor`: Find and use a scale factor
 - `perimeter-area-ratios`: Use ratios of perimeters and areas
 - `volume-ratios`: Use ratios of volumes
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Proportional Reasoning
 
@@ -381,12 +449,15 @@ Use scale factors to relate similar figures and their perimeters, areas and volu
 
 Set up and solve proportions in geometric situations.
 
+**Ski hook:** A model of a terrain-park feature built to scale keeps every proportion of the real one.
+
 **Skills:**
 - `set-up-proportions`: Set up proportions
 - `side-splitter`: Use the triangle proportionality theorem
 - `proportion-applications`: Solve real-world proportion problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Figures
 
@@ -394,12 +465,15 @@ Set up and solve proportions in geometric situations.
 
 Decide whether figures are similar and find missing measures.
 
+**Ski hook:** A scale model of a jump and the real jump are similar figures.
+
 **Skills:**
 - `test-similarity`: Decide whether figures are similar
 - `missing-measures`: Find missing sides and angles
 - `similarity-transformations`: Describe similarity transformations
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Scale Drawings
 
@@ -409,12 +483,15 @@ Read and make scale drawings and maps.
 
 **MTB hook:** A trail map at 1:24,000: measure on the map, work out the real distance.
 
+**Ski hook:** A trail map is a scale drawing: measure on the map, multiply by the scale.
+
 **Skills:**
 - `read-scale`: Use a scale to find real lengths
 - `make-scale-drawing`: Make a scale drawing
 - `map-distances`: Find distances on maps
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Circles
 
@@ -426,12 +503,15 @@ C = πd: the distance around a circle.
 
 **MTB hook:** One turn of a 29-inch wheel rolls the bike about π × 29 inches forward.
 
+**Ski hook:** A carved turn follows the arc of a circle, and a full circle’s length is its circumference.
+
 **Skills:**
 - `find-circumference`: Find circumference from radius or diameter
 - `find-radius`: Find radius from circumference
 - `rolling-distance`: Solve rolling-distance problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Area of Circles
 
@@ -439,12 +519,15 @@ C = πd: the distance around a circle.
 
 A = πr² and areas of sectors.
 
+**Ski hook:** The area swept by a snow cannon’s circular spray pattern is the area of a circle.
+
 **Skills:**
 - `circle-area`: Find the area of a circle
 - `sector-area`: Find the area of a sector
 - `composite-circles`: Find areas of shapes made with circles
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Arc Length
 
@@ -454,12 +537,15 @@ Find the length of part of a circle from its central angle.
 
 **MTB hook:** The distance a crank pedal travels through a quarter turn is an arc length.
 
+**Ski hook:** The distance a skier travels through part of a carved turn is an arc length.
+
 **Skills:**
 - `arc-length-degrees`: Find arc length from a central angle in degrees
 - `arc-measure`: Find arc measures
 - `arc-applications`: Solve arc-length problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Central and Inscribed Angles
 
@@ -467,12 +553,15 @@ Find the length of part of a circle from its central angle.
 
 Relationships between central angles, inscribed angles and their arcs.
 
+**Ski hook:** How much of a circle a carved turn uses is measured by its central angle.
+
 **Skills:**
 - `central-angles`: Use central angles and arcs
 - `inscribed-angles`: Use the inscribed angle theorem
 - `inscribed-polygons`: Use inscribed quadrilaterals and triangles
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Tangents and Secants
 
@@ -482,12 +571,15 @@ Properties of tangent lines and angles and segments formed by secants.
 
 **MTB hook:** A chain leaves the chainring along a tangent line.
 
+**Ski hook:** Leaving a carved turn on a straight line, the skier’s path is tangent to the turn’s circle.
+
 **Skills:**
 - `tangent-properties`: Use tangent–radius perpendicularity
 - `tangent-segments`: Use congruent tangent segments
 - `secant-angles-segments`: Use angle and segment relationships for secants
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Area and Volume
 
@@ -499,12 +591,15 @@ Areas of triangles, quadrilaterals and other polygons.
 
 **MTB hook:** How much dirt covers the face of a jump? Start with the area of its side profile.
 
+**Ski hook:** Planning how much snow to groom means finding the area of each slope section.
+
 **Skills:**
 - `polygon-areas`: Find areas of triangles and quadrilaterals
 - `area-formulas`: Choose and apply area formulas
 - `area-on-grid`: Find areas on a coordinate grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Surface Area
 
@@ -512,12 +607,15 @@ Areas of triangles, quadrilaterals and other polygons.
 
 Surface areas of prisms, cylinders, pyramids, cones and spheres.
 
+**Ski hook:** The outside of a terrain-park box that needs covering is its surface area.
+
 **Skills:**
 - `prisms-cylinders`: Find surface areas of prisms and cylinders
 - `pyramids-cones`: Find surface areas of pyramids and cones
 - `spheres`: Find surface areas of spheres
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Volume
 
@@ -527,12 +625,15 @@ Volumes of prisms, cylinders, pyramids, cones and spheres.
 
 **MTB hook:** Volume tells a trail crew how many cubic yards of dirt a jump needs.
 
+**Ski hook:** The snow in a rectangular base for a feature, or the water in a snowmaking pond, is a volume.
+
 **Skills:**
 - `prism-cylinder-volume`: Find volumes of prisms and cylinders
 - `pyramid-cone-volume`: Find volumes of pyramids and cones
 - `sphere-volume`: Find volumes of spheres
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Composite Figures
 
@@ -542,12 +643,15 @@ Break complicated shapes and solids into simpler ones.
 
 **MTB hook:** A tabletop jump is a ramp, a flat deck and a landing: three solids added together.
 
+**Ski hook:** A terrain-park jump built from a ramp, a deck and a landing is a composite figure.
+
 **Skills:**
 - `decompose-2d`: Find areas of composite figures
 - `decompose-3d`: Find volumes of composite solids
 - `subtract-regions`: Subtract regions to find areas and volumes
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Three-Dimensional Geometry
 
@@ -555,12 +659,15 @@ Break complicated shapes and solids into simpler ones.
 
 Cross-sections, nets and solids of revolution.
 
+**Ski hook:** A mountain’s shape, seen as a contour map, is a 3D surface drawn in two dimensions.
+
 **Skills:**
 - `cross-sections`: Describe cross-sections of solids
 - `nets`: Match nets to solids
 - `solids-of-revolution`: Identify solids of revolution
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Coordinate Geometry
 
@@ -572,12 +679,15 @@ d = √((x₂ − x₁)² + (y₂ − y₁)²), the Pythagorean theorem on a gri
 
 **MTB hook:** Straight-line distance between two points on a trail map grid.
 
+**Ski hook:** On a trail-map grid, the distance formula gives the straight-line distance between two lifts.
+
 **Skills:**
 - `use-distance`: Find the distance between two points
 - `distance-and-pythagoras`: Connect the distance formula to the Pythagorean theorem
 - `perimeter-on-grid`: Find perimeters on a grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Midpoint Formula
 
@@ -587,12 +697,15 @@ The midpoint of a segment and finding an endpoint from a midpoint.
 
 **MTB hook:** Where to put an aid station halfway along a straight section on the map.
 
+**Ski hook:** The midpoint formula finds where to put a warming hut halfway between two lift stations on a map grid.
+
 **Skills:**
 - `find-midpoint`: Find the midpoint of a segment
 - `find-endpoint`: Find an endpoint from a midpoint
 - `midpoint-applications`: Use midpoints in problems
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slope Review
 
@@ -602,13 +715,16 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 
 **MTB hook:** Trail grade is slope: rise over run.
 
+**Ski hook:** On a map grid, the slope of a lift line connects coordinates back to steepness.
+
 **Skills:**
 - `calculate-slope`: Calculate slope from two points
 - `parallel-perpendicular-slopes`: Use slopes of parallel and perpendicular lines
 - `classify-with-slope`: Classify figures using slope
 
-**Covered by:**
+**Covered by (MTB):**
 - Map the Line (`learning-lab/slope-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Equations of Lines
 
@@ -616,12 +732,15 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 
 Write equations of lines, including parallel and perpendicular lines.
 
+**Ski hook:** A straight cat track across a trail map has an equation, and so does the lift it must cross.
+
 **Skills:**
 - `write-line-equations`: Write equations in slope-intercept and point-slope form
 - `parallel-perpendicular-lines`: Write equations of parallel and perpendicular lines
 - `perpendicular-bisectors`: Find perpendicular bisectors
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Coordinate Proofs
 
@@ -634,5 +753,6 @@ Prove geometric properties with coordinates.
 - `prove-with-coordinates`: Prove properties using distance, midpoint and slope
 - `classify-on-grid`: Classify triangles and quadrilaterals on a grid
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

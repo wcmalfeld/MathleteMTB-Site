@@ -4,6 +4,7 @@ import { COURSES as MATH_COURSES } from './curriculum.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { PHYSICS_COURSES, PATHWAY, LABS, STATUSES, CATEGORIES } from './physics.mjs';
 import { SPORTS, SPORT_IDS, DEFAULT_SPORT, SPORT_COPY_FIELDS } from '../sports.mjs';
+import { SPORT_HOOKS } from './sport-hooks.mjs';
 
 export { STATUSES, CATEGORIES, PATHWAY, SPORTS, DEFAULT_SPORT };
 
@@ -95,6 +96,22 @@ export function loadClasses() {
     courses.push(course);
   });
 
+  // Each other sport's hooks (sport-hooks.mjs), merged into topic.hooks. A hook must name a real
+  // topic, a known sport other than the default, and a course that sport offers, and it
+  // mustn't duplicate one given in curriculum.mjs.
+  const topicIndex = new Map(topics.map(t => [t.id, t]));
+  for (const [sport, map] of Object.entries(SPORT_HOOKS)) {
+    const sp = SPORTS.find(x => x.id === sport);
+    if (!sp || sport === DEFAULT_SPORT) { errors.push(`sport-hooks.mjs: unknown or default sport ${sport}`); continue; }
+    for (const [id, text] of Object.entries(map)) {
+      const t = topicIndex.get(id);
+      if (!t) { errors.push(`sport-hooks.mjs: ${sport} hook for unknown topic ${id}`); continue; }
+      if (!(sp.courses || []).includes(t.course.id)) errors.push(`sport-hooks.mjs: ${sport} doesn't offer ${t.course.id} (${id})`);
+      if (typeof text !== 'string' || !text.trim()) errors.push(`sport-hooks.mjs: empty ${sport} hook for ${id}`);
+      else if (t.hooks[sport]) errors.push(`${id}: ${sport} hook given twice (curriculum.mjs and sport-hooks.mjs)`);
+      else t.hooks[sport] = text;
+    }
+  }
   SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id && !c.pathway)) errors.push(`sport ${s.id} offers unknown math course ${id}`); }));
   const skillById = new Map(skills.map(s => [s.id, s]));
   const topicById = new Map(topics.map(t => [t.id, t]));

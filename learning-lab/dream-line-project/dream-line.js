@@ -18,7 +18,7 @@ import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, 
   BUILD_PRACTICE, BUILD_PRACTICE_IDS, buildPractice, ORDER_PRACTICE, ORDER_PRACTICE_IDS, orderPractice, PROP_PRACTICE, PROP_PRACTICE_IDS, propPractice,
   CHALLENGES, BOARD, MISTAKES } from './logic/questions.js';
 import { CARDS, NATURAL_NOTE } from './logic/numbers.js';
-import { PLANNING_NOTE, buildPlan, featureTotal } from './logic/park.js';
+import { PLANNING_NOTE, buildPlan, featureTotal, PHOTOS, PHOTO_NOTE } from './logic/park.js';
 import { parkStudio, parkMini, finishedPark, getPark, earnedBadges, badgeRow } from './components/park.js';
 import { workbench, predict, predictionStats, writtenResponse, WRITTEN, contributionBars, termParts, anatomyExplorer, calcBoard, fractionDisplay, crewSheet,
   elevationViz, fractionMapper, decimalStrip, challengeCard, markerGroups, numberSetDiagram, commutativeDemo, associativeDemo, identityDemo, inverseDemo,
@@ -47,11 +47,14 @@ function badgeNote(ctx, mid) {
   });
 }
 const mini = ctx => parkMini(ctx, MISSION_LIST, { badges: false });
+// A photo (logic/park.js); a missing file removes its figure rather than leaving a broken image.
+const photo = k => { const X = PHOTOS[k]; return el('figure', { class: 'dlp-photo' }, el('img', { src: X.src, alt: X.alt, width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: e => { e.target.closest('figure').remove(); } }), el('figcaption', { class: 'ls-small' }, X.caption)); };
 
 // ================================================================ Stage 01: Create the Blueprint
 function blueprintPage(ctx) {
   const { q, eq, note, sim, para: Pa, h3, practiceBox, live } = ctx, P = ctx.progress;
   const out = [
+    photo('blueprint'),
     act(ctx, 'dl-bp-brief', 'Construction brief', 'Estimate the build',
       Pa('Your build crew has been hired to create a new park. Each feature requires a certain amount of crew time, and the team needs to estimate how much time the park will take to build.'),
       el('ul', { class: 'dl-brief' }, el('li', null, 'Each tabletop requires 4 crew-hours.'), el('li', null, 'Each berm requires 3 crew-hours.'), el('li', null, 'Initial site preparation requires 5 crew-hours.')),
@@ -99,6 +102,7 @@ function yourParkCheck(ctx) {
 function planPage(ctx) {
   const { q, eq, note, sim, para: Pa, h3, live } = ctx, P = ctx.progress;
   const out = [
+    photo('plan'),
     mini(ctx),
     act(ctx, 'dl-pl-1', 'Activity 1', 'Calculate the construction plan', workbench(ctx, 'evaluate'),
       Pa('The blueprint is finished. Now the crew needs to know exactly how many hours to book. Replace each variable with its value, then calculate.'),
@@ -132,6 +136,7 @@ function materialsPage(ctx) {
   const B = id => ({ ...QUESTIONS[id], id });
   const mistake = id => MISTAKES.find(m => m.id === id);
   const out = [
+    photo('materials'),
     mini(ctx),
     act(ctx, 'dl-mt-1', 'Activity 1', 'The inventory calculation', workbench(ctx, 'order'),
       Pa('You’re the construction inventory manager. The park has three feature zones. Each zone needs 18 standard boundary markers and a square 2-by-2 arrangement of four feature markers. There are also 12 extra perimeter markers shared across the entire park.'),
@@ -169,6 +174,7 @@ function materialsPage(ctx) {
 function toolkitPage(ctx) {
   const { q, eq, note, sim, para: Pa, h3, practiceBox, live } = ctx;
   const out = [
+    photo('toolkit'),
     mini(ctx),
     act(ctx, 'dl-tk-1', 'Activity 1', 'The number sorting challenge', workbench(ctx, 'numbers'),
       Pa('Natural ⊂ Whole ⊂ Integers ⊂ Rational ⊂ Real. Irrational numbers are also real numbers, but they aren’t rational.'),
@@ -242,15 +248,15 @@ export const LAB = {
   },
   board: {
     title: 'Your park and the build stages', hook: 'Design your park here, then work through the four build stages. Each stage earns a badge and lights up a landmark on your map; all four unlock the Final Algebra Certification.',
-    extra: ctx => el('div', null, ctx.card('Park studio', 'Design your dream line', parkStudio(ctx, MISSION_LIST)), tutorPanel(ctx)),
-    refsNote: PLANNING_NOTE, refs: REFS
+    extra: ctx => el('div', null, photo('board'), ctx.card('Park studio', 'Design your dream line', parkStudio(ctx, MISSION_LIST)), tutorPanel(ctx)),
+    refsNote: PLANNING_NOTE + ' ' + PHOTO_NOTE, refs: REFS
   },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
   extension: {
     kicker: 'Your park', title: 'The finished park blueprint',
     blurb: 'Name your park, describe it, and see every feature with its build-plan expression and badges.',
     hook: 'Here’s the park your algebra planned. Give it a name and describe what its expression means.',
-    page: ctx => [ctx.card(null, null, finishedPark(ctx, MISSION_LIST))]
+    page: ctx => [photo('finished'), ctx.card(null, null, finishedPark(ctx, MISSION_LIST))]
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,

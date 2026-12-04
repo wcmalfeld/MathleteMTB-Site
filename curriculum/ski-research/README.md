@@ -10,7 +10,7 @@ The research folder for skiing (sport id `ski`, `content/sports.mjs`). `research
 
 The source rules for every sport are in `../source-guidelines.md`. The honesty rules come from `../mathlete-philosophy.md` → Honesty about the real world.
 
-**Which courses Ski offers:** only those listed in `content/sports.mjs` (`courses`). At the moment that's Algebra 1. Research for another course waits until the owner adds it there.
+**Which courses Ski offers:** only those listed in `content/sports.mjs` (`courses`): Algebra 1, Algebra 2, Geometry and Precalculus, every unit laid out at `ski/classes/`. The physics pathway (Trail Physics, Trail Technology) is built around the bike and isn't offered for Ski. Each topic's Ski connection is in `content/classes/sport-hooks.mjs`: a classroom scenario only, never a sourced fact. A lab's real-world facts come from its research brief.
 
 **Coverage:** a unit counts as covered for Ski only when a *Ski* activity teaches it (`sport: 'ski'` in `content/classes/activities.mjs`). The course map lists coverage per sport. Mountain biking labs for the same unit are context for a Ski brief, not a reason to stop.
 

@@ -24,10 +24,11 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Filming and production budgets | Frame the Line (Algebra 1, linear equations and functions) |
 | Bike product development and depreciation | Project Evolve (Algebra 1, exponents) |
 | Frame protection film and graphics | Wrap Lab (Algebra 1, polynomials) |
+| Frame geometry: the side-view drawing and the geometry chart | Drawing Board (Geometry, foundations of geometry: a fictional frame-design studio) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
-- bike fit and frame geometry
+- bike fit (frame geometry is now used: Drawing Board)
 - wheels, rotation and tire contact
 - trail drainage and water bars
 - navigation, maps and bearings

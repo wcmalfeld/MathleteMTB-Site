@@ -275,6 +275,19 @@ research → Gate A → author → Gate B → `/implement-mathlete-lesson` → r
 - **Acceptance:** the unit's Ski lab is live on `ski/classes/algebra-1/`, its answers count toward the shared skills, and the review report passes.
 - Lessons from the pilot are fed back into the skills before the other 8 units.
 
+## Step 6: The whole Ski curriculum laid out
+
+**Status: built 2026-12-02, at the owner's request ("lay out all of the curriculum, ready for each unit to have a lab built").**
+- **Courses:** Mathlete Ski offers all four math courses (`content/sports.mjs`). Pages: `ski/classes/`, the four course pages and 169 topic pages.
+- **Units:** every unit without a Ski lab says "Coming to Mathlete Ski". Algebra 1 Unit 3 has Lift Line.
+- **Ski home:** a Courses section with the four course cards, built from the same data as the MTB home's.
+- **Ski course copy:** each course's `sports.ski` block in `curriculum.mjs`.
+- **Ski connections:** 157 topics, in `content/classes/sport-hooks.mjs`. The 12 left out are pure-structure topics (proof, congruence, identities).
+- **A decision that departs from the Risks table below:** the hooks were written directly rather than through the research workflow. They follow the MTB hooks' rules: classroom scenarios with illustrative numbers, no real statistic, place, event or brand stated as fact, and no terrain, safety or equipment advice. `test-sports` checks for such claims. A unit's real-world facts still come only from its research brief.
+- **Not offered:** the physics pathway is built around the bike, so a Ski physics course needs its own design.
+- **Ready for labs:** the course maps list every unit's Ski coverage (Algebra 1 Ski 6 of 42, the other courses 0). Each unit is ready for `research-mathlete-lesson`, as in Step 5.
+- **Checks:** `check-site` passes 475/475, `test-sports` 53/53, and all 25 offline suites pass.
+
 ---
 
 # 6. Risks

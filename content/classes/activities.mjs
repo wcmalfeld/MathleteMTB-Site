@@ -556,6 +556,9 @@ const ptaQuestionSkills = Object.fromEntries(Object.entries(ptaKinds()).map(([q,
 // Lift Line (Mathlete Ski): tracked ideas are the unit's skill ids themselves (learning-lab/lift-line/logic/questions.js).
 import { questionKinds as liftKinds, skillOf as liftSkill } from '../../learning-lab/lift-line/logic/questions.js';
 const liftQuestionSkills = Object.fromEntries(Object.entries(liftKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(liftSkill))]]));
+// Drawing Board (Geometry Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/drawing-board/logic/questions.js).
+import { questionKinds as boardKinds, skillOf as boardSkill } from '../../learning-lab/drawing-board/logic/questions.js';
+const boardQuestionSkills = Object.fromEntries(Object.entries(boardKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(boardSkill))]]));
 
 export const ACTIVITIES = [
   {
@@ -1077,6 +1080,37 @@ export const ACTIVITIES = [
       'alg1.proportional-relationships': { route: 'capacity', label: 'Lesson 6: Riders per Minute' }
     },
     tracking: { gameId: 'lift-line', questions: liftQuestionSkills }
+  },
+
+  // ---------- Geometry ----------
+  {
+    id: 'drawing-board',
+    title: 'Drawing Board',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/drawing-board/',
+    image: null,
+    home: 'geo.segments-and-angles',
+    summary: 'Draft a trail bike: as a design intern at a fictional frame-design studio, name every point, line, ray, segment and plane in Prototype P1’s side-view drawing, work out its wheelbase and trail by segment addition, measure and add its angles with a protractor, follow supplementary, complementary and vertical angles around the steering axis, and prove the reach line parallel to the ground. Ends with a printable geometry chart sheet.',
+    objectives: [
+      'Name points, lines, rays, segments and planes with the right notation, and describe their intersections',
+      'Use the basic postulates about points, lines and planes',
+      'Use segment and angle addition, and measure and classify angles',
+      'Use complementary, supplementary and vertical angles, and solve angle equations',
+      'Name the angle pairs a transversal makes, prove lines parallel, and use perpendicular lines'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2½ hours (4 lessons)',
+    parts: ['4 lessons', 'Drawing explorer and 3-D view', 'Protractor and ruler', 'Head-angle slider', 'Transversal explorer', 'Frame Drafter Certification (12)', 'P1 geometry chart sheet'],
+    skills: [...new Set(Object.values(boardQuestionSkills).flat())],
+    stages: {
+      'geo.points-lines-and-planes': { route: 'plane', label: 'Lesson 1: The Drawing Board' },
+      'geo.segments-and-angles': { route: 'chart', label: 'Lesson 2: The Geometry Chart' },
+      'geo.angle-relationships': { route: 'angles', label: 'Lesson 3: Slacker by Degrees' },
+      'geo.parallel-and-perpendicular-lines': { route: 'parallel', label: 'Lesson 4: Parallel Lines, One Steering Axis' }
+    },
+    tracking: { gameId: 'drawing-board', questions: boardQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

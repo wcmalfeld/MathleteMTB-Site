@@ -49,6 +49,11 @@ export const COURSES = [
         card: 'Explore equations, variables, functions, graphs, and linear relationships through trail gradients, speed, distance, elevation, and riding scenarios.',
         description: 'Learn the fundamentals of algebra through real-world mountain biking problems involving speed, elevation, distance, jumps, and trail design.',
         intro: 'Explore Algebra 1 through the world of mountain biking. Learn how equations, graphs, and mathematical relationships help explain speed, elevation, jumps, and trail design.'
+      },
+      ski: {
+        card: 'Explore equations, variables, functions, graphs and linear relationships through slope steepness, lift rides, snowfall, speed and race times on the mountain.',
+        description: 'Learn the fundamentals of algebra through real-world skiing problems involving slopes, lifts, snow, speed and race timing.',
+        intro: 'Explore Algebra 1 through the world of skiing. Learn how equations, graphs and mathematical relationships help explain lift rides, slope steepness, snowfall and race times.'
       }
     },
     concepts: ['Expressions', 'Equations', 'Linear functions', 'Systems', 'Exponents', 'Quadratics', 'Statistics'],
@@ -214,6 +219,11 @@ export const COURSES = [
           alt: 'Algebra 2 cover: an enduro racer rides a narrow rock chute between granite boulders, beside an exponential curve and the topics exponentials and logs, polynomials, rational functions and complex numbers' },
         card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships, and mathematical modeling through jump trajectories, suspension behavior, speed, and performance data.',
         intro: 'Explore Algebra 2 through jump trajectories, suspension, speed and performance data: the same functions engineers and coaches use to describe how bikes and riders behave.'
+      },
+      ski: {
+        card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships and modeling through jumps, snowpack, seasons, lift systems and race data.',
+        description: 'Build on Algebra 1 through skiing: equations, functions, polynomials and the models that describe snow, lifts, jumps and racing.',
+        intro: 'Explore Algebra 2 through jumps, snowpack, seasons and race data: the functions that describe how snow, skis and skiers change.'
       }
     },
     concepts: ['Functions', 'Quadratics', 'Polynomials', 'Rational functions', 'Logarithms', 'Sequences', 'Probability'],
@@ -416,6 +426,11 @@ export const COURSES = [
         card: 'Explore angles, triangles, circles, transformations, area, volume, and spatial reasoning through bike design, trail construction, jump shapes, and mountain bike geometry.',
         description: 'Discover how geometry explains mountain bike design, trail construction, angles, jumps, distances, and three-dimensional objects.',
         intro: 'Explore Geometry through bike frames, wheels, berms and jumps. Angles, triangles and circles are in every part of the bike and every feature on the trail.'
+      },
+      ski: {
+        card: 'Explore angles, triangles, circles, transformations, area, volume and spatial reasoning through ski design, slope angles, trail maps and terrain-park features.',
+        description: 'Discover how geometry explains ski shapes, slope angles, carved turns, trail maps, halfpipes and the shape of the mountain itself.',
+        intro: 'Explore Geometry through skis, slopes and terrain parks. Angles, triangles and circles are in every turn, every trail map and every feature on the hill.'
       }
     },
     concepts: ['Angles', 'Proof', 'Triangles', 'Transformations', 'Similarity', 'Circles', 'Area and volume'],
@@ -585,6 +600,11 @@ export const COURSES = [
         card: 'Explore advanced functions, trigonometry, periodic behavior, vectors, and mathematical modeling through jumps, trail profiles, rotational movement, and mountain biking physics.',
         description: 'Explore advanced mathematical relationships, trigonometry, functions, and mathematical modeling through the physics and geometry of mountain biking.',
         intro: 'Explore Precalculus through jumps, wheels and trail profiles: rotation is trigonometry, speed off a lip is a vector, and a rolling wheel traces a parametric curve.'
+      },
+      ski: {
+        card: 'Explore advanced functions, trigonometry, periodic behavior, vectors and modeling through turns, slope angles, daylight and seasons, and the motion of a skier.',
+        description: 'Explore advanced mathematical relationships, trigonometry, functions and modeling through the geometry and motion of skiing.',
+        intro: 'Explore Precalculus through turns, slopes and seasons: a slope angle is trigonometry, a skier’s velocity is a vector, and daylight through the winter is a periodic function.'
       }
     },
     concepts: ['Functions', 'Trigonometry', 'Periodic functions', 'Vectors', 'Parametric equations', 'Polar', 'Limits'],

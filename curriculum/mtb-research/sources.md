@@ -66,3 +66,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [UCI Pump Track Guide (2023): pump tracks as continuous circuits of waves and berms](https://assets.ctfassets.net/761l7gh5x5an/6WXzcUVrAjo9Qhw8bVkWn9/1b766a45c1da9c521d3cec1fe606ee92/2023_UCI_Pump_Track_Guide.pdf)
 - [City of Pleasanton: Augustin Bernal Mountain Bike Trail construction drawings (a typical roller detail)](https://files.ceqanet.lci.ca.gov/278299-1/attachment/jefsUqh-imQCt8ayknPwjLGEH25ZAjhAfiCbRtkl6v7PNGR_BLmvrz9CmBmqDAuSg7agijmiZYuvrNOI0)
 - [Colorado Mountain Bike Association (COMBA): jobs, trail crew and leadership roles](https://www.comba.org/about-us/jobs)
+
+## Drawing Board
+
+- [BikeRadar: The ultimate guide to bike geometry and handling (F1, F3, F4, F5, F7)](https://www.bikeradar.com/mtb/gear/article/the-ultimate-guide-to-bike-geometry-and-handling-52778/)
+- [MBR: Mountain bike geometry explained in 9 measurements (F2, F6)](https://www.mbr.co.uk/how-to-2/tech-advice/mountain-bike-geometry-326498)
+- [Canyon: mountain bike geometry guide (F3)](https://www.canyon.com/en-us/blog-content/mountain-bike-news/mountain-bike-geometry/b11012023.html)
+- [U.S. Bureau of Labor Statistics: Industrial Designers (F8)](https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm)
+- [U.S. Bureau of Labor Statistics: Mechanical Engineers](https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm)
+- [O*NET OnLine: Bicycle Repairers, 49-3091.00 (F9)](https://www.onetonline.org/link/summary/49-3091.00)

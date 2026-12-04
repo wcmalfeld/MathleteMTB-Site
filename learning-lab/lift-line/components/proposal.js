@@ -26,6 +26,16 @@ const parsePoints = text => [...String(text || '').matchAll(/\((−?-?[\d.]+), (
 const saved = (P, id) => { const r = P.question(id); return r && (r.correct || r.attempts) ? { text: r.answer, right: !!r.correct } : null; };
 const line = (label, v, note) => el('div', null, el('dt', null, label), el('dd', null, v ? [v.text, v.right ? '' : ' (not yet right)'] : el('span', { class: 'ls-small' }, 'not answered yet'), note ? el('span', { class: 'ls-small' }, ' ' + note) : null));
 
+// A segment's kind: from the sorting board if the student used it, otherwise
+// from their graded answer (only once it's right); if neither, a link back.
+const GRADED = { A: 'sg-up', B: 'sg-run', C: 'sg-ramp', D: 'sg-tower' };
+function segmentKind(P, s, sort) {
+  if (sort[s.id]) return `${KIND_MARKS[sort[s.id]] || ''} ${sort[s.id]}`;
+  const r = P.question(GRADED[s.id] || 'sg-sort');
+  if (r && r.correct) return [`${KIND_MARKS[s.kind] || ''} ${s.kind}`, el('span', { class: 'ls-small' }, ' (from your answer in Mission 4)')];
+  return el('span', { class: 'ls-small' }, 'not sorted yet: ', el('a', { href: '#signs' }, 'sort it in Mission 4'));
+}
+
 export function proposalSheet(ctx, cert) {
   const P = ctx.progress, pick = P.getData('compare', 'colter');
   const plotted = saved(P, 'tow-table'), pts = plotted ? parsePoints(plotted.text) : [];
@@ -43,7 +53,7 @@ export function proposalSheet(ctx, cert) {
       line('Slope you found', saved(P, 'gr-slope')), line('Percent grade you found', saved(P, 'gr-grade'), '%'),
       line('Elevation equation', saved(P, 'ln-eq')), line('Capacity equation', saved(P, 'pr-eq'))),
     el('section', null, el('h3', { class: 'ls-h3' }, '2. Every part of the trip, as you classified it'),
-      el('ul', { class: 'ms-miscon' }, SEGMENTS.map(s => el('li', null, `${s.short}: `, sort[s.id] ? `${KIND_MARKS[sort[s.id]] || ''} ${sort[s.id]}` : el('span', { class: 'ls-small' }, 'not sorted yet'))))),
+      el('ul', { class: 'ms-miscon' }, SEGMENTS.map(s => el('li', null, `${s.short}: `, segmentKind(P, s, sort))))),
     el('section', null, el('h3', { class: 'ls-h3' }, '3. Why a tower has no slope (your words)'), el('p', { class: 'ls-p' }, P.written('sg-why-text') || el('span', { class: 'ls-small' }, 'Not written yet (Mission 4).'))),
     el('section', null, el('h3', { class: 'ls-h3' }, '4. One real lift for comparison'), el('label', { class: 'ls-field', for: 'lift-compare' }, 'Compare with', choose),
       el('p', { class: 'ls-p' }, `${L.name} (${L.resort}, a real installation, ${L.src}): ${thousands(L.rise)} m rise over ${thousands(L.incl)} m of cable, ${L.v} m/s, ${thousands(L.cap)} persons per hour. Climb per metre of cable: ${D(L.perCable, 3)}. The Summit Express (fictional): ${D(M0.perCable, 3)}.`)),

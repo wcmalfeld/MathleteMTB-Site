@@ -336,3 +336,8 @@
   .dlp .dl-spot.is-new .dl-spot-pad, .dlp .dl-term.is-new, .dlp .dl-num.is-new { animation: none; }
   .dlp .dl-tok { transition: none; }
 }
+
+/* Photos (logic/park.js PHOTOS): real parks and builds, shown whole, never cropped. */
+.dlp .dlp-photo { margin: 0 0 16px; }
+.dlp .dlp-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; border: 1px solid var(--rule); }
+.dlp .dlp-photo figcaption { margin-top: 6px; text-align: center; }

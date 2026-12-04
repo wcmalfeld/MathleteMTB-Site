@@ -4,21 +4,20 @@
 
 Build on Algebra 1 by exploring more advanced equations, functions, polynomials, and mathematical relationships.
 
-- **Course id:** `alg2` · **Pages:** `classes/algebra-2/` (MTB)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 41 of 43
-- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
+- **Course id:** `alg2` · **Pages:** `classes/algebra-2/` (MTB), `ski/classes/algebra-2/` (Ski)
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 41 of 43 · Ski 0 of 43
 
-| # | Unit | Topics | MTB activities |
-|---|---|---|---|
-| 1 | Equations and Inequalities | 6 | Race-Day Workshop, Trail Dynamics Lab, Enduro Route Intelligence Lab |
-| 2 | Functions | 5 | Ride Systems Lab |
-| 3 | Linear Systems and Matrices | 4 | Bike Park Blueprint Lab, Trail Dynamics Lab |
-| 4 | Quadratic Functions | 5 | Trail Dynamics Lab, Race-Day Workshop, Pump Track Profile Lab |
-| 5 | Polynomial Functions | 5 | Pump Track Profile Lab |
-| 6 | Rational and Radical Functions | 5 | Enduro Route Intelligence Lab, Race-Day Workshop |
-| 7 | Exponential and Logarithmic Functions | 5 | Suspension & Systems Lab |
-| 8 | Sequences and Series | 4 | Suspension & Systems Lab |
-| 9 | Probability and Statistics | 4 | Enduro Race Intelligence Lab |
+| # | Unit | Topics | MTB activities | Ski activities |
+|---|---|---|---|---|
+| 1 | Equations and Inequalities | 6 | Race-Day Workshop, Trail Dynamics Lab, Enduro Route Intelligence Lab | — |
+| 2 | Functions | 5 | Ride Systems Lab | — |
+| 3 | Linear Systems and Matrices | 4 | Bike Park Blueprint Lab, Trail Dynamics Lab | — |
+| 4 | Quadratic Functions | 5 | Trail Dynamics Lab, Race-Day Workshop, Pump Track Profile Lab | — |
+| 5 | Polynomial Functions | 5 | Pump Track Profile Lab | — |
+| 6 | Rational and Radical Functions | 5 | Enduro Route Intelligence Lab, Race-Day Workshop | — |
+| 7 | Exponential and Logarithmic Functions | 5 | Suspension & Systems Lab | — |
+| 8 | Sequences and Series | 4 | Suspension & Systems Lab | — |
+| 9 | Probability and Statistics | 4 | Enduro Race Intelligence Lab | — |
 
 ## Unit 1: Equations and Inequalities
 
@@ -30,6 +29,8 @@ Turn real constraints into equations and inequalities, solve them, check every c
 
 **MTB hook:** Race prep runs on constraints: sag inside a 25–30% window, a stage time to beat, a climb you can only measure from the side. Each one is an equation or inequality to solve.
 
+**Ski hook:** Planning a race day turns limits on time, gates and budget into equations and inequalities to solve and check.
+
 **Skills:**
 - `model-with-equations`: Translate a real situation into an equation or inequality
 - `compound-inequalities`: Solve compound inequalities and write them in interval notation
@@ -39,8 +40,9 @@ Turn real constraints into equations and inequalities, solve them, check every c
 - `domain-restrictions`: Apply domain restrictions to a model
 - `no-real-solution`: Recognize when an equation has no real solution
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Linear Equations Review
 
@@ -48,13 +50,16 @@ Turn real constraints into equations and inequalities, solve them, check every c
 
 Solve linear equations and inequalities fluently, including literal equations.
 
+**Ski hook:** A ski-shop rental total, a fixed fee plus a daily rate, is the linear model the rest of the course builds on.
+
 **Skills:**
 - `solve-linear`: Solve multi-step linear equations
 - `solve-linear-inequalities`: Solve linear inequalities
 - `rearrange-formulas`: Rearrange formulas for a variable
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Absolute Value Equations
 
@@ -64,13 +69,16 @@ Solve |ax + b| = c and related inequalities by splitting into cases.
 
 **MTB hook:** A tire pressure must be within 2 psi of 25: |p − 25| ≤ 2.
 
+**Ski hook:** A race time within a set number of seconds of a target time is an absolute-value condition.
+
 **Skills:**
 - `solve-abs-equations`: Solve absolute value equations
 - `solve-abs-inequalities`: Solve absolute value inequalities
 - `tolerance-problems`: Model tolerances with absolute value
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Complex Numbers
 
@@ -83,9 +91,10 @@ Work with i = √−1: add, subtract, multiply and divide complex numbers.
 - `complex-arithmetic`: Add, subtract and multiply complex numbers
 - `divide-complex`: Divide complex numbers using conjugates
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Radical Equations
 
@@ -93,14 +102,17 @@ Work with i = √−1: add, subtract, multiply and divide complex numbers.
 
 Solve equations with square roots and other radicals, checking for extraneous solutions.
 
+**Ski hook:** In a simplified model, speed at the bottom of a slope grows with the square root of the drop, so solving for the drop means squaring both sides.
+
 **Skills:**
 - `isolate-and-square`: Isolate the radical and raise both sides to a power
 - `extraneous`: Identify extraneous solutions
 - `rational-exponents`: Solve equations with rational exponents
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rational Equations
 
@@ -110,14 +122,17 @@ Solve equations with variable denominators by clearing fractions.
 
 **MTB hook:** Two riders building a trail together: combined work rates lead to rational equations.
 
+**Ski hook:** Two groomers working together finish a slope faster than either alone: their rates add as fractions.
+
 **Skills:**
 - `clear-denominators`: Solve by multiplying by the least common denominator
 - `excluded-values`: Find excluded values and extraneous solutions
 - `work-rate`: Solve work-rate problems
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Functions
 
@@ -129,6 +144,8 @@ Use and interpret f(x), including piecewise functions.
 
 **MTB hook:** Distance along a trail goes in, elevation comes out: E(d) is the trail’s elevation profile, and E(1.5) = 2500 is a sentence about the ride.
 
+**Ski hook:** T(d) is a run’s time at d metres down the course: function notation names exactly which input you mean.
+
 **Skills:**
 - `evaluate-functions`: Evaluate functions, including piecewise functions
 - `interpret-notation`: Interpret function notation in context
@@ -137,8 +154,9 @@ Use and interpret f(x), including piecewise functions.
 - `read-graphs-tables`: Evaluate and interpret functions from graphs and tables
 - `increasing-decreasing`: Identify increasing and decreasing intervals, maximums and minimums
 
-**Covered by:**
+**Covered by (MTB):**
 - Ride Systems Lab (`learning-lab/ride-systems-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Domain and Range
 
@@ -146,14 +164,17 @@ Use and interpret f(x), including piecewise functions.
 
 Find domain and range for a variety of functions, using interval notation.
 
+**Ski hook:** A model of snow depth only makes sense over the season it was measured: its domain has real limits.
+
 **Skills:**
 - `domain-restrictions`: Find domain restrictions (division by zero, even roots)
 - `range-from-graph`: Find range from a graph
 - `interval-notation`: Use interval notation
 - `domain-in-context`: Choose and interpret the domain and range of a real-world model
 
-**Covered by:**
+**Covered by (MTB):**
 - Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Transformations of Functions
 
@@ -163,13 +184,16 @@ Shift, stretch, compress and reflect graphs: y = a f(b(x − h)) + k.
 
 **MTB hook:** Moving a jump’s takeoff, or making it taller, transforms the same flight-path function.
 
+**Ski hook:** Shifting a run’s elevation profile up by the base elevation, or stretching it for a longer run, transforms the same function.
+
 **Skills:**
 - `shifts`: Shift graphs vertically and horizontally
 - `stretches-reflections`: Stretch, compress and reflect graphs
 - `describe-transformations`: Describe a transformation from an equation
 
-**Covered by:**
+**Covered by (MTB):**
 - Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Inverse Functions
 
@@ -179,6 +203,8 @@ Find and graph inverses, and decide when a function has one.
 
 **MTB hook:** If speed is a function of gear, the inverse tells you which gear gives a target speed.
 
+**Ski hook:** Converting a slope’s percent grade to its angle and back are inverse functions.
+
 **Skills:**
 - `find-inverse`: Find the inverse of a function
 - `verify-inverse`: Verify inverses by composition
@@ -186,8 +212,9 @@ Find and graph inverses, and decide when a function has one.
 - `horizontal-line-test`: Use the horizontal line test
 - `restrict-domain`: Restrict a domain so a function has an inverse
 
-**Covered by:**
+**Covered by (MTB):**
 - Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Composite Functions
 
@@ -197,14 +224,17 @@ Combine functions by composition, f(g(x)), and by arithmetic.
 
 **MTB hook:** Cadence → wheel speed → bike speed is a chain of functions: a composition.
 
+**Ski hook:** Elevation depends on time on the lift, and air temperature depends on elevation: composing them gives temperature against time.
+
 **Skills:**
 - `compose`: Evaluate and simplify composite functions
 - `decompose`: Write a function as a composition
 - `operations-on-functions`: Add, subtract, multiply and divide functions
 - `composition-order`: Explain why the order of composition matters (units and meaning)
 
-**Covered by:**
+**Covered by (MTB):**
 - Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Linear Systems and Matrices
 
@@ -215,6 +245,8 @@ Combine functions by composition, f(g(x)), and by arithmetic.
 Solve and interpret systems of two equations, including nonlinear ones.
 
 **MTB hook:** How many berms and jumps can a trail crew build with exactly its crew hours and machine hours? Two resources, two equations, one build plan.
+
+**Ski hook:** Two pass prices and two usage patterns form a system whose solution is the break-even point.
 
 **Skills:**
 - `solve-two-variable`: Solve two-variable systems by any method
@@ -227,9 +259,10 @@ Solve and interpret systems of two equations, including nonlinear ones.
 - `classify-systems`: Decide whether a system has one solution, none or infinitely many
 - `interpret-solution`: Interpret and check a solution in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) (home topic)
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Three-Variable Systems
 
@@ -239,6 +272,8 @@ Solve systems of three linear equations in three unknowns.
 
 **MTB hook:** Add rock gardens and soil loads to the berm-and-jump plan: three features, three resources, three equations.
 
+**Ski hook:** Three kinds of lift ticket sold in three different combinations make a three-variable system that reveals each price.
+
 **Skills:**
 - `eliminate-to-two`: Reduce a three-variable system to two variables
 - `solve-three`: Solve three-variable systems
@@ -246,8 +281,9 @@ Solve systems of three linear equations in three unknowns.
 - `augmented-matrix`: Write a system as an augmented matrix
 - `row-operations`: Use row operations (Gaussian elimination) to solve a system
 
-**Covered by:**
+**Covered by (MTB):**
 - Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Matrix Operations
 
@@ -257,14 +293,17 @@ Add, subtract, scale and multiply matrices; find determinants and inverses of 2�
 
 **MTB hook:** One matrix product turns a park’s feature counts and resource prices into its total cost.
 
+**Ski hook:** A matrix holds a rental shop’s inventory by size and by type, and matrix operations update it after a busy weekend.
+
 **Skills:**
 - `add-scale`: Add, subtract and scale matrices
 - `multiply-matrices`: Multiply matrices
 - `determinant-inverse`: Find a 2×2 determinant and inverse
 - `dimensions`: Identify matrix dimensions and when a product is defined
 
-**Covered by:**
+**Covered by (MTB):**
 - Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications of Matrices
 
@@ -274,13 +313,16 @@ Use matrices to organize data and solve systems.
 
 **MTB hook:** Write a whole park plan as AX = B and solve it with an inverse matrix.
 
+**Ski hook:** Matrices track how many skiers move between lifts during a day in a simplified model.
+
 **Skills:**
 - `matrix-equations`: Solve systems with matrix equations
 - `organize-data`: Use matrices to organize and combine data
 - `transformations-matrices`: Represent transformations with matrices
 
-**Covered by:**
+**Covered by (MTB):**
 - Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Quadratic Functions
 
@@ -291,6 +333,8 @@ Use matrices to organize data and solve systems.
 Graph quadratics in standard, vertex and factored form, and connect each form to features.
 
 **MTB hook:** A jump’s flight path: the vertex is peak height, the x-intercepts are takeoff and landing.
+
+**Ski hook:** A simplified jump flight is a quadratic graph: its shape, peak and landing come from the equation.
 
 **Skills:**
 - `graph-forms`: Graph quadratics from standard, vertex and factored form
@@ -303,8 +347,9 @@ Graph quadratics in standard, vertex and factored form, and connect each form to
 - `quadratic-models`: Build and interpret quadratic models in context
 - `domain-range`: Find a quadratic model’s domain and range
 
-**Covered by:**
+**Covered by (MTB):**
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Vertex Form
 
@@ -314,13 +359,16 @@ y = a(x − h)² + k: read and use the vertex directly.
 
 **MTB hook:** Vertex form puts a jump’s peak height and where it happens right in the equation.
 
+**Ski hook:** Vertex form shows a modeled flight’s highest point and when it happens at a glance.
+
 **Skills:**
 - `read-vertex-form`: Read the vertex and direction from vertex form
 - `write-vertex-form`: Write a quadratic in vertex form
 - `apply-vertex-form`: Use vertex form to solve problems
 
-**Covered by:**
+**Covered by (MTB):**
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Completing the Square
 
@@ -330,14 +378,17 @@ Rewrite quadratics in vertex form and solve equations by completing the square.
 
 **MTB hook:** Rewrite a jump’s equation so its peak height and where it happens are right there in the formula.
 
+**Ski hook:** Completing the square rewrites a jump model to reveal its peak height.
+
 **Skills:**
 - `complete-square`: Complete the square
 - `convert-to-vertex`: Convert standard form to vertex form
 - `solve-by-completing`: Solve equations by completing the square
 - `square-root-property`: Solve equations using the square root property
 
-**Covered by:**
+**Covered by (MTB):**
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Quadratic Formula
 
@@ -347,6 +398,8 @@ Solve with the quadratic formula and connect it to completing the square.
 
 **MTB hook:** When does a rider land? Set the height equation equal to the landing height and solve.
 
+**Ski hook:** The quadratic formula finds when a modeled jump reaches a given height on the way up and on the way down.
+
 **Skills:**
 - `use-formula`: Solve with the quadratic formula
 - `discriminant`: Use the discriminant
@@ -354,8 +407,9 @@ Solve with the quadratic formula and connect it to completing the square.
 - `derive-formula`: Explain how the quadratic formula comes from completing the square
 - `interpret-solutions`: Choose the solutions that make sense in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Complex Solutions
 
@@ -365,15 +419,18 @@ Find and interpret complex solutions of quadratic equations.
 
 **MTB hook:** Ask when a jump reaches a height it never gets to: the equation still has solutions, they’re just complex.
 
+**Ski hook:** If a model asks when a skier reaches a height above the modeled peak, the solutions are complex: the model says it never happens.
+
 **Skills:**
 - `complex-roots`: Find complex solutions with the quadratic formula
 - `conjugate-pairs`: Recognize conjugate pairs
 - `graph-meaning`: Explain what complex roots mean for a graph
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
 - Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Polynomial Functions
 
@@ -383,14 +440,17 @@ Find and interpret complex solutions of quadratic equations.
 
 Add, subtract, multiply and divide polynomials, including long and synthetic division.
 
+**Ski hook:** A terrain-park feature’s profile built from several sections combines polynomial pieces.
+
 **Skills:**
 - `operate`: Add, subtract and multiply polynomials
 - `long-division`: Divide polynomials using long division
 - `synthetic-division`: Use synthetic division
 - `expand-factored`: Expand a factored polynomial into standard form
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Polynomial Graphs
 
@@ -399,6 +459,8 @@ Add, subtract, multiply and divide polynomials, including long and synthetic div
 Sketch polynomial graphs from degree, leading coefficient, zeros and multiplicity.
 
 **MTB hook:** A pump track’s rollers and dips are a polynomial profile: the degree caps the turning points, and the zeros are where it crosses the reference line.
+
+**Ski hook:** A run’s rolling elevation profile, modeled as a polynomial, has humps and dips you can read from its degree and roots.
 
 **Skills:**
 - `end-behavior`: Determine end behavior
@@ -409,8 +471,9 @@ Sketch polynomial graphs from degree, leading coefficient, zeros and multiplicit
 - `sign-intervals`: Find where a polynomial is above or below zero
 - `polynomial-models`: Interpret a polynomial model in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Factoring Higher-Degree Polynomials
 
@@ -418,13 +481,16 @@ Sketch polynomial graphs from degree, leading coefficient, zeros and multiplicit
 
 Factor cubics and quartics using grouping, patterns and known factors.
 
+**Ski hook:** Factoring a polynomial profile finds every point where a modeled run returns to its base level.
+
 **Skills:**
 - `sum-difference-cubes`: Factor sums and differences of cubes
 - `quadratic-form`: Factor polynomials in quadratic form
 - `factor-with-known-root`: Factor using a known root
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Roots and Zeros
 
@@ -432,14 +498,17 @@ Factor cubics and quartics using grouping, patterns and known factors.
 
 Find real and complex zeros; use the rational root theorem and the fundamental theorem of algebra.
 
+**Ski hook:** The zeros of a polynomial profile mark where the modeled surface crosses a reference level.
+
 **Skills:**
 - `rational-root-theorem`: List possible rational roots
 - `find-all-zeros`: Find all zeros of a polynomial
 - `fundamental-theorem`: Use the fundamental theorem of algebra
 - `zeros-factors`: Connect zeros and factors
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Remainder and Factor Theorems
 
@@ -452,8 +521,9 @@ Use P(a) to find remainders and test factors.
 - `factor-theorem`: Use the factor theorem to test factors
 - `build-polynomials`: Write a polynomial from its zeros
 
-**Covered by:**
+**Covered by (MTB):**
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Rational and Radical Functions
 
@@ -463,13 +533,16 @@ Use P(a) to find remainders and test factors.
 
 Simplify, multiply, divide, add and subtract rational expressions.
 
+**Ski hook:** Average speed over a round trip, up on the lift and down the run, is a rational expression.
+
 **Skills:**
 - `simplify-rational`: Simplify rational expressions
 - `multiply-divide`: Multiply and divide rational expressions
 - `add-subtract`: Add and subtract with unlike denominators
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rational Equations
 
@@ -479,21 +552,26 @@ Solve rational equations and use them to model rates, averages and inverse varia
 
 **MTB hook:** Average speed over an out-and-back ride (fast down, slow up) is a rational equation, not a simple average.
 
+**Ski hook:** Two lifts filling the same mountain at different rates: how long together? A rational equation answers it.
+
 **Skills:**
 - `solve-rational-eq`: Solve rational equations
 - `inverse-variation`: Model inverse variation
 - `average-speed`: Solve average-speed and rate problems
 - `rational-models`: Model a situation with a rational function
 
-**Covered by:**
+**Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Radical Functions
 
 `alg2.radical-functions` · page `classes/algebra-2/radical-functions/`
 
 Graph square-root and cube-root functions and their transformations.
+
+**Ski hook:** In a simplified model, a skier’s speed grows with the square root of the vertical drop: a radical function.
 
 **Skills:**
 - `graph-radicals`: Graph square- and cube-root functions
@@ -504,8 +582,9 @@ Graph square-root and cube-root functions and their transformations.
 - `simplify-radicals`: Simplify radical expressions
 - `radical-models`: Interpret a radical model in context
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Graphing Rational Functions
 
@@ -515,6 +594,8 @@ Sketch rational functions using intercepts, asymptotes and holes.
 
 **MTB hook:** An enduro stage time T(v) = 8 + 360/v never drops below the 8-minute transition, however fast you ride: a horizontal asymptote.
 
+**Ski hook:** Cost per ski day falls as you ski more days on a pass, with a curve that never quite reaches the daily cost.
+
 **Skills:**
 - `intercepts-holes`: Find intercepts and holes
 - `sketch-rational`: Sketch rational functions
@@ -522,8 +603,9 @@ Sketch rational functions using intercepts, asymptotes and holes.
 - `evaluate-rational`: Evaluate and interpret rational functions
 - `rational-domain`: Find the algebraic and contextual domain of a rational function
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Asymptotes
 
@@ -531,13 +613,16 @@ Sketch rational functions using intercepts, asymptotes and holes.
 
 Find vertical, horizontal and slant asymptotes and explain behavior near them.
 
+**Ski hook:** Average cost per day approaches a limit as days skied grow: the horizontal asymptote.
+
 **Skills:**
 - `vertical-asymptotes`: Find vertical asymptotes
 - `horizontal-asymptotes`: Find horizontal asymptotes from degrees
 - `slant-asymptotes`: Find slant asymptotes
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Exponential and Logarithmic Functions
 
@@ -547,6 +632,8 @@ Find vertical, horizontal and slant asymptotes and explain behavior near them.
 
 Graph y = abˣ, including base e, and describe asymptotes and growth.
 
+**Ski hook:** A snowpack that loses the same fraction each warm day melts exponentially in a simplified model.
+
 **Skills:**
 - `graph-exponentials`: Graph exponential functions
 - `base-e`: Use the natural base e
@@ -554,8 +641,9 @@ Graph y = abˣ, including base e, and describe asymptotes and growth.
 - `exp-domain-asymptote`: Find the domain, range and asymptote of an exponential function
 - `continuous-models`: Use continuous models with base e
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Exponential Growth and Decay
 
@@ -565,6 +653,8 @@ Model growth and decay, including compound and continuous interest.
 
 **MTB hook:** A shock’s rebound peaks shrinking by the same fraction each cycle, or a race series’ entries growing each season.
 
+**Ski hook:** Membership in a ski club growing by a percent each year, and a ski’s value falling by one, are growth and decay.
+
 **Skills:**
 - `growth-decay-models`: Write growth and decay models
 - `compound-interest`: Use compound and continuous interest formulas
@@ -572,14 +662,17 @@ Model growth and decay, including compound and continuous interest.
 - `growth-factor`: Identify initial values and growth or decay factors
 - `solve-for-time`: Solve for time with logarithms
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Logarithms
 
 `alg2.logarithms` · page `classes/algebra-2/logarithms/`
 
 Understand logarithms as inverses of exponentials; convert between forms and evaluate.
+
+**Ski hook:** How many seasons until a ski’s value halves? A logarithm solves for the exponent.
 
 **Skills:**
 - `log-exponential-forms`: Convert between logarithmic and exponential form
@@ -589,8 +682,9 @@ Understand logarithms as inverses of exponentials; convert between forms and eva
 - `log-inverse`: Use logarithms as inverses of exponentials
 - `log-domain`: Find the domain of a logarithmic function
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Logarithmic Properties
 
@@ -603,8 +697,9 @@ Use product, quotient and power properties and change of base.
 - `change-of-base`: Use change of base
 - `solve-exp-log`: Solve exponential and logarithmic equations
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications
 
@@ -612,14 +707,17 @@ Use product, quotient and power properties and change of base.
 
 Use exponential and logarithmic models: half-life, doubling time, pH, decibels.
 
+**Ski hook:** Exponential and logarithmic models answer “how long until…” questions about snowmelt, value and growth.
+
 **Skills:**
 - `doubling-half-life`: Find doubling time and half-life
 - `log-scales`: Interpret logarithmic scales
 - `model-data`: Fit exponential models to data
 - `sound-level`: Calculate sound intensity levels in decibels
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Sequences and Series
 
@@ -631,12 +729,15 @@ Sequences with a common difference: explicit and recursive rules.
 
 **MTB hook:** Adding 2 minutes of riding each training day is an arithmetic sequence.
 
+**Ski hook:** Gates set an equal distance apart down a course form an arithmetic sequence of positions.
+
 **Skills:**
 - `common-difference`: Find the common difference and next terms
 - `explicit-rule`: Write the explicit rule aₙ = a₁ + (n − 1)d
 - `recursive-rule`: Write a recursive rule
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Geometric Sequences
 
@@ -646,14 +747,17 @@ Sequences with a common ratio.
 
 **MTB hook:** Increasing weekly distance by 10% each week is a geometric sequence.
 
+**Ski hook:** A training plan that adds the same percent of vertical each week is a geometric sequence.
+
 **Skills:**
 - `common-ratio`: Find the common ratio and next terms
 - `geometric-rule`: Write aₙ = a₁rⁿ⁻¹
 - `arith-or-geom`: Decide whether a sequence is arithmetic, geometric or neither
 - `recursive-geometric`: Write a recursive rule for a geometric sequence
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Series
 
@@ -663,13 +767,16 @@ Add the terms of arithmetic and geometric sequences, including infinite geometri
 
 **MTB hook:** Total distance across a training plan is the sum of a series.
 
+**Ski hook:** Adding up a whole season’s weekly vertical, as it grows each week, is a series.
+
 **Skills:**
 - `arithmetic-series`: Find sums of arithmetic series
 - `geometric-series`: Find sums of finite geometric series
 - `infinite-geometric`: Decide when an infinite geometric series converges, and find its sum
 
-**Covered by:**
+**Covered by (MTB):**
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Summation Notation
 
@@ -677,12 +784,15 @@ Add the terms of arithmetic and geometric sequences, including infinite geometri
 
 Read and write sums with sigma notation.
 
+**Ski hook:** Summation notation writes a season’s total vertical, week by week, in one line.
+
 **Skills:**
 - `read-sigma`: Expand and evaluate sums in sigma notation
 - `write-sigma`: Write a series in sigma notation
 - `sigma-properties`: Use properties of sums
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Probability and Statistics
 
@@ -694,6 +804,8 @@ Find probabilities of single and compound events, including independent events.
 
 **MTB hook:** What fraction of simulated stage attempts hit the target split, or were on a dry course, or both? The addition rule counts the overlap once.
 
+**Ski hook:** The chance a randomly chosen day of a season has fresh snow is a probability from the season’s records.
+
 **Skills:**
 - `basic-probability`: Find theoretical and experimental probabilities
 - `compound-events`: Find probabilities of compound events
@@ -703,8 +815,9 @@ Find probabilities of single and compound events, including independent events.
 - `addition-rule`: Use the addition rule
 - `multiplication-rule`: Use the multiplication rule for independent events
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conditional Probability
 
@@ -714,14 +827,17 @@ Find P(A | B) from tables and diagrams.
 
 **MTB hook:** Given a rider finished in the top 10, how likely were they on a lighter bike? Two-way tables answer it.
 
+**Ski hook:** The chance a race is delayed given it’s snowing is a conditional probability.
+
 **Skills:**
 - `two-way-tables`: Use two-way tables
 - `conditional-formula`: Use P(A | B) = P(A and B) / P(B)
 - `interpret-conditional`: Interpret conditional probabilities
 - `joint-marginal`: Find joint and marginal relative frequencies
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Combinations and Permutations
 
@@ -731,13 +847,16 @@ Count arrangements and selections.
 
 **MTB hook:** How many podium orders are possible from 12 racers? How many ways to choose 3 trails from 8?
 
+**Ski hook:** How many start orders for a field of racers? Permutations count them.
+
 **Skills:**
 - `counting-principle`: Use the fundamental counting principle
 - `permutations`: Count permutations
 - `combinations`: Count combinations
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Statistical Analysis
 
@@ -746,6 +865,8 @@ Count arrangements and selections.
 Use the normal distribution, sampling and margin of error to draw conclusions.
 
 **MTB hook:** Are your new tires really faster? Compare lap times with an eye on variation.
+
+**Ski hook:** Comparing two racers’ split times with statistics shows whether a difference is likely real or just chance.
 
 **Skills:**
 - `normal-distribution`: Use the normal distribution and z-scores
@@ -760,6 +881,7 @@ Use the normal distribution, sampling and margin of error to draw conclusions.
 - `randomization-tests`: Use a randomization simulation to judge statistical significance
 - `evaluate-claims`: Evaluate statistical claims, including causation
 
-**Covered by:**
+**Covered by (MTB):**
 - Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

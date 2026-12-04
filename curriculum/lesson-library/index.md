@@ -33,6 +33,12 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Suspension & Systems Lab | mtb | lab | Exponential Functions, Exponential Growth and Decay, Logarithms, Logarithmic Properties, Applications, Geometric Sequences, Series | `learning-lab/suspension-systems-lab/` | [spec](../../lesson-specifications/approved/algebra-2/exp_logFunctions.md) | [docs/SUSPENSION-SYSTEMS-LAB.md](../../docs/SUSPENSION-SYSTEMS-LAB.md) |
 | Enduro Race Intelligence Lab | mtb | lab | Probability, Conditional Probability, Combinations and Permutations, Statistical Analysis | `learning-lab/race-intelligence-lab/` | [spec](../../lesson-specifications/approved/algebra-2/probAndStats.md) | [docs/RACE-INTELLIGENCE-LAB.md](../../docs/RACE-INTELLIGENCE-LAB.md) |
 
+## Geometry
+
+| Activity | Sport | Type | Topics | Route | Spec | Write-up |
+|---|---|---|---|---|---|---|
+| Drawing Board | mtb | lab | Points, Lines, and Planes, Segments and Angles, Angle Relationships, Parallel and Perpendicular Lines | `learning-lab/drawing-board/` | [spec](../../lesson-specifications/approved/geometry/geometry-u1-foundations-of-geometry.md) | [docs/DRAWING-BOARD.md](../../docs/DRAWING-BOARD.md) |
+
 ## Trail Physics
 
 | Activity | Sport | Type | Topics | Route | Spec | Write-up |

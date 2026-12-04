@@ -1,0 +1,113 @@
+/* ============================================================
+   Drawing Board (Mathlete MTB, Geometry, Foundations of Geometry): a
+   frame-design studio. Dark Mathlete Lab ground with the MTB orange
+   accent; the side-view drawing is a light drafting sheet with a faint
+   grid. Loaded after the lesson kit, its mission-shell styles, the Dream
+   Line styles (workbench, badges, tutor panel) and Map the Line's
+   (tables). Everything is scoped under .board.
+   Tubes are solid dark lines; reference lines (ground, axle, reach,
+   stack, steering axis) are dashed; parallel lines carry the same arrow
+   mark and the right angle at V carries a square, always with words in
+   the caption, never colour alone.
+   ============================================================ */
+.board {
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #D2491B;
+  background: var(--bg);
+}
+.board .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.board .db-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.board .db-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.board .db-tile.is-on { border-color: var(--gold); }
+.board .db-tile p { margin: 0; overflow-wrap: anywhere; }
+.board .db-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.board .db-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
+.board .db-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.board .db-presets .ls-btn { min-height: 44px; }
+.board .db-presets .db-preset { border-color: var(--gold); }
+.board .db-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.board .db-note { margin: 4px 0; }
+.board .db-fig { margin: 10px 0; }
+.board .db-what { margin: 6px 0; }
+.board .db-sums { margin: 4px 0; font-family: var(--f-mono); }
+.board .db-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.board .db-pad { display: block; max-width: 760px; border-radius: 8px; cursor: pointer; }
+.board .db-pad:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.board .db-desc { margin-top: 8px; }
+.board .db-two { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.board .ls-seg { min-height: 44px; }
+.board .ls-range { min-height: 44px; }
+
+/* ---------- the drawing ---------- */
+.board .db-draw { display: block; width: 100%; height: auto; max-width: 760px; border-radius: 8px; }
+.board .db-paper { fill: var(--paper); }
+.board .db-grid { stroke: rgba(29, 92, 140, 0.09); stroke-width: 2; }
+.board .db-ground { stroke: #6B4F33; stroke-width: 6; stroke-dasharray: 26 12; }
+.board .db-ref { stroke: var(--blue); stroke-width: 4; stroke-dasharray: 18 12; }
+.board .db-stack { stroke-dasharray: 8 8; }
+.board .db-axis { stroke: var(--hi); stroke-width: 4; stroke-dasharray: 30 10 6 10; }
+.board .db-par { fill: none; stroke: var(--blue); stroke-width: 5; }
+.board .db-square { fill: none; stroke: var(--line); stroke-width: 4; }
+.board .db-wheel { fill: none; stroke: #7C8A91; stroke-width: 10; }
+.board .db-tube { stroke: var(--line); stroke-width: 13; stroke-linecap: round; }
+.board .db-tube--thin { stroke-width: 9; opacity: 0.55; }
+.board .db-head { stroke-width: 20; }
+.board .db-pt { fill: var(--paper); stroke: var(--line); stroke-width: 5; }
+.board .db-letter { fill: #101A20; font-family: var(--f-body); font-size: 44px; font-weight: 700; text-anchor: middle; }
+.board .db-lname { fill: var(--blue); font-family: var(--f-serif, Georgia, serif); font-style: italic; font-size: 46px; font-weight: 600; text-anchor: middle; }
+.board .db-angle-dot { fill: #FFF7D6; stroke: #A87A12; stroke-width: 3; }
+.board .db-angle-n { fill: #4A3500; font-family: var(--f-mono); font-size: 30px; font-weight: 600; text-anchor: middle; }
+.board .db-hi-line { stroke: var(--gold); stroke-width: 26; stroke-linecap: round; opacity: 0.75; }
+.board .db-hi-ring { fill: none; stroke: #C58A00; stroke-width: 8; }
+.board .db-hi-plane { fill: rgba(232, 188, 78, 0.22); stroke: #C58A00; stroke-width: 6; stroke-dasharray: 16 10; }
+.board .db-prot-body { fill: rgba(29, 92, 140, 0.12); stroke: var(--blue); stroke-width: 4; }
+.board .db-prot-tick { stroke: var(--blue); stroke-width: 3; }
+.board .db-prot-in { fill: #0E3A5C; font-family: var(--f-mono); font-size: 28px; font-weight: 600; text-anchor: middle; }
+.board .db-prot-out { fill: #7A8C99; font-family: var(--f-mono); font-size: 24px; text-anchor: middle; }
+.board .db-prot-ray { stroke: #C58A00; stroke-width: 6; }
+.board .db-prot-ray--zero { stroke: var(--blue); }
+.board .db-prot-centre { fill: var(--blue); }
+.board .db-ruler-bar { stroke: #7A4E00; stroke-width: 6; }
+.board .db-ruler-t { fill: #4A3500; font-family: var(--f-mono); font-size: 34px; font-weight: 600; text-anchor: middle; }
+
+/* ---------- the 3-D sketch ---------- */
+.board .db-3d { display: block; width: 100%; height: auto; max-width: 640px; background: var(--paper); border-radius: 8px; }
+.board .db-3d-ground { fill: rgba(107, 79, 51, 0.18); stroke: #6B4F33; stroke-width: 2; }
+.board .db-3d-frame { fill: rgba(29, 92, 140, 0.12); stroke: var(--blue); stroke-width: 2; }
+.board .db-3d-g { stroke: #6B4F33; stroke-width: 4; }
+.board .db-3d-wheel { fill: none; stroke: #7C8A91; stroke-width: 4; }
+.board .db-3d-tube { stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.board .db-3d-axle { stroke: var(--hi); stroke-width: 6; stroke-linecap: round; }
+.board .db-3d-axle--behind { stroke-dasharray: 8 6; opacity: 0.7; }
+.board .db-3d-pt { fill: var(--hi); }
+.board .db-3d-name { fill: #101A20; font-family: var(--f-serif, Georgia, serif); font-size: 26px; font-style: italic; font-weight: 600; }
+.board .db-3d-lab { fill: #101A20; font-family: var(--f-body); font-size: 15px; }
+
+/* ---------- opening art ---------- */
+.board .db-open-fig { margin: 0; }
+.board .db-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.board .db-open-notes { margin-top: 12px; }
+
+/* ---------- the chart sheet ---------- */
+.board .db-sheet section { margin: 14px 0; }
+.board .db-sheet, .board .db-sheet * { min-width: 0; }
+.board .db-sheet dd, .board .db-sheet li { overflow-wrap: anywhere; }
+.board .db-blank { font-family: var(--f-mono); letter-spacing: 0.1em; color: var(--soft); }
+.board .db-notes p { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .board .db-letter { font-size: 70px; }
+  .board .db-lname { font-size: 70px; }
+  .board .db-angle-n { font-size: 40px; }
+  .board .db-prot-in { font-size: 40px; }
+  .board .db-prot-out { font-size: 32px; }
+  .board .db-ruler-t { font-size: 48px; }
+}
+@media print {
+  .board .ls-top, .board .ms-crumbs, .board .ls-section-foot, .board .db-noprint, .board .ms-mission > .ls-section-head { display: none; }
+  .board, .board .ls-card { background: #fff; color: #000; }
+}

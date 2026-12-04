@@ -752,10 +752,13 @@ export function render() {
     pages[c.href + 'index.html'] = coursePage(c, model, mainView);
     for (const u of c.units) for (const t of u.topics) pages[t.href + 'index.html'] = topicPage(t, model, mainView);
   }
-  // Each other sport's view of the courses it offers (spec D3).
+  // Each other sport's view of the courses it offers (spec D3), and its home page's course cards.
   for (const s of sportsWithClasses()) {
     const v = sportView(s.id, model);
     pages[v.classes + 'index.html'] = sportLanding(model, v);
+    const sportHome = readFileSync(new URL('../' + s.home + 'index.html', import.meta.url), 'utf8');
+    if (!re.test(sportHome)) throw new Error(s.home + 'index.html is missing the <!-- BUILD:home-courses --> markers');
+    pages[s.home + 'index.html'] = sportHome.replace(re, (m, a, b) => a + courseCards(v.courses, 'h3', v) + b);
     for (const c of v.courses) {
       pages[v.courseHref(c) + 'index.html'] = coursePage(c, model, v);
       for (const u of c.units) for (const t of u.topics) pages[v.topicHref(t) + 'index.html'] = topicPage(t, model, v);

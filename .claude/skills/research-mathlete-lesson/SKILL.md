@@ -31,7 +31,7 @@ argument-hint: "[sport] <course> unit <n> (e.g. \"geometry unit 1\" or \"ski alg
 ## Resolve the sport, and the slug, first
 
 1. **Check the sport** in `content/sports.mjs`. It must be `available`, and, for a sport other than MTB, offer the course (`courses`).
-   - If the sport doesn't offer the course yet (Mathlete Ski offers only Algebra 1 for now), stop and tell the owner. Adding a course to a sport is a site decision (it creates that sport's course pages), so ask whether they want it added before researching. Don't write a brief.
+   - If the sport doesn't offer the course yet (Mathlete Ski offers the four math courses, Algebra 1, Algebra 2, Geometry and Precalculus, but not the physics pathway), stop and tell the owner. Adding a course to a sport is a site decision (it creates that sport's course pages), so ask whether they want it added before researching. Don't write a brief.
    - If the sport has no research folder yet, stop and say one is needed first (a `README.md` with its areas, and a `used-concepts.md`), as `ski-research/` has.
 2. **The slug** (`workflow.md`): `<course>-u<n>-<unit-slug>` for MTB; `<sport>-<course>-u<n>-<unit-slug>` for any other sport, e.g. `ski-algebra-1-u3-linear-relationships`. The brief lives at `curriculum/<sport>-research/<slug>.md`.
 

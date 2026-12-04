@@ -29,6 +29,8 @@ Use letters to stand for quantities that change, and write expressions that desc
 
 **MTB hook:** A ride’s total time is distance ÷ speed. Writing it as d ÷ s lets one expression describe every ride.
 
+**Ski hook:** A run’s time is its length ÷ the skier’s average speed. Writing it as L ÷ s lets one expression describe every run on the mountain.
+
 **Skills:**
 - `write-expressions`: Write an expression from a description in words
 - `identify-parts`: Identify variables, coefficients, constants and terms
@@ -46,6 +48,8 @@ Substitute values for variables and work out the result.
 
 **MTB hook:** Plug a rider’s average speed and a trail’s length into a time expression to predict a lap time.
 
+**Ski hook:** Plug a lift’s length and its cable speed into a ride-time expression to predict how long the ride up takes.
+
 **Skills:**
 - `substitute-values`: Substitute values into an expression
 - `evaluate-with-negatives`: Evaluate expressions with negatives, fractions and decimals
@@ -62,6 +66,8 @@ Substitute values for variables and work out the result.
 Apply the agreed order (grouping, exponents, multiplication and division, addition and subtraction) so every expression has one value.
 
 **MTB hook:** Total climbing = laps × (gain per lap) + warm-up climb. Doing the steps in the right order gives the right total.
+
+**Ski hook:** A day’s total vertical = runs × (vertical per run) + the hike to the ridge. Doing the steps in the right order gives the right total.
 
 **Skills:**
 - `apply-order`: Simplify numerical expressions using the order of operations
@@ -97,6 +103,8 @@ Undo a single operation to find the value of a variable.
 
 **MTB hook:** If 3 laps took 42 minutes, 3t = 42 gives the time for one lap.
 
+**Ski hook:** If 4 laps of the same run took 36 minutes, 4t = 36 gives the time for one lap.
+
 **Skills:**
 - `inverse-operations`: Solve equations using inverse operations
 - `check-solutions`: Check a solution by substitution
@@ -113,6 +121,8 @@ Undo a single operation to find the value of a variable.
 Combine like terms, distribute and undo operations in order to solve equations with several steps.
 
 **MTB hook:** A bike park day pass plus rentals: 45 + 12h = 105 tells you how many hours of rental fit the budget.
+
+**Ski hook:** A lift ticket plus rentals: a fixed fee plus a cost per hour, set equal to a budget, tells you how many rental hours fit.
 
 **Skills:**
 - `solve-multi-step`: Solve equations that need two or more steps
@@ -131,6 +141,8 @@ Collect variable terms on one side to solve equations where the variable appears
 
 **MTB hook:** When will a rider starting 2 km behind but riding faster catch up? Set both positions equal and solve.
 
+**Ski hook:** Two season-pass deals, one with a higher price and a lower cost per visit: setting them equal finds the number of visits where they cost the same.
+
 **Skills:**
 - `collect-variables`: Solve equations with variables on both sides
 - `special-cases`: Recognize equations with no solution or infinitely many solutions
@@ -148,6 +160,8 @@ Rearrange a formula to solve for a different variable.
 
 **MTB hook:** Rearrange d = rt to t = d / r to find how long a descent takes at a given speed.
 
+**Ski hook:** Rearranging distance = speed × time lets you solve for whichever one you need: how far, how fast or how long.
+
 **Skills:**
 - `solve-for-variable`: Solve a formula for a given variable
 - `rearrange-formulas`: Rearrange real-world formulas (d = rt, grade = rise / run)
@@ -164,6 +178,8 @@ Rearrange a formula to solve for a different variable.
 Solve and graph inequalities, remembering to flip the sign when multiplying or dividing by a negative.
 
 **MTB hook:** A trail must stay under a 10% grade: rise ÷ run ≤ 0.10 tells you the longest run a given rise needs.
+
+**Ski hook:** A budget for a ski weekend becomes an inequality: every combination of days and rentals that stays at or under the limit.
 
 **Skills:**
 - `solve-inequalities`: Solve one- and multi-step inequalities
@@ -185,6 +201,8 @@ Locate points using an x- and y-axis, and describe the four quadrants.
 
 **MTB hook:** A trail profile is a graph: horizontal distance on x, elevation on y.
 
+**Ski hook:** A resort’s trail map becomes a grid: lodges, lifts and patrol huts each get coordinates, some of them negative.
+
 **Skills:**
 - `read-axes`: Identify the axes, origin and quadrants
 - `name-points`: Read the coordinates of a point
@@ -203,6 +221,8 @@ Plot points from ordered pairs and tables, and read patterns in them.
 
 **MTB hook:** Plot elevation readings from a ride as (distance, elevation) points to see the shape of the climb.
 
+**Ski hook:** A survey table of lift towers (distance across, elevation) plots as points, and the tower tops line up.
+
 **Skills:**
 - `plot-points`: Plot ordered pairs on a coordinate plane
 - `table-to-graph`: Graph a table of values
@@ -220,6 +240,8 @@ Plot points from ordered pairs and tables, and read patterns in them.
 Slope measures how much one quantity changes for each unit of change in another: rise over run.
 
 **MTB hook:** Every trail has a gradient. When you’re riding downhill, you’re experiencing negative elevation change over horizontal distance. Understanding slope helps us describe just how steep a trail really is.
+
+**Ski hook:** How steep is a lift line? Rise over run turns a profile into a slope and a percent grade.
 
 **Skills:**
 - `slope-as-rate`: Understand slope as a rate of change
@@ -240,6 +262,8 @@ Classify slopes as positive, negative, zero or undefined, and connect each to th
 
 **MTB hook:** Climbing, descending, flat and a vertical drop are the four kinds of slope on a trail profile.
 
+**Ski hook:** The ride up climbs (positive), the run down drops (negative), the unload ramp is flat (zero) and a tower is vertical (undefined).
+
 **Skills:**
 - `classify-slope`: Classify a slope as positive, negative, zero or undefined
 - `direction`: Connect the sign of slope to the direction of a line
@@ -258,6 +282,8 @@ Recognize a constant rate of change in tables, graphs, equations and situations.
 
 **MTB hook:** A steady-grade fire road gains the same elevation every 100 ft: that constant rate is what makes it linear.
 
+**Ski hook:** A chair moving at a steady cable speed covers the same distance every second, so its distance–time table is linear.
+
 **Skills:**
 - `constant-rate`: Recognize a constant rate of change
 - `linear-from-table`: Decide whether a table is linear
@@ -275,6 +301,8 @@ Recognize a constant rate of change in tables, graphs, equations and situations.
 Relationships of the form y = kx: a constant ratio, and a line through the origin.
 
 **MTB hook:** Distance at a steady pace is proportional to time; gear ratio ties pedal turns to wheel turns.
+
+**Ski hook:** A lift that carries a set number of riders per hour moves riders in proportion to time: twice as long, twice as many.
 
 **Skills:**
 - `constant-of-proportionality`: Find the constant of proportionality
@@ -296,6 +324,8 @@ Write the equation of a line from a slope and a point, two points, a table, a gr
 
 **MTB hook:** A trail starts at 1,800 ft and climbs at 6%: y = 0.06x + 1,800.
 
+**Ski hook:** A lesson package with a fixed fee and a cost per lesson is a line: total = cost per lesson × lessons + fee.
+
 **Skills:**
 - `from-slope-and-point`: Write an equation from a slope and a point
 - `from-two-points`: Write an equation from two points
@@ -313,6 +343,8 @@ Write the equation of a line from a slope and a point, two points, a table, a gr
 y = mx + b: read the slope m and y-intercept b, and use them to graph.
 
 **MTB hook:** Elevation = grade × distance + starting elevation is slope-intercept form.
+
+**Ski hook:** In y = mx + b for a snowmaking total, b is the base already on the ground and m is how much is added each night.
 
 **Skills:**
 - `identify-m-and-b`: Identify slope and y-intercept from y = mx + b
@@ -332,6 +364,8 @@ y − y₁ = m(x − x₁): write a line from any point on it and its slope.
 
 **MTB hook:** You know your elevation at a trail sign and the grade from there: point-slope form describes the rest of the climb.
 
+**Ski hook:** Midway through a season you know today’s total and the daily rate, not the start: point-slope form writes the line from there.
+
 **Skills:**
 - `write-point-slope`: Write an equation in point-slope form
 - `convert-forms`: Convert between point-slope and slope-intercept form
@@ -348,6 +382,8 @@ y − y₁ = m(x − x₁): write a line from any point on it and its slope.
 Graph lines from slope and intercept, from intercepts, or from a table.
 
 **MTB hook:** Graph two trails’ elevation models on the same axes to see which climbs faster.
+
+**Ski hook:** Graph the cost of a season pass against the number of days skied, and read the break-even point off the graph.
 
 **Skills:**
 - `graph-slope-intercept`: Graph a line from its slope and y-intercept
@@ -367,6 +403,8 @@ Describe the inputs and outputs that make sense for a function.
 
 **MTB hook:** A trail model only makes sense from the trailhead to the summit: that interval is its domain.
 
+**Ski hook:** A lift only runs between its two terminals: the domain is its length, and the range is the elevations in between.
+
 **Skills:**
 - `find-domain-range`: Find domain and range from a graph, table or set of pairs
 - `reasonable-domain`: Choose a reasonable domain for a real-world model
@@ -383,6 +421,8 @@ Describe the inputs and outputs that make sense for a function.
 Use f(x) to name functions, evaluate them, and interpret statements like f(3) = 12.
 
 **MTB hook:** If E(d) is elevation after d ft of trail, E(500) is your elevation after 500 ft.
+
+**Ski hook:** E(t) is the chair’s elevation after t seconds: E(30) asks “how high after half a minute?”
 
 **Skills:**
 - `is-it-a-function`: Decide whether a relation is a function
@@ -403,6 +443,8 @@ Solve two linear equations at once by finding where their graphs meet.
 
 **MTB hook:** Two riders’ position-time lines cross where one catches the other.
 
+**Ski hook:** Two ticket plans graphed together cross at the number of ski days where they cost the same.
+
 **Skills:**
 - `solve-by-graphing`: Solve a system by graphing
 - `number-of-solutions`: Recognize systems with one, none or infinitely many solutions
@@ -418,6 +460,8 @@ Solve two linear equations at once by finding where their graphs meet.
 
 Solve a system by replacing one variable with an expression from the other equation.
 
+**Ski hook:** Two facts about the same rental shop (how many skis and snowboards, and what they earn) make a system you can solve by substitution.
+
 **Skills:**
 - `solve-by-substitution`: Solve a system by substitution
 - `choose-variable`: Choose which variable to substitute
@@ -432,6 +476,8 @@ Solve a system by replacing one variable with an expression from the other equat
 `alg1.elimination` · page `classes/algebra-1/elimination/`
 
 Add or subtract equations (after scaling if needed) to eliminate a variable.
+
+**Ski hook:** Two different orders of the same two kinds of lift ticket: subtracting one from the other eliminates a variable and reveals a price.
 
 **Skills:**
 - `solve-by-elimination`: Solve a system by elimination
@@ -450,6 +496,8 @@ Model situations with two unknowns and solve them.
 
 **MTB hook:** Compare two bike park passes (season vs per-day) to find when they cost the same.
 
+**Ski hook:** When does a groomer working one way meet another working the other way? Two distance equations set equal answer it.
+
 **Skills:**
 - `model-with-systems`: Write a system from a situation
 - `break-even`: Solve break-even and comparison problems
@@ -467,6 +515,8 @@ Model situations with two unknowns and solve them.
 
 Multiply, divide and raise powers; work with zero and negative exponents.
 
+**Ski hook:** Repeated doubling (a snowball rolling and doubling its size, say) is written with exponents, and the rules combine them.
+
 **Skills:**
 - `product-quotient-rules`: Use the product and quotient rules
 - `power-rules`: Use power of a power and power of a product
@@ -481,6 +531,8 @@ Multiply, divide and raise powers; work with zero and negative exponents.
 `alg1.scientific-notation` · page `classes/algebra-1/scientific-notation/`
 
 Write very large and very small numbers as a × 10ⁿ, and compute with them.
+
+**Ski hook:** The water in a season’s snowpack across a whole mountain range is a number so large it’s written in scientific notation.
 
 **Skills:**
 - `convert-notation`: Convert between standard and scientific notation
@@ -499,6 +551,8 @@ Model quantities that grow by the same percent each period: y = a(1 + r)ˣ.
 
 **MTB hook:** A trail network’s ridership growing 15% a year is exponential, not linear.
 
+**Ski hook:** A resort’s app downloads growing by the same percent each week grow exponentially, not linearly.
+
 **Skills:**
 - `identify-growth`: Identify exponential growth from tables, graphs and equations
 - `write-growth-model`: Write a growth model from a starting value and rate
@@ -515,6 +569,8 @@ Model quantities that grow by the same percent each period: y = a(1 + r)ˣ.
 Model quantities that shrink by the same percent each period: y = a(1 − r)ˣ.
 
 **MTB hook:** A bike’s resale value dropping 20% a year decays exponentially.
+
+**Ski hook:** A pair of skis loses the same percent of its value each season, so its value decays exponentially.
 
 **Skills:**
 - `identify-decay`: Identify exponential decay
@@ -533,6 +589,8 @@ Model quantities that shrink by the same percent each period: y = a(1 − r)ˣ.
 
 Name polynomials by degree and number of terms, and add or subtract them.
 
+**Ski hook:** The areas of a terrain park’s features, each written in terms of one design dimension, add up to a polynomial.
+
 **Skills:**
 - `classify-polynomials`: Classify polynomials by degree and number of terms
 - `add-polynomials`: Add polynomials
@@ -547,6 +605,8 @@ Name polynomials by degree and number of terms, and add or subtract them.
 `alg1.multiplying-polynomials` · page `classes/algebra-1/multiplying-polynomials/`
 
 Multiply monomials, binomials and polynomials, including special products.
+
+**Ski hook:** A rectangular groomed area whose length and width both depend on x has an area found by multiplying binomials.
 
 **Skills:**
 - `multiply-binomials`: Multiply binomials
@@ -563,6 +623,8 @@ Multiply monomials, binomials and polynomials, including special products.
 
 Factor out the greatest common factor and factor by grouping.
 
+**Ski hook:** Factoring an area expression recovers the dimensions of a rectangular snow-park pad.
+
 **Skills:**
 - `gcf`: Factor out the greatest common factor
 - `grouping`: Factor by grouping
@@ -577,6 +639,8 @@ Factor out the greatest common factor and factor by grouping.
 `alg1.factoring-quadratics` · page `classes/algebra-1/factoring-quadratics/`
 
 Factor trinomials like x² + bx + c and ax² + bx + c, and special patterns.
+
+**Ski hook:** A quadratic area that factors into two binomials tells you a rectangle’s length and width.
 
 **Skills:**
 - `factor-x2-bx-c`: Factor x² + bx + c
@@ -597,6 +661,8 @@ Graph y = ax² + bx + c and describe its parabola: opening direction, width, int
 
 **MTB hook:** A pump-track roller’s side profile can be modelled by a downward parabola: 12 ft long, 18 inches tall.
 
+**Ski hook:** A skier’s flight off a jump, in a simplified model, traces a parabola.
+
 **Skills:**
 - `graph-parabola`: Graph a quadratic function
 - `effect-of-a`: Describe how a changes the parabola
@@ -616,6 +682,8 @@ Find the vertex and axis of symmetry of a parabola, and interpret the vertex as 
 
 **MTB hook:** A roller’s vertex is its crest: 6 ft along and 18 inches tall, on the axis of symmetry.
 
+**Ski hook:** The vertex of a jump’s parabola is the highest point of the flight in the model.
+
 **Skills:**
 - `find-vertex`: Find the vertex using x = −b / 2a
 - `axis-of-symmetry`: Find and use the axis of symmetry
@@ -632,6 +700,8 @@ Find the vertex and axis of symmetry of a parabola, and interpret the vertex as 
 Solve quadratic equations by factoring and the zero-product property.
 
 **MTB hook:** Factor a roller’s height equation to find where it meets the trail and where to set the markers.
+
+**Ski hook:** Setting a parabola’s height to zero and factoring finds where the modeled flight takes off and lands.
 
 **Skills:**
 - `zero-product`: Solve quadratics using the zero-product property
@@ -650,6 +720,8 @@ Solve any quadratic with x = (−b ± √(b² − 4ac)) / 2a, and use the discri
 
 **MTB hook:** Find where a roller is exactly 1 ft high, or use the discriminant to show it never gets that high.
 
+**Ski hook:** When a jump’s equation doesn’t factor neatly, the quadratic formula still finds where the modeled flight lands.
+
 **Skills:**
 - `use-formula`: Solve quadratics with the quadratic formula
 - `discriminant`: Use the discriminant to count real solutions
@@ -666,6 +738,8 @@ Solve any quadratic with x = (−b ± √(b² − 4ac)) / 2a, and use the discri
 Use quadratic models for projectile motion, area and optimization.
 
 **MTB hook:** Optimize a pump-track construction zone with 60 ft of fencing, and model dirt thrown from a tire with r(t) = −16t² + 8t + 1.
+
+**Ski hook:** Maximizing the area of a fenced race-finish corral with a fixed length of fence is a quadratic problem.
 
 **Skills:**
 - `projectile-motion`: Solve projectile-motion problems
@@ -686,6 +760,8 @@ Display and summarize data with dot plots, histograms and box plots, using cente
 
 **MTB hook:** Compare your lap times across a season: what’s typical, and how consistent are you?
 
+**Ski hook:** A team’s run times, shown as a dot plot, a histogram or a box plot, tell different parts of the same story.
+
 **Skills:**
 - `choose-display`: Choose and make an appropriate data display
 - `center-and-spread`: Find mean, median, range and interquartile range
@@ -703,6 +779,8 @@ Plot paired data to look for relationships between two variables.
 
 **MTB hook:** Plot trail grade against average speed for a set of rides.
 
+**Ski hook:** Plot snowfall against the number of skiers on a weekend and look for a pattern.
+
 **Skills:**
 - `make-scatter`: Make a scatter plot from paired data
 - `describe-association`: Describe the direction and form of an association
@@ -717,6 +795,8 @@ Plot paired data to look for relationships between two variables.
 `alg1.correlation` · page `classes/algebra-1/correlation/`
 
 Describe how strongly two variables move together, and why correlation is not causation.
+
+**Ski hook:** Colder days and fewer skiers may move together, but a correlation alone doesn’t prove one causes the other.
 
 **Skills:**
 - `strength-direction`: Describe correlation as positive, negative or none, strong or weak
@@ -734,6 +814,8 @@ Describe how strongly two variables move together, and why correlation is not ca
 Fit a line to data, interpret its slope and intercept, and use it to predict.
 
 **MTB hook:** Fit a line to grade-vs-speed data to predict your speed on a new climb.
+
+**Ski hook:** A line of best fit through practice-run times shows a racer’s trend over a season.
 
 **Skills:**
 - `fit-line`: Draw or calculate a line of best fit
