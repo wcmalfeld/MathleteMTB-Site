@@ -25,6 +25,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Bike product development and depreciation | Project Evolve (Algebra 1, exponents) |
 | Frame protection film and graphics | Wrap Lab (Algebra 1, polynomials) |
 | Frame geometry: the side-view drawing and the geometry chart | Drawing Board (Geometry, foundations of geometry: a fictional frame-design studio) |
+| Trail bridges: a side truss's triangles, layout and scale model | Panel Point (Geometry, triangles: a fictional volunteer trail crew's creek crossing) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

@@ -559,6 +559,9 @@ const liftQuestionSkills = Object.fromEntries(Object.entries(liftKinds()).map(([
 // Drawing Board (Geometry Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/drawing-board/logic/questions.js).
 import { questionKinds as boardKinds, skillOf as boardSkill } from '../../learning-lab/drawing-board/logic/questions.js';
 const boardQuestionSkills = Object.fromEntries(Object.entries(boardKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(boardSkill))]]));
+// Panel Point (Geometry Unit 3): tracked ideas are the unit's skill ids themselves (learning-lab/panel-point/logic/questions.js).
+import { questionKinds as panelKinds, skillOf as panelSkill } from '../../learning-lab/panel-point/logic/questions.js';
+const panelQuestionSkills = Object.fromEntries(Object.entries(panelKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(panelSkill))]]));
 
 export const ACTIVITIES = [
   {
@@ -1111,6 +1114,38 @@ export const ACTIVITIES = [
       'geo.parallel-and-perpendicular-lines': { route: 'parallel', label: 'Lesson 4: Parallel Lines, One Steering Axis' }
     },
     tracking: { gameId: 'drawing-board', questions: boardQuestionSkills }
+  },
+  {
+    id: 'panel-point',
+    title: 'Panel Point',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/panel-point/',
+    image: null,
+    home: 'geo.triangle-classification',
+    summary: 'Lay out a trail bridge: as the layout lead for a fictional volunteer trail crew, classify a side truss’s triangles and check the cut list with the triangle inequality, find every angle, prove the panels congruent, build a 1:16 scale model and find where the railing crosses the diagonal, size the diagonals with the Pythagorean theorem, and compare truss layouts with 45-45-90 and 30-60-90 triangles. Ends with a printable bridge layout sheet.',
+    objectives: [
+      'Classify triangles by sides and by angles, and use the triangle inequality',
+      'Use the triangle angle sum, exterior angles and isosceles base angles',
+      'Choose SSS, SAS, ASA, AAS or HL, prove triangles congruent and use corresponding parts',
+      'Show triangles similar, use scale factors and proportions, and measure indirectly',
+      'Use the Pythagorean theorem and its converse, across a deck and in 3-D',
+      'Use 45-45-90 and 30-60-90 triangles to compare layouts'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (6 lessons)',
+    parts: ['6 lessons', 'Triangle builder', 'Angle reader', 'Panel matcher', 'Scale bench', 'Squaring tape and deck box', 'Layout switcher', 'Truss Layout Certification (12)', 'Fernback Creek bridge layout sheet'],
+    skills: [...new Set(Object.values(panelQuestionSkills).flat())],
+    stages: {
+      'geo.triangle-classification': { route: 'classify', label: 'Lesson 1: The Cut List' },
+      'geo.triangle-angle-relationships': { route: 'angles', label: 'Lesson 2: Reading the Angles' },
+      'geo.triangle-congruence': { route: 'congruence', label: 'Lesson 3: Matching Panels' },
+      'geo.similar-triangles': { route: 'similar', label: 'Lesson 4: The Scale Model' },
+      'geo.pythagorean-theorem': { route: 'pythagoras', label: 'Lesson 5: Sizing the Diagonals' },
+      'geo.special-right-triangles': { route: 'special', label: 'Lesson 6: Special Panels' }
+    },
+    tracking: { gameId: 'panel-point', questions: panelQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

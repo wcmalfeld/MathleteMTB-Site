@@ -142,3 +142,10 @@ The standards and open-textbook sections each lab cites in its reference list (a
 
 - [OpenStax Elementary Algebra 2e: Understand Slope of a Line](https://openstax.org/books/elementary-algebra-2e/pages/4-4-understand-slope-of-a-line)
 - [Common Core State Standards: Grade 6 Number System, Grade 7 Ratios, Grade 8 Expressions and Functions, High School Functions](https://www.thecorestandards.org/Math/Content/8/EE/)
+
+## Panel Point
+
+- [Common Core: High School Geometry, Congruence (HSG-CO)](https://www.thecorestandards.org/Math/Content/HSG/CO/)
+- [Common Core: High School Geometry, Similarity, Right Triangles and Trigonometry (HSG-SRT)](https://www.thecorestandards.org/Math/Content/HSG/SRT/)
+- [Common Core: Grade 8 Geometry (8.G)](https://www.thecorestandards.org/Math/Content/8/G/)
+- [Common Core: Grade 7 Geometry (7.G)](https://www.thecorestandards.org/Math/Content/7/G/)

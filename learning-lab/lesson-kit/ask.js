@@ -15,6 +15,8 @@
 //         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
 //   q.setTraps (multi): [{ ids: [...], code, message }] an exact set of ticks that names a mistake
 //   option.said (choice, multi): words a screen reader hears in place of the option's symbols
+//   q.speak: text => words, applied to the prompt, options (without said), hints, feedback and solution;
+//            the symbols stay on screen and a screen reader hears the words (e.g. triangles.js speakNotation)
 //   q.inline: choices laid out in a row (tokens of an expression, lines of working)
 //   o.revealAnytime: the solution can be shown before two tries (a tutor's choice)
 
@@ -30,7 +32,10 @@ import { checkSci, parseSci, sciText, plainText } from './scinot.js';
 import { checkPoints, pointsGrid, pointsText } from './points.js';
 
 // An option's text; op.said (optional) is what a screen reader hears instead, for notation such as ↔RF.
-const optText = op => (op.said ? el('span', null, el('span', { 'aria-hidden': 'true' }, op.text), el('span', { class: 'ls-sr' }, op.said)) : el('span', null, op.text));
+const voiced = (text, said) => el('span', null, el('span', { 'aria-hidden': 'true' }, text), el('span', { class: 'ls-sr' }, said));
+// Text as shown, with a spoken version when speak(text) gives different words.
+const spoken = (text, speak) => { const s = speak && typeof text === 'string' ? speak(text) : null; return s && s !== text ? voiced(text, s) : text; };
+const optText = (op, speak) => (op.said ? voiced(op.text, op.said) : el('span', null, spoken(op.text, speak)));
 const digitsFor = tol => (tol >= 1 ? 0 : tol >= 0.1 ? 1 : 2);
 
 export function ask(q, o) {
@@ -41,7 +46,7 @@ export function ask(q, o) {
   const hintsEl = el('ol', { class: 'ls-hints', 'aria-label': 'Hints' });
   const sol = el('div', { class: 'ls-solution', hidden: true });
   const promptId = uid('qp');
-  wrap.appendChild(el('p', { class: 'ls-prompt', id: promptId }, q.prompt));
+  wrap.appendChild(el('p', { class: 'ls-prompt', id: promptId }, spoken(q.prompt, q.speak)));
   // q.figure: an element (or a function returning one) shown under the prompt: a table, graph or map.
   if (q.figure) { const f = typeof q.figure === 'function' ? q.figure() : q.figure; if (f) wrap.appendChild(f); }
 
@@ -50,14 +55,14 @@ export function ask(q, o) {
   if (q.type === 'choice') {
     const name = uid('c');
     const fs = el('fieldset', { class: 'ls-choices' + (q.inline ? ' ls-choices--inline' : ''), 'aria-labelledby': promptId }, el('legend', { class: 'ls-sr' }, 'Choose one'),
-      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'radio', id: oid, name, value: op.id }), optText(op)); }));
+      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'radio', id: oid, name, value: op.id }), optText(op, q.speak)); }));
     area.appendChild(fs);
     read = () => { const c = fs.querySelector('input:checked'); return c ? c.value : null; };
     lock = () => fs.querySelectorAll('input').forEach(i => { i.disabled = true; });
     answerText = v => (q.options.find(x => x.id === v) || {}).text || '';
   } else if (q.type === 'multi') {
     const fs = el('fieldset', { class: 'ls-choices' + (q.inline ? ' ls-choices--inline' : ''), 'aria-labelledby': promptId }, el('legend', { class: 'ls-sr' }, 'Tick every answer that applies'),
-      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'checkbox', id: oid, value: op.id }), optText(op)); }));
+      q.options.map(op => { const oid = uid('o'); return el('label', { for: oid, class: 'ls-choice' }, el('input', { type: 'checkbox', id: oid, value: op.id }), optText(op, q.speak)); }));
     area.append(el('p', { class: 'ls-small' }, 'Tick every answer that applies.'), fs);
     read = () => [...fs.querySelectorAll('input:checked')].map(i => i.value);
     lock = () => fs.querySelectorAll('input').forEach(i => { i.disabled = true; });
@@ -126,11 +131,11 @@ export function ask(q, o) {
   showBtn.hidden = true;
   wrap.append(el('div', { class: 'ls-actions' }, checkBtn, hintBtn, showBtn), hintsEl, fb, sol);
 
-  const say = (tone, ...ps) => { clear(fb); fb.className = 'ls-fb ls-fb--' + tone; ps.filter(Boolean).forEach(p => fb.appendChild(typeof p === 'string' ? el('p', null, p) : p)); };
+  const say = (tone, ...ps) => { clear(fb); fb.className = 'ls-fb ls-fb--' + tone; ps.filter(Boolean).forEach(p => fb.appendChild(typeof p === 'string' ? el('p', null, spoken(p, q.speak)) : p)); };
   function drawHints() {
     clear(hintsEl);
     const r = rec(), n = r.hints, hs = q.hints || [];
-    hs.slice(0, n).forEach((h, i) => hintsEl.appendChild(el('li', null, el('b', null, `Hint ${i + 1}: `), h)));
+    hs.slice(0, n).forEach((h, i) => hintsEl.appendChild(el('li', null, el('b', null, `Hint ${i + 1}: `), spoken(h, q.speak))));
     hintBtn.textContent = n >= hs.length ? 'No more hints' : n ? `Next hint (${hs.length - n} left)` : 'Get a hint';
     hintBtn.disabled = n >= hs.length;
     showBtn.hidden = r.correct || r.revealed || !(o.revealAnytime || r.attempts >= 2 || (hs.length && n >= hs.length));
@@ -150,7 +155,7 @@ export function ask(q, o) {
     lock();
     if (workBox) workBox.readOnly = true;
     checkBtn.hidden = hintBtn.hidden = showBtn.hidden = true;
-    if (q.solution) { clear(sol); sol.append(el('p', { class: 'ls-solution-h' }, right ? 'Why it works' : 'Solution'), el('p', null, q.solution)); sol.hidden = false; }
+    if (q.solution) { clear(sol); sol.append(el('p', { class: 'ls-solution-h' }, right ? 'Why it works' : 'Solution'), el('p', null, spoken(q.solution, q.speak))); sol.hidden = false; }
     const r = rec();
     if (!silent && o.onDone) o.onDone({ correct: right, revealed: !!revealed, attempts: r.attempts, hints: r.hints });
   }

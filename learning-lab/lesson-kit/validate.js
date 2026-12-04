@@ -5,12 +5,18 @@
 
 const close = (a, b, tol) => Math.abs(a - b) <= tol;
 
-// 3, -3, −3, 9.19, .5, 1,000, 3/4. Returns { ok, value } or { ok: false, empty|unreadable }.
+// 3, -3, −3, 9.19, .5, 1,000, 3/4, and square roots: 8√2, √80, 12/√2 (also sqrt(80)). Returns { ok, value } or { ok: false, empty|unreadable }.
 export function parseNumber(raw) {
   const s = String(raw == null ? '' : raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/,/g, '.')
-    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times)$/i, '');
+    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times|ft|feet|foot|in|inches)$/i, '');
   if (!s) return { ok: false, empty: true };
   const num = t => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+  const root = s.replace(/sqrt/gi, '√').match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)(\/)?\*?√\(?(\d+\.?\d*)\)?$/);
+  if (root) {
+    const r = Math.sqrt(num(root[3])), c = root[1] === '' || root[1] === '+' ? 1 : root[1] === '-' ? -1 : num(root[1]);
+    const v = root[2] ? (root[1] === '' ? NaN : c / r) : c * r;
+    return isFinite(v) ? { ok: true, value: v } : { ok: false, unreadable: true };
+  }
   const m = s.match(/^([+-]?)\(?([+-]?[\d.]+)\/([\d.]+)\)?$/);
   let v;
   if (m) { const n = num(m[2]), d = num(m[3]); if (!isFinite(n) || !isFinite(d) || d === 0) return { ok: false, unreadable: true }; v = (m[1] === '-' ? -1 : 1) * n / d; }

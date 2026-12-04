@@ -75,3 +75,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [U.S. Bureau of Labor Statistics: Industrial Designers (F8)](https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm)
 - [U.S. Bureau of Labor Statistics: Mechanical Engineers](https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm)
 - [O*NET OnLine: Bicycle Repairers, 49-3091.00 (F9)](https://www.onetonline.org/link/summary/49-3091.00)
+
+## Panel Point
+
+- [U.S. Forest Service: Trail Bridge Catalog (F1)](https://www.fs.usda.gov/eng/bridges/)
+- [U.S. Forest Service: Trail Bridge Catalog, Deck Truss (F2)](https://www.fs.usda.gov/eng/bridges/types/deck_truss.htm)
+- [U.S. Forest Service: Trail Bridge Catalog, Side Truss (F3)](https://www.fs.usda.gov/eng/bridges/types/side_truss.htm)
+- [U.S. Forest Service: A Guide to Fiber-Reinforced Polymer Trail Bridges, 2006 (F4, F5)](https://www.fs.usda.gov/eng/pubs/htmlpubs/htm06232824/page04.htm)
+- [U.S. Forest Service: Locating Your Trail Bridge for Longevity, 2010, Appendix B (F6)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm10232808/page12.htm)
+- [U.S. Bureau of Labor Statistics: Civil Engineers (F7)](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)

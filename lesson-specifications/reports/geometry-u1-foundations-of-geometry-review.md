@@ -121,3 +121,5 @@ The owner approved the review's recommendations in chat: "For drawing board, I'l
 ## Gate C (2026-12-03)
 
 The owner signed off in chat: "I sign off". In the same message they named the studio: "Let's call it 'frame studio' instead". `STUDIO` in `logic/model.js` is now "Frame Studio". The lab test, the check-site check, `docs/DRAWING-BOARD.md` and the approved spec are updated to match.
+
+**Kit additions (2026-12-03):** the owner signed off `lesson-kit/angles.js` and the `said` option on `ask.js` in chat: "I sign off angles.js and said".

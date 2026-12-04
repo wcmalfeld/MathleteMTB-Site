@@ -5,13 +5,13 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 5 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 11 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Foundations of Geometry | 4 | Drawing Board | — |
 | 2 | Reasoning and Proof | 4 | — | — |
-| 3 | Triangles | 6 | — | — |
+| 3 | Triangles | 6 | Panel Point | — |
 | 4 | Quadrilaterals and Polygons | 5 | — | — |
 | 5 | Transformations | 5 | — | — |
 | 6 | Similarity and Scale | 4 | — | — |
@@ -168,7 +168,8 @@ Classify triangles by sides and by angles.
 - `by-angles`: Classify triangles by angles
 - `triangle-inequality`: Use the triangle inequality
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) (home topic) → Lesson 1: The Cut List (`#classify`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Angle Relationships
@@ -186,7 +187,8 @@ Angle sum and exterior angle theorems.
 - `exterior-angle`: Use the exterior angle theorem
 - `isosceles-angles`: Use base angles of isosceles triangles
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) → Lesson 2: Reading the Angles (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Congruence
@@ -200,7 +202,8 @@ Prove triangles congruent with SSS, SAS, ASA, AAS and HL.
 - `prove-congruent`: Prove triangles congruent
 - `use-congruence`: Use congruent triangles to find measures
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) → Lesson 3: Matching Panels (`#congruence`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Triangles
@@ -218,7 +221,8 @@ Prove triangles similar (AA, SAS~, SSS~) and use proportions.
 - `proportions`: Use proportional sides to find lengths
 - `indirect-measurement`: Solve indirect-measurement problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) → Lesson 4: The Scale Model (`#similar`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pythagorean Theorem
@@ -236,7 +240,8 @@ a² + b² = c² for right triangles, and its converse.
 - `converse`: Use the converse to test for right triangles
 - `pythagorean-applications`: Solve distance and length problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) → Lesson 5: Sizing the Diagonals (`#pythagoras`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Special Right Triangles
@@ -252,7 +257,8 @@ a² + b² = c² for right triangles, and its converse.
 - `thirty-sixty`: Use 30-60-90 ratios
 - `special-applications`: Solve problems with special right triangles
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Panel Point (`learning-lab/panel-point/`) → Lesson 6: Special Panels (`#special`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Quadrilaterals and Polygons

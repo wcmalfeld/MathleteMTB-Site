@@ -4,7 +4,7 @@
 // cancelling remembers the excluded inputs, so a hole is never lost.
 // Radicals are simplified exactly (√14656 = 8√229). Pure; no DOM.
 
-import { Frac, show, squareFree } from '../../lesson-kit/frac.js';
+import { Frac, show } from '../../lesson-kit/frac.js';
 import { poly, fromHigh, fromRoots, add as padd, sub as psub, mul as pmul, scale, evalAt as pevalAt, value as pvalue, longDivide, isZero, degree, leading, high, text as ptext, rationalCandidates, synthetic, equal as pequal, trim } from '../../lesson-kit/poly.js';
 export { Frac, show, poly, fromHigh, fromRoots, ptext, high, degree };
 const F = x => Frac.of(x);
@@ -105,18 +105,8 @@ const brDen = t => (topSum(t) ? `(${t})` : /^\([^()]*\)$|^[^ ()]+$/.test(t) ? t 
 export function factoredRat(a, v = 'v') { const n = factored(a.n, v); return isOne(a.d) ? n : `${br(n)}/${brDen(factored(a.d, v))}`; }
 
 // ---------- radicals ----------
-// √x for a nonnegative fraction, exactly: { coef, rad } meaning coef·√rad, rad square-free.
-export function sqrtExact(x) {
-  const X = F(x);
-  if (X.n < 0) throw new RangeError('even roots need a nonnegative radicand (in the reals)');
-  const { s, n } = squareFree(X.n * X.d);                  // √(n/d) = √(n·d)/d
-  return { coef: new Frac(s, X.d), rad: n, value: Math.sqrt(Number(X)) };
-}
-export function surdText(S) {
-  if (S.rad === 1) return show(S.coef);
-  const c = S.coef.eq(1) ? '' : S.coef.d === 1 ? String(S.coef.n) : show(S.coef);
-  return `${c}√${S.rad}`;
-}
+// √x exactly (coef·√rad) and its text live in the kit now (lesson-kit/triangles.js); re-exported here.
+export { sqrtExact, surdText } from '../../lesson-kit/triangles.js';
 // Real nth root, exact when the result is rational; odd roots of negatives are fine.
 export function nthRoot(x, n) {
   const X = F(x);
