@@ -133,3 +133,5 @@ node e2e/dlp-focus.mjs (browser, keyboard) → after a wrong op: the same op · 
 Topic links now read, for example, `dream-line-project/?from=classes%2Falgebra-1%2Forder-of-operations%2F#materials`.
 
 F2: the owner asked for a spec addendum. It was drafted, then approved by the owner on 2026-12-04 with option (a) and Part 4 (Gate B). It is now at `lesson-specifications/approved/algebra-1/dream-line-project-addendum-1.md`. The answer-key script reports 238 passed, 0 failed.
+
+**F2 closed:** addendum 1 was built, reviewed, fixed, and signed off by the owner (Gate C) on 2026-12-05. See `dream-line-project-addendum-1-review.md`.

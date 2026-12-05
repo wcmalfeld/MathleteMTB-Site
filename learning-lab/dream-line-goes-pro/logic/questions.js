@@ -35,6 +35,8 @@ function arrange(qs) {
   }
   return qs;
 }
+// Anticipated wrong answers for a practice item: [expression, code, message], computed with the expression engine.
+const trapsOf = list => (list || []).map(([e, code, message]) => ({ value: V(e), code, message }));
 const pick = (list, n) => list[((n % list.length) + list.length) % list.length];
 // A solver question: choose each move; graded by components/labs.js.
 const solver = (eq, o = {}) => ({ type: 'solver', eq, keepCase: !!o.keepCase, visual: o.visual || 'steps', level: o.level || 'intermediate', ideas: o.ideas, unit: o.unit || '',
@@ -142,12 +144,12 @@ const M1 = {
 function V(e) { return Number(value(e)); }
 // Practice: new one-step stories.
 export const ONE_PRACTICE = [
-  { story: 'After 9 more spokes arrive, there are 41 in the bin.', eq: 'x + 9 = 41', unit: 'spokes', letter: 'x', name: 'the spokes there were before' },
-  { story: 'Five equal setup sessions take 75 minutes in total.', eq: '5t = 75', unit: 'min', letter: 't', name: 'the length of each session' },
-  { story: 'Twelve bolts are used, leaving 30 in the tray.', eq: 'x − 12 = 30', unit: 'bolts', letter: 'x', name: 'the bolts in the tray to begin with' },
-  { story: 'An order is shared equally by 4 riders, and each gets 7 tubes.', eq: 'x/4 = 7', unit: 'tubes', letter: 'x', name: 'the tubes in the order' },
-  { story: 'Eight identical brake pads cost $36 in total.', eq: '8p = 36', unit: '$ each', letter: 'p', name: 'the price of one pad' },
-  { story: 'A tire loses 6 psi overnight and reads 22 psi in the morning.', eq: 'x − 6 = 22', unit: 'psi', letter: 'x', name: 'the pressure the night before' }
+  { story: 'After 9 more spokes arrive, there are 41 in the bin.', eq: 'x + 9 = 41', unit: 'spokes', letter: 'x', name: 'the spokes there were before', traps: [['41 + 9', 'wrong-inverse', 'Nine were added, so undo it by subtracting 9.']] },
+  { story: 'Five equal setup sessions take 75 minutes in total.', eq: '5t = 75', unit: 'min', letter: 't', name: 'the length of each session', traps: [['75 × 5', 'wrong-inverse', 't is multiplied by 5: divide, don’t multiply.'], ['75 − 5', 'wrong-inverse', '5t means 5 × t: divide by 5.']] },
+  { story: 'Twelve bolts are used, leaving 30 in the tray.', eq: 'x − 12 = 30', unit: 'bolts', letter: 'x', name: 'the bolts in the tray to begin with', traps: [['30 − 12', 'wrong-inverse', 'Twelve were used (taken away), so undo it by adding 12.']] },
+  { story: 'An order is shared equally by 4 riders, and each gets 7 tubes.', eq: 'x/4 = 7', unit: 'tubes', letter: 'x', name: 'the tubes in the order', traps: [['7/4', 'wrong-inverse', 'x is divided by 4, so multiply by 4 to undo it.']] },
+  { story: 'Eight identical brake pads cost $36 in total.', eq: '8p = 36', unit: '$ each', letter: 'p', name: 'the price of one pad', traps: [['36 × 8', 'wrong-inverse', 'p is multiplied by 8: divide, don’t multiply.'], ['36 − 8', 'wrong-inverse', '8p means 8 × p: divide by 8.']] },
+  { story: 'A tire loses 6 psi overnight and reads 22 psi in the morning.', eq: 'x − 6 = 22', unit: 'psi', letter: 'x', name: 'the pressure the night before', traps: [['22 − 6', 'wrong-inverse', 'It lost 6 psi, so the night before it was 6 more: add 6.']] }
 ].map(p => ({ ...p, answer: ans(p.eq) }));
 export const ONE_PRACTICE_IDS = ['gx-eq', 'gx-val'];
 export function onePractice(n) {
@@ -155,7 +157,7 @@ export function onePractice(n) {
   return tidy({
     brief: `Setup sheet ${n + 1}: “${X.story}”`,
     'gx-eq': { type: 'equation', ideas: ['write-one'], level: 'intermediate', label: 'Equation', answer: X.eq, prompt: `Write an equation, using ${X.letter} for ${X.name}.`, hints: ['What’s unknown?', 'What happened to it: added, taken away, multiplied or shared?', 'Set that equal to the number you know.'], solution: pretty(X.eq) + '.' },
-    'gx-val': { type: 'number', ideas: ['inverse', 'write-one'], level: 'intermediate', label: X.letter, unit: X.unit, answer: X.answer, prompt: 'Solve it.', hints: ['Undo the operation.', 'Use its inverse on both sides.', lines(X.eq).split('  →  ')[0] + '…'], solution: lines(X.eq) + '.' }
+    'gx-val': { type: 'number', ideas: ['inverse', 'write-one'], level: 'intermediate', label: X.letter, unit: X.unit, answer: X.answer, prompt: 'Solve it.', traps: trapsOf(X.traps), hints: ['Undo the operation.', 'Use its inverse on both sides.', lines(X.eq).split('  →  ')[0] + '…'], solution: lines(X.eq) + '.' }
   });
 }
 
@@ -186,12 +188,12 @@ const M2 = {
     traps: [{ value: V('(30 − 3)/6'), code: 'distribute-partial', message: 'The 4 multiplies the 3 as well: 4x + 12.' }], hints: ['Distribute: 4x + 12 + 2x.', 'Combine: 6x + 12 = 30.', 'Subtract 12, divide by 6.'], solution: lines('4(x + 3) + 2x = 30') + '.' }
 };
 export const MULTI_PRACTICE = [
-  { story: 'A $20 entry fee plus $8 per uplift run r comes to $68.', eq: '20 + 8r = 68', letter: 'r', unit: 'runs' },
-  { story: 'Two crews each build x + 5 berms, plus 3 rollers: 21 features in all.', eq: '2(x + 5) + 3 = 21', letter: 'x', unit: 'berms' },
-  { story: 'Five packs, each with x stakes plus 2 spares, hold 45 stakes.', eq: '5(x + 2) = 45', letter: 'x', unit: 'stakes' },
+  { story: 'A $20 entry fee plus $8 per uplift run r comes to $68.', eq: '20 + 8r = 68', letter: 'r', unit: 'runs', traps: [['(68 + 20)/8', 'wrong-inverse', 'The $20 fee is added, so subtract it from both sides.'], ['68/8', 'divide-before-constant', 'Take away the $20 fee before dividing by 8.']] },
+  { story: 'Two crews each build x + 5 berms, plus 3 rollers: 21 features in all.', eq: '2(x + 5) + 3 = 21', letter: 'x', unit: 'berms', traps: [['(21 − 3 − 5)/2', 'distribute-partial', 'The 2 multiplies the 5 as well: 2x + 10 + 3.']] },
+  { story: 'Five packs, each with x stakes plus 2 spares, hold 45 stakes.', eq: '5(x + 2) = 45', letter: 'x', unit: 'stakes', traps: [['(45 − 2)/5', 'distribute-partial', 'The 5 multiplies the 2 spares too: 5x + 10 = 45.']] },
   { story: '$15 parking plus $6.50 per hour h of bike rental comes to $41.', eq: '15 + 6.5h = 41', letter: 'h', unit: 'hours' },
-  { story: 'Three zones get x + 4 flags each and the start area gets x flags: 32 flags.', eq: '3(x + 4) + x = 32', letter: 'x', unit: 'flags' },
-  { story: 'A $90 budget covers an $18 tool rental plus $9 per tube t.', eq: '18 + 9t = 90', letter: 't', unit: 'tubes' }
+  { story: 'Three zones get x + 4 flags each and the start area gets x flags: 32 flags.', eq: '3(x + 4) + x = 32', letter: 'x', unit: 'flags', traps: [['(32 − 4)/4', 'distribute-partial', 'The 3 multiplies the 4 as well: 3x + 12 + x.']] },
+  { story: 'A $90 budget covers an $18 tool rental plus $9 per tube t.', eq: '18 + 9t = 90', letter: 't', unit: 'tubes', traps: [['(90 + 18)/9', 'wrong-inverse', 'The $18 rental is added, so subtract it.'], ['90/9', 'divide-before-constant', 'Take away the $18 rental before dividing by 9.']] }
 ].map(p => ({ ...p, answer: ans(p.eq) }));
 export const MULTI_PRACTICE_IDS = ['cx-eq', 'cx-val'];
 export function multiPractice(n) {
@@ -199,7 +201,7 @@ export function multiPractice(n) {
   return tidy({
     brief: `Crew job ${n + 1}: “${X.story}”`,
     'cx-eq': { type: 'equation', ideas: ['write-multi'], level: 'advanced', label: 'Equation', answer: X.eq, prompt: `Write the equation, using ${X.letter}.`, hints: ['Which part repeats, and which is fixed?', 'A repeated group goes in brackets times the count.', 'Set the total equal to the known amount.'], solution: pretty(X.eq) + '.' },
-    'cx-val': { type: 'number', ideas: ['multi-step'], level: 'advanced', label: X.letter, unit: X.unit, answer: X.answer, prompt: 'Solve it.', hints: ['Distribute and combine like terms first.', 'Undo + and −.', 'Then undo × and ÷.'], solution: lines(X.eq) + '.' }
+    'cx-val': { type: 'number', ideas: ['multi-step'], level: 'advanced', label: X.letter, unit: X.unit, answer: X.answer, prompt: 'Solve it.', traps: trapsOf(X.traps), hints: ['Distribute and combine like terms first.', 'Undo + and −.', 'Then undo × and ÷.'], solution: lines(X.eq) + '.' }
   });
 }
 
@@ -302,12 +304,12 @@ const M4 = {
   'st-l-form': FORM('100R/G', ['r', 'g'], 'L', [{ expr: 'G/(100R)', code: 'rearrange-flip', message: 'Multiply by L, then divide by G: L = 100R/G.' }, { expr: 'GR/100', code: 'rearrange-wrong-op', message: 'That’s the form for R, with letters swapped. For L: L = 100R/G.' }], { level: 'advanced', prompt: 'From the studio: solve G = 100R/L for L.', solution: 'Multiply both sides by L: GL = 100R. Divide by G: L = 100R/G.' })
 };
 export const FORMULA_PRACTICE = [
-  { story: 'A 3.6 km climb ridden at 9 km/h. How long does it take?', target: 't', form: 'd/r', vars: ['d', 'r'], calc: '3.6/9', unit: 'h' },
-  { story: 'A 4% grade over a 450 ft horizontal run. What is the rise?', target: 'R', form: 'GL/100', vars: ['g', 'l'], calc: '4(450)/100', unit: 'ft' },
-  { story: 'A 55 mm stroke with 16.5 mm of measured compression. What is the sag percentage?', target: 'P', form: '100S/T', vars: ['s', 't'], calc: '100(16.5)/55', unit: '%' },
-  { story: '12 km ridden in 0.75 hours. What is the average speed?', target: 'r', form: 'd/t', vars: ['d', 't'], calc: '12/0.75', unit: 'km/h' },
-  { story: 'A 12 ft rise at a 5% grade. What is the horizontal run?', target: 'L', form: '100R/G', vars: ['r', 'g'], calc: '100(12)/5', unit: 'ft' },
-  { story: 'A classroom target of 25% sag on a 60 mm stroke. How much compression?', target: 'S', form: 'PT/100', vars: ['p', 't'], calc: '25(60)/100', unit: 'mm' }
+  { story: 'A 3.6 km climb ridden at 9 km/h. How long does it take?', target: 't', form: 'd/r', vars: ['d', 'r'], calc: '3.6/9', unit: 'h', traps: [['9/3.6', 'rearrange-flip', 't = d/r: distance ÷ speed.'], ['3.6 × 9', 'rearrange-wrong-op', 'r multiplies t in d = rt, so divide by r.']] },
+  { story: 'A 4% grade over a 450 ft horizontal run. What is the rise?', target: 'R', form: 'GL/100', vars: ['g', 'l'], calc: '4(450)/100', unit: 'ft', traps: [['4 × 450', 'rearrange-wrong-op', 'R = GL/100: divide by 100 as well.'], ['100(450)/4', 'rearrange-flip', 'That’s upside down: R = GL/100.']] },
+  { story: 'A 55 mm stroke with 16.5 mm of measured compression. What is the sag percentage?', target: 'P', form: '100S/T', vars: ['s', 't'], calc: '100(16.5)/55', unit: '%', traps: [['16.5/55', 'units', 'The 100 in P = 100S/T turns it into a percentage.']] },
+  { story: '12 km ridden in 0.75 hours. What is the average speed?', target: 'r', form: 'd/t', vars: ['d', 't'], calc: '12/0.75', unit: 'km/h', traps: [['0.75/12', 'rearrange-flip', 'r = d/t: distance ÷ time.'], ['12 × 0.75', 'rearrange-wrong-op', 't multiplies r in d = rt, so divide by t.']] },
+  { story: 'A 12 ft rise at a 5% grade. What is the horizontal run?', target: 'L', form: '100R/G', vars: ['r', 'g'], calc: '100(12)/5', unit: 'ft', traps: [['5(12)/100', 'rearrange-wrong-op', 'L = 100R/G: 100 × 12 ÷ 5.']] },
+  { story: 'A classroom target of 25% sag on a 60 mm stroke. How much compression?', target: 'S', form: 'PT/100', vars: ['p', 't'], calc: '25(60)/100', unit: 'mm', traps: [['25 × 60', 'rearrange-wrong-op', 'S = PT/100: divide by 100 as well.']] }
 ].map(p => ({ ...p, answer: V(p.calc) }));
 export const FORMULA_PRACTICE_IDS = ['fx-form', 'fx-val'];
 export function formulaPractice(n) {
@@ -315,7 +317,7 @@ export function formulaPractice(n) {
   return tidy({
     brief: `Engineering job ${n + 1}: ${X.story}`,
     'fx-form': FORM(X.form, X.vars, X.target, [], { level: 'advanced', prompt: `Choose the formula, then rearrange it for ${X.target}: ${X.target} = …`, solution: `${X.target} = ${X.form}.` }),
-    'fx-val': { type: 'number', ideas: ['use-formula'], level: 'advanced', label: X.target, unit: X.unit, answer: X.answer, prompt: 'Substitute and calculate. Give the unit too (it’s shown).', hints: ['Use your rearranged formula.', 'Substitute the known values.', X.calc.replace(/-/g, '−') + '.'], solution: `${X.target} = ${X.calc} = ${S(X.answer)} ${X.unit}.` }
+    'fx-val': { type: 'number', ideas: ['use-formula'], level: 'advanced', label: X.target, unit: X.unit, answer: X.answer, prompt: 'Substitute and calculate. Give the unit too (it’s shown).', traps: trapsOf(X.traps), hints: ['Use your rearranged formula.', 'Substitute the known values.', X.calc.replace(/-/g, '−') + '.'], solution: `${X.target} = ${X.calc} = ${S(X.answer)} ${X.unit}.` }
   });
 }
 
@@ -400,7 +402,7 @@ export const FINAL_SETS = [
     build: { story: 'Four crews each lay x + 3 meters of boardwalk, 32 meters in all.', eq: '4(x + 3) = 32' }, multi: '5(x − 2) + x = 32',
     both: '8 + 7x = 2x + 33', type: '7 + 3x = 3x + 11',
     form: { base: 'G = 100R/L', target: 'R', answer: 'GL/100', vars: ['g', 'l'] }, use: { story: 'A 5% grade over a 240 ft horizontal run. Find the rise.', calc: '5(240)/100', target: 'R', unit: 'ft' },
-    ineq: { text: '60 − 4x > 20', flip: true }, graph: { set: orSet(-1, false, 4, true), text: 'x < −1 or x ≥ 4' } },
+    ineq: { text: '3x − 8 < 13', flip: false }, graph: { set: orSet(-1, false, 4, true), text: 'x < −1 or x ≥ 4' } },
   { a: { eq: '−6x = 42', story: 'A negative coefficient warm-up.' }, check: { eq: '2(x + 3) = 20', v: 7 },
     build: { story: 'Two packages of x + 6 markers plus 5 loose markers make 29.', eq: '2(x + 6) + 5 = 29' }, multi: '3(2x + 1) − x = 28',
     both: '4x − 9 = x + 12', type: '5x + 10 = 5(x + 2)',
@@ -410,10 +412,10 @@ export const FINAL_SETS = [
     build: { story: 'A bike rental costs $12 per hour h plus a $30 deposit: $102 in all.', eq: '12h + 30 = 102' }, multi: '6x + 2(x − 4) = 40',
     both: '50 + 2n = 20 + 5n', type: '4x + 1 = 4x − 1',
     form: { base: 'A = bh/2', target: 'h', answer: '2A/b', vars: ['a', 'b'], about: 'the area of a ramp’s triangular side panel' }, use: { story: 'A side panel has area 18 m² and base 6 m. Find its height.', calc: '2(18)/6', target: 'h', unit: 'm' },
-    ineq: { text: '15 − 3x ≤ 0', flip: true }, graph: { set: orSet(0, true, 5, false), text: 'x ≤ 0 or x > 5' } }
+    ineq: { text: '2x + 9 ≥ 1', flip: false }, graph: { set: orSet(0, true, 5, false), text: 'x ≤ 0 or x > 5' } }
 ];
 export const FINAL_IDS = ['fa-solve', 'fa-check', 'fb-build', 'fb-solve', 'fc-solve', 'fc-type', 'fd-form', 'fd-use', 'fe-solve', 'fe-graph'];
-export const PASS_MARK = 8;   // of 10, right without the solution shown
+export const PASS_MARK = 8;   // of 10, right on the first attempt (hints allowed): LAB.final.firstTry
 export function finalQuestions(roundNo) {
   const F = pick(FINAL_SETS, roundNo - 1), chkOk = solve(F.check.eq).value.eq(F.check.v), lhs = F.check.eq.split('=')[0].trim();
   const lhsVal = Number(value(lhs.replace(/x/g, '(' + F.check.v + ')')));
@@ -422,7 +424,7 @@ export function finalQuestions(roundNo) {
     set: F,
     'fa-solve': { type: 'number', working: true, ideas: ['inverse'], level: 'beginner', label: 'x', answer: ans(F.a.eq), prompt: `${F.a.story} Solve ${pretty(F.a.eq)}.`, hints: ['What’s being done to x?', 'Undo it with the inverse on both sides.', lines(F.a.eq).split('  →  ')[0] + '…'], solution: lines(F.a.eq) + '.' },
     'fa-check': { type: 'choice', keepOrder: true, ideas: ['check'], level: 'beginner', prompt: `Is x = ${F.check.v} a solution of ${pretty(F.check.eq)}? Substitute to check.`,
-      options: [opt('y', `Yes: the left side is ${lhsVal}, which equals ${rhs}`, chkOk, 'not-original', `The left side is ${lhsVal}, not ${rhs}.`), opt('n', `No: the left side is ${lhsVal}, not ${rhs}`, !chkOk, 'not-original', `The left side is ${lhsVal}: that does equal ${rhs}.`)],
+      options: [opt('y', `Yes: x = ${F.check.v} is a solution`, chkOk, 'not-original', `Substitute it: the left side comes to ${lhsVal}, not ${rhs}.`), opt('n', `No: x = ${F.check.v} isn’t a solution`, !chkOk, 'not-original', `Substitute it: the left side comes to ${lhsVal}, which does equal ${rhs}.`)],
       hints: ['Replace x with the value.', 'Work out the left side.', 'Compare with the right.'], solution: `${lhs.replace(/x/g, '(' + F.check.v + ')')} = ${lhsVal}${chkOk ? ' = ' : ' ≠ '}${rhs}.` },
     'fb-build': { type: 'equation', ideas: ['write-multi'], level: 'intermediate', label: 'Equation', answer: F.build.eq, prompt: `${F.build.story} Write the equation.`, hints: ['What’s fixed and what repeats?', 'Repeated groups: count × (group).', 'Set it equal to the total.'], solution: pretty(F.build.eq) + '.' },
     'fb-solve': { type: 'number', working: true, ideas: ['multi-step', 'distribute'], level: 'intermediate', label: 'x', answer: ans(F.multi), prompt: `Solve ${pretty(F.multi)}.`, hints: ['Distribute.', 'Combine like terms.', 'Undo + or −, then × or ÷.'], solution: lines(F.multi) + '.' },
@@ -431,7 +433,7 @@ export function finalQuestions(roundNo) {
       hints: ['Distribute and collect the variable terms.', 'Does the variable vanish?', 'Is what’s left always true, or never?'], solution: lines(F.type) + ': ' + setText(solve(F.type)) + '.' },
     'fd-form': FORM(F.form.answer, F.form.vars, F.form.target, [], { level: 'advanced', prompt: `${F.form.about ? 'A new formula, for ' + F.form.about + ': ' : ''}rearrange ${F.form.base} to solve for ${F.form.target}.`.replace(/^r/, 'R'), solution: `${F.form.target} = ${F.form.answer.replace(/-/g, '−')}.` }),
     'fd-use': { type: 'number', working: true, ideas: ['use-formula'], level: 'intermediate', label: F.use.target, unit: F.use.unit, answer: V(F.use.calc), prompt: F.use.story, hints: ['Choose the form with your unknown alone.', 'Substitute the known values.', F.use.calc + '.'], solution: `${F.use.target} = ${F.use.calc} = ${S(V(F.use.calc))} ${F.use.unit}.` },
-    'fe-solve': { type: 'inequality', flip: F.ineq.flip, ideas: ['inequality', 'flip'], level: 'advanced', label: 'Solution', answer: setText(solution(F.ineq.text).set), prompt: `Solve ${pretty(F.ineq.text)}.`, hints: ['Undo + and − first.', 'Divide by the coefficient.', 'Negative coefficient: reverse the sign.'], solution: lines(F.ineq.text) + '.' },
+    'fe-solve': { type: 'inequality', flip: F.ineq.flip, ideas: F.ineq.flip ? ['inequality', 'flip'] : ['inequality'], level: 'advanced', label: 'Solution', answer: setText(solution(F.ineq.text).set), prompt: `Solve ${pretty(F.ineq.text)}.`, hints: ['Undo + and − first.', 'Divide by the coefficient.', 'Is the coefficient negative? Only then does dividing reverse the sign.'], solution: lines(F.ineq.text) + '.' },
     'fe-graph': numberline(F.graph.set, [-6, 10], { ideas: ['graph-inequality', 'compound'], level: 'advanced', prompt: `Graph ${F.graph.text}.`, hints: ['Interval (and) or two rays (or)?', 'Which endpoints are included?', '≤ and ≥: closed. < and >: open.'], solution: `The graph of ${F.graph.text}.` })
   });
 }

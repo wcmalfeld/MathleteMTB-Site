@@ -34,7 +34,7 @@ The park map, the workbench, prediction-first steps, written answers, the tutor 
 | 3: The Design Showdown | A crossover prediction, then the live **comparison graph** (feature slider, both totals, the intersection) and the solver. Parallel proposals cover no solution, and the same plan written two ways covers infinitely many. Five comparison scenarios include a solution of 7.5, which doesn't fit a whole number of features. There is practice too. |
 | 4: The Formula Garage | d = rt, with a trail-section tool. Trail grade: choose the unknown first, then use the profile, which shows horizontal run against the length along the trail. Suspension sag, with the shock diagram. The **Formula Rearrangement Studio**: pick a formula, a letter and each operation, with a numeric check. An engineering assessment practice set closes the stage. |
 | 5: Park Operations | The budget inequality and its meter. **Sign reversal**: a prediction, a number-line demo of why −2 > −5, and the solver, where "keep the sign" is a trap. The **Number Line Studio**: build rays, intervals and OR regions, choosing open or closed ends. Compound inequalities, AND vs OR, and the trail-grade limit. The **approval dashboard** has five plans (B and E pass) and a custom plan that can be approved for the park. There is practice too. |
-| Final Park Engineer Certification | 10 new questions, two per topic. They cover numeric answers with **working boxes**, a substitution check, building an equation, classifying no / one / infinitely many solutions, rearranging a formula (including new formulas), using it with units, an inequality that needs the sign reversed, and a number-line graph. Students pass with **8 of 10**, and there are four rounds. |
+| Final Park Engineer Certification | 10 new questions, two per topic. They cover numeric answers with **working boxes**, a substitution check, building an equation, classifying no / one / infinitely many solutions, rearranging a formula (including new formulas), using it with units, an inequality (two rounds need the sign reversed, two don’t), and a number-line graph. Students pass with **8 of 10 right on the first attempt** (hints allowed; retries don’t count), and there are four rounds. |
 | Open your Dream Line | The engineered park: its stats, build plan, seven engineering results (ticked as they're earned), the approved plan, badges, and a project name and summary. |
 | Report | Accuracy and attempts for each of the five topics; answers done independently vs with help; review items; misconceptions; and the **Revisit a stage**, **Retry certification** and **View my engineered park** buttons. |
 
@@ -55,7 +55,7 @@ The badges are Bike Mechanic, Build Engineer, Design Analyst, MTB Engineer and P
 - `solve`, which returns one value, no solution, every value, a ray or an interval
 - `sameSet`, `contains` and `setText`
 - **the solver:** `start`, `moves` and `apply`. It works in order: distribute, combine, collect the variable, undo the constant, then undo the coefficient, reversing the sign for a negative. Each step also offers tempting wrong moves, each with a misconception code: one side only, the wrong inverse, dividing first, partial distribution, combining unlike terms, and not flipping.
-- `checkEquation`, which requires the equation to be written from the story, in any letter and either way round
+- `checkEquation`, which requires the equation to be written from the story, in any letter and either way round (an inequality written the other way round counts with its sign mirrored, and a reversed sign is matched against the traps)
 - `checkInequality`, which requires a solved form and gives no-flip, direction and open-closed feedback
 - `relationAt`, for testing rearranged formulas
 
@@ -86,7 +86,7 @@ learning-lab/dream-line-goes-pro/
 ```
 
 ```
-node scripts/test-dream-line-goes-pro.mjs   # PRD tables, solver moves, misconceptions, formula equivalence, continuity, every question, curriculum (64)
+node scripts/test-dream-line-goes-pro.mjs   # PRD tables, solver moves, misconceptions, formula equivalence, continuity, every question, curriculum (68)
 node scripts/check-site.mjs                 # disclaimers, read-only Unit 1, no eval, stage links on all five topic pages
 ```
 
@@ -103,3 +103,16 @@ The real-Chrome run-through passed **46/46**. It covered:
 - phone width on every page
 
 Because of the kit and shared-component changes, the Unit 1 run-through (57/57) and the smoke test of all other mission labs and lessons (10/10) were re-run, and both pass.
+
+## Review fixes (2026-12-05)
+
+The retro review (`lesson-specifications/reports/dream-line-goes-pro-review.md`) found nine issues. The owner approved all of them:
+- **G1:** the final counts first-attempt answers only (`LAB.final.firstTry`), and the hook now says so.
+- **G2:** the final's substitution check no longer states the left side in its options.
+- **G4:** the equation solver and the number line keep keyboard focus when they redraw.
+- **G5 (kit):** `checkEquation` accepts an inequality written the other way round, and checks the traps before explaining a wrong sign.
+- **G6:** final rounds 2 and 4 now have a positive coefficient (`3x − 8 < 13`, `2x + 9 ≥ 1`), and the third hint no longer tells students to reverse the sign.
+- **G7:** toggles are at least 44 px.
+- **G8:** the practice number questions have computed traps.
+- **G9:** the spec now carries a dated note on the `= 38` row.
+- **G3:** objectives and knowledge checks come in a spec addendum (`lesson-specifications/drafts/dream-line-goes-pro-addendum-1.md`).

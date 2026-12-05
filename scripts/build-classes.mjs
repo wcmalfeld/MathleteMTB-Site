@@ -98,7 +98,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${SITE + path}">
-<meta property="og:image" content="${SITE}${image || 'assets/trailbuilder.jpg'}">
+<meta property="og:image" content="${SITE}${image || 'assets/og-mathlete-mtb.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

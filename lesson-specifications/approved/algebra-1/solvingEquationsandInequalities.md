@@ -529,6 +529,10 @@ Build a challenge bank with new scenarios.
 | Three packages each containing x + 2 items, plus four extra items, total 28. | `3(x + 2) + 4 = 28` | 6 |
 | Four feature zones each use x + 3 units, plus 2x for the central area, total 38. | `4(x + 3) + 2x = 38` | 3 |
 
+> **Correction (2026-12-05, approved by the owner as review finding G9):** `4(x + 3) + 2x = 38` gives x = 13/3, not 3. The lab uses a total of **30** (`4(x + 3) + 2x = 30`, x = 3), as `docs/DREAM-LINE-GOES-PRO.md` records. The row is left as written so the original spec stays readable.
+
+> **Correction (2026-12-05, approved by the owner as review finding G9):** `4(x + 3) + 2x = 38` gives x = 13/3, not 3. The lab uses a total of **30** (`4(x + 3) + 2x = 30`, x = 3), as `docs/DREAM-LINE-GOES-PRO.md` records. The row is left as written so the original spec stays readable.
+
 Require students to create the equation from a description in at least some challenges, rather than always supplying it.
 
 ### Stage completion

@@ -146,3 +146,6 @@
 @media (prefers-reduced-motion: reduce) {
   .dgp .gp-bal-beam { transition: none; }
 }
+
+/* Toggles (number line, studio, workbench) are full-size touch targets (review G7). */
+.dgp .ls-seg { min-width: 44px; min-height: 44px; }

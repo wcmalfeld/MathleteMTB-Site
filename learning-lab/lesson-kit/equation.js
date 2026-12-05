@@ -225,17 +225,23 @@ export function solution(text, opts) {
 const renameTo = (raw, from, to) => String(raw).replace(new RegExp(from, 'gi'), to);
 // spec = { answer: '3t = 42', also?: [forms], traps?: [{ eq, code, message }] }.
 // Right: the same solution AND written the way the story builds it (same shape, either way round).
+// An inequality written the other way round counts with its sign mirrored (105 ≥ 45 + 12h is 45 + 12h ≤ 105),
+// and a sign the situation doesn't use is matched against the traps before it's explained.
 export function checkEquation(spec, raw) {
   const text = String(raw == null ? '' : raw).trim();
   if (!text) return { correct: false, code: 'empty', message: 'Type an equation first.' };
   let R; try { R = parseRelation(text); } catch (e) { return { correct: false, code: 'unreadable', message: e.message }; }
   const A = parseRelation(spec.answer), av = varsOf(A)[0], sv = varsOf(R);
-  if (R.rels.join() !== A.rels.join()) return { correct: false, code: 'unreadable', message: A.rels[0] === '=' ? 'This one is an equation: use an = sign.' : 'Use the inequality sign from the situation.' };
   if (sv.length !== 1) return { correct: false, code: 'unreadable', message: sv.length ? 'Use just one letter for the unknown.' : 'Use a letter for the unknown quantity.' };
   if (sv[0] !== av) { R = parseRelation(renameTo(text, sv[0], av)); }
+  if (R.rels.join() !== A.rels.join() && R.parts.length === 2 && A.parts.length === 2 && R.rels[0] !== '=' && FLIP[R.rels[0]] === A.rels[0]) R = { parts: [R.parts[1], R.parts[0]], rels: [A.rels[0]] };
   let mine, theirs; try { mine = solve(R, av); theirs = solve(A, av); } catch (e) { return { correct: false, code: 'unreadable', message: e.message }; }
+  if (R.rels.join() !== A.rels.join()) {
+    for (const t of spec.traps || []) { const T = parseRelation(t.eq); if (T.rels.join() === R.rels.join() && ((sameShape(R.parts[0], T.parts[0]) && sameShape(R.parts[1], T.parts[1])) || sameSet(mine, solve(T, av)))) return { correct: false, code: t.code || 'wrong', message: t.message || null }; }
+    return { correct: false, code: 'unreadable', message: A.rels[0] === '=' ? 'This one is an equation: use an = sign.' : 'Use the inequality sign from the situation.' };
+  }
   const shapeOk = [spec.answer, ...(spec.also || [])].some(f => { const F = parseRelation(f); return (sameShape(R.parts[0], F.parts[0]) && sameShape(R.parts[1], F.parts[1])) || (sameShape(R.parts[0], F.parts[1]) && sameShape(R.parts[1], F.parts[0])); });
-  if (sameSet(mine, theirs)) return shapeOk ? { correct: true, code: 'correct' } : { correct: false, code: 'unreadable', message: 'That has the right solution, but write the equation the story describes, using its numbers, before you solve it.' };
+  if (sameSet(mine, theirs)) return shapeOk ? { correct: true, code: 'correct' } : { correct: false, code: 'unreadable', message: `That has the right solution, but write the ${A.rels[0] === '=' ? 'equation' : 'inequality'} the story describes, using its numbers, before you solve it.` };
   for (const t of spec.traps || []) { const T = parseRelation(t.eq); if ((sameShape(R.parts[0], T.parts[0]) && sameShape(R.parts[1], T.parts[1])) || sameSet(mine, solve(T, av))) return { correct: false, code: t.code || 'wrong', message: t.message || null }; }
   return { correct: false, code: 'wrong', message: null };
 }

@@ -23,6 +23,18 @@ import { balanceSvg, shockSvg } from './visuals.js';
 const hash = s => [...String(s)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const rotate = (list, k) => list.slice(k % list.length).concat(list.slice(0, k % list.length));
 const F = x => Frac.of(x), num = x => Number(F(x));
+// Redrawing replaces buttons; put keyboard focus back where it was (the same control if it still
+// exists, else one of the same kind, else the fallback), so keyboard users don't land at the page top.
+function keepFocus(root, redraw, fallback) {
+  const had = root && root.contains(document.activeElement) ? document.activeElement : null;
+  const text = had && had.textContent, kind = had && had.dataset.k;
+  redraw();
+  if (!had || had.isConnected) return;
+  const all = [...root.querySelectorAll('button, input')];
+  const next = all.find(b => b.textContent === text && b.dataset.k === kind) || (kind && all.find(b => b.dataset.k === kind)) || (fallback && fallback());
+  if (next) next.focus();
+}
+const tagged = (b, k) => { if (b) b.dataset.k = k; return b; };
 
 // ------------------------------------------------------------ the equation balance / multi-step solver
 export function equationSolver(ctx, id, Q, o = {}) {
@@ -32,9 +44,10 @@ export function equationSolver(ctx, id, Q, o = {}) {
   const eqBox = el('div', { class: 'gp-eq-now', 'aria-live': 'polite' }), appliedBox = el('p', { class: 'gp-applied' });
   const visBox = el('div', { class: 'gp-balance-box' }), choices = el('div', { class: 'gp-moves', role: 'group', 'aria-label': 'Choose the next move' });
   const logList = el('ol', { class: 'gp-steps', 'aria-label': 'Steps so far' }), hintsEl = el('ol', { class: 'ls-hints' }), actions = el('div', { class: 'ls-actions' });
-  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite' });
+  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite', tabindex: '-1' });
   const say = (tone, ...ps) => { fb.className = 'ls-fb ls-fb--' + tone; put(fb, ps.filter(Boolean).map(p => el('p', null, p))); };
   const rec = () => P.question(id, key) || { attempts: 0, hints: 0, correct: false, revealed: false };
+  let root = null;
   const isIneq = () => st.rels.some(r => r !== '=');
   const checkLine = () => {
     const s = solve(parseRelation(Q.eq, opts), st.v);
@@ -66,23 +79,25 @@ export function equationSolver(ctx, id, Q, o = {}) {
   }
   function reveal() { P.reveal(id, key); ctx.refresh(); st = fresh(); log = []; let g = 0; for (;;) { const m = moves(st).next; if (!m || g++ > 20) break; st = apply(st, m); log.push({ label: m.label, applied: st.applied, result: stateText(st) }); } finish(true); }
   function drawVis() { if (Q.visual === 'balance' && st.parts.length === 2) put(visBox, balanceSvg(st.texts[0], st.texts[1], tilt, st.rels[0])); else put(visBox); }
-  function draw() {
+  function draw() { keepFocus(root, drawNow, () => choices.querySelector('.gp-move') || fb); }
+  function drawNow() {
     put(eqBox, el('span', null, stateText(st)));
     appliedBox.textContent = st.applied ? st.applied : '';
     drawVis();
     const done = finished(st).done, M = moves(st), T = tutorOf(P), hs = T.hints ? Q.hints : [], r = rec();
-    put(choices, done || !M.next ? null : rotate([[M.next, true], ...M.wrong.map(w => [w, false])], hash(id) + log.length).map(([m, ok]) => el('button', { type: 'button', class: 'gp-move', onclick: () => choose(m, ok) }, m.label)));
+    put(choices, done || !M.next ? null : rotate([[M.next, true], ...M.wrong.map(w => [w, false])], hash(id) + log.length).map(([m, ok]) => el('button', { type: 'button', class: 'gp-move', 'data-k': 'move', onclick: () => choose(m, ok) }, m.label)));
     put(logList, log.map(l => el('li', null, el('span', { class: 'gp-step-op' }, l.label), l.applied ? el('span', { class: 'gp-step-applied' }, l.applied) : null, el('span', { class: 'gp-step-res' }, l.result))));
     put(hintsEl, hs.slice(0, r.hints).map((h, i) => el('li', null, el('b', null, `Hint ${i + 1}: `), h)));
     put(actions,
-      !done && hs.length && r.hints < hs.length && !practice ? button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet') : null,
-      !done && !practice && !r.correct && !r.revealed && (T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length)) ? button('Show the solution', reveal, 'ls-btn--quiet') : null,
-      done || log.length ? button(done ? 'Replay (practice, not recorded)' : 'Start over', () => { st = fresh(); log = []; misses = 0; practice = practice || P.done(id, key); tilt = 0; say('info', practice ? 'Practice run: not recorded.' : 'Back to the original equation.'); draw(); }, 'ls-btn--quiet') : null);
+      !done && hs.length && r.hints < hs.length && !practice ? tagged(button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet'), 'hint') : null,
+      !done && !practice && !r.correct && !r.revealed && (T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length)) ? tagged(button('Show the solution', reveal, 'ls-btn--quiet'), 'reveal') : null,
+      done || log.length ? tagged(button(done ? 'Replay (practice, not recorded)' : 'Start over', () => { st = fresh(); log = []; misses = 0; practice = practice || P.done(id, key); tilt = 0; say('info', practice ? 'Practice run: not recorded.' : 'Back to the original equation.'); draw(); }, 'ls-btn--quiet'), 'restart') : null);
   }
   if (practice) { let g = 0; for (;;) { const m = moves(st).next; if (!m || g++ > 20) break; st = apply(st, m); log.push({ label: m.label, applied: st.applied, result: stateText(st) }); } say(rec().correct ? 'right' : 'info', rec().correct ? `You’ve solved this one: ${stateText(st)}.` : 'You looked at the solution for this one.'); }
   draw();
-  return el('div', { class: 'ls-card ms-ask gp-solver', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || (Q.visual === 'balance' ? 'Equation balance' : 'Solver') + ' · ' + Q.level),
+  root = el('div', { class: 'ls-card ms-ask gp-solver', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || (Q.visual === 'balance' ? 'Equation balance' : 'Solver') + ' · ' + Q.level),
     el('p', { class: 'ls-prompt' }, Q.prompt), eqBox, appliedBox, visBox, choices, logList, actions, hintsEl, fb);
+  return root;
 }
 
 // ------------------------------------------------------------ the Number Line Studio (graded)
@@ -118,9 +133,10 @@ export function numberLine(ctx, id, Q, o = {}) {
   const mid = Math.round((lo + hi) / 2);
   let g = P.getData(dk, { shape: 'ray', a: mid, b: Math.min(hi, mid + 3), aIn: true, bIn: true, dir: 'right' }), misses = 0;
   const fig = el('div', { class: 'ms-figure' }), ctl = el('div', { class: 'gp-nl-ctl' }), read = el('p', { class: 'ms-live-eq', 'aria-live': 'polite' });
-  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite' }), hintsEl = el('ol', { class: 'ls-hints' }), actions = el('div', { class: 'ls-actions' });
+  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite', tabindex: '-1' }), hintsEl = el('ol', { class: 'ls-hints' }), actions = el('div', { class: 'ls-actions' });
   const rec = () => P.question(id, key) || { attempts: 0, hints: 0, correct: false, revealed: false };
   const locked = () => P.done(id, key);
+  let root = null;
   const say = (tone, ...ps) => { fb.className = 'ls-fb ls-fb--' + tone; put(fb, ps.filter(Boolean).map(p => el('p', null, p))); };
   function controls() {
     if (locked()) return put(ctl);
@@ -128,7 +144,7 @@ export function numberLine(ctx, id, Q, o = {}) {
       const sl = slider({ label, min: lo, max: hi, step: 1, value: g[k], onInput: x => { g[k] = x; drawFig(); }, format: x => (x < 0 ? '−' + -x : String(x)) });
       return el('div', null, sl.node, segs(label + ': endpoint', [{ label: '● closed (included)', value: true }, { label: '○ open (not included)', value: false }], g[k + 'In'], x => { g[k + 'In'] = x; drawFig(); }));
     };
-    put(ctl, segs('Graph shape', [{ label: 'One ray', value: 'ray' }, { label: 'Interval (and)', value: 'interval' }, { label: 'Two rays (or)', value: 'or' }], g.shape, x => { g.shape = x; controls(); drawFig(); }),
+    put(ctl, segs('Graph shape', [{ label: 'One ray', value: 'ray' }, { label: 'Interval (and)', value: 'interval' }, { label: 'Two rays (or)', value: 'or' }], g.shape, x => { g.shape = x; keepFocus(root, controls); drawFig(); }),
       g.shape === 'ray' ? [end('a', 'Endpoint'), segs('Direction', [{ label: '← smaller values', value: 'left' }, { label: 'larger values →', value: 'right' }], g.dir, x => { g.dir = x; drawFig(); })]
         : [end('a', g.shape === 'or' ? 'Left ray ends at' : 'Lower endpoint'), end('b', g.shape === 'or' ? 'Right ray starts at' : 'Upper endpoint')]);
   }
@@ -149,18 +165,20 @@ export function numberLine(ctx, id, Q, o = {}) {
     say('wrong', msg, 'Adjust the graph and check again.'); draw();
   }
   function reveal() { P.reveal(id, key); ctx.refresh(); say('info', 'Here’s the graph.', Q.solution); draw(); }
-  function draw() {
+  function draw() { keepFocus(root, drawNow, () => ctl.querySelector('button') || fb); }
+  function drawNow() {
     controls(); drawFig();
     const r = rec(), T = tutorOf(P), hs = T.hints ? Q.hints : [], done = locked();
     put(hintsEl, hs.slice(0, r.hints).map((h, i) => el('li', null, el('b', null, `Hint ${i + 1}: `), h)));
-    put(actions, done ? null : [button('Check my graph', check, 'ls-btn--primary'),
-      hs.length && r.hints < hs.length ? button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet') : null,
-      T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length) ? button('Show the solution', reveal, 'ls-btn--quiet') : null]);
+    put(actions, done ? null : [tagged(button('Check my graph', check, 'ls-btn--primary'), 'check'),
+      hs.length && r.hints < hs.length ? tagged(button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet'), 'hint') : null,
+      T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length) ? tagged(button('Show the solution', reveal, 'ls-btn--quiet'), 'reveal') : null]);
   }
   if (locked()) say(rec().correct ? 'right' : 'info', rec().correct ? 'You’ve graphed this one.' : 'You looked at the solution for this one.', Q.solution);
   if (locked() && rec().correct) { const T = Q.target; g = T.kind === 'ray' ? { shape: 'ray', a: num(T.at), aIn: T.closed, dir: T.dir, b: 0, bIn: true } : T.kind === 'interval' ? { shape: 'interval', a: num(T.lo), b: num(T.hi), aIn: T.loIn, bIn: T.hiIn } : { shape: 'or', a: num(T.left.at), b: num(T.right.at), aIn: T.left.closed, bIn: T.right.closed }; }
   draw();
-  return el('div', { class: 'ls-card ms-ask gp-nlq', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || 'Number Line Studio · ' + Q.level), el('p', { class: 'ls-prompt' }, Q.prompt), fig, read, ctl, actions, hintsEl, fb);
+  root = el('div', { class: 'ls-card ms-ask gp-nlq', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || 'Number Line Studio · ' + Q.level), el('p', { class: 'ls-prompt' }, Q.prompt), fig, read, ctl, actions, hintsEl, fb);
+  return root;
 }
 
 // ------------------------------------------------------------ Stage 1: substitution checker

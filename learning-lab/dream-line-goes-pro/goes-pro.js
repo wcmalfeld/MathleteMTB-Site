@@ -294,13 +294,13 @@ export const LAB = {
     page: ctx => [ctx.card(null, null, openPark(ctx))]
   },
   final: {
-    ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
+    ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
     title: 'Final Park Engineer Certification', blurb: 'Ten new questions, two per topic, on your own. Show your working.',
-    hook: 'Equations, formulas and limits, in new situations. Your working is saved with your answers: certification looks at how you solved, not just the final number.',
+    hook: 'Equations, formulas and limits, in new situations. Only answers right on your first attempt count toward certification (hints are fine). Your working is saved with your answers for your tutor to review.',
     lockedHook: 'Earn all five stage badges to unlock the Final Park Engineer Certification.',
     doneShort: 'Certified park engineer', doneTitle: 'Certified park engineer',
     doneLede: 'You uncovered missing measurements with inverse operations, planned construction with multi-step equations, compared designs, rearranged real MTB formulas, and kept the project within its limits.',
-    notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
+    notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
     page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
       projectMini(ctx, { kicker: 'The project you’re certifying', badges: false }),
       card('Part A', 'One-step equations', A('fa-solve'), A('fa-check')),

@@ -135,3 +135,7 @@ e2e/dlp-add-review.mjs                     → crew sheet 8 hints: "Positive cha
 Screenshot `rv-crew-390.png`, looked at again: the label, the one-line brief, and "Now evaluate Ef = Ei + ΔE for Ei = 3125, ΔE = −240.75."
 
 **Status after the fixes:** every finding is resolved, and all eight categories would now rate PASS. Gate C stays with the owner.
+
+## Gate C
+
+**Signed off by the owner on 2026-12-05:** "I sign off the Dream Line addendum (Gate C)". This closes finding F2 of the original review (`dream-line-project-review.md`).
