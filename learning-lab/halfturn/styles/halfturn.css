@@ -1,0 +1,143 @@
+/* ============================================================
+   Halfturn (Mathlete MTB, Geometry, Transformations): a fictional
+   disc-rotor design studio drawing the H6 rotor family. Dark Mathlete Lab
+   ground with the MTB orange accent; the drawings are a light design sheet.
+   Loaded after the lesson kit, its mission-shell styles, the Dream Line
+   styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .half.
+   Rotors are plain outlines, never a real product's look (B8). Mirror
+   lines are dashed and labelled, images solid and originals faint, always
+   with words in the caption, never colour alone.
+   ============================================================ */
+/* Public Sans has no √, ⟨ ⟩ or →: these few symbols come from a system math font (spec B2). */
+@font-face {
+  font-family: 'Halfturn Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+221A, U+27E8, U+27E9, U+2192, U+2248, U+2032, U+2033, U+00B2;
+}
+.half {
+  --f-body: 'Halfturn Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Halfturn Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #C2410C;
+  background: var(--bg);
+}
+.half .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.half .ht-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.half .ht-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.half .ht-tile.is-on { border-color: var(--gold); }
+.half .ht-tile.is-warn { border-color: #D9534F; border-style: dashed; }
+.half .ht-tile p { margin: 0; overflow-wrap: anywhere; }
+.half .ht-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.half .ht-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; hyphens: manual; }
+.half .ht-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.half .ht-presets .ls-btn { min-height: 44px; }
+.half .ht-arrowbtn { min-width: 44px; min-height: 44px; }
+.half .ht-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.half .ht-note { margin: 4px 0; }
+.half .ht-notes p { overflow-wrap: anywhere; }
+.half .ht-facts { margin: 10px 0 0; }
+.half .ht-recap { margin: 6px 0 0; }
+.half .ht-fig { margin: 10px 0; }
+.half .ht-fig--small .ht-draw { max-width: min(100%, 460px); }
+.half .ht-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; }
+.half .ht-pair .ht-draw { max-width: min(100%, 360px); }
+.half .ht-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.half .ht-pad { display: block; max-width: 760px; border-radius: 8px; margin: 8px 0; }
+.half .ht-pad[tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.half .ht-desc { margin-top: 8px; }
+.half .ht-live { min-width: 0; }
+.half .ht-flip { margin: 8px 0; }
+.half .ht-mark.is-on { color: var(--gold); font-weight: 600; }
+.half .ht-mark.is-off { color: var(--soft); }
+.half .ht-written { overflow-wrap: anywhere; }
+.half .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.half .ls-top .ls-back, .half .ls-skip { min-height: 44px; display: inline-flex; align-items: center; }
+.half .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.half .ls-range { min-height: 44px; }
+
+/* ---------- the drawings ---------- */
+.half .ht-draw { display: block; width: 100%; height: auto; max-width: 560px; border-radius: 8px; touch-action: pan-y; }
+.half .ht-draw--grid { width: auto; max-width: min(100%, 560px); }
+.half .ht-draw--pattern { max-width: 420px; }
+.half .ht-paper { fill: var(--paper); }
+.half .ht-grid { stroke: rgba(35, 49, 58, 0.16); stroke-width: 1; }
+.half .ht-axis { stroke: rgba(35, 49, 58, 0.55); stroke-width: 1.5; }
+.half .ht-tick { fill: #4B5A62; font-family: var(--f-mono); font-size: 11px; text-anchor: middle; }
+.half .ht-origin { fill: var(--line); }
+.half .ht-rotor { fill: rgba(29, 92, 140, 0.08); stroke: var(--line); stroke-width: 3; }
+.half .ht-band { fill: none; stroke: rgba(35, 49, 58, 0.35); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.half .ht-hub { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.half .ht-boltcircle { fill: none; stroke: #7C8A91; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.half .ht-bolt { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.half .ht-bolt.is-lit { fill: var(--gold); stroke-width: 3; }
+.half .ht-ghost { fill: none; stroke: #7C8A91; stroke-width: 1.5; stroke-dasharray: 3 2; }
+.half .ht-num { fill: #101A20; font-family: var(--f-mono); font-size: 12px; font-weight: 600; text-anchor: middle; }
+.half .ht-cut { fill: rgba(16, 26, 32, 0.78); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.half .ht-cut.is-match { stroke: var(--gold); stroke-width: 3; }
+.half .ht-bolt.is-match { stroke: var(--gold); stroke-width: 3; }
+.half .ht-arrow { fill: none; stroke: var(--hi); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.half .ht-mirror { stroke: var(--blue); stroke-width: 2.2; stroke-dasharray: 9 6; }
+.half .ht-mirror-t { fill: #0E3A5C; font-family: var(--f-mono); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.half .ht-caliper { fill: rgba(232, 188, 78, 0.35); stroke: var(--line); stroke-width: 2; }
+.half .ht-gap { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 4; }
+.half .ht-move { stroke: var(--hi); stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; }
+.half .ht-shape { fill: rgba(29, 92, 140, 0.18); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.half .ht-shape--old { fill: none; stroke: #7C8A91; stroke-width: 1.8; stroke-dasharray: 6 4; }
+.half .ht-shape--one { fill: rgba(232, 188, 78, 0.3); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.half .ht-shape--two { fill: rgba(194, 65, 12, 0.22); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.half .ht-pt { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.half .ht-pt--old { fill: none; stroke: #7C8A91; stroke-dasharray: 2 2; }
+.half .ht-pt--pad { fill: var(--gold); stroke-width: 2.5; }
+.half .ht-label { fill: #101A20; font-family: var(--f-mono); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.half .ht-label--mark { fill: var(--hi); }
+.half .ht-seglabel { fill: #0E3A5C; font-family: var(--f-mono); font-size: 13px; text-anchor: middle; }
+
+/* ---------- opening art ---------- */
+.half .ht-open-fig { margin: 0; }
+.half .ht-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.half .ht-open-notes { margin-top: 12px; }
+
+/* ---------- the design sheet ---------- */
+.half .ht-sheet section { margin: 14px 0; }
+.half .ht-sheet, .half .ht-sheet * { min-width: 0; }
+.half .ht-sheet dd, .half .ht-sheet li, .half .ht-sheet td { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .half .ht-label { font-size: 18px; }
+  .half .ht-num { font-size: 15px; }
+  .half .ht-tick { font-size: 15px; }
+  .half .ht-mirror-t { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .half .ht-draw * { transition: none; }
+}
+@page { size: letter; margin: 0.45in; }
+@media print {
+  .half .ls-top, .half .ms-crumbs, .half .ls-section-foot, .half .ht-noprint, .half .ms-mission > .ls-section-head, .half .ls-skip, .half .ht-sheet .ht-desc { display: none; }
+  .half, .half .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .half, .half .ls-wrap, .half .ls-main, .half .ms-mission { min-height: 0; padding: 0; margin: 0; }
+  /* The design sheet on one Letter page, all text black (the screen theme's light text would vanish on paper). */
+  .half .ht-sheet, .half .ht-sheet h2, .half .ht-sheet h3, .half .ht-sheet p, .half .ht-sheet b, .half .ht-sheet span, .half .ht-sheet th, .half .ht-sheet td, .half .ht-sheet caption, .half .ht-sheet figcaption, .half .ht-sheet li, .half .ht-sheet .ls-kicker, .half .ht-sheet .ls-small { color: #000 !important; }
+  .half .ht-sheet p, .half .ht-sheet b, .half .ht-sheet span, .half .ht-sheet th, .half .ht-sheet td, .half .ht-sheet caption, .half .ht-sheet figcaption, .half .ht-sheet li { font-size: 8.5pt; line-height: 1.18; }
+  .half .ht-sheet .ls-kicker { font-size: 7.5pt; margin: 0; }
+  .half .ht-sheet h2 { font-size: 15pt; line-height: 1.1; margin: 0 0 2px; }
+  .half .ht-sheet h3 { font-size: 10pt; margin: 0 0 3px; }
+  .half .ht-sheet section { margin: 5px 0 0; break-inside: avoid; }
+  .half .ht-sheet figure { margin: 0 0 3px; }
+  .half .ht-sheet .ht-pair { display: flex; gap: 16px; }
+  .half .ht-sheet svg { display: block; width: auto; max-width: 100%; max-height: 1.5in; }
+  .half .ht-sheet .ls-table-wrap { overflow: visible; }
+  .half .ht-sheet .ls-table th, .half .ht-sheet .ls-table td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 7.5pt; line-height: 1.15; }
+  .half .ht-sheet .ls-table td *, .half .ht-sheet .ls-table th * { font-size: inherit; }
+  .half .ht-sheet .ls-table thead th { font-size: 7pt; }
+  .half .ht-sheet .ht-written { font-size: 8.5pt; }
+  .half .ht-sheet .ht-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 6px; }
+  .half .ht-sheet .ht-notes p { font-size: 7pt; line-height: 1.15; margin: 0 0 1px; }
+}

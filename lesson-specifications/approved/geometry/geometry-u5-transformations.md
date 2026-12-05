@@ -108,7 +108,7 @@ They finish with the **H6 design sheet**.
 - **Six bolts or Center Lock.** A six-bolt rotor is fastened with 6 bolts; a Center Lock rotor uses a lockring with notches or splines (F5). On a six-bolt rotor, the six bolts are "laid out in a circle around the axle" (F9).
 - **Rotor sizes.** Park Tool names 140, 160, 180 and 203 mm as the main sizes (F8). SRAM's and Shimano's current charts run from 140 to 220 mm (F3, F4). Mountain bike brakes often come with 180 to 220 mm rotors (F10). Bigger rotors generally brake better, because they absorb more heat before overheating (F10).
 - **Caliper mounts.** A post mount has its two bolt holes 74 mm apart, centre to centre; an IS mount 51 mm; a flat-mount fork 70 mm (F1).
-- **Mounts and rotor sizes.** A bigger rotor may need new brake-mount spacers (F11). On a 160 post mount, SRAM lists a "10 S" spacer for a 170 mm rotor and a "20 S" spacer for a 180 mm rotor (F2). Shimano's chart lists an adapter for each step from a 160 mm direct mount (F4).
+- **Mounts and rotor sizes.** A bigger rotor may need new brake-mount spacers (F11). On a 160 post mount, SRAM lists a "10 S" spacer for a 170 mm rotor and a "20 S" spacer for a 180 mm rotor (F2). Shimano's chart lists adapters from a 160 mm direct mount for 180, 200 and 203 mm rotors (F4).
 - **The arrow.** "Most rotor designs feature an arrow, which should match the rotation of the wheel." (F6)
 - **The star pattern.** Rotor bolts are tightened "in a star pattern, tightening every other bolt" (F7). This is quoted as a pattern only, with no procedure or torque (disclaimer 2).
 - **Careers** (brief §8):

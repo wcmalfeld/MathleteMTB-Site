@@ -18,6 +18,9 @@ const H = (a, b, c) => [a, b, c];
 const N = v => val(v);
 const q = x => (x instanceof Frac ? x : Frac.of(x));
 const TOL = 0.01;   // fractions and roots: the exact form or the decimal to the nearest hundredth (A7)
+// Said in the prompt whenever the answer has more than two decimal places (review F1).
+const FORM = ' (A fraction, or a decimal to the nearest hundredth.)';
+const formNote = v => { const h = Number(v) * 100; return Math.abs(h - Math.round(h)) > 1e-9 ? FORM : ''; };
 const opt = (id, text, correct, code, feedback) => ({ id, text, correct: !!correct, code: correct ? 'correct' : code || 'wrong', feedback: feedback || null, said: null });
 const choice = (prompt, right, wrongs, o = {}) => ({ type: 'choice', ideas: o.ideas, level: o.level || 'intermediate', prompt, keepOrder: o.keepOrder,
   options: [opt('a', right, true), ...wrongs.map((w, i) => opt('w' + i, w[0], false, w[1], w[2]))], hints: o.hints, solution: o.solution });
@@ -321,10 +324,10 @@ const L4 = {
   'di-k-180': num(K180, { ideas: ['scale-factor'], level: 'beginner', prompt: `The H6-160 has radius ${S(RADIUS[160])} mm and the H6-180 has ${S(RADIUS[180])} mm. Scale factor from 160 to 180? (A fraction or a decimal.)`,
     traps: [trap(RADIUS[180].sub(RADIUS[160]), 'scale-difference', `A scale factor divides; ${S(RADIUS[180].sub(RADIUS[160]))} mm is the difference.`), trap(KBACK, 'scale-inverted', `New over old: ${S(RADIUS[180])} ÷ ${S(RADIUS[160])}.`)],
     hints: H('k = new ÷ old.', `${S(RADIUS[180])} ÷ ${S(RADIUS[160])}.`, 'Simplify.'), solution: `${S(RADIUS[180])} ÷ ${S(RADIUS[160])} = ${FR(K180)}.` }),
-  'di-k-203': num(K203, { ideas: ['scale-factor'], level: 'intermediate', prompt: `Scale factor from the H6-160 (${S(RADIUS[160])} mm) to the H6-203 (${S(RADIUS[203])} mm)?`,
+  'di-k-203': num(K203, { ideas: ['scale-factor'], level: 'intermediate', prompt: `Scale factor from the H6-160 (${S(RADIUS[160])} mm) to the H6-203 (${S(RADIUS[203])} mm)?${formNote(K203)}`,
     traps: [trap(RADIUS[203].sub(RADIUS[160]), 'scale-difference', 'That’s a difference; divide instead.'), trap(203 - 160, 'scale-difference', 'That’s a difference; divide instead.')],
     hints: H('New ÷ old.', `${S(RADIUS[203])} ÷ ${S(RADIUS[160])}.`, `About ${r2(K203)}.`), solution: `${S(RADIUS[203])} ÷ ${S(RADIUS[160])} = ${FR(K203)}.` }),
-  'di-k-back': num(KBACK, { ideas: ['scale-factor'], level: 'intermediate', prompt: 'Scale factor from the H6-180 back down to the H6-160?',
+  'di-k-back': num(KBACK, { ideas: ['scale-factor'], level: 'intermediate', prompt: `Scale factor from the H6-180 back down to the H6-160?${formNote(KBACK)}`,
     traps: [trap(K180, 'scale-inverted', `Going down, the new radius is ${S(RADIUS[160])}: ${S(RADIUS[160])} ÷ ${S(RADIUS[180])}.`)],
     hints: H('New ÷ old again.', `${S(RADIUS[160])} ÷ ${S(RADIUS[180])}.`, 'Less than 1: it reduces.'), solution: `${S(RADIUS[160])} ÷ ${S(RADIUS[180])} = ${FR(KBACK)}.` }),
   'di-cutout': twoPoints([['K2′', K2d], ['K3′', K3d]], { ideas: ['dilate'], level: 'beginner', prompt: `Dilate the Classic cutout from the hub by ${String(K180)}. Find K2′ (from K2${pt(K2)}) and K3′ (from K3${pt(K3)}).`,
@@ -354,7 +357,7 @@ const L4 = {
     traps: [{ p: BADGE.fromOrigin, code: 'dilate-wrong-centre', message: `That’s from the origin. Measure from C${pt(BADGE.C)}.` }],
     hints: H(`Find the step from C: ${vec(vectorBetween(BADGE.C, BADGE.P))}.`, `Double it: ${vec(vectorBetween(BADGE.C, BADGE.P).map(v => v.mul(BADGE.k)))}.`, 'Add to C.'),
     solution: `C + ${BADGE.k} × ${vec(vectorBetween(BADGE.C, BADGE.P))} = (${BADGE.C[0]} + ${S(vectorBetween(BADGE.C, BADGE.P)[0].mul(2))}, ${BADGE.C[1]} + ${S(vectorBetween(BADGE.C, BADGE.P)[1].mul(2))}) = ${pt(BADGE.image)}.` }),
-  'di-pad-link': num(padK, { ideas: ['scale-factor'], level: 'advanced', prompt: `In Lesson 1 the rear pad centre moved from ${pt(R)} to ${pt(R180.R)}. That’s also a dilation from the hub. Scale factor?`,
+  'di-pad-link': num(padK, { ideas: ['scale-factor'], level: 'advanced', prompt: `In Lesson 1 the rear pad centre moved from ${pt(R)} to ${pt(R180.R)}. That’s also a dilation from the hub. Scale factor?${formNote(padK)}`,
     traps: [trap(move(160, 180), 'scale-difference', `The move was ${S(move(160, 180))} mm; the factor is a ratio.`)],
     hints: H('Divide matching coordinates.', `${S(R180.R[0])} ÷ ${R[0]}.`, `Check: ${S(R180.R[1])} ÷ ${S(R[1])}.`), solution: `${S(R180.R[0])} ÷ ${R[0]} = ${String(padK)}, and ${S(R180.R[1])} ÷ ${S(R[1])} = ${String(R180.R[1].div(q(R[1])))}: sliding along the line through the hub is a dilation from the hub.` }),
   'kc-di-1': point(dilate([12, -20], new Frac(3, 2)), { ideas: ['dilate'], level: 'beginner', prompt: `Dilate ${pt([12, -20])} from the hub by 3/2.`,
@@ -373,7 +376,7 @@ export function sizePractice(n) {
     'p-di-image': point(im, { ideas: ['dilate'], level: 'beginner', prompt: `Dilate ${pt(W.P)} from the hub by ${String(W.k)}.`,
       traps: [{ p: [q(W.P[0]).mul(W.k), W.P[1]], code: 'dilate-one-coord', message: 'Multiply both coordinates by k.' }],
       hints: H('From the hub, (x, y) → (kx, ky).', `${S(W.P[0])} × ${String(W.k)}.`, `${S(W.P[1])} × ${String(W.k)}.`), solution: `(${S(W.P[0])} × ${String(W.k)}, ${S(W.P[1])} × ${String(W.k)}) = ${pt(im)}.` }),
-    'p-di-area': num(A2, { ideas: ['scale-factor', 'dilation-properties'], level: 'intermediate', unit: 'mm²', prompt: `A cutout has area ${W.area} mm² on a rotor of radius ${r1} mm. The same design dilated to radius ${r2v} mm: its area?`,
+    'p-di-area': num(A2, { ideas: ['scale-factor', 'dilation-properties'], level: 'intermediate', unit: 'mm²', prompt: `A cutout has area ${W.area} mm² on a rotor of radius ${r1} mm. The same design dilated to radius ${r2v} mm: its area?${formNote(A2)}`,
       traps: [trap(q(W.area).mul(k), 'area-k-not-k2', 'Area is multiplied by k², not k.')],
       hints: H(`k = ${r2v} ÷ ${r1} = ${String(k)}.`, `k² = ${String(k.mul(k))}.`, `${W.area} × ${String(k.mul(k))}.`), solution: `${W.area} × (${String(k)})² = ${S(A2)} mm².` })
   }, 'v' + n);

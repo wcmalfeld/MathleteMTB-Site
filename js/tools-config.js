@@ -49,7 +49,7 @@ window.MATHLETE_TOOLS = [
     url: 'https://www.mathletemtb.com/learning-lab/jump-lab/',   // in this repo: learning-lab/jump-lab/
     category: 'engineering',
     summary: 'Set the speed, angle and heights of a jump, predict where the rider lands, then send it and check the projectile-motion math.',
-    image: 'assets/jump-lab.jpg',
+    image: 'assets/jump-lab-photo.jpg',
     difficulty: ['beginner', 'intermediate', 'advanced'],
     subjects: ['algebra', 'trigonometry', 'physics'],
     duration: 'challenge',

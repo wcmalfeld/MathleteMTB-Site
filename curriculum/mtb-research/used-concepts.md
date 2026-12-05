@@ -27,6 +27,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Frame geometry: the side-view drawing and the geometry chart | Drawing Board (Geometry, foundations of geometry: a fictional frame-design studio) |
 | Trail bridges: a side truss's triangles, layout and scale model | Panel Point (Geometry, triangles: a fictional volunteer trail crew's creek crossing) |
 | Trail signs and wayfinding: sign shapes, markers and the loop on the trailhead map | Wayfinder (Geometry, quadrilaterals and polygons: a fictional trail network's sign set) |
+| Disc brakes: rotor sizes, the caliper's post mount, the six-bolt pattern and rotor cutout designs | Halfturn (Geometry, transformations: a fictional studio's H6 rotor family) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

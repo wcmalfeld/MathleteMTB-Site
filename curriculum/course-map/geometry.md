@@ -5,7 +5,7 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 16 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 21 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 2 | Reasoning and Proof | 4 | — | — |
 | 3 | Triangles | 6 | Panel Point | — |
 | 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
-| 5 | Transformations | 5 | — | — |
+| 5 | Transformations | 5 | Halfturn | — |
 | 6 | Similarity and Scale | 4 | — | — |
 | 7 | Circles | 5 | — | — |
 | 8 | Area and Volume | 5 | — | — |
@@ -367,7 +367,8 @@ Slide figures with vectors and coordinate rules.
 - `translation-rules`: Write translation rules
 - `vector-notation`: Describe translations with vectors
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Halfturn (`learning-lab/halfturn/`) (home topic) → Lesson 1: Move the Caliper (`#translate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Reflections
@@ -383,7 +384,8 @@ Reflect figures over lines, including the axes and y = x.
 - `reflection-rules`: Use coordinate rules for reflections
 - `compose-reflections`: Compose reflections
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Halfturn (`learning-lab/halfturn/`) → Lesson 2: The Other Side (`#reflect`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rotations
@@ -401,7 +403,8 @@ Rotate figures about a point.
 - `rotation-rules`: Use rules for 90°, 180° and 270° rotations
 - `rotational-symmetry`: Find rotational symmetry
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Halfturn (`learning-lab/halfturn/`) → Lesson 3: Six Bolts Round (`#rotate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Dilations
@@ -417,7 +420,8 @@ Enlarge or reduce figures by a scale factor from a center.
 - `scale-factor`: Find a scale factor
 - `dilation-properties`: Explain what dilations preserve
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Halfturn (`learning-lab/halfturn/`) → Lesson 4: One Design, Three Sizes (`#dilate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Symmetry
@@ -433,7 +437,8 @@ Line and rotational symmetry.
 - `rotational-order`: Find the order of rotational symmetry
 - `symmetry-in-design`: Use symmetry in design
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Halfturn (`learning-lab/halfturn/`) → Lesson 5: Which Way It Turns (`#symmetry`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Similarity and Scale

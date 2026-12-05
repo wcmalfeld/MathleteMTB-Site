@@ -97,3 +97,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 53-6041.00, Traffic Technicians](https://www.onetonline.org/link/summary/53-6041.00)
 - [BLS Occupational Outlook Handbook: Graphic Designers](https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm)
 - [BLS Occupational Outlook Handbook: Civil Engineers](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)
+
+## Halfturn
+
+- [SRAM, MTB & Road Disc Brake Caliper Mounting Specifications (Rev V, 2025)](https://www.sram.com/globalassets/document-hierarchy/frame-fit-specifications/aftermarket/disc-brake-caliper-mounting-specifications-for-road-and-mtb.pdf)
+- [Shimano, Disc brake mount adapter C-193](https://productinfo.shimano.com/en/compatibility/C-193)
+- [Park Tool, Disc Brake Rotor Removal & Installation](https://www.parktool.com/en-us/blog/repair-help/disc-brake-rotor-removal-installation)
+- [BikeRadar, Disc brake rotors explained](https://www.bikeradar.com/advice/buyers-guides/disc-brake-rotors)
+- [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
+- [BLS Occupational Outlook Handbook: Industrial Designers](https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm)

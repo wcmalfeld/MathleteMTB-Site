@@ -565,6 +565,9 @@ const panelQuestionSkills = Object.fromEntries(Object.entries(panelKinds()).map(
 // Wayfinder (Geometry Unit 4): tracked ideas are the unit's skill ids themselves (learning-lab/wayfinder/logic/questions.js).
 import { questionKinds as wayKinds, skillOf as waySkill } from '../../learning-lab/wayfinder/logic/questions.js';
 const wayQuestionSkills = Object.fromEntries(Object.entries(wayKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(waySkill))]]));
+// Halfturn (Geometry Unit 5): tracked ideas are the unit's skill ids themselves (learning-lab/halfturn/logic/questions.js).
+import { questionKinds as halfKinds, skillOf as halfSkill } from '../../learning-lab/halfturn/logic/questions.js';
+const halfQuestionSkills = Object.fromEntries(Object.entries(halfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(halfSkill))]]));
 
 export const ACTIVITIES = [
   {
@@ -1180,6 +1183,36 @@ export const ACTIVITIES = [
     },
     tracking: { gameId: 'wayfinder', questions: wayQuestionSkills }
   },
+  {
+    id: 'halfturn',
+    title: 'Halfturn',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/halfturn/',
+    image: null,
+    home: 'geo.translations',
+    summary: 'Design the H6 Rotor: draw a fictional studio’s six-bolt disc rotor family. Slide the brake caliper out for a bigger rotor with vectors and rules, check the rotor from its other side with reflections, turn the bolt pattern about the hub, scale one design to three sizes while the bolts still fit the hub, and use symmetry to decide which design needs a direction arrow. Ends with a printable H6 design sheet.',
+    objectives: [
+      'Translate figures, write translation rules, and use vectors',
+      'Reflect figures over the axes and y = ±x, and compose two reflections',
+      'Rotate figures about the origin, and find the angles of rotational symmetry',
+      'Dilate figures, find scale factors, and say what a dilation keeps',
+      'Find lines of symmetry and the order of rotational symmetry, and use them in design'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2½ hours (5 lessons)',
+    parts: ['5 lessons', 'Caliper slide', 'Slot mover', 'Mirror bench', 'Turntable', 'Size bench', 'Pattern designer', 'H6 Design Certified (10)', 'H6 design sheet'],
+    skills: [...new Set(Object.values(halfQuestionSkills).flat())],
+    stages: {
+      'geo.translations': { route: 'translate', label: 'Lesson 1: Move the Caliper' },
+      'geo.reflections': { route: 'reflect', label: 'Lesson 2: The Other Side' },
+      'geo.rotations': { route: 'rotate', label: 'Lesson 3: Six Bolts Round' },
+      'geo.dilations': { route: 'dilate', label: 'Lesson 4: One Design, Three Sizes' },
+      'geo.symmetry': { route: 'symmetry', label: 'Lesson 5: Which Way It Turns' }
+    },
+    tracking: { gameId: 'halfturn', questions: halfQuestionSkills }
+  },
 
   // ---------- Physics (content/classes/physics.mjs) ----------
   {
@@ -1241,7 +1274,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/jump-lab/',
-    image: 'assets/jump-lab.jpg',
+    image: 'assets/jump-lab-photo.jpg',
     home: 'phys1.projectile-motion',
     summary: 'Set the speed, angle and heights of a jump, predict where the rider lands, then send it and check the projectile-motion maths.',
     objectives: [

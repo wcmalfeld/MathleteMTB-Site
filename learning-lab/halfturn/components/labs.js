@@ -15,7 +15,7 @@ import { el, svg, put, button } from '../../lesson-kit/dom.js';
 import { slider, segs } from '../../lesson-kit/controls.js';
 import { speakNotation } from '../../lesson-kit/triangles.js';
 import { SIZES, RADIUS, scale, move, BOLT_R, BOLT_ANGLES, BOLTS, BOLT1, STAR, CLASSIC_ANGLES, KITE, KITE_PTS, CLASSIC, SWEEP_ANGLES, SLOT, SLOT_PTS, SWEEP, DESIGNS, orderOf, linesOf, patternFacts,
-  FRONT, FRONT_GAP, frontAt, REAR, rearAt, BADGE, H_PTS, Frac, S, r2, pt, vec, RT, FR, ruleText, sqrtExact, dist2, shoelace, translate, vectorBetween, reflect, rotate, dilate, composeReflections, rotationalOrder, smallestTurn, LINE_ANGLES,
+  FRONT, FRONT_GAP, frontAt, REAR, rearAt, rearVector, BADGE, H_PTS, Frac, S, r2, pt, vec, RT, FR, ruleText, sqrtExact, dist2, shoelace, translate, vectorBetween, reflect, rotate, dilate, composeReflections, rotationalOrder, smallestTurn, LINE_ANGLES,
   FICTION_NOTE, SETUP_NOTE, GEOMETRY_NOTE, STAR_FACT, CENTER_LOCK, ARROW_FACT } from '../logic/model.js';
 
 // Notation a screen reader hears in words (spec B5): the symbols are hidden from it.
@@ -50,7 +50,7 @@ function canvas(x0, x1, y0, y1, k) {
     poly: (pts, cls) => svg('polygon', { points: pts.map(p => X(p[0]) + ',' + Y(p[1])).join(' '), class: cls }),
     circle: (p, r, cls) => svg('circle', { cx: X(p[0]), cy: Y(p[1]), r: r * k, class: cls }),
     paper: () => svg('rect', { x: 0, y: 0, width: c.w, height: c.h, class: 'ht-paper' }),
-    done: (kids, label, cls) => svg('svg', { viewBox: `0 0 ${c.w} ${c.h}`, class: 'ht-draw' + (cls ? ' ' + cls : ''), role: 'img', 'aria-label': speakNotation(label) }, kids)
+    done: (kids, label, cls) => svg('svg', { viewBox: `0 0 ${c.w} ${c.h}`, width: Math.round(c.w), class: 'ht-draw' + (cls ? ' ' + cls : ''), role: 'img', 'aria-label': speakNotation(label) }, kids)
   };
   return c;
 }
@@ -66,18 +66,19 @@ function mirrorLine(c, deg, ext, label, cls) {
 
 // ---------------------------------------------------------------- the rotor (every lesson, the opening and the sheet)
 // o: { size, design: 'classic' | 'sweep' | 'bolts', k (design scale from the 160), dilateAll, turn (°, ccw), flip, caliper: 'front' | 'rear',
-//      ghost (the holes before the turn), mirrors: [[deg, label]], arrow, star (bolt index lit), px, ext, grid, label }
+//      ghost (the holes before the turn), match: { bolts, cuts } (features on a match, lit with a ✓ on the bolts), mirrors: [[deg, label]], arrow, star (bolt index lit), px, ext, grid, label }
 export function rotorDrawing(o = {}) {
   const size = o.size || 160, kD = o.k !== undefined ? Number(o.k) : Number(scale(160, size)), R = 80 * kD;
   const boltR = o.dilateAll ? BOLT_R * kD : BOLT_R, turn = o.turn || 0, fx = o.flip ? -1 : 1, ext = o.ext || 130;
   const T = p => { const r = turnF(p, turn); return [fx * r[0], r[1]]; };
+  const mB = !!(o.match && o.match.bolts), cutCls = 'ht-cut' + (o.match && o.match.cuts ? ' is-match' : '');
   const c = canvas(-ext, ext, -ext, ext, o.px || 2.2), kids = [c.paper()];
   if (o.grid) for (let v = -Math.floor(ext / 10) * 10; v <= ext; v += 10) kids.push(c.line([v, -ext], [v, ext], v === 0 ? 'ht-axis' : 'ht-grid'), c.line([-ext, v], [ext, v], v === 0 ? 'ht-axis' : 'ht-grid'));
   kids.push(c.circle([0, 0], R, 'ht-rotor'), c.circle([0, 0], R - 14 * kD, 'ht-band'), c.circle([0, 0], 12, 'ht-hub'), c.circle([0, 0], boltR, 'ht-boltcircle'));
   if (o.ghost) BOLT_ANGLES.forEach(a => kids.push(c.circle(turnF([BOLT_R, 0], a).map((v, i) => (i ? v : fx * v)), 4.2, 'ht-ghost')));
-  if (o.design === 'classic' || !o.design) CLASSIC_ANGLES.forEach(a => kids.push(c.poly(KITE_PTS.map(p => T(turnF(N(p).map(v => v * kD), a - 90))), 'ht-cut')));
-  if (o.design === 'sweep') SWEEP_ANGLES.forEach(a => kids.push(c.poly(SLOT_PTS.map(p => T(turnF(N(p).map(v => v * kD), a))), 'ht-cut')));
-  BOLT_ANGLES.forEach((a, i) => { const p = T(turnF([boltR, 0], a)); kids.push(c.circle(p, 3.2, 'ht-bolt' + (o.star === i ? ' is-lit' : ''))); if (o.numbers !== false) kids.push(c.text(p.map(v => v * (boltR + 9) / boltR), String(i + 1), 'ht-num', 0, 4)); });
+  if (o.design === 'classic' || !o.design) CLASSIC_ANGLES.forEach(a => kids.push(c.poly(KITE_PTS.map(p => T(turnF(N(p).map(v => v * kD), a - 90))), cutCls)));
+  if (o.design === 'sweep') SWEEP_ANGLES.forEach(a => kids.push(c.poly(SLOT_PTS.map(p => T(turnF(N(p).map(v => v * kD), a))), cutCls)));
+  BOLT_ANGLES.forEach((a, i) => { const p = T(turnF([boltR, 0], a)); kids.push(c.circle(p, 3.2, 'ht-bolt' + (o.star === i ? ' is-lit' : '') + (mB ? ' is-match' : ''))); if (o.numbers !== false) kids.push(c.text(p.map(v => v * (boltR + 9) / boltR), String(i + 1) + (mB ? '✓' : ''), 'ht-num' + (mB ? ' is-match' : ''), 0, 4)); });
   if (o.arrow) {   // a direction arrow just inside the edge: counterclockwise from the rotor's own side, clockwise when flipped
     const r = R - 7 * kD, a0 = 100, a1 = 140, p0 = [fx * r * Math.cos(a0 * RAD), r * Math.sin(a0 * RAD)], p1 = [fx * r * Math.cos(a1 * RAD), r * Math.sin(a1 * RAD)];
     const tip = p1, back = [fx * (r - 4) * Math.cos((a1 - 6) * RAD), (r - 4) * Math.sin((a1 - 6) * RAD)], back2 = [fx * (r + 4) * Math.cos((a1 - 6) * RAD), (r + 4) * Math.sin((a1 - 6) * RAD)];
@@ -88,12 +89,12 @@ export function rotorDrawing(o = {}) {
   if (o.caliper === 'front') {
     const F = frontAt(size), x = Number(F.U[0]);
     kids.push(svg('rect', { x: c.X(R - 9), y: c.Y(30), width: 23 * c.k, height: 60 * c.k, rx: 6, class: 'ht-caliper' }), c.line(N(F.U), N(F.L), 'ht-gap'), c.dot(N(F.U), 5, 'ht-pt'), c.dot(N(F.L), 5, 'ht-pt'),
-      c.text(N(F.U), `U′${pt(F.U)}`, 'ht-label', 0, -10), c.text(N(F.L), `L′${pt(F.L)}`, 'ht-label', 0, 22));
+      c.text(N(F.U), `U${size !== 160 ? '′' : ''}${pt(F.U)}`, 'ht-label', 0, -10), c.text(N(F.L), `L${size !== 160 ? '′' : ''}${pt(F.L)}`, 'ht-label', 0, 22));
     if (size !== 160) kids.push(c.dot(FRONT.U, 4, 'ht-pt ht-pt--old'), c.dot(FRONT.L, 4, 'ht-pt ht-pt--old'), c.line(FRONT.U, [x, FRONT.U[1]], 'ht-move'));
   }
   if (o.caliper === 'rear') {
     const Rr = rearAt(size), p = N(Rr.R), d = N(REAR.dir);
-    kids.push(c.line([0, 0], [d[0] * 125, d[1] * 125], 'ht-move'), c.dot(N(REAR.R), 4, 'ht-pt ht-pt--old'), c.dot(p, 6, 'ht-pt ht-pt--pad'), c.text(p, `R′${pt(Rr.R)}`, 'ht-label', 0, 24));
+    kids.push(c.line([0, 0], [d[0] * 125, d[1] * 125], 'ht-move'), c.dot(N(REAR.R), 4, 'ht-pt ht-pt--old'), c.dot(p, 6, 'ht-pt ht-pt--pad'), c.text(p, `R${size !== 160 ? '′' : ''}${pt(Rr.R)}`, 'ht-label', 0, 24));
   }
   for (const m of o.marks || []) kids.push(c.text(m.p, m.text, 'ht-label ht-label--mark', 0, 4));
   return c.done(kids, o.label || describeRotor(o), 'ht-draw--rotor');
@@ -116,8 +117,8 @@ export function gridDrawing(shapes, o = {}) {
   const step = o.step || 10, x0 = Math.min(o.x0 ?? bx0, bx0, 0) - step, x1 = Math.max(o.x1 ?? bx1, bx1, 0) + step, y0 = Math.min(o.y0 ?? by0, by0, 0) - step, y1 = Math.max(o.y1 ?? by1, by1, 0) + step;
   const gx0 = Math.floor(x0 / step) * step, gx1 = Math.ceil(x1 / step) * step, gy0 = Math.floor(y0 / step) * step, gy1 = Math.ceil(y1 / step) * step;
   const k = Math.min(9, 560 / (gx1 - gx0), 460 / (gy1 - gy0)), c = canvas(gx0, gx1, gy0, gy1, k), kids = [c.paper()];
-  for (let x = gx0; x <= gx1; x += step) kids.push(c.line([x, gy0], [x, gy1], x === 0 ? 'ht-axis' : 'ht-grid'), x ? c.text([x, 0], String(x).replace('-', '−'), 'ht-tick', 0, 14) : null);
-  for (let y = gy0; y <= gy1; y += step) kids.push(c.line([gx0, y], [gx1, y], y === 0 ? 'ht-axis' : 'ht-grid'), y ? c.text([0, y], String(y).replace('-', '−'), 'ht-tick', -14, 4) : null);
+  for (let x = gx0; x <= gx1; x += step) kids.push(c.line([x, gy0], [x, gy1], x === 0 ? 'ht-axis' : 'ht-grid'), x && x !== gx0 && x !== gx1 ? c.text([x, 0], String(x).replace('-', '−'), 'ht-tick', 0, 14) : null);
+  for (let y = gy0; y <= gy1; y += step) kids.push(c.line([gx0, y], [gx1, y], y === 0 ? 'ht-axis' : 'ht-grid'), y && y !== gy0 && y !== gy1 ? c.text([0, y], String(y).replace('-', '−'), 'ht-tick', -14, 4) : null);
   kids.push(c.dot([0, 0], 4, 'ht-origin'), c.text([0, 0], 'O', 'ht-label', -10, 16));
   const ext = Math.max(Math.abs(gx0), gx1, Math.abs(gy0), gy1) * 1.5;
   for (const [deg, label] of o.lines || []) kids.push(svg('g', null, c.line([-ext * Math.cos(deg * RAD), -ext * Math.sin(deg * RAD)], [ext * Math.cos(deg * RAD), ext * Math.sin(deg * RAD)], 'ht-mirror'),
@@ -157,7 +158,7 @@ export function caliperSlide(ctx) {
     put(pad, rotorDrawing({ size: s, design: 'classic', caliper: st.view, label: st.view === 'front' ? `The H6-${s} Classic with the front caliper. The post-mount bolts have slid ${vec(F.v)} to U′${pt(F.U)} and L′${pt(F.L)}, still ${RT(sqrtExact(dist2(F.U, F.L)))} mm apart.` : `The H6-${s} Classic with the rear caliper. The pad centre has slid ${vec(Rr.v)} along the line from the hub, to R′${pt(Rr.R)}.` }));
     put(out, tiles([['Rotor', `H6-${s}: radius ${S(RADIUS[s])} mm`], ['Move from the 160', `(${s} − 160) ÷ 2 = ${S(move(160, s))} mm`], ['Vector', vec(v), 'is-on'], ['Rule', ruleText(v)],
       ...(st.view === 'front' ? [['Upper bolt', `${pt(FRONT.U)} → ${pt(F.U)}`], ['Lower bolt', `${pt(FRONT.L)} → ${pt(F.L)}`], ['Bolts apart', `${RT(sqrtExact(dist2(F.U, F.L)))} mm (fits the 74 mm post mount)`]]
-        : [['Pad centre', `${pt(REAR.R)} → ${pt(Rr.R)}`], ['Move length', `${S(move(160, s))} mm along ${vec(REAR.dir)}`]])]));
+        : [['Pad centre', `${pt(REAR.R)} → ${pt(Rr.R)}`], ['Move length', `${S(move(160, s))} mm, in the direction ${vec(rearVector(10))} per 10 mm`]])]));
   });
   put(root, presets('Rotor size', [segs('Rotor size', sizeItems(), st.size, v => { st.size = v; save(); draw(); })]), presets('View', [segs('Caliper', [{ label: 'Front (fork)', value: 'front' }, { label: 'Rear (frame)', value: 'rear' }], st.view, v => { st.view = v; save(); draw(); })]), pad, out,
     el('p', { class: 'ls-small' }, 'Pick a size: the caliper jumps to its new place (no slide animation). Every readout is exact, from the model; the move is always half the size change.'));
@@ -257,8 +258,8 @@ export function turntable(ctx) {
   const draw = () => {
     const M = turnMatches(st.design, st.turn), starBolt = st.star >= 0 ? STAR[st.star] - 1 : null;
     if (M.all && !st.matched.includes(st.turn)) { st.matched = [...st.matched, st.turn].sort((a, b) => a - b); save(); }
-    put(pad, rotorDrawing({ design: st.design, turn: st.turn, ghost: true, star: starBolt, px: 2, ext: 100, label: `${describeRotor({ design: st.design, turn: st.turn })} The dashed circles show where the holes started. ${M.rows.map(([n, ok]) => `${n}: ${ok ? 'on a match' : 'not on a match'}`).join('; ')}.` }));
-    put(out, tiles([['Turned', `${st.turn}° counterclockwise`], ...M.rows.map(([n, ok]) => [n, ok ? '✓ each lands on a matching one' : '✗ off their places', ok ? 'is-on' : 'is-warn']),
+    put(pad, rotorDrawing({ design: st.design, turn: st.turn, ghost: true, star: starBolt, match: { bolts: M.rows[0][1], cuts: !!(M.rows[1] && M.rows[1][1]) }, px: 2, ext: 100, label: `${describeRotor({ design: st.design, turn: st.turn })} The dashed circles show where the holes started. ${M.rows.map(([n, ok]) => `${n}: ${ok ? 'on a match' : 'not on a match'}`).join('; ')}.` }));
+    put(out, tiles([['Turned', `${st.turn}° counter\u00ADclockwise`], ...M.rows.map(([n, ok]) => [n, ok ? '✓ each lands on a matching one' : '✗ off their places', ok ? 'is-on' : 'is-warn']),
       ['Whole design', M.all ? '✓ looks exactly the same' : '✗ looks different', M.all ? 'is-on' : 'is-warn'], ['Bolt 1 is at', bolt1After(st.turn)],
       ['Matching turns so far', st.matched.filter(a => a > 0).length ? st.matched.filter(a => a > 0).map(a => a + '°').join(', ') : 'none yet (0° always matches)'],
       ['Smallest matching turn', `360 ÷ ${orderOf(st.design)} = ${S(smallestTurn(orderOf(st.design)))}°`]]),
@@ -270,7 +271,7 @@ export function turntable(ctx) {
     presets('Turn', [button('Turn back 30°', () => step(-30), 'ls-btn--quiet'), button('Turn 30° counterclockwise', () => step(30), 'ls-btn--primary'), button('Back to 0°', () => { st.turn = 0; save(); draw(); }, 'ls-btn--quiet')]),
     pad, out,
     presets('Star pattern', [button('Star pattern: next bolt', () => { st.star = st.star >= STAR.length - 1 ? 0 : st.star + 1; save(); draw(); }, 'ls-btn--quiet'), button('Clear the star pattern', () => { st.star = -1; save(); draw(); }, 'ls-btn--quiet')]),
-    el('p', { class: 'ls-small' }, 'The rotor turns in 30° steps, one redraw at a time. ✓ marks a feature that lands on a matching one; the words say it too.'));
+    el('p', { class: 'ls-small' }, 'The rotor turns in 30° steps, one redraw at a time. A feature that lands on a matching one is outlined in gold, each bolt number gets a ✓, and the words say it too.'));
   draw();
   return root;
 }
