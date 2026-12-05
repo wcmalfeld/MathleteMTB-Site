@@ -436,9 +436,9 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   // "CAROUSEL HIDDEN" comments in index.html. Restoring it brings these checks back.
   const liveHome = home.replace(/<!--[\s\S]*?-->/g, '');
   if (home.includes('CAROUSEL HIDDEN')) {
-    check('Home page: the carousel is hidden (no live carousel or carousel scripts), and its markup is kept for later', !/data-carousel|js\/carousel\.js|js\/gallery-config\.js/.test(liveHome) && /CAROUSEL HIDDEN[\s\S]*data-carousel[\s\S]*CAROUSEL HIDDEN -->/.test(home) && /class="hero-brand">\s*<h1 class="lab-home-title">/.test(home));
+    check('Home page: the carousel is hidden (no live carousel or carousel scripts), and its markup is kept for later', !/data-carousel|js\/carousel\.js|js\/gallery-config\.js/.test(liveHome) && /CAROUSEL HIDDEN[\s\S]*data-carousel[\s\S]*CAROUSEL HIDDEN -->/.test(home) && /class="hero-brand">\s*(<div class="hero-id">\s*)?<h1 class="lab-home-title">/.test(home));
   } else {
-    check('Home page: the carousel sits beside the logo, its first photo matches the gallery', /class="hero-brand">\s*<h1 class="lab-home-title">/.test(home) && firstImg[1] === G[0].src && firstImg[2] === G[0].alt);
+    check('Home page: the carousel sits beside the logo, its first photo matches the gallery', /class="hero-brand">\s*(<div class="hero-id">\s*)?<h1 class="lab-home-title">/.test(home) && firstImg[1] === G[0].src && firstImg[2] === G[0].alt);
     check('Home page loads the gallery list before the carousel script, and the carousel styles', home.indexOf('src="js/gallery-config.js') > 0 && home.indexOf('src="js/gallery-config.js') < home.indexOf('src="js/carousel.js') && home.includes('css/carousel.css'));
   }
   check('Carousel builds DOM safely and respects reduced motion', !/innerHTML|insertAdjacentHTML|document\.write/.test(read('js/carousel.js')) && read('js/carousel.js').includes('prefers-reduced-motion'));

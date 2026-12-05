@@ -5,12 +5,13 @@
    or focused. Loaded only by index.html, after site.css and lab.css.
    ============================================================ */
 .hero-brand { display: flex; align-items: center; gap: clamp(24px, 4vw, 56px); margin: 8px 0 28px; }
-.hero-brand .lab-home-title { flex: 0 1 560px; min-width: 0; }
+.hero-brand .lab-home-title, .hero-brand .hero-id { flex: 0 1 560px; min-width: 0; }
+.hero-id .lab-home-title { flex: none; }
 .hero-brand .hero-logo { margin: 0; }
 .hero-brand .carousel { flex: 0 1 340px; max-width: 340px; min-width: 0; }
 @media (max-width: 860px) {
   .hero-brand { flex-direction: column; align-items: flex-start; gap: 22px; }
-  .hero-brand .lab-home-title { flex: none; width: 100%; }
+  .hero-brand .lab-home-title, .hero-brand .hero-id { flex: none; width: 100%; }
   .hero-brand .carousel { flex: none; width: 100%; max-width: 340px; }
 }
 
