@@ -75,7 +75,9 @@ It replaces nothing.
 
 ## Kit changes (all generic; the kit names no lab)
 
-**`lesson-kit/polygons.js` (new), on `frac.js`:** exact polygon facts, with no trigonometry and no eval.
+**`lesson-kit/controls.js` `segs` (review fix, signed off by the owner 2026-12-04):** builds its buttons once and only re-marks `aria-checked`, so the button just pressed keeps keyboard focus. Every lab that uses `segs` benefits; all offline suites pass.
+
+**`lesson-kit/polygons.js` (new, signed off by the owner 2026-12-04), on `frac.js`:** exact polygon facts, with no trigonometry and no eval.
 - **Angles:** `interiorSum`, `regularInterior`, `regularExterior`, and finding n with `sidesFromExterior`, `sidesFromInterior` and `sidesFromSum` (each returns null when there's no whole n)
 - **Coordinates:** `midpoint`, `dist2` and `isParallel`
 - **`quadName`:** the most exact name, using the exclusive trapezoid. It tests for a right angle with the dot product at one corner.

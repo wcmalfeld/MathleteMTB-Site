@@ -118,7 +118,7 @@ A five-lesson lab on the kit's mission shell. The student designs the sign set f
   - the Algebra 1 workbench, prediction, written-response, tutor and report components
   - `speakNotation` from `triangles.js`
 
-**The new kit module, `lesson-kit/polygons.js`** (planned in the spec, B2; it needs the owner's sign-off). It holds exact polygon facts on `frac.js`, with no trigonometry and no eval:
+**The new kit module, `lesson-kit/polygons.js`** (planned in the spec, B2; signed off by the owner 2026-12-04). It holds exact polygon facts on `frac.js`, with no trigonometry and no eval:
 - `interiorSum`, `regularInterior`, `regularExterior`
 - `sidesFromExterior`, `sidesFromInterior`, `sidesFromSum`
 - `midpoint`, `dist2`, `isParallel`, `quadName`, `fourthVertex`, `regularArea`

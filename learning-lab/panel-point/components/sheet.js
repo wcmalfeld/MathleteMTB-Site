@@ -2,7 +2,8 @@
 // (spec A9). The sheet is built only from the student's saved work (their
 // last answers and their written explanation): nothing on it is
 // recalculated, and given values are labelled as given. It carries
-// disclaimers 1 to 4 and prints on one page.
+// disclaimers 1 to 4 and prints on one Letter page in black (the print rules in
+// styles/panel-point.css).
 
 import { el, button } from '../../lesson-kit/dom.js';
 import { BRIDGE as B, M0, CREW, LAYOUTS, DISCLAIMERS, RT } from '../logic/model.js';
@@ -31,7 +32,7 @@ export function layoutSheet(ctx, cert) {
       el('figcaption', { class: 'ls-small' }, 'One side truss, panel points L0–L8 and U0–U8.')),
       tbl([row('Span', `${M0.span} ft`, 'the brief (given)'), row('Panels', `${B.panels} × ${B.panel} ft`, 'the brief (given)'), row('Depth (posts)', `${B.depth} ft`, 'the brief (given)'),
         row('Diagonal', cell(saved(P, 'tp-diagonal'), ' ft'), 'your answer, Lesson 5')])),
-    el('section', null, el('h3', { class: 'ls-h3' }, '2. The end panel’s angles'), el('figure', { class: 'pp-fig pp-fig--small' }, endPanel({ exterior: true })),
+    el('section', { class: 'pp-sheet-side' }, el('h3', { class: 'ls-h3' }, '2. The end panel’s angles'), el('figure', { class: 'pp-fig pp-fig--small' }, endPanel({ exterior: true })),
       tbl([row('∠L0 (post meets chord)', '90°', 'given'), row('∠U0 (post–diagonal)', cell(saved(P, 'ta-sum-pratt'), '°'), 'your answer, Lesson 2'),
         row('∠L1 (chord–diagonal)', `${M0.ang.L1}°`, 'the drawing'), row('Exterior angle at L1', cell(saved(P, 'ta-exterior'), '°'), 'your answer, Lesson 2')])),
     el('section', null, el('h3', { class: 'ls-h3' }, '3. Why the panels match'),

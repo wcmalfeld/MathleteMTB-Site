@@ -166,8 +166,11 @@ The owner approved all seven fixes in chat ("I approve all the fixes"). The verd
   - The rendered page was looked at: everything is black and legible, and all four sections and the notes fit on the page.
 - **The article scan:** 0 slips in the lab's text. The scan's only hits were correct "an 18 in" phrases that the pattern itself caught.
 
-### Still open
+**Status:** every finding is fixed.
 
-- **Owner sign-off** of the kit changes: `controls.js` `segs` (this round) and `polygons.js` (from the build).
-- **Gate C:** the owner's sign-off.
-- **Panel Point's print bug** (the same near-white headings, noted above as pre-existing) is out of scope and **not fixed**.
+## Gate C
+
+**Signed off 2026-12-04** by the owner, in chat: "do 1, 2 and 4 now. I sign off on all of them." That covers:
+- the kit changes: `lesson-kit/polygons.js` (from the build) and the `controls.js` `segs` focus fix (from this review)
+- Wayfinder itself (Gate C)
+- the fix to Panel Point's print bug, which is recorded in `reports/geometry-u3-triangles-review.md`

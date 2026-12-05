@@ -131,7 +131,26 @@
   .panel .pp-len { font-size: 20px; }
   .panel .pp-ang-t { font-size: 20px; }
 }
+@page { size: letter; margin: 0.45in; }
 @media print {
-  .panel .ls-top, .panel .ms-crumbs, .panel .ls-section-foot, .panel .pp-noprint, .panel .ms-mission > .ls-section-head { display: none; }
-  .panel, .panel .ls-card { background: #fff; color: #000; }
+  .panel .ls-top, .panel .ms-crumbs, .panel .ls-section-foot, .panel .pp-noprint, .panel .ms-mission > .ls-section-head, .panel .ls-skip { display: none; }
+  .panel, .panel .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .panel, .panel .ls-wrap, .panel .ls-main, .panel .ms-mission { min-height: 0; padding: 0; margin: 0; }
+  /* The layout sheet on one Letter page, all text black (the screen theme's light text would vanish on paper). */
+  .panel .pp-sheet, .panel .pp-sheet h2, .panel .pp-sheet h3, .panel .pp-sheet p, .panel .pp-sheet b, .panel .pp-sheet span, .panel .pp-sheet th, .panel .pp-sheet td, .panel .pp-sheet caption, .panel .pp-sheet figcaption, .panel .pp-sheet li, .panel .pp-sheet .ls-kicker, .panel .pp-sheet .ls-small { color: #000 !important; }
+  .panel .pp-sheet p, .panel .pp-sheet b, .panel .pp-sheet span, .panel .pp-sheet th, .panel .pp-sheet td, .panel .pp-sheet caption, .panel .pp-sheet figcaption, .panel .pp-sheet li { font-size: 8.5pt; line-height: 1.18; }
+  .panel .pp-sheet .ls-kicker { font-size: 7.5pt; margin: 0; }
+  .panel .pp-sheet h2 { font-size: 15pt; line-height: 1.1; margin: 0 0 2px; }
+  .panel .pp-sheet h3 { font-size: 10pt; margin: 0 0 3px; }
+  .panel .pp-sheet section { margin: 6px 0 0; break-inside: avoid; }
+  .panel .pp-sheet .pp-fig { margin: 0 0 3px; padding: 0; background: none; }
+  .panel .pp-sheet svg { display: block; width: auto; max-width: 100%; max-height: 1.25in; }
+  .panel .pp-sheet .ls-table th, .panel .pp-sheet .ls-table td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 7.5pt; line-height: 1.15; }
+  .panel .pp-sheet .ls-table td *, .panel .pp-sheet .ls-table th * { font-size: inherit; }
+  .panel .pp-sheet .ls-table thead th { font-size: 7pt; }
+  .panel .pp-sheet-side { display: grid; grid-template-columns: 2.2in 1fr; column-gap: 16px; align-items: start; }
+  .panel .pp-sheet-side > h3 { grid-column: 1 / -1; }
+  .panel .pp-sheet-side svg { max-height: 1.5in; }
+  .panel .pp-sheet .pp-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 8px; }
+  .panel .pp-sheet .pp-notes p { font-size: 7pt; line-height: 1.15; margin: 0 0 1px; }
 }

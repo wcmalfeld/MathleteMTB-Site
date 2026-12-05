@@ -211,5 +211,8 @@ ok('F7: the layout sheet shows a long typed decimal to the hundredth (6.92820323
 ok('F8: the mirror panels flip over, then slide onto the left-end panel, in steps; Unit 1 recaps link to Drawing Board (#angles, #parallel)', /const flipped = \(pts, step\) => \(step \? pts\.map\(\(\[x, y\]\) => \[32 - x - \(step === 2 \? 12 : 0\), y\]\) : pts\)/.test(labsSrc) && [[20, 6], [20, 0], [12, 0]].map(([x, y]) => [32 - x - 12, y]).join() === [[0, 6], [0, 0], [8, 0]].join() && /'\.\.\/drawing-board\/#' \+ r\[0\]/.test(pp) && /sum: \['parallel'/.test(pp) && /exterior: \['angles'/.test(pp));
 ok('F9: tc-both classifies 8, 8, 8√2 from its squares (64, 64, 128): isosceles and right', TR.bySides(...M.SHAPES.half45.sq) === 'isosceles' && QQ['tc-both'].options.filter(o => o.correct).map(o => o.text).sort().join() === 'isosceles,right');
 
+const ppCss = readFileSync(new URL('styles/panel-point.css', base), 'utf8');
+ok('Print (Wayfinder review, out-of-scope note): the layout sheet prints on one Letter page in black, sections kept whole', /@page \{ size: letter/.test(ppCss) && /\.panel \.pp-sheet h2[^{]*\{ color: #000 !important/.test(ppCss) && /break-inside: avoid/.test(ppCss) && /pp-sheet-side/.test(sheetSrc) && /one Letter page/.test(sheetSrc));
+
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

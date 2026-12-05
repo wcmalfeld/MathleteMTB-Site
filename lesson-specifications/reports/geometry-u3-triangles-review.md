@@ -210,3 +210,32 @@ The audit's fixed `tg-ssa` note still describes the old 37° numbers; the 30° c
 ## Gate C
 
 **Signed off 2026-12-04** by the owner, in chat: "I sign off Panel Point (Gate C)". The same day the teacher-curriculum bundle was rebuilt and uploaded (`node scripts/admin.mjs lessons-upload`: 41 lesson plans uploaded, 0 unchanged).
+
+## Later fix: the printed layout sheet (2026-12-04)
+
+The Wayfinder review (`reports/geometry-u4-quadrilaterals-and-polygons-review.md`) found that Panel Point had the same print bug as Wayfinder:
+- The screen theme's light headings and row labels printed near-white on white.
+- The layout sheet printed on **3 pages**, though A9 asks for one printable page.
+
+The owner approved the fix in chat: "do 1, 2 and 4 now. I sign off on all of them."
+
+**What changed:**
+- **`styles/panel-point.css`:** new print rules.
+  - Letter page with 0.45 in margins.
+  - All sheet text is forced to black.
+  - Type and figures are compacted for print.
+  - Sections don't split across pages.
+  - The wrapper's screen padding and full-height minimum are removed in print.
+  - The notes box gets a plain black rule.
+- **`components/sheet.js`:** section 2 gets the class `pp-sheet-side`, so in print its end-panel figure sits beside its table. The header comment now says where the print rules live.
+- **The screen view is unchanged.**
+
+**Checks:**
+
+| Check | Result |
+|---|---|
+| Print PDF, Chrome Letter | `/Count 1` empty and `/Count 1` with an 80-word `tg-why` answer (3 pages each before) |
+| Rendered page | Looked at: black, legible, all five sections and the notes on the page |
+| `node scripts/test-panel-point.mjs` | `64/64 checks passed.` (one new print check) |
+| `node scripts/check-site.mjs` | `521/521 checks passed.` |
+| The Panel Point browser run-through | `69 ok, 0 failed` |
