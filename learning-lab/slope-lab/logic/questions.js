@@ -87,13 +87,13 @@ export const OBJECTIVES = [
   { id: 'linear', name: 'Linear Relationships', ideas: ['constant-rate', 'linear', 'representations'] },
   { id: 'prop', name: 'Proportional Relationships', ideas: ['proportional', 'k-value'] }
 ];
+// (Spec §31's "pixel distances" mistake can't happen here: points snap to grid crossings and are read as coordinate values, so it has no code.)
 export const MISCONCEPTIONS = {
   'swap-xy': 'Reversing the x- and y-coordinates',
   'quadrant-signs': 'Confusing the quadrants',
   'axis-quadrant': 'Forgetting that points on an axis aren’t in a quadrant',
   'scale-count': 'Counting grid intervals without reading the axis scale',
   'same-scale': 'Assuming both axes use the same scale',
-  'pixel-distance': 'Using distances on the screen instead of coordinate values',
   'run-over-rise': 'Dividing run by rise',
   'reversed-numerator': 'Subtracting the coordinates in different orders',
   'divide-zero': 'Treating a vertical line’s slope as a number (dividing by zero)',
@@ -162,22 +162,28 @@ export function scoutPractice(n) {
 
 // ================================================================ Stage 02: Plot Your Line
 const profFig = (o = {}) => ({ kind: 'profile', rows: PROFILE, ...o });
+// Values read from the fictional profile (review M8: answers come from the data, never typed in).
+const yAt = x => PROFILE.find(p => p[0] === x)[1];
+const FLAT_AT = PROFILE.find((p, i) => PROFILE[i + 1] && PROFILE[i + 1][1] === p[1])[0];
+const DESC_AT = PROFILE.find((p, i) => PROFILE[i + 1] && PROFILE[i + 1][1] < p[1])[0];
+const [FIN_X, FIN_Y] = PROFILE[PROFILE.length - 1];
 const M2 = {
   'pl-route': { type: 'plot', ideas: ['plot'], level: 'beginner', prompt: 'Plot the five GPS readings from the route table. Click the grid (points snap to grid crossings) or type the coordinates.', grid: { x: [-1, 9], y: [-2, 6] }, targets: ROUTE, connect: true,
     hints: ['x first (across), then y (up or down).', 'The trailhead is the origin.', 'The finish has a negative y: below the x-axis.'], solution: ROUTE.map(p => `${p.name} ${pt(p)}`).join(', ') + '.' },
-  'pl-profile': { type: 'plot', ideas: ['plot', 'scales'], level: 'intermediate', prompt: 'Build the elevation profile: plot the seven (distance, elevation) readings. The axes have different scales: 100 m across, 5 m up.', grid: { x: [0, 600], y: [1195, 1220], sx: 100, sy: 5, xLabel: 'Horizontal distance (m)', yLabel: 'Elevation (m)', profile: true },
+  'pl-profile': { type: 'plot', ideas: ['plot', 'scales'], level: 'intermediate', prompt: 'Build the elevation profile: plot the seven (distance, elevation) readings. The axes have different scales: 100 m across, 5 m up.', grid: { x: [0, 600], y: [1195, 1220], sx: 100, sy: 5, xLabel: 'Horizontal distance (m)', yLabel: 'Elevation (m)', profile: true, noLabels: true },
     targets: PROFILE.map(([x, y], i) => ({ x, y, name: ['Start', 'Climb 1', 'Climb 2', 'Highest point', 'Flat end', 'Descent 1', 'Finish'][i] })), connect: true,
     hints: ['Each point is (distance, elevation).', 'Read each axis with its own scale: 100 m per step across, 5 m per step up.', 'The elevations go 1200, 1205, 1210, 1215, 1215, 1210, 1205.'], solution: 'The points climb to 1215 m at 300 m, stay flat to 400 m, then descend to 1205 m at 600 m.' },
-  'pl-r200': { type: 'number', ideas: ['read-graph'], level: 'beginner', label: 'Elevation', unit: 'm', answer: 1210, prompt: 'What is the elevation at a horizontal distance of 200 m?', traps: [{ value: 200, code: 'swap-xy', message: '200 is the distance (x). Read the elevation (y) there.' }],
-    hints: ['Find 200 on the horizontal axis.', 'Go up to the profile.', 'Read across to the elevation axis.'], solution: 'At x = 200 the profile is at 1210 m: the point (200, 1210).' },
+  'pl-r200': { type: 'number', ideas: ['read-graph'], level: 'beginner', label: 'Elevation', unit: 'm', answer: yAt(200), prompt: 'What is the elevation at a horizontal distance of 200 m?', traps: [{ value: 200, code: 'swap-xy', message: '200 is the distance (x). Read the elevation (y) there.' }],
+    hints: ['Find 200 on the horizontal axis.', 'Go up to the profile.', 'Read across to the elevation axis.'], solution: `At x = 200 the profile is at ${yAt(200)} m: the point (200, ${yAt(200)}).` },
   'pl-peak': { type: 'choice', ideas: ['read-graph'], level: 'intermediate', prompt: 'Where along the route is the trail highest?',
     options: [opt('a', 'From 300 m to 400 m, at 1215 m', true), opt('b', 'At 600 m', false, 'read-graph', 'That’s the finish, at 1205 m.'), opt('c', 'At 1215 m along the route', false, 'swap-xy', '1215 m is the elevation, not the distance.'), opt('d', 'Only at 400 m', false, 'read-graph', 'It reaches 1215 m at 300 m and stays there until 400 m.')],
     hints: ['Look for the largest y-value.', 'More than one point might share it.', 'Read their x-values.'], solution: 'The highest elevation, 1215 m, is reached at 300 m and held until 400 m.' },
-  'pl-flat': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Distance', unit: 'm', answer: 300, prompt: 'At what distance does the flat section begin?',
-    traps: [{ value: 1215, code: 'swap-xy', message: 'That’s the elevation. Where along the route (x) does it level off?' }], hints: ['Flat means the elevation stops changing.', 'Find where the profile goes level.', 'Read the x-value.'], solution: 'At 300 m: from (300, 1215) to (400, 1215) the elevation stays the same.' },
-  'pl-desc': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Distance', unit: 'm', answer: 400, prompt: 'Where does the descent begin?', hints: ['After the flat section…', '…the elevation starts to fall.', 'Read that x-value.'], solution: 'At 400 m, the end of the flat section.' },
-  'pl-finish': { type: 'number', ideas: ['read-graph'], level: 'beginner', label: 'Elevation', unit: 'm', answer: 1205, prompt: 'What is the finishing elevation?', traps: [{ value: 600, code: 'swap-xy', message: '600 m is the distance. The elevation is the y-value.' }],
-    hints: ['The finish is the last point.', 'At x = 600.', 'Read its y-value.'], solution: '1205 m: the last point is (600, 1205).' },
+  'pl-flat': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Distance', unit: 'm', answer: FLAT_AT, prompt: 'At what distance does the flat section begin?',
+    traps: [{ value: yAt(FLAT_AT), code: 'swap-xy', message: 'That’s the elevation. Where along the route (x) does it level off?' }], hints: ['Flat means the elevation stops changing.', 'Find where the profile goes level.', 'Read the x-value.'], solution: 'At 300 m: from (300, 1215) to (400, 1215) the elevation stays the same.' },
+  'pl-desc': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Distance', unit: 'm', answer: DESC_AT, prompt: 'Where does the descent begin?',
+    traps: [{ value: yAt(DESC_AT), code: 'swap-xy', message: 'That’s the elevation. Where along the route (x) does it start to fall?' }, { value: FLAT_AT, code: 'read-graph', message: 'That’s where the flat section begins. The descent starts where the flat section ends.' }], hints: ['After the flat section…', '…the elevation starts to fall.', 'Read that x-value.'], solution: `At ${DESC_AT} m, the end of the flat section.` },
+  'pl-finish': { type: 'number', ideas: ['read-graph'], level: 'beginner', label: 'Elevation', unit: 'm', answer: FIN_Y, prompt: 'What is the finishing elevation?', traps: [{ value: FIN_X, code: 'swap-xy', message: '600 m is the distance. The elevation is the y-value.' }],
+    hints: ['The finish is the last point.', 'At x = 600.', 'Read its y-value.'], solution: `${FIN_Y} m: the last point is (${FIN_X}, ${FIN_Y}).` },
   'pl-pat-a': { type: 'choice', ideas: ['patterns'], level: 'beginner', prompt: 'Table A: each time the distance goes up by 100 m, what happens to the elevation?', fig: tableFig(PATTERN_A, ['Distance x (m)', 'Elevation y (m)']),
     options: [opt('a', 'It goes up by 5 m every time', true), opt('b', 'It goes up by 100 m', false, 'swap-xy', '100 m is the change in distance.'), opt('c', 'It changes by a different amount each time', false, 'constant-rate', '1200 → 1205 → 1210 → 1215: the same each time.'), opt('d', 'It goes down', false, 'slope-sign', 'The elevations increase.')],
     hints: ['Subtract each elevation from the next.', '1205 − 1200, 1210 − 1205…', 'Compare the changes.'], solution: 'It rises 5 m for every 100 m: 1200, 1205, 1210, 1215.' },
@@ -185,15 +191,16 @@ const M2 = {
     options: [opt('a', 'It always climbs, but by different amounts: +5, +6, +4', true), opt('b', 'It climbs 5 m every 100 m', false, 'constant-rate', '1205 → 1211 is +6, then 1211 → 1215 is +4.'), opt('c', 'It stays flat', false, 'read-graph', 'The elevations change.'), opt('d', 'It climbs then descends', false, 'read-graph', 'Every change is positive.')],
     hints: ['Work out each change.', diffText(PATTERN_B) + '.', 'Are they the same?'], solution: `Changes ${diffText(PATTERN_B)}: always up, but not by the same amount each time.` },
   'pl-miss': { type: 'number', ideas: ['patterns', 'read-graph'], level: 'advanced', label: 'Elevation', unit: 'm', answer: MISSING.answer, prompt: 'One waypoint is missing from this steady climb. Use the table and graph to find the elevation at 200 m.', fig: { kind: 'missing', rows: MISSING.rows },
-    traps: [{ value: 1186, code: 'read-graph', message: 'That’s the elevation at 100 m.' }], hints: ['Look at how the known elevations change.', 'Each 100 m adds 6 m.', '1186 + 6.'], solution: '1180, 1186, 1192, 1198, 1204: each 100 m adds 6 m, so (200, 1192).' }
+    traps: [{ value: MISSING.rows[1][1], code: 'read-graph', message: 'That’s the elevation at 100 m.' }], hints: ['Look at how the known elevations change.', 'Each 100 m adds 6 m.', '1186 + 6.'], solution: '1180, 1186, 1192, 1198, 1204: each 100 m adds 6 m, so (200, 1192).' }
 };
 
 // ================================================================ Stage 03: Measure the Grade
 const lineFig = (p1, p2, o = {}) => ({ kind: 'lines', p1, p2, ...o });
+const CLIMB = slope(P(0, 1200), P(300, 1215));
 const M3 = {
   'gr-rr': { type: 'fields', ideas: ['slope'], level: 'beginner', prompt: 'The climb goes from (0, 1200) to (300, 1215). Find the rise and the run.', fig: lineFig(P(0, 1200), P(300, 1215), { tri: true }),
-    fields: [{ id: 'rise', label: 'Rise (change in y)', answer: 15, unit: 'm', traps: [{ value: 1215, code: 'read-graph', message: 'That’s an elevation. The rise is the change: 1215 − 1200.' }] },
-      { id: 'run', label: 'Run (change in x)', answer: 300, unit: 'm', traps: [{ value: 15, code: 'swap-xy', message: 'That’s the rise. The run is the change in x.' }] }],
+    fields: [{ id: 'rise', label: 'Rise (change in y)', answer: N(CLIMB.rise), unit: 'm', traps: [{ value: 1215, code: 'read-graph', message: 'That’s an elevation. The rise is the change: 1215 − 1200.' }] },
+      { id: 'run', label: 'Run (change in x)', answer: N(CLIMB.run), unit: 'm', traps: [{ value: N(CLIMB.rise), code: 'swap-xy', message: 'That’s the rise. The run is the change in x.' }] }],
     hints: ['Rise = change in y; run = change in x.', 'Rise: 1215 − 1200.', 'Run: 300 − 0.'], solution: 'Rise = 1215 − 1200 = 15 m. Run = 300 − 0 = 300 m.' },
   'gr-m': slopeNum(P(0, 1200), P(300, 1215), { level: 'beginner', prompt: 'Now the slope: m = rise ÷ run.', after: 'For every 1 m across, the trail climbs 0.05 m' }),
   'gr-pct': { type: 'number', ideas: ['grade'], level: 'beginner', label: 'Grade', unit: '%', answer: N(grade(new Frac(1, 20))), prompt: 'Convert the slope 0.05 to a percentage grade.',
@@ -236,7 +243,8 @@ const M4 = {
   'tr-neg': kindQ(P(100, 1210), P(200, 1205), 'A descent: (100, 1210) to (200, 1205). What kind of slope?'),
   'tr-neg-m': slopeNum(P(100, 1210), P(200, 1205), { ideas: ['slope', 'slope-sign'], level: 'beginner', prompt: 'And its slope?' }),
   'tr-zero': kindQ(P(200, 1210), P(300, 1210), 'A flat connector: (200, 1210) to (300, 1210). What kind of slope?'),
-  'tr-zero-m': { type: 'number', ideas: ['slope', 'slope-sign'], level: 'beginner', label: 'm', answer: 0, prompt: 'And its slope?', hints: ['Rise = 1210 − 1210.', 'Run = 100.', '0 ÷ 100.'], solution: 'm = 0 / 100 = 0.' },
+  'tr-zero-m': { type: 'number', ideas: ['slope', 'slope-sign'], level: 'beginner', label: 'm', answer: N(slope(P(200, 1210), P(300, 1210)).value), prompt: 'And its slope?',
+    traps: [{ value: 1210, code: 'read-graph', message: 'That’s the elevation. The slope is the change in elevation ÷ the change in distance.' }, { value: 100, code: 'read-graph', message: 'That’s the run. Divide the rise (here 0) by it.' }], hints: ['Rise = 1210 − 1210.', 'Run = 100.', '0 ÷ 100.'], solution: 'm = 0 / 100 = 0.' },
   'tr-und': kindQ(P(200, 1210), P(200, 1220), 'On the coordinate plane: (200, 1210) to (200, 1220). What kind of slope?', { level: 'intermediate', solution: 'Undefined: the run is 200 − 200 = 0, and dividing by 0 isn’t defined. The line is vertical.' }),
   'tr-und-real': { type: 'choice', ideas: ['slope-sign'], level: 'intermediate', prompt: 'Does an undefined slope describe a trail you could ride?',
     options: [opt('a', 'No: it’s a vertical line on a graph, a mathematical idea, not a rideable trail', true), opt('b', 'Yes: it’s the steepest possible trail', false, 'divide-zero', 'A vertical line has no horizontal run at all.'), opt('c', 'Yes: undefined means very steep', false, 'divide-zero', 'Undefined means the calculation can’t be done (÷ 0), not “very steep”.'), opt('d', 'It means a flat trail', false, 'slope-sign', 'Flat is zero slope.')],
@@ -255,12 +263,13 @@ const M4 = {
 
 // ================================================================ Stage 05: Analyze Rider Data
 const rowsText = rows => rows.map(r => `(${S(r[0])}, ${S(r[1])})`).join(', ');
+const T2E = [[0, 0], [1, 150], [2, 300], [3, 450]];
 const M5 = {
-  'ld-plus': { type: 'number', ideas: ['constant-rate'], level: 'beginner', label: 'Change', unit: 'm', answer: 5, prompt: 'A simplified fire-road climb (table). Every time the horizontal distance increases by 100 m, how much does the elevation increase?', fig: tableFig(PATTERN_A, ['Distance (m)', 'Elevation (m)']),
+  'ld-plus': { type: 'number', ideas: ['constant-rate'], level: 'beginner', label: 'Change', unit: 'm', answer: N(firstDifferences(PATTERN_A)[0]), prompt: 'A simplified fire-road climb (table). Every time the horizontal distance increases by 100 m, how much does the elevation increase?', fig: tableFig(PATTERN_A, ['Distance (m)', 'Elevation (m)']),
     traps: [{ value: 100, code: 'swap-xy', message: '100 m is the change in distance.' }], hints: ['Find each change in elevation.', '1205 − 1200.', 'Is it the same every time?'], solution: '+5 m every time: a constant rate of change, so the relationship is linear.' },
   'ld-m': { type: 'number', ideas: ['constant-rate', 'slope'], level: 'beginner', label: 'm', answer: N(lineOf(PATTERN_A).m), prompt: 'So the rate of change is m = change in y ÷ change in x = ?',
     traps: [{ value: 5, code: 'constant-rate', message: '5 is the change in y. Divide by the change in x, 100.' }, { value: 20, code: 'run-over-rise', message: '5 ÷ 100, not 100 ÷ 5.' }], hints: ['m = Δy ÷ Δx.', '5 ÷ 100.', 'As a decimal.'], solution: 'm = 5 ÷ 100 = 0.05 m of elevation per meter of horizontal distance.' },
-  'ld-eq': { type: 'expression', ideas: ['representations', 'constant-rate'], level: 'intermediate', label: 'y =', answer: '1200 + 0.05x', vars: ['x'], prompt: 'Write an equation for the elevation y after x meters of horizontal distance.',
+  'ld-eq': { type: 'expression', ideas: ['representations', 'constant-rate'], level: 'intermediate', label: 'y =', answer: `${S(lineOf(PATTERN_A).b)} + ${S(lineOf(PATTERN_A).m)}x`, vars: ['x'], prompt: 'Write an equation for the elevation y after x meters of horizontal distance.',
     traps: [{ expr: '0.05x', code: 'linear-proportional', message: 'The climb starts at 1200 m, not 0: add the starting elevation.' }, { expr: '1200x + 0.05', code: 'representations', message: 'The rate (0.05) multiplies x; 1200 is the starting value.' }, { expr: '1200 + 5x', code: 'constant-rate', message: '5 m is per 100 m. Per meter it’s 0.05.' }],
     hints: ['Start value + rate × x.', 'Start: 1200 m.', 'Rate: 0.05 per meter.'], solution: 'y = 1200 + 0.05x: start at 1200 m, gain 0.05 m per horizontal meter.' },
   'ld-a': { type: 'choice', keepOrder: true, ideas: ['linear'], level: 'beginner', prompt: 'Example A, a constant-grade climb. Linear or not?', fig: tableFig(PATTERN_A), options: LIN_OPTS(PATTERN_A, 'Differences: ' + diffText(PATTERN_A) + '.'), hints: ['x goes up by 100 each row.', 'Find the changes in y.', diffText(PATTERN_A) + '.'], solution: `Linear: ${diffText(PATTERN_A)} for every 100 m.` },
@@ -279,8 +288,8 @@ const M5 = {
   'ld-g2t': { type: 'choice', ideas: ['representations'], level: 'advanced', prompt: 'A graph is a straight line through (0, 1500) and (100, 1504). Which table could it come from?', fig: { kind: 'grid', grid: { x: [0, 300], y: [1495, 1515], sx: 50, sy: 5, xLabel: 'Distance (m)', yLabel: 'Elevation (m)', profile: true }, points: [{ x: 0, y: 1500, label: '(0, 1500)' }, { x: 100, y: 1504, label: '(100, 1504)' }], line: [[0, 1500], [300, 1512]] },
     options: [opt('a', '0 → 1500, 100 → 1504, 200 → 1508, 300 → 1512', true), opt('b', '0 → 1500, 100 → 1504, 200 → 1510, 300 → 1512', false, 'constant-rate', 'A straight line changes by the same amount every 100 m.'), opt('c', '0 → 0, 100 → 4, 200 → 8, 300 → 12', false, 'linear-proportional', 'The line starts at 1500, not 0.'), opt('d', '0 → 1500, 100 → 1600, 200 → 1700', false, 'swap-xy', 'The elevation rises 4 m per 100 m, not 100.')],
     hints: ['Find the rate from the two points.', '+4 m per 100 m.', 'Keep adding 4.'], solution: '+4 m every 100 m from 1500: 1500, 1504, 1508, 1512.' },
-  'ld-t2e': { type: 'expression', ideas: ['representations'], level: 'advanced', label: 'd =', answer: '150t', vars: ['t'], prompt: 'A table of a rider’s distance d (m) against time t (min): (0, 0), (1, 150), (2, 300), (3, 450). Write its equation.',
-    traps: [{ expr: 't + 150', code: 'representations', message: 'Distance goes up 150 every minute: multiply.' }, { expr: '150', code: 'representations', message: 'Include t: the distance depends on time.' }], hints: ['How much does d increase each minute?', '150.', 'Starting at 0.'], solution: 'd = 150t.' },
+  'ld-t2e': { type: 'expression', ideas: ['representations'], level: 'advanced', label: 'd =', answer: `${S(proportional(T2E).k)}t`, vars: ['t'], prompt: `A table of a rider’s distance d (m) against time t (min): ${rowsText(T2E)}. Write its equation.`,
+    traps: [{ expr: 't + 150', code: 'representations', message: 'Distance goes up 150 every minute: multiply.' }, { expr: '150', code: 'representations', message: 'Include t: the distance depends on time.' }], hints: ['How much does d increase each minute?', '150.', 'Starting at 0.'], solution: `d = ${S(proportional(T2E).k)}t.` },
   'ld-e2w': { type: 'choice', ideas: ['representations'], level: 'advanced', prompt: 'Which description matches y = 900 + 0.08x (y = elevation in m, x = horizontal distance in m)?',
     options: [opt('a', 'A climb starting at 900 m that rises 8 m for every 100 m across', true), opt('b', 'A climb starting at 0 that rises 900 m', false, 'representations', '900 is the starting elevation.'), opt('c', 'A descent of 0.08 m per meter', false, 'slope-sign', 'The rate is positive: a climb.'), opt('d', 'A rider at 900 m/min', false, 'representations', 'x and y are distances and elevations here.')],
     hints: ['b = 900 is where it starts.', 'm = 0.08 per meter.', '0.08 × 100 = 8 per 100 m.'], solution: 'Start at 900 m and rise 0.08 m per meter (8 m per 100 m): an 8% climb.' }
@@ -291,20 +300,29 @@ export const LIN_PRACTICE = [
   { rows: [[0, 12], [2, 18], [4, 26], [6, 30]], h: ['x', 'y'] }, { rows: [[0, 0], [2, 360], [4, 720], [6, 1080]], h: ['Time (min)', 'Distance (m)'] }
 ];
 export const LIN_PRACTICE_IDS = ['lx-lin', 'lx-rate'];
+// Practice traps from the table itself (review M9): reading a y-value, the change in y without dividing, run ÷ rise.
+function rateTraps(rows) {
+  const dy = rows[1][1] - rows[0][1], dx = rows[1][0] - rows[0][0];
+  return [{ value: rows[1][1], code: 'read-graph', message: `${S(rows[1][1])} is a y-value. The rate is the change in y ÷ the change in x.` },
+    { value: dy, code: 'constant-rate', message: `${S(dy)} is the change in y. Divide by the change in x, ${S(dx)}.` },
+    ...(dy ? [{ value: dx / dy, code: 'run-over-rise', message: 'That’s run ÷ rise. The change in y goes on top.' }] : [])];
+}
 export function linPractice(n) {
   const X = pick(LIN_PRACTICE, n), lin = isLinear(X.rows), R = rates(X.rows);
   return tidy({ brief: `Ride dataset ${n + 1}: ${rowsText(X.rows)}.`,
     'lx-lin': { type: 'choice', keepOrder: true, ideas: ['linear'], level: 'advanced', prompt: 'Is this relationship linear?', fig: tableFig(X.rows, X.h), options: LIN_OPTS(X.rows, 'Rates between points: ' + R.map(S).join(', ') + '.'),
       hints: ['Are the x-values equally spaced?', 'Compare Δy ÷ Δx between each pair of points.', 'Rates: ' + R.map(S).join(', ') + '.'], solution: (lin ? 'Linear' : 'Not linear') + ': rates ' + R.map(S).join(', ') + '.' },
-    'lx-rate': { type: 'number', ideas: ['constant-rate'], level: 'advanced', label: 'Rate', answer: N(R[0]), tolerance: 1e-6, prompt: 'What is the rate of change between the first two points?', hints: ['Δy ÷ Δx.', `${S(X.rows[1][1])} − ${S(X.rows[0][1])} over ${S(X.rows[1][0])} − ${S(X.rows[0][0])}.`, 'Divide.'], solution: `${S(R[0])}.` } });
+    'lx-rate': { type: 'number', ideas: ['constant-rate'], level: 'advanced', label: 'Rate', answer: N(R[0]), tolerance: 1e-6, prompt: 'What is the rate of change between the first two points?', traps: rateTraps(X.rows), hints: ['Δy ÷ Δx.', `${S(X.rows[1][1])} − ${S(X.rows[0][1])} over ${S(X.rows[1][0])} − ${S(X.rows[0][0])}.`, 'Divide.'], solution: `${S(R[0])}.` } });
 }
 
 // ================================================================ Stage 06: Find Your Flow
+const K_SPEED = proportional(SPEED_TABLE).k, PACE = 180, TABLE_K = [[0, 0], [2, 420], [3, 630], [5, 1050]], K_TABLE = proportional(TABLE_K).k;
+const kOf = r => proportional([[0, 0], ...RIDERS[r]]).k;
 const M6 = {
-  'pf-eq': { type: 'expression', ideas: ['proportional'], level: 'beginner', label: 'd =', answer: '240t', vars: ['t'], prompt: 'A rider travels 240 m per minute. Write the relationship between distance d and time t.', fig: tableFig(SPEED_TABLE, ['Time t (min)', 'Distance d (m)']),
+  'pf-eq': { type: 'expression', ideas: ['proportional'], level: 'beginner', label: 'd =', answer: `${S(K_SPEED)}t`, vars: ['t'], prompt: 'A rider travels 240 m per minute. Write the relationship between distance d and time t.', fig: tableFig(SPEED_TABLE, ['Time t (min)', 'Distance d (m)']),
     traps: [{ expr: 't + 240', code: 'representations', message: 'Distance grows by 240 each minute: 240 × t.' }, { expr: 't/240', code: 'run-over-rise', message: 'd = 240t: distance = speed × time.' }], hints: ['How far each minute?', '240 × the number of minutes.', 'd = …'], solution: 'd = 240t.' },
-  'pf-k': { type: 'number', ideas: ['k-value'], level: 'beginner', label: 'k', answer: N(new Frac(480, 2)), prompt: 'Find k from the table using k = y ÷ x with the row (2, 480).',
-    traps: [{ value: N(new Frac(2, 480)), code: 'run-over-rise', message: 'k = y ÷ x: 480 ÷ 2.' }], hints: ['k = d ÷ t.', '480 ÷ 2.', 'Same as the speed.'], solution: 'k = 480 ÷ 2 = 240.' },
+  'pf-k': { type: 'number', ideas: ['k-value'], level: 'beginner', label: 'k', answer: N(new Frac(SPEED_TABLE[2][1], SPEED_TABLE[2][0])), prompt: 'Find k from the table using k = y ÷ x with the row (2, 480).',
+    traps: [{ value: N(new Frac(SPEED_TABLE[2][0], SPEED_TABLE[2][1])), code: 'run-over-rise', message: 'k = y ÷ x: 480 ÷ 2.' }], hints: ['k = d ÷ t.', '480 ÷ 2.', 'Same as the speed.'], solution: 'k = 480 ÷ 2 = 240.' },
   'pf-units': { type: 'choice', ideas: ['k-value'], level: 'beginner', prompt: 'What are the units of k = 240?', options: [opt('a', 'Meters per minute', true), opt('b', 'Minutes per meter', false, 'run-over-rise', 'k = distance ÷ time.'), opt('c', 'Meters', false, 'k-value', 'k is a rate.'), opt('d', 'Minutes', false, 'k-value', 'k is a rate.')],
     hints: ['k = y ÷ x.', 'y is meters, x is minutes.', 'm ÷ min.'], solution: 'Meters per minute: k = distance ÷ time.' },
   'pf-verify': { type: 'choice', ideas: ['k-value', 'proportional'], level: 'intermediate', prompt: 'Check every row: 240/1, 480/2, 720/3, 960/4. What do you find?',
@@ -319,18 +337,22 @@ const M6 = {
   'pf-all': { type: 'choice', ideas: ['proportional'], level: 'advanced', prompt: 'Which statement is true?',
     options: [opt('a', 'All proportional relationships are linear, but not all linear relationships are proportional', true), opt('b', 'All linear relationships are proportional', false, 'linear-proportional', 'e = 1200 + 0.05x is linear but not proportional.'), opt('c', 'Proportional relationships are never linear', false, 'linear-proportional', 'y = kx is a straight line.'), opt('d', 'A relationship is proportional if one ratio y/x is a whole number', false, 'k-value', 'Every ratio must match, and the graph must pass through the origin.')],
     hints: ['Is y = kx a straight line?', 'Does every straight line pass through the origin?', 'Think of e = 1200 + 0.05x.'], solution: 'y = kx is always a straight line through the origin, but lines like y = 1200 + 0.05x are linear without being proportional.' },
-  'pf-180': { type: 'expression', ideas: ['proportional'], level: 'intermediate', label: 'd =', answer: '180t', vars: ['t'], prompt: 'A rider travels at a constant 180 m per minute. Write the equation.', hints: ['d = kt.', 'k = 180.', 'd = 180t.'], solution: 'd = 180t.' },
-  'pf-180-vals': { type: 'fields', ideas: ['proportional'], level: 'intermediate', prompt: 'Use d = 180t: how far after 1, 2 and 5 minutes?',
-    fields: [{ id: 'a', label: 'After 1 min', unit: 'm', answer: 180 }, { id: 'b', label: 'After 2 min', unit: 'm', answer: 360 }, { id: 'c', label: 'After 5 min', unit: 'm', answer: 900, traps: [{ value: 185, code: 'representations', message: 'Multiply: 180 × 5.' }] }],
-    hints: ['Substitute each t.', '180 × 2.', '180 × 5.'], solution: '180 m, 360 m and 900 m.' },
-  'pf-table-k': { type: 'number', ideas: ['k-value'], level: 'advanced', label: 'k', unit: 'm/min', answer: 210, prompt: 'A table: (0, 0), (2, 420), (3, 630), (5, 1050). Find k.', traps: [{ value: 420, code: 'k-value', message: 'Divide the distance by the time: 420 ÷ 2.' }],
-    hints: ['k = y ÷ x for any nonzero x.', '420 ÷ 2.', 'Check another row.'], solution: '420/2 = 630/3 = 1050/5 = 210: k = 210 m/min, and the table includes (0, 0).' },
-  'pf-table-eq': { type: 'expression', ideas: ['proportional', 'k-value'], level: 'advanced', label: 'd =', answer: '210t', vars: ['t'], prompt: 'Write the equation for that table.', hints: ['d = kt.', 'k = 210.', 'd = 210t.'], solution: 'd = 210t.' },
+  'pf-180': { type: 'expression', ideas: ['proportional'], level: 'intermediate', label: 'd =', answer: `${PACE}t`, vars: ['t'], prompt: `A rider travels at a constant ${PACE} m per minute. Write the equation.`,
+    traps: [{ expr: `t + ${PACE}`, code: 'representations', message: `Distance grows by ${PACE} each minute: ${PACE} × t.` }, { expr: `t/${PACE}`, code: 'run-over-rise', message: `d = ${PACE}t: distance = speed × time.` }, { expr: `${PACE}`, code: 'representations', message: 'Include t: the distance depends on time.' }],
+    hints: ['d = kt.', `k = ${PACE}.`, `d = ${PACE}t.`], solution: `d = ${PACE}t.` },
+  'pf-180-vals': { type: 'fields', ideas: ['proportional'], level: 'intermediate', prompt: `Use d = ${PACE}t: how far after 1, 2 and 5 minutes?`,
+    fields: [{ id: 'a', label: 'After 1 min', unit: 'm', answer: PACE * 1 }, { id: 'b', label: 'After 2 min', unit: 'm', answer: PACE * 2, traps: [{ value: PACE + 2, code: 'representations', message: `Multiply: ${PACE} × 2.` }] }, { id: 'c', label: 'After 5 min', unit: 'm', answer: PACE * 5, traps: [{ value: PACE + 5, code: 'representations', message: `Multiply: ${PACE} × 5.` }] }],
+    hints: ['Substitute each t.', `${PACE} × 2.`, `${PACE} × 5.`], solution: `${PACE * 1} m, ${PACE * 2} m and ${PACE * 5} m.` },
+  'pf-table-k': { type: 'number', ideas: ['k-value'], level: 'advanced', label: 'k', unit: 'm/min', answer: N(K_TABLE), prompt: `A table: ${rowsText(TABLE_K)}. Find k.`, traps: [{ value: TABLE_K[1][1], code: 'k-value', message: `Divide the distance by the time: ${TABLE_K[1][1]} ÷ ${TABLE_K[1][0]}.` }, { value: N(new Frac(TABLE_K[1][0], TABLE_K[1][1])), code: 'run-over-rise', message: `k = y ÷ x: ${TABLE_K[1][1]} ÷ ${TABLE_K[1][0]}.` }],
+    hints: ['k = y ÷ x for any nonzero x.', `${TABLE_K[1][1]} ÷ ${TABLE_K[1][0]}.`, 'Check another row.'], solution: TABLE_K.slice(1).map(([t, d]) => `${d}/${t}`).join(' = ') + ` = ${S(K_TABLE)}: k = ${S(K_TABLE)} m/min, and the table includes (0, 0).` },
+  'pf-table-eq': { type: 'expression', ideas: ['proportional', 'k-value'], level: 'advanced', label: 'd =', answer: `${S(K_TABLE)}t`, vars: ['t'], prompt: 'Write the equation for that table.',
+    traps: [{ expr: `${TABLE_K[1][1]}t`, code: 'k-value', message: `${TABLE_K[1][1]} is a distance. k = ${TABLE_K[1][1]} ÷ ${TABLE_K[1][0]}.` }, { expr: `t + ${S(K_TABLE)}`, code: 'representations', message: 'Distance is k times t: multiply.' }],
+    hints: ['d = kt.', `k = ${S(K_TABLE)}.`, `d = ${S(K_TABLE)}t.`], solution: `d = ${S(K_TABLE)}t.` },
   'pf-prop': { type: 'multi', inline: true, keepOrder: true, ideas: ['proportional'], level: 'advanced', prompt: 'The flow challenge (fictional riders A, B and C, table above). Which riders have a proportional relationship between time and distance?',
     options: ['A', 'B', 'C'].map(r => opt(r, 'Rider ' + r, proportional([[0, 0], ...RIDERS[r]]).proportional && new Set(ratios(RIDERS[r]).map(String)).size === 1, 'k-value', r === 'C' ? 'Rider C’s ratios are 180, 195 and 210: not constant.' : null)),
     hints: ['Work out distance ÷ time for each row.', 'A: 200, 200, 200. B: 240, 240, 240.', 'C: 180, 195, 210.'], solution: 'Riders A and B: their ratios stay at 200 and 240. Rider C’s ratio changes.' },
   'pf-speeds': { type: 'fields', ideas: ['k-value'], level: 'advanced', prompt: 'What are the constant speeds (k) of Riders A and B?',
-    fields: [{ id: 'a', label: 'Rider A', unit: 'm/min', answer: 200 }, { id: 'b', label: 'Rider B', unit: 'm/min', answer: 240 }], hints: ['k = distance ÷ time.', 'A: 200 ÷ 1.', 'B: 240 ÷ 1.'], solution: 'A: 200 m/min. B: 240 m/min.' },
+    fields: [{ id: 'a', label: 'Rider A', unit: 'm/min', answer: N(kOf('A')) }, { id: 'b', label: 'Rider B', unit: 'm/min', answer: N(kOf('B')) }], hints: ['k = distance ÷ time.', `A: ${RIDERS.A[0][1]} ÷ ${RIDERS.A[0][0]}.`, `B: ${RIDERS.B[0][1]} ÷ ${RIDERS.B[0][0]}.`], solution: `A: ${S(kOf('A'))} m/min. B: ${S(kOf('B'))} m/min.` },
   'pf-fast': { type: 'choice', ideas: ['k-value', 'constant-rate'], level: 'advanced', prompt: 'Which rider has the greatest constant rate of change?',
     options: [opt('b', 'Rider B: 240 m/min', true), opt('a', 'Rider A: 200 m/min', false, 'k-value', 'B covers more each minute.'), opt('c', 'Rider C, because they finish furthest after 3 min', false, 'constant-rate', 'Rider C’s rate isn’t constant (and 630 m < 720 m).'), opt('s', 'They’re all the same', false, 'k-value', 'Compare the rates.')],
     hints: ['Compare the k values.', 'C’s rate changes, so it has no single constant rate.', '240 vs 200.'], solution: 'Rider B, at a constant 240 m/min. Rider C speeds up, so has no single constant rate.' }
@@ -343,7 +365,7 @@ export function propPractice(n) {
   return tidy({ brief: `Ride dataset ${n + 1}: ${rowsText(rows)}.`,
     'px-class': { type: 'choice', keepOrder: true, ideas: ['proportional', 'linear'], level: 'advanced', prompt: 'Classify this relationship.', fig: tableFig(rows), options: CL,
       hints: ['Is the rate constant?', 'Does it pass through (0, 0)?', 'Rates: ' + R.map(S).join(', ') + '.'], solution: { proportional: 'Proportional', linear: 'Linear but not proportional', 'not-linear': 'Not linear' }[c] + ': rates ' + R.map(S).join(', ') + (rows[0][0] === 0 ? `, starting at ${S(rows[0][1])}.` : '.') },
-    'px-k': { type: 'number', ideas: ['k-value', 'constant-rate'], level: 'advanced', label: 'Rate', answer: N(R[0]), tolerance: 1e-6, prompt: 'What is the rate of change (k if it’s proportional)?', hints: ['Δy ÷ Δx between the first two rows.', `${S(rows[1][1])} − ${S(rows[0][1])} over ${S(rows[1][0])} − ${S(rows[0][0])}.`, 'Divide.'], solution: `${S(R[0])}${pr.proportional ? ' (k)' : ''}.` } });
+    'px-k': { type: 'number', ideas: ['k-value', 'constant-rate'], level: 'advanced', label: 'Rate', answer: N(R[0]), tolerance: 1e-6, prompt: 'What is the rate of change (k if it’s proportional)?', traps: rateTraps(rows), hints: ['Δy ÷ Δx between the first two rows.', `${S(rows[1][1])} − ${S(rows[0][1])} over ${S(rows[1][0])} − ${S(rows[0][0])}.`, 'Divide.'], solution: `${S(R[0])}${pr.proportional ? ' (k)' : ''}.` } });
 }
 
 // ================================================================ the missions
@@ -365,7 +387,7 @@ export const FINAL_SETS = [
     sets: { speed: [[0, 0], [1, 220], [2, 440], [3, 660]], grade: [[0, 900], [100, 905], [200, 910], [300, 915]], pump: [[0, 0], [1, 140], [2, 330], [3, 450]] } },
   { name: 'Cedar Bowl', map: [{ name: 'Trailhead', x: 0, y: 0 }, { name: 'Jump zone', x: -4, y: 2 }, { name: 'Viewpoint', x: 3, y: 5 }, { name: 'Pump track', x: 5, y: -3 }, { name: 'Berm section', x: -2, y: -4 }, { name: 'Finish', x: -6, y: -1 }],
     profile: [[0, 1500], [100, 1506], [200, 1512], [300, 1512], [400, 1500]], vertical: [P(150, 1505), P(150, 1515)],
-    linear: { rows: [[0, 1500], [100, 1506], [200, 1512]], other: [[0, 0], [1, 100], [2, 250], [3, 350]] },
+    linear: { rows: [[0, 1500], [100, 1506], [200, 1512]], other: [[0, 20], [1, 120], [2, 220], [3, 320]] },
     sets: { speed: [[0, 0], [1, 190], [2, 380], [3, 570]], grade: [[0, 1500], [100, 1506], [200, 1512], [300, 1518]], pump: [[0, 0], [1, 120], [2, 290], [3, 380]] } },
   { name: 'Granite Flow', map: [{ name: 'Trailhead', x: 0, y: 0 }, { name: 'Jump zone', x: 5, y: 1 }, { name: 'Viewpoint', x: -2, y: 6 }, { name: 'Pump track', x: -5, y: -2 }, { name: 'Berm section', x: 3, y: -4 }, { name: 'Finish', x: 1, y: -6 }],
     profile: [[0, 600], [250, 615], [500, 630], [750, 630], [1000, 610]], vertical: [P(500, 620), P(500, 640)],
@@ -373,42 +395,67 @@ export const FINAL_SETS = [
     sets: { speed: [[0, 0], [1, 260], [2, 520], [3, 780]], grade: [[0, 600], [100, 606], [200, 612], [300, 618]], pump: [[0, 0], [1, 150], [2, 340], [3, 470]] } },
   { name: 'Alder Ridge', map: [{ name: 'Trailhead', x: 0, y: 0 }, { name: 'Jump zone', x: -3, y: 5 }, { name: 'Viewpoint', x: 6, y: 4 }, { name: 'Pump track', x: 4, y: -5 }, { name: 'Berm section', x: -6, y: -3 }, { name: 'Finish', x: -1, y: -2 }],
     profile: [[0, 2000], [100, 2008], [200, 2016], [300, 2016], [400, 2004]], vertical: [P(100, 2000), P(100, 2010)],
-    linear: { rows: [[0, 2000], [100, 2008], [200, 2016]], other: [[0, 5], [1, 15], [2, 35], [3, 45]] },
+    linear: { rows: [[0, 2000], [100, 2008], [200, 2016]], other: [[0, 5], [1, 15], [2, 25], [3, 35]] },
     sets: { speed: [[0, 0], [1, 210], [2, 420], [3, 630]], grade: [[0, 2000], [100, 2008], [200, 2016], [300, 2024]], pump: [[0, 0], [1, 170], [2, 380], [3, 520]] } }
 ];
 export const FINAL_IDS = ['fa-map', 'fa-quad', 'fb-profile', 'fb-high', 'fc-pos', 'fc-neg', 'fc-zero', 'fc-und', 'fd-lin', 'fd-rate', 'fd-eq', 'fe-speed', 'fe-grade', 'fe-pump'];
-export const PASS_MARK = 11;   // of 14, right without the solution shown
+// Counted only when right on the first attempt; hints are allowed (LAB.final.firstTry; review M1).
+export const PASS_MARK = 11;   // of 14
+// Task 5's three datasets appear in a different order each round, under
+// neutral letters, and every Task 4–5 choice rotates its options by round
+// (review M2), so no answer sits in the same place every time. (fd-lin keeps
+// its order: its table is linear in rounds 2 and 4, so its answer alternates.)
+export const TASK5_ORDER = [['speed', 'grade', 'pump'], ['pump', 'speed', 'grade'], ['grade', 'pump', 'speed'], ['speed', 'pump', 'grade']];
+const rot = (opts, k) => { const n = opts.length, s = ((k % n) + n) % n; return opts.slice(s).concat(opts.slice(0, s)); };
 export function finalSet(r) {
   const S_ = pick(FINAL_SETS, r - 1), pr = S_.profile, maxY = Math.max(...pr.map(p => p[1]));
   const sy = [5, 4, 2, 1].find(k => pr.every(p => p[1] % k === 0)), minY = Math.min(...pr.map(p => p[1]));
   const span = [Math.floor((minY - 2 * sy) / sy) * sy, Math.ceil((maxY + 2 * sy) / sy) * sy];
-  return { ...S_, sy, pos: [P(...pr[0]), P(...pr[2])], neg: [P(...pr[3]), P(...pr[4])], zero: [P(...pr[2]), P(...pr[3])], maxY, span, line: lineOf(S_.linear.rows) };
+  const v = S_.vertical, flat = [P(v[0].x - 100, v[0].y), P(v[0].x + 100, v[0].y)], order = pick(TASK5_ORDER, r - 1);
+  // Task 3's undefined-slope question: a vertical line and a horizontal one, named P and Q; which is which changes by round.
+  const pq = r % 2 ? { P: v, Q: flat, undefinedIs: 'P' } : { P: flat, Q: v, undefinedIs: 'Q' };
+  return { ...S_, sy, pos: [P(...pr[0]), P(...pr[2])], neg: [P(...pr[3]), P(...pr[4])], zero: [P(...pr[2]), P(...pr[3])], maxY, span, line: lineOf(S_.linear.rows), pq, order, letter: Object.fromEntries(order.map((k, i) => [k, 'ABC'[i]])) };
 }
 export function finalQuestions(roundNo) {
   const X = finalSet(roundNo), pr = X.profile, step = pr[1][0] - pr[0][0], quadPt = X.map[2], highXs = pr.filter(p => p[1] === X.maxY).map(p => p[0]);
-  const clsQ = (rows, label) => { const c = classify(rows); return { type: 'choice', keepOrder: true, ideas: ['proportional', 'linear'], level: 'advanced', prompt: `${label}: ${rowsText(rows)}. Classify it.`, fig: tableFig(rows),
-    options: [opt('proportional', 'Proportional', c === 'proportional', 'linear-proportional', c === 'linear' ? 'Linear, but not through (0, 0).' : 'The rate isn’t constant.'), opt('linear', 'Linear, not proportional', c === 'linear', 'linear-proportional', c === 'proportional' ? 'It passes through (0, 0) with a constant ratio.' : 'The rate changes.'), opt('not-linear', 'Not linear', c === 'not-linear', 'constant-rate', 'The rate is constant.')],
-    hints: ['Constant rate?', 'Through (0, 0)?', 'Rates: ' + rates(rows).map(S).join(', ') + '.'], solution: { proportional: 'Proportional', linear: 'Linear, not proportional', 'not-linear': 'Not linear' }[c] + ': rates ' + rates(rows).map(S).join(', ') + '.' }; };
+  const AXES = { speed: ['Time (min)', 'Distance (m)'], pump: ['Time (min)', 'Distance (m)'], grade: ['Distance (m)', 'Elevation (m)'] };
+  const clsQ = k => { const rows = X.sets[k], c = classify(rows), h = AXES[k]; return { type: 'choice', keepOrder: true, ideas: ['proportional', 'linear'], level: 'advanced', prompt: `${k === X.order[0] ? 'Task 5, d' : 'D'}ataset ${X.letter[k]} (${h[0].toLowerCase()} → ${h[1].toLowerCase()}): ${rowsText(rows)}. Classify it.`, fig: tableFig(rows, h),
+    options: rot([opt('proportional', 'Proportional', c === 'proportional', 'linear-proportional', c === 'linear' ? 'Linear, but not through (0, 0).' : 'The rate isn’t constant.'), opt('linear', 'Linear, not proportional', c === 'linear', 'linear-proportional', c === 'proportional' ? 'It passes through (0, 0) with a constant ratio.' : 'The rate changes.'), opt('not-linear', 'Not linear', c === 'not-linear', 'constant-rate', 'The rate is constant.')], roundNo),
+    hints: ['Constant rate?', 'Through (0, 0)?', 'Rates: ' + rates(rows).map(S).join(', ') + '.'], solution: { proportional: 'Proportional', linear: 'Linear, not proportional', 'not-linear': 'Not linear' }[c] + ': rates ' + rates(rows).map(S).join(', ') + (c === 'linear' ? `, starting at ${S(rows[0][1])}, not 0.` : '.') }; };
+  const lr = X.linear.rows, dy = lr[1][1] - lr[0][1], dx = lr[1][0] - lr[0][0], m = N(X.line.m), b = N(X.line.b);
+  const oth = X.linear.other, othLin = isLinear(oth), othR = rates(oth).map(S).join(', ');
+  const und = X.pq.undefinedIs, other = und === 'P' ? 'Q' : 'P', ln = k => `${pt(X.pq[k][0])} and ${pt(X.pq[k][1])}`;
   return tidy({
     set: X,
     'fa-map': { type: 'plot', ideas: ['plot', 'quadrants'], level: 'intermediate', prompt: `Task 1: map the ${X.name}. The origin is the trailhead; plot every waypoint.`, grid: MAP, targets: X.map,
       hints: ['x across, then y.', 'Use all four quadrants.', 'Negative is left or down.'], solution: X.map.map(p => `${p.name} ${pt(p)}`).join('; ') + '.' },
     'fa-quad': quadQ(quadPt.x, quadPt.y, `Which quadrant is the ${quadPt.name.toLowerCase()} in, at ${pt(quadPt)}?`, ['quadrants'], 'intermediate'),
-    'fb-profile': { type: 'plot', ideas: ['plot', 'scales'], level: 'advanced', prompt: 'Task 2: plot the elevation profile and connect it.', grid: { x: [0, pr[pr.length - 1][0]], y: X.span, sx: step, sy: X.sy, xLabel: 'Horizontal distance (m)', yLabel: 'Elevation (m)', profile: true },
+    'fb-profile': { type: 'plot', ideas: ['plot', 'scales'], level: 'advanced', prompt: 'Task 2: plot the elevation profile and connect it.', grid: { x: [0, pr[pr.length - 1][0]], y: X.span, sx: step, sy: X.sy, xLabel: 'Horizontal distance (m)', yLabel: 'Elevation (m)', profile: true, noLabels: true },
       targets: pr.map(([x, y], i) => ({ x, y, name: 'Point ' + (i + 1) })), connect: true, hints: ['(distance, elevation).', `Across: ${step} m per step. Up: ${X.sy} m per step.`, 'Read each axis with its own scale.'], solution: rowsText(pr) + '.' },
-    'fb-high': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Elevation', unit: 'm', answer: X.maxY, prompt: 'What is the highest elevation on the profile?', hints: ['The largest y-value.', 'Look at the top of the profile.', `It’s reached at ${highXs.join(' and ')} m.`], solution: `${X.maxY} m, at ${highXs.join(' to ')} m.` },
+    'fb-high': { type: 'number', ideas: ['read-graph'], level: 'intermediate', label: 'Elevation', unit: 'm', answer: X.maxY, prompt: 'What is the highest elevation on the profile?',
+      traps: [{ value: highXs[0], code: 'swap-xy', message: 'That’s a horizontal distance (x). The elevation is the y-value.' }, { value: pr[pr.length - 1][1], code: 'read-graph', message: 'That’s the finishing elevation. Look for the largest y-value.' }],
+      hints: ['The largest y-value.', 'Look at the top of the profile.', `It’s reached at ${highXs.join(' and ')} m.`], solution: `${X.maxY} m, at ${highXs.join(' to ')} m.` },
     'fc-pos': slopeNum(X.pos[0], X.pos[1], { level: 'intermediate', prompt: `Task 3: slope of the climb from ${pt(X.pos[0])} to ${pt(X.pos[1])}.` }),
     'fc-neg': slopeNum(X.neg[0], X.neg[1], { ideas: ['slope', 'slope-sign'], level: 'intermediate', prompt: `Slope of the descent from ${pt(X.neg[0])} to ${pt(X.neg[1])}.` }),
-    'fc-zero': { type: 'number', ideas: ['slope-sign'], level: 'beginner', label: 'm', answer: 0, prompt: `Slope of the flat section from ${pt(X.zero[0])} to ${pt(X.zero[1])}.`, hints: ['Rise?', '0.', '0 ÷ run.'], solution: '0: no change in elevation.' },
-    'fc-und': { type: 'choice', inline: true, keepOrder: true, ideas: ['slope-sign'], level: 'intermediate', prompt: `A separate mathematical example: the line through ${pt(X.vertical[0])} and ${pt(X.vertical[1])}. What is its slope?`, options: classOpts('undefined'),
-      hints: ['Find the run.', `${S(X.vertical[1].x)} − ${S(X.vertical[0].x)}.`, 'Can you divide by 0?'], solution: 'Undefined: the run is 0 (a vertical line).' },
-    'fd-lin': { type: 'choice', keepOrder: true, ideas: ['linear'], level: 'intermediate', prompt: `Task 4: a ride table: ${rowsText(X.linear.other)}. Linear?`, fig: tableFig(X.linear.other, ['Time (min)', 'Distance (m)']), options: LIN_OPTS(X.linear.other, 'Rates: ' + rates(X.linear.other).map(S).join(', ') + '.'),
-      hints: ['Equal steps in x?', 'Compare the changes.', 'Rates: ' + rates(X.linear.other).map(S).join(', ') + '.'], solution: 'Not linear: rates ' + rates(X.linear.other).map(S).join(', ') + '.' },
-    'fd-rate': { type: 'number', ideas: ['constant-rate'], level: 'intermediate', label: 'Rate', answer: N(X.line.m), tolerance: 1e-6, prompt: `The climb’s table: ${rowsText(X.linear.rows)}. What is its constant rate of change?`, hints: ['Δy ÷ Δx.', `${S(X.linear.rows[1][1] - X.linear.rows[0][1])} ÷ ${S(X.linear.rows[1][0] - X.linear.rows[0][0])}.`, 'Check the next pair too.'], solution: `${S(X.line.m)} m of elevation per meter across.` },
-    'fd-eq': { type: 'expression', ideas: ['representations'], level: 'advanced', label: 'y =', answer: `${S(X.line.b)} + ${S(X.line.m)}x`, vars: ['x'], prompt: 'Write the climb’s equation (y = elevation, x = horizontal distance).', hints: ['Start value + rate × x.', `Start: ${S(X.line.b)}.`, `Rate: ${S(X.line.m)}.`], solution: `y = ${S(X.line.b)} + ${S(X.line.m)}x: start at ${S(X.line.b)} m, climb ${S(X.line.m)} m per meter.` },
-    'fe-speed': clsQ(X.sets.speed, 'Task 5: a constant-speed rider'),
-    'fe-grade': clsQ(X.sets.grade, 'A constant-grade elevation dataset'),
-    'fe-pump': clsQ(X.sets.pump, 'A variable-speed pump-track dataset')
+    'fc-zero': { type: 'number', ideas: ['slope-sign'], level: 'beginner', label: 'm', answer: N(slope(X.zero[0], X.zero[1]).value), prompt: `Slope of the flat section from ${pt(X.zero[0])} to ${pt(X.zero[1])}.`,
+      traps: [{ value: X.zero[0].y, code: 'read-graph', message: 'That’s the elevation. The slope is the change in elevation ÷ the change in distance.' }, { value: X.zero[1].x - X.zero[0].x, code: 'read-graph', message: 'That’s the run. Divide the rise (here 0) by it.' }],
+      hints: ['Rise?', '0.', '0 ÷ run.'], solution: '0: no change in elevation.' },
+    'fc-und': { type: 'choice', inline: true, keepOrder: true, ideas: ['slope-sign'], level: 'intermediate', prompt: `Two separate mathematical examples: line P through ${ln('P')}, and line Q through ${ln('Q')}. Which has an undefined slope?`,
+      options: [opt('P', 'Line P', und === 'P', 'divide-zero', 'Line P is horizontal: its rise is 0, so its slope is 0, not undefined.'), opt('Q', 'Line Q', und === 'Q', 'divide-zero', 'Line Q is horizontal: its rise is 0, so its slope is 0, not undefined.'),
+        opt('both', 'Both', false, 'divide-zero', `Only one of them has a run of 0. Line ${other}’s slope is 0.`), opt('neither', 'Neither', false, 'divide-zero', `Line ${und}’s run is 0, and you can’t divide by 0.`)],
+      hints: ['Find each line’s run (the change in x).', `Line ${und}: ${S(X.pq[und][1].x)} − ${S(X.pq[und][0].x)}. Line ${other}: ${S(X.pq[other][1].x)} − ${S(X.pq[other][0].x)}.`, 'A run of 0 means dividing by 0.'],
+      solution: `Line ${und}: its run is 0, so it’s vertical and its slope is undefined. Line ${other} is horizontal: rise 0, slope 0.` },
+    'fd-lin': { type: 'choice', keepOrder: true, ideas: ['linear'], level: 'intermediate', prompt: `Task 4: a ride table: ${rowsText(oth)}. Linear?`, fig: tableFig(oth, ['Time (min)', 'Distance (m)']), options: LIN_OPTS(oth, 'Rates: ' + othR + '.'),
+      hints: ['Equal steps in x?', 'Compare the changes.', 'Rates: ' + othR + '.'], solution: (othLin ? 'Linear' : 'Not linear') + ': rates ' + othR + '.' },
+    'fd-rate': { type: 'number', ideas: ['constant-rate'], level: 'intermediate', label: 'Rate', answer: m, tolerance: 1e-6, prompt: `The climb’s table: ${rowsText(lr)}. What is its constant rate of change?`,
+      traps: [{ value: dy, code: 'constant-rate', message: `${S(dy)} is the change in elevation. Divide by the change in distance, ${S(dx)}.` }, { value: dx / dy, code: 'run-over-rise', message: 'That’s run ÷ rise. The rate is the change in y ÷ the change in x.' }, { value: m * 100, code: 'grade-for-slope', message: 'That’s the grade as a percentage. The rate is the decimal.' }],
+      hints: ['Δy ÷ Δx.', `${S(dy)} ÷ ${S(dx)}.`, 'Check the next pair too.'], solution: `${S(X.line.m)} m of elevation per meter across.` },
+    'fd-eq': { type: 'expression', ideas: ['representations'], level: 'advanced', label: 'y =', answer: `${S(X.line.b)} + ${S(X.line.m)}x`, vars: ['x'], prompt: 'Write the climb’s equation (y = elevation, x = horizontal distance).',
+      traps: [{ expr: `${m}x`, code: 'linear-proportional', message: `The climb starts at ${S(X.line.b)} m, not 0: add the starting elevation.` }, { expr: `${b}x + ${m}`, code: 'representations', message: `The rate (${S(X.line.m)}) multiplies x; ${S(X.line.b)} is the starting value.` }, { expr: `${b} + ${dy}x`, code: 'constant-rate', message: `${S(dy)} m is per ${S(dx)} m. Per meter it’s ${S(X.line.m)}.` }],
+      hints: ['Start value + rate × x.', `Start: ${S(X.line.b)}.`, `Rate: ${S(X.line.m)}.`], solution: `y = ${S(X.line.b)} + ${S(X.line.m)}x: start at ${S(X.line.b)} m, climb ${S(X.line.m)} m per meter.` },
+    'fe-speed': clsQ('speed'),
+    'fe-grade': clsQ('grade'),
+    'fe-pump': clsQ('pump')
   });
 }
 

@@ -35,7 +35,7 @@ export function gridSvg(spec) {
   const every = Math.max(1, Math.ceil(Math.max(nx, ny) / 12));
   for (let i = 0; i <= nx; i += (prof ? 1 : every)) { const v = prof ? x0 + i * sx : x0 + i; if (!prof && v === 0) continue; s.appendChild(svg('text', { class: 'mt-tick', x: X(v), y: ax + 15, 'text-anchor': 'middle' }, fmt(prof ? v : v * sx))); }
   const yEvery = prof ? Math.max(1, Math.ceil(16 / ch)) : every;
-  for (let j = 0; j <= ny; j += yEvery) { const v = prof ? y0 + j * sy : y0 + j; if (!prof && v === 0) continue; s.appendChild(svg('text', { class: 'mt-tick', x: ay - 6, y: Y(v) + 4, 'text-anchor': 'end' }, fmt(prof ? v : v * sy))); }
+  for (let j = 0; j <= ny; j += yEvery) { const v = prof ? y0 + j * sy : y0 + j; if (!prof && v === 0) continue; s.appendChild(svg('text', { class: 'mt-tick', x: ay - (prof ? 10 : 6), y: Y(v) + 4, 'text-anchor': 'end' }, fmt(prof ? v : v * sy))); }
   if (!prof) s.appendChild(svg('text', { class: 'mt-tick mt-origin', x: X(0) - 6, y: Y(0) + 15, 'text-anchor': 'end' }, '0'));
   if (spec.xLabel) s.appendChild(svg('text', { class: 'mt-axlabel', x: L + nx * cw / 2, y: H - 6, 'text-anchor': 'middle' }, spec.xLabel));
   if (spec.yLabel) s.appendChild(svg('text', { class: 'mt-axlabel', x: 14, y: T + ny * ch / 2, 'text-anchor': 'middle', transform: `rotate(-90 14 ${T + ny * ch / 2})` }, spec.yLabel));
@@ -47,7 +47,8 @@ export function gridSvg(spec) {
   for (const l of spec.lines || []) { s.appendChild(svg('path', { class: 'mt-line ' + (l.cls || ''), d: `M${X(l.pts[0][0])} ${Y(l.pts[0][1])} L${X(l.pts[1][0])} ${Y(l.pts[1][1])}` })); if (l.label) s.appendChild(svg('text', { class: 'mt-line-label ' + (l.cls || ''), x: X(l.pts[1][0]) - 4, y: Y(l.pts[1][1]) - 8, 'text-anchor': 'end' }, l.label)); }
   for (const p of spec.points || []) {
     const g = svg('g', { class: 'mt-pt ' + (p.cls || ''), transform: `translate(${X(p.x)} ${Y(p.y)})` }, svg('circle', { r: p.r || 7 }));
-    if (p.label) g.appendChild(svg('text', { class: 'mt-pt-label', x: 10, y: -10 }, p.label));
+    // Labels near the right edge read leftward, so they stay inside the figure (review M5).
+    if (p.label) { const inward = X(p.x) > W - R - 8 * String(p.label).length - 14; g.appendChild(svg('text', { class: 'mt-pt-label', x: inward ? -10 : 10, y: -10, 'text-anchor': inward ? 'end' : 'start' }, p.label)); }
     if (p.onClick) { g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0'); g.setAttribute('aria-label', p.aria || p.label); g.addEventListener('click', p.onClick); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onClick(); } }); }
     s.appendChild(g);
   }

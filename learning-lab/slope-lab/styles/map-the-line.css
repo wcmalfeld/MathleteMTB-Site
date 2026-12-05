@@ -55,7 +55,7 @@
 .mtl .mt-origin-mark { fill: var(--ok); }
 .mtl .mt-origin-miss { fill: none; stroke: var(--warn); stroke-width: 3; }
 .mtl .mt-fig { margin: 10px 0; }
-.mtl .mt-two { display: grid; gap: 14px; }
+.mtl .mt-two { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }   /* one shrinkable column on phones (review M5) */
 .mtl .mt-four { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0; }
 .mtl .mt-four-cell { margin: 0; padding: 6px; border: 1px solid var(--rule); background: var(--deep); }
 .mtl .mt-four-cell figcaption { font-family: var(--f-mono); font-size: 13px; color: var(--unk); }
@@ -73,7 +73,7 @@
 .mtl .mt-xy { width: 84px; }
 .mtl .mt-pts { display: flex; flex-wrap: wrap; gap: 6px 12px; list-style: none; margin: 6px 0; padding: 0; font-family: var(--f-mono); }
 .mtl .mt-pts li { display: flex; align-items: center; gap: 6px; }
-.mtl .mt-btn-sm { min-height: 34px; padding: 3px 10px; font-size: 13px; text-transform: none; letter-spacing: 0; }
+.mtl .mt-btn-sm { min-height: 44px; padding: 3px 12px; font-size: 13px; text-transform: none; letter-spacing: 0; }
 .mtl .mt-btn-sm[aria-pressed="true"] { border-color: var(--unk); color: var(--ink); background: rgba(232, 188, 78, 0.14); }
 .mtl .mt-feature-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .mtl .mt-read { display: grid; gap: 8px; align-content: start; }
@@ -117,3 +117,7 @@
 
 @media (min-width: 900px) { .mtl .mt-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 @media (prefers-reduced-motion: reduce) { .mtl .mt-drop { animation: none; } }
+/* Touch targets at least 44 × 44 px, as in the Dream Line labs (review M6). */
+.mtl .ls-seg { min-width: 44px; min-height: 44px; }
+/* Figures keep the browser’s default 40 px side margins otherwise, which pushed graphs off a phone screen (review M5). */
+.mtl figure.ms-figure { margin-left: 0; margin-right: 0; }

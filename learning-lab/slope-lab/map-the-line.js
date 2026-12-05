@@ -244,19 +244,19 @@ export const LAB = {
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], ...(practiceFor[m.id] ? { practice: practiceFor[m.id] } : {}) })),
   extension: { kicker: 'Your report', title: 'The Ride Data Report', blurb: 'Your mapped network, profile, slopes, linear and proportional relationships, and your interpretation.', hook: 'Everything you mapped, plotted and calculated, in one report.', page: ctx => [ctx.card(null, null, rideReport(ctx))] },
   final: {
-    ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
+    ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
     title: 'The Ultimate Ride Analysis Challenge', blurb: 'Map a new network, plot its profile, calculate its slopes, and classify its data.',
-    hook: 'You’ve been commissioned to map and analyze a new MTB trail network. Five tasks; then your Ride Data Report fills in.',
+    hook: 'You’ve been commissioned to map and analyze a new MTB trail network. Five tasks; then your Ride Data Report fills in. Only answers right on your first attempt count toward certification (hints are fine).',
     lockedHook: 'Earn all six stage badges to unlock the Ultimate Ride Analysis Challenge.',
     doneShort: 'Certified ride analyst', doneTitle: 'Certified ride analyst',
     doneLede: 'You mapped a network on the coordinate plane, plotted its elevation profile, measured its slopes, and told linear, proportional and nonlinear data apart.',
-    notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh network.`,
+    notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh network.`,
     page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Ride analysis' }); return [
       card('Task 1', 'Map the trail network', A('fa-map'), A('fa-quad')),
       card('Task 2', 'Create an elevation profile', A('fb-profile'), A('fb-high')),
       card('Task 3', 'Calculate trail gradients', A('fc-pos'), A('fc-neg'), A('fc-zero'), A('fc-und')),
       card('Task 4', 'Identify linear relationships', A('fd-lin'), A('fd-rate'), A('fd-eq')),
-      card('Task 5', 'Identify proportional relationships', A('fe-speed'), A('fe-grade'), A('fe-pump')),
+      card('Task 5', 'Identify proportional relationships', F.set.order.map(k => A('fe-' + k))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Ride Data Report →'))
     ]; }
   },

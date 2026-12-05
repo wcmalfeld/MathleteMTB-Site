@@ -52,7 +52,7 @@ All the data is labelled fictional, and no real location is used. Grades are cla
 | 4 Read the Terrain | Positive, negative, zero and undefined slope. Classify steep and shallow profiles. Negative slope isn't negative elevation, and not all downhills have the same slope. A short written explanation, with a sample response. |
 | 5 Analyze Rider Data | Constant rate of change, first differences and y = 1200 + 0.05x. Four tables (linear or not), plus an **unequally spaced** one. Words, tables, graphs and equations in both directions. The **trail profile designer**: change one section and linearity breaks. Practice, plus the **original 8-question transfer challenge** (optional; still the `slope-lab.transfer` assessment). |
 | 6 Find Your Flow | The **ride data dashboard**: speed and time sliders, and a head start that turns proportional into linear-not-proportional. Then d = 240t and k from a table, which graphs pass through the origin, linear vs proportional side by side, writing d = 180t and d = 210t, and the flow challenge with riders A, B and C. There is practice too. |
-| Ultimate Ride Analysis Challenge | Five tasks (14 questions): map a network across all four quadrants; plot and read an elevation profile; positive, negative, zero and undefined slopes; a linear table, its rate and its equation; and classifying proportional, linear and nonlinear datasets. Students pass with **11 of 14**, across four networks. |
+| Ultimate Ride Analysis Challenge | Five tasks (14 questions): map a network across all four quadrants; plot and read an elevation profile; positive, negative, zero and undefined slopes; a linear table, its rate and its equation; and classifying proportional, linear and nonlinear datasets. Students pass with **11 of 14 right on the first try** (hints are fine), across four networks. Task 5’s datasets come under neutral letters in a different order each round. |
 | Ride Data Report | The plotted map, the ordered-pair table, the profile, the slopes, the linear relationships, k, and the student's own interpretation (saved for the tutor). |
 | Report | Accuracy and attempts for each of the six topics; answers done independently vs with help; misconceptions; review items; badges; and how many of the original bank's questions are done. |
 
@@ -66,6 +66,26 @@ The workbench, prediction-first steps, tutor panel and report blocks are the sha
 - **Migration:** on first load, `migrate()` renames old upper-case records (F3) to lower case (f3), so they count here.
 - **Server records:** the server already stored lower-case ids (`slope-lab:f3`), so account history lines up too.
 - **Snapshots:** `main.js` keeps the original bank's detailed answer snapshots for "Review My Mistakes".
+
+## Review fixes (2026-12-05)
+
+A retroactive review (`lesson-specifications/reports/map-the-line-review.md`) found M1–M10. The owner approved all of them. M3 (the framework's objectives, knowledge checks, practice for Stages 2 and 4, and predictions) and M10 (two more Task 4 questions) go through a spec addendum. The rest are fixed:
+
+- **M1, the final counts first tries only:** `firstTry: true`, as in both Dream Line labs. The hook and the "not yet" message say so.
+- **M2, final answers vary by round:**
+  - Task 4's ride table is linear in rounds 2 and 4 (Cedar Bowl and Alder Ridge), not in rounds 1 and 3.
+  - Task 5's three datasets appear as Dataset A, B and C, labelled only by their axes, in a different order each round (`TASK5_ORDER`). Their options rotate by round.
+  - Task 3's undefined-slope question shows a vertical and a horizontal line (P and Q, alternating by round) and asks which is undefined.
+- **M4, keyboard focus:** in the plotting questions, "Check my points", "Get a hint" and "Remove" keep focus on their button, or on the feedback when the button goes away.
+- **M5, phone width:** figures lose the browser's default 40 px side margins, `.mt-two` is one shrinkable column on phones, and map labels near the right edge read leftward.
+- **M6, touch targets:** feature buttons and toggles are at least 44 px.
+- **M7, crowded profiles:** the two plotted elevation profiles (`pl-profile`, `fb-profile`) don't print point names on the graph (`grid.noLabels`); the list beside them gives every point. Profile y-axis numbers sit a little further from the axis.
+- **M8, answers from the data:** the remaining typed-in answers are now read from `data.js` or computed by `linear.js`.
+- **M9, traps everywhere:**
+  - Every typed-number and expression question now has traps: practice rates, the final's highest point, flat slope, rate and equation, `pl-desc`, `tr-zero-m`, `pf-180` and `pf-table-eq`.
+  - The unused "pixel distances" code is gone, because points snap to the grid.
+
+**Shared code:** `plotPoints` and `gridSvg` are shared with Frame the Line and Uplift. They gain the focus fix and the inward edge labels. Profile labels are hidden only where a question asks (`noLabels`), so both labs' graphs are otherwise unchanged. Their suites and a browser check of their plotting questions pass.
 
 ## Kit change
 
@@ -98,7 +118,7 @@ learning-lab/slope-lab/
 ```
 
 ```
-node scripts/test-map-the-line.mjs   # PRD tables, misconceptions, every question, migration, curriculum (44)
+node scripts/test-map-the-line.mjs   # PRD tables, misconceptions, every question, migration, curriculum, review fixes (57)
 node scripts/test-slope-lab.mjs      # the original engine, checker and 32 questions (161)
 node scripts/check-site.mjs          # one lab not two, data disclaimers, stage links on all six topic pages
 ```

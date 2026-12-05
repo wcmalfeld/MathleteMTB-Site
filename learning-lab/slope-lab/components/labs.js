@@ -18,6 +18,18 @@ import { gridSvg, tableEl, segmentPlot } from './figures.js';
 
 const F = x => Frac.of(x);
 const same = (a, b) => Number(a.x) === Number(b.x) && Number(a.y) === Number(b.y);
+// Redraw without losing keyboard focus (review M4): if the focused button is
+// rebuilt, focus its replacement (same text, else same kind), else the fallback.
+function keepFocus(root, redraw, fallback) {
+  const had = root && root.contains(document.activeElement) ? document.activeElement : null;
+  const text = had && had.textContent, kind = had && had.dataset.k;
+  redraw();
+  if (!had || had.isConnected) return;
+  const all = [...root.querySelectorAll('button, input')];
+  const next = all.find(b => b.textContent === text && b.dataset.k === kind) || (kind && all.find(b => b.dataset.k === kind)) || (fallback && fallback());
+  if (next) next.focus();
+}
+const tagged = (b, k) => { if (b) b.dataset.k = k; return b; };
 
 // ------------------------------------------------------------ plotting ordered pairs (graded)
 export function plotPoints(ctx, id, Q, o = {}) {
@@ -25,7 +37,7 @@ export function plotPoints(ctx, id, Q, o = {}) {
   let pts = P.getData(dk, []), misses = 0;
   const rec = () => P.question(id, key) || { attempts: 0, hints: 0, correct: false, revealed: false };
   const fig = el('div', { class: 'ms-figure mt-plot-fig' }), list = el('ul', { class: 'mt-pts', 'aria-label': 'Points placed' });
-  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite' }), hintsEl = el('ol', { class: 'ls-hints' }), actions = el('div', { class: 'ls-actions' });
+  const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite', tabindex: '-1' }), hintsEl = el('ol', { class: 'ls-hints' }), actions = el('div', { class: 'ls-actions' });
   const say = (tone, ...ps) => { fb.className = 'ls-fb ls-fb--' + tone; put(fb, ps.filter(Boolean).map(p => el('p', null, p))); };
   const xi = el('input', { class: 'ls-input mt-xy', id: uid('px'), inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'x-coordinate' });
   const yi = el('input', { class: 'ls-input mt-xy', id: uid('py'), inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'y-coordinate' });
@@ -56,24 +68,28 @@ export function plotPoints(ctx, id, Q, o = {}) {
     say('wrong', msg, `${pts.length - wrong.length} of ${T.length} placed correctly.`); draw();
   }
   function reveal() { P.reveal(id, key); pts = Q.targets.map(t => ({ x: t.x, y: t.y })); save(); ctx.refresh(); say('info', 'Here’s where every point goes.', Q.solution); draw(); }
-  function draw() {
-    const D = done(), named = D ? Q.targets.map(t => ({ x: t.x, y: t.y, label: t.name, cls: 'is-ok' })) : pts.map(p => ({ ...p, cls: 'is-placed', label: `(${p.x}, ${p.y})` }));
+  let root = null;
+  function draw() { keepFocus(root, drawNow, () => fb); }
+  function drawNow() {
+    // grid.noLabels: no point labels on the graph (long names overlap at phone width, review M7); the list below names every point.
+    const D = done(), named = D ? Q.targets.map(t => ({ x: t.x, y: t.y, label: G.noLabels ? '' : t.name, aria: t.name, cls: 'is-ok' })) : pts.map(p => ({ ...p, cls: 'is-placed', label: G.noLabels ? '' : `(${p.x}, ${p.y})` }));
     const sorted = (D ? Q.targets : pts).slice().sort((a, b) => a.x - b.x);
     put(fig, gridSvg({ ...G, map: !G.profile, points: named, path: D && Q.connect ? (Q.connect === true && !G.profile ? Q.targets.map(t => [t.x, t.y]) : sorted.map(t => [t.x, t.y])) : null, onPick: D ? null : add, label: Q.prompt }));
-    put(list, pts.map(p => el('li', null, `(${p.x}, ${p.y})`, D ? null : button('Remove', () => { pts = pts.filter(q => !same(q, p)); save(); draw(); }, 'ls-btn--quiet mt-btn-sm', { 'aria-label': `Remove (${p.x}, ${p.y})` }))));
+    put(list, pts.map(p => el('li', null, `(${p.x}, ${p.y})`, D ? null : tagged(button('Remove', () => { pts = pts.filter(q => !same(q, p)); save(); draw(); }, 'ls-btn--quiet mt-btn-sm', { 'aria-label': `Remove (${p.x}, ${p.y})` }), 'remove'))));
     const T = tutorOf(P), hs = T.hints ? Q.hints : [], r = rec();
     put(hintsEl, hs.slice(0, r.hints).map((h, i) => el('li', null, el('b', null, `Hint ${i + 1}: `), h)));
-    put(actions, D ? null : [button('Check my points', check, 'ls-btn--primary'), pts.length ? button('Clear', () => { pts = []; save(); draw(); }, 'ls-btn--quiet') : null,
-      hs.length && r.hints < hs.length ? button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet') : null,
-      T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length) ? button('Show the solution', reveal, 'ls-btn--quiet') : null]);
+    put(actions, D ? null : [tagged(button('Check my points', check, 'ls-btn--primary'), 'check'), pts.length ? tagged(button('Clear', () => { pts = []; save(); draw(); }, 'ls-btn--quiet'), 'clear') : null,
+      hs.length && r.hints < hs.length ? tagged(button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', () => { P.hint(id, key); draw(); }, 'ls-btn--quiet'), 'hint') : null,
+      T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length) ? tagged(button('Show the solution', reveal, 'ls-btn--quiet'), 'reveal') : null]);
   }
   if (done()) { if (rec().correct) pts = Q.targets.map(t => ({ x: t.x, y: t.y })); say(rec().correct ? 'right' : 'info', rec().correct ? 'You’ve plotted these.' : 'You looked at the solution for this one.', Q.solution); }
   draw();
   const typeRow = el('div', { class: 'mt-type' }, el('span', { class: 'ls-small' }, 'Or type a point:'), el('label', { class: 'ls-sr', for: xi.id }, 'x'), '(', xi, ',', el('label', { class: 'ls-sr', for: yi.id }, 'y'), yi, ')',
     button('Place point', () => { add(read(xi.value), read(yi.value)); xi.value = yi.value = ''; xi.focus(); }, 'ls-btn--quiet'));
-  return el('div', { class: 'ls-card ms-ask mt-plotq', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || 'Plot it · ' + Q.level), el('p', { class: 'ls-prompt' }, Q.prompt),
+  root = el('div', { class: 'ls-card ms-ask mt-plotq', 'data-q': id }, el('p', { class: 'ls-kicker' }, o.kicker || 'Plot it · ' + Q.level), el('p', { class: 'ls-prompt' }, Q.prompt),
     Q.targets.some(t => t.name) && !G.profile ? tableEl(Q.targets.map(t => [t.name, `(${t.x}, ${t.y})`]), ['Feature', 'Coordinates']) : null,
     fig, typeRow, list, actions, hintsEl, fb);
+  return root;
 }
 
 // ------------------------------------------------------------ the mountain map explorer (Stage 1)
