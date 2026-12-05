@@ -41,8 +41,17 @@ export function checkNumber(spec, raw) {
 }
 
 // Several numbers. fields: [{ id, label, answer, tolerance, traps }]
-export function checkFields(fields, inputs) {
+// comboTraps (optional): [{ values: { fieldId: number, … }, code, message }] a mistake read from
+// several boxes together (a point (4, 30) where the answer is (−4, 30), say), checked before the
+// boxes' own traps when the answer isn't right. Only the fields named in values are compared.
+export function checkFields(fields, inputs, comboTraps) {
   const each = fields.map(f => ({ id: f.id, label: f.label, ...checkNumber(f, (inputs || {})[f.id]) }));
+  if (!each.every(e => e.correct) && !each.some(e => e.code === 'empty' || e.code === 'unreadable')) {
+    for (const t of comboTraps || []) {
+      if (Object.entries(t.values).every(([k, v]) => { const e = each.find(x => x.id === k); return e && close(e.value, v, trapTol(v)); }))
+        return { correct: false, fields: each, code: t.code, message: t.message || null };
+    }
+  }
   const firstWrong = each.find(e => !e.correct && e.message && e.code !== 'empty');
   return { correct: each.every(e => e.correct), fields: each, code: each.every(e => e.correct) ? 'correct' : (firstWrong ? firstWrong.code : 'wrong'), message: firstWrong ? firstWrong.message : null };
 }

@@ -80,7 +80,9 @@ export const shortFromHyp = hyp => F(hyp).div(2);
 // ---------------------------------------------------------------- spoken notation
 // Words a screen reader hears for triangle notation: △U0L0L1 → "triangle U0 L0 L1",
 // ∠T′ → "angle T prime", ≅ → "is congruent to", a spaced ~ (or SSS~) → similarity,
-// 8√2 → "8 root 2", √(c² − a²) → "the square root of (c squared − a squared)", ↔ → "matches".
+// 8√2 → "8 root 2", √(c² − a²) → "the square root of (c squared − a squared)", ↔ → "matches",
+// a vector ⟨10, 0⟩ → "the vector 10, 0", a spaced arrow (x, y) → (x + 10, y) → "goes to"
+// (an unspaced →BR, a ray, is left alone), and a prime on a point name, K2′ → "K2 prime".
 // Meant for ask.js's q.speak (opt-in: elsewhere ~ can mean "is distributed as").
 const vertices = s => s.match(/[A-Z]\d*′?/g).map(v => v.replace('′', ' prime')).join(' ');
 export function speakNotation(text) {
@@ -97,5 +99,8 @@ export function speakNotation(text) {
     .replace(/√/g, 'root ')
     .replace(/²/g, ' squared')
     .replace(/\s*↔\s*/g, ' matches ')
+    .replace(/⟨([^⟨⟩]*)⟩/g, 'the vector $1')
+    .replace(/ → /g, ' goes to ')
+    .replace(/\b([A-Z]\d*)′/g, '$1 prime')
     .replace(/ {2,}/g, ' ');
 }

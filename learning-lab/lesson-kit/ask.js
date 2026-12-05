@@ -14,6 +14,7 @@
 //         'factored' (a polynomial in factored form, factor.js: answer, vars, traps)
 //         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
 //   q.setTraps (multi): [{ ids: [...], code, message }] an exact set of ticks that names a mistake
+//   q.comboTraps (fields): [{ values: { fieldId: n, … }, code, message }] a mistake read from several boxes together (validate.js)
 //   option.said (choice, multi): words a screen reader hears in place of the option's symbols
 //   q.speak: text => words, applied to the prompt, options (without said), hints, feedback and solution;
 //            the symbols stay on screen and a screen reader hears the words (e.g. triangles.js speakNotation)
@@ -171,7 +172,7 @@ export function ask(q, o) {
     if (q.type === 'monomial') return checkMonomial(q, ans);
     if (q.type === 'factored') return checkFactored(q, ans);
     if (q.type === 'sci') return checkSci(q, ans);
-    const r = checkFields(q._fields, ans);
+    const r = checkFields(q._fields, ans, q.comboTraps);
     return q.type === 'number' ? { ...r.fields[0], fields: r.fields } : r;
   }
   function check() {
