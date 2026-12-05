@@ -252,7 +252,7 @@ const DEPT_ROWS = {
 };
 function deptCard(D, got) {
   return el('article', { class: 'upl-dept' + (got ? ' is-done' : '') },
-    D.photo ? el('img', { class: 'upl-dept-img', src: D.photo, alt: D.alt, loading: 'lazy', decoding: 'async', width: D.w, height: D.h, onerror: e => { e.target.remove(); } }) : workshopArt(true),
+    D.photo ? el('img', { class: 'upl-dept-img', src: D.photo, alt: D.alt, style: D.pos ? { objectPosition: D.pos } : null, loading: 'lazy', decoding: 'async', width: D.w, height: D.h, onerror: e => { e.target.remove(); } }) : workshopArt(true),
     el('div', { class: 'upl-dept-in' }, el('p', { class: 'upl-dept-h' }, D.name, got ? el('span', { class: 'upl-dept-ok' }, ' ✓ ready') : null),
       el('dl', { class: 'upl-dept-dl' }, DEPT_ROWS[D.id](got).map(([k, v]) => el('div', null, el('dt', null, k), el('dd', { class: v ? '' : 'is-off' }, v || 'after this stage'))))));
 }
