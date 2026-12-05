@@ -74,7 +74,8 @@ export function plotPoints(ctx, id, Q, o = {}) {
     // grid.noLabels: no point labels on the graph (long names overlap at phone width, review M7); the list below names every point.
     const D = done(), named = D ? Q.targets.map(t => ({ x: t.x, y: t.y, label: G.noLabels ? '' : t.name, aria: t.name, cls: 'is-ok' })) : pts.map(p => ({ ...p, cls: 'is-placed', label: G.noLabels ? '' : `(${p.x}, ${p.y})` }));
     const sorted = (D ? Q.targets : pts).slice().sort((a, b) => a.x - b.x);
-    put(fig, gridSvg({ ...G, map: !G.profile, points: named, path: D && Q.connect ? (Q.connect === true && !G.profile ? Q.targets.map(t => [t.x, t.y]) : sorted.map(t => [t.x, t.y])) : null, onPick: D ? null : add, label: Q.prompt }));
+    // grid.plain: the same grid without the map art, for abstract tables (review N3; opt-in, so other labs are unchanged)
+    put(fig, gridSvg({ ...G, map: !G.profile && !G.plain, points: named, path: D && Q.connect ? (Q.connect === true && !G.profile ? Q.targets.map(t => [t.x, t.y]) : sorted.map(t => [t.x, t.y])) : null, onPick: D ? null : add, label: Q.prompt }));
     put(list, pts.map(p => el('li', null, `(${p.x}, ${p.y})`, D ? null : tagged(button('Remove', () => { pts = pts.filter(q => !same(q, p)); save(); draw(); }, 'ls-btn--quiet mt-btn-sm', { 'aria-label': `Remove (${p.x}, ${p.y})` }), 'remove'))));
     const T = tutorOf(P), hs = T.hints ? Q.hints : [], r = rec();
     put(hintsEl, hs.slice(0, r.hints).map((h, i) => el('li', null, el('b', null, `Hint ${i + 1}: `), h)));

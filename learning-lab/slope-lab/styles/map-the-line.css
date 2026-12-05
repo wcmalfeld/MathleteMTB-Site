@@ -56,7 +56,7 @@
 .mtl .mt-origin-miss { fill: none; stroke: var(--warn); stroke-width: 3; }
 .mtl .mt-fig { margin: 10px 0; }
 .mtl .mt-two { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }   /* one shrinkable column on phones (review M5) */
-.mtl .mt-four { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 10px 0; }
+.mtl .mt-four { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); margin: 10px 0; }   /* one graph per row on phones, so each stays readable (addendum 1) */
 .mtl .mt-four-cell { margin: 0; padding: 6px; border: 1px solid var(--rule); background: var(--deep); }
 .mtl .mt-four-cell figcaption { font-family: var(--f-mono); font-size: 13px; color: var(--unk); }
 
@@ -115,9 +115,15 @@
 .mtl .mt-art-k { fill: var(--in); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; }
 .mtl .mt-art-v { fill: var(--ink); font-family: var(--f-mono); font-size: 24px; }
 
+@media (min-width: 600px) { .mtl .mt-four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .mtl .mt-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 @media (prefers-reduced-motion: reduce) { .mtl .mt-drop { animation: none; } }
 /* Touch targets at least 44 × 44 px, as in the Dream Line labs (review M6). */
 .mtl .ls-seg { min-width: 44px; min-height: 44px; }
 /* Figures keep the browser’s default 40 px side margins otherwise, which pushed graphs off a phone screen (review M5). */
 .mtl figure.ms-figure { margin-left: 0; margin-right: 0; }
+
+/* Stage objectives (addendum 1): Unit 1's objectives note, with this lab's spacing. */
+.mtl .dl-objectives { margin: 0 0 16px; }
+.mtl .dl-objectives ul { margin: 6px 0 0; padding-left: 1.2em; }
+.mtl .dl-objectives li { margin: 2px 0; }

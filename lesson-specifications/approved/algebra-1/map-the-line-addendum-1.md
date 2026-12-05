@@ -2,7 +2,10 @@
 slug: map-the-line
 sport: mtb
 stage: spec
-status: draft
+status: approved
+approved_by: owner
+approved_on: 2026-12-05
+approval_note: "Approved in chat: “I approve the map the line addendum” (option (a) chosen earlier: “write the M3 addendum with option (a)”)"
 previous: lesson-specifications/approved/algebra-1/linearRelationships.md
 review: lesson-specifications/reports/map-the-line-review.md (findings M3 and M10)
 ---
@@ -26,7 +29,7 @@ review: lesson-specifications/reports/map-the-line-review.md (findings M3 and M1
 >
 > It follows both Dream Line addenda (approved 2026-12-04 and 2026-12-05) in shape and wording.
 >
-> **Option (a) is chosen in advance:** badges already earned are kept. The owner decided this in chat on 2026-12-05 ("write the M3 addendum with option (a)"). See "Owner decisions" at the end. **The addendum itself still needs the owner's approval (Gate B).**
+> **Approved 2026-12-05 with option (a): badges already earned are kept.** See "Owner decisions" at the end.
 >
 > **No new real-world claims.** Every scenario reuses the lab's fictional map, profiles and riders, or is a plain hypothetical with fictional numbers. Every number below was computed with the kit's engines and the lab's `linear.js` (A10).
 
@@ -323,4 +326,4 @@ Unchanged. The board's fictional-data and classroom-grade notes cover the new qu
 - **(a) Keep them (chosen).** When the updated lab first loads, it records which stages were already complete under the old question lists. Those stages keep their badges, and the final stays unlocked. The new questions show as unanswered but not required. The rule works per device, as in both Dream Line labs.
 - **(b) Reopen them.** Returning students answer the new questions to earn the badge back.
 
-**Still needed: approval of this addendum (Gate B).** On approval it moves to `lesson-specifications/approved/algebra-1/map-the-line-addendum-1.md`, and the build is started with `/implement-mathlete-lesson map-the-line-addendum-1`.
+**Approved (Gate B), 2026-12-05:** "I approve the map the line addendum". The build is started with `/implement-mathlete-lesson map-the-line-addendum-1`.

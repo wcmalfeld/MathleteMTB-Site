@@ -368,16 +368,135 @@ export function propPractice(n) {
     'px-k': { type: 'number', ideas: ['k-value', 'constant-rate'], level: 'advanced', label: 'Rate', answer: N(R[0]), tolerance: 1e-6, prompt: 'What is the rate of change (k if it’s proportional)?', traps: rateTraps(rows), hints: ['Δy ÷ Δx between the first two rows.', `${S(rows[1][1])} − ${S(rows[0][1])} over ${S(rows[1][0])} − ${S(rows[0][0])}.`, 'Divide.'], solution: `${S(R[0])}${pr.proportional ? ' (k)' : ''}.` } });
 }
 
+// ================================================================ Spec addendum 1 (2026-12-05): objectives, knowledge checks, Stage 2 and 4 practice
+// lesson-specifications/approved/algebra-1/map-the-line-addendum-1.md (A2, A7). Answers come from linear.js.
+export const STAGE_OBJECTIVES = {
+  scout: ['Identify the axes, the origin and the four quadrants', 'Read the coordinates of a point on a map', 'Read maps and graphs whose axes use different scales'],
+  plot: ['Plot ordered pairs on a coordinate plane', 'Graph a table of values, such as an elevation profile', 'Describe the pattern in a set of plotted points'],
+  grade: ['Understand slope as a rate of change: how much y changes for each unit of x', 'Calculate slope from two points', 'Explain what a positive or negative slope means', 'Use slope in real situations, including percentage grade'],
+  terrain: ['Classify a slope as positive, negative, zero or undefined', 'Connect the sign of a slope to the direction of a line', 'Explain why a vertical line has an undefined slope'],
+  data: ['Recognize a constant rate of change', 'Decide whether a table shows a linear relationship', 'Connect words, tables, graphs and equations'],
+  flow: ['Find the constant of proportionality, k', 'Decide whether a relationship is proportional', 'Write and use y = kx']
+};
+const KC_SC3 = scaled(4, -3, 50, 10);
+const KC_PL1 = [{ name: 'A', x: -2, y: 3 }, { name: 'B', x: 4, y: 1 }, { name: 'C', x: 1, y: -4 }];
+const KC_PL2 = [[0, 800], [100, 806], [200, 812], [300, 818]];
+const KC_PL3 = [[0, 1500], [100, 1492], [200, 1484], [300, 1476]], PL3_D = firstDifferences(KC_PL3)[0];
+const KC_GR4 = slope(P(0, 0), P(450, 36));
+const KC_LD1 = [[0, 30], [2, 150], [4, 270], [6, 390]], LD1_R = rates(KC_LD1)[0];
+const KC_LD2 = [[0, 10], [2, 16], [3, 19], [6, 28]];
+const KC_PF1 = [[2, 330], [5, 825], [8, 1320]], PF1_K = ratios(KC_PF1)[0];
+const KC_PF2 = [[0, 0], [1, 90], [2, 190], [3, 270]], PF2_PROP = proportional(KC_PF2).proportional;
+const KC_PF3 = { d: 1150, t: 5 }, PF3_K = new Frac(KC_PF3.d, KC_PF3.t);
+const KC1 = {
+  'kc-sc-1': { type: 'choice', ideas: ['axes', 'quadrants'], level: 'beginner', prompt: 'The shelter hut is at (0, 4). Where is it?',
+    options: [opt('y', 'On the y-axis (no quadrant)', quadrant(0, 4) === 'y-axis'), opt('q1', 'Quadrant I', false, 'axis-quadrant', 'x = 0 puts it on the y-axis, not in a quadrant.'), opt('x', 'On the x-axis', false, 'swap-xy', 'x = 0 means no distance across: that’s the y-axis.'), opt('o', 'At the origin', false, 'axis-quadrant', 'Only (0, 0) is the origin.')],
+    hints: ['Which coordinate is 0?', 'x = 0: no distance left or right.', 'A point with a 0 coordinate sits on an axis.'], solution: '(0, 4) is on the y-axis, 4 up from the origin. It isn’t in any quadrant.' },
+  'kc-sc-2': xyFields(-1, 5, { level: 'intermediate', prompt: 'Read the coordinates of the highlighted lookout.', fig: { kind: 'grid', grid: MAP, points: [{ x: -1, y: 5, label: 'Lookout', cls: 'is-on' }] },
+    xTraps: [{ value: 1, code: 'quadrant-signs', message: 'Left of the origin is negative.' }], yTraps: [{ value: -5, code: 'quadrant-signs', message: 'Up is positive.' }],
+    hints: ['Across first, then up or down.', 'It’s 1 to the left of the y-axis.', 'Left is negative; up is positive.'], solution: 'x = −1 (1 left), y = 5 (5 up): (−1, 5).' }),
+  'kc-sc-3': xyFields(KC_SC3.x, KC_SC3.y, { ideas: ['scales'], level: 'advanced', prompt: 'On another map, each horizontal interval is 50 m and each vertical interval is 10 m. A water stop is 4 intervals right and 3 intervals down. What are its coordinates in meters?',
+    xTraps: [{ value: 4, code: 'scale-count', message: '4 is the number of intervals: × 50.' }], yTraps: [{ value: -3, code: 'scale-count', message: '× 10 m per interval.' }, { value: -3 * 50, code: 'same-scale', message: 'The vertical axis uses 10 m per interval.' }, { value: -KC_SC3.y, code: 'quadrant-signs', message: 'Down is negative.' }],
+    hints: ['Read each axis with its own scale.', 'Across: 4 × 50.', 'Down is negative: −3 × 10.'], solution: `(4 × 50, −3 × 10) = ${pt(KC_SC3)}.` })
+};
+const KC2 = {
+  'kc-pl-1': { type: 'plot', ideas: ['plot'], level: 'beginner', prompt: 'Plot the three new signposts: A (−2, 3), B (4, 1) and C (1, −4).', grid: MAP, targets: KC_PL1,
+    hints: ['x first: across.', 'Then y: up or down.', 'C has a negative y: below the x-axis.'], solution: KC_PL1.map(p => `${p.name} ${pt(p)} in ${QUAD_NAME[quadrant(p.x, p.y)]}`).join(', ') + '.' },
+  'kc-pl-2': { type: 'plot', ideas: ['plot', 'scales'], level: 'intermediate', prompt: `Graph this fictional climb’s table: ${rowsText(KC_PL2)}.`, grid: { x: [0, 300], y: [794, 824], sx: 100, sy: 6, xLabel: 'Horizontal distance (m)', yLabel: 'Elevation (m)', profile: true, noLabels: true },
+    targets: KC_PL2.map(([x, y], i) => ({ x, y, name: 'Point ' + (i + 1) })), connect: true,
+    hints: ['Each row is (distance, elevation).', 'Across: 100 m per step. Up: 6 m per step.', 'Start at (0, 800), one step up from the bottom.'], solution: `The four points climb in a straight line: up ${S(firstDifferences(KC_PL2)[0])} m for every 100 m.` },
+  'kc-pl-3': { type: 'choice', ideas: ['patterns'], level: 'intermediate', prompt: `A fictional descent: ${rowsText(KC_PL3)}. Describe the pattern.`, fig: tableFig(KC_PL3, ['Distance x (m)', 'Elevation y (m)']),
+    options: [opt('a', `It falls ${S(-PL3_D)} m every 100 m`, true), opt('b', `It rises ${S(-PL3_D)} m every 100 m`, false, 'slope-sign', 'The elevations get smaller.'), opt('c', 'It falls by a different amount each time', false, 'constant-rate', `Every change is ${S(PL3_D)}.`), opt('d', `It falls 100 m every ${S(-PL3_D)} m`, false, 'swap-xy', `100 m is the change in distance; the elevation changes by ${S(-PL3_D)}.`)],
+    hints: ['Subtract each elevation from the next.', `1492 − 1500 = ${S(PL3_D)}.`, 'Is it the same every time?'], solution: `${diffText(KC_PL3)}: it falls ${S(-PL3_D)} m for every 100 m across.` }
+};
+const andList = a => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]);
+const KC3 = {
+  'kc-gr-1': { type: 'choice', ideas: ['slope'], level: 'beginner', prompt: 'A fictional climb has a slope of 0.08. What does that mean?',
+    options: [opt('a', 'For every 1 m across, it climbs 0.08 m', true), opt('b', 'It climbs 0.08 m in total', false, 'constant-rate', 'Slope is a rate: per meter across, all the way.'), opt('c', 'For every 0.08 m across, it climbs 1 m', false, 'run-over-rise', 'That’s upside down.'), opt('d', `It climbs ${S(grade(new Frac(8, 100)))} m for every 1 m across`, false, 'grade-for-slope', '8 is the grade: 8 m per 100 m.')],
+    hints: ['Slope = rise ÷ run.', '0.08 = 0.08 ÷ 1.', 'Per meter across.'], solution: 'Slope is a rate: 0.08 m of climb for each meter of horizontal distance (8 m per 100 m, an 8% grade).' },
+  // review N1: the spec's own hints and solution (brackets around the negative run term)
+  'kc-gr-2': (() => { const s = slope(P(-2, 7), P(4, -2)); return { ...slopeNum(P(-2, 7), P(4, -2), { level: 'intermediate', prompt: 'Find the slope of the line through (−2, 7) and (4, −2).' }),
+    hints: ['Slope describes how much y changes for every unit of change in x.', 'Rise: −2 − 7.', 'Run: 4 − (−2).'], solution: `m = (−2 − 7) ÷ (4 − (−2)) = ${S(s.rise)} ÷ ${S(s.run)} = ${S(s.value)}.` }; })(),
+  'kc-gr-3': { type: 'choice', ideas: ['slope-sign', 'slope'], level: 'intermediate', prompt: 'Section A has a slope of −0.06; section B has a slope of +0.04. Which statement is right?',
+    options: [opt('a', 'A descends and is steeper; B climbs', true), opt('b', 'A is gentler, because −0.06 is less than 0.04', false, 'slope-sign', 'Steepness is the size: 0.06 is more than 0.04.'), opt('c', 'Both climb', false, 'slope-sign', 'A negative slope falls.'), opt('d', 'A is below sea level', false, 'negative-elevation', 'A negative slope says nothing about the elevation itself.')],
+    hints: ['The sign gives the direction.', 'The size gives the steepness.', 'Compare 0.06 with 0.04.'], solution: 'A falls (negative) and is steeper (0.06 > 0.04). B rises.' },
+  'kc-gr-4': { type: 'number', ideas: ['grade'], level: 'advanced', label: 'Grade', unit: '%', answer: N(grade(KC_GR4.value)), prompt: 'A fictional fire road climbs 36 m over 450 m of horizontal run. What is its grade?',
+    traps: [{ value: N(KC_GR4.value), code: 'grade-for-slope', message: 'That’s the slope: × 100 for the grade.' }, { value: N(KC_GR4.run.div(KC_GR4.rise)), code: 'run-over-rise', message: 'Rise over run: 36 ÷ 450.' }, { value: N(KC_GR4.run.div(KC_GR4.rise).mul(100)), code: 'run-over-rise', message: 'Rise over run: 36 ÷ 450.' }],
+    hints: ['Grade = slope × 100.', 'Slope = 36 ÷ 450.', `= ${S(KC_GR4.value)}.`], solution: `36 ÷ 450 = ${S(KC_GR4.value)}, so the grade is ${S(grade(KC_GR4.value))}%.` }
+};
+const KC4 = {
+  'kc-tr-1': (() => { const s = slope(P(150, 640), P(350, 640)); return { ...kindQ(P(150, 640), P(350, 640), 'What kind of slope does the line from (150, 640) to (350, 640) have?'),
+    hints: ['Read it from left to right.', 'The elevation stays at 640.', `Rise ${S(s.rise)}, run ${S(s.run)}.`], solution: `Zero: m = ${S(s.rise)} ÷ ${S(s.run)} = ${S(s.value)}. A flat, horizontal line.` }; })(),
+  'kc-tr-2': { type: 'choice', ideas: ['slope-sign'], level: 'intermediate', prompt: 'A line has a slope of −2.5. Reading from left to right, what does it do?',
+    options: [opt('a', 'It falls 2.5 units for every 1 unit to the right', true), opt('b', 'It rises 2.5 units for every 1 unit to the right', false, 'slope-sign', 'A negative slope falls from left to right.'), opt('c', 'It falls 1 unit for every 2.5 units to the right', false, 'run-over-rise', 'That’s upside down: 2.5 down per 1 across.'), opt('d', 'It goes straight down', false, 'divide-zero', 'Straight down is a vertical line: undefined, not −2.5.')],
+    hints: ['Negative: which way?', 'Falls from left to right.', '2.5 = 2.5 ÷ 1.'], solution: 'A slope of −2.5 falls 2.5 units for every unit to the right.' },
+  'kc-tr-3': (() => { const s = slope(P(3, 1), P(3, 6)); return { type: 'choice', ideas: ['slope-sign'], level: 'advanced', prompt: 'Why is the slope of the line through (3, 1) and (3, 6) undefined?',
+    options: [opt('a', `Its run is 3 − 3 = ${S(s.run)}, and you can’t divide by 0`, s.kind === 'undefined'), opt('b', 'Its rise is 0', false, 'slope-sign', `The rise is 6 − 1 = ${S(s.rise)}; it’s the run that’s 0.`), opt('c', 'It’s so steep the slope is infinitely large', false, 'divide-zero', 'Undefined means the division can’t be done, not “very big”.'), opt('d', 'Its slope is 0 because x doesn’t change', false, 'divide-zero', 'Zero slope is horizontal. Here x stays the same, so the line is vertical.')],
+    hints: ['Find the run.', '3 − 3.', `What is ${S(s.rise)} ÷ 0?`], solution: `The run is 0, so rise ÷ run = ${S(s.rise)} ÷ 0, which can’t be calculated. The line is vertical.` }; })()
+};
+const KC5 = {
+  'kc-ld-1': { type: 'number', ideas: ['constant-rate'], level: 'beginner', label: 'Rate', unit: 'm/min', answer: N(LD1_R), prompt: `A fictional rider’s distance: ${rowsText(KC_LD1)}, time in minutes and distance in meters. What is the constant rate of change?`, fig: tableFig(KC_LD1, ['Time (min)', 'Distance (m)']),
+    traps: [{ value: KC_LD1[1][1] - KC_LD1[0][1], code: 'constant-rate', message: '120 m is over 2 minutes: ÷ 2.' }, { value: N(new Frac(1).div(LD1_R)), code: 'run-over-rise', message: 'Change in y on top.' }, { value: KC_LD1[0][1], code: 'read-graph', message: '30 m is where the rider starts.' }],
+    hints: ['Change in distance ÷ change in time.', '150 − 30 = 120 over 2 minutes.', 'Divide.'], solution: `120 ÷ 2 = ${S(LD1_R)} m per minute, and every pair of rows gives ${S(LD1_R)}.` },
+  'kc-ld-2': { type: 'choice', keepOrder: true, ideas: ['linear'], level: 'intermediate', prompt: 'x: 0, 2, 3, 6; y: 10, 16, 19, 28. Linear or not?', fig: tableFig(KC_LD2),
+    options: [opt('lin', `Linear: the rate between every pair of points is ${S(rates(KC_LD2)[0])}`, isLinear(KC_LD2), 'uneven-spacing', 'Compare Δy ÷ Δx when the x-steps differ.'), opt('not', `Not linear: the changes in y are ${diffText(KC_LD2)}`, !isLinear(KC_LD2), 'uneven-spacing', 'The x-steps differ, so compare Δy ÷ Δx.')],
+    hints: ['The x-steps are 2, 1 and 3.', 'Compare Δy ÷ Δx.', '6 ÷ 2, 3 ÷ 1, 9 ÷ 3.'], solution: `Rates ${andList(rates(KC_LD2).map(S))}: linear. Only compare first differences when the x-values are equally spaced.` },
+  'kc-ld-3': { type: 'choice', ideas: ['representations'], level: 'advanced', prompt: 'A fictional rider starts 400 m from the trailhead and rides away at a steady 150 m per minute. Which equation gives the distance d after t minutes?',
+    options: [opt('a', 'd = 400 + 150t', true), opt('b', 'd = 150t', false, 'linear-proportional', 'That starts at 0, but the rider starts at 400 m.'), opt('c', 'd = 400t + 150', false, 'representations', 'The rate, 150, multiplies t.'), opt('d', 'd = 400 − 150t', false, 'slope-sign', 'Riding away, the distance grows.')],
+    hints: ['Where does the rider start?', 'How much does d grow each minute?', 'Start + rate × t.'], solution: 'd = 400 + 150t: start at 400 m, add 150 m every minute.' }
+};
+const KC6 = {
+  'kc-pf-1': { type: 'number', ideas: ['k-value'], level: 'beginner', label: 'k', unit: 'm/min', answer: N(PF1_K), prompt: `A fictional rider at a constant pace: ${rowsText(KC_PF1)}, time in minutes and distance in meters. Find k.`, fig: tableFig(KC_PF1, ['Time (min)', 'Distance (m)']),
+    traps: [{ value: N(new Frac(KC_PF1[0][0], KC_PF1[0][1])), code: 'run-over-rise', message: 'k = y ÷ x: distance ÷ time.' }, { value: KC_PF1[0][1], code: 'k-value', message: 'That’s a distance: divide by its time.' }],
+    hints: ['k = y ÷ x.', '330 ÷ 2.', 'Check another row.'], solution: KC_PF1.map(([t, d]) => `${d}/${t}`).join(' = ') + ` = ${S(PF1_K)}: k = ${S(PF1_K)} m per minute.` },
+  'kc-pf-2': { type: 'choice', ideas: ['proportional'], level: 'intermediate', prompt: 'A fictional rider’s time (min) and distance (m): (0, 0), (1, 90), (2, 190), (3, 270). Is distance proportional to time?', fig: tableFig(KC_PF2, ['Time (min)', 'Distance (m)']),
+    options: [opt('no', 'No: the ratios aren’t all equal', !PF2_PROP), opt('origin', 'Yes: it passes through (0, 0)', PF2_PROP, 'origin', 'Through (0, 0) isn’t enough: every ratio must match too.'), opt('up', 'Yes: the distance always increases', false, 'k-value', 'Increasing isn’t enough: y ÷ x must stay the same.'), opt('graph', 'Can’t tell without a graph', false, 'k-value', 'The ratios in the table decide it.')],
+    hints: ['Work out distance ÷ time for each nonzero row.', ratios(KC_PF2).map(S).join(', ') + '.', 'Are they all the same?'], solution: `${KC_PF2.slice(1).map(([t, d], i) => `${d}/${t} = ${S(ratios(KC_PF2)[i])}`).join(', ')}: not constant, so not proportional, even though it starts at (0, 0).` },
+  'kc-pf-3': { type: 'expression', ideas: ['proportional', 'k-value'], level: 'advanced', label: 'd =', answer: `${S(PF3_K)}t`, vars: ['t'], prompt: 'A fictional rider covers 1,150 m in 5 minutes at a constant pace, starting from 0. Write d in terms of t.',
+    traps: [{ expr: `${KC_PF3.d}t`, code: 'k-value', message: '1,150 m is the distance after 5 minutes: divide by 5.' }, { expr: `t + ${S(PF3_K)}`, code: 'representations', message: 'Distance is k times t: multiply.' }, { expr: `t/${S(PF3_K)}`, code: 'run-over-rise', message: `d = ${S(PF3_K)}t: distance = pace × time.` }],
+    hints: ['Find k first: distance ÷ time.', '1150 ÷ 5.', 'd = kt.'], solution: `k = 1150 ÷ 5 = ${S(PF3_K)}, so d = ${S(PF3_K)}t.` }
+};
+export const KNOWLEDGE_CHECKS = { scout: Object.keys(KC1), plot: Object.keys(KC2), grade: Object.keys(KC3), terrain: Object.keys(KC4), data: Object.keys(KC5), flow: Object.keys(KC6) };
+
+// Stage 2 practice, "More tables": plot a table, then describe its pattern.
+export const TABLE_PRACTICE = [[[-4, -3], [-2, -1], [0, 1], [2, 3]], [[-3, 5], [-1, 4], [1, 3], [3, 2]], [[0, -5], [1, -2], [2, 0], [3, 1]], [[-5, 2], [-2, 2], [1, 2], [4, 2]], [[-6, -6], [-3, -4], [0, -2], [3, 0]], [[1, 6], [2, 3], [3, 1], [4, 0]]];
+export const TABLE_PRACTICE_IDS = ['ox-plot', 'ox-pat'];
+export function tablePractice(n) {
+  const rows = pick(TABLE_PRACTICE, n), d = firstDifferences(rows), same = d.every(x => x.eq(d[0])), right = !same ? 'varies' : d[0].zero ? 'same' : d[0].n > 0 ? 'up' : 'down', dt = diffText(rows);
+  const PAT = { up: 'y goes up by the same amount each step', down: 'y goes down by the same amount each step', same: 'y stays the same', varies: 'y changes by different amounts each step' };
+  return tidy({ brief: `Table ${n + 1}: ${rowsText(rows)}.`,
+    'ox-plot': { type: 'plot', ideas: ['plot'], level: 'intermediate', prompt: `Plot the four points in the table: ${rowsText(rows)}.`, grid: { ...MAP, plain: true }, targets: rows.map(([x, y]) => ({ x, y })),
+      hints: ['x first: across.', 'Then y: up or down.', 'Negative means left or down.'], solution: rowsText(rows) + '.' },
+    'ox-pat': { type: 'choice', keepOrder: true, ideas: ['patterns'], level: 'intermediate', prompt: 'As x increases, what does y do?', fig: tableFig(rows),
+      options: Object.entries(PAT).map(([k, t]) => opt(k, t, k === right, k === 'varies' || right === 'varies' ? 'constant-rate' : 'slope-sign', `The changes in y are ${dt}.`)),
+      hints: ['Plot the points first.', 'Find the change in y from each point to the next.', `The changes are ${dt}.`], solution: `Changes ${dt}: ${PAT[right]}.` } });
+}
+// Stage 4 practice, "More lines": the kind of slope, and the direction.
+export const LINE_PRACTICE = [[P(-3, 2), P(4, 2)], [P(1, -4), P(1, 3)], [P(-2, -5), P(3, 5)], [P(0, 4), P(6, 1)], [P(-5, 1), P(-5, -4)], [P(2, -1), P(5, 8)]];
+export const LINE_PRACTICE_IDS = ['tx-kind', 'tx-dir'];
+export function linePractice(n) {
+  const [a, b] = pick(LINE_PRACTICE, n), s = slope(a, b), rr = `Rise ${S(s.rise)}, run ${S(s.run)}.`;
+  const DIR = { positive: 'It rises', negative: 'It falls', zero: 'It stays level', undefined: 'It has no left-to-right direction: it’s vertical' };
+  return tidy({ brief: `Line ${n + 1}: from ${pt(a)} to ${pt(b)}.`,
+    'tx-kind': kindQ(a, b, 'What kind of slope does this line have?', { level: 'intermediate' }),
+    'tx-dir': { type: 'choice', keepOrder: true, ideas: ['slope-sign'], level: 'intermediate', prompt: 'Reading from left to right, what does the line do?',
+      options: Object.entries(DIR).map(([k, t]) => opt(k, t, k === s.kind, k === 'undefined' || s.kind === 'undefined' ? 'divide-zero' : 'slope-sign', rr)),
+      hints: ['Read it from left to right.', 'Is the rise positive, negative or 0? Is the run 0?', rr], solution: `${DIR[s.kind]}: ${rr.toLowerCase()}` } });
+}
+// Badges earned before the addendum (option (a)): the stages' question lists as they were.
+export const LEGACY_STAGES = { scout: { graded: Object.keys(M1) }, plot: { graded: Object.keys(M2) }, grade: { graded: Object.keys(M3) }, terrain: { graded: Object.keys(M4) }, data: { graded: Object.keys(M5) }, flow: { graded: Object.keys(M6) } };
+
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'scout', n: 1, title: 'Scout the Mountain', short: 'Scout the Mountain', minutes: '7–9', focus: 'Coordinate Plane', badge: 'Trail Scout', blurb: 'Read the topographic map: axes, the origin at the trailhead, four quadrants, and maps with different scales.', graded: Object.keys(M1) },
-  { id: 'plot', n: 2, title: 'Plot Your Line', short: 'Plot Your Line', minutes: '7–9', focus: 'Graphing Ordered Pairs', badge: 'GPS Mapper', blurb: 'Plot GPS readings, build the elevation profile, read the graph and find a missing waypoint.', graded: Object.keys(M2) },
-  { id: 'grade', n: 3, title: 'Measure the Grade', short: 'Measure the Grade', minutes: '7–9', focus: 'Slope and Rate of Change', badge: 'Grade Analyst', blurb: 'Rise over run, percentage grade, and slope from points, tables, graphs and words.', graded: Object.keys(M3) },
-  { id: 'terrain', n: 4, title: 'Read the Terrain', short: 'Read the Terrain', minutes: '6–8', focus: 'Positive and Negative Slope', badge: 'Terrain Reader', blurb: 'Climbs, descents, flats and the vertical line: what the sign of a slope tells you.', graded: Object.keys(M4) },
-  { id: 'data', n: 5, title: 'Analyze Rider Data', short: 'Analyze Rider Data', minutes: '7–9', focus: 'Linear Relationships', badge: 'Ride Data Analyst', blurb: 'Constant rates of change, linear or not, and words, tables, graphs and equations.', graded: Object.keys(M5) },
-  { id: 'flow', n: 6, title: 'Find Your Flow', short: 'Find Your Flow', minutes: '7–9', focus: 'Proportional Relationships', badge: 'Flow Master', blurb: 'y = kx at a steady pace: the constant of proportionality, the origin, and linear vs proportional.', graded: Object.keys(M6) }
+  { id: 'scout', n: 1, title: 'Scout the Mountain', short: 'Scout the Mountain', minutes: '7–9', focus: 'Coordinate Plane', badge: 'Trail Scout', blurb: 'Read the topographic map: axes, the origin at the trailhead, four quadrants, and maps with different scales.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
+  { id: 'plot', n: 2, title: 'Plot Your Line', short: 'Plot Your Line', minutes: '7–9', focus: 'Graphing Ordered Pairs', badge: 'GPS Mapper', blurb: 'Plot GPS readings, build the elevation profile, read the graph and find a missing waypoint.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
+  { id: 'grade', n: 3, title: 'Measure the Grade', short: 'Measure the Grade', minutes: '7–9', focus: 'Slope and Rate of Change', badge: 'Grade Analyst', blurb: 'Rise over run, percentage grade, and slope from points, tables, graphs and words.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
+  { id: 'terrain', n: 4, title: 'Read the Terrain', short: 'Read the Terrain', minutes: '6–8', focus: 'Positive and Negative Slope', badge: 'Terrain Reader', blurb: 'Climbs, descents, flats and the vertical line: what the sign of a slope tells you.', graded: [...Object.keys(M4), ...Object.keys(KC4)] },
+  { id: 'data', n: 5, title: 'Analyze Rider Data', short: 'Analyze Rider Data', minutes: '7–9', focus: 'Linear Relationships', badge: 'Ride Data Analyst', blurb: 'Constant rates of change, linear or not, and words, tables, graphs and equations.', graded: [...Object.keys(M5), ...Object.keys(KC5)] },
+  { id: 'flow', n: 6, title: 'Find Your Flow', short: 'Find Your Flow', minutes: '7–9', focus: 'Proportional Relationships', badge: 'Flow Master', blurb: 'y = kx at a steady pace: the constant of proportionality, the origin, and linear vs proportional.', graded: [...Object.keys(M6), ...Object.keys(KC6)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)), ...arrange(tidy(M6)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)), ...arrange(tidy(M6)),
+  ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)), ...arrange(tidy(KC5)), ...arrange(tidy(KC6)) };
 
 // ================================================================ The Ultimate Ride Analysis Challenge
 export const FINAL_SETS = [
@@ -398,9 +517,10 @@ export const FINAL_SETS = [
     linear: { rows: [[0, 2000], [100, 2008], [200, 2016]], other: [[0, 5], [1, 15], [2, 25], [3, 35]] },
     sets: { speed: [[0, 0], [1, 210], [2, 420], [3, 630]], grade: [[0, 2000], [100, 2008], [200, 2016], [300, 2024]], pump: [[0, 0], [1, 170], [2, 380], [3, 520]] } }
 ];
-export const FINAL_IDS = ['fa-map', 'fa-quad', 'fb-profile', 'fb-high', 'fc-pos', 'fc-neg', 'fc-zero', 'fc-und', 'fd-lin', 'fd-rate', 'fd-eq', 'fe-speed', 'fe-grade', 'fe-pump'];
+// fd-graph and fd-mean: spec addendum 1 (review M10), 2026-12-05.
+export const FINAL_IDS = ['fa-map', 'fa-quad', 'fb-profile', 'fb-high', 'fc-pos', 'fc-neg', 'fc-zero', 'fc-und', 'fd-lin', 'fd-rate', 'fd-eq', 'fd-graph', 'fd-mean', 'fe-speed', 'fe-grade', 'fe-pump'];
 // Counted only when right on the first attempt; hints are allowed (LAB.final.firstTry; review M1).
-export const PASS_MARK = 11;   // of 14
+export const PASS_MARK = 13;   // of 16 (81%)
 // Task 5's three datasets appear in a different order each round, under
 // neutral letters, and every Task 4–5 choice rotates its options by round
 // (review M2), so no answer sits in the same place every time. (fd-lin keeps
@@ -425,6 +545,11 @@ export function finalQuestions(roundNo) {
   const lr = X.linear.rows, dy = lr[1][1] - lr[0][1], dx = lr[1][0] - lr[0][0], m = N(X.line.m), b = N(X.line.b);
   const oth = X.linear.other, othLin = isLinear(oth), othR = rates(oth).map(S).join(', ');
   const und = X.pq.undefinedIs, other = und === 'P' ? 'Q' : 'P', ln = k => `${pt(X.pq[k][0])} and ${pt(X.pq[k][1])}`;
+  // fd-graph: four candidate lines over the table's distances, in an order that rotates by round.
+  const xEnd = lr[lr.length - 1][0], Sm = S(X.line.m), Sb = S(X.line.b);
+  const CAND = rot([['right', b, m, null, null], ['origin', 0, m, 'linear-proportional', `That line starts at 0, but the climb starts at ${Sb} m.`], ['ten', b, 10 * m, 'constant-rate', 'That line climbs ten times too fast: check the change per 100 m.'], ['down', b, -m, 'slope-sign', 'That line falls; the climb’s elevations rise.']], roundNo);
+  const gl = CAND.map(([k, b0, m0], i) => ({ id: 'ABCD'[i], k, b: b0, m: m0 }));
+  const lineText = l => `y = ${S(l.b)}${l.m < 0 ? ' − ' : ' + '}${S(Math.abs(l.m))}x`;
   return tidy({
     set: X,
     'fa-map': { type: 'plot', ideas: ['plot', 'quadrants'], level: 'intermediate', prompt: `Task 1: map the ${X.name}. The origin is the trailhead; plot every waypoint.`, grid: MAP, targets: X.map,
@@ -453,6 +578,16 @@ export function finalQuestions(roundNo) {
     'fd-eq': { type: 'expression', ideas: ['representations'], level: 'advanced', label: 'y =', answer: `${S(X.line.b)} + ${S(X.line.m)}x`, vars: ['x'], prompt: 'Write the climb’s equation (y = elevation, x = horizontal distance).',
       traps: [{ expr: `${m}x`, code: 'linear-proportional', message: `The climb starts at ${S(X.line.b)} m, not 0: add the starting elevation.` }, { expr: `${b}x + ${m}`, code: 'representations', message: `The rate (${S(X.line.m)}) multiplies x; ${S(X.line.b)} is the starting value.` }, { expr: `${b} + ${dy}x`, code: 'constant-rate', message: `${S(dy)} m is per ${S(dx)} m. Per meter it’s ${S(X.line.m)}.` }],
       hints: ['Start value + rate × x.', `Start: ${S(X.line.b)}.`, `Rate: ${S(X.line.m)}.`], solution: `y = ${S(X.line.b)} + ${S(X.line.m)}x: start at ${S(X.line.b)} m, climb ${S(X.line.m)} m per meter.` },
+    'fd-graph': { type: 'choice', inline: true, keepOrder: true, ideas: ['representations'], level: 'intermediate', prompt: 'Which graph shows the climb’s table?',
+      fig: { kind: 'fourLines', x: [0, xEnd], xLabel: 'Distance (m)', yLabel: 'Elevation (m)', lines: gl.map(l => ({ id: l.id, b: l.b, m: l.m, label: `Graph ${l.id}: a straight line from (0, ${S(l.b)}) to (${xEnd}, ${S(new Frac(l.b).add(new Frac(l.m * 1e6, 1e6).mul(xEnd)))})` })) },
+      options: gl.map((l, i) => opt(l.id, 'Graph ' + l.id, l.k === 'right', CAND[i][3], CAND[i][4])),
+      hints: ['Where does each line start (x = 0)?', 'Does it rise or fall, and by how much per 100 m?', `The table starts at ${pt(P(...lr[0]))} and reaches ${pt(P(...lr[lr.length - 1]))}.`],
+      solution: `Graph ${gl.find(l => l.k === 'right').id}: ${lineText({ b, m })}, starting at ${Sb} m and rising ${S(X.line.m.mul(100))} m every 100 m, through every point in the table.` },
+    'fd-mean': { type: 'choice', keepOrder: true, ideas: ['representations'], level: 'advanced', prompt: `In the climb’s equation y = ${Sb} + ${Sm}x, what do the two numbers mean?`,
+      options: rot([opt('a', `The climb starts at ${Sb} m, and the elevation rises ${Sm} m for every meter across`, true), opt('b', `It climbs ${Sb} m in total, at a ${Sm}% grade`, false, 'representations', `${Sb} is the starting elevation, and ${Sm} is a rate per meter.`),
+        opt('c', `It starts at ${Sm} m and rises ${Sb} m per meter`, false, 'representations', `The constant, ${Sb}, is the start; the number multiplying x, ${Sm}, is the rate.`), opt('d', `It starts at ${Sb} m and rises ${Sm} m every minute`, false, 'representations', 'x is horizontal distance, not time.')], roundNo + 1),
+      hints: ['What is y when x = 0?', 'How much does y change when x goes up by 1?', `b = ${Sb}, m = ${Sm}.`],
+      solution: `${Sb} is the elevation at x = 0 (the start); ${Sm} is the slope: the climb rises ${Sm} m for each meter of horizontal distance (${S(X.line.m.mul(100))} m per 100 m).` },
     'fe-speed': clsQ('speed'),
     'fe-grade': clsQ('grade'),
     'fe-pump': clsQ('pump')
@@ -466,7 +601,7 @@ export const LEGACY_KINDS = Object.fromEntries(BANK.map(q => [q.id.toLowerCase()
 export function questionKinds() {
   const out = { ...LEGACY_KINDS };
   for (const [id, q] of Object.entries(QUESTIONS)) out[id] = q.ideas;
-  for (const [list, fn, ids] of [[SCOUT_PRACTICE, scoutPractice, SCOUT_PRACTICE_IDS], [SLOPE_PRACTICE, slopePractice, SLOPE_PRACTICE_IDS], [LIN_PRACTICE, linPractice, LIN_PRACTICE_IDS], [PROP_PRACTICE, propPractice, PROP_PRACTICE_IDS]])
+  for (const [list, fn, ids] of [[SCOUT_PRACTICE, scoutPractice, SCOUT_PRACTICE_IDS], [SLOPE_PRACTICE, slopePractice, SLOPE_PRACTICE_IDS], [LIN_PRACTICE, linPractice, LIN_PRACTICE_IDS], [PROP_PRACTICE, propPractice, PROP_PRACTICE_IDS], [TABLE_PRACTICE, tablePractice, TABLE_PRACTICE_IDS], [LINE_PRACTICE, linePractice, LINE_PRACTICE_IDS]])
     for (let n = 0; n < list.length; n++) { const Q = fn(n); for (const id of ids) out[id] = [...new Set([...(out[id] || []), ...Q[id].ideas])]; }
   for (let r = 1; r <= FINAL_SETS.length; r++) { const F = finalQuestions(r); for (const id of FINAL_IDS) out[id] = [...new Set([...(out[id] || []), ...F[id].ideas])]; }
   return out;

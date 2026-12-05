@@ -123,7 +123,7 @@ create table if not exists public.reward_assessments (
 );
 insert into public.reward_assessments (id, game_id, name, question_ids) values
   ('slope-lab.transfer', 'slope-lab', 'Slope Lab: Transfer Challenge', array['slope-lab:t1','slope-lab:t2','slope-lab:t3','slope-lab:t4','slope-lab:t5','slope-lab:t6','slope-lab:t7','slope-lab:t8']),
-  ('slope-lab.final', 'slope-lab', 'Map the Line: The Ultimate Ride Analysis Challenge', array['slope-lab:fa-map','slope-lab:fa-quad','slope-lab:fb-profile','slope-lab:fb-high','slope-lab:fc-pos','slope-lab:fc-neg','slope-lab:fc-zero','slope-lab:fc-und','slope-lab:fd-lin','slope-lab:fd-rate','slope-lab:fd-eq','slope-lab:fe-speed','slope-lab:fe-grade','slope-lab:fe-pump']),
+  ('slope-lab.final', 'slope-lab', 'Map the Line: The Ultimate Ride Analysis Challenge', array['slope-lab:fa-map','slope-lab:fa-quad','slope-lab:fb-profile','slope-lab:fb-high','slope-lab:fc-pos','slope-lab:fc-neg','slope-lab:fc-zero','slope-lab:fc-und','slope-lab:fd-lin','slope-lab:fd-rate','slope-lab:fd-eq','slope-lab:fd-graph','slope-lab:fd-mean','slope-lab:fe-speed','slope-lab:fe-grade','slope-lab:fe-pump']),
   ('intro-to-physics.kc', 'intro-to-physics', 'Introduction to Physics: Knowledge Check', array['intro-to-physics:kc-1','intro-to-physics:kc-2','intro-to-physics:kc-3','intro-to-physics:kc-4','intro-to-physics:kc-5','intro-to-physics:kc-6','intro-to-physics:kc-7','intro-to-physics:kc-8']),
   ('newtons-laws.kc', 'newtons-laws', 'Newton’s Laws: Knowledge Check', array['newtons-laws:kc-1','newtons-laws:kc-2','newtons-laws:kc-3','newtons-laws:kc-4','newtons-laws:kc-5','newtons-laws:kc-6','newtons-laws:kc-7','newtons-laws:kc-8']),
   ('dream-line-project.final', 'dream-line-project', 'The Dream Line Project: Final Algebra Certification', array['dream-line-project:fa-build','dream-line-project:fa-parts','dream-line-project:fb-sub','dream-line-project:fb-neg','dream-line-project:fb-frac','dream-line-project:fc-order','dream-line-project:fc-error','dream-line-project:fd-class','dream-line-project:fd-prop','dream-line-project:fd-apply']),
@@ -149,10 +149,16 @@ insert into public.reward_assessments (id, game_id, name, question_ids) values
   ('race-intelligence-lab.final', 'race-intelligence-lab', 'Enduro Race Intelligence Lab: The Final Race Intelligence Report', array['race-intelligence-lab:fa-target','race-intelligence-lab:fa-dry','race-intelligence-lab:fa-cond','race-intelligence-lab:fa-indep','race-intelligence-lab:fa-union','race-intelligence-lab:fa-cause','race-intelligence-lab:fb-z','race-intelligence-lab:fb-pct','race-intelligence-lab:fc-se','race-intelligence-lab:fc-int','race-intelligence-lab:fc-larger','race-intelligence-lab:fd-diff','race-intelligence-lab:fd-p','race-intelligence-lab:fd-random'])
 on conflict (id) do nothing;
 
--- The Slope Lab's question ids carry their level (f = foundations, a =
--- application, c = challenge, t = transfer). Only fills blanks.
+-- Map the Line addendum 1 (2026-12-05): the final gained fd-graph and fd-mean (16 questions).
+-- The insert above skips rows that already exist, so this brings an existing row up to date.
+update public.reward_assessments set question_ids = array['slope-lab:fa-map','slope-lab:fa-quad','slope-lab:fb-profile','slope-lab:fb-high','slope-lab:fc-pos','slope-lab:fc-neg','slope-lab:fc-zero','slope-lab:fc-und','slope-lab:fd-lin','slope-lab:fd-rate','slope-lab:fd-eq','slope-lab:fd-graph','slope-lab:fd-mean','slope-lab:fe-speed','slope-lab:fe-grade','slope-lab:fe-pump']
+ where id = 'slope-lab.final';
+
+-- The old Slope Lab's question ids carry their level (f1… = foundations, a =
+-- application, c = challenge, t = transfer). Only the old numbered ids match, so
+-- Map the Line's own questions (fa-map, fd-graph, …) aren't labelled. Only fills blanks.
 update public.questions set difficulty = case
-    when id ~ '^slope-lab:f' then 'beginner' when id ~ '^slope-lab:c' then 'advanced' else 'intermediate' end
+    when id ~ '^slope-lab:f[0-9]+$' then 'beginner' when id ~ '^slope-lab:c' then 'advanced' else 'intermediate' end
  where game_id = 'slope-lab' and difficulty is null;
 
 -- Rider levels.

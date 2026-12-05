@@ -84,7 +84,7 @@ const MAP_IDEAS = {
   'k-value':         [PR + 'constant-of-proportionality']
 };
 const legacySlope = Object.fromEntries(Object.entries(slopeQuestionSkills).map(([q, ss]) => [q.toLowerCase(), ss]));
-const mapQuestionSkills = Object.fromEntries(Object.entries(mapKinds()).map(([q, ideas]) => [q, legacySlope[q] || [...new Set([...ideas.flatMap(i => MAP_IDEAS[i] || []), ...(/^(tr-und|fc-und)$/.test(q) ? [PNS + 'undefined-slope'] : [])])]]));
+const mapQuestionSkills = Object.fromEntries(Object.entries(mapKinds()).map(([q, ideas]) => [q, legacySlope[q] || [...new Set([...ideas.flatMap(i => MAP_IDEAS[i] || []), ...(/^(tr-und|fc-und|kc-tr-3|tx-kind)$/.test(q) ? [PNS + 'undefined-slope'] : [])])]]));
 
 // Jump Trajectory Lab: the lab lists its own question kinds and the ideas
 // each practices; here those ideas become curriculum skills.

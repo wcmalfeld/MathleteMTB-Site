@@ -85,6 +85,12 @@ export function figure(fig) {
       series: [{ points: known, cls: 'mt-prof-line mt-dashed' }], marks: known.map(r => ({ x: r[0], y: r[1], cls: 'mt-prof-pt', r: 5 })), vlines: [{ x: 200, cls: 'mt-vmiss', label: '200 m: ?' }] }).node));
   }
   if (fig.kind === 'lines') return el('div', { class: 'ms-figure mt-fig' }, segmentPlot(fig.p1, fig.p2, fig));
+  // Four candidate lines, each on its own small axes (spec addendum 1, fd-graph): { x: [lo, hi], lines: [{ id, b, m, label }], xLabel, yLabel }
+  if (fig.kind === 'fourLines') return el('div', { class: 'mt-four' }, fig.lines.map(l => {
+    const ys = [l.b, l.b + l.m * fig.x[1]], lo = Math.min(...ys), hi = Math.max(...ys), pad = Math.max(1, (hi - lo) * 0.15);
+    return el('figure', { class: 'mt-four-cell' }, el('figcaption', null, 'Graph ' + l.id),
+      plot({ x: fig.x, y: [lo - pad, hi + pad], xDigits: 0, yDigits: 0, xLabel: fig.xLabel, yLabel: fig.yLabel, label: l.label, series: [{ points: [[fig.x[0], l.b], [fig.x[1], l.b + l.m * fig.x[1]]], cls: 'mt-prof-line' }] }).node);
+  }));
   if (fig.kind === 'four') return el('div', { class: 'mt-four' }, fig.lines.map(l => el('figure', { class: 'mt-four-cell' }, el('figcaption', null, 'Graph ' + l.id),
     gridSvg({ x: [0, 6], y: [0, 12], profile: true, sx: 1, sy: 2, line: [[0, l.b], [6, l.m * 6 + l.b]], label: `Graph ${l.id}: a straight line through (0, ${l.b}) with slope ${l.m}` }))));
   return null;

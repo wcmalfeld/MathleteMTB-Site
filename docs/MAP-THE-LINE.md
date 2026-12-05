@@ -52,7 +52,7 @@ All the data is labelled fictional, and no real location is used. Grades are cla
 | 4 Read the Terrain | Positive, negative, zero and undefined slope. Classify steep and shallow profiles. Negative slope isn't negative elevation, and not all downhills have the same slope. A short written explanation, with a sample response. |
 | 5 Analyze Rider Data | Constant rate of change, first differences and y = 1200 + 0.05x. Four tables (linear or not), plus an **unequally spaced** one. Words, tables, graphs and equations in both directions. The **trail profile designer**: change one section and linearity breaks. Practice, plus the **original 8-question transfer challenge** (optional; still the `slope-lab.transfer` assessment). |
 | 6 Find Your Flow | The **ride data dashboard**: speed and time sliders, and a head start that turns proportional into linear-not-proportional. Then d = 240t and k from a table, which graphs pass through the origin, linear vs proportional side by side, writing d = 180t and d = 210t, and the flow challenge with riders A, B and C. There is practice too. |
-| Ultimate Ride Analysis Challenge | Five tasks (14 questions): map a network across all four quadrants; plot and read an elevation profile; positive, negative, zero and undefined slopes; a linear table, its rate and its equation; and classifying proportional, linear and nonlinear datasets. Students pass with **11 of 14 right on the first try** (hints are fine), across four networks. Task 5’s datasets come under neutral letters in a different order each round. |
+| Ultimate Ride Analysis Challenge | Five tasks (16 questions): map a network across all four quadrants; plot and read an elevation profile; positive, negative, zero and undefined slopes; a linear table, its rate, its equation, its graph and what its numbers mean; and classifying proportional, linear and nonlinear datasets. Students pass with **13 of 16 right on the first try** (hints are fine), across four networks. Task 5’s datasets come under neutral letters in a different order each round. |
 | Ride Data Report | The plotted map, the ordered-pair table, the profile, the slopes, the linear relationships, k, and the student's own interpretation (saved for the tutor). |
 | Report | Accuracy and attempts for each of the six topics; answers done independently vs with help; misconceptions; review items; badges; and how many of the original bank's questions are done. |
 
@@ -87,6 +87,32 @@ A retroactive review (`lesson-specifications/reports/map-the-line-review.md`) fo
 
 **Shared code:** `plotPoints` and `gridSvg` are shared with Frame the Line and Uplift. They gain the focus fix and the inward edge labels. Profile labels are hidden only where a question asks (`noLabels`), so both labs' graphs are otherwise unchanged. Their suites and a browser check of their plotting questions pass.
 
+## Addendum 1 (2026-12-05)
+
+The addendum is `lesson-specifications/approved/algebra-1/map-the-line-addendum-1.md` (review findings M3 and M10). It brings each stage in line with the teaching framework and widens Task 4 of the final:
+
+- **Objectives:** each stage opens with "In this stage you will:" and one objective per skill of its topic (`STAGE_OBJECTIVES`, 19 in all: four in Stage 3, three elsewhere). It reuses Unit 1's `dl-objectives` note, with list styles scoped under `.mtl`.
+- **Predictions (predict first):** five new ones, through the shared `predict()`. Each reveal computes its numbers from the lab's engine:
+  - Stage 1: a point with negative x and positive y. The reveal is the quadrant-signs table.
+  - Stage 2: does 15 m over 300 m look steep on these scales? The reveal is slope 0.05 (5%), and the profile plotting question follows it.
+  - Stage 4: the slope as the run shrinks (run 10 → 1, 1 → 10, 0.1 → 100).
+  - Stage 5: is the pump track linear? (changes +160, +220, +150, +260)
+  - Stage 6: is d = 100 + 240t proportional? (ratios 340, 290)
+- **Knowledge checks:** a "Knowledge check · Check your understanding" card (`mt-<stage>-kc`) after the activities and before the independent practice: `kc-sc-1..3`, `kc-pl-1..3`, `kc-gr-1..4`, `kc-tr-1..3`, `kc-ld-1..3` and `kc-pf-1..3`. They join their stage's `graded` list, and the tutor's jump links include each card.
+- **New independent practice:**
+  - Stage 2 "More tables" (`ox-plot`, `ox-pat`, six tables). The kit's practice box can't draw the lab's plotting type, so `labPractice()` draws it with the same storage (`variant:plot`, keys `v<n>`), so the kit counts completion the same way.
+  - Stage 4 "More lines" (`tx-kind`, `tx-dir`, six lines) uses the kit's box.
+- **Final (M10):** Task 4 gains `fd-graph`, which asks which of four graphs shows the table (the `fourLines` figure: the right line, one through the origin, one ten times as steep and one going down). It also gains `fd-mean`, which asks what b and m mean. The right letter and position move every round. 16 questions; pass mark 13 (81%).
+- **Badges already earned (owner option (a)):** `keepEarlierBadges` (`LAB.migrate`) runs once and records in `kept-before-addendum-1` the stages that were complete under the old lists (`LEGACY_STAGES`, plus the practice set for the four stages that had one). Each mission's `kept` counts those as complete. New students start with an empty record. The record is per device.
+- **Tracking:** `kc-tr-3` and `tx-kind` map to the undefined-slope skill (`activities.mjs`). Question kinds: 135 → 160.
+- **rewards.sql:** the final's row lists all 16 ids, and an `update` brings an existing row up to date. The difficulty rule now matches only the old lab's numbered ids (`^slope-lab:f[0-9]+$`).
+- **Layout:** the four graphs sit one per row on phones and two per row from 600 px.
+- **Review fixes (2026-12-05, `map-the-line-addendum-1-review.md`):**
+  - **R1:** Stage 2's map-and-profile views are inside the prediction's reveal, after `pl-profile`, so the drawn profile can't answer the prediction.
+  - **N1:** the spec's hints and solutions are restored for `kc-gr-2`, `kc-tr-1`, `kc-ld-2` and `kc-pf-2`.
+  - **N2:** `kc-pf-2` is labelled fictional.
+  - **N3:** "More tables" plots on a plain grid (`grid.plain`, opt-in in `plotPoints`).
+
 ## Kit change
 
 `ask.js` now takes `q.figure`: an element, or a function that returns one, shown under the prompt, such as a table, graph or map. It's used for every question that has a figure, including the practice sets.
@@ -96,7 +122,7 @@ A retroactive review (`lesson-specifications/reports/map-the-line-review.md`) fo
 Re-run these in the Supabase SQL Editor:
 1. `supabase/curriculum.sql`, which registers the new question kinds.
 2. `supabase/catalog.sql`
-3. `supabase/rewards.sql`, which adds the Ultimate Ride Analysis Challenge as an assessment. The transfer assessment is unchanged.
+3. `supabase/rewards.sql`, which adds the Ultimate Ride Analysis Challenge as an assessment (16 questions since addendum 1). The transfer assessment is unchanged.
 
 ## Files and tests
 
@@ -118,9 +144,9 @@ learning-lab/slope-lab/
 ```
 
 ```
-node scripts/test-map-the-line.mjs   # PRD tables, misconceptions, every question, migration, curriculum, review fixes (57)
+node scripts/test-map-the-line.mjs   # PRD tables, misconceptions, every question, migration, curriculum, review fixes, addendum 1 and its review fixes (82)
 node scripts/test-slope-lab.mjs      # the original engine, checker and 32 questions (161)
-node scripts/check-site.mjs          # one lab not two, data disclaimers, stage links on all six topic pages
+node scripts/check-site.mjs          # one lab not two, data disclaimers, stage links on all six topic pages, addendum 1 stage structure
 ```
 
 The real-Chrome run-through passed **39/39**. It covered:
