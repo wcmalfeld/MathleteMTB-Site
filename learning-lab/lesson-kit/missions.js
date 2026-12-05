@@ -17,7 +17,9 @@
 //   questions, kinds: { id: [ideas] }, ideas: { idea: label }, reportIdeas: [...], misconceptions: { code: label },
 //   open: { kicker, lines: [..], accent, lede, body, enter, back, meta, art: () => element },
 //   board: { title, hook, refsNote, refs: [[title, url]] },
-//   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements] }],
+//   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements],
+//               kept?(progress) -> bool }],   // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
+//   migrate?(progress)                        // run once per mount, right after saved progress loads and before anything is drawn
 //   practice?: { ids, count, questions(n) -> { brief, [id]: question }, button, note, kicker },   // used by missions with practice: true
 //   extension?: { kicker, title, blurb, hook, page: ctx => [elements] },
 //   final: { ids, passMark, firstTry?, sets, questions(round) -> { [id]: question }, title, blurb, hook, lockedHook,   // firstTry: count only answers right on the first attempt
@@ -73,6 +75,9 @@ export function mountMissions(target, L, opts = {}) {
     },
     onProgress: () => { const s = summary(); fire('progress', s); call(opts.onProgress, s); }
   });
+  // A lab can bring older saved progress up to date (for example, record the
+  // missions a student had already completed before new questions were added).
+  if (L.migrate) call(L.migrate, P);
 
   // ---------- state ----------
   // A mission's practice set: practice: true (or a list of ids, as the
@@ -87,7 +92,7 @@ export function mountMissions(target, L, opts = {}) {
     const PR = practiceOf(m);
     const items = m.graded.map(id => [id, null]).concat(PR ? PR.ids.map(id => [id, 'v' + variantOf(PR)]) : []);
     const done = items.filter(([id, k]) => P.done(id, k)).length;
-    return { done, total: items.length, complete: done === items.length, started: done > 0 || !!P.state.visited[m.id] };
+    return { done, total: items.length, complete: done === items.length || !!(m.kept && m.kept(P)), started: done > 0 || !!P.state.visited[m.id] };
   }
   function finalState(roundNo) {
     const r = roundNo || finalRound(), key = 'r' + r;

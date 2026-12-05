@@ -16,7 +16,7 @@ import { el, button, put } from '../lesson-kit/dom.js';
 import { mountMissions } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS,
   BUILD_PRACTICE, BUILD_PRACTICE_IDS, buildPractice, ORDER_PRACTICE, ORDER_PRACTICE_IDS, orderPractice, PROP_PRACTICE, PROP_PRACTICE_IDS, propPractice,
-  CHALLENGES, BOARD, MISTAKES } from './logic/questions.js';
+  CHALLENGES, BOARD, MISTAKES, CREW_SHEETS, CREW_IDS, crewPractice, KNOWLEDGE_CHECKS, LEGACY_STAGES, STAGE_OBJECTIVES, KC_SHEET } from './logic/questions.js';
 import { CARDS, NATURAL_NOTE } from './logic/numbers.js';
 import { PLANNING_NOTE, buildPlan, featureTotal, PHOTOS, PHOTO_NOTE } from './logic/park.js';
 import { parkStudio, parkMini, finishedPark, getPark, earnedBadges, badgeRow } from './components/park.js';
@@ -39,11 +39,15 @@ const REFS = [
 let MISSION_LIST = [];   // LAB.missions (with their practice sets), for badges
 const act = (ctx, id, kicker, title, ...kids) => { const c = ctx.card(kicker, title, ...kids); c.id = id; return c; };
 const done = (P, ids) => ids.every(id => P.done(id));
+// Addendum 1: each stage opens with its objectives and ends with a knowledge check before the independent practice.
+const objectives = (ctx, mid) => el('aside', { class: 'ls-note ls-note--key dl-objectives', 'aria-label': 'Learning objectives' }, el('p', { class: 'ls-note-h' }, 'In this stage you will:'), el('ul', null, STAGE_OBJECTIVES[mid].map(o => el('li', null, o))));
+const knowledgeCheck = (ctx, mid, ...before) => act(ctx, 'dl-' + mid + '-kc', 'Knowledge check', 'Check your understanding',
+  ctx.para('Three questions on this stage’s objectives. Hints are there if you need them.'), ...before, KNOWLEDGE_CHECKS[mid].map((id, i) => ctx.q(id, { kicker: 'Question ' + (i + 1) + ' of 3' })));
 function badgeNote(ctx, mid) {
   return ctx.live(() => {
     const m = MISSION_LIST.find(x => x.id === mid), got = earnedBadges(ctx.progress, MISSION_LIST).has(mid);
     return el('div', { class: 'dl-badge-card' + (got ? ' is-earned' : '') }, el('span', { class: 'dl-badge-mark', 'aria-hidden': 'true' }, got ? '★' : '☆'),
-      el('p', null, got ? el('b', null, `${m.badge.toUpperCase()} badge earned.`) : el('span', null, `Finish every question in this stage (including the independent challenge) to earn the `, el('b', null, m.badge.toUpperCase()), ' badge.')));
+      el('p', null, got ? el('b', null, `${m.badge.toUpperCase()} badge earned.`) : el('span', null, `Finish every question in this stage (including the knowledge check and the independent challenge) to earn the `, el('b', null, m.badge.toUpperCase()), ' badge.')));
   });
 }
 const mini = ctx => parkMini(ctx, MISSION_LIST, { badges: false });
@@ -54,6 +58,7 @@ const photo = k => { const X = PHOTOS[k]; return el('figure', { class: 'dlp-phot
 function blueprintPage(ctx) {
   const { q, eq, note, sim, para: Pa, h3, practiceBox, live } = ctx, P = ctx.progress;
   const out = [
+    objectives(ctx, 'blueprint'),
     photo('blueprint'),
     act(ctx, 'dl-bp-brief', 'Construction brief', 'Estimate the build',
       Pa('Your build crew has been hired to create a new park. Each feature requires a certain amount of crew time, and the team needs to estimate how much time the park will take to build.'),
@@ -81,6 +86,7 @@ function blueprintPage(ctx) {
         options: [{ id: '4', text: '4 hours', right: false }, { id: '8', text: '8 hours', right: true }, { id: '12', text: '12 hours', right: false }],
         reveal: () => [el('div', { class: 'dl-reveal' }, el('p', { class: 'ms-live-eq' }, 'Before: H = 4(3) + 3(2) + 5 = 23'), el('p', { class: 'ms-live-eq' }, 'After:  H = 4(', el('b', null, '5'), ') + 3(2) + 5 = 31'),
           el('p', null, 'H went up by 8: only the tabletop term changed, from 12 to 20.')), q('b-two')] })),
+    knowledgeCheck(ctx, 'blueprint'),
     act(ctx, 'dl-bp-6', 'Independent challenge', 'More builder’s notes', practiceBox()),
     badgeNote(ctx, 'blueprint')
   ];
@@ -100,8 +106,9 @@ function yourParkCheck(ctx) {
     el('div', { class: 'ls-field' }, el('label', { for: 'dl-own-h' }, 'H (crew-hours)'), inp), el('div', { class: 'ls-actions' }, button('Check', check, 'ls-btn--quiet')), fb);
 }
 function planPage(ctx) {
-  const { q, eq, note, sim, para: Pa, h3, live } = ctx, P = ctx.progress;
+  const { q, eq, note, sim, para: Pa, h3, practiceBox, live } = ctx, P = ctx.progress;
   const out = [
+    objectives(ctx, 'plan'),
     photo('plan'),
     mini(ctx),
     act(ctx, 'dl-pl-1', 'Activity 1', 'Calculate the construction plan', workbench(ctx, 'evaluate'),
@@ -124,6 +131,8 @@ function planPage(ctx) {
     act(ctx, 'dl-pl-5', 'Activity 5', 'Prediction and evaluation challenges',
       Pa('Five challenges, from beginner to advanced. For each: predict, lock in your prediction, substitute, evaluate, then see the worked solution.'),
       CHALLENGES.map(c => challengeCard(ctx, c))),
+    knowledgeCheck(ctx, 'plan'),
+    act(ctx, 'dl-pl-6', 'Independent challenge', 'Crew sheets', Pa('A new formula and new numbers on each sheet: substitute first, then evaluate.'), el('p', { class: 'ls-small' }, 'The crew numbers (hours, tape and elevations) are fictional classroom planning numbers, not real construction standards.'), practiceBox()),
     badgeNote(ctx, 'plan')
   ];
   afterRender();
@@ -136,6 +145,7 @@ function materialsPage(ctx) {
   const B = id => ({ ...QUESTIONS[id], id });
   const mistake = id => MISTAKES.find(m => m.id === id);
   const out = [
+    objectives(ctx, 'materials'),
     photo('materials'),
     mini(ctx),
     act(ctx, 'dl-mt-1', 'Activity 1', 'The inventory calculation', workbench(ctx, 'order'),
@@ -163,6 +173,7 @@ function materialsPage(ctx) {
       crewSheet(mistake('cm3')), q('cm3-line'), q('cm3-fix'),
       crewSheet(mistake('cm4')), q('cm4-line'),
       crewSheet(mistake('cm5')), q('cm5-line'), q('cm5-fix')),
+    knowledgeCheck(ctx, 'materials', crewSheet(KC_SHEET)),
     act(ctx, 'dl-mt-6', 'Independent challenge', 'Another inventory sheet', live(() => { const n = P.getData('variant:materials', 0), O = ORDER_PRACTICE[n % ORDER_PRACTICE.length]; return crewSheet(O); }), practiceBox()),
     badgeNote(ctx, 'materials')
   ];
@@ -174,6 +185,7 @@ function materialsPage(ctx) {
 function toolkitPage(ctx) {
   const { q, eq, note, sim, para: Pa, h3, practiceBox, live } = ctx;
   const out = [
+    objectives(ctx, 'toolkit'),
     photo('toolkit'),
     mini(ctx),
     act(ctx, 'dl-tk-1', 'Activity 1', 'The number sorting challenge', workbench(ctx, 'numbers'),
@@ -198,6 +210,7 @@ function toolkitPage(ctx) {
     act(ctx, 'dl-tk-3', 'Activity 3', 'Identify the property',
       Pa('Rapid fire: name the property each statement uses. Then catch a crew member who used one incorrectly.'),
       ['ip-1', 'ip-2', 'ip-3', 'ip-4', 'ip-5', 'ip-6'].map((id, i) => q(id, { kicker: 'Card ' + (i + 1) })), q('ip-wrong', { kicker: 'Catch the misuse' })),
+    knowledgeCheck(ctx, 'toolkit'),
     act(ctx, 'dl-tk-4', 'Independent challenge', 'New workshop cards', practiceBox()),
     badgeNote(ctx, 'toolkit')
   ];
@@ -207,10 +220,10 @@ function toolkitPage(ctx) {
 
 // ================================================================ tutor mode (on the board)
 const SECTIONS = {
-  blueprint: [['dl-bp-1', 'Build the expression'], ['dl-bp-2', 'Expression anatomy'], ['dl-bp-3', 'Translate the builder’s notes'], ['dl-bp-4', 'Explain the blueprint'], ['dl-bp-5', 'Design your own line'], ['dl-bp-6', 'More builder’s notes']],
-  plan: [['dl-pl-1', 'Calculate the plan'], ['dl-pl-2', 'Elevation mapping'], ['dl-pl-3', 'Mapping fractions'], ['dl-pl-4', 'Decimal measurements'], ...CHALLENGES.map(c => ['dl-' + c.id, 'Challenge: ' + c.skill.toLowerCase()])],
-  materials: [['dl-mt-1', 'The inventory calculation'], ['dl-mt-2', 'Calculation board'], ['dl-mt-3', 'Parentheses change everything'], ['dl-mt-4', 'Fraction bar'], ['dl-mt-5', 'Catch the crew’s mistake'], ['dl-mt-6', 'Another inventory sheet']],
-  toolkit: [['dl-tk-1', 'Number sorting'], ['dl-tk-2', 'Properties workshop'], ['dl-tk-3', 'Identify the property'], ['dl-tk-4', 'New workshop cards']]
+  blueprint: [['dl-bp-1', 'Build the expression'], ['dl-bp-2', 'Expression anatomy'], ['dl-bp-3', 'Translate the builder’s notes'], ['dl-bp-4', 'Explain the blueprint'], ['dl-bp-5', 'Design your own line'], ['dl-blueprint-kc', 'Knowledge check'], ['dl-bp-6', 'More builder’s notes']],
+  plan: [['dl-pl-1', 'Calculate the plan'], ['dl-pl-2', 'Elevation mapping'], ['dl-pl-3', 'Mapping fractions'], ['dl-pl-4', 'Decimal measurements'], ...CHALLENGES.map(c => ['dl-' + c.id, 'Challenge: ' + c.skill.toLowerCase()]), ['dl-plan-kc', 'Knowledge check'], ['dl-pl-6', 'Crew sheets']],
+  materials: [['dl-mt-1', 'The inventory calculation'], ['dl-mt-2', 'Calculation board'], ['dl-mt-3', 'Parentheses change everything'], ['dl-mt-4', 'Fraction bar'], ['dl-mt-5', 'Catch the crew’s mistake'], ['dl-materials-kc', 'Knowledge check'], ['dl-mt-6', 'Another inventory sheet']],
+  toolkit: [['dl-tk-1', 'Number sorting'], ['dl-tk-2', 'Properties workshop'], ['dl-tk-3', 'Identify the property'], ['dl-toolkit-kc', 'Knowledge check'], ['dl-tk-4', 'New workshop cards']]
 };
 const tutorPanel = ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS });
 
@@ -230,9 +243,25 @@ const HOOKS = {
 const PAGES = { blueprint: blueprintPage, plan: planPage, materials: materialsPage, toolkit: toolkitPage };
 const practiceFor = {
   blueprint: { ids: BUILD_PRACTICE_IDS, count: BUILD_PRACTICE.length, questions: buildPractice, button: 'New builder’s note', note: 'Different features, numbers and letters.', kicker: 'Independent challenge' },
+  plan: { ids: CREW_IDS, count: CREW_SHEETS.length, questions: crewPractice, button: 'New crew sheet', note: 'A new formula and new numbers.', kicker: 'Independent challenge' },
   materials: { ids: ORDER_PRACTICE_IDS, count: ORDER_PRACTICE.length, questions: orderPractice, button: 'New inventory sheet', note: 'A new expression and a new crew calculation.', kicker: 'Independent challenge' },
   toolkit: { ids: PROP_PRACTICE_IDS, count: PROP_PRACTICE.length, questions: propPractice, button: 'New cards', note: 'A new property card and a new number.', kicker: 'Independent challenge' }
 };
+
+// Addendum 1 added knowledge checks and Stage 2 practice. A student who had
+// finished a stage before then keeps its badge (and the final stays unlocked):
+// the first time the updated lab loads, it records which stages were complete
+// under the earlier question lists. A new student's record starts empty.
+const KEPT = 'kept-before-addendum-1';
+export function keepEarlierBadges(P) {
+  if (P.getData(KEPT) !== undefined) return;
+  const was = Object.entries(LEGACY_STAGES).filter(([mid, L]) => {
+    const PR = L.practice && practiceFor[mid];
+    const ids = L.graded.map(id => [id, null]).concat(PR ? PR.ids.map(id => [id, 'v' + P.getData('variant:' + mid, 0)]) : []);
+    return ids.every(([id, k]) => P.done(id, k));
+  }).map(([mid]) => mid);
+  P.setData(KEPT, was, true);
+}
 
 export const LAB = {
   id: ID, title: 'The Dream Line Project', eventPrefix: 'dreamline', rootClass: 'dlp', noun: 'project',
@@ -251,7 +280,8 @@ export const LAB = {
     extra: ctx => el('div', null, photo('board'), ctx.card('Park studio', 'Design your dream line', parkStudio(ctx, MISSION_LIST)), tutorPanel(ctx)),
     refsNote: PLANNING_NOTE + ' ' + PHOTO_NOTE, refs: REFS
   },
-  missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
+  missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => P.getData(KEPT, []).includes(m.id) })),
+  migrate: keepEarlierBadges,
   extension: {
     kicker: 'Your park', title: 'The finished park blueprint',
     blurb: 'Name your park, describe it, and see every feature with its build-plan expression and badges.',
@@ -259,13 +289,13 @@ export const LAB = {
     page: ctx => [photo('finished'), ctx.card(null, null, finishedPark(ctx, MISSION_LIST))]
   },
   final: {
-    ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
+    ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
     title: 'Final Algebra Certification', blurb: 'Ten new questions across all four subtopics, on your own.',
     hook: 'Your park is designed and planned. Show what you can do on your own: expressions, substitution, the order of operations and the properties of real numbers.',
     lockedHook: 'Earn all four stage badges to unlock the Final Algebra Certification.',
     doneShort: 'Certified park designer', doneTitle: 'Certified park designer',
     doneLede: 'You described your park with variables, planned it by evaluating expressions, organized its materials with the order of operations, and used the properties of real numbers to simplify the builder’s calculations.',
-    notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
+    notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
     page: (ctx, F, key) => { const { q, card, para: Pa } = ctx; return [
       parkMini(ctx, MISSION_LIST, { kicker: 'The finished park blueprint' }),
       card('Part A', 'Variables and expressions', ['fa-build', 'fa-parts'].map(id => q(id, { def: F[id], key, kicker: 'Part A' }))),

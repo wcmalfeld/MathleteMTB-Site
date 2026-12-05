@@ -197,6 +197,8 @@
 .dlp .dl-op:disabled { opacity: 0.4; cursor: default; }
 .dlp .dl-op--imp { min-width: 30px; padding: 0 4px; }
 .dlp .dl-op--exp { min-width: 30px; min-height: 30px; font-size: 0.65em; padding: 0 4px; }
+/* Operation pickers in the stage demos (kit segs): full 44 px touch targets on a phone. */
+.dlp .ms-lab-panel .ls-seg { min-width: 44px; min-height: 44px; }
 .dlp .dl-pow sup { align-self: flex-start; line-height: 1; }
 .dlp .dl-num { padding: 0 2px; }
 .dlp .dl-num.is-new { color: var(--ok); background: rgba(108, 195, 122, 0.15); animation: dl-num 1s ease-out; }
@@ -341,3 +343,7 @@
 .dlp .dlp-photo { margin: 0 0 16px; }
 .dlp .dlp-photo img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(70vh, 560px); margin: 0 auto; border-radius: 10px; border: 1px solid var(--rule); }
 .dlp .dlp-photo figcaption { margin-top: 6px; text-align: center; }
+
+/* Stage objectives (addendum 1): the kit note style, holding a list. */
+.dlp .dl-objectives ul { margin: 6px 0 0; padding-left: 1.2em; }
+.dlp .dl-objectives li { margin: 2px 0; }

@@ -58,7 +58,7 @@ Each stage page shows a compact view of the park. Stage 1's "Design your own lin
 | Stage 2: Plan the Build | Substitute first, then evaluate. A substitution-only answer is required before the total, and bars show where the hours go. Students also evaluate their own park's plan. Elevation with signed changes, with a vertical indicator. Fraction mapping with a section map. Decimals. Five **prediction-first challenges**, beginner to advanced, each followed by a worked solution with bars. |
 | Stage 3: Organize the Materials | The inventory, with marker groups shown step by step. The **Shaper's Calculation Board**: six expressions where students pick the next operation. Wrong picks get a reason (higher priority first, left to right, inside the grouping, the fraction bar). Parentheses change everything (prediction first), the fraction bar challenge, and **Catch the crew's mistake** (five crew workings: find the first wrong line, then the fix). Practice with a new inventory sheet. |
 | Stage 4: The Builder's Math Toolkit | Seven number cards and a live nested-set diagram. A properties workshop with a demo for each property (commutative, associative, identity, inverse, distributive, like terms), including non-examples. Rapid-fire property identification, a misuse to catch, and practice cards. |
-| Final Algebra Certification | Ten new questions per round: 2 on variables and expressions, 3 on evaluating, 2 on the order of operations and 3 on properties. They mix numeric entry, expression building, matching, identification and error finding. Students pass with **8 of 10** without the solution shown. There are four checked rounds. |
+| Final Algebra Certification | Ten new questions per round: 2 on variables and expressions, 3 on evaluating, 2 on the order of operations and 3 on properties. They mix numeric entry, expression building, matching, identification and error finding. Students pass with **8 of 10 right on the first try** (hints allowed; retried answers still count as done, but not towards the pass mark: `final.firstTry`, changed after the 2026-12-04 review). There are four checked rounds. |
 | Extension: the finished park blueprint | Name the park, describe it (saved for the tutor), and see every feature, the expression, the totals and the badges. |
 | Report | Accuracy for each of the four objectives. Independent answers (first try, no hints) are counted separately from answers after help and from solutions shown. Also: predictions, questions needing review, suggested next steps, the park, and the **Revisit a stage**, **Retry the certification** and **View my dream park** buttons. |
 
@@ -93,6 +93,18 @@ Each stage earns a badge: Blueprint Designer, Build Planner, Materials Manager, 
 
 **`missions.css`** is now v=4, which this lab loads.
 
+## Addendum 1 (2026-12-04): the teaching framework's mission steps
+
+Spec: `lesson-specifications/approved/algebra-1/dream-line-project-addendum-1.md`. It came from review finding F2 (`lesson-specifications/reports/dream-line-project-review.md`), and the build is reported in `lesson-specifications/reports/dream-line-project-addendum-1-implementation.md`.
+
+- **Objectives:** each stage opens with "In this stage you will:" and three objectives, one per Unit 1 skill (`STAGE_OBJECTIVES`).
+- **Knowledge checks:** each stage has three questions (`kc-bp-*`, `kc-pl-*`, `kc-mt-*`, `kc-tk-*`; `KNOWLEDGE_CHECKS`). They come after the activities and before the independent practice, and they're graded in their stage.
+- **Stage 2 practice:** twelve "Crew sheets" (`CREW_SHEETS`, `crewPractice`), each asking for the substitution first (`cx-sub`) and then the value (`cx-val`).
+- **Longer practice:** the Stage 1, 3 and 4 practice sets now have 12 sheets each, with the original sheets first and unchanged.
+- **Question kinds:** 104 → 118.
+- **Badges already earned are kept** (the owner's option (a)). The first time the updated lab loads, `keepEarlierBadges` (`LAB.migrate`) records in `kept-before-addendum-1` which stages were complete under the earlier question lists (`LEGACY_STAGES`). Each mission's `kept(progress)` then counts those stages as complete, both for the badges and for the final's unlock. A new student's record is empty.
+- **Kit change (signed off by the owner on 2026-12-04):** `missions.js` gained two optional, lab-neutral settings: `LAB.migrate(progress)`, which runs once after saved progress loads, and `mission.kept(progress)`. Labs that don't set them are unchanged.
+
 ## Setting it up
 
 Re-run these in the Supabase SQL Editor:
@@ -117,7 +129,7 @@ learning-lab/dream-line-project/
 ```
 
 ```
-node scripts/test-dream-line-project.mjs   # engine, PRD table, steps, sets, properties, park, every question, curriculum (64)
+node scripts/test-dream-line-project.mjs   # engine, PRD table, steps, sets, properties, park, every question, addendum 1 (keys, sheets, badges kept), curriculum (89)
 node scripts/check-site.mjs                # the nine mission labs; disclaimers; no eval in the engine
 ```
 
@@ -129,7 +141,7 @@ The real-Chrome run-through passed 57/57. It covered:
 - every stage completing, with its badge and landmark
 - the calculation board's wrong-pick reasons
 - the demos
-- passing at 8 of 10
+- passing at 8 of 10 right on the first try
 - the report and the finished park
 - tutor mode
 - phone width on every page, and reduced motion

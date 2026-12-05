@@ -148,7 +148,7 @@ export function calcBoard(ctx, B, o = {}) {
   const P = ctx.progress, id = B.id, key = o.key || null, Q = B;
   const start = () => { const t = parse(B.expr); if (B.bar) t.bar = true; return t; };
   let tree = start(), log = [], misses = 0, practice = P.done(id, key);
-  const exprBox = el('div', { class: 'dl-board-expr', role: 'group', 'aria-label': 'Choose the operation to do next' });
+  const exprBox = el('div', { class: 'dl-board-expr', role: 'group', 'aria-label': 'Choose the operation to do next', tabindex: '-1' });
   const logList = el('ol', { class: 'dl-board-steps', 'aria-label': 'Steps so far' });
   const fb = el('div', { class: 'ls-fb', role: 'status', 'aria-live': 'polite' });
   const hintsEl = el('ol', { class: 'ls-hints', 'aria-label': 'Hints' });
@@ -159,9 +159,11 @@ export function calcBoard(ctx, B, o = {}) {
   const label = n => (n.bar ? 'Fraction bar (division)' : (scopeOf(n) && scopeOf(n) !== 'root' ? 'Inside the grouping, ' + KIND_NAME[kindOf(n)].toLowerCase() : KIND_NAME[kindOf(n)]));
   const describe = n => (n.t === 'neg' ? 'the opposite' : n.bar ? 'the fraction bar' : n.op === '^' ? 'the exponent' : { '*': 'the multiplication', '/': 'the division', '+': 'the addition', '-': 'the subtraction' }[n.op]);
 
+  let btnOf = new Map();
   function opBtn(n, text, cls) {
     const aria = n.op === '^' ? 'exponent ' + toText(n.b) : n.bar ? 'divide: the fraction bar' : n.t === 'neg' ? 'opposite' : { '*': 'multiply', '/': 'divide', '+': 'add', '-': 'subtract' }[n.op];
-    return el('button', { type: 'button', class: 'dl-op' + (cls ? ' ' + cls : ''), 'aria-label': aria, disabled: tree.t === 'num' ? true : null, onclick: () => choose(n) }, text);
+    const b = el('button', { type: 'button', class: 'dl-op' + (cls ? ' ' + cls : ''), 'aria-label': aria, disabled: tree.t === 'num' ? true : null, onclick: () => choose(n) }, text);
+    btnOf.set(n, b); return b;
   }
   const strip = n => (n.t === 'group' ? n.a : n);
   function R(n, pp = 0, right = false) {
@@ -181,13 +183,13 @@ export function calcBoard(ctx, B, o = {}) {
     if (tree.t === 'num') return;
     if (ready(tree).includes(n)) {
       const st = apply(n);
-      if (tree.t === 'num') return finish();
-      say('right', `✓ ${st.text}. What’s next?`); draw();
+      if (tree.t === 'num') { finish(); refocus(); return; }
+      say('right', `✓ ${st.text}. What’s next?`); draw(); refocus();
     } else {
       const why = whyNot(tree, n) || { code: 'order', text: 'Not yet.' };
       misses += 1;
       if (!practice) { P.attempt(id, key, `Chose ${describe(n)} too early in ${toText(tree)}`, false, { code: why.code, prompt: Q.prompt, correctAnswer: String(B.answer) }); ctx.refresh(); }
-      say('wrong', `Not yet: ${why.text}`, rec().hints < Q.hints.length && tutorOf(P).hints ? 'Have another go, or take a hint.' : 'Have another go.'); draw();
+      say('wrong', `Not yet: ${why.text}`, rec().hints < Q.hints.length && tutorOf(P).hints ? 'Have another go, or take a hint.' : 'Have another go.'); draw(); refocus(n);
     }
   }
   function finish(revealed) {
@@ -199,14 +201,27 @@ export function calcBoard(ctx, B, o = {}) {
     P.reveal(id, key); ctx.refresh();
     tree = start(); log = []; let guard = 0;
     while (tree.t !== 'num' && guard++ < 50) apply(ready(tree)[0]);
-    finish(true);
+    finish(true); fb.setAttribute('tabindex', '-1'); fb.focus();
   }
-  function hint() { P.hint(id, key); drawHints(); }
+  function hint() { P.hint(id, key); drawHints(); draw(); keepAction('Next hint', hintsEl); }
+  // after an action button is redrawn: focus its replacement if there is one, else the given fallback
+  function keepAction(prefix, fallback) {
+    const b = [...actions.querySelectorAll('button')].find(x => x.textContent.startsWith(prefix));
+    if (b) b.focus(); else { fallback.setAttribute('tabindex', '-1'); fallback.focus(); }
+  }
   function drawHints() {
     const n = rec().hints, hs = tutorOf(P).hints ? Q.hints : [];
     put(hintsEl, hs.slice(0, n).map((h, i) => el('li', null, el('b', null, `Hint ${i + 1}: `), h)));
   }
+  // Each redraw replaces the buttons, so focus would fall to the page: put it back on the board.
+  // After a miss, the same operation; after a step, the first operation left (in reading order,
+  // so it gives nothing away); when the board is finished, the board itself.
+  function refocus(n) {
+    const b = (n && btnOf.get(n)) || exprBox.querySelector('.dl-op:not([disabled])');
+    (b || exprBox).focus();
+  }
   function draw() {
+    btnOf = new Map();
     put(exprBox, R(tree));
     put(logList, log.map(s => el('li', null, s)));
     drawHints();
@@ -215,7 +230,7 @@ export function calcBoard(ctx, B, o = {}) {
     put(actions,
       !done && hs.length && r.hints < hs.length && !practice ? button(r.hints ? `Next hint (${hs.length - r.hints} left)` : 'Get a hint', hint, 'ls-btn--quiet') : null,
       !done && !practice && !r.correct && !r.revealed && (T.reveal || misses >= 2 || (hs.length && r.hints >= hs.length)) ? button('Show the solution', reveal, 'ls-btn--quiet') : null,
-      done || log.length ? button(done ? 'Replay (practice, not recorded)' : 'Start over', () => { tree = start(); log = []; misses = 0; practice = practice || P.done(id, key); say('info', practice ? 'Practice run: not recorded.' : 'Start again from the top.'); draw(); }, 'ls-btn--quiet') : null);
+      done || log.length ? button(done ? 'Replay (practice, not recorded)' : 'Start over', () => { tree = start(); log = []; misses = 0; practice = practice || P.done(id, key); say('info', practice ? 'Practice run: not recorded.' : 'Start again from the top.'); draw(); refocus(); }, 'ls-btn--quiet') : null);
   }
   if (practice) { const r = rec(); let guard = 0; while (tree.t !== 'num' && guard++ < 50) apply(ready(tree)[0]); say(r.correct ? 'right' : 'info', r.correct ? `You’ve already simplified this one: ${B.expr} = ${S(B.answer)}.` : 'You looked at the solution for this one.'); }
   draw();

@@ -835,6 +835,12 @@ export const ACTIVITIES = [
     difficulty: ['beginner', 'intermediate'],
     minutes: '35-50 min',
     parts: ['4 stages', 'Park design canvas and build plan', 'Expression builder and anatomy', 'Prediction-first evaluation challenges', 'Shaper’s Calculation Board', 'Number-set diagram and properties workshop', 'Final Algebra Certification (10)', 'Finished park blueprint'],
+    stages: {
+      'alg1.variables-and-expressions': { route: 'blueprint', label: 'Stage 1: Create the Blueprint' },
+      'alg1.evaluating-expressions': { route: 'plan', label: 'Stage 2: Plan the Build' },
+      'alg1.order-of-operations': { route: 'materials', label: 'Stage 3: Organize the Materials' },
+      'alg1.properties-of-real-numbers': { route: 'toolkit', label: 'Stage 4: The Builder’s Math Toolkit' }
+    },
     skills: [...new Set(Object.values(dreamQuestionSkills).flat())],
     tracking: { gameId: 'dream-line-project', questions: dreamQuestionSkills }
   },

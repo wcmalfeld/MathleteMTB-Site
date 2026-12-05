@@ -37,7 +37,7 @@ Use letters to stand for quantities that change, and write expressions that desc
 - `interpret-expressions`: Explain what an expression means in context
 
 **Covered by (MTB):**
-- The Dream Line Project (`learning-lab/dream-line-project/`) (home topic)
+- The Dream Line Project (`learning-lab/dream-line-project/`) (home topic) → Stage 1: Create the Blueprint (`#blueprint`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Evaluating Expressions
@@ -56,7 +56,7 @@ Substitute values for variables and work out the result.
 - `evaluate-formulas`: Evaluate real-world formulas
 
 **Covered by (MTB):**
-- The Dream Line Project (`learning-lab/dream-line-project/`)
+- The Dream Line Project (`learning-lab/dream-line-project/`) → Stage 2: Plan the Build (`#plan`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Order of Operations
@@ -75,7 +75,7 @@ Apply the agreed order (grouping, exponents, multiplication and division, additi
 - `spot-errors`: Find and fix order-of-operations mistakes
 
 **Covered by (MTB):**
-- The Dream Line Project (`learning-lab/dream-line-project/`)
+- The Dream Line Project (`learning-lab/dream-line-project/`) → Stage 3: Organize the Materials (`#materials`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Properties of Real Numbers
@@ -90,7 +90,7 @@ Use the commutative, associative, distributive, identity and inverse properties 
 - `distributive-property`: Use the distributive property to expand and combine like terms
 
 **Covered by (MTB):**
-- The Dream Line Project (`learning-lab/dream-line-project/`)
+- The Dream Line Project (`learning-lab/dream-line-project/`) → Stage 4: The Builder’s Math Toolkit (`#toolkit`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Solving Equations and Inequalities

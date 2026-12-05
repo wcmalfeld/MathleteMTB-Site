@@ -93,11 +93,11 @@ function checkQ(id, q, where) {
   return bad.length ? `${where} ${id}: ${bad.join(', ')}` : null;
 }
 const problems = Object.entries(Q.QUESTIONS).map(([id, q]) => checkQ(id, q, 'stage')).filter(Boolean);
-for (const [list, fn, ids, name] of [[Q.BUILD_PRACTICE, Q.buildPractice, Q.BUILD_PRACTICE_IDS, 'build'], [Q.ORDER_PRACTICE, Q.orderPractice, Q.ORDER_PRACTICE_IDS, 'order'], [Q.PROP_PRACTICE, Q.propPractice, Q.PROP_PRACTICE_IDS, 'props']])
+for (const [list, fn, ids, name] of [[Q.BUILD_PRACTICE, Q.buildPractice, Q.BUILD_PRACTICE_IDS, 'build'], [Q.ORDER_PRACTICE, Q.orderPractice, Q.ORDER_PRACTICE_IDS, 'order'], [Q.PROP_PRACTICE, Q.propPractice, Q.PROP_PRACTICE_IDS, 'props'], [Q.CREW_SHEETS, Q.crewPractice, Q.CREW_IDS, 'crew']])
   for (let n = 0; n < list.length; n++) { const P_ = fn(n); for (const id of ids) { const r = checkQ(id, P_[id], name + n); if (r) problems.push(r); } }
 for (let r = 1; r <= Q.FINAL_SETS.length; r++) { const F = Q.finalQuestions(r); for (const id of Q.FINAL_IDS) { const x = checkQ(id, F[id], 'round' + r); if (x) problems.push(x); } }
 ok('Every stage, practice and certification question is well-formed and accepts its own answer (traps never do)', problems.length === 0, problems.slice(0, 6));
-ok('Crew mistakes: the marked line really is the first wrong one', [...Q.MISTAKES, ...Q.ORDER_PRACTICE, ...Q.FINAL_SETS.map(s => s.error)].every(m => { const vals = m.lines.map(l => E.value(l)), ans = E.value(m.expr); return !vals[m.wrong].eq(ans) && vals.slice(0, m.wrong).every(v => v.eq(ans)) && !vals[vals.length - 1].eq(ans); }));
+ok('Crew mistakes: the marked line really is the first wrong one', [...Q.MISTAKES, ...Q.ORDER_PRACTICE, Q.KC_SHEET, ...Q.FINAL_SETS.map(s => s.error)].every(m => { const vals = m.lines.map(l => E.value(l)), ans = E.value(m.expr); return !vals[m.wrong].eq(ans) && vals.slice(0, m.wrong).every(v => v.eq(ans)) && !vals[vals.length - 1].eq(ans); }));
 ok('Challenges: substitution equals the formula; exactly one prediction band is right, and it isn’t always the middle', Q.CHALLENGES.every(c => E.value(c.sub).eq(E.value(c.rhs, c.vars)) && Q.bandOptions(c).filter(o => o.right).length === 1) && new Set(Q.CHALLENGES.map(c => Q.bandOptions(c).find(o => o.right).id)).size > 1);
 ok('Certification: ten questions in the PRD’s distribution (2 / 3 / 2 / 3), pass mark 8', Q.FINAL_IDS.length === 10 && Q.PASS_MARK === 8 && ['fa', 'fb', 'fc', 'fd'].map(p => Q.FINAL_IDS.filter(i => i.startsWith(p)).length).join() === '2,3,2,3');
 ok('Certification rounds use new examples, never stage questions, and differ from each other', (() => { const stage = new Set(Object.values(Q.QUESTIONS).map(q => q.prompt)); const rounds = [1, 2, 3, 4].map(r => Q.finalQuestions(r)); return rounds.every(F => Q.FINAL_IDS.every(id => !stage.has(F[id].prompt))) && new Set(rounds.map(F => F['fb-sub'].prompt)).size === 4; })());
@@ -111,6 +111,55 @@ prog.attempt('cb-6', null, 'chose add', false, { code: 'add-before-multiply' });
 ok('A board with one wrong click is done but not first-try', prog.done('cb-6') && prog.question('cb-6').firstTry === false && prog.question('cb-6').attempts === 2);
 prog.attempt('bx-expr', 'v2', '6k', true, {});
 ok('Practice answers are keyed by variant', prog.done('bx-expr', 'v2') && !prog.done('bx-expr', 'v3'));
+
+// ---- 7b. Addendum 1 (objectives, knowledge checks, crew sheets, longer practice, badges kept) ----
+// Values recomputed with plain arithmetic, not the lab's engine.
+const near = (a, b) => Math.abs(Number(a) - b) < 1e-9;
+const QQ = Q.QUESTIONS;
+const A1 = { 'kc-bp-3': 2 * 3, 'kc-pl-2': 1850 - 62.5 + 18, 'kc-pl-3': 0.4 * 6.5 + 0.4, 'kc-mt-1': 20 - 3 * 4, 'kc-mt-2': 30 / 5 };
+for (const [id, want] of Object.entries(A1)) ok(`Addendum A10: ${id} = ${want}`, near(QQ[id].answer, want), QQ[id].answer);
+ok('Addendum A10: kc-bp-1 is 5d + 6w + 4; kc-pl-1 is 4(5) + 3(4) + 5 (= 37); kc-tk-3 is 7b + 6', QQ['kc-bp-1'].answer === '5d + 6w + 4' && QQ['kc-pl-1'].answer === '4(5) + 3(4) + 5' && 4 * 5 + 3 * 4 + 5 === 37 && QQ['kc-tk-3'].answer === '7b + 6' && 3 * (5 + 2) + 4 * 5 === 7 * 5 + 6);
+ok('Addendum A10: kc-bp-2 coefficients are 2 and 7; kc-tk-1 (−3/4) is rational only; kc-tk-2 is associative', QQ['kc-bp-2'].options.filter(o => o.correct).map(o => o.text).sort().join() === '2,7'
+  && QQ['kc-tk-1'].options.filter(o => o.correct).map(o => o.id).join() === 'rational' && QQ['kc-tk-2'].options.find(o => o.correct).id === 'associative');
+ok('Addendum A10: Taylor’s working 2(9 − 4)² goes wrong first at line 2; the right value is 50', Q.KC_SHEET.wrong === 1 && 2 * (9 - 4) ** 2 === 50 && QQ['kc-mt-3'].options.find(o => o.correct).id === 'l1');
+ok('Addendum: kc-pl-1 asks for the substitution (37 alone is not accepted)', !E.checkExpression(QQ['kc-pl-1'], '37').correct && E.checkExpression(QQ['kc-pl-1'], '4 × 5 + 3 × 4 + 5').correct);
+ok('Addendum: kc-tk-3 must be simplified (3b + 6 + 4b is not accepted)', !E.checkExpression(QQ['kc-tk-3'], '3b + 6 + 4b').correct);
+const CREW_WANT = [6 * 4 + 5 * 3 + 5, 3.5 * 4 + 2.25, 0.6 * 4.5, 2060 - 13.5, 10 + 4 + 6 + 5, 7.2 + 0.35, 5 + 3, 3125 - 240.75, 1640 - 55.5 + 22, 22.5 - 0.75, 6 + 1.5, 2400 - 62.5 - 10];
+ok('Addendum A10: the twelve crew-sheet answers (44, 16.25, 2.7, 2046.5, 25, 7.55, 8, 2884.25, 1606.5, 21.75, 7.5, 2327.5)', Q.CREW_SHEETS.length === 12 && Q.CREW_SHEETS.every((c, i) => near(c.answer, CREW_WANT[i])), Q.CREW_SHEETS.map(c => c.answer));
+ok('Crew sheets: each substitution has the formula’s value, is accepted, and the bare value is not', Q.CREW_SHEETS.every((c, n) => { const X = Q.crewPractice(n); return E.value(c.sub).eq(E.value(c.rhs, c.vars)) && E.checkExpression(X['cx-sub'], c.sub).correct && !E.checkExpression(X['cx-sub'], String(c.answer)).correct; }));
+ok('Crew sheets: four of each kind, every answer to at most 2 decimal places, all different, at least one trap each', ['formulas', 'fractions-decimals', 'negatives'].every(k => Q.CREW_SHEETS.filter(c => c.idea === k).length === 4)
+  && Q.CREW_SHEETS.every(c => near(Math.round(c.answer * 100) / 100, c.answer)) && new Set(Q.CREW_SHEETS.map(c => c.answer)).size === 12 && Q.CREW_SHEETS.every((c, n) => Q.crewPractice(n)['cx-val'].traps.length >= 1));
+ok('Review fixes: no crew-sheet evaluate prompt shows the substitution, no hint states the answer, and the brief gives the formula once', Q.CREW_SHEETS.every((c, n) => { const X = Q.crewPractice(n), v = X['cx-val'];
+  return !v.prompt.includes(E.toText(E.parse(c.sub))) && !v.hints.some(h => h.includes(String(c.answer))) && !/, with /.test(X.brief); }));
+ok('Practice sets have 12 sheets each, the original sheets first and unchanged', Q.BUILD_PRACTICE.length === 12 && Q.ORDER_PRACTICE.length === 12 && Q.PROP_PRACTICE.length === 12
+  && Q.BUILD_PRACTICE[0].answer === '5j + r + 3' && Q.BUILD_PRACTICE[5].answer === '8n + 15' && Q.ORDER_PRACTICE[5].expr === '4 × 3² − 10' && Q.PROP_PRACTICE[7].stmt === '1 × 9.5 = 9.5');
+ok('New inventory sheets 7–12 have the values 32, 8, 8, 3, 3, 38', Q.ORDER_PRACTICE.slice(6).map(o => o.answer).join() === [50 - 18, 16 / 4 * 2, 6 + 2, 36 / 12, 3 * (10 - 9), 50 - 12].join());
+ok('New workshop cards 9–12: associative, inverse, identity, distributive; −15, √2, 2/5, 0 sorted correctly', Q.PROP_PRACTICE.slice(8).map(x => x.prop).join() === 'associative,inverse,identity,distributive'
+  && Q.PROP_PRACTICE.slice(8).map(x => N.setsOf(x.card).join('+')).join() === 'integer+rational,irrational,rational,whole+integer+rational');
+ok('Each stage has three objectives and a three-question knowledge check, graded in that stage', Q.MISSIONS.every(m => Q.STAGE_OBJECTIVES[m.id].length === 3 && Q.KNOWLEDGE_CHECKS[m.id].length === 3 && Q.KNOWLEDGE_CHECKS[m.id].every(id => m.graded.includes(id))));
+ok('There are 118 question kinds (104 + 12 knowledge checks + 2 crew-sheet ids)', Object.keys(Q.questionKinds()).length === 118);
+{
+  const DL = await import(new URL('dream-line.js', base)), PK = await import(new URL('components/park.js', base));
+  const mk = () => createProgress({ lesson: { id: 'dream-line-project', sections: Q.MISSIONS.map(m => ({ id: m.id, graded: m.graded })), questions: Q.QUESTIONS }, storage: 'memory' });
+  const finishOld = (p, mid) => { const L = Q.LEGACY_STAGES[mid]; for (const id of L.graded) p.attempt(id, null, 'x', true, {}); if (L.practice) { const ids = { blueprint: Q.BUILD_PRACTICE_IDS, materials: Q.ORDER_PRACTICE_IDS, toolkit: Q.PROP_PRACTICE_IDS }[mid]; for (const id of ids) p.attempt(id, 'v0', 'x', true, {}); } };
+  const missions = DL.LAB.missions;
+  const old = mk(); finishOld(old, 'blueprint'); finishOld(old, 'plan');
+  DL.keepEarlierBadges(old);
+  const kept = PK.earnedBadges(old, missions);
+  ok('Badges kept (option a): a student who finished stages 1 and 2 before the addendum keeps both badges without the new questions', kept.has('blueprint') && kept.has('plan') && !kept.has('materials') && !Q.KNOWLEDGE_CHECKS.blueprint.some(id => old.done(id)));
+  DL.keepEarlierBadges(old); finishOld(old, 'materials'); DL.keepEarlierBadges(old);
+  ok('Badges kept: the record is written once; a stage finished afterwards needs the knowledge check', !PK.earnedBadges(old, missions).has('materials'));
+  for (const id of Q.KNOWLEDGE_CHECKS.materials) old.attempt(id, null, 'x', true, {});
+  ok('Badges kept: once its knowledge check is answered, that stage’s badge is earned', PK.earnedBadges(old, missions).has('materials'));
+  const fresh = mk(); DL.keepEarlierBadges(fresh); finishOld(fresh, 'blueprint');
+  ok('A new student’s badge needs the knowledge check too', !PK.earnedBadges(fresh, missions).has('blueprint'));
+  for (const id of Q.KNOWLEDGE_CHECKS.blueprint) fresh.attempt(id, null, 'x', true, {});
+  ok('A new student earns the badge once the knowledge check is answered', PK.earnedBadges(fresh, missions).has('blueprint'));
+  const fresh2 = mk(); DL.keepEarlierBadges(fresh2); finishOld(fresh2, 'plan'); for (const id of Q.KNOWLEDGE_CHECKS.plan) fresh2.attempt(id, null, 'x', true, {});
+  ok('Stage 2 now needs its crew sheet as well', !PK.earnedBadges(fresh2, missions).has('plan'));
+  for (const id of Q.CREW_IDS) fresh2.attempt(id, 'v0', 'x', true, {});
+  ok('Stage 2 badge once the current crew sheet is done', PK.earnedBadges(fresh2, missions).has('plan'));
+}
 
 // ---- 8. Curriculum ----
 const act = ACTIVITIES.find(a => a.id === 'dream-line-project'), model = loadClasses(), skillIds = new Set(model.skills.map(s => s.id)), kinds = Q.questionKinds();

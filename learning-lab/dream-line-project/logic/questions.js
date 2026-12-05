@@ -156,6 +156,28 @@ const M1 = {
     options: [opt('a', 'Two more tabletops × 4 hours each = 8 hours', true), opt('b', 'Each tabletop takes 8 hours', false, 'coefficient-constant', 'Each tabletop takes 4 hours; there were two of them.'), opt('c', 'The constant doubled from 5', false, 'missing-constant', 'The constant never changes.'), opt('d', 'H always goes up by 8', false, 'variable-meaning', 'Adding one tabletop raises H by 4; adding a berm raises it by 3.')],
     hints: ['Which term changed?', 't went up by 2.', 'The coefficient of t is 4.'], solution: 't went from 3 to 5, so 4t went from 12 to 20: up 2 × 4 = 8 hours.' }
 };
+// Knowledge check (addendum 1): one question per stage objective.
+const KC1 = {
+  'kc-bp-1': { type: 'expression', ideas: ['write-expr'], level: 'intermediate', label: 'Crew-hours', answer: '5d + 6w + 4', vars: ['d', 'w'],
+    prompt: 'Builder’s note: “Each drop takes 5 crew-hours and each wall ride takes 6, plus 4 hours to clear the landing zone.” Write an expression for the total crew-hours, using d for drops and w for wall rides.',
+    traps: [{ expr: '11dw + 4', code: 'combine-unlike', message: 'Drops and wall rides are different features, so 5d and 6w stay separate.' },
+      { expr: '5d + 6w', code: 'missing-constant', message: 'Add the 4 hours for the landing zone.' },
+      { expr: '6d + 5w + 4', code: 'variable-meaning', message: 'Check which letter goes with which feature: 5 hours for each drop (d), 6 for each wall ride (w).' },
+      { expr: 'd + 5 + w + 6 + 4', code: 'wrong-operation', message: 'Each drop takes 5 hours, so the 5 multiplies d: 5d.' }],
+    hints: ['What repeats for every drop? For every wall ride?', '5 hours, d times; 6 hours, w times.', 'Add the 4 fixed hours at the end.'],
+    solution: '5d + 6w + 4: 5d hours for the drops, 6w for the wall rides, and 4 fixed hours for the landing zone.' },
+  'kc-bp-2': { type: 'multi', inline: true, ideas: ['parts'], level: 'beginner', prompt: 'In 2r + 7s + 9, select every coefficient.',
+    options: TOK([['2', '2', true], ['r', 'r', false, 'coefficient-constant', 'That’s a variable. Its coefficient is the number in front of it.'], ['7', '7', true],
+      ['s', 's', false, 'coefficient-constant', 'That’s a variable. Its coefficient is the number in front of it.'], ['9', '9', false, 'coefficient-constant', '9 isn’t attached to a letter, so it’s the constant.']]),
+    hints: ['A coefficient multiplies a variable.', 'Look at the number written right before each letter.', '2r means 2 × r.'],
+    solution: 'Coefficients: 2 and 7. r and s are variables, and 9 is the constant.' },
+  'kc-bp-3': { type: 'number', ideas: ['interpret'], level: 'intermediate', label: 'H goes up by', unit: 'hours', answer: V('(4(3) + 3(2 + 2) + 5) − (4(3) + 3(2) + 5)'),
+    prompt: 'H = 4t + 3b + 5. The crew adds two more berms and nothing else. By how many crew-hours does H go up?',
+    traps: [{ value: 3, code: 'variable-meaning', message: 'That’s one berm. The crew adds two.' }, { value: 5, code: 'coefficient-constant', message: 'The 5 is fixed: it doesn’t grow when you add features.' },
+      { value: 2, code: 'variable-meaning', message: 'b goes up by 2, but each berm costs 3 hours.' }, { value: 11, code: 'missing-constant', message: 'The 5 hours of site preparation don’t change. Only 3b goes up.' }],
+    hints: ['Which term changes when b goes up?', 'Only 3b changes.', 'Two more berms at 3 hours each.'],
+    solution: 'H goes up by 2 × 3 = 6 hours. The coefficient of b is the change for each extra berm.' }
+};
 // Practice: more builder’s notes (expression building on your own).
 export const BUILD_PRACTICE = [
   { note: 'Each hip jump takes 5 crew-hours and each roller takes 1 hour, plus 3 hours to set up the tools.', vars: ['j', 'r'], answer: '5j + r + 3', key: '5', keyRole: 'coefficient', meaning: 'the crew-hours for each hip jump', wrong: ['the number of hip jumps', 'the hours to set up the tools', 'the total crew-hours'] },
@@ -163,7 +185,13 @@ export const BUILD_PRACTICE = [
   { note: 'Each of k marking kits holds 4 stakes and 2 flags.', vars: ['k'], answer: '6k', key: 'k', keyRole: 'variable', meaning: 'the number of marking kits', wrong: ['the items in one kit', 'the number of stakes', 'a marking kit'] },
   { note: 'Each wooden wall ride takes 6 crew-hours and each pump track section takes 2, plus 10 hours for a viewing deck.', vars: ['w', 'p'], answer: '6w + 2p + 10', key: '2', keyRole: 'coefficient', meaning: 'the crew-hours for each pump track section', wrong: ['the number of pump track sections', 'the hours for the viewing deck', 'the number of wall rides'] },
   { note: 'Each berm takes 3 crew-hours and each roller 1 hour, but a volunteer crew saves 2 hours overall.', vars: ['b', 'r'], answer: '3b + r − 2', key: '−2', keyRole: 'constant', meaning: 'the 2 hours the volunteers save', wrong: ['the number of rollers', 'the hours for each berm', 'two extra berms'] },
-  { note: 'Each of the n lines gets 8 flags, plus 15 spare flags for the start area.', vars: ['n'], answer: '8n + 15', key: '15', keyRole: 'constant', meaning: 'the 15 spare flags, however many lines there are', wrong: ['the number of lines', 'the flags on each line', 'the total number of flags'] }
+  { note: 'Each of the n lines gets 8 flags, plus 15 spare flags for the start area.', vars: ['n'], answer: '8n + 15', key: '15', keyRole: 'constant', meaning: 'the 15 spare flags, however many lines there are', wrong: ['the number of lines', 'the flags on each line', 'the total number of flags'] },
+  { note: 'Each drop takes 5 crew-hours and each berm takes 3, plus 4 hours to rake the landing.', vars: ['d', 'b'], answer: '5d + 3b + 4', key: '3', keyRole: 'coefficient', meaning: 'the crew-hours for each berm', wrong: ['the number of berms', 'the hours to rake the landing', 'the number of drops'] },
+  { note: 'Each skinny takes 2 crew-hours, plus 7 hours to build the approach ramp.', vars: ['s'], answer: '2s + 7', key: 's', keyRole: 'variable', meaning: 'the number of skinnies', wrong: ['the crew-hours for one skinny', 'the hours for the approach ramp', 'a skinny'] },
+  { note: 'Each gap jump takes 9 crew-hours and each roller takes 2.', vars: ['g', 'r'], answer: '9g + 2r', key: '9', keyRole: 'coefficient', meaning: 'the crew-hours for each gap jump', wrong: ['the number of gap jumps', 'the total crew-hours', 'the hours for the rollers'] },
+  { note: 'Each sign post needs 3 bolts, plus 12 spare bolts for the toolbox.', vars: ['p'], answer: '3p + 12', key: '12', keyRole: 'constant', meaning: 'the 12 spare bolts, however many posts there are', wrong: ['the number of sign posts', 'the bolts on each post', 'the total number of bolts'] },
+  { note: 'Each table needs 6 shovel-loads of dirt and each kicker needs 2, but 5 loads are left over from the last build.', vars: ['t', 'k'], answer: '6t + 2k − 5', key: '−5', keyRole: 'constant', meaning: 'the 5 loads already on site', wrong: ['the number of kickers', 'the loads for each table', 'the total loads needed'] },
+  { note: 'Each of n crew members carries 2 rakes and 1 shovel.', vars: ['n'], answer: '3n', key: 'n', keyRole: 'variable', meaning: 'the number of crew members', wrong: ['the tools one person carries', 'the number of rakes', 'a crew member'] }
 ];
 export const BUILD_PRACTICE_IDS = ['bx-expr', 'bx-mean'];
 export function buildPractice(n) {
@@ -247,6 +275,72 @@ const M2 = {
   ...CH_QS
 };
 
+// Knowledge check (addendum 1).
+const KC2 = {
+  'kc-pl-1': { type: 'expression', ideas: ['substitute'], level: 'beginner', form: 'shape', label: 'H =', answer: '4(5) + 3(4) + 5', also: ['4 × 5 + 3 × 4 + 5'], vars: [],
+    prompt: 'Substitute t = 5 and b = 4 into H = 4t + 3b + 5. Write it with the numbers in place; don’t work it out yet.',
+    traps: [{ expr: '45 + 34 + 5', code: 'concatenate', message: '4t means 4 × t, so 4(5) is 4 × 5, not forty-five.' }, { expr: '4(4) + 3(5) + 5', code: 'variable-meaning', message: 't = 5 and b = 4: check which value goes with which letter.' }],
+    hints: ['Replace each letter with its value.', 'Keep each value in brackets where its letter was.', 't becomes (5) and b becomes (4).'],
+    solution: `H = 4(5) + 3(4) + 5, which is ${num(V('4(5) + 3(4) + 5'))} crew-hours once it’s worked out.` },
+  'kc-pl-2': { type: 'number', ideas: ['negatives', 'fractions-decimals'], level: 'intermediate', label: 'Ef', unit: 'ft', answer: V('1850 + (−62.5) + 18'),
+    prompt: 'A connector starts at 1,850 ft, drops 62.5 ft, then climbs 18 ft. Evaluate Ef = 1850 + (−62.5) + 18.',
+    traps: [{ value: V('1850 + 62.5 + 18'), code: 'sign-error', message: 'The drop is a negative change: it lowers the elevation.' }, { value: V('1850 − 62.5 − 18'), code: 'sign-error', message: 'The climb is a positive change: add 18.' }],
+    hints: ['Positive changes are gains; negative changes are losses.', 'Work from left to right.', '1850 − 62.5 = 1787.5, then add 18.'],
+    solution: `${steps('1850 + (−62.5) + 18')} ft.` },
+  'kc-pl-3': { type: 'number', ideas: ['formulas', 'fractions-decimals', 'substitute'], level: 'advanced', label: 'D', unit: 'mi', answer: V('(2/5)l + w', { l: 6.5, w: 0.4 }),
+    prompt: 'The crew has mapped two-fifths of an L = 6.5-mile trail network, plus a w = 0.4-mile warm-up loop. Evaluate D = (2/5)L + w.',
+    traps: [{ value: V('(2/5)(6.5 + 0.4)'), code: 'grouping-write', message: 'Only L is multiplied by 2/5; the warm-up is added once.' }, { value: V('6.5/(2/5) + 0.4'), code: 'fraction-error', message: 'That divides by 2/5. Two-fifths of 6.5 means multiply.' },
+      { value: V('(2/5)(6.5)'), code: 'missing-constant', message: 'Add the 0.4-mile warm-up.' }],
+    hints: ['Substitute first: D = (2/5)(6.5) + 0.4.', 'Two-fifths “of” means multiply: 2/5 = 0.4.', '0.4 × 6.5 = 2.6, then add the warm-up.'],
+    solution: `D = (2/5)(6.5) + 0.4 = 2.6 + 0.4 = ${num(V('(2/5)(6.5) + 0.4'))} miles.` }
+};
+// Practice (addendum 1): crew sheets. Substitute first (cx-sub), then evaluate (cx-val).
+// Letters are lower case for the kit's parser (l for L, e for Ei); show is what the student sees.
+export const CREW_SHEETS = [
+  { brief: 'Tabletops take 4 crew-hours each and berms 3, plus 5 hours of site preparation.', letter: 'H', rhs: '4t + 3b + 5', show: '4t + 3b + 5', vars: { t: 6, b: 5 }, given: 't = 6, b = 5', sub: '4(6) + 3(5) + 5', unit: 'crew-hours', idea: 'formulas', level: 'beginner',
+    traps: [['4t + 3b', 'missing-constant', 'Add the 5 hours of site preparation.']] },
+  { brief: 'Each flag line uses 3.5 m of marking tape, plus 2.25 m to tie off the ends.', letter: 'T', rhs: '3.5n + 2.25', show: '3.5n + 2.25', vars: { n: 4 }, given: 'n = 4', sub: '3.5(4) + 2.25', unit: 'm of tape', idea: 'fractions-decimals', level: 'intermediate',
+    traps: [['3.5n', 'missing-constant', 'Add the 2.25 m for tying off.']] },
+  { brief: 'Three-fifths of the L-mile trail network is mapped.', letter: 'D', rhs: '(3/5)l', show: '(3/5)L', vars: { l: 4.5 }, given: 'L = 4.5', sub: '(3/5)(4.5)', unit: 'mi', idea: 'fractions-decimals', level: 'intermediate',
+    traps: [['l/(3/5)', 'fraction-error', 'Three-fifths of 4.5 means multiply, not divide.']] },
+  { brief: 'The start gate is at 2,060 ft, and each of 3 rollers changes the elevation by d feet.', letter: 'E', rhs: '2060 + 3d', show: '2060 + 3d', vars: { d: -4.5 }, given: 'd = −4.5', sub: '2060 + 3(−4.5)', unit: 'ft', idea: 'negatives', level: 'advanced',
+    traps: [['2060 + 3(4.5)', 'sign-error', 'd is negative: 3(−4.5) = −13.5, so the rollers lower the elevation.']] },
+  { brief: 'Pump track sections take 2 crew-hours each, rollers 1 and wall rides 6, plus 5 hours of site preparation.', letter: 'H', rhs: '2p + r + 6w + 5', show: '2p + r + 6w + 5', vars: { p: 5, r: 4, w: 1 }, given: 'p = 5, r = 4, w = 1', sub: '2(5) + 4 + 6(1) + 5', also: ['2(5) + (4) + 6(1) + 5', '2(5) + 1(4) + 6(1) + 5'], unit: 'crew-hours', idea: 'formulas', level: 'beginner',
+    traps: [['2p + r + 6w', 'missing-constant', 'Add the 5 hours of site preparation.']] },
+  { brief: 'A rider plans 4 laps of an L-mile loop, plus a w-mile warm-up.', letter: 'D', rhs: '4l + w', show: '4L + w', vars: { l: 1.8, w: 0.35 }, given: 'L = 1.8, w = 0.35', sub: '4(1.8) + 0.35', also: ['4(1.8) + (0.35)'], unit: 'mi', idea: 'formulas', level: 'intermediate',
+    traps: [['4(l + w)', 'grouping-write', 'Only the laps are multiplied by 4; the warm-up is ridden once.'], ['4 + l + w', 'wrong-operation', '4L means 4 × L.']] },
+  { brief: 'Half of the j jumps and a quarter of the b berms need re-shaping.', letter: 'R', rhs: '(1/2)j + (1/4)b', show: '(1/2)j + (1/4)b', vars: { j: 10, b: 12 }, given: 'j = 10, b = 12', sub: '(1/2)(10) + (1/4)(12)', unit: 'features', idea: 'fractions-decimals', level: 'intermediate',
+    traps: [['j/(1/2) + b/(1/4)', 'fraction-error', 'Half of 10 and a quarter of 12 mean multiply, not divide.']] },
+  { brief: 'A descent starts at Ei = 3,125 ft, and the signed elevation change is ΔE = −240.75 ft.', letter: 'Ef', rhs: 'e + c', show: 'Ei + ΔE', vars: { e: 3125, c: -240.75 }, given: 'Ei = 3125, ΔE = −240.75', sub: '3125 + (−240.75)', also: ['3125 − 240.75'], unit: 'ft', idea: 'negatives', level: 'advanced',
+    hints: ['Positive changes are gains; negative changes are losses.', 'ΔE is negative, so the elevation goes down.', 'Adding a negative means subtracting: work out 3125 − 240.75.'],
+    traps: [['e − c', 'sign-error', 'ΔE is negative: adding it lowers the elevation.']] },
+  { brief: 'A connector starts at Ei = 1,640 ft, drops 55.5 ft (a = −55.5) and climbs 22 ft (c = 22).', letter: 'Ef', rhs: 'e + a + c', show: 'Ei + a + c', vars: { e: 1640, a: -55.5, c: 22 }, given: 'Ei = 1640, a = −55.5, c = 22', sub: '1640 + (−55.5) + 22', also: ['1640 − 55.5 + 22', '1640 + (−55.5) + (22)'], unit: 'ft', idea: 'negatives', level: 'advanced',
+    hints: ['Positive changes are gains; negative changes are losses.', 'Work from left to right.', 'Adding a negative means subtracting: 1640 − 55.5 comes first, then add 22.'],
+    traps: [['e − a + c', 'sign-error', 'The drop is a negative change: adding −55.5 lowers the elevation.']] },
+  { brief: 'Each flag line uses 2.5 m of tape, minus 0.75 m reused from last season.', letter: 'T', rhs: '2.5n − 0.75', show: '2.5n − 0.75', vars: { n: 9 }, given: 'n = 9', sub: '2.5(9) − 0.75', unit: 'm of tape', idea: 'fractions-decimals', level: 'intermediate',
+    traps: [['2.5n', 'missing-constant', 'Take off the 0.75 m reused from last season.']] },
+  { brief: 'Three-eighths of an L-mile network is built, plus a 1.5-mile connector.', letter: 'D', rhs: '(3/8)l + 1.5', show: '(3/8)L + 1.5', vars: { l: 16 }, given: 'L = 16', sub: '(3/8)(16) + 1.5', unit: 'mi', idea: 'formulas', level: 'intermediate',
+    traps: [['(3/8)l', 'missing-constant', 'Add the 1.5-mile connector.']] },
+  { brief: 'The line starts at 2,400 ft. Each of 5 sections changes the elevation by d feet, and the last cut takes off 10 ft more.', letter: 'E', rhs: '2400 + 5d − 10', show: '2400 + 5d − 10', vars: { d: -12.5 }, given: 'd = −12.5', sub: '2400 + 5(−12.5) − 10', unit: 'ft', idea: 'negatives', level: 'advanced',
+    traps: [['2400 + 5d', 'missing-constant', 'Take off the last 10 ft cut.'], ['2400 − 5d − 10', 'sign-error', 'd is negative: 5(−12.5) = −62.5 lowers the elevation.']] }
+].map(c => ({ ...c, answer: V(c.rhs, c.vars) }));
+export const CREW_IDS = ['cx-sub', 'cx-val'];
+export function crewPractice(n) {
+  const C = pick(CREW_SHEETS, n);
+  // A hidden multiplication written as + (4t → 4 + 6): only where a number sits next to a letter.
+  const plusTrap = /[\d)][a-z]/.test(C.rhs) ? [{ expr: C.rhs.replace(/([\d)])(?=[a-z])/g, '$1+').replace(/[a-z]/g, m => '(' + C.vars[m] + ')'), code: 'wrong-operation', message: 'A number next to a letter means multiply: 3d means 3 × d.' }] : [];
+  return tidy({
+    brief: `Crew sheet ${n + 1}: ${C.brief} ${C.letter} = ${C.show}.`,
+    'cx-sub': { type: 'expression', ideas: ['substitute'], level: C.level, form: 'shape', label: C.letter + ' =', answer: C.sub, also: C.also || [], vars: [],
+      prompt: `Substitute ${C.given} into ${C.letter} = ${C.show}. Write it with the numbers in place; don’t work it out yet.`, traps: plusTrap,
+      hints: ['Replace each letter with its value.', 'Keep each value in brackets where its letter was.', `Values: ${C.given}.`], solution: `${C.letter} = ${P(C.sub)}.` },
+    'cx-val': { type: 'number', ideas: [C.idea, 'substitute'], level: C.level, label: C.letter, unit: C.unit, answer: C.answer, prompt: `Now evaluate ${C.letter} = ${C.show} for ${C.given}.`,
+      traps: C.traps.map(([e, code, message]) => ({ value: V(e, C.vars), code, message })),
+      hints: C.hints || ['Multiply each coefficient by its value first.', 'Then add and subtract from left to right.', steps(C.sub).split(';  ')[0] + ' is the first step.'],
+      solution: `${steps(C.sub)}. So ${C.letter} = ${num(C.answer)} ${C.unit}.` }
+  });
+}
+
 // ================================================================ Mission 3: Organize the Materials
 // The Shaper's Calculation Board: pick the next operation. Graded by components/labs.js.
 export const BOARD = [
@@ -310,6 +404,23 @@ const M3 = {
     hints: ['Both the top and the bottom are grouped.', 'Top: 30 − 6. Bottom: 2 + 4.', '24 ÷ 6.'], solution: 'Top 24, bottom 6: 24 ÷ 6 = 4.' },
   ...MISTAKE_QS
 };
+// Knowledge check (addendum 1).
+const TAYLOR = { crew: 'Taylor', expr: '2(9 − 4)²', lines: ['2 × 5²', '10²', '100'], wrong: 1, code: 'exponent-order' };
+const KC3 = {
+  'kc-mt-1': { type: 'number', ideas: ['order'], level: 'beginner', label: 'Value', answer: V('20 − 3 × 2²'), prompt: 'Evaluate 20 − 3 × 2².',
+    traps: [{ value: V('(20 − 3) × 2²'), code: 'add-before-multiply', message: 'That subtracts first. Multiplication comes before subtraction.' }, { value: V('20 − (3 × 2)²'), code: 'exponent-order', message: 'The exponent belongs to the 2 only: work out 2² before multiplying.' }],
+    hints: ['Exponents first.', '2² = 4.', 'Multiply before subtracting: 3 × 4 = 12.'], solution: `${steps('20 − 3 × 2²')}.` },
+  'kc-mt-2': { type: 'number', ideas: ['grouping', 'order'], level: 'intermediate', label: 'Markers per crew', answer: V('(36 − 6)/(3 + 2)'),
+    prompt: 'A supply order splits 36 markers, minus 6 kept back, equally between 3 + 2 crews. Evaluate the fraction with 36 − 6 on top and 3 + 2 underneath.',
+    traps: [{ value: V('36 − 6/3 + 2'), code: 'fraction-bar', message: 'The bar groups the top and the bottom: work out 36 − 6 and 3 + 2 first.' }, { value: V('(36 − 6)/3 + 2'), code: 'fraction-bar', message: 'The bar groups the bottom too: divide by 3 + 2 = 5.' }],
+    hints: ['The fraction bar groups the top and the bottom.', 'Top: 36 − 6. Bottom: 3 + 2.', '30 ÷ 5.'], solution: `Top 30, bottom 5: 30 ÷ 5 = ${num(V('(36 − 6)/(3 + 2)'))} markers per crew.` },
+  'kc-mt-3': { type: 'choice', keepOrder: true, ideas: ['errors', 'order'], level: 'advanced', prompt: `Taylor simplified ${P(TAYLOR.expr)}. Where did Taylor first go wrong?`,
+    options: [...TAYLOR.lines.map((l, i) => opt('l' + i, `Line ${i + 1}: = ${l}`, i === TAYLOR.wrong, 'wrong', i < TAYLOR.wrong ? 'That line is right: 9 − 4 = 5.' : 'There’s an earlier line that’s already wrong.')),
+      opt('none', 'Every line is right', false, TAYLOR.code, 'The exponent belongs to the 5 only: 5² comes before × 2.')],
+    hints: ['Check each line against the one before.', 'After the bracket comes the exponent, then the multiplication.', 'Look at line 2.'],
+    solution: `Line 2 multiplies before squaring. Correctly: ${steps(TAYLOR.expr)}.` }
+};
+export const KC_SHEET = TAYLOR;
 // Practice: a new expression to evaluate, and a crew member's new working.
 export const ORDER_PRACTICE = [
   { expr: '36 ÷ 4 × 3', crew: 'Mo', lines: ['36 ÷ 12', '3'], wrong: 0, code: 'left-to-right' },
@@ -317,7 +428,13 @@ export const ORDER_PRACTICE = [
   { expr: '30 − 12 + 6', crew: 'Kai', lines: ['30 − 18', '12'], wrong: 0, code: 'left-to-right' },
   { expr: '(20 + 4)/(5 − 2)', bar: true, crew: 'Lee', lines: ['20 + 4 ÷ 5 − 2', '20 + 0.8 − 2', '18.8'], wrong: 0, code: 'fraction-bar' },
   { expr: '5[2 + (6 − 3)²]', crew: 'Ari', lines: ['5[2 + 3²]', '5[2 + 6]', '5 × 8', '40'], wrong: 1, code: 'exponent-multiply' },
-  { expr: '4 × 3² − 10', crew: 'Noor', lines: ['12² − 10', '144 − 10', '134'], wrong: 0, code: 'exponent-order' }
+  { expr: '4 × 3² − 10', crew: 'Noor', lines: ['12² − 10', '144 − 10', '134'], wrong: 0, code: 'exponent-order' },
+  { expr: '50 − 2 × 3²', crew: 'Dev', lines: ['48 × 3²', '48 × 9', '432'], wrong: 0, code: 'add-before-multiply' },
+  { expr: '(9 + 7) ÷ 4 × 2', crew: 'Sky', lines: ['16 ÷ 4 × 2', '16 ÷ 8', '2'], wrong: 1, code: 'left-to-right' },
+  { expr: '6 + 18 ÷ 3²', crew: 'Rae', lines: ['6 + 6²', '6 + 36', '42'], wrong: 0, code: 'exponent-order' },
+  { expr: '(40 − 4)/(3 × 4)', bar: true, crew: 'Max', lines: ['36 ÷ (3 × 4)', '36 ÷ 3 × 4', '12 × 4', '48'], wrong: 1, code: 'fraction-bar' },
+  { expr: '3[10 − (2 + 1)²]', crew: 'Bo', lines: ['3[10 − 3²]', '3[10 − 6]', '3 × 4', '12'], wrong: 1, code: 'exponent-multiply' },
+  { expr: '2 × 5² − 4 × 3', crew: 'Jo', lines: ['10² − 4 × 3', '100 − 12', '88'], wrong: 0, code: 'exponent-order' }
 ].map(o => ({ ...o, answer: V(o.expr) }));
 export const ORDER_PRACTICE_IDS = ['ox-val', 'ox-line'];
 export function orderPractice(n) {
@@ -408,6 +525,19 @@ for (const [id, s, p] of RAPID) M4[id] = propQ(s, p);
 M4['ip-wrong'] = { type: 'choice', ideas: ['properties', 'distributive'], level: 'advanced', prompt: 'A crew member wrote these. Which one is NOT a correct use of a property?',
   options: [opt('a', '3(4 + 2) = 3(4) + 2', true), opt('b', '5 × 7 = 7 × 5', false, 'property-names', 'That’s a correct use of the commutative property.'), opt('c', '(1 + 2) + 3 = 1 + (2 + 3)', false, 'property-names', 'That’s a correct use of the associative property.'), opt('d', '6 + (−6) = 0', false, 'property-names', 'That’s a correct use of the additive inverse.')],
   hints: ['Work out both sides of each.', 'One side won’t match.', 'Check the distributive one carefully.'], solution: '3(4 + 2) = 18 but 3(4) + 2 = 14. The 3 must multiply both parts: 3(4) + 3(2).' };
+// Knowledge check (addendum 1).
+const KC_CARD = { label: '−3/4', value: new Frac(-3, 4), context: 'a change of −3/4 ft' };
+const KC4 = {
+  'kc-tk-1': { type: 'multi', inline: true, keepOrder: true, ideas: ['number-sets'], level: 'intermediate', card: 'kc', prompt: `Card ${KC_CARD.label} (${KC_CARD.context}). Select every set it belongs to.`, options: setOptions(KC_CARD),
+    hints: ['The sets nest: natural ⊂ whole ⊂ integers ⊂ rationals.', 'Is it a whole number of feet, positive or negative?', 'Can it be written as a fraction of integers?'],
+    solution: `−3/4: ${setsOf(KC_CARD).map(x => SET_NAMES[x].toLowerCase()).join(', ')}. It’s a fraction of integers, but not a whole number, so it isn’t an integer, whole or natural.` },
+  'kc-tk-2': propQ('(t + 4) + 2 = t + (4 + 2)', 'associative', 'beginner'),
+  'kc-tk-3': { type: 'expression', ideas: ['distributive', 'like-terms'], level: 'advanced', form: 'simplified', label: 'Simplified', answer: '7b + 6', vars: ['b'], prompt: 'Simplify the berm plan 3(b + 2) + 4b.',
+    traps: [{ expr: '7b + 2', code: 'distribute-partial', message: 'The 3 multiplies the 2 as well: 3 × 2 = 6.' }, { expr: '13b', code: 'combine-unlike', message: '6 is a constant; it can’t join the b terms.' },
+      { expr: '7b^2 + 6', code: 'like-terms-exponent', message: 'Adding like terms adds the coefficients; b isn’t squared.' }],
+    hints: ['Distribute first: 3 times each part in the brackets.', '3(b + 2) = 3b + 6.', 'Then combine the like terms 3b and 4b.'],
+    solution: `3(b + 2) + 4b = 3b + 6 + 4b = 7b + 6. Check with b = 5: 3(7) + 20 = ${num(V('3(b + 2) + 4b', { b: 5 }))}, and 7(5) + 6 = ${num(V('7b + 6', { b: 5 }))}.` }
+};
 // Practice: new property cards and new numbers to classify.
 export const PROP_PRACTICE = [
   { stmt: '12 × 5 = 5 × 12', prop: 'commutative', card: sqrtCard(9, 'a perfect-square root') },
@@ -417,7 +547,11 @@ export const PROP_PRACTICE = [
   { stmt: '2(t + 6) = 2t + 12', prop: 'distributive', card: sqrtCard(5, 'a map diagonal') },
   { stmt: '4 + (−4) = 0', prop: 'inverse', card: { label: '12', value: new Frac(12), context: 'twelve flags' } },
   { stmt: 'b + 3t = 3t + b', prop: 'commutative', card: { label: '−2.75', value: new Frac(-11, 4), context: 'a signed change in feet' } },
-  { stmt: '1 × 9.5 = 9.5', prop: 'identity', card: sqrtCard(16, 'a perfect-square root') }
+  { stmt: '1 × 9.5 = 9.5', prop: 'identity', card: sqrtCard(16, 'a perfect-square root') },
+  { stmt: '(b + 2) + 6 = b + (2 + 6)', prop: 'associative', card: { label: '−15', value: new Frac(-15), context: 'a 15 ft drop' } },
+  { stmt: '7 × (1/7) = 1', prop: 'inverse', card: sqrtCard(2, 'the diagonal of a 1 m square tile') },
+  { stmt: '0 + 3.5 = 3.5', prop: 'identity', card: { label: '2/5', value: new Frac(2, 5), context: 'two-fifths of the crew' } },
+  { stmt: '6(b − 1) = 6b − 6', prop: 'distributive', card: { label: '0', value: new Frac(0), context: 'no features yet' } }
 ];
 export const PROP_PRACTICE_IDS = ['px-prop', 'px-class'];
 export function propPractice(n) {
@@ -434,15 +568,32 @@ export function propPractice(n) {
 // ================================================================ the missions
 export const MISSIONS = [
   { id: 'blueprint', n: 1, title: 'Create the Blueprint', short: 'Create the Blueprint', minutes: '10–12', focus: 'Variables and Expressions', badge: 'Blueprint Designer',
-    blurb: 'Turn the construction brief into an expression, take it apart, and watch it change as you design your line.', graded: Object.keys(M1) },
+    blurb: 'Turn the construction brief into an expression, take it apart, and watch it change as you design your line.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
   { id: 'plan', n: 2, title: 'Plan the Build', short: 'Plan the Build', minutes: '10–12', focus: 'Evaluating Expressions', badge: 'Build Planner',
-    blurb: 'Substitute real numbers: crew-hours, elevations, fractions of the map and decimal distances.', graded: Object.keys(M2) },
+    blurb: 'Substitute real numbers: crew-hours, elevations, fractions of the map and decimal distances.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
   { id: 'materials', n: 3, title: 'Organize the Materials', short: 'Organize the Materials', minutes: '10–12', focus: 'Order of Operations', badge: 'Materials Manager',
-    blurb: 'Run the inventory, simplify one operation at a time, and catch the crew’s calculation mistakes.', graded: Object.keys(M3) },
+    blurb: 'Run the inventory, simplify one operation at a time, and catch the crew’s calculation mistakes.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
   { id: 'toolkit', n: 4, title: 'The Builder’s Math Toolkit', short: 'The Builder’s Toolkit', minutes: '10–12', focus: 'Properties of Real Numbers', badge: 'Master Shaper',
-    blurb: 'Sort numbers into their sets, then use the properties to rearrange, regroup and simplify.', graded: Object.keys(M4) }
+    blurb: 'Sort numbers into their sets, then use the properties to rearrange, regroup and simplify.', graded: [...Object.keys(M4), ...Object.keys(KC4)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)),
+  ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)) };
+// Each stage's knowledge check (addendum 1), in the order of the stage's objectives.
+export const KNOWLEDGE_CHECKS = { blueprint: Object.keys(KC1), plan: Object.keys(KC2), materials: Object.keys(KC3), toolkit: Object.keys(KC4) };
+// What completed a stage before addendum 1 (its questions then, and whether its
+// practice set counted). A student who had finished a stage this way keeps its
+// badge (owner decision (a), 2026-12-04): see LAB.migrate in dream-line.js.
+export const LEGACY_STAGES = {
+  blueprint: { graded: Object.keys(M1), practice: true }, plan: { graded: Object.keys(M2), practice: false },
+  materials: { graded: Object.keys(M3), practice: true }, toolkit: { graded: Object.keys(M4), practice: true }
+};
+// The objectives shown at the start of each stage (addendum 1, A2): one per Unit 1 skill.
+export const STAGE_OBJECTIVES = {
+  blueprint: ['Write an expression from a builder’s note in words', 'Name the variables, coefficients, constants and terms in an expression', 'Explain what each part of the build-plan expression means for the park'],
+  plan: ['Substitute values into an expression before working it out', 'Evaluate expressions with negatives, fractions and decimals', 'Use real-world formulas like H = 4t + 3b + 5 and Ef = Ei + ΔE'],
+  materials: ['Simplify an expression using the order of operations', 'Work with parentheses, brackets, exponents and fraction bars', 'Find the first wrong line in someone’s working, and fix it'],
+  toolkit: ['Sort numbers into natural, whole, integer, rational and irrational', 'Name and use the commutative, associative, identity and inverse properties', 'Use the distributive property, and combine like terms']
+};
 
 // ================================================================ Final Algebra Certification
 // Ten questions per round: Variables and Expressions 2, Evaluating 3, Order of
@@ -490,7 +641,7 @@ export const FINAL_SETS = [
     apply: { prompt: 'Simplify 3t + 5 + 4t + 2.', answer: '7t + 7', vars: ['t'] } }
 ];
 export const FINAL_IDS = ['fa-build', 'fa-parts', 'fb-sub', 'fb-neg', 'fb-frac', 'fc-order', 'fc-error', 'fd-class', 'fd-prop', 'fd-apply'];
-export const PASS_MARK = 8;   // of 10, right without the solution shown
+export const PASS_MARK = 8;   // of 10, right on the first attempt (final.firstTry); hints allowed
 const ROLE = { coefficient: 'coefficient', constant: 'constant', variable: 'variable', term: 'term' };
 export function finalQuestions(roundNo) {
   const S = pick(FINAL_SETS, roundNo - 1), sub = S.sub, subExpr = sub.rhs.replace(/(\d)([a-z])/g, '$1($2)').replace(/[a-z]/g, m => String(sub.vars[m]));
@@ -528,7 +679,7 @@ export function finalQuestions(roundNo) {
 export function questionKinds() {
   const out = {};
   for (const [id, q] of Object.entries(QUESTIONS)) out[id] = q.ideas;
-  for (const [list, fn, ids] of [[BUILD_PRACTICE, buildPractice, BUILD_PRACTICE_IDS], [ORDER_PRACTICE, orderPractice, ORDER_PRACTICE_IDS], [PROP_PRACTICE, propPractice, PROP_PRACTICE_IDS]])
+  for (const [list, fn, ids] of [[BUILD_PRACTICE, buildPractice, BUILD_PRACTICE_IDS], [CREW_SHEETS, crewPractice, CREW_IDS], [ORDER_PRACTICE, orderPractice, ORDER_PRACTICE_IDS], [PROP_PRACTICE, propPractice, PROP_PRACTICE_IDS]])
     for (let n = 0; n < list.length; n++) { const Q = fn(n); for (const id of ids) out[id] = [...new Set([...(out[id] || []), ...Q[id].ideas])]; }
   for (let r = 1; r <= FINAL_SETS.length; r++) { const F = finalQuestions(r); for (const id of FINAL_IDS) out[id] = [...new Set([...(out[id] || []), ...F[id].ideas])]; }
   return out;

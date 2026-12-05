@@ -23,7 +23,7 @@ export function earnedBadges(P, missions) {
   for (const m of missions) {
     const ids = m.graded.map(id => [id, null]);
     if (m.practice && m.practice.ids) ids.push(...m.practice.ids.map(id => [id, 'v' + P.getData('variant:' + m.id, 0)]));
-    if (ids.every(([id, k]) => P.done(id, k))) out.add(m.id);
+    if (ids.every(([id, k]) => P.done(id, k)) || (m.kept && m.kept(P))) out.add(m.id);
   }
   return out;
 }
@@ -115,15 +115,21 @@ export function parkStudio(ctx, missions, o = {}) {
   function drawLib() {
     put(libBox, el('p', { class: 'ls-kicker' }, 'Feature library'), el('ul', { class: 'dl-lib-list' }, FEATURES.map(f => {
       const card = el('li', { class: 'dl-lib-card' + (picked === f.id ? ' is-picked' : ''), draggable: 'true' },
-        el('button', { type: 'button', class: 'dl-lib-pick', 'aria-pressed': String(picked === f.id), onclick: () => { picked = picked === f.id ? null : f.id; selected = null; draw(); } },
+        el('button', { type: 'button', class: 'dl-lib-pick', 'data-fk': 'pick-' + f.id, 'aria-pressed': String(picked === f.id), onclick: () => { picked = picked === f.id ? null : f.id; selected = null; draw(); } },
           featureIcon(f.id, 44), el('span', { class: 'dl-lib-text' }, el('b', null, f.name), el('span', { class: 'dl-lib-cat' }, f.cat + ' · ' + f.letter + ' · ' + f.hours + ' crew-hour' + (f.hours === 1 ? '' : 's') + ' each'), el('span', { class: 'dl-lib-desc' }, f.desc))),
-        button('Add', () => { picked = null; place(firstFree(), f.id); }, 'ls-btn--quiet dl-btn-sm dl-lib-add', { 'aria-label': 'Add a ' + f.name.toLowerCase() + ' to the first free spot' }));
+        button('Add', () => { picked = null; place(firstFree(), f.id); }, 'ls-btn--quiet dl-btn-sm dl-lib-add', { 'aria-label': 'Add a ' + f.name.toLowerCase() + ' to the first free spot', 'data-fk': 'add-' + f.id }));
       card.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', f.id); e.dataTransfer.effectAllowed = 'copy'; });
       return card;
     })));
   }
+  // The library is redrawn on every change, so a pressed Add or pick button would drop
+  // keyboard focus to the page: put it back on the same feature's button.
   function draw(focusSpot) {
+    const a = document.activeElement, fk = a && a.getAttribute && libBox.contains(a) ? a.getAttribute('data-fk') : null;
+    const fromSel = a && selBox.contains(a);
     drawMap(focusSpot); drawSel(); drawLib();
+    if (fk) { const b = libBox.querySelector(`[data-fk="${fk}"]`); if (b) b.focus(); }
+    else if (fromSel && !selBox.contains(document.activeElement)) { const t = mapBox.querySelector(`[data-spot="${focusSpot ?? selected ?? 0}"]`); if (t) t.focus(); }
     put(planBox, buildPlanPanel(park, changed), badgeRow(earnedBadges(P, missions), missions));
     if (o.onChange) o.onChange(park);
   }
