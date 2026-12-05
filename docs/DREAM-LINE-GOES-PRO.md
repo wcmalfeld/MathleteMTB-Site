@@ -86,7 +86,7 @@ learning-lab/dream-line-goes-pro/
 ```
 
 ```
-node scripts/test-dream-line-goes-pro.mjs   # PRD tables, solver moves, misconceptions, formula equivalence, continuity, every question, curriculum (68)
+node scripts/test-dream-line-goes-pro.mjs   # PRD tables, solver moves, misconceptions, formula equivalence, continuity, every question, curriculum, addendum 1 (86)
 node scripts/check-site.mjs                 # disclaimers, read-only Unit 1, no eval, stage links on all five topic pages
 ```
 
@@ -116,3 +116,16 @@ The retro review (`lesson-specifications/reports/dream-line-goes-pro-review.md`)
 - **G8:** the practice number questions have computed traps.
 - **G9:** the spec now carries a dated note on the `= 38` row.
 - **G3:** objectives and knowledge checks come in a spec addendum (`lesson-specifications/drafts/dream-line-goes-pro-addendum-1.md`).
+
+## Addendum 1 (2026-12-05)
+
+The addendum is `lesson-specifications/approved/algebra-1/dream-line-goes-pro-addendum-1.md`, review finding G3. It brings each stage in line with the teaching framework:
+
+- **Objectives:** each stage opens with "In this stage you will:" and one objective per skill of its topic (`STAGE_OBJECTIVES`): three in Stages 1–4 and four in Stage 5.
+- **Knowledge checks:** each stage has a "Knowledge check · Check your understanding" card (`gp-<stage>-kc`), after the activities and before the independent practice. The questions are `kc-ga-1..3`, `kc-cr-1..3`, `kc-sd-1..3`, `kc-fm-1..3` and `kc-op-1..4`. Their answers come from the engines, and they join their stage's `graded` list. The tutor's jump links include each card.
+- **Badges already earned (owner option (a)):**
+  - `keepEarlierBadges` (`LAB.migrate`) runs once, when saved progress first loads. It records in `kept-before-addendum-1` the stages that were complete under the old lists (`LEGACY_STAGES` plus the practice sheet).
+  - Each mission's `kept` then counts those stages as complete, for the badge, the board and the final's unlock.
+  - New students start with an empty record. The record is per device, as in Unit 1.
+- **Question kinds:** 104 → 120. Re-run `supabase/curriculum.sql`.
+- **Tests:** `scripts/test-dream-line-goes-pro.mjs` is now 86 checks. check-site has a structure check for every stage.

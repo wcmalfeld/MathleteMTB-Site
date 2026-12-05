@@ -152,3 +152,8 @@ Browser, regression: gp-review.mjs walkthrough 9 ok, 0 failed · Unit 1 dlp-e2e 
 ```
 
 **Still open:** G3 waits for the addendum's approval and build. Gate C stays with the owner.
+
+## G3 closed and Gate C (2026-12-05)
+
+- **G3:** closed by addendum 1, which was approved, built (`dream-line-goes-pro-addendum-1-implementation.md`) and reviewed PASS (`dream-line-goes-pro-addendum-1-review.md`).
+- **Gate C:** the owner signed off on 2026-12-05 ("I approve N1 and N2, and sign off Gate C"), covering The Dream Line Goes Pro with G1–G9 applied and addendum 1.

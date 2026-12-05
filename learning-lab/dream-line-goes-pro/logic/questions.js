@@ -380,15 +380,86 @@ export function ineqPractice(n) {
   });
 }
 
+// ================================================================ Knowledge checks (addendum 1, A7)
+// One question per objective of the stage, in the order of STAGE_OBJECTIVES. Answers
+// come from the engines; every scenario is fictional (classroom numbers).
+const KC1 = {
+  'kc-ga-1': { type: 'number', ideas: ['inverse'], level: 'beginner', label: 'x', unit: 'm', answer: ans('x/6 = 4.5'), prompt: 'A roll of cable housing is cut into 6 equal pieces of 4.5 m each. Solve x/6 = 4.5 for the length of the roll.',
+    traps: [{ value: V('4.5/6'), code: 'wrong-inverse', message: 'x is divided by 6, so multiply by 6 to undo it.' }, { value: V('4.5 + 6'), code: 'wrong-inverse', message: 'Dividing is undone by multiplying, not adding.' }],
+    hints: ['What’s being done to x?', 'x is divided by 6.', 'Multiply both sides by 6.'], solution: 'x = 4.5 × 6 = 27 m. Check: 27 ÷ 6 = 4.5.' },
+  'kc-ga-2': { type: 'choice', keepOrder: true, ideas: ['check'], level: 'intermediate', prompt: 'A mechanic solved 5p = 42.5 and got p = 8.4. Check it by substituting into the original equation. Is 8.4 a solution?',
+    options: [opt('y', 'Yes, it’s a solution', V('5(8.4)') === 42.5, 'arithmetic', 'Work out 5 × 8.4 and compare it with 42.5.'), opt('n', 'No: the left side doesn’t come to 42.5', V('5(8.4)') !== 42.5), opt('c', 'Yes, because it’s close', false, 'not-original', 'Close isn’t equal: the two sides must match exactly.'), opt('t', 'You can’t tell without solving again', false, 'not-original', 'Substituting is the check: put 8.4 in for p.')],
+    hints: ['Replace p with 8.4 in 5p = 42.5.', 'Work out 5 × 8.4.', 'Compare it with 42.5.'], solution: `5(8.4) = ${S(V('5(8.4)'))}, and ${S(V('5(8.4)'))} ≠ 42.5, so p = 8.4 isn’t a solution. (The solution is p = ${S(ans('5p = 42.5'))}.)` },
+  'kc-ga-3': { type: 'equation', ideas: ['write-one'], level: 'intermediate', label: 'Equation', answer: '26 − p = 19', also: ['19 + p = 26'], prompt: 'A tire started a ride at 26 psi and finished at 19 psi. It lost p psi. Write an equation for p.',
+    traps: [{ eq: 'p − 26 = 19', code: 'equation-setup', message: 'Start with 26 psi, then take p away: 26 − p.' }, { eq: '26 + p = 19', code: 'equation-setup', message: 'The tire lost pressure, so p is subtracted.' }],
+    hints: ['What’s unknown? The pressure lost.', 'It started at 26 and some was taken away.', 'Start − lost = finish.'], solution: `26 − p = 19, so p = ${S(ans('26 − p = 19'))} psi.` }
+};
+const KC2 = {
+  'kc-cr-1': { type: 'number', ideas: ['multi-step'], level: 'beginner', label: 'x', answer: ans('7 + 4x = 35'), prompt: 'Solve 7 + 4x = 35.',
+    traps: [{ value: V('(35 + 7)/4'), code: 'wrong-inverse', message: 'The 7 is added, so subtract it from both sides.' }, { value: V('35/4 − 7'), code: 'divide-before-constant', message: 'Undo the + 7 before dividing by 4.' }],
+    hints: ['Undo the + 7 first.', '4x = 28.', 'Divide both sides by 4.'], solution: lines('7 + 4x = 35') + '. Check: 7 + 4(7) = 35.' },
+  'kc-cr-2': { type: 'expression', form: 'simplified', ideas: ['distribute'], level: 'intermediate', label: 'Simplified', answer: '10x + 10', vars: ['x'], prompt: 'Before solving, simplify the left side of 2(3x + 5) + 4x = 50.',
+    traps: [{ expr: '10x + 5', code: 'distribute-partial', message: 'The 2 multiplies the 5 as well: 2 × 5 = 10.' }, { expr: '6x + 9', code: 'distribute-partial', message: 'Multiply both terms in the brackets by 2.' }, { expr: '20x', code: 'combine-unlike', message: '10 is a constant: it can’t join the x terms.' }],
+    hints: ['Distribute first: 2 times each part in the brackets.', '2(3x + 5) = 6x + 10.', 'Combine the like terms 6x and 4x.'], solution: '2(3x + 5) + 4x = 6x + 10 + 4x = 10x + 10.' },
+  'kc-cr-3': { type: 'number', working: true, ideas: ['write-multi'], level: 'advanced', label: 'x', unit: 'm', answer: ans('4(x + 2.5) + 6 = 40'), prompt: 'Four crews each lay x + 2.5 m of boardwalk, and a 6 m ramp is added: 40 m in all. Write the equation, then find x.',
+    traps: [{ value: ans('4x + 2.5 + 6 = 40'), code: 'distribute-partial', message: 'The 4 multiplies the 2.5 as well: 4x + 10.' }, { value: ans('4x + 6 = 40'), code: 'equation-setup', message: 'Each crew lays x + 2.5 m: include the 2.5.' }],
+    hints: ['Each crew lays x + 2.5, four times over: 4(x + 2.5).', '4(x + 2.5) + 6 = 40.', 'Distribute: 4x + 10 + 6 = 40.'], solution: lines('4(x + 2.5) + 6 = 40') + ' m.' }
+};
+const KC3 = {
+  'kc-sd-1': { type: 'number', ideas: ['both-sides'], level: 'intermediate', label: 'n', answer: ans('9n − 4 = 5n + 22'), prompt: 'Solve 9n − 4 = 5n + 22.',
+    traps: [{ value: ans('9n + 4 = 5n + 22'), code: 'wrong-inverse', message: 'The 4 is subtracted, so add 4 to both sides.' }],
+    hints: ['Collect the n terms: subtract 5n from both sides.', '4n − 4 = 22.', 'Add 4, then divide by 4.'], solution: lines('9n − 4 = 5n + 22') + '.' },
+  'kc-sd-2': { type: 'choice', keepOrder: true, ideas: ['special'], level: 'advanced', prompt: 'How many solutions does 2(3f + 6) = 6f + 10 have?',
+    options: TYPE_OPTS(kindOf('2(3f + 6) = 6f + 10'), { one: 'The f terms vanish and leave 12 = 10, which is never true.', all: 'The f terms vanish and leave 12 = 10, which is never true.' }),
+    hints: ['Distribute the left side.', '6f + 12 = 6f + 10.', 'Subtract 6f: is 12 = 10 ever true?'], solution: lines('2(3f + 6) = 6f + 10') + ': never true, so no solution. The lines are parallel.' },
+  'kc-sd-3': { type: 'number', ideas: ['when-equal'], level: 'advanced', label: 't', unit: 'h', answer: ans('3 + 9t = 15t'), prompt: 'A hypothetical climb: Rider A is already 3 km up and rides at 9 km/h; Rider B starts from the bottom at 15 km/h. After how many hours t does B catch A? Solve 3 + 9t = 15t.',
+    traps: [{ value: V('3/24'), code: 'equation-setup', message: 'B gains 15 − 9 = 6 km every hour, not 24.' }, { value: V('0.5 × 60'), code: 'time-units', message: 'That’s minutes. The question asks for hours.' }],
+    hints: ['Set the two distances equal (already done).', 'Subtract 9t from both sides.', '3 = 6t.'], solution: lines('3 + 9t = 15t') + ` h. Both are ${S(V('15(0.5)'))} km up.` }
+};
+const KC4 = {
+  'kc-fm-1': FORM('A/l', ['a', 'l'], 'w', [{ expr: 'l/A', code: 'rearrange-flip', message: 'Upside down: w = A ÷ l.' }, { expr: 'A - l', code: 'rearrange-wrong-op', message: 'l multiplies w, so divide by l.' }, { expr: 'A*l', code: 'rearrange-wrong-op', message: 'l multiplies w, so divide by l.' }],
+    { prompt: 'A rectangular staging area has area A = lw. Solve for w.', hints: ['What is done to w?', 'w is multiplied by l.', 'Divide both sides by l.'], solution: 'A = lw → w = A/l.' }),
+  'kc-fm-2': FORM('h/v', ['h', 'v'], 't', [{ expr: 'v/h', code: 'rearrange-flip', message: 'Upside down: vt = h, so t = h ÷ v.' }, { expr: 'h*v', code: 'rearrange-wrong-op', message: 'v multiplies t after clearing the fraction, so divide by v.' }],
+    { level: 'advanced', prompt: 'A climb’s vertical speed is v = h/t: h metres climbed in t hours. Rearrange for t.', hints: ['Clear the fraction: multiply both sides by t.', 'vt = h.', 'Divide both sides by v.'], solution: 'v = h/t → vt = h → t = h/v.' }),
+  'kc-fm-3': { type: 'number', ideas: ['use-formula'], level: 'intermediate', label: 't', unit: 'min', answer: V('540/900 × 60'), prompt: 'Use t = h/v: a 540 m climb at a vertical speed of 900 m/h. How many minutes does it take?',
+    traps: [{ value: V('540/900'), code: 'time-units', message: 'That’s in hours: multiply by 60 for minutes.' }, { value: V('540/900 × 100'), code: 'time-units', message: 'An hour has 60 minutes, not 100.' }, { value: V('900/540 × 60'), code: 'rearrange-flip', message: 't = h/v: 540 ÷ 900.' }],
+    hints: ['t = 540/900 hours.', 'That’s 0.6 h.', 'Multiply by 60 for minutes.'], solution: `t = 540/900 = ${S(V('540/900'))} h = ${S(V('540/900'))} × 60 = ${S(V('540/900 × 60'))} minutes.` }
+};
+const KC5 = {
+  'kc-op-1': { type: 'inequality', flip: true, ideas: ['inequality', 'flip'], level: 'advanced', label: 'Solution', answer: setText(solution('14 − 3x > 2').set), prompt: 'Solve 14 − 3x > 2.',
+    hints: ['Subtract 14 from both sides.', '−3x > −12.', 'You’re dividing by a negative.'], solution: lines('14 − 3x > 2') + ' (dividing by −3 reverses >).' },
+  'kc-op-2': numberline(ray(-2, 'right', true), [-6, 8], { level: 'intermediate', prompt: 'Graph x ≥ −2.', hints: ['Is −2 itself included?', '≥ includes it: closed circle.', 'Bigger values: to the right.'], solution: 'A closed circle at −2 and an arrow to the right.' }),
+  'kc-op-3': { type: 'inequality', ideas: ['compound'], level: 'advanced', label: 'Solution', answer: setText(solution('9 ≤ 3x + 3 ≤ 21').set), prompt: 'A crew’s daily shaping time must be at least 9 and at most 21 crew-hours: 9 ≤ 3x + 3 ≤ 21 for x features. Solve it.',
+    hints: ['Do each step to all three parts.', 'Subtract 3: 6 ≤ 3x ≤ 18.', 'Divide all three parts by 3.'], solution: lines('9 ≤ 3x + 3 ≤ 21') + ': from 2 to 6 features.' },
+  'kc-op-4': { type: 'equation', ideas: ['constraints'], level: 'intermediate', label: 'Inequality', answer: '30 + 8r ≤ 150', prompt: 'A trail-day budget is at most 150 credits. Entry costs 30 and each shuttle ride costs 8. Write an inequality for r rides.',
+    traps: [{ eq: '30 + 8r ≥ 150', code: 'direction', message: '“At most 150” means 150 or less: ≤.' }, { eq: '30r + 8 ≤ 150', code: 'equation-setup', message: '8 is per ride; 30 is paid once.' }, { eq: '8r ≤ 150', code: 'equation-setup', message: 'Include the 30-credit entry.' }],
+    hints: ['Cost = entry + rides.', 'Each ride is 8, so 8r.', '“At most” means ≤.'], solution: `30 + 8r ≤ 150, so ${setText(solution('30 + 8r ≤ 150').set)} rides.` }
+};
+// Each stage's knowledge check, in the order of the stage's objectives.
+export const KNOWLEDGE_CHECKS = { garage: Object.keys(KC1), crew: Object.keys(KC2), showdown: Object.keys(KC3), formula: Object.keys(KC4), operations: Object.keys(KC5) };
+// What completed a stage before addendum 1 (its questions then, plus its practice
+// sheet). A student who had finished a stage this way keeps its badge (owner
+// decision (a), 2026-12-05): see LAB.migrate in goes-pro.js.
+export const LEGACY_STAGES = { garage: { graded: Object.keys(M1) }, crew: { graded: Object.keys(M2) }, showdown: { graded: Object.keys(M3) }, formula: { graded: Object.keys(M4) }, operations: { graded: Object.keys(M5) } };
+// The objectives shown at the start of each stage (addendum 1, A2): one per skill of the topic.
+export const STAGE_OBJECTIVES = {
+  garage: ['Solve one-step equations using inverse operations', 'Check a solution by substituting it into the original equation', 'Write a one-step equation from a situation, then solve it'],
+  crew: ['Solve equations that need two or more steps', 'Distribute and combine like terms before solving', 'Write and solve multi-step equations from construction situations'],
+  showdown: ['Solve equations with the variable on both sides', 'Recognize equations with no solution or infinitely many solutions', 'Find when two plans, or two riders, are equal, and decide whether the answer fits'],
+  formula: ['Solve a formula for the letter you need', 'Rearrange real MTB formulas: speed, trail grade and sag', 'Use a rearranged formula to answer a question, with the right units'],
+  operations: ['Solve inequalities, reversing the sign when you multiply or divide by a negative', 'Graph inequalities on a number line, with open and closed circles', 'Solve and graph compound inequalities (AND and OR)', 'Write inequalities for real-world limits like budgets']
+};
+
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'garage', n: 1, title: 'The Setup Garage', short: 'Setup Garage', minutes: '8–10', focus: 'One-Step Equations', badge: 'Bike Mechanic', blurb: 'Find the missing measurements on the setup sheets with inverse operations, check the mechanics’ work, and solve for sag.', graded: Object.keys(M1) },
-  { id: 'crew', n: 2, title: 'The Build Crew', short: 'Build Crew', minutes: '8–10', focus: 'Multi-Step Equations', badge: 'Build Engineer', blurb: 'Budget the rental, distribute the feature packages and solve multi-step construction equations.', graded: Object.keys(M2) },
-  { id: 'showdown', n: 3, title: 'The Design Showdown', short: 'Design Showdown', minutes: '8–10', focus: 'Variables on Both Sides', badge: 'Design Analyst', blurb: 'Two design teams, two cost models. When are they equal: once, never, or always?', graded: Object.keys(M3) },
-  { id: 'formula', n: 4, title: 'The Formula Garage', short: 'Formula Garage', minutes: '8–10', focus: 'Literal Equations', badge: 'MTB Engineer', blurb: 'Rearrange speed, trail-grade and suspension-sag formulas, then use them with the right units.', graded: Object.keys(M4) },
-  { id: 'operations', n: 5, title: 'Park Operations', short: 'Park Operations', minutes: '8–10', focus: 'Inequalities', badge: 'Park Manager', blurb: 'Keep the project within its limits: budgets, sign reversal, number lines, compound inequalities and final approval.', graded: Object.keys(M5) }
+  { id: 'garage', n: 1, title: 'The Setup Garage', short: 'Setup Garage', minutes: '8–10', focus: 'One-Step Equations', badge: 'Bike Mechanic', blurb: 'Find the missing measurements on the setup sheets with inverse operations, check the mechanics’ work, and solve for sag.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
+  { id: 'crew', n: 2, title: 'The Build Crew', short: 'Build Crew', minutes: '8–10', focus: 'Multi-Step Equations', badge: 'Build Engineer', blurb: 'Budget the rental, distribute the feature packages and solve multi-step construction equations.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
+  { id: 'showdown', n: 3, title: 'The Design Showdown', short: 'Design Showdown', minutes: '8–10', focus: 'Variables on Both Sides', badge: 'Design Analyst', blurb: 'Two design teams, two cost models. When are they equal: once, never, or always?', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
+  { id: 'formula', n: 4, title: 'The Formula Garage', short: 'Formula Garage', minutes: '8–10', focus: 'Literal Equations', badge: 'MTB Engineer', blurb: 'Rearrange speed, trail-grade and suspension-sag formulas, then use them with the right units.', graded: [...Object.keys(M4), ...Object.keys(KC4)] },
+  { id: 'operations', n: 5, title: 'Park Operations', short: 'Park Operations', minutes: '8–10', focus: 'Inequalities', badge: 'Park Manager', blurb: 'Keep the project within its limits: budgets, sign reversal, number lines, compound inequalities and final approval.', graded: [...Object.keys(M5), ...Object.keys(KC5)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)),
+  ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)), ...arrange(tidy(KC5)) };
 
 // ================================================================ Final Park Engineer Certification
 // Two questions per topic; new contexts and values each round.

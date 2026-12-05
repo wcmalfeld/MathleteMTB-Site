@@ -141,5 +141,42 @@ ok('Each topic opens its own stage', Object.keys(act.stages).length === 5 && Obj
 ok('Every tracked idea has questions; graded ids unique across stages', Q.REPORT_IDEAS.every(i => Object.values(kinds).some(ideas => ideas.includes(i))) && (() => { const seen = new Set(); return Q.MISSIONS.every(m => m.graded.every(id => Q.QUESTIONS[id] && !seen.has(id) && seen.add(id))); })());
 ok('Question ids don’t clash with Unit 1’s (separate records)', ACTIVITIES.find(a => a.id === 'dream-line-project').tracking.gameId !== act.tracking.gameId);
 
+// ---- 8. Addendum 1: objectives and knowledge checks (spec A2, A7, A10) ----
+{
+  const KC = Q.KNOWLEDGE_CHECKS, QQ = Q.QUESTIONS, num = (id, raw) => V.checkNumber(QQ[id], raw), sym = (id, raw) => E.checkExpression(QQ[id], raw), eqn = (id, raw) => EQ.checkEquation(QQ[id], raw), ine = (id, raw) => EQ.checkInequality(QQ[id], raw);
+  const counts = { garage: 3, crew: 3, showdown: 3, formula: 3, operations: 4 };
+  ok('Addendum: every stage has one objective per skill and a knowledge check of the same length', Q.MISSIONS.every(m => Q.STAGE_OBJECTIVES[m.id].length === counts[m.id] && KC[m.id].length === counts[m.id] && KC[m.id].every(id => m.graded.includes(id))));
+  ok('Addendum: each stage’s knowledge check covers exactly its topic’s skills, and there is one objective per skill', (() => { const topic = { garage: 'one-step-equations', crew: 'multi-step-equations', showdown: 'variables-on-both-sides', formula: 'literal-equations', operations: 'inequalities' }; return Q.MISSIONS.every(m => { const want = model.skills.filter(sk => sk.topic.id === 'alg1.' + topic[m.id]).map(sk => sk.id).sort(); const got = [...new Set(KC[m.id].flatMap(id => act.tracking.questions[id]))].sort(); return want.length === Q.STAGE_OBJECTIVES[m.id].length && JSON.stringify(got) === JSON.stringify(want); }); })());
+  ok('kc-cr-3 keeps the student’s equation in a working box (review N1)', QQ['kc-cr-3'].working === true);
+  // A10 values, by hand
+  ok('A10 by hand: 27 m, 7, 6 m, 6.5, 0.5 h, 36 min', num('kc-ga-1', String(4.5 * 6)).correct && num('kc-cr-1', String((35 - 7) / 4)).correct && num('kc-cr-3', String((40 - 6 - 10) / 4)).correct && num('kc-sd-1', String((22 + 4) / (9 - 5))).correct && num('kc-sd-3', String(3 / (15 - 9))).correct && num('kc-fm-3', String(540 / 900 * 60)).correct);
+  ok('A10: kc-ga-2 — 5(8.4) = 42 ≠ 42.5, so the right option is “No”; the true solution is 8.5', 5 * 8.4 !== 42.5 && QQ['kc-ga-2'].options.find(o => o.correct).id === 'n' && val('5p = 42.5') === 8.5);
+  ok('A10: kc-sd-2 has no solution (12 = 10); kc-sd-3 puts both riders at 7.5 km', sol('2(3f + 6) = 6f + 10').kind === 'none' && QQ['kc-sd-2'].options.find(o => o.correct).id === 'none' && 3 + 9 * 0.5 === 7.5 && 15 * 0.5 === 7.5);
+  ok('A10: kc-op-1 x < 4, kc-op-3 2 ≤ x ≤ 6, kc-op-4 gives r ≤ 15', QQ['kc-op-1'].answer === 'x < 4' && QQ['kc-op-3'].answer === '2 ≤ x ≤ 6' && ineq('30 + 8r ≤ 150') === 'r ≤ 15' && 30 + 8 * 15 === 150);
+  ok('A10: kc-op-2 is a closed ray right from −2', (t => t.kind === 'ray' && t.dir === 'right' && t.closed && Number(t.at) === -2)(QQ['kc-op-2'].target));
+  // accepted forms and traps
+  ok('Accepted forms: 13/2, 1/2, 27.0; A ÷ l; h ÷ v; 10 + 10x; 19 + p = 26 and 19 = 26 − p; 150 ≥ 30 + 8r; 4 > x', num('kc-sd-1', '13/2').correct && num('kc-sd-3', '1/2').correct && num('kc-ga-1', '27.0').correct && sym('kc-fm-1', 'A ÷ l').correct && sym('kc-fm-2', 'h ÷ v').correct && sym('kc-cr-2', '10 + 10x').correct && eqn('kc-ga-3', '19 + p = 26').correct && eqn('kc-ga-3', '19 = 26 − p').correct && eqn('kc-op-4', '150 ≥ 30 + 8r').correct && ine('kc-op-1', '4 > x').correct);
+  ok('Traps give their codes: 0.75, 10.5, 1.75, 7.875, 8.5, 4.5, 0.125, 30, 0.6, 60, 100', [['kc-ga-1', '0.75', 'wrong-inverse'], ['kc-ga-1', '10.5', 'wrong-inverse'], ['kc-cr-1', '10.5', 'wrong-inverse'], ['kc-cr-1', '1.75', 'divide-before-constant'], ['kc-cr-3', '7.875', 'distribute-partial'], ['kc-cr-3', '8.5', 'equation-setup'], ['kc-sd-1', '4.5', 'wrong-inverse'], ['kc-sd-3', '0.125', 'equation-setup'], ['kc-sd-3', '30', 'time-units'], ['kc-fm-3', '0.6', 'time-units'], ['kc-fm-3', '60', 'time-units'], ['kc-fm-3', '100', 'rearrange-flip']].every(([id, v, c]) => num(id, v).code === c));
+  ok('Traps: 10x + 5, 6x + 9, 20x; l/A, A − l; v/h, hv; p − 26 = 19, 26 + p = 19; 30 + 8r ≥ 150, 30r + 8 ≤ 150, 8r ≤ 150', sym('kc-cr-2', '10x + 5').code === 'distribute-partial' && sym('kc-cr-2', '6x + 9').code === 'distribute-partial' && sym('kc-cr-2', '20x').code === 'combine-unlike' && sym('kc-fm-1', 'l/A').code === 'rearrange-flip' && sym('kc-fm-1', 'A - l').code === 'rearrange-wrong-op' && sym('kc-fm-2', 'v/h').code === 'rearrange-flip' && sym('kc-fm-2', 'hv').code === 'rearrange-wrong-op' && eqn('kc-ga-3', 'p − 26 = 19').code === 'equation-setup' && eqn('kc-ga-3', '26 + p = 19').code === 'equation-setup' && eqn('kc-op-4', '30 + 8r ≥ 150').code === 'direction' && eqn('kc-op-4', '30r + 8 ≤ 150').code === 'equation-setup' && eqn('kc-op-4', '8r ≤ 150').code === 'equation-setup');
+  ok('Not counted as attempts: p = 7 for the equation, 6x + 10 + 4x unsimplified, 6 ≤ 3x ≤ 18 unsolved; x > 4 is no-flip, x ≤ 4 and 2 < x < 6 open-closed', eqn('kc-ga-3', 'p = 7').code === 'unreadable' && sym('kc-cr-2', '6x + 10 + 4x').code === 'unreadable' && ine('kc-op-3', '6 ≤ 3x ≤ 18').code === 'unreadable' && ine('kc-op-1', 'x > 4').code === 'no-flip' && ine('kc-op-1', 'x ≤ 4').code === 'open-closed' && ine('kc-op-3', '2 < x < 6').code === 'open-closed');
+  ok('kc-cr-2 agrees with 2(3x + 5) + 4x at x = 3 and x = −1.5', [3, -1.5].every(x => Number(E.value(`2(3(${x}) + 5) + 4(${x})`)) === Number(E.value(`10(${x}) + 10`))));
+  ok('New questions don’t repeat an activity equation', (() => { const old = new Set(Object.values(Q.LEGACY_STAGES).flatMap(L => L.graded).map(id => QQ[id].eq || QQ[id].answer).filter(Boolean)); return ['x/6 = 4.5', '7 + 4x = 35', '9n − 4 = 5n + 22', '14 − 3x > 2', '9 ≤ 3x + 3 ≤ 21', '30 + 8r ≤ 150'].every(e => !old.has(e)); })());
+  // option (a): badges kept for returning students
+  const GP = await import(new URL('goes-pro.js', base)).catch(e => ({ error: e }));
+  const fresh = () => createProgress({ lesson: { id: 'dream-line-goes-pro', sections: Q.MISSIONS.map(m => ({ id: m.id, graded: m.graded })), questions: Q.QUESTIONS }, storage: 'memory' });
+  const pracIds = { garage: Q.ONE_PRACTICE_IDS, crew: Q.MULTI_PRACTICE_IDS, showdown: Q.BOTH_PRACTICE_IDS, formula: Q.FORMULA_PRACTICE_IDS, operations: Q.INEQ_PRACTICE_IDS };
+  if (GP.error) ok('goes-pro.js loads in Node for the badge test', false, GP.error.message);
+  else {
+    const old = fresh(); for (const [mid, L] of Object.entries(Q.LEGACY_STAGES)) { for (const id of L.graded) old.attempt(id, null, 'x', true, {}); if (mid !== 'operations') for (const id of pracIds[mid]) old.attempt(id, 'v0', 'x', true, {}); }
+    GP.keepEarlierBadges(old);
+    const kept = old.getData('kept-before-addendum-1');
+    ok('Option (a): a returning student keeps the stages finished under the old lists (practice included), not the unfinished one', JSON.stringify(kept) === '["garage","crew","showdown","formula"]', kept);
+    ok('Option (a): the record is written once (a second load changes nothing)', (() => { for (const id of pracIds.operations) old.attempt(id, 'v0', 'x', true, {}); GP.keepEarlierBadges(old); return old.getData('kept-before-addendum-1').length === 4; })());
+    ok('Option (a): each mission counts a kept stage as complete', GP.LAB.missions.filter(m => m.kept(old)).map(m => m.id).join() === 'garage,crew,showdown,formula' && typeof GP.LAB.migrate === 'function');
+    const nu = fresh(); GP.keepEarlierBadges(nu);
+    ok('A new student’s record is empty, so the knowledge check is needed for the badge', JSON.stringify(nu.getData('kept-before-addendum-1')) === '[]' && GP.LAB.missions.every(m => !m.kept(nu)));
+  }
+}
+
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

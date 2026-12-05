@@ -18,7 +18,7 @@ import { mountMissions } from '../lesson-kit/missions.js';
 import { solve, setText } from '../lesson-kit/equation.js';
 import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS, DESIGNS,
   ONE_PRACTICE, ONE_PRACTICE_IDS, onePractice, MULTI_PRACTICE, MULTI_PRACTICE_IDS, multiPractice, BOTH_PRACTICE, BOTH_PRACTICE_IDS, bothPractice,
-  FORMULA_PRACTICE, FORMULA_PRACTICE_IDS, formulaPractice, INEQ_PRACTICE, INEQ_PRACTICE_IDS, ineqPractice } from './logic/questions.js';
+  FORMULA_PRACTICE, FORMULA_PRACTICE_IDS, formulaPractice, INEQ_PRACTICE, INEQ_PRACTICE_IDS, ineqPractice, KNOWLEDGE_CHECKS, LEGACY_STAGES, STAGE_OBJECTIVES } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
 import { loadProject, projectSummary, FICTION_NOTE, SAG_NOTE, GRADE_NOTE } from './logic/project.js';
 import { parkMap } from '../dream-line-project/components/visuals.js';
@@ -52,11 +52,15 @@ function Q(ctx, id, o = {}) {
   if (def.type === 'numberline') return numberLine(ctx, id, def, o);
   return ctx.q(id, o);
 }
+// Addendum 1: each stage opens with its objectives and has a knowledge check before the independent practice.
+const objectives = (ctx, mid) => el('aside', { class: 'ls-note ls-note--key dl-objectives', 'aria-label': 'Learning objectives' }, el('p', { class: 'ls-note-h' }, 'In this stage you will:'), el('ul', null, STAGE_OBJECTIVES[mid].map(o => el('li', null, o))));
+const knowledgeCheck = (ctx, mid) => act(ctx, 'gp-' + mid + '-kc', 'Knowledge check', 'Check your understanding',
+  ctx.para('A few questions on this stage’s objectives. Hints are there if you need them.'), KNOWLEDGE_CHECKS[mid].map((id, i, all) => Q(ctx, id, { kicker: 'Question ' + (i + 1) + ' of ' + all.length })));
 function badgeNote(ctx, mid) {
   return ctx.live(() => {
     const m = MISSION_LIST.find(x => x.id === mid), got = earnedBadges(ctx.progress, MISSION_LIST).has(mid);
     return el('div', { class: 'dl-badge-card' + (got ? ' is-earned' : '') }, el('span', { class: 'dl-badge-mark', 'aria-hidden': 'true' }, got ? '★' : '☆'),
-      el('p', null, got ? el('b', null, `${m.badge.toUpperCase()} badge earned.`) : el('span', null, 'Finish every question in this stage (including the independent challenge) to earn the ', el('b', null, m.badge.toUpperCase()), ' badge.')));
+      el('p', null, got ? el('b', null, `${m.badge.toUpperCase()} badge earned.`) : el('span', null, 'Finish every question in this stage (including the knowledge check and the independent challenge) to earn the ', el('b', null, m.badge.toUpperCase()), ' badge.')));
   });
 }
 function projectMini(ctx, o = {}) {
@@ -73,6 +77,7 @@ function garagePage(ctx) {
   const { note, sim, para: Pa, h3, practiceBox } = ctx;
   const out = [
     projectMini(ctx, { badges: false }),
+    objectives(ctx, 'garage'),
     act(ctx, 'gp-g-1', 'Activity 1', 'The Missing Measurement Board', workbench(ctx, W('inverse')),
       Pa('Several riders are prepping for a big freeride session, but the workshop setup sheets have missing values. Each problem is an equation on a balance: choose the operation that isolates x.'),
       note('key', 'keep it balanced', 'Whatever operation you perform on one side of an equation, you must perform on the other side as well.'),
@@ -90,6 +95,7 @@ function garagePage(ctx) {
       Pa('Sag is the share of a shock’s stroke used when the rider sits on the bike: P = 100S/T, with S the measured compression and T the total stroke.'),
       note('myth', 'classroom values only', SAG_NOTE),
       Q(ctx, 'sv-sag'), Q(ctx, 'sg-mm'), sim('Rear shock and O-ring', shockTool(ctx))),
+    knowledgeCheck(ctx, 'garage'),
     act(ctx, 'gp-g-5', 'Independent challenge', 'More setup sheets', practiceBox()),
     badgeNote(ctx, 'garage')
   ];
@@ -101,6 +107,7 @@ function crewPage(ctx) {
   const { note, sim, para: Pa, h3, practiceBox, live } = ctx, P = ctx.progress;
   const out = [
     projectMini(ctx, { badges: false }),
+    objectives(ctx, 'crew'),
     act(ctx, 'gp-c-1', 'Activity 1', 'Construction budget', workbench(ctx, W('multi')),
       Pa('The park is ready for construction, and you’re the lead construction engineer. First, a park-day rental.'),
       Q(ctx, 'bg-eq'), Q(ctx, 'sv-budget'), live(() => (P.done('sv-budget') ? sim('Budget tracker', budgetTracker(ctx)) : null))),
@@ -113,6 +120,7 @@ function crewPage(ctx) {
     act(ctx, 'gp-c-4', 'Activity 4', 'Construction planning challenges',
       Pa('Build the equation from the description when it isn’t given, then solve it.'),
       Q(ctx, 'ch-kits-eq', { kicker: 'Challenge 1' }), Q(ctx, 'ch-kits', { kicker: 'Challenge 1' }), Q(ctx, 'ch-pack-eq', { kicker: 'Challenge 2' }), Q(ctx, 'ch-pack', { kicker: 'Challenge 2' }), Q(ctx, 'ch-zones', { kicker: 'Challenge 3' })),
+    knowledgeCheck(ctx, 'crew'),
     act(ctx, 'gp-c-5', 'Independent challenge', 'More crew jobs', practiceBox()),
     badgeNote(ctx, 'crew')
   ];
@@ -124,6 +132,7 @@ function showdownPage(ctx) {
   const { note, sim, para: Pa, h3, practiceBox } = ctx, D = DESIGNS.ab;
   const out = [
     projectMini(ctx, { badges: false }),
+    objectives(ctx, 'showdown'),
     act(ctx, 'gp-s-1', 'Activity 1', 'Compare two park designs', workbench(ctx, W('both')),
       el('div', { class: 'gp-cards' }, el('div', { class: 'gp-card is-a' }, el('p', { class: 'gp-card-h' }, 'Design A'), el('p', null, '18 planning credits to start, plus 6 per feature'), el('p', { class: 'ms-mono' }, 'A = 18 + 6f')),
         el('div', { class: 'gp-card is-b' }, el('p', { class: 'gp-card-h' }, 'Design B'), el('p', null, '30 planning credits to start, plus 4 per feature'), el('p', { class: 'ms-mono' }, 'B = 30 + 4f'))),
@@ -141,6 +150,7 @@ function showdownPage(ctx) {
       h3('Equipment rental plans'), Q(ctx, 'dc3-type'),
       h3('Service packages'), Q(ctx, 'dc4-type'), Q(ctx, 'dc4-val'),
       h3('Construction proposals'), Q(ctx, 'dc5-val'), Q(ctx, 'dc5-real')),
+    knowledgeCheck(ctx, 'showdown'),
     act(ctx, 'gp-s-5', 'Independent challenge', 'More comparisons', practiceBox()),
     badgeNote(ctx, 'showdown')
   ];
@@ -152,6 +162,7 @@ function formulaPage(ctx) {
   const { note, sim, para: Pa, h3, practiceBox, eq } = ctx;
   const out = [
     projectMini(ctx, { badges: false }),
+    objectives(ctx, 'formula'),
     act(ctx, 'gp-f-1', 'Activity 1', 'Speed, distance and time', workbench(ctx, W('literal')),
       eq('d = rt', [['d', 'distance (km)'], ['r', 'average speed (km/h)'], ['t', 'time (h)']]),
       Q(ctx, 'fm-t-form'), Q(ctx, 'fm-t'), Q(ctx, 'fm-min'), Q(ctx, 'fm-r-form'), Q(ctx, 'fm-r'), Q(ctx, 'fm-d'),
@@ -168,6 +179,7 @@ function formulaPage(ctx) {
     act(ctx, 'gp-f-4', 'Activity 4', 'The Formula Rearrangement Studio',
       Pa('Pick a formula and the letter you want, then choose each operation. The traditional step-by-step working stays on screen, and a numeric check confirms the result.'),
       sim('Formula Garage', rearrangeStudio(ctx)), Q(ctx, 'st-l-form')),
+    knowledgeCheck(ctx, 'formula'),
     act(ctx, 'gp-f-5', 'Activity 5', 'Engineering formula assessment', Pa('New situations: choose the formula, rearrange it, substitute, and calculate with units.'), practiceBox()),
     badgeNote(ctx, 'formula')
   ];
@@ -179,6 +191,7 @@ function operationsPage(ctx) {
   const { note, sim, para: Pa, h3, practiceBox, live } = ctx, P = ctx.progress;
   const out = [
     projectMini(ctx, { badges: false }),
+    objectives(ctx, 'operations'),
     act(ctx, 'gp-o-1', 'Activity 1', 'The construction budget', workbench(ctx, W('inequality')),
       note('key', 'limits, not targets', 'Equations describe quantities that are equal. Inequalities describe limits and ranges.'),
       Q(ctx, 'ib-write'), Q(ctx, 'sv-ib'), Q(ctx, 'ib-max'), Q(ctx, 'ib-whole'),
@@ -199,6 +212,7 @@ function operationsPage(ctx) {
       Pa('The park must satisfy every one of these fictional conditions: spending can’t exceed 180 credits; at least 4 feature packages; at least 60 credits must remain; no more than 10 kits; and the 300 ft connector stays within the 8% scenario limit. Kits cost 12 credits each.'),
       Q(ctx, 'ap-pass'), Q(ctx, 'ap-c'), sim('Project approval dashboard', live(() => approvalBoard(ctx, P.done('ap-pass')))),
       writtenResponse(ctx, 'approval-why', { prompt: 'Explain one approval decision using the inequalities.', sample: 'Plan D fails the grade condition: 100(27)/300 = 9%, and 9 > 8. Equivalently, its rise is 27 ft but R must satisfy R ≤ 24.' })),
+    knowledgeCheck(ctx, 'operations'),
     act(ctx, 'gp-o-7', 'Independent challenge', 'More constraints', practiceBox()),
     badgeNote(ctx, 'operations')
   ];
@@ -238,11 +252,11 @@ function openPark(ctx) {
 
 // ================================================================ tutor mode and the report
 const SECTIONS = {
-  garage: [['gp-g-1', 'Missing Measurement Board'], ['gp-g-2', 'Check the mechanic’s work'], ['gp-g-3', 'Write the mechanic’s equation'], ['gp-g-4', 'Suspension setup'], ['gp-g-5', 'More setup sheets']],
-  crew: [['gp-c-1', 'Construction budget'], ['gp-c-2', 'Materials calculator'], ['gp-c-3', 'Distributive workshop'], ['gp-c-4', 'Planning challenges'], ['gp-c-5', 'More crew jobs']],
-  showdown: [['gp-s-1', 'Compare two designs'], ['gp-s-2', 'No solution'], ['gp-s-3', 'Infinitely many'], ['gp-s-4', 'Comparison challenge'], ['gp-s-5', 'More comparisons']],
-  formula: [['gp-f-1', 'Speed, distance, time'], ['gp-f-2', 'Trail grade'], ['gp-f-3', 'Suspension sag'], ['gp-f-4', 'Rearrangement studio'], ['gp-f-5', 'Formula assessment']],
-  operations: [['gp-o-1', 'Construction budget'], ['gp-o-2', 'Negative number challenge'], ['gp-o-3', 'Number Line Studio'], ['gp-o-4', 'Compound inequalities'], ['gp-o-5', 'Trail grade limit'], ['gp-o-6', 'Final approval'], ['gp-o-7', 'More constraints']]
+  garage: [['gp-g-1', 'Missing Measurement Board'], ['gp-g-2', 'Check the mechanic’s work'], ['gp-g-3', 'Write the mechanic’s equation'], ['gp-g-4', 'Suspension setup'], ['gp-garage-kc', 'Knowledge check'], ['gp-g-5', 'More setup sheets']],
+  crew: [['gp-c-1', 'Construction budget'], ['gp-c-2', 'Materials calculator'], ['gp-c-3', 'Distributive workshop'], ['gp-c-4', 'Planning challenges'], ['gp-crew-kc', 'Knowledge check'], ['gp-c-5', 'More crew jobs']],
+  showdown: [['gp-s-1', 'Compare two designs'], ['gp-s-2', 'No solution'], ['gp-s-3', 'Infinitely many'], ['gp-s-4', 'Comparison challenge'], ['gp-showdown-kc', 'Knowledge check'], ['gp-s-5', 'More comparisons']],
+  formula: [['gp-f-1', 'Speed, distance, time'], ['gp-f-2', 'Trail grade'], ['gp-f-3', 'Suspension sag'], ['gp-f-4', 'Rearrangement studio'], ['gp-formula-kc', 'Knowledge check'], ['gp-f-5', 'Formula assessment']],
+  operations: [['gp-o-1', 'Construction budget'], ['gp-o-2', 'Negative number challenge'], ['gp-o-3', 'Number Line Studio'], ['gp-o-4', 'Compound inequalities'], ['gp-o-5', 'Trail grade limit'], ['gp-o-6', 'Final approval'], ['gp-operations-kc', 'Knowledge check'], ['gp-o-7', 'More constraints']]
 };
 const WRITTEN = { 'approval-why': 'Approval decision', 'project-summary': 'Project summary' };
 const KINDS = questionKinds();
@@ -270,6 +284,20 @@ const practiceFor = {
   operations: { ids: INEQ_PRACTICE_IDS, count: INEQ_PRACTICE.length, questions: ineqPractice, button: 'New constraint', note: 'Some need the sign reversed.', kicker: 'Independent challenge' }
 };
 
+// Owner decision (a), 2026-12-05: a stage completed before addendum 1 (its old
+// question list plus its practice sheet) keeps its badge. Recorded once, the first
+// time the updated lab loads; a new student's record is empty.
+const KEPT = 'kept-before-addendum-1';
+export function keepEarlierBadges(P) {
+  if (P.getData(KEPT) !== undefined) return;
+  const was = Object.entries(LEGACY_STAGES).filter(([mid, L]) => {
+    const PR = practiceFor[mid];
+    const ids = L.graded.map(id => [id, null]).concat(PR ? PR.ids.map(id => [id, 'v' + P.getData('variant:' + mid, 0)]) : []);
+    return ids.every(([id, k]) => P.done(id, k));
+  }).map(([mid]) => mid);
+  P.setData(KEPT, was, true);
+}
+
 export const LAB = {
   id: ID, title: 'The Dream Line Goes Pro', eventPrefix: 'goespro', rootClass: 'dgp dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
@@ -286,7 +314,8 @@ export const LAB = {
     title: 'The engineering workshop', hook: 'Five stages, from the setup garage to opening day. Each earns a badge; all five unlock the Final Park Engineer Certification.',
     extra: ctx => boardExtra(ctx), refsNote: FICTION_NOTE + ' ' + SAG_NOTE, refs: REFS
   },
-  missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
+  missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => P.getData(KEPT, []).includes(m.id) })),
+  migrate: keepEarlierBadges,
   extension: {
     kicker: 'Your park', title: 'Open your Dream Line',
     blurb: 'Your engineered park: the design, the calculations, the approved plan and your badges.',

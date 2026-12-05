@@ -2,7 +2,10 @@
 slug: dream-line-goes-pro
 sport: mtb
 stage: spec
-status: draft
+status: approved
+approved_by: owner
+approved_on: 2026-12-05
+approval_note: "Approved in chat: “I approve the addendum with option (a)”"
 previous: lesson-specifications/approved/algebra-1/solvingEquationsandInequalities.md
 review: lesson-specifications/reports/dream-line-goes-pro-review.md (finding G3)
 ---
@@ -19,7 +22,7 @@ review: lesson-specifications/reports/dream-line-goes-pro-review.md (finding G3)
 >
 > Every stage already has independent practice (§3 step 8), so none is added. It follows Unit 1's addendum 1 (approved 2026-12-04) in shape and wording.
 >
-> **One decision for the owner:** what happens to badges students have already earned (see "Owner decision needed" at the end).
+> **Approved 2026-12-05 with option (a): badges already earned are kept.** See "Owner decisions" at the end.
 >
 > No new real-world claims. Every scenario reuses the spec's fictional park, credits and crew, or is a plain hypothetical with fictional numbers. Every number below was computed with the kit's engines (A10).
 
@@ -205,7 +208,7 @@ Unchanged. The board's fictional-numbers note covers the new questions. `kc-sd-3
    - recomputes every A10 value independently
    - checks every new question is well formed, accepts its answer, has no trap equal to its answer, and names only known codes
    - still passes all existing tests
-4. The badge rule follows the owner's decision below, and the tests cover a new student and a returning one.
+4. Option (a): a student who completed a stage before this change keeps its badge (and the final stays unlocked) without answering the new questions. The tests cover both a new student (the badge needs the knowledge check) and a returning one.
 5. `check-site.mjs` gains a structure check (objectives first, knowledge check before the practice, on all five stages), and it and every offline suite pass.
 6. The browser run-through covers each stage's knowledge check, the badge, keyboard use and 390 px.
 
@@ -214,7 +217,12 @@ Unchanged. The board's fictional-numbers note covers the new questions. `kc-sd-3
 - No changes to the existing activities, practice sets, final, park page or report.
 - No new real-world claims and no new photos.
 
-## Owner decision needed
+## Owner decisions (2026-12-05)
+
+**Decided: (a) keep them.** The lab records the stages already complete under the old question lists (`LAB.migrate`, with a `LEGACY_STAGES` table) and counts them as complete (`mission.kept`), using the kit options signed off on 2026-12-04, as Unit 1 does.
+
+The options as they were put to the owner:
+
 
 **Badges already earned.** Adding graded questions to a stage makes a stage that's already complete look incomplete again. It would also re-lock the final for anyone who finished all five stages but hasn't certified. Certification itself is kept either way, because it's stored separately.
 
