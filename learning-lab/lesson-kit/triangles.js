@@ -82,7 +82,9 @@ export const shortFromHyp = hyp => F(hyp).div(2);
 // ∠T′ → "angle T prime", ≅ → "is congruent to", a spaced ~ (or SSS~) → similarity,
 // 8√2 → "8 root 2", √(c² − a²) → "the square root of (c squared − a squared)", ↔ → "matches",
 // a vector ⟨10, 0⟩ → "the vector 10, 0", a spaced arrow (x, y) → (x + 10, y) → "goes to"
-// (an unspaced →BR, a ray, is left alone), and a prime on a point name, K2′ → "K2 prime".
+// (an unspaced →BR, a ray, is left alone), a prime on a point name, K2′ → "K2 prime",
+// ∛27 → "the cube root of 27", k² and k³ → "k squared", "k cubed", SU ∥ QR → "SU is parallel
+// to QR", and an unspaced ratio 1:24,000 → "1 to 24,000" (a spaced "Round 1: 2" is left alone).
 // Meant for ask.js's q.speak (opt-in: elsewhere ~ can mean "is distributed as").
 const vertices = s => s.match(/[A-Z]\d*′?/g).map(v => v.replace('′', ' prime')).join(' ');
 export function speakNotation(text) {
@@ -97,7 +99,11 @@ export function speakNotation(text) {
     .replace(/√\(/g, 'the square root of (')
     .replace(/(\d)√/g, '$1 root ')
     .replace(/√/g, 'root ')
+    .replace(/∛/g, 'the cube root of ')
     .replace(/²/g, ' squared')
+    .replace(/³/g, ' cubed')
+    .replace(/\s*∥\s*/g, ' is parallel to ')
+    .replace(/(\d):(\d)/g, '$1 to $2')
     .replace(/\s*↔\s*/g, ' matches ')
     .replace(/⟨([^⟨⟩]*)⟩/g, 'the vector $1')
     .replace(/ → /g, ' goes to ')

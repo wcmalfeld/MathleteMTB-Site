@@ -29,13 +29,14 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Trail signs and wayfinding: sign shapes, markers and the loop on the trailhead map | Wayfinder (Geometry, quadrilaterals and polygons: a fictional trail network's sign set) |
 | Disc brakes: rotor sizes, the caliper's post mount, the six-bolt pattern and rotor cutout designs | Halfturn (Geometry, transformations: a fictional studio's H6 rotor family) |
 | E-bike batteries: range per lap, capacity fade over charge cycles and lifetime energy | Cycle Count (Algebra 2, sequences and series: a fictional e-MTB tour company's battery log) |
+| Trail maps and map scale: a 1:24,000 topographic planning sheet, a pocket ride map and a raised-relief model | Quad Sheet (Geometry, similarity and scale: a fictional trail alliance's Cinder Ridge map) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
 - bike fit (frame geometry is now used: Drawing Board)
 - wheels, rotation and tire contact
 - trail drainage and water bars
-- navigation, maps and bearings (trail signs and a loop map are now used: Wayfinder; bearings are not)
+- navigation and bearings (trail signs and a loop map are now used: Wayfinder; map scale and topographic sheets: Quad Sheet; bearings are not)
 - lighting for night riding
 - tire pressure and volume
 - trail-count and usage surveys

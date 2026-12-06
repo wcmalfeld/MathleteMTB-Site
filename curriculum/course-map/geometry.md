@@ -5,7 +5,7 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 21 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 25 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 3 | Triangles | 6 | Panel Point | — |
 | 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
 | 5 | Transformations | 5 | Halfturn | — |
-| 6 | Similarity and Scale | 4 | — | — |
+| 6 | Similarity and Scale | 4 | Quad Sheet | — |
 | 7 | Circles | 5 | — | — |
 | 8 | Area and Volume | 5 | — | — |
 | 9 | Coordinate Geometry | 5 | Map the Line | — |
@@ -456,7 +456,8 @@ Use scale factors to relate similar figures and their perimeters, areas and volu
 - `perimeter-area-ratios`: Use ratios of perimeters and areas
 - `volume-ratios`: Use ratios of volumes
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 4: Paper and Resin (`#factors`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Proportional Reasoning
@@ -472,7 +473,8 @@ Set up and solve proportions in geometric situations.
 - `side-splitter`: Use the triangle proportionality theorem
 - `proportion-applications`: Solve real-world proportion problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 2: Set Up the Proportion (`#proportion`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Figures
@@ -488,7 +490,8 @@ Decide whether figures are similar and find missing measures.
 - `missing-measures`: Find missing sides and angles
 - `similarity-transformations`: Describe similarity transformations
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 3: Same Shape, Bigger Map (`#similar`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Scale Drawings
@@ -506,7 +509,8 @@ Read and make scale drawings and maps.
 - `make-scale-drawing`: Make a scale drawing
 - `map-distances`: Find distances on maps
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Quad Sheet (`learning-lab/quad-sheet/`) (home topic) → Lesson 1: Read the Sheet (`#scale`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Circles

@@ -1,0 +1,148 @@
+/* ============================================================
+   Quad Sheet (Mathlete MTB, Geometry, Similarity and Scale): a fictional
+   trail alliance's map room, the Cinder Ridge planning sheet. Dark Mathlete
+   Lab ground with the MTB orange accent; the map drawings are a light
+   paper sheet. Loaded after the lesson kit, its mission-shell styles, the
+   Dream Line styles (workbench, badges, tutor panel) and Map the Line's
+   (tables). Everything is scoped under .qs.
+   The three trails differ by line style (solid, dashed, dotted) as well as
+   by label, never by colour alone; the Middle Line is a thick dash-dot.
+   ============================================================ */
+/* Public Sans has no √, ∛, ∥, ⟨ ⟩, →, ∠ or △: these few symbols come from a system math font (spec B2). */
+@font-face {
+  font-family: 'Quad Sheet Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+221A, U+221B, U+2225, U+27E8, U+27E9, U+2192, U+2248, U+2032, U+00B2, U+00B3, U+2220, U+25B3, U+21D4;
+}
+.qs {
+  --f-body: 'Quad Sheet Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Quad Sheet Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #C2410C; --contour: #9A6B3F;
+  background: var(--bg);
+}
+.qs .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.qs .qs-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.qs .qs-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.qs .qs-tile.is-on { border-color: var(--gold); }
+.qs .qs-tile.is-warn { border-color: #D9534F; border-style: dashed; }
+.qs .qs-tile p { margin: 0; overflow-wrap: anywhere; }
+.qs .qs-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.qs .qs-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; hyphens: manual; }
+.qs .qs-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.qs .qs-presets .ls-btn { min-height: 44px; }
+.qs .qs-arrowbtn { min-width: 44px; min-height: 44px; }
+.qs .qs-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.qs .qs-note { margin: 4px 0; }
+.qs .qs-notes p { overflow-wrap: anywhere; }
+.qs .qs-facts { margin: 10px 0 0; }
+.qs .qs-recap { margin: 6px 0 0; }
+.qs .qs-fig { margin: 10px 0; }
+.qs .qs-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; }
+.qs .qs-pair .qs-draw { max-width: min(100%, 380px); }
+.qs .qs-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.qs .qs-pad { display: block; max-width: 760px; border-radius: 8px; margin: 8px 0; }
+.qs .qs-pad[tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.qs .qs-desc { margin-top: 8px; }
+.qs .qs-live { min-width: 0; }
+.qs .qs-mark.is-on { color: var(--gold); font-weight: 600; }
+.qs .qs-mark.is-off { color: var(--soft); }
+.qs .qs-written { overflow-wrap: anywhere; }
+.qs .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.qs .ls-top .ls-back, .qs .ls-skip { min-height: 44px; display: inline-flex; align-items: center; }
+.qs .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.qs .ls-range { min-height: 44px; }
+
+/* ---------- the drawings ---------- */
+.qs .qs-draw { display: block; width: 100%; height: auto; max-width: 520px; border-radius: 8px; touch-action: pan-y; }
+.qs .qs-draw--page { max-width: 380px; }
+.qs .qs-draw--loops { max-width: 600px; }
+.qs .qs-draw--ridge { max-width: 460px; }
+.qs .qs-draw--window { width: auto; max-width: 100%; }
+.qs .qs-paper { fill: var(--paper); }
+.qs .qs-paper--map { fill: #FBF8EE; stroke: var(--line); stroke-width: 1.5; }
+.qs .qs-page { fill: #E3E0D6; stroke: #7C8A91; stroke-width: 1.2; }
+.qs .qs-page-t { fill: #4B5A62; font-family: var(--f-mono); font-size: 12px; text-anchor: middle; }
+.qs .qs-grid { stroke: rgba(35, 49, 58, 0.12); stroke-width: 1; }
+.qs .qs-grid--inch { stroke: rgba(35, 49, 58, 0.28); }
+.qs .qs-contour { fill: none; stroke: var(--contour); stroke-width: 1.2; opacity: 0.75; }
+.qs .qs-place { fill: #6B4A2B; font-family: var(--f-body); font-size: 13px; font-style: italic; text-anchor: middle; }
+.qs .qs-trail { stroke: var(--line); stroke-width: 3.5; stroke-linecap: round; fill: none; }
+.qs .qs-trail--dashed { stroke-dasharray: 12 7; }
+.qs .qs-trail--dotted { stroke-dasharray: 1 7; stroke-width: 4.5; }
+.qs .qs-trail--middle { stroke: var(--hi); stroke-width: 4; stroke-dasharray: 14 5 2 5; stroke-linecap: butt; }
+.qs .qs-trail.is-lit { stroke: var(--hi); stroke-width: 5.5; }
+.qs .qs-pt { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.qs .qs-pt--small { stroke-width: 1.5; }
+.qs .qs-label { fill: #101A20; font-family: var(--f-mono); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.qs .qs-label--end { text-anchor: end; }
+.qs .qs-seglabel { fill: #0E3A5C; font-family: var(--f-mono); font-size: 13px; text-anchor: middle; }
+.qs .qs-seglabel--start { text-anchor: start; }
+.qs .qs-bar { stroke: #101A20; stroke-width: 2.5; }
+.qs .qs-bar-t { fill: #101A20; font-family: var(--f-mono); font-size: 12px; }
+/* The sheet’s scale bar sits below the paper, on the dark page: light ink there (the ride map’s bar stays black on white). */
+.qs .qs-fig .qs-bar { stroke: var(--text); }
+.qs .qs-fig .qs-bar-t { fill: var(--text); }
+.qs .qs-shape { fill: rgba(29, 92, 140, 0.18); stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.qs .qs-shape--two { fill: rgba(232, 188, 78, 0.3); stroke-dasharray: 8 4; }
+.qs .qs-solid { fill: rgba(154, 107, 63, 0.35); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.qs .qs-solid--side { fill: rgba(154, 107, 63, 0.55); }
+.qs .qs-solid--top { fill: rgba(154, 107, 63, 0.18); }
+
+/* ---------- opening art ---------- */
+.qs .qs-open-fig { margin: 0; }
+.qs .qs-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.qs .qs-open-notes { margin-top: 12px; }
+
+/* ---------- the Pocket Ride Map ---------- */
+.qs .qs-ride, .qs .qs-ride * { min-width: 0; }
+.qs .qs-ride section { margin: 14px 0; }
+.qs .qs-ride td, .qs .qs-ride th { overflow-wrap: anywhere; }
+.qs .qs-pocket { display: block; width: 100%; max-width: 8in; height: auto; background: #fff; border-radius: 4px; }
+.qs .qs-frame { fill: #fff; stroke: #101A20; stroke-width: 3; }
+.qs .qs-titlebg { fill: #fff; }
+.qs .qs-pocket .qs-grid { stroke: rgba(35, 49, 58, 0.16); }
+.qs .qs-pocket .qs-trail { stroke-width: 5; }
+.qs .qs-pocket .qs-label { font-size: 18px; }
+.qs .qs-pocket .qs-seglabel { font-size: 17px; font-weight: 600; }
+.qs .qs-pocket .qs-place { font-size: 17px; }
+.qs .qs-map-title { fill: #101A20; font-family: var(--f-body); font-size: 30px; font-weight: 700; }
+.qs .qs-map-sub { fill: #101A20; font-family: var(--f-mono); font-size: 15px; }
+.qs .qs-map-note { fill: #101A20; font-family: var(--f-body); font-size: 11px; }
+
+@media (max-width: 640px) {
+  .qs .qs-label { font-size: 18px; }
+  .qs .qs-seglabel { font-size: 16px; }
+  .qs .qs-page-t { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs .qs-draw * { transition: none; }
+}
+/* Two Letter pages. 0.25 in margins leave 8 × 10.5 in; page 1's 8 × 10 in map frame sits 0.25 in from the left edge and,
+   with 0.25 in more above it, 0.5 in up from the bottom: the ⟨0.25, 0.5⟩ translation from Lesson 3 (spec A9). */
+@page { size: letter; margin: 0.25in; }
+@media print {
+  .qs .ls-top, .qs .ms-crumbs, .qs .ls-section-foot, .qs .qs-noprint, .qs .ms-mission > .ls-section-head, .qs .ls-skip { display: none; }
+  .qs, .qs .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .qs, .qs .ls-wrap, .qs .ls-main, .qs .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .qs .qs-ride section { margin: 0; }
+  .qs .qs-page1 { padding-top: 0.25in; break-after: page; page-break-after: always; }
+  .qs .qs-pocket { width: 8in; height: 10in; max-width: none; border-radius: 0; }
+  .qs .qs-page2 { break-before: page; }
+  .qs .qs-page2, .qs .qs-page2 h2, .qs .qs-page2 h3, .qs .qs-page2 p, .qs .qs-page2 b, .qs .qs-page2 span, .qs .qs-page2 th, .qs .qs-page2 td, .qs .qs-page2 .ls-kicker, .qs .qs-page2 .ls-small { color: #000 !important; }
+  .qs .qs-page2 p, .qs .qs-page2 th, .qs .qs-page2 td { font-size: 9.5pt; line-height: 1.25; }
+  .qs .qs-page2 h2 { font-size: 16pt; margin: 0 0 4px; }
+  .qs .qs-page2 h3 { font-size: 11pt; margin: 10px 0 4px; }
+  .qs .qs-page2 section { margin: 6px 0 0; break-inside: avoid; }
+  .qs .qs-page2 .ls-table-wrap { overflow: visible; }
+  .qs .qs-page2 .ls-table th, .qs .qs-page2 .ls-table td { padding: 2px 10px 2px 0; vertical-align: top; }
+  .qs .qs-page2 .ls-table td *, .qs .qs-page2 .ls-table th * { font-size: inherit; }
+  .qs .qs-page2 .qs-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 10px; }
+  .qs .qs-page2 .qs-notes p { font-size: 8pt; line-height: 1.2; margin: 0 0 2px; }
+}

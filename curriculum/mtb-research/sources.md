@@ -115,3 +115,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [BikeRadar, Disc brake rotors explained](https://www.bikeradar.com/advice/buyers-guides/disc-brake-rotors)
 - [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
 - [BLS Occupational Outlook Handbook: Industrial Designers](https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm)
+
+## Quad Sheet
+
+- [USGS FAQ: Why are USGS topographic maps called “quadrangles”?](https://www.usgs.gov/faqs/why-are-usgs-topographic-maps-called-quadrangles)
+- [USGS, Topographic Mapping (online edition, historical reference)](https://pubs.usgs.gov/gip/topomapping/topo.html)
+- [USGS, Q&As About USGS Trail Data](https://www.usgs.gov/national-digital-trails/qas-about-usgs-trail-data)
+- [USGS, USGS Maps Will Help You Explore the Great Outdoors (2020)](https://www.usgs.gov/news/usgs-maps-will-help-you-explore-great-outdoors)
+- [Whiteclouds, What Is a Raised Relief Map?](https://www.whiteclouds.com/what-is/what-is-a-raised-relief-map/)
+- [O*NET 17-1021.00, Cartographers and Photogrammetrists](https://www.onetonline.org/link/summary/17-1021.00)

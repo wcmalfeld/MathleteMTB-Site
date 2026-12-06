@@ -569,6 +569,9 @@ const wayQuestionSkills = Object.fromEntries(Object.entries(wayKinds()).map(([q,
 // Halfturn (Geometry Unit 5): tracked ideas are the unit's skill ids themselves (learning-lab/halfturn/logic/questions.js).
 import { questionKinds as halfKinds, skillOf as halfSkill } from '../../learning-lab/halfturn/logic/questions.js';
 const halfQuestionSkills = Object.fromEntries(Object.entries(halfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(halfSkill))]]));
+// Quad Sheet (Geometry Unit 6): tracked ideas are the unit's skill ids themselves (learning-lab/quad-sheet/logic/questions.js).
+import { questionKinds as quadKinds, skillOf as quadSkill } from '../../learning-lab/quad-sheet/logic/questions.js';
+const quadQuestionSkills = Object.fromEntries(Object.entries(quadKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(quadSkill))]]));
 // Cycle Count (Algebra 2 Unit 8): tracked ideas are the unit's skill ids themselves (learning-lab/cycle-count/logic/questions.js).
 import { questionKinds as cycleKinds, skillOf as cycleSkill } from '../../learning-lab/cycle-count/logic/questions.js';
 const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(cycleSkill))]]));
@@ -1251,6 +1254,34 @@ export const ACTIVITIES = [
       'geo.symmetry': { route: 'symmetry', label: 'Lesson 5: Which Way It Turns' }
     },
     tracking: { gameId: 'halfturn', questions: halfQuestionSkills }
+  },
+  {
+    id: 'quad-sheet',
+    title: 'Quad Sheet',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/quad-sheet/',
+    image: null,
+    home: 'geo.scale-drawings',
+    summary: 'The Cinder Ridge Ride Map: map trails for a fictional trail alliance. Read real trail lengths off a 1:24,000 planning sheet, set up proportions and place a connector trail parallel to one side of the loop, enlarge the sheet into a pocket ride map and prove it’s the same shape, then work out the paper and the resin a raised-relief model needs. Ends with a printable two-page Pocket Ride Map.',
+    objectives: [
+      'Read a map scale and find real distances, including a loop and a diagonal, in feet and miles',
+      'Set up and solve proportions, and use the triangle proportionality theorem and its converse',
+      'Decide whether figures are similar, find missing sides and angles, and describe the dilation that maps one onto the other',
+      'Find scale factors, and scale perimeters by k, areas by k² and volumes by k³'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2¾ hours (4 lessons)',
+    parts: ['4 lessons', 'Map table', 'Connector planner', 'Enlarger', 'Loop tester', 'Print and resin bench', 'Cinder Ridge Mapper (12)', 'Pocket Ride Map'],
+    skills: [...new Set(Object.values(quadQuestionSkills).flat())],
+    stages: {
+      'geo.scale-drawings': { route: 'scale', label: 'Lesson 1: Read the Sheet' },
+      'geo.proportional-reasoning': { route: 'proportion', label: 'Lesson 2: Set Up the Proportion' },
+      'geo.similar-figures': { route: 'similar', label: 'Lesson 3: Same Shape, Bigger Map' },
+      'geo.scale-factors': { route: 'factors', label: 'Lesson 4: Paper and Resin' }
+    },
+    tracking: { gameId: 'quad-sheet', questions: quadQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------
