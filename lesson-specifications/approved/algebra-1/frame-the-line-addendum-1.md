@@ -2,7 +2,10 @@
 slug: frame-the-line
 sport: mtb
 stage: spec
-status: draft
+status: approved
+approved_by: owner
+approved_on: 2026-12-05
+approval_note: "Approved in chat: “Yes, I approve.” (with the recommended options: badges already earned are kept, option (a); matching recorded as an accepted deviation)"
 previous: lesson-specifications/approved/algebra-1/linearEquations_Functions.md
 review: lesson-specifications/reports/frame-the-line-review.md (findings F3 and F5)
 ---
@@ -270,7 +273,7 @@ Unchanged. The board's notes cover the new questions: fictional classroom produc
    - recomputes every A10 value independently
    - checks every new question is well formed, accepts its answer, has no trap equal to its answer, and names only known codes
    - still passes all existing tests
-7. Badges already earned are handled as chosen in Owner decision 1, tested for a new student and a returning one.
+7. Option (a): a student who completed a stage before this change keeps its badge (and the final stays unlocked) without answering the new questions, tested for a new student and a returning one.
 8. `check-site.mjs` gains a structure check on all six stages: objectives first, then the knowledge check before the practice. It and every offline suite pass.
 9. The browser run-through covers each stage's prediction and knowledge check, the new practice, a badge, the final with `fb-explain`, keyboard use and 390 px.
 
@@ -279,9 +282,11 @@ Unchanged. The board's notes cover the new questions: fictional classroom produc
 - No changes to the existing activities, the production board or the final's 12 marked questions.
 - No new real-world claims and no new photos (the photo question, F4, is separate).
 
-## Owner decisions (needed at Gate B)
+## Owner decisions (2026-12-05)
 
 1. **Badges already earned.** Adding graded questions to every stage, and practice to Stage 4, makes a stage that's already complete look incomplete again. It would also re-lock the final for anyone who finished all six stages but hasn't certified. Certification itself is kept either way, because it's stored separately.
-   - **(a) Keep them (recommended, as chosen for Map the Line).** When the updated lab first loads, it records which stages were already complete under the old question lists (`LAB.migrate`, with a `LEGACY_STAGES` table) and counts them as complete (`mission.kept`). The new questions show as unanswered but not required.
+   - **(a) Keep them (chosen).** When the updated lab first loads, it records which stages were already complete under the old question lists (`LAB.migrate`, with a `LEGACY_STAGES` table) and counts them as complete (`mission.kept`). The new questions show as unanswered but not required.
    - **(b) Reopen them.** Returning students answer the new questions to earn the badge back.
-2. **Matching (F5).** Record drag-and-drop matching as an accepted deviation from §14, as proposed in A7.
+2. **Matching (F5): accepted as a deviation** from §14, as proposed in A7.
+
+**Approved (Gate B), 2026-12-05:** "Yes, I approve." The build is started with `/implement-mathlete-lesson frame-the-line-addendum-1`.

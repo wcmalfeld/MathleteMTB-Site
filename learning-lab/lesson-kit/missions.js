@@ -102,7 +102,7 @@ export function mountMissions(target, L, opts = {}) {
     const firstTry = recs.filter(x => x && x.correct && !x.revealed && x.attempts === 1 && !x.hints).length;
     const firstAttempt = recs.filter(x => x && x.correct && !x.revealed && x.attempts === 1).length;   // hints allowed, one attempt
     const counted = FINAL.firstTry ? firstAttempt : right;
-    return { round: r, key, done, total: FINAL.ids.length, right: counted, firstTry, complete: done === FINAL.ids.length, passed: done === FINAL.ids.length && counted >= FINAL.passMark };
+    return { round: r, key, done, total: FINAL.ids.length, right: counted, firstTry, firstAttempt, complete: done === FINAL.ids.length, passed: done === FINAL.ids.length && counted >= FINAL.passMark };
   }
   const unlocked = () => MISSIONS.every(m => missionState(m).complete);
 
@@ -296,7 +296,7 @@ export function mountMissions(target, L, opts = {}) {
     const score = el('div', { class: 'ms-score', 'aria-live': 'polite' }), done = el('div');
     const drawScore = () => {
       const x = finalState(), cert = P.getData('certified', null);
-      put(score, el('p', { class: 'ms-score-n' }, `${x.right} / ${x.total}`), el('p', { class: 'ls-small' }, `Round ${x.round} · ${x.done} of ${x.total} answered · ${x.firstTry} right first try with no hints · pass mark ${FINAL.passMark} of ${x.total} right ${FINAL.firstTry ? 'on the first try' : 'without the solution'}`));
+      put(score, el('p', { class: 'ms-score-n' }, `${x.right} / ${x.total}`), el('p', { class: 'ls-small' }, `Round ${x.round} · ${x.done} of ${x.total} answered · ${x.firstAttempt} right on the first try · pass mark ${FINAL.passMark} of ${x.total} right ${FINAL.firstTry ? 'on the first try' : 'without the solution'}`));
       put(done, x.passed || cert ? completion(cert) : x.complete ? el('div', { class: 'ms-retry' },
         el('p', null, FINAL.notYet ? FINAL.notYet(x) : `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with new numbers.`),
         button('Start a new round', () => { P.setData('finalRound', x.round + 1); rerender(); }, 'ls-btn--primary')) : null);
