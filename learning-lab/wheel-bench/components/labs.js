@@ -1,4 +1,4 @@
-// True Round: the drawings and the interactives (spec B3, B5). Every number
+// Wheel Bench: the drawings and the interactives (spec B3, B5). Every number
 // shown comes from the model (logic/model.js) and the kit's circle rules
 // (lesson-kit/circles.js), never from the picture: positions use floating
 // point to RENDER only, and no graded answer reads a drawn position. The art

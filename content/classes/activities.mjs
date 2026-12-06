@@ -572,9 +572,9 @@ const halfQuestionSkills = Object.fromEntries(Object.entries(halfKinds()).map(([
 // Quad Sheet (Geometry Unit 6): tracked ideas are the unit's skill ids themselves (learning-lab/quad-sheet/logic/questions.js).
 import { questionKinds as quadKinds, skillOf as quadSkill } from '../../learning-lab/quad-sheet/logic/questions.js';
 const quadQuestionSkills = Object.fromEntries(Object.entries(quadKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(quadSkill))]]));
-// True Round (Geometry Unit 7): tracked ideas are the unit's skill ids themselves (learning-lab/true-round/logic/questions.js).
-import { questionKinds as trueRoundKinds, skillOf as trueRoundSkill } from '../../learning-lab/true-round/logic/questions.js';
-const trueRoundQuestionSkills = Object.fromEntries(Object.entries(trueRoundKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(trueRoundSkill))]]));
+// Wheel Bench (Geometry Unit 7): tracked ideas are the unit's skill ids themselves (learning-lab/wheel-bench/logic/questions.js).
+import { questionKinds as wheelBenchKinds, skillOf as wheelBenchSkill } from '../../learning-lab/wheel-bench/logic/questions.js';
+const wheelBenchQuestionSkills = Object.fromEntries(Object.entries(wheelBenchKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(wheelBenchSkill))]]));
 // Cycle Count (Algebra 2 Unit 8): tracked ideas are the unit's skill ids themselves (learning-lab/cycle-count/logic/questions.js).
 import { questionKinds as cycleKinds, skillOf as cycleSkill } from '../../learning-lab/cycle-count/logic/questions.js';
 const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(cycleSkill))]]));
@@ -1287,15 +1287,15 @@ export const ACTIVITIES = [
     tracking: { gameId: 'quad-sheet', questions: quadQuestionSkills }
   },
   {
-    id: 'true-round',
-    title: 'True Round',
+    id: 'wheel-bench',
+    title: 'Wheel Bench',
     type: 'lab',
     status: 'live',
     access: 'public',
-    route: 'learning-lab/true-round/',
+    route: 'learning-lab/wheel-bench/',
     image: null,
     home: 'geo.circumference',
-    summary: 'The Wheel Bench: work the wheel bench at a fictional bike shop. Rebuild a 29er’s and a 27.5’s real size from the rim standard and check it with a rollout, read the arcs and angles between 32 spoke holes, size the tire’s sidewall band and a graphic for it, and meet the floor, the shop wall and a square step with tangents and chords. Ends with printable Know Your Wheel cards.',
+    summary: 'Measure Every Circle: work the wheel bench at a fictional bike shop. Rebuild a 29er’s and a 27.5’s real size from the rim standard and check it with a rollout, read the arcs and angles between 32 spoke holes, size the tire’s sidewall band and a graphic for it, and meet the floor, the shop wall and a square step with tangents and chords. Ends with printable Know Your Wheel cards.',
     objectives: [
       'Find circumferences from a diameter or radius, work back from a measured rollout, and find distances rolled',
       'Find arc lengths and arc measures in degrees, and use them in wheel problems',
@@ -1306,7 +1306,7 @@ export const ACTIVITIES = [
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
     parts: ['5 lessons', 'Rollout bench', 'Turning wheel', 'Rim template', 'Graphic planner', 'Ground, wall and ledge', 'Wheel Bench Technician (15)', 'Know Your Wheel'],
-    skills: [...new Set(Object.values(trueRoundQuestionSkills).flat())],
+    skills: [...new Set(Object.values(wheelBenchQuestionSkills).flat())],
     stages: {
       'geo.circumference': { route: 'circumference', label: 'Lesson 1: What “29” Means' },
       'geo.arc-length': { route: 'arcs', label: 'Lesson 2: Part of a Turn' },
@@ -1314,7 +1314,7 @@ export const ACTIVITIES = [
       'geo.area-of-circles': { route: 'area', label: 'Lesson 4: The Sidewall Band' },
       'geo.tangents-and-secants': { route: 'tangents', label: 'Lesson 5: Ground, Wall and Ledge' }
     },
-    tracking: { gameId: 'true-round', questions: trueRoundQuestionSkills }
+    tracking: { gameId: 'wheel-bench', questions: wheelBenchQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

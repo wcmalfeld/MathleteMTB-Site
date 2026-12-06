@@ -30,12 +30,12 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Disc brakes: rotor sizes, the caliper's post mount, the six-bolt pattern and rotor cutout designs | Halfturn (Geometry, transformations: a fictional studio's H6 rotor family) |
 | E-bike batteries: range per lap, capacity fade over charge cycles and lifetime energy | Cycle Count (Algebra 2, sequences and series: a fictional e-MTB tour company's battery log) |
 | Trail maps and map scale: a 1:24,000 topographic planning sheet, a pocket ride map and a raised-relief model | Quad Sheet (Geometry, similarity and scale: a fictional trail alliance's Cinder Ridge map) |
-| Wheels and tires: wheel size from the rim standard, rollout, spoke-hole spacing, the sidewall band, and a wheel meeting the floor, a wall and a square step | True Round (Geometry, circles: a fictional bike shop's wheel bench) |
+| Wheels and tires: wheel size from the rim standard, rollout, spoke-hole spacing, the sidewall band, and a wheel meeting the floor, a wall and a square step | Wheel Bench (Geometry, circles: a fictional bike shop's wheel bench) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
 - bike fit (frame geometry is now used: Drawing Board)
-- wheels, rotation and tire contact (wheel size, rollout and spoke holes are now used: True Round; tire contact patches and rotation speed are not)
+- wheels, rotation and tire contact (wheel size, rollout and spoke holes are now used: Wheel Bench; tire contact patches and rotation speed are not)
 - trail drainage and water bars
 - navigation and bearings (trail signs and a loop map are now used: Wayfinder; map scale and topographic sheets: Quad Sheet; bearings are not)
 - lighting for night riding

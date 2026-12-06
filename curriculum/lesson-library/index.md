@@ -43,7 +43,7 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Wayfinder | mtb | lab | Properties of Quadrilaterals, Parallelograms, Rectangles and Rhombuses, Regular Polygons, Interior and Exterior Angles | `learning-lab/wayfinder/` | [spec](../../lesson-specifications/approved/geometry/geometry-u4-quadrilaterals-and-polygons.md) | [docs/WAYFINDER.md](../../docs/WAYFINDER.md) |
 | Halfturn | mtb | lab | Translations, Reflections, Rotations, Dilations, Symmetry | `learning-lab/halfturn/` | [spec](../../lesson-specifications/approved/geometry/geometry-u5-transformations.md) | [docs/HALFTURN.md](../../docs/HALFTURN.md) |
 | Quad Sheet | mtb | lab | Scale Factors, Proportional Reasoning, Similar Figures, Scale Drawings | `learning-lab/quad-sheet/` | [spec](../../lesson-specifications/approved/geometry/geometry-u6-similarity-and-scale.md) | [docs/QUAD-SHEET.md](../../docs/QUAD-SHEET.md) |
-| True Round | mtb | lab | Circumference, Area of Circles, Arc Length, Central and Inscribed Angles, Tangents and Secants | `learning-lab/true-round/` | [spec](../../lesson-specifications/approved/geometry/geometry-u7-circles.md) | [docs/TRUE-ROUND.md](../../docs/TRUE-ROUND.md) |
+| Wheel Bench | mtb | lab | Circumference, Area of Circles, Arc Length, Central and Inscribed Angles, Tangents and Secants | `learning-lab/wheel-bench/` | [spec](../../lesson-specifications/approved/geometry/geometry-u7-circles.md) | [docs/WHEEL-BENCH.md](../../docs/WHEEL-BENCH.md) |
 
 ## Trail Physics
 

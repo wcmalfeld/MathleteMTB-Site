@@ -1,4 +1,4 @@
-// True Round: The Wheel Bench (Mathlete MTB, Geometry, Unit 7: Circles).
+// Wheel Bench: Measure Every Circle (Mathlete MTB, Geometry, Unit 7: Circles).
 // The student is the bench technician at Kettle Gap Cycles, a fictional bike
 // shop whose head mechanic, Ari Lindqvist (they/them), hands over the jobs: a
 // customer asks how big a "29-inch" wheel really is. Rebuild each wheel from
@@ -7,9 +7,9 @@
 // tire's sidewall band for a graphic, then meet the floor, the shop wall and a
 // square step with tangents and chords, and print Know Your Wheel.
 //
-//   import { mount } from './true-round.js';
+//   import { mount } from './wheel-bench.js';
 //   mount(element, { studentId, storage, routing, backLink, courseLink, breadcrumb, onAttempt, onProgress, onComplete })
-// Events also fire on the element: true-round:attempt, :progress, :complete.
+// Events also fire on the element: wheel-bench:attempt, :progress, :complete.
 //
 // It runs on the lesson kit's mission shell (each lesson is a mission with
 // its own route, so the five Geometry topic pages open their own lesson) and
@@ -31,7 +31,7 @@ import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dr
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
 
 export const VERSION = '1.0.0';
-export const ID = 'true-round';
+export const ID = 'wheel-bench';
 
 let MISSION_LIST = [];
 const act = (ctx, id, kicker, title, ...kids) => { const c = ctx.card(kicker, title, ...kids); c.id = id; return c; };
@@ -187,11 +187,11 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Circumference', ['f-cf-c', 'f-cf-r', 'f-c
   ['Lesson 3', 'Central and Inscribed Angles', ['f-ca-central', 'f-ca-ins', 'f-ca-quad']], ['Lesson 4', 'Area of Circles', ['f-ar-circle', 'f-ar-sector', 'f-ar-annulus']], ['Lesson 5', 'Tangents and Secants', ['f-ts-tangent', 'f-ts-angle', 'f-ts-chord']]];
 
 export const LAB = {
-  id: ID, title: 'True Round', eventPrefix: 'true-round', rootClass: 'tr mtl dlp', noun: 'lab',
+  id: ID, title: 'Wheel Bench', eventPrefix: 'wheel-bench', rootClass: 'tr mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 7 · Circles',
-    lines: ['True Round:'], accent: 'The Wheel Bench',
+    lines: ['Wheel Bench:'], accent: 'Measure Every Circle',
     lede: 'Read the sidewall. Roll the wheel. Count the holes. Meet the ledge.',
     body: `You’re the bench technician at ${SHOP.name}, a fictional bike shop. A customer asks how big a “29-inch” wheel really is, and ${SHOP.mechanic}, the head mechanic, hands you the jobs: five lessons take you from the rim’s real size to the angle between spoke holes, the tire’s sidewall and a square step, and you finish with a ${SHOP.card} card for each wheel.`,
     enter: 'Open the wheel bench →', back: 'Back to the bench →',
@@ -229,4 +229,4 @@ export const LAB = {
 MISSION_LIST = LAB.missions;
 
 export function mount(target, opts = {}) { return mountMissions(target, LAB, opts); }
-if (typeof window !== 'undefined') window.TrueRound = { mount, VERSION };
+if (typeof window !== 'undefined') window.WheelBench = { mount, VERSION };

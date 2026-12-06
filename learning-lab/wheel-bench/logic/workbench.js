@@ -1,4 +1,4 @@
-// True Round: Math Workbench content, one card per key idea (simple: the
+// Wheel Bench: Math Workbench content, one card per key idea (simple: the
 // idea, plain words, the formula, the symbols, an example, the shop context;
 // advanced: the full statement, steps, properties and common errors),
 // following the spec's A6 explanations. Worked numbers come from the model.

@@ -1,6 +1,6 @@
-# True Round: The Wheel Bench
+# Wheel Bench: Measure Every Circle
 
-**Mathlete MTB · Geometry · Unit 7: Circles** · `learning-lab/true-round/` · built 2026-12-06.
+**Mathlete MTB · Geometry · Unit 7: Circles** · `learning-lab/wheel-bench/` · built 2026-12-06.
 
 - **Spec:** `lesson-specifications/approved/geometry/geometry-u7-circles.md`
 - **Research brief:** `curriculum/mtb-research/geometry-u7-circles.md`
@@ -14,7 +14,7 @@ Each wheel has 32 spoke holes on its rim circle.
 
 ## The spec check
 
-Every A10 value was recomputed before coding with the spec's own script (`true-round-keys.mjs`, using `frac.js`, `polygons.js` and `triangles.js`): 459 checks, 0 failed. It ran again after the build, with the same result. `scripts/test-true-round.mjs` recomputes the values independently with the new `circles.js`. It doesn't import the spec's script. The spec's numbers are correct, and no correction was needed.
+Every A10 value was recomputed before coding with the spec's own script (`wheel-bench-keys.mjs`, using `frac.js`, `polygons.js` and `triangles.js`): 459 checks, 0 failed. It ran again after the build, with the same result. `scripts/test-wheel-bench.mjs` recomputes the values independently with the new `circles.js`. It doesn't import the spec's script. The spec's numbers are correct, and no correction was needed.
 
 ## The experience
 
@@ -26,7 +26,7 @@ Each lesson is a mission with its own route, opened from its Geometry topic page
 | Arc Length | `#arcs` | 2: Part of a Turn | Arc Reader | Turning wheel: an angle dial in 11.25° steps (one gap; arrow keys, Page Up/Down, Home/End, − and +), a wheel switch; minor and major arcs, arc length on the tire and on the rim circle |
 | Central and Inscribed Angles | `#angles` | 3: Angles in the Rim | Template Reader | Rim template: modes for an angle at a hole, a triangle, a quadrilateral and a central angle; hole pickers (native selects, 0–31); "slide the vertex"; the octagon; presets 16 to 0 and 8, triangle 0-8-20, quad 0-6-14-24 |
 | Area of Circles | `#area` | 4: The Sidewall Band | Band Width | Graphic planner: a wheel switch, a sector dial in 15° steps; disc, rim, band and sector areas in π form and to 0.1 cm²; a "sector strips" view (the disc cut into 16 sectors, laid into a near-rectangle πr by r) |
-| Tangents and Secants | `#tangents` | 5: Ground, Wall and Ledge | True Round | Ground, wall and ledge: scene tabs; on the ground, the radius ⊥ floor and point P 370 mm from the 27.5's hub (tangent 120 mm); against the wall, the 350 mm square; on the ledge, a height stepper 20–200 mm and x² = h(2r − h) for both wheels |
+| Tangents and Secants | `#tangents` | 5: Ground, Wall and Ledge | Ledge Line | Ground, wall and ledge: scene tabs; on the ground, the radius ⊥ floor and point P 370 mm from the 27.5's hub (tangent 120 mm); against the wall, the 350 mm square; on the ledge, a height stepper 20–200 mm and x² = h(2r − h) for both wheels |
 
 **Each lesson runs in this order:**
 1. the hook (spec A6)
@@ -67,7 +67,7 @@ The five strings are in `logic/model.js`, word for word: `FICTION_NOTE`, `TIRES_
 - string 2 beside the rollout bench and its chart card (Lesson 1)
 - strings 3 and 4 beside the ground, wall and ledge scene (Lesson 5)
 
-check-site and `scripts/test-true-round.mjs` enforce both the wording and the placement.
+check-site and `scripts/test-wheel-bench.mjs` enforce both the wording and the placement.
 
 ## Kit changes (need the owner's sign-off)
 
@@ -86,9 +86,9 @@ check-site and `scripts/test-true-round.mjs` enforce both the wording and the pl
 - **`triangles.js` `speakNotation`:**
   - π is read "pi", with a space when a letter follows: 2πr → "2 pi r".
   - ⊥ is read "is perpendicular to".
-- **Not done in the kit:** reading ° as "degrees". That rule broke Panel Point's suite, which expects "45°" to stay as it is, and B7 says existing suites must pass unchanged. True Round reads ° as "degrees" through its own reader (`say` in `logic/questions.js`), so other labs' speech is unchanged.
+- **Not done in the kit:** reading ° as "degrees". That rule broke Panel Point's suite, which expects "45°" to stay as it is, and B7 says existing suites must pass unchanged. Wheel Bench reads ° as "degrees" through its own reader (`say` in `logic/questions.js`), so other labs' speech is unchanged.
 
-Every offline suite still passes. The kit doesn't mention the lab: check-site's kit-coupling list now includes `true-round|true round|kettle gap`.
+Every offline suite still passes. The kit doesn't mention the lab: check-site's kit-coupling list now includes `wheel-bench|wheel bench|kettle gap`.
 
 ## Decisions within the spec
 
@@ -100,9 +100,13 @@ Every offline suite still passes. The kit doesn't mention the lab: check-site's 
 - **Scene controls** (Lesson 5) are built only when the scene changes, so a pressed button stays in the page and keeps keyboard focus. This was found and fixed in the browser run.
 - **The page's background turns white in print** (an inline print rule in `index.html`), so printing with background graphics on doesn't print a dark band under the card.
 
+## The name (2026-12-06)
+
+Built and reviewed as **True Round** (`learning-lab/true-round/`). The owner asked for a new name at sign-off, so it's now **Wheel Bench: Measure Every Circle**, id `wheel-bench`, at `learning-lab/wheel-bench/`. Before the SQL was first run, so there are no old rows. Lesson 5's badge, also called True Round, is now **Ledge Line**. The old address redirects here. The CSS root class `.tr` and the `tr-` prefix are internal and stayed.
+
 ## After the review (2026-12-06)
 
-- **Addendum 1** (`lesson-specifications/approved/geometry/geometry-u7-circles-addendum-1.md`): the final's round A rolling item is 900 turns → 1,890 m, so its answer can't be copied from the prompt. `test-true-round.mjs` checks this for every round (198 checks).
+- **Addendum 1** (`lesson-specifications/approved/geometry/geometry-u7-circles-addendum-1.md`): the final's round A rolling item is 900 turns → 1,890 m, so its answer can't be copied from the prompt. `test-wheel-bench.mjs` checks this for every round (198 checks).
 - **Review nits fixed:** the opening says about 3 hours with the final and the cards; the BikeRadar quote ends "easier …"; the lab's `PT` shows π coefficients with a thousands comma (1,361.61π), while typed answers still use the kit's plain `piText`.
 
 ## Setup SQL
@@ -110,22 +114,22 @@ Every offline suite still passes. The kit doesn't mention the lab: check-site's 
 Re-run in the Supabase SQL Editor:
 - `supabase/curriculum.sql` (the 100 question kinds and the 15 skills)
 - `supabase/catalog.sql`
-- `supabase/rewards.sql` (the `true-round` activity row and `true-round.final`)
+- `supabase/rewards.sql` (the `wheel-bench` activity row and `wheel-bench.final`)
 
 ## Files
 
-**The lab, `learning-lab/true-round/`:**
-- `index.html`, `main.js`, `true-round.js`
+**The lab, `learning-lab/wheel-bench/`:**
+- `index.html`, `main.js`, `wheel-bench.js`
 - `logic/model.js`, `logic/questions.js`, `logic/workbench.js`
 - `components/labs.js`, `components/card.js`
-- `styles/true-round.css`
+- `styles/wheel-bench.css`
 
 **The kit:**
 - `learning-lab/lesson-kit/circles.js` (new)
 - `validate.js` and `triangles.js` (modified)
 
 **Tests:**
-- `scripts/test-true-round.mjs`, 194 checks
+- `scripts/test-wheel-bench.mjs`, 194 checks
 - `scripts/test-circles.mjs`, 37 checks
 
 **Wiring:**

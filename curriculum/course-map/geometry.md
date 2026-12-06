@@ -15,7 +15,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
 | 5 | Transformations | 5 | Halfturn | — |
 | 6 | Similarity and Scale | 4 | Quad Sheet | — |
-| 7 | Circles | 5 | True Round | — |
+| 7 | Circles | 5 | Wheel Bench | — |
 | 8 | Area and Volume | 5 | — | — |
 | 9 | Coordinate Geometry | 5 | Map the Line | — |
 
@@ -531,7 +531,7 @@ C = πd: the distance around a circle.
 - `rolling-distance`: Solve rolling-distance problems
 
 **Covered by (MTB):**
-- True Round (`learning-lab/true-round/`) (home topic) → Lesson 1: What “29” Means (`#circumference`)
+- Wheel Bench (`learning-lab/wheel-bench/`) (home topic) → Lesson 1: What “29” Means (`#circumference`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Area of Circles
@@ -548,7 +548,7 @@ A = πr² and areas of sectors.
 - `composite-circles`: Find areas of shapes made with circles
 
 **Covered by (MTB):**
-- True Round (`learning-lab/true-round/`) → Lesson 4: The Sidewall Band (`#area`)
+- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 4: The Sidewall Band (`#area`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Arc Length
@@ -567,7 +567,7 @@ Find the length of part of a circle from its central angle.
 - `arc-applications`: Solve arc-length problems
 
 **Covered by (MTB):**
-- True Round (`learning-lab/true-round/`) → Lesson 2: Part of a Turn (`#arcs`)
+- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 2: Part of a Turn (`#arcs`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Central and Inscribed Angles
@@ -584,7 +584,7 @@ Relationships between central angles, inscribed angles and their arcs.
 - `inscribed-polygons`: Use inscribed quadrilaterals and triangles
 
 **Covered by (MTB):**
-- True Round (`learning-lab/true-round/`) → Lesson 3: Angles in the Rim (`#angles`)
+- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 3: Angles in the Rim (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Tangents and Secants
@@ -603,7 +603,7 @@ Properties of tangent lines and angles and segments formed by secants.
 - `secant-angles-segments`: Use angle and segment relationships for secants
 
 **Covered by (MTB):**
-- True Round (`learning-lab/true-round/`) → Lesson 5: Ground, Wall and Ledge (`#tangents`)
+- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 5: Ground, Wall and Ledge (`#tangents`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Area and Volume

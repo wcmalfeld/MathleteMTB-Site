@@ -1,4 +1,4 @@
-// True Round: the one model every lesson, interactive and question uses (spec
+// Wheel Bench: the one model every lesson, interactive and question uses (spec
 // A5). Kettle Gap Cycles, Ari Lindqvist, the two wheels, their 32 holes, the
 // customer's rollout, the loop, the shop wall, the work-stand point P, the
 // ledge and the sidewall graphic are fictional; the rim sizes (622 and 584 mm)

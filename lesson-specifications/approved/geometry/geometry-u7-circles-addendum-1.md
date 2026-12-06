@@ -12,7 +12,9 @@ review: lesson-specifications/reports/geometry-u7-circles-review.md (finding 1)
 
 # Spec addendum 1: True Round, final round A rolling distance
 
-**Geometry · Unit 7: Circles** · lab `learning-lab/true-round/` (id `true-round`)
+> **Renamed 2026-12-06 (owner, at Gate C):** this lab was specified, built and reviewed as **True Round**. It's now **Wheel Bench: Measure Every Circle**, id `wheel-bench`, at `learning-lab/wheel-bench/` (tests `scripts/test-wheel-bench.mjs`, write-up `docs/WHEEL-BENCH.md`). Lesson 5's badge is now **Ledge Line**. The text below keeps the original name; file paths are updated.
+
+**Geometry · Unit 7: Circles** · lab `learning-lab/wheel-bench/` (id `wheel-bench`, was `true-round`)
 
 > **What this is.** The 2026-12-06 review of True Round found one weak final item (finding 1). In round A of `f-cf-roll`, a 2,100 mm wheel rolls 1,000 turns, and the answer, 2,100 m, is the same number as the circumference in the prompt. A student who copies the prompt's number is marked right first try without converting units.
 >
@@ -50,7 +52,7 @@ The A10 "Final rounds" table row for `f-cf-roll` round A, and the key script's r
 # PART B: IMPLEMENTATION
 
 - `logic/model.js` `ROUNDS` A: `roll: [2100, 900]`. The prompt, hints, traps and solution all derive from it.
-- `scripts/test-true-round.mjs`: the round A numbers and the A10 value (1,890), plus a new check that in every round no circumference item's answer appears as a number in its own prompt.
+- `scripts/test-wheel-bench.mjs`: the round A numbers and the A10 value (1,890), plus a new check that in every round no circumference item's answer appears as a number in its own prompt.
 
 ## Owner decisions (2026-12-06)
 

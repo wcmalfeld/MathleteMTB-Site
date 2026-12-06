@@ -8,7 +8,9 @@ reviewed_on: 2026-12-06
 
 # Review: True Round: The Wheel Bench
 
-**Spec:** `lesson-specifications/approved/geometry/geometry-u7-circles.md` · **Lab:** `learning-lab/true-round/` · **Rubric:** `curriculum/review-rubric.md`
+> **Renamed 2026-12-06 (owner, at Gate C):** this lab was specified, built and reviewed as **True Round**. It's now **Wheel Bench: Measure Every Circle**, id `wheel-bench`, at `learning-lab/wheel-bench/` (tests `scripts/test-wheel-bench.mjs`, write-up `docs/WHEEL-BENCH.md`). Lesson 5's badge is now **Ledge Line**. The text below keeps the original name; file paths are updated.
+
+**Spec:** `lesson-specifications/approved/geometry/geometry-u7-circles.md` · **Lab:** `learning-lab/wheel-bench/` · **Rubric:** `curriculum/review-rubric.md`
 
 ## Summary
 
@@ -30,7 +32,7 @@ reviewed_on: 2026-12-06
 | # | Severity | Category | Where | What's wrong | Concrete failing case | Suggested fix |
 |---|---|---|---|---|---|---|
 | 1 | important (spec) | 2 | `f-cf-roll`, round A (spec A10; `logic/model.js` ROUNDS A `roll: [2100, 1000]`) | 1,000 turns of a 2,100 mm wheel is 2,100 m, so the answer is the same number as the circumference given in the prompt. Hint 2 ("2,100 × 1,000 mm") makes it more obvious. | On the calculator-free final, a student who copies "2,100" from the prompt is marked right first try without converting units. Rounds B–D (800, 1,200, 600 turns) don't have this problem. | A spec addendum: change round A to, say, 900 turns → 1,890 m (traps 945 and 1,890,000). Recheck that no lesson answer repeats. |
-| 2 | nit | 8 | the opening (`true-round.js` opening text) | It says "Five lessons (about 2½ hours in all)". The activity card says "3 hours (5 lessons)", and spec A1 says about 3 hours with the final and the cards. | A teacher planning from the opening sees half an hour less than the course page. | Say "about 3 hours with the final and the cards", or note that the 2½ hours is the five lessons only. |
+| 2 | nit | 8 | the opening (`wheel-bench.js` opening text) | It says "Five lessons (about 2½ hours in all)". The activity card says "3 hours (5 lessons)", and spec A1 says about 3 hours with the final and the cards. | A teacher planning from the opening sees half an hour less than the course page. | Say "about 3 hours with the final and the cards", or note that the 2½ hours is the five lessons only. |
 | 3 | nit | 4 | `logic/model.js` `CURVE_FACT` | BikeRadar's sentence is quoted as ending at "…roll over obstacles easier.", but on the page it continues "…and allow frames to have lower centres of gravity." | The quote reads as a complete sentence that has been cut short. | End it with "easier …" or quote the full sentence. |
 | 4 | nit | 8 | the area tiles and solutions (`piText` coefficients) | π coefficients of 1,000 or more have no thousands comma, though B5 asks for commas in decimals. | "1361.61π ≈ 4,277.6 cm²" in the graphic planner and the `ar-wheel` solution, where the spec writes "1,361.61π". | Format the coefficient with a comma in the lab's display (keep `piText` plain for typed answers). |
 | 5 | nit | 8 | every lesson | The hook appears twice: in the mission header and again in the first card. | Lesson 1 shows the customer's question twice, back to back. | This is the shared mission-shell pattern (Quad Sheet does the same). Optional: drop the hook in the first card. |
@@ -84,7 +86,7 @@ $ node trr/text.mjs "$PWD"      # hints, prompts, solutions vs A7
 hint diffs 9 prompt diffs 1 solution diffs 5   (arcs written in words per B5; "(F2)" → "(Park Tool)"; π forms added)
 
 $ node true-round-keys.mjs "$PWD"                 → Checks: 459 passed, 0 failed.
-$ node scripts/test-true-round.mjs                → 194/194 checks passed.
+$ node scripts/test-wheel-bench.mjs                → 194/194 checks passed.
 $ node scripts/test-circles.mjs                   → 37 passed, 0 failed.
 $ node scripts/check-site.mjs                     → 597/597 checks passed.
 offline suites (34, the live-Supabase seven skipped) → offline suites failing: 0

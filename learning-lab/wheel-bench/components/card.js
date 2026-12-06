@@ -1,11 +1,11 @@
-// True Round: the opening art and the Know Your Wheel page (spec A9). One
+// Wheel Bench: the opening art and the Know Your Wheel page (spec A9). One
 // printable Letter page: a card for each wheel, side by side, each with the
 // wheel drawn to the same scale (the tire, the rim circle, the 32 holes and
 // the shaded graphic sector), filled only from the student's saved answers
 // (nothing on it is recalculated; given values are labelled as given), then
 // the student's ts-write answer, the Sources card (F1–F4) and all five
 // disclaimers. Printed in black on one page (the print rules in
-// styles/true-round.css).
+// styles/wheel-bench.css).
 
 import { el, button } from '../../lesson-kit/dom.js';
 import { SHOP, DISCLAIMERS, REFS, W29, W27, LEDGE, GRAPHIC_DEG } from '../logic/model.js';

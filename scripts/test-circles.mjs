@@ -65,7 +65,7 @@ ok('speakNotation: ° stays a symbol (screen readers say “degrees”; the exis
 
 // ---- kit independence ----
 const src = readFileSync(new URL('../learning-lab/lesson-kit/circles.js', import.meta.url), 'utf8');
-ok('circles.js is pure and names no lab (no DOM, no eval, no trigonometry, no radians)', !/document|window|innerHTML|eval\(|new Function|Math\.(sin|cos|tan|asin|acos|atan)/.test(src) && !/true round|true-round|kettle gap|ari lindqvist/i.test(src));
+ok('circles.js is pure and names no lab (no DOM, no eval, no trigonometry, no radians)', !/document|window|innerHTML|eval\(|new Function|Math\.(sin|cos|tan|asin|acos|atan)/.test(src) && !/wheel bench|wheel-bench|kettle gap|ari lindqvist/i.test(src));
 ok('circles.js reuses the kit: frac.js, triangles.js sqrtExact, polygons.js regularExterior', /from '\.\/frac\.js'/.test(src) && /sqrtExact } from '\.\/triangles\.js'/.test(src) && /regularExterior } from '\.\/polygons\.js'/.test(src));
 
 console.log(`\n${pass} passed, ${fail} failed.`);

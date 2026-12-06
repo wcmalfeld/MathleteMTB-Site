@@ -11,6 +11,8 @@ previous: curriculum/mtb-research/geometry-u7-circles.md
 
 # Lesson specification: True Round: The Wheel Bench
 
+> **Renamed 2026-12-06 (owner, at Gate C):** this lab was specified, built and reviewed as **True Round**. It's now **Wheel Bench: Measure Every Circle**, id `wheel-bench`, at `learning-lab/wheel-bench/` (tests `scripts/test-wheel-bench.mjs`, write-up `docs/WHEEL-BENCH.md`). Lesson 5's badge is now **Ledge Line**. The text below keeps the original name; file paths are updated.
+
 **Mathlete MTB · Geometry · Unit 7: Circles**
 
 > Built from the approved research brief (`previous` above). Gate A was approved 2026-12-06 with "I approve the wheel bench concept, go with your recommendations". That covers:
@@ -961,7 +963,7 @@ From the approved brief (`curriculum/mtb-research/geometry-u7-circles.md`):
 
 ## B1. Placement
 
-- **Lab id and route:** `true-round`, at `learning-lab/true-round/`.
+- **Lab id and route:** `true-round`, at `learning-lab/wheel-bench/`.
 - **Activity:** in `content/classes/activities.mjs`, with:
   - `sport: 'mtb'` (or omitted: MTB is the default)
   - `type: 'lab'`
@@ -1089,7 +1091,7 @@ All five appear on the opening screen and on the Know Your Wheel page. Also:
 
 ## B7. Acceptance criteria
 
-1. **The tests, `scripts/test-true-round.mjs`,** recompute every A10 value independently with the kit (including `circles.js`). They also check every question of every practice sheet and every final round:
+1. **The tests, `scripts/test-wheel-bench.mjs`,** recompute every A10 value independently with the kit (including `circles.js`). They also check every question of every practice sheet and every final round:
    - each question is well-formed and accepts its own answer, its π form and its comma form where A7 allows them
    - no trap equals its answer
    - every multiple-choice item has exactly one right option

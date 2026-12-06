@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tests for True Round (learning-lab/true-round/, Mathlete MTB, Geometry
+// Tests for Wheel Bench (learning-lab/wheel-bench/, Mathlete MTB, Geometry
 // Unit 7: Circles): every A10 value of the spec
 // (lesson-specifications/approved/geometry/geometry-u7-circles.md),
 // recomputed here with the kit's exact fractions, polygons, roots and circle
@@ -7,16 +7,16 @@
 // doesn't import the spec's script); the lab's speech (π, ⊥, degrees); every
 // question in every lesson, practice sheet (every sheet of every space) and
 // final round; the disclaimers; and the curriculum mapping.
-//   node scripts/test-true-round.mjs   (add -v to list every check)
+//   node scripts/test-wheel-bench.mjs   (add -v to list every check)
 
-const base = new URL('../learning-lab/true-round/', import.meta.url);
+const base = new URL('../learning-lab/wheel-bench/', import.meta.url);
 const kit = f => import(new URL('../learning-lab/lesson-kit/' + f, import.meta.url));
 const { Frac } = await kit('frac.js');
 const PG = await kit('polygons.js'), TR = await kit('triangles.js'), CI = await kit('circles.js'), V = await kit('validate.js');
 const M = await import(new URL('logic/model.js', base));
 const Q = await import(new URL('logic/questions.js', base));
 const { WORKBENCH } = await import(new URL('logic/workbench.js', base));
-const { LAB } = await import(new URL('true-round.js', base));
+const { LAB } = await import(new URL('wheel-bench.js', base));
 const { ACTIVITIES } = await import('../content/classes/activities.mjs');
 const { readFileSync } = await import('node:fs');
 
@@ -39,7 +39,7 @@ ok('Speech: π is “pi” (2πr → “2 pi r”, 738π → “738 pi”), ⊥ 
 ok('The kit’s own speakNotation still leaves ° alone (Panel Point’s reading is unchanged)', TR.speakNotation('45°') === '45°');
 ok('Every question speaks through the lab’s reader', Object.values(QQ).every(x => x.speak === say));
 const kitText = ['circles.js', 'triangles.js', 'validate.js', 'polygons.js', 'ask.js', 'missions.js', 'frac.js'].map(f => readFileSync(new URL('../learning-lab/lesson-kit/' + f, import.meta.url), 'utf8')).join('\n');
-ok('The kit doesn’t mention this lab', !/true-round|true round|kettle gap|ari lindqvist/i.test(kitText));
+ok('The kit doesn’t mention this lab', !/wheel-bench|wheel bench|kettle gap|ari lindqvist/i.test(kitText));
 
 // ---- 2. The central model (A5, A10), recomputed here ----
 const RIM29 = 622, RIM27 = 584, TIRE = r(2.3 * 25.4);
@@ -164,7 +164,7 @@ ok('100 question kinds: 75 lesson (incl. ts-write), 15 final, 10 practice; all l
   && Object.keys(kinds).filter(k => k.startsWith('f-')).length === 15 && Object.keys(kinds).filter(k => k.startsWith('p-')).length === 10);
 const allIdeas = new Set(Object.values(kinds).flat());
 ok('Every one of the 15 skills is practised', Object.values(Q.TOPICS).flat().length === 15 && Object.values(Q.TOPICS).flat().every(i => allIdeas.has(i)), [...Object.values(Q.TOPICS).flat()].filter(i => !allIdeas.has(i)));
-ok('Five missions in story order with their badges; graded ids exclude ts-write', LAB.missions.map(m => m.id).join() === 'circumference,arcs,angles,area,tangents' && LAB.missions.map(m => m.badge).join() === 'Rollout,Arc Reader,Template Reader,Band Width,True Round'
+ok('Five missions in story order with their badges; graded ids exclude ts-write', LAB.missions.map(m => m.id).join() === 'circumference,arcs,angles,area,tangents' && LAB.missions.map(m => m.badge).join() === 'Rollout,Arc Reader,Template Reader,Band Width,Ledge Line'
   && LAB.missions.every(m => m.graded.every(id => QQ[id])) && LAB.missions.reduce((s, m) => s + m.graded.length, 0) === 74);
 ok('The workbench has 15 cards, each with a context label', Object.keys(WORKBENCH).length === 15);
 ok('LAB: root class .tr, final “Wheel Bench Technician”, extension Know Your Wheel', /\btr\b/.test(LAB.rootClass) && LAB.final.title === 'Wheel Bench Technician' && /Know Your Wheel/.test(JSON.stringify(LAB.extension, (k, v) => (typeof v === 'function' ? 'fn' : v))));
@@ -176,18 +176,18 @@ const B6 = ['The bike shop, its wheels, the loop and the ledge are fictional. Th
   'The ledge is a geometry case, a perfect square step, not a trail feature.',
   'Real organizations and products are named as context only; none is affiliated with Mathlete.'];
 ok('The five B6 disclaimers, word for word, in order, in DISCLAIMERS', M.DISCLAIMERS.length === 5 && B6.every((t, i) => M.DISCLAIMERS[i] === t));
-const labSrc = read('true-round.js'), cardSrc = read('components/card.js');
+const labSrc = read('wheel-bench.js'), cardSrc = read('components/card.js');
 ok('All five on the opening and on Know Your Wheel; string 2 beside the rollout bench; strings 3 and 4 beside the ledge scene', /const opening = [^\n]*\[FICTION_NOTE, TIRES_NOTE, RIDING_NOTE, LEDGE_NOTE, AFFILIATION_NOTE\]/.test(labSrc) && /DISCLAIMERS\.map/.test(cardSrc)
   && /rolloutBench\(ctx\)\), notes\(TIRES_NOTE\)/.test(labSrc) && /scenes\(ctx\)\), notes\(RIDING_NOTE, LEDGE_NOTE\)/.test(labSrc));
 ok('No riding, setup or obstacle advice words in the questions (should, recommend, best tire, safe to ride)', !/\b(you should run|we recommend|best tire|safe to ride|can clear)\b/i.test(JSON.stringify(QQ)));
 ok('Sources card: the six F1–F6 links, Michelin, Park Tool, Garmin and BikeRadar named as sources only', M.REFS.length === 6 && M.REFS.every(([t, u]) => t && /^https:\/\//.test(u)));
 
 // ---- 8. Curriculum mapping ----
-const act = ACTIVITIES.find(a => a.id === 'true-round');
-ok('Activity: lab, live, home geo.circumference, route learning-lab/true-round/, MTB', act && act.type === 'lab' && act.status === 'live' && act.home === 'geo.circumference' && act.route === 'learning-lab/true-round/' && (act.sport || 'mtb') === 'mtb');
+const act = ACTIVITIES.find(a => a.id === 'wheel-bench');
+ok('Activity: lab, live, home geo.circumference, route learning-lab/wheel-bench/, MTB', act && act.type === 'lab' && act.status === 'live' && act.home === 'geo.circumference' && act.route === 'learning-lab/wheel-bench/' && (act.sport || 'mtb') === 'mtb');
 ok('Stages: the five topics open their missions (#circumference, #arcs, #angles, #area, #tangents)', act && JSON.stringify(Object.fromEntries(Object.entries(act.stages).map(([k, v]) => [k, v.route]))) === JSON.stringify({ 'geo.circumference': 'circumference', 'geo.arc-length': 'arcs', 'geo.central-and-inscribed-angles': 'angles', 'geo.area-of-circles': 'area', 'geo.tangents-and-secants': 'tangents' }));
 const curText = readFileSync(new URL('../content/classes/curriculum.mjs', import.meta.url), 'utf8');
-ok('Tracking: gameId true-round, all 100 kinds mapped, the 15 skills each under its own topic and listed in the curriculum', act && act.tracking.gameId === 'true-round' && Object.keys(act.tracking.questions).length === 100 && act.skills.length === 15
+ok('Tracking: gameId wheel-bench, all 100 kinds mapped, the 15 skills each under its own topic and listed in the curriculum', act && act.tracking.gameId === 'wheel-bench' && Object.keys(act.tracking.questions).length === 100 && act.skills.length === 15
   && act.skills.every(s => { const [course, topic, idea] = s.split('.'); return course === 'geo' && Q.TOPICS['geo.' + topic]?.includes(idea) && curText.includes(`'${idea}:`); }), act && act.skills);
 ok('ts-write maps to secant-angles-segments (written answer, not graded)', JSON.stringify(kinds['ts-write']) === '["secant-angles-segments"]');
 

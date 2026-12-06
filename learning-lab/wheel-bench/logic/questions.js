@@ -1,4 +1,4 @@
-// True Round: every graded question (spec A7), computed from the model
+// Wheel Bench: every graded question (spec A7), computed from the model
 // (logic/model.js), never typed in. Three hints each, a worked solution, and
 // wrong answers tagged with the spec's misconception codes (A8) with feedback
 // that names the mistake. Circle answers are accepted in terms of π ("738π")
@@ -7,7 +7,7 @@
 // outside the item's rounding: that trap has a tight tolerance of its own so
 // it only fires on the 3.14 value. Practice sheets and the final's rounds are
 // built from the same functions with new numbers. Levels: Beginner,
-// Intermediate, Advanced. The tests (scripts/test-true-round.mjs) recompute
+// Intermediate, Advanced. The tests (scripts/test-wheel-bench.mjs) recompute
 // every value. Pure; no DOM.
 
 import { q, S, R, rd, PT, PI_314, W29, W27, CHART, ROLLOUT, ROLL, LOOP_KM, MM_PER_KM, MM_PER_M, SENSOR_TURNS, SETTING, HOLES, GAP, GAP_LEN, P_DIST, PA, PB, LEDGE, reach,
@@ -420,7 +420,7 @@ export const MISSIONS = [
   { id: 'arcs', n: 2, title: 'Part of a Turn', short: 'Part of a Turn', minutes: '30', focus: 'Arc Length', badge: 'Arc Reader', blurb: 'Measure the arcs between spoke holes, and how far the bike rolls in part of a turn.', graded: Object.keys(L2) },
   { id: 'angles', n: 3, title: 'Angles in the Rim', short: 'Angles in the Rim', minutes: '30', focus: 'Central and Inscribed Angles', badge: 'Template Reader', blurb: 'Read the angles between spoke holes on the rim template: central, inscribed, and the corners of inscribed shapes.', graded: Object.keys(L3) },
   { id: 'area', n: 4, title: 'The Sidewall Band', short: 'The Sidewall Band', minutes: '30', focus: 'Area of Circles', badge: 'Band Width', blurb: 'Size the tire’s sidewall band and a sector of it for the shop’s graphic, on both wheels.', graded: Object.keys(L4) },
-  { id: 'tangents', n: 5, title: 'Ground, Wall and Ledge', short: 'Ground, Wall and Ledge', minutes: '30', focus: 'Tangents and Secants', badge: 'True Round', blurb: 'The wheel on the floor, against the wall and at a square step: tangents, chords and what “angle of curve” means in numbers.', graded: Object.keys(L5) }
+  { id: 'tangents', n: 5, title: 'Ground, Wall and Ledge', short: 'Ground, Wall and Ledge', minutes: '30', focus: 'Tangents and Secants', badge: 'Ledge Line', blurb: 'The wheel on the floor, against the wall and at a square step: tangents, chords and what “angle of curve” means in numbers.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

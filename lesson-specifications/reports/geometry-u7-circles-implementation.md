@@ -7,6 +7,8 @@ previous: lesson-specifications/approved/geometry/geometry-u7-circles.md
 
 # Implementation report: True Round: The Wheel Bench
 
+> **Renamed 2026-12-06 (owner, at Gate C):** this lab was specified, built and reviewed as **True Round**. It's now **Wheel Bench: Measure Every Circle**, id `wheel-bench`, at `learning-lab/wheel-bench/` (tests `scripts/test-wheel-bench.mjs`, write-up `docs/WHEEL-BENCH.md`). Lesson 5's badge is now **Ledge Line**. The text below keeps the original name; file paths are updated.
+
 ## 1. Gate check
 
 - The spec is at `lesson-specifications/approved/geometry/geometry-u7-circles.md`, `status: approved`, approved on 2026-12-06. The note: "Approved in chat: “I approve the True Round spec, go with your recommendations” (…)".
@@ -15,7 +17,7 @@ previous: lesson-specifications/approved/geometry/geometry-u7-circles.md
 
 ## 2. Spec verification (before coding)
 
-Before any code was written, the spec's own key script (A10.1, `true-round-keys.mjs`) was run from the repository root with the kit's `frac.js`, `polygons.js` and `triangles.js`. The result was `Checks: 459 passed, 0 failed.` After the build, `scripts/test-true-round.mjs` recomputed the values independently, using the new `circles.js` and the A7 and A10 tables written out in the test.
+Before any code was written, the spec's own key script (A10.1, `true-round-keys.mjs`) was run from the repository root with the kit's `frac.js`, `polygons.js` and `triangles.js`. The result was `Checks: 459 passed, 0 failed.` After the build, `scripts/test-wheel-bench.mjs` recomputed the values independently, using the new `circles.js` and the A7 and A10 tables written out in the test.
 
 | Spec item | Spec value | Recomputed | Command / method | OK? |
 |---|---|---|---|---|
@@ -39,7 +41,7 @@ Corrections found: none. The spec's numbers are correct.
 
 ## 3. What was built
 
-**True Round** (`learning-lab/true-round/`) is a five-mission lab on the kit's mission shell (`mountMissions`). The student works the wheel bench at a fictional bike shop, Kettle Gap Cycles, for the head mechanic Ari Lindqvist.
+**True Round** (`learning-lab/wheel-bench/`) is a five-mission lab on the kit's mission shell (`mountMissions`). The student works the wheel bench at a fictional bike shop, Kettle Gap Cycles, for the head mechanic Ari Lindqvist.
 
 - **The lessons:**
 
@@ -81,25 +83,25 @@ Corrections found: none. The spec's numbers are correct.
 
 | File | New / modified | Why |
 |---|---|---|
-| `learning-lab/true-round/index.html` | new | the lab page: fonts, kit, shell, shared and lab styles, progress scripts, Lock In, the calculator; a white print background |
-| `learning-lab/true-round/main.js` | new | the only site link: answers to `MathleteProgress` as `true-round:<id>`, session end on certification, the back and exit links |
-| `learning-lab/true-round/true-round.js` | new | the five lesson pages, the opening, the hooks, and the LAB configuration (missions, final, extension, report) |
-| `learning-lab/true-round/logic/model.js` | new | the wheels, the constants, the disclaimers and facts, the sources, the practice spaces and the final rounds A–D |
-| `learning-lab/true-round/logic/questions.js` | new | 74 lesson items plus `ts-write`, 10 practice kinds, 15 final items × 4 rounds, the misconceptions, the slip groups, `questionKinds()`, and the lab's reader `say` |
-| `learning-lab/true-round/logic/workbench.js` | new | 15 Math Workbench cards |
-| `learning-lab/true-round/components/labs.js` | new | the wheel drawing, the dial, and the five interactives |
-| `learning-lab/true-round/components/card.js` | new | the opening art and the Know Your Wheel page |
-| `learning-lab/true-round/styles/true-round.css` | new | `.tr` styles: the symbol font (π, ⊥, √, ≈ …), the drawings, 44 px targets, the one-page print |
+| `learning-lab/wheel-bench/index.html` | new | the lab page: fonts, kit, shell, shared and lab styles, progress scripts, Lock In, the calculator; a white print background |
+| `learning-lab/wheel-bench/main.js` | new | the only site link: answers to `MathleteProgress` as `true-round:<id>`, session end on certification, the back and exit links |
+| `learning-lab/wheel-bench/true-round.js` | new | the five lesson pages, the opening, the hooks, and the LAB configuration (missions, final, extension, report) |
+| `learning-lab/wheel-bench/logic/model.js` | new | the wheels, the constants, the disclaimers and facts, the sources, the practice spaces and the final rounds A–D |
+| `learning-lab/wheel-bench/logic/questions.js` | new | 74 lesson items plus `ts-write`, 10 practice kinds, 15 final items × 4 rounds, the misconceptions, the slip groups, `questionKinds()`, and the lab's reader `say` |
+| `learning-lab/wheel-bench/logic/workbench.js` | new | 15 Math Workbench cards |
+| `learning-lab/wheel-bench/components/labs.js` | new | the wheel drawing, the dial, and the five interactives |
+| `learning-lab/wheel-bench/components/card.js` | new | the opening art and the Know Your Wheel page |
+| `learning-lab/wheel-bench/styles/wheel-bench.css` | new | `.tr` styles: the symbol font (π, ⊥, √, ≈ …), the drawings, 44 px targets, the one-page print |
 | `learning-lab/lesson-kit/circles.js` | new | the kit's circle rules (B2) |
 | `learning-lab/lesson-kit/validate.js` | modified | π forms, cm units, a per-trap tolerance |
 | `learning-lab/lesson-kit/triangles.js` | modified | `speakNotation`: π and ⊥ |
-| `scripts/test-true-round.mjs` | new | the lab's unit tests (194 checks) |
+| `scripts/test-wheel-bench.mjs` | new | the lab's unit tests (194 checks) |
 | `scripts/test-circles.mjs` | new | `circles.js` and `parseNumber` π tests (37 checks) |
 | `scripts/check-site.mjs` | modified | the LABS entry, the B6 wording and placement, the five topic pages and Ski "Also in", no trigonometry, `circles.js`, π parsing and speech, the kit-coupling names |
 | `content/classes/activities.mjs` | modified | the `true-round` activity, its stages and tracking |
 | `supabase/rewards.sql` | modified | the `true-round` activity row and `true-round.final` |
 | `curriculum/mtb-research/used-concepts.md` | modified | the wheels-and-tires row; the "not yet used" line updated |
-| `docs/TRUE-ROUND.md` | new | the build write-up |
+| `docs/WHEEL-BENCH.md` | new | the build write-up |
 | `lesson-specifications/reports/geometry-u7-circles-implementation.md` | new | this report |
 
 **Generated** (by `build-classes.mjs`, `build-catalog.mjs`, `build-teacher-curriculum.mjs` and `build-knowledge-base.mjs`):
@@ -115,7 +117,7 @@ The brief and the approved spec (`curriculum/mtb-research/geometry-u7-circles.md
 
 | Check | Command | Result (pasted) |
 |---|---|---|
-| Lab unit tests | `node scripts/test-true-round.mjs` | `194/194 checks passed.` |
+| Lab unit tests | `node scripts/test-wheel-bench.mjs` | `194/194 checks passed.` |
 | Kit circle tests | `node scripts/test-circles.mjs` | `37 passed, 0 failed.` |
 | Spec key script | `node true-round-keys.mjs "$PWD"` (spec A10.1, scratchpad copy) | `Checks: 459 passed, 0 failed.` |
 | Site checks | `node scripts/check-site.mjs` | `597/597 checks passed.` |

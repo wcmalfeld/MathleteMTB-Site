@@ -1,7 +1,7 @@
-// True Round's own page on mathletemtb.com: mounts the module and connects
+// Wheel Bench's own page on mathletemtb.com: mounts the module and connects
 // it to the site without the module knowing about the site.
 //  - Signed in, every answer is also sent to the student's account as
-//    question "true-round:<id>" (registered by the generated curriculum
+//    question "wheel-bench:<id>" (registered by the generated curriculum
 //    SQL from content/classes/activities.mjs). Practice sheets and final
 //    rounds send a question key, so new numbers count as new questions.
 //    Passing Wheel Bench Technician ends the session as completed.
@@ -9,9 +9,9 @@
 //  - "← Geometry" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Geometry → Circumference.
-import { mount } from './true-round.js';
+import { mount } from './wheel-bench.js';
 
-const GAME = 'true-round';
+const GAME = 'wheel-bench';
 const MP = window.MathleteProgress || null;
 let sessionId = null;
 const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
@@ -22,7 +22,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'True Round', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Wheel Bench', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -46,8 +46,8 @@ function exitLink() {
   return { href: '../../classes/geometry/circumference/', label: 'Exit' };
 }
 
-mount(document.getElementById('true-round'), {
+mount(document.getElementById('wheel-bench'), {
   onAttempt, onComplete, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Circumference', href: '../../classes/geometry/circumference/' }, { label: 'True Round' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Circumference', href: '../../classes/geometry/circumference/' }, { label: 'Wheel Bench' }]
 });
