@@ -9,7 +9,7 @@
 //  - "← Geometry" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Geometry → Segments and Angles.
-import { mount } from './drawing-board.js';
+import { mount } from './drawing-board.js?v=2';   // versioned so a changed lab reaches returning browsers
 
 const GAME = 'drawing-board';
 const MP = window.MathleteProgress || null;

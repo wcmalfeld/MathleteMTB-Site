@@ -135,12 +135,12 @@ for (const [mid, p] of Object.entries(Q.PRACTICE)) {
 
 // ---- 5. The final, rounds A–D (A10 table, written out) ----
 const ROUND = {
-  A: { d: 650, C: 684, roll: [2100, 1000], arc: [640, 135], gap: [36, 7], turn: [2400, 1000], cen: [32, 10], ins: 132, quad: 103, circ: 23, sec: [18, 60], ann: [25, 19], tan: [210, 350], tanAng: 64, chord: [6, 10, 4] },
+  A: { d: 650, C: 684, roll: [2100, 900], arc: [640, 135], gap: [36, 7], turn: [2400, 1000], cen: [32, 10], ins: 132, quad: 103, circ: 23, sec: [18, 60], ann: [25, 19], tan: [210, 350], tanAng: 64, chord: [6, 10, 4] },
   B: { d: 680, C: 652, roll: [2250, 800], arc: [648, 150], gap: [24, 5], turn: [2000, 1100], cen: [24, 10], ins: 154, quad: 77, circ: 29, sec: [24, 45], ann: [30, 22], tan: [360, 390], tanAng: 52, chord: [8, 9, 6] },
   C: { d: 720, C: 748, roll: [2000, 1200], arc: [600, 270], gap: [32, 9], turn: [1800, 300], cen: [36, 7], ins: 94, quad: 121, circ: 33, sec: [12, 140], ann: [33, 28], tan: [240, 510], tanAng: 48, chord: [4, 15, 6] },
   D: { d: 760, C: 604, roll: [2300, 600], arc: [720, 75], gap: [24, 7], turn: [2250, 1500], cen: [32, 14], ins: 172, quad: 69, circ: 17, sec: [30, 30], ann: [28, 23], tan: [280, 350], tanAng: 38, chord: [7, 12, 4] }
 };
-const SPEC_FINAL = { A: [2042, 342, 2100, 754, 70, 150, 112.5, 66, 77, 1662, 170, 829, 280, 116, 15], B: [2136, 326, 1800, 848, 75, 198, 150, 77, 103, 2642, 226, 1307, 150, 128, 12], C: [2262, 374, 2400, 1414, 101.25, 60, 70, 47, 59, 3421, 176, 958, 450, 132, 10], D: [2388, 302, 1380, 471, 105, 240, 157.5, 86, 111, 908, 236, 801, 210, 142, 21] };
+const SPEC_FINAL = { A: [2042, 342, 1890, 754, 70, 150, 112.5, 66, 77, 1662, 170, 829, 280, 116, 15], B: [2136, 326, 1800, 848, 75, 198, 150, 77, 103, 2642, 226, 1307, 150, 128, 12], C: [2262, 374, 2400, 1414, 101.25, 60, 70, 47, 59, 3421, 176, 958, 450, 132, 10], D: [2388, 302, 1380, 471, 105, 240, 157.5, 86, 111, 908, 236, 801, 210, 142, 21] };
 const finalBy = R => [r(R.d * PI), R.C / 2, R.roll[0] * R.roll[1] / 1000, r(R.arc[0] * PI * R.arc[1] / 360), N(PG.regularExterior(R.gap[0]).mul(R.gap[1])), 360 * R.turn[1] / R.turn[0], N(CI.arcBetween(R.cen[0], 0, R.cen[1])),
   R.ins / 2, N(CI.oppositeInscribed(R.quad)), r(R.circ ** 2 * PI), r(R.sec[0] ** 2 * PI * R.sec[1] / 360), r(CI.annulusArea(R.ann[0], R.ann[1]).value), CI.tangentLength(R.tan[1], R.tan[0]).value, N(CI.tangentsCentral(R.tanAng)), N(CI.chordPiece(...R.chord))];
 ok('Final: 15 items, three per lesson, pass mark 12, first try, four rounds', Q.FINAL_IDS.length === 15 && Q.PASS_MARK === 12 && LAB.final.passMark === 12 && LAB.final.firstTry === true && LAB.final.sets === 4 && Q.FINAL_SETS.length === 4
@@ -152,6 +152,9 @@ const lessonAnswers = new Set(nums.map(([, x]) => x.answer));
   for (const id of Q.FINAL_IDS) checkItem(id, X[id], `Final ${k}`);
   ok(`Final round ${k}: no answer repeats a lesson answer; every π item has a whole coefficient; every tangent is a Pythagorean triple`, Q.FINAL_IDS.every(id => !lessonAnswers.has(X[id].answer)) && Q.FINAL_IDS.every(id => !X[id].piForm || /^\d+π$/.test(X[id].piForm))
     && Number.isInteger(CI.tangentLength(ROUND[k].tan[1], ROUND[k].tan[0]).value) && CI.tangentLength(ROUND[k].tan[1], ROUND[k].tan[0]).rad === 1, Q.FINAL_IDS.filter(id => lessonAnswers.has(X[id].answer)));
+  { const nums = t => (String(t).match(/\d[\d,]*(\.\d+)?/g) || []).map(x => Number(x.replace(/,/g, '')));   // addendum 1: an answer mustn't be copyable from its own prompt
+    const copy = ['f-cf-roll', 'f-cf-c', 'f-cf-r'].filter(id => nums(X[id].prompt).some(n => Math.abs(n - X[id].answer) < 1e-9));
+    ok(`Final round ${k}: no circumference item's answer appears as a number in its own prompt (addendum 1)`, copy.length === 0, copy); }
   ok(`Final round ${k}: no choice item (all number answers, calculator-free, π forms accepted)`, Q.FINAL_IDS.every(id => X[id].type === 'number'));
 });
 

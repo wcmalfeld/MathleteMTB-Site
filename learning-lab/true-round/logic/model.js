@@ -29,7 +29,7 @@ export const S = x => {
 export const rd = (v, d = 0) => { const p = 10 ** d; return Math.round(Number(v) * p) / p; };
 // A rounded number written the lab's way, keeping a trailing zero at its place (2,318.5; 4,637.0).
 export const R = (v, d = 0) => { const x = rd(v, d), t = d > 0 ? x.toFixed(d) : String(x); const [i, f] = t.split('.'); return i.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (f ? '.' + f : ''); };
-export const PT = P => piText(P);                     // "738π"
+export const PT = P => piText(P).replace(/^(−?)(\d{4,})/, (m, s, d) => s + d.replace(/\B(?=(\d{3})+(?!\d))/g, ','));   // "738π", "1,361.61π" (display only; typed answers use piText)
 export const PI_314 = 3.14;
 
 // ---------------------------------------------------------------- disclaimers (brief §10, spec A4, B6), word for word
@@ -46,7 +46,7 @@ export const TIRE_NOTE = 'The model treats the tire as a perfect circle whose he
 export const RIM_FACT = '“A 700c road tire and a 29-inch mountain bike tire share the same 622mm bead seat diameter.” In an ETRTO size such as 23-622, the three-digit number “relates to the rim’s seat diameter”, and “29 inches is the overall diameter including the tire.” (Michelin)';
 export const CODE_FACT = '“The inch size does not refer to the bead seat diameter or measurement.” It is “simply a code of the vaguely approximate outside tire diameter”. “The larger number is always the bead seat diameter”, and the size table lists 27.5″ or 650B as 584 and 700c as 622. (Park Tool)';
 export const SENSOR_FACT = '“Your speed sensor automatically detects your wheel size. If necessary, you can manually enter your wheel circumference in the speed sensor settings.” “You can also measure the circumference of your wheel.” One maker’s chart lists 29 × 2.1 = 2,288 mm, 29 × 2.2 = 2,298 mm and 29 × 2.3 = 2,326 mm. (Garmin, Edge 830 manual)';
-export const CURVE_FACT = '“29in wheels provide more stability because they can roll over obstacles easier.” “The main reason that bigger hoops roll more evenly is the angle of curve.” (BikeRadar)';
+export const CURVE_FACT = '“29in wheels provide more stability because they can roll over obstacles easier …” “The main reason that bigger hoops roll more evenly is the angle of curve.” (BikeRadar)';
 export const CAREERS = 'Careers: Bicycle Repairers “Repair and service bicycles”; reported job titles include Bicycle Mechanic, Bicycle Service Technician and Bike Mechanic (O*NET 49-3091.00). Mechanical Engineers “Perform engineering duties in planning and designing tools, engines, machines, and other mechanically functioning equipment” (O*NET 17-2141.00).';
 export const REFS = [
   ['Michelin, Bike Tire Sizes explained: our complete guide', 'https://www.michelinman.com/bicycle/bicycle-tips-and-advice/bike-tire-basics/bike-tire-sizes'],
@@ -115,7 +115,7 @@ function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 
 // ---------------------------------------------------------------- the final, rounds A–D (spec A10)
 export const ROUNDS = [
-  { id: 'A', d: 650, C: 684, roll: [2100, 1000], arc: [640, 135], gap: [36, 7], turn: [2400, 1000], cen: [32, 10], insArc: 132, quad: 103, circ: 23, sec: [18, 60], ann: [25, 19], tan: [210, 350], tanAng: 64, chord: [6, 10, 4] },
+  { id: 'A', d: 650, C: 684, roll: [2100, 900], arc: [640, 135], gap: [36, 7], turn: [2400, 1000], cen: [32, 10], insArc: 132, quad: 103, circ: 23, sec: [18, 60], ann: [25, 19], tan: [210, 350], tanAng: 64, chord: [6, 10, 4] },
   { id: 'B', d: 680, C: 652, roll: [2250, 800], arc: [648, 150], gap: [24, 5], turn: [2000, 1100], cen: [24, 10], insArc: 154, quad: 77, circ: 29, sec: [24, 45], ann: [30, 22], tan: [360, 390], tanAng: 52, chord: [8, 9, 6] },
   { id: 'C', d: 720, C: 748, roll: [2000, 1200], arc: [600, 270], gap: [32, 9], turn: [1800, 300], cen: [36, 7], insArc: 94, quad: 121, circ: 33, sec: [12, 140], ann: [33, 28], tan: [240, 510], tanAng: 48, chord: [4, 15, 6] },
   { id: 'D', d: 760, C: 604, roll: [2300, 600], arc: [720, 75], gap: [24, 7], turn: [2250, 1500], cen: [32, 14], insArc: 172, quad: 69, circ: 17, sec: [30, 30], ann: [28, 23], tan: [280, 350], tanAng: 38, chord: [7, 12, 4] }

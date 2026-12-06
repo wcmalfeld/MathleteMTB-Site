@@ -100,6 +100,11 @@ Every offline suite still passes. The kit doesn't mention the lab: check-site's 
 - **Scene controls** (Lesson 5) are built only when the scene changes, so a pressed button stays in the page and keeps keyboard focus. This was found and fixed in the browser run.
 - **The page's background turns white in print** (an inline print rule in `index.html`), so printing with background graphics on doesn't print a dark band under the card.
 
+## After the review (2026-12-06)
+
+- **Addendum 1** (`lesson-specifications/approved/geometry/geometry-u7-circles-addendum-1.md`): the final's round A rolling item is 900 turns → 1,890 m, so its answer can't be copied from the prompt. `test-true-round.mjs` checks this for every round (198 checks).
+- **Review nits fixed:** the opening says about 3 hours with the final and the cards; the BikeRadar quote ends "easier …"; the lab's `PT` shows π coefficients with a thousands comma (1,361.61π), while typed answers still use the kit's plain `piText`.
+
 ## Setup SQL
 
 Re-run in the Supabase SQL Editor:

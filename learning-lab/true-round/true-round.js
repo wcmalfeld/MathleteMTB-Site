@@ -195,7 +195,7 @@ export const LAB = {
     lede: 'Read the sidewall. Roll the wheel. Count the holes. Meet the ledge.',
     body: `You’re the bench technician at ${SHOP.name}, a fictional bike shop. A customer asks how big a “29-inch” wheel really is, and ${SHOP.mechanic}, the head mechanic, hands you the jobs: five lessons take you from the rim’s real size to the angle between spoke holes, the tire’s sidewall and a square step, and you finish with a ${SHOP.card} card for each wheel.`,
     enter: 'Open the wheel bench →', back: 'Back to the bench →',
-    meta: 'Five lessons (about 2½ hours in all) · a final with four rounds · Know Your Wheel · progress saves on this device',
+    meta: 'Five lessons (about 3 hours with the final and Know Your Wheel) · a final with four rounds · Know Your Wheel · progress saves on this device',
     art: opening
   },
   board: { title: 'The wheel bench', hook: 'Five lessons, two wheels. Each lesson earns a badge; all five unlock the final, Wheel Bench Technician.',

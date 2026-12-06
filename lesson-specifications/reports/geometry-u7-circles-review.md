@@ -114,3 +114,14 @@ $ node e2e/tr-e2e.mjs http://localhost:8765 …    → 81 ok, 0 failed
 ## Changes made during review
 
 None.
+
+## After the review (2026-12-06)
+
+The owner approved the recommendations: "approve the True Round fixes, go with your recommendations".
+- **Finding 1:** fixed by spec addendum 1 (`approved/geometry/geometry-u7-circles-addendum-1.md`): round A is now 900 turns → 1,890 m. A new test checks every round for an answer that can be copied from its prompt.
+- **Findings 2, 3, 4:** fixed in the build (the 3-hour opening, the quote marked "easier …", π commas).
+- **Findings 5, 6:** left as they are.
+
+Re-run checks: the key script 459/459, test-true-round 198/198, test-circles 37/37, check-site 597/597, 34 offline suites passing, browser run 81 ok / 0 failed. Details: `reports/geometry-u7-circles-addendum-1-implementation.md`. With finding 1 fixed, category 2 meets PASS, so every category is PASS. **Waiting for the owner's Gate C sign-off.**
+
+**Gate C: signed off by the owner, 2026-12-06** ("I sign off"), covering the lab with addendum 1 and the kit changes (`circles.js`, the π forms in `validate.js`, `speakNotation`'s π and ⊥). The owner asked for a new name in place of "True Round": a rename is pending.
