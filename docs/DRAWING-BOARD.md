@@ -35,7 +35,7 @@ Changed 2026-12-06 at the owner's request. `assets/photos/drawingBoardBlueprint.
 - **Shown whole:** the kit's hero style crops to 3:2, so `styles/drawing-board.css` keeps the drawing's own shape (1223 / 719, `object-fit: contain`, white behind it). Nothing is cropped.
 - **Captioned as real, and kept apart from the lab's numbers:** "A real frame builder's drawing: Colin Reay's geometry for his own full-suspension bike (2021), used with permission. Its numbers are his bike's, not the lab's; the design studio and its P1 bike are fictional."
 - **Metadata:** the file carries none (JFIF only).
-- **The earlier photo,** `assets/photos/drawingBoard.webp` (a frame builder in a workshop, licensing never recorded), is no longer used. It was committed in 8b63fe6; since its licence was never recorded, deleting it (`git rm`) is recommended.
+- **The earlier photo,** `assets/photos/drawingBoard.webp` (a frame builder in a workshop, licensing never recorded), was replaced and deleted on 2026-12-06, since its licence was never recorded. So was a saved copy of Colin Reay's web page (`bikeBluepring.html`), committed by mistake in c742982.
 
 ## The drawing
 

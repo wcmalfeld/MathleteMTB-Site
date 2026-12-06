@@ -169,7 +169,7 @@ export function slipCounts(P) {
   return out;
 }
 const MODES = [['figure', 'Drawing explorer'], ['view3d', '3-D view'], ['protractor', 'Protractor and ruler'], ['headAngle', 'Head-angle slider'], ['transversal', 'Transversal explorer']];
-// The opening photo: a real frame builder at work (owner-supplied, assets/photos/drawingBoard.webp, metadata stripped).
+// The opening image: Colin Reay's CAD geometry drawing of his own frame (used with permission, credited in the caption).
 // It's labelled real, so it isn't read as the fictional studio or its P1.
 const PHOTO = new URL('../../assets/photos/drawingBoardBlueprint.jpg', import.meta.url).href;
 const openingPhoto = () => photoFigure({ src: PHOTO, alt: 'A CAD side-view drawing of a full-suspension mountain bike frame: the frame tubes, rear swingarm and shock, both wheels drawn as dashed circles, and dimension lines for reach, stack, rear centre and the head tube angle.', width: 1223, height: 719, hero: true,
