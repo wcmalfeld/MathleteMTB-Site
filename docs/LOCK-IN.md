@@ -2,7 +2,7 @@
 
 **Spec:** `product-specs/lockIn.md`. **Built:** 2026-12-06.
 
-A **♪ Lock In** button in every lab's top bar plays calm, licensed classical piano: Bach's Goldberg Variations, played by Kimiko Ishizaka and released under CC0. Pressing it again (**Stop Music**) stops the music at once.
+A **♪ Lock In** button in every lab's top bar plays calm, licensed classical piano. That's Bach's Goldberg Variations, played by Kimiko Ishizaka, alternating with Chopin, Satie and Schumann. Every recording is CC0 or public domain. Pressing it again (**Stop Music**) stops the music at once.
 
 ## Owner decisions (2026-12-06)
 
@@ -54,16 +54,20 @@ On phones, slots 0 and 1 show just the ♪ button (44 px; its name is still "Loc
 
 ## Music and licensing
 
-- The files are in `assets/music/lock-in/`: 7 tracks, about 22 minutes and 16 MB, as 96 kbps AAC (`.m4a`, which plays in Chrome, Edge, Firefox and Safari).
-- **Tracks:**
-  - Aria
-  - Variations 13, 9, 21, 19 and 24
-  - Aria da capo
+- The files are in `assets/music/lock-in/`: 15 tracks, about 54 minutes and 37 MB, as 96 kbps AAC (`.m4a`, which plays in Chrome, Edge, Firefox and Safari).
+- **Tracks:** all are solo piano with no vocals, and they play in a loop.
+  - **Bach, Goldberg Variations** (Kimiko Ishizaka): Aria; Variations 13, 9, 21, 19 and 24; Aria da capo. The quicker and louder variations were left out.
+  - **Chopin** (Musopen): Nocturnes Op. 9 No. 2, Op. 72 No. 1 and Op. 27 No. 2; Prelude Op. 28 No. 13; Waltz Op. 69 No. 1.
+  - **Satie** (Teknopazzo): Gymnopédies Nos. 1 and 3.
+  - **Schumann** (Musopen): Träumerei.
 
-  All are solo piano with no vocals; the quicker and louder variations were left out.
-- **Licence:** the recording is CC0 1.0: commercial use, hosting and re-encoding are all allowed. It's credited anyway.
-- **Sources:** the Internet Archive item `The_Open_Goldberg_Variations-11823` (licence CC0 1.0) and opengoldbergvariations.org.
-- `assets/music/lock-in/README.md` holds the full details: the files, the movements, the original file names, the SHA-256 of each download, and the rules for adding a track.
+  The Goldberg movements alternate with the others. The eight added on 2026-12-06 were levelled to the Goldberg tracks' average loudness, so nothing jumps out.
+- **Licences:** every recording, not only the composition, is free for commercial use and hosting. That includes re-encoding and levelling. Each is credited anyway.
+  - **Goldberg:** CC0 1.0. Source: the Internet Archive item `The_Open_Goldberg_Variations-11823` and opengoldbergvariations.org.
+  - **Chopin:** CC0 1.0. Source: the Internet Archive item `musopen-chopin`, uploaded by Musopen.
+  - **Satie:** CC0 1.0, released by the performer on Wikimedia Commons.
+  - **Schumann:** public domain, a Musopen recording on Wikimedia Commons.
+- `assets/music/lock-in/README.md` holds the full details: the files, the pieces, the licence evidence, the original file names, the level changes, the SHA-256 of each download, and the rules for adding a track.
 - Nothing downloads until Lock In is pressed (`preload = 'none'`), and then only the track playing.
 
 ## Checks

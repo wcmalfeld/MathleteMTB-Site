@@ -27,17 +27,27 @@
   var RESUME_WINDOW = 3 * 60 * 1000;      // ms between lab pages that still counts as "the same session"
   var VOLUME = 0.35;                      // comfortable background level
   var FADE_MS = 600;                      // a short fade in, so nothing starts loud
-  var BACH = 'J. S. Bach', BY = 'Kimiko Ishizaka';
-  // Open Goldberg Variations, CC0 1.0 (see the README beside the files). Calm movements only.
+  // Every recording is free for commercial use and hosting; licences and sources are in the README beside the files.
+  // Calm solo piano only. The Goldberg movements alternate with the other composers, and every file is levelled to the same loudness.
+  var BACH = 'J. S. Bach', ISHIZAKA = 'Kimiko Ishizaka';     // The Open Goldberg Variations, CC0 1.0
+  var CHOPIN = 'Frédéric Chopin', MUSOPEN = 'a Musopen recording';     // Musopen, The Complete Chopin Collection, CC0 1.0
   var PLAYLIST = [
-    { file: 'goldberg-aria.m4a', title: 'Goldberg Variations: Aria' },
-    { file: 'goldberg-var-13.m4a', title: 'Goldberg Variations: Variation 13' },
-    { file: 'goldberg-var-09.m4a', title: 'Goldberg Variations: Variation 9' },
-    { file: 'goldberg-var-21.m4a', title: 'Goldberg Variations: Variation 21' },
-    { file: 'goldberg-var-19.m4a', title: 'Goldberg Variations: Variation 19' },
-    { file: 'goldberg-var-24.m4a', title: 'Goldberg Variations: Variation 24' },
-    { file: 'goldberg-aria-da-capo.m4a', title: 'Goldberg Variations: Aria da capo' }
-  ].map(function (t) { return { file: t.file, title: t.title, composer: BACH, performer: BY }; });
+    { file: 'goldberg-aria.m4a', title: 'Goldberg Variations: Aria', composer: BACH, performer: ISHIZAKA },
+    { file: 'satie-gymnopedie-1.m4a', title: 'Gymnopédie No. 1', composer: 'Erik Satie', performer: 'Teknopazzo' },
+    { file: 'goldberg-var-13.m4a', title: 'Goldberg Variations: Variation 13', composer: BACH, performer: ISHIZAKA },
+    { file: 'chopin-nocturne-op9-no2.m4a', title: 'Nocturne in E-flat major, Op. 9 No. 2', composer: CHOPIN, performer: MUSOPEN },
+    { file: 'goldberg-var-09.m4a', title: 'Goldberg Variations: Variation 9', composer: BACH, performer: ISHIZAKA },
+    { file: 'schumann-traumerei.m4a', title: 'Träumerei (Scenes from Childhood, Op. 15 No. 7)', composer: 'Robert Schumann', performer: MUSOPEN },
+    { file: 'goldberg-var-21.m4a', title: 'Goldberg Variations: Variation 21', composer: BACH, performer: ISHIZAKA },
+    { file: 'chopin-prelude-op28-no13.m4a', title: 'Prelude in F-sharp major, Op. 28 No. 13', composer: CHOPIN, performer: MUSOPEN },
+    { file: 'goldberg-var-19.m4a', title: 'Goldberg Variations: Variation 19', composer: BACH, performer: ISHIZAKA },
+    { file: 'chopin-waltz-op69-no1.m4a', title: 'Waltz in A-flat major, Op. 69 No. 1', composer: CHOPIN, performer: MUSOPEN },
+    { file: 'goldberg-var-24.m4a', title: 'Goldberg Variations: Variation 24', composer: BACH, performer: ISHIZAKA },
+    { file: 'satie-gymnopedie-3.m4a', title: 'Gymnopédie No. 3', composer: 'Erik Satie', performer: 'Teknopazzo' },
+    { file: 'chopin-nocturne-op72-no1.m4a', title: 'Nocturne in E minor, Op. 72 No. 1', composer: CHOPIN, performer: MUSOPEN },
+    { file: 'chopin-nocturne-op27-no2.m4a', title: 'Nocturne in D-flat major, Op. 27 No. 2', composer: CHOPIN, performer: MUSOPEN },
+    { file: 'goldberg-aria-da-capo.m4a', title: 'Goldberg Variations: Aria da capo', composer: BACH, performer: ISHIZAKA }
+  ];
 
   // Where the button goes in each family of lab top bars, first match wins.
   // where: 'prepend' (first child), 'before' (just before the element), 'append', 'after'.
