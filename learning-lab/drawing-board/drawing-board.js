@@ -60,6 +60,7 @@ const wb = (ctx, key) => workbench(ctx, WORKBENCH[key]);
 function planePage(ctx) {
   const { note, sim, para: Pa, explain, practiceBox } = ctx;
   const out = [
+    openingPhoto(),   // the same real drawing as the opening screen, at the top of Mission 1 (owner, 2026-12-06)
     act(ctx, 'db-p-1', 'Lesson 1 · the brief', 'Label everything', objectives(ctx, ['Name the points, lines, rays, segments and planes in the drawing, with the right notation', 'Describe where lines and planes meet', 'Use the basic postulates']),
       Pa(`You’re a design intern at ${STUDIO}. The lead designer slides a blank drawing of ${P1.name} across the desk: “Before any numbers, label everything. Every point, line and plane gets a name.”`),
       wb(ctx, 'terms'), note('myth', 'a tube isn’t a line', 'A drawn tube stops at both ends, so it’s a segment: part of a line. The line itself goes on forever both ways.'),

@@ -124,3 +124,4 @@
 /* The opening photo (a real frame builder): shown whole at its own 2:1 shape, above the opening drawing. */
 .board .ms-photo--hero img { aspect-ratio: 1223 / 719; object-fit: contain; background: #fff; border-radius: 8px; }
 .board .ms-photo--hero { margin-bottom: 14px; }
+.board .ms-mission .ms-photo--hero { max-width: 760px; margin-top: 18px; }   /* Mission 1: the drawing sits above the lesson without filling the screen */
