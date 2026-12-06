@@ -997,6 +997,19 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
     !/youtube|spotify|soundcloud|googlevideo/i.test(li) && /preload = 'none'/.test(li) && !/\.autoplay\s*=\s*true|autoplay=/.test(li));
   check('Lock In: the lesson kit and lab modules don\'t know about it (only lab pages load it)',
     !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /lock-?in/i.test(read('learning-lab/lesson-kit/' + f))));
+
+  // ---- the floating calculator (docs/CALCULATOR.md): one shared module on every lab page ----
+  const calcTag = /<script type="module" src="\.\.\/\.\.\/js\/calculator\.js(\?v=\d+)?"><\/script>/g;
+  const calcBad = labDirs.filter(d => (read(`learning-lab/${d}/index.html`).match(calcTag) || []).length !== 1);
+  check(`Calculator: all ${labDirs.length} lab pages load js/calculator.js once, as a module`, calcBad.length === 0, calcBad.join(', '));
+  const calcSrc = ['js/calc-engine.js', 'js/calc-state.js', 'js/calculator.js'].map(f => read(f).replace(/\/\/.*$/gm, '')).join('\n');
+  check('Calculator: no eval(), new Function() or innerHTML (expressions are parsed, never run)', !/\beval\s*\(|new\s+Function\s*\(|[^.\w]Function\s*\(|innerHTML|insertAdjacentHTML|document\.write/.test(calcSrc));
+  check('Calculator: it guards against a second instance, and its styles are scoped under .mcalc',
+    /window\.MathleteCalculator \|\| document\.getElementById\(ROOT_ID\)/.test(read('js/calculator.js')) &&
+    read('css/calculator.css').split('\n').filter(l => /^[^\s@/*}][^{]*\{/.test(l)).every(l => /^(\.mcalc|body\.mcalc-(on|open) \.mtx-host|\.mcalc-spacer|\.mcalc-note)/.test(l)));
+  check('Calculator: steps aside during a mission-shell final challenge (owner decision 2026-12-06)', /querySelector\('\.ms-final'\)/.test(read('js/calculator.js')) && /\bms-final'/.test(read('learning-lab/lesson-kit/missions.js')));
+  check('Calculator: the lesson kit and lab modules don\'t know about it', !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /mcalc|MathleteCalculator|calculator\.js/.test(read('learning-lab/lesson-kit/' + f))));
+  check('Calculator: its engine and state have offline unit tests (scripts/test-calculator.mjs)', existsSync(root + 'scripts/test-calculator.mjs'));
 }
 
 // ---- secrets / private files in the repo ----

@@ -1,0 +1,155 @@
+/* Mathlete floating calculator (js/calculator.js; spec product-specs/floatingCalculator.md).
+   Fixed to the viewport, bottom right, above lesson content. Every rule is scoped under .mcalc,
+   so no lab's styles change. Colours follow the site's dark palette and Lock In:
+   ink #ECEFE7 on #1E2622, accent #E36A40. */
+.mcalc, .mcalc * { box-sizing: border-box; }
+.mcalc [hidden] { display: none !important; }
+.mcalc {
+  --mc-bg: #1E2622; --mc-bg2: #161C19; --mc-ink: #ECEFE7; --mc-muted: #A8B4AA; --mc-line: rgba(236, 239, 231, 0.18);
+  --mc-key: rgba(236, 239, 231, 0.07); --mc-key-hover: rgba(236, 239, 231, 0.14); --mc-accent: #E36A40; --mc-err: #F2A285;
+  --mc-gap: 16px;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--mc-ink);
+  line-height: 1.3;
+}
+
+/* ---- the floating button */
+.mcalc-fab {
+  position: fixed;
+  right: calc(var(--mc-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--mc-gap) + env(safe-area-inset-bottom, 0px));
+  z-index: 2147482000;
+  width: 52px; height: 52px; margin: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(236, 239, 231, 0.28); border-radius: 16px;
+  background: var(--mc-bg); color: var(--mc-ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.mcalc-fab:hover { transform: translateY(-2px); border-color: var(--mc-accent); box-shadow: 0 9px 22px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3); }
+.mcalc-fab:active { transform: translateY(0); }
+.mcalc-fab:focus-visible { outline: 3px solid var(--mc-accent); outline-offset: 3px; }
+.mcalc-fab[aria-expanded="true"] { border-color: var(--mc-accent); }
+.mcalc-fab svg { width: 24px; height: 24px; display: block; }
+
+/* ---- the panel */
+.mcalc-panel {
+  position: fixed;
+  right: calc(var(--mc-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--mc-gap) + 64px + env(safe-area-inset-bottom, 0px));
+  z-index: 2147482001;
+  width: 360px; max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 96px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px));
+  overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 12px 14px 14px;
+  background: var(--mc-bg); border: 1px solid var(--mc-line); border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  opacity: 1; transform: translateY(0);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.mcalc-panel.is-entering { opacity: 0; transform: translateY(8px); }
+.mcalc-panel:focus { outline: none; }
+.mcalc-panel:focus-visible { outline: 2px solid var(--mc-accent); outline-offset: 2px; }
+.mcalc-panel.is-moved { right: auto; bottom: auto; }
+
+.mcalc-head { display: flex; align-items: center; gap: 8px; min-height: 36px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.mcalc-head.is-dragging { cursor: grabbing; }
+.mcalc-grip { display: inline-flex; width: 14px; color: var(--mc-muted); font-size: 14px; letter-spacing: -2px; }
+.mcalc-title { flex: 1 1 auto; margin: 0; font: 800 18px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+.mcalc-modes { display: inline-flex; border: 1px solid var(--mc-line); border-radius: 999px; padding: 2px; }
+.mcalc-mode {
+  min-width: 44px; min-height: 30px; margin: 0; padding: 0 10px; border: 0; border-radius: 999px;
+  background: transparent; color: var(--mc-muted); font: 700 12px/1 'JetBrains Mono', ui-monospace, Menlo, monospace; letter-spacing: 0.06em; cursor: pointer;
+}
+.mcalc-mode[aria-pressed="true"] { background: var(--mc-accent); color: #131815; }
+.mcalc-mode:focus-visible, .mcalc-x:focus-visible, .mcalc-key:focus-visible, .mcalc-fn-toggle:focus-visible { outline: 3px solid var(--mc-accent); outline-offset: 2px; }
+.mcalc-x {
+  width: 40px; height: 40px; margin: 0; padding: 0; border: 1px solid transparent; border-radius: 10px;
+  background: transparent; color: var(--mc-ink); font-size: 22px; line-height: 1; cursor: pointer;
+}
+.mcalc-x:hover { border-color: var(--mc-line); }
+
+/* ---- the display: expression (small) above the result (large) */
+.mcalc-display {
+  position: relative; padding: 10px 12px 10px; border-radius: 12px;
+  background: var(--mc-bg2); border: 1px solid var(--mc-line);
+  font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+.mcalc-badge { position: absolute; top: 8px; left: 12px; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: var(--mc-accent); }
+.mcalc-expr {
+  margin: 0 0 4px 36px; min-height: 22px; font-size: 15px; color: var(--mc-muted); text-align: right;
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none; direction: ltr;
+}
+.mcalc-expr::-webkit-scrollbar { display: none; }
+.mcalc-result {
+  margin: 0; min-height: 40px; font-size: 30px; font-weight: 600; text-align: right; color: var(--mc-ink);
+  white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+}
+.mcalc-result::-webkit-scrollbar { display: none; }
+.mcalc-result[data-kind="preview"] { color: var(--mc-muted); }
+.mcalc-result[data-kind="preview"]::before { content: '= '; }
+.mcalc-result[data-kind="error"] { font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--mc-err); white-space: normal; min-height: 40px; display: flex; align-items: center; justify-content: flex-end; }
+
+/* ---- the keypad */
+.mcalc-fn-toggle {
+  display: none; width: 100%; min-height: 36px; margin: 0; padding: 0 12px; border: 1px solid var(--mc-line); border-radius: 10px;
+  background: transparent; color: var(--mc-muted); font: 600 13px/1 inherit; text-align: left; cursor: pointer;
+}
+.mcalc-fn-toggle::after { content: ' ▾'; }
+.mcalc-fn-toggle[aria-expanded="true"]::after { content: ' ▴'; }
+.mcalc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+.mcalc-sci { padding-bottom: 4px; border-bottom: 1px solid var(--mc-line); }
+.mcalc-key {
+  min-height: 40px; margin: 0; padding: 0 2px; border: 1px solid transparent; border-radius: 10px;
+  background: var(--mc-key); color: var(--mc-ink);
+  font: 500 17px/1 'JetBrains Mono', ui-monospace, Menlo, monospace; cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.06s ease;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.mcalc-key:hover { background: var(--mc-key-hover); }
+.mcalc-key:active, .mcalc-key.is-pressed { transform: scale(0.96); }
+.mcalc-key sup { font-size: 0.62em; line-height: 0; }
+.mcalc-key--fn { font-size: 14px; color: #D3DACF; background: rgba(236, 239, 231, 0.04); border-color: rgba(236, 239, 231, 0.08); }
+.mcalc-key--op { color: var(--mc-accent); font-size: 20px; background: rgba(227, 106, 64, 0.1); }
+.mcalc-key--op:hover { background: rgba(227, 106, 64, 0.18); }
+.mcalc-key--ctl { color: var(--mc-ink); font-size: 14px; font-weight: 700; background: rgba(236, 239, 231, 0.12); }
+.mcalc-key--eq { grid-column: span 2; background: var(--mc-accent); color: #131815; font-size: 22px; font-weight: 700; }
+.mcalc-key--eq:hover { background: #EC8462; }
+.mcalc-key--wide { grid-column: span 3; }
+
+.mcalc-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* A short note when the calculator steps aside for a final challenge. */
+.mcalc-note {
+  position: fixed; right: calc(var(--mc-gap) + env(safe-area-inset-right, 0px)); bottom: calc(var(--mc-gap) + env(safe-area-inset-bottom, 0px));
+  z-index: 2147482000; max-width: 280px; margin: 0; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--mc-line);
+  background: var(--mc-bg); color: var(--mc-ink); font-size: 13px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); pointer-events: none;
+}
+
+/* Small or short screens: a compact panel, with the scientific keys behind a toggle. */
+.mcalc[data-compact="true"] .mcalc-fn-toggle { display: block; }
+.mcalc[data-compact="true"] .mcalc-panel { gap: 8px; padding: 10px 10px 12px; }
+.mcalc[data-compact="true"] .mcalc-result { font-size: 26px; min-height: 34px; }
+@media (max-width: 520px) {
+  .mcalc { --mc-gap: 12px; }
+  .mcalc-panel { left: 8px; right: 8px; width: auto; max-width: none; bottom: calc(12px + 60px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (pointer: coarse) { .mcalc-key { min-height: 44px; } .mcalc-x { width: 44px; height: 44px; } .mcalc-mode { min-height: 36px; } }
+
+/* Room at the end of the page, on narrow screens, so the button never sits over the last control. */
+.mcalc-spacer { display: none; height: 76px; }
+@media (max-width: 760px) { .mcalc-spacer { display: block; } }
+
+/* The site's reward pop-ups also live bottom right: lift them above the button, and move them left while the panel is open. */
+body.mcalc-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+body.mcalc-open .mtx-host { right: auto !important; left: 16px !important; align-items: flex-start !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mcalc-fab, .mcalc-panel, .mcalc-key { transition: none; }
+  .mcalc-fab:hover { transform: none; }
+  .mcalc-panel.is-entering { transform: none; }
+}
+@media print { .mcalc, .mcalc-spacer, .mcalc-note { display: none !important; } }
