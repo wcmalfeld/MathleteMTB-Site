@@ -29,7 +29,7 @@ export function niceStep(span, n = 6) {
 //         hlines: [{ y, cls, label }], vlines: [{ x, cls, label }],
 //         guides: [{ x, y, cls }]   (dashed lines from a point to both axes)
 //         polygons: [{ points: [[x, y]…], cls }]   (filled, e.g. a feasible region)
-//         marks: [{ x, y, cls, label, r }] }
+//         marks: [{ x, y, cls, label, r, labelBelow? }] }   // labelBelow: put the label under the point (when a rising line would cross it)
 export function plot(spec) {
   const [x0, x1] = spec.x, [y0, y1] = spec.y;
   const pw = W - M.l - M.r, ph = H - M.t - M.b;
@@ -63,7 +63,7 @@ export function plot(spec) {
   (spec.marks || []).forEach(p => {
     if (p.x < x0 - 1e-9 || p.x > x1 + 1e-9 || p.y < y0 - 1e-9 || p.y > y1 + 1e-9) return;
     s.append(svg('circle', { cx: X(p.x), cy: Y(p.y), r: p.r || 6, class: 'ms-mark ' + (p.cls || '') }));
-    if (p.label) s.append(t(Math.min(X(p.x) + 10, M.l + pw - 4), Y(p.y) - 10, p.label, 'ms-svg-label' + (X(p.x) + 10 > M.l + pw - 120 ? ' ms-end' : '')));
+    if (p.label) s.append(t(Math.min(X(p.x) + 10, M.l + pw - 4), Y(p.y) + (p.labelBelow ? 20 : -10), p.label, 'ms-svg-label' + (X(p.x) + 10 > M.l + pw - 120 ? ' ms-end' : '')));
   });
   s.append(svg('line', { x1: M.l, y1: M.t + ph, x2: M.l + pw, y2: M.t + ph, class: 'ms-axis' }), svg('line', { x1: M.l, y1: M.t, x2: M.l, y2: M.t + ph, class: 'ms-axis' }),
     t(M.l + pw / 2, H - 10, spec.xLabel || '', 'ms-svg-label ms-mid'),

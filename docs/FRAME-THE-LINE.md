@@ -106,3 +106,22 @@ The real-Chrome run-through passed **49/49**. It covered:
 - phone width on every page
 
 After the kit changes, Map the Line (39), Unit 1 (57), Unit 2 (46) and the 10-lab smoke test were re-run, along with every offline unit suite. All pass.
+
+## Review fixes (2026-12-05)
+
+The retroactive review (`lesson-specifications/reports/frame-the-line-review.md`) found these problems. The owner approved them, and they were fixed the same day:
+- **F1:** the certification counts only answers right on the first try (`firstTry: true`; hints are allowed). The pass mark is still 10 of 12.
+- **F2:** the final's choice options rotate by round (`arrange(…, ':r' + round)`), so `fb-mean`'s right answer moves. `ff-func` keeps its Function / Not order.
+- **F6:** `fn-ctx-graph` gained two traps: E(1) = 210 (a new code, `read-wrong-x`) and 180 (`missing-intercept`).
+- **F7:** the practice evaluation solutions use a real minus sign ("600 − 40(9) = 600 − 360 = 240").
+- **F8:** the `gr-s-yint` and `gr-std-y` hints no longer give the answer early.
+- **F9:** Stage 1's "From a graph" uses a second crew's line, U = 350d + 1200, so it isn't the seventh question whose answer is 420d + 1800.
+- **F10:** a leftover note was removed from the `gr-std-x` solution.
+- **F11:** round 3 of the final evaluates a new function, G(d) = 250 + 65d, instead of the stage model.
+- **F12:** on the production board, the (0, 1800) label sits under its point. For this, the kit's `plot.js` gained an opt-in mark option, `labelBelow`.
+
+The question kinds are unchanged, so there's no SQL to re-run for these fixes. The test suite now has 68 checks.
+
+**Still open:**
+- F3 and F5 are covered by `lesson-specifications/drafts/frame-the-line-addendum-1.md`, which awaits approval.
+- F4: the owner is to confirm the rights to the three stage photos.

@@ -210,13 +210,13 @@ export const LAB = {
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], ...(practiceFor[m.id] ? { practice: practiceFor[m.id] } : {}) })),
   extension: { kicker: 'Your film', title: 'Your MTB Film', blurb: 'The production board: your film, its budget, checkpoint, graphs, limits and functions.', hook: 'Bring it all together. Name the film and finish the production plan.', page: ctx => [ctx.card(null, null, productionBoard(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {
-    ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
+    ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
     title: 'Film Producer Certification', blurb: 'Twelve new questions, two per topic, on your own.',
     hook: 'A new production, new numbers. Write and convert its equations, graph its lines, set its limits and evaluate its functions.',
     lockedHook: 'Earn all six stage badges to unlock the Film Producer Certification.',
     doneShort: 'Certified film producer', doneTitle: 'Certified film producer',
     doneLede: 'You modeled a production with linear equations, read and converted their forms, graphed them, set their domains and ranges, and used function notation to direct the film.',
-    notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh production.`,
+    notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh production.`,
     page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
       card('Part A', 'Writing linear equations', A('fa-2pt'), A('fa-desc')),
       card('Part B', 'Slope-intercept form', A('fb-mb'), A('fb-mean')),

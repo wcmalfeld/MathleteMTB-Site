@@ -28,10 +28,10 @@ function tidy(qs) {
   }
   return qs;
 }
-function arrange(qs) {
+function arrange(qs, salt = '') {
   for (const [id, q] of Object.entries(qs)) {
     if (!q || q.type !== 'choice' || q.keepOrder) continue;
-    const k = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.options.length;
+    const k = [...(id + salt)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.options.length;
     q.options = q.options.slice(k).concat(q.options.slice(0, k));
   }
   return qs;
@@ -47,6 +47,9 @@ const ps = (y, x, m, x1, y1, o = {}) => ({ type: 'line', ideas: o.ideas || ['poi
   hints: o.hints || ['Point-slope form: y − y₁ = m(x − x₁).', `The point is (${S(x1)}, ${S(y1)}); the slope is ${S(m)}.`, `${y} − ${S(y1)} = ${S(m)}(${x} − ${S(x1)}).`], solution: `${y} − ${S(y1)} = ${S(m)}(${x} − ${S(x1)}).` });
 const num = (answer, o) => ({ type: 'number', tolerance: 1e-6, ...o, answer });
 const BUDGET_GRID = { x: [0, 8], y: [1800, 5160], sx: 1, sy: 420, profile: true, rect: true, xLabel: 'Shoot days d', yLabel: 'Cost C ($)', map: false };
+// Stage 1 "From a graph": a second crew's line, so not every equation in the stage is the main budget.
+const UNIT2 = { m: 350, b: 1200 };
+const UNIT2_GRID = { x: [0, 8], y: [UNIT2.b, UNIT2.b + 8 * UNIT2.m], sx: 1, sy: UNIT2.m, profile: true, rect: true, xLabel: 'Shoot days d', yLabel: 'Second-unit cost U ($)', map: false };
 
 export const IDEAS = {
   'write-eq': 'Writing equations from descriptions, points, tables and graphs',
@@ -99,6 +102,7 @@ export const MISCONCEPTIONS = {
   sign: 'A sign error',
   arithmetic: 'An arithmetic slip',
   'plot-error': 'Placing points off the line',
+  'read-wrong-x': 'Reading a graph at the wrong input',
   'hv-swap': 'Mixing up horizontal and vertical lines',
   'quadrant-signs': 'Sign errors when plotting',
   'scale-count': 'Misreading an axis scale',
@@ -130,8 +134,8 @@ const M1 = {
   'w-tab-rate': num(420, { ideas: ['write-eq'], level: 'beginner', label: 'Increase', unit: '$ per day', prompt: 'How much does the cost go up each day?', traps: [{ value: 1800, code: 'm-b-swap', message: 'That’s the starting cost.' }],
     hints: ['Compare neighbouring rows.', '2220 − 1800.', 'Check another pair.'], solution: '+$420 every day.' }),
   'w-tab-eq': expr('C', 420, 1800, 'd', { level: 'beginner', prompt: 'Write the table’s equation.' }),
-  'w-graph-eq': expr('C', 420, 1800, 'd', { level: 'intermediate', prompt: 'The production-cost graph passes through the marked points. Write its equation.', fig: { kind: 'grid', grid: BUDGET_GRID, points: [{ x: 0, y: 1800, label: '(0, 1800)' }, { x: 4, y: 3480, label: '(4, 3480)' }], line: [[0, 1800], [8, 5160]] },
-    hints: ['Read the y-intercept.', 'Slope: (3480 − 1800) ÷ (4 − 0).', '1680 ÷ 4 = 420.'] }),
+  'w-graph-eq': expr('U', UNIT2.m, UNIT2.b, 'd', { level: 'intermediate', prompt: 'A second film crew (the second unit) has its own cost graph, through the marked points. Write U, its cost for d days.', fig: { kind: 'grid', grid: UNIT2_GRID, points: [{ x: 0, y: UNIT2.b, label: `(0, ${UNIT2.b})` }, { x: 4, y: UNIT2.b + 4 * UNIT2.m, label: `(4, ${UNIT2.b + 4 * UNIT2.m})` }], line: [[0, UNIT2.b], [8, UNIT2.b + 8 * UNIT2.m]] },
+    hints: ['Read the intercept: where the line meets d = 0.', `Slope: (${UNIT2.b + 4 * UNIT2.m} − ${UNIT2.b}) ÷ (4 − 0).`, `${4 * UNIT2.m} ÷ 4 = ${UNIT2.m}.`] }),
   'w-ch-camera': expr('R', 95, 350, 'd', { level: 'intermediate', prompt: 'A camera package costs $350 to reserve, plus $95 for each filming day. Write R, the rental cost, for d days.' }),
   'w-ch-travel': expr('T', 140, 600, 'n', { level: 'intermediate', prompt: 'Travel costs $600, plus $140 lodging for each night n. Write the total T.' }),
   'w-ch-edit': expr('E', 65, 250, 'h', { level: 'advanced', prompt: 'An editor charges a $250 retainer plus $65 per editing hour h. Write the editing cost E.' }),
@@ -226,7 +230,7 @@ const M4 = {
     options: [opt('a', 'After 3 shoot days the modeled cost is $3,060', true), opt('b', 'It costs $3 per day after 3060 days', false, 'swap-xy', 'd is first, C second.'), opt('c', 'Day 3 costs $3,060 by itself', false, 'slope-as-start', 'It’s the total so far; each day adds 420.'), opt('d', 'The slope is 3060', false, 'm-b-swap', 'The slope is 420.')],
     hints: ['(d, C).', 'd = 3.', 'C = 3060 total.'], solution: 'After three shoot days, the total modeled cost is $3,060.' },
   'gr-s-yint': num(600, { ideas: ['intercepts'], level: 'beginner', label: 'S', unit: 'GB', prompt: 'S = 600 − 40h. What is the y-intercept (S when h = 0)?', traps: [{ value: 15, code: 'intercept-swap', message: '15 is the h-intercept. At h = 0, S = 600.' }],
-    hints: ['Set h = 0.', '600 − 40(0).', '600.'], solution: '(0, 600): 600 GB free before recording.' }),
+    hints: ['Set h = 0.', 'Every term with h becomes 0.', '600 − 40(0).'], solution: '(0, 600): 600 GB free before recording.' }),
   'gr-s-xint': num(15, { ideas: ['intercepts'], level: 'intermediate', label: 'h', unit: 'hours', prompt: 'And the x-intercept (h when S = 0)?', traps: [{ value: 600, code: 'intercept-swap', message: 'That’s the y-intercept. Set S = 0 and solve.' }, { value: -15, code: 'sign', message: '600 − 40h = 0 gives h = +15.' }, { value: 560, code: 'arithmetic', message: 'Solve 600 − 40h = 0.' }],
     hints: ['Set S = 0.', '600 − 40h = 0.', '40h = 600.'], solution: '600 − 40h = 0 → h = 15: (15, 0).' }),
   'gr-s-plot': { type: 'plot', ideas: ['graph', 'intercepts'], level: 'intermediate', prompt: 'Plot both intercepts of S = 600 − 40h; the line joins them.', grid: { x: [0, 16], y: [0, 640], sx: 1, sy: 40, profile: true, rect: true, xLabel: 'Hours h', yLabel: 'Free storage S (GB)', map: false }, connect: true,
@@ -235,8 +239,8 @@ const M4 = {
     options: [opt('a', 'After 15 hours of recording at this rate, the free storage reaches zero', true), opt('b', 'The card holds 15 GB', false, 'intercept-swap', 'It starts with 600 GB free.'), opt('c', 'They record 15 GB an hour', false, 'm-b-swap', 'The rate is 40 GB an hour.'), opt('d', 'Filming starts at hour 15', false, 'swap-xy', 'At hour 15 it ends.')],
     hints: ['At the x-intercept, S = 0.', 'h = 15.', 'No space left.'], solution: 'At 15 hours the modeled free storage is 0 (a simplified model).' },
   'gr-std-x': num(300, { ideas: ['intercepts'], level: 'intermediate', label: 'h', prompt: 'A different fictional model: 2h + S = 600. Find the h-intercept (set S = 0).', traps: [{ value: 600, code: 'intercept-swap', message: 'That’s the S-intercept.' }, { value: 1200, code: 'arithmetic', message: '2h = 600: divide by 2.' }],
-    hints: ['Set S = 0.', '2h = 600.', 'Divide by 2.'], solution: '2h = 600 → h = 300: the point (300, 0). (This is the correct intercept.)' }),
-  'gr-std-y': num(600, { ideas: ['intercepts'], level: 'intermediate', label: 'S', prompt: 'And the S-intercept (set h = 0)?', traps: [{ value: 300, code: 'intercept-swap', message: 'That’s the h-intercept.' }], hints: ['Set h = 0.', 'S = 600.', '(0, 600).'], solution: '(0, 600).' }),
+    hints: ['Set S = 0.', '2h = 600.', 'Divide by 2.'], solution: '2h = 600 → h = 300: the point (300, 0).' }),
+  'gr-std-y': num(600, { ideas: ['intercepts'], level: 'intermediate', label: 'S', prompt: 'And the S-intercept (set h = 0)?', traps: [{ value: 300, code: 'intercept-swap', message: 'That’s the h-intercept.' }], hints: ['Set h = 0.', 'The h term drops out: 2(0) = 0.', '2(0) + S = 600.'], solution: 'S = 600: the point (0, 600).' }),
   'gr-std2': { type: 'plot', ideas: ['graph', 'intercepts'], level: 'advanced', prompt: 'Graph 3x + 4y = 24 from its intercepts: plot both, and the line joins them.', grid: { x: [0, 10], y: [0, 8], sx: 1, sy: 1, profile: true, xLabel: 'x', yLabel: 'y', map: false }, connect: true,
     targets: [{ x: 8, y: 0, name: '(8, 0)' }, { x: 0, y: 6, name: '(0, 6)' }], hints: ['x-intercept: set y = 0.', '3x = 24 → x = 8.', 'y-intercept: 4y = 24 → y = 6.'], solution: '(8, 0) and (0, 6).' },
   'gr-h-m': num(0, { ideas: ['hv-lines'], level: 'beginner', label: 'Slope', prompt: 'A fixed equipment package: y = 700 credits whatever the number of hours. What is the slope?', traps: [{ value: 700, code: 'm-b-swap', message: '700 is the y-intercept. The output never changes, so the slope is 0.' }],
@@ -321,6 +325,7 @@ const M6 = {
     hints: ['S takes hours as input.', 'S(3): input 3 hours.', 'Output: free storage.'], solution: 'S(3) is the free storage after 3 hours: 600 − 120 = 480 GB.' },
   'fn-ctx-table': num(C(4), { ideas: ['fn-context', 'evaluate'], level: 'intermediate', label: 'C(4)', unit: '$', prompt: 'From the budget table, what is C(4)?', fig: { kind: 'table', rows: BUDGET_TABLE, headers: ['d', 'C(d)'] }, traps: [{ value: C(3), code: 'arithmetic', message: 'Read the row where d = 4.' }], hints: ['Find d = 4.', 'Read across.', 'C(4).'], solution: 'C(4) = 3480.' }),
   'fn-ctx-graph': num(Ef(2), { ideas: ['fn-context', 'evaluate'], level: 'advanced', label: 'E(2)', unit: 'credits', prompt: 'The graph shows E(h) = 120 + 90h. Read E(2).', fig: { kind: 'grid', grid: { x: [0, 6], y: [0, 700], sx: 1, sy: 50, profile: true, rect: true, xLabel: 'Editor-hours h', yLabel: 'Cost E (credits)', map: false }, points: [{ x: 2, y: Ef(2), label: '' }], line: [[0, 120], [6, 660]] },
+    traps: [{ value: Ef(1), code: 'read-wrong-x', message: 'That’s E(1). Find h = 2 on the horizontal axis, then go up to the line.' }, { value: Ef(2) - Ef(0), code: 'missing-intercept', message: 'Add the starting 120 credits: E(2) = 120 + 90(2).' }],
     hints: ['Find h = 2 on the horizontal axis.', 'Go up to the line.', 'Or calculate 120 + 90(2).'], solution: 'E(2) = 120 + 180 = 300 credits.' }),
   'fn-ctx-write': { type: 'choice', ideas: ['fn-context'], level: 'advanced', prompt: 'Write “the editing cost after 6 editor-hours” in function notation.',
     options: [opt('a', 'E(6)', true), opt('b', '6(E)', false, 'swap-xy', 'The function name comes first; the input goes in the brackets.'), opt('c', 'E × 6', false, 'fn-multiply', 'Function notation, not multiplication.'), opt('d', 'h(6)', false, 'swap-xy', 'The function is E; h is its input.')],
@@ -333,7 +338,7 @@ export const isFunctionPairs = pairs => pairs.every(([x, y]) => pairs.filter(p =
 export function fnPractice(n) {
   const [F_, x, b, m, k] = pick(FN_PRACTICE, n), out = b + m * k, rel = pick(RELS, n), isF = isFunctionPairs(rel);
   return tidy({ brief: `Production function ${n + 1}: ${F_}(${x}) = ${b} ${m < 0 ? '− ' + -m : '+ ' + m}${x}.`,
-    'fx-eval': num(out, { ideas: ['evaluate'], level: 'advanced', label: `${F_}(${k})`, prompt: `Evaluate ${F_}(${k}).`, traps: [{ value: (b + m) * k, code: 'fn-multiply', message: `Substitute ${k} for ${x}; only ${m} is multiplied by it.` }], hints: [`Replace ${x} with ${k}.`, `${m} × ${k} = ${m * k}.`, `${b} + (${m * k}).`], solution: `${F_}(${k}) = ${b} + ${m}(${k}) = ${out}.` }),
+    'fx-eval': num(out, { ideas: ['evaluate'], level: 'advanced', label: `${F_}(${k})`, prompt: `Evaluate ${F_}(${k}).`, traps: [{ value: (b + m) * k, code: 'fn-multiply', message: `Substitute ${k} for ${x}; only ${m} is multiplied by it.` }], hints: [`Replace ${x} with ${k}.`, `${S(m)} × ${k} = ${S(m * k)}.`, `${b} + (${S(m * k)}).`], solution: `${F_}(${k}) = ${b} ${m < 0 ? '− ' + -m : '+ ' + m}(${k}) = ${b} ${m * k < 0 ? '− ' + -(m * k) : '+ ' + m * k} = ${out}.` }),
     'fx-func': { type: 'choice', inline: true, keepOrder: true, ideas: ['is-function'], level: 'advanced', prompt: `Is the relation ${rel.map(p => `(${p[0]}, ${p[1]})`).join(', ')} a function?`, options: [opt('y', 'Function', isF, isF ? 'every-relation' : 'every-relation', 'An input repeats with a different output.'), opt('n', 'Not a function', !isF, 'shared-output', 'No input has two outputs (repeated outputs are fine).')],
       hints: ['Look for repeated inputs.', 'Do they have different outputs?', 'Repeated outputs don’t matter.'], solution: isF ? 'A function: no input has two different outputs.' : 'Not a function: an input has two different outputs.' } });
 }
@@ -353,18 +358,18 @@ export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrang
 export const FINAL_SETS = [
   { two: [[2, 1600], [6, 2800]], desc: { note: 'A drone package: $480 to book, plus $135 per flight day d.', y: 'D', x: 'd', m: 135, b: 480 }, std: { eq: '3C - 1500d = 2400', y: 'C', x: 'd' }, ps: [250, 4, 2100], hv: { vertical: 3 }, ints: '5x + 2y = 20', model: [310, 1200, 7], fn: ['S', 'h', 800, -50, 6], rel: [[1, 3], [2, 3], [3, 5], [4, 7]] },
   { two: [[1, 950], [4, 1730]], desc: { note: 'Sound design: a $300 setup fee plus $75 per hour h.', y: 'A', x: 'h', m: 75, b: 300 }, std: { eq: 'S + 30h = 450', y: 'S', x: 'h' }, ps: [-60, 3, 520], hv: { m: 0, b: 400 }, ints: '2x + 3y = 18', model: [180, 900, 10], fn: ['E', 'h', 150, 80, 7], rel: [[2, 4], [2, 6], [3, 8], [5, 9]] },
-  { two: [[3, 2190], [7, 3510]], desc: { note: 'Lighting rental: $650 up front plus $220 per night n.', y: 'L', x: 'n', m: 220, b: 650 }, std: { eq: '2E - 180h = 400', y: 'E', x: 'h' }, ps: [140, 5, 1300], hv: { vertical: 5 }, ints: '4x + 5y = 40', model: [450, 2000, 6], fn: ['C', 'd', 1800, 420, 7], rel: [[0, 1], [1, 2], [2, 1], [3, 2]] },
+  { two: [[3, 2190], [7, 3510]], desc: { note: 'Lighting rental: $650 up front plus $220 per night n.', y: 'L', x: 'n', m: 220, b: 650 }, std: { eq: '2E - 180h = 400', y: 'E', x: 'h' }, ps: [140, 5, 1300], hv: { vertical: 5 }, ints: '4x + 5y = 40', model: [450, 2000, 6], fn: ['G', 'd', 250, 65, 8], rel: [[0, 1], [1, 2], [2, 1], [3, 2]] },
   { two: [[2, 860], [5, 1610]], desc: { note: 'An FPV pilot: $200 travel plus $160 per session s.', y: 'P', x: 's', m: 160, b: 200 }, std: { eq: '4B + 1600d = 20000', y: 'B', x: 'd' }, ps: [-35, 6, 390], hv: { m: 0, b: 250 }, ints: '3x + 2y = 12', model: [95, 400, 12], fn: ['R', 'c', 30, 6, 9], rel: [[4, 1], [5, 2], [4, 3], [6, 4]] }
 ];
 export const FINAL_IDS = ['fa-2pt', 'fa-desc', 'fb-mb', 'fb-mean', 'fc-ps', 'fc-conv', 'fd-ints', 'fd-hv', 'fe-dom', 'fe-range', 'ff-eval', 'ff-func'];
-export const PASS_MARK = 10;   // of 12, right without the solution shown
+export const PASS_MARK = 10;   // of 12 (83%), right on the first try (hints allowed): LAB.final.firstTry
 export function finalQuestions(roundNo) {
   const X = pick(FINAL_SETS, roundNo - 1), [[x1, y1], [x2, y2]] = X.two, m2 = new Frac(y2 - y1, x2 - x1), b2 = Frac.of(y1).sub(m2.mul(x1));
   const L = lineOf(X.std.eq, X.std.x.toLowerCase(), X.std.y.toLowerCase()), [pm, px, py] = X.ps, pb = Frac.of(py).sub(Frac.of(pm).mul(px));
   const I = lineOf(X.ints, 'x', 'y'), xi = I.b.neg().div(I.m), yi = I.b;
   const [rate, fixed, max] = X.model, [F_, fx, fb, fm, fk] = X.fn, isF = isFunctionPairs(X.rel);
   const hvGrid = X.hv.vertical !== undefined ? { x: [0, 8], y: [0, 8], map: false } : { x: [0, 8], y: [0, 500], sx: 1, sy: 50, profile: true, rect: true, xLabel: 'Hours', yLabel: 'Credits', map: false };
-  return tidy({
+  return arrange(tidy({
     set: X,
     'fa-2pt': expr('C', m2, b2, 'd', { level: 'advanced', prompt: `Two budget checkpoints: day ${x1} cost ${money(y1)}, day ${x2} cost ${money(y2)}. Write the equation C = md + b.`, hints: ['Slope = change in cost ÷ change in days.', `(${y2} − ${y1}) ÷ (${x2} − ${x1}).`, 'Then substitute a point for b.'] }),
     'fa-desc': expr(X.desc.y, X.desc.m, X.desc.b, X.desc.x, { level: 'intermediate', prompt: `${X.desc.note} Write ${X.desc.y}.` }),
@@ -381,7 +386,7 @@ export function finalQuestions(roundNo) {
     'ff-eval': num(fb + fm * fk, { ideas: ['evaluate'], level: 'intermediate', label: `${F_}(${fk})`, prompt: `${F_}(${fx}) = ${fb} ${fm < 0 ? '− ' + -fm : '+ ' + fm}${fx}. Evaluate ${F_}(${fk}).`, traps: [{ value: (fb + fm) * fk, code: 'fn-multiply', message: `Substitute ${fk} for ${fx}.` }], hints: [`Replace ${fx} with ${fk}.`, `${fm} × ${fk}.`, `Add ${fb}.`], solution: `${F_}(${fk}) = ${fb + fm * fk}.` }),
     'ff-func': { type: 'choice', inline: true, keepOrder: true, ideas: ['is-function'], level: 'intermediate', prompt: `Is ${X.rel.map(p => `(${p[0]}, ${p[1]})`).join(', ')} a function?`, options: [opt('y', 'Function', isF, 'every-relation', 'An input repeats with a different output.'), opt('n', 'Not a function', !isF, 'shared-output', 'Repeated outputs are fine; no input has two outputs.')],
       hints: ['Repeated inputs?', 'Different outputs for them?', 'Outputs may repeat.'], solution: isF ? 'A function.' : 'Not a function: an input has two outputs.' }
-  });
+  }), ":r" + roundNo);
 }
 
 export function questionKinds() {

@@ -16,6 +16,7 @@ const V = await import(new URL('../learning-lab/lesson-kit/validate.js', import.
 const { ACTIVITIES } = await import('../content/classes/activities.mjs');
 const { loadClasses } = await import('../content/classes/model.mjs');
 
+const fs = await import('node:fs');
 let pass = 0, fail = 0;
 const ok = (name, cond, detail) => { cond ? pass++ : fail++; if (!cond || process.argv.includes('-v')) console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${!cond && detail !== undefined ? '  -> ' + JSON.stringify(detail) : ''}`); };
 const mb = (eq, x, y) => { const L = EQ.lineOf(eq, x, y); return L && !L.vertical ? [Number(L.m), Number(L.b)] : L; };
@@ -123,6 +124,20 @@ ok('Every question kind maps to real skills', Object.keys(K).every(k => (act.tra
 ok('It covers all six topics and every skill of Unit 4', (m => m.length === 18 && m.every(s => act.skills.includes(s.id)))(model.skills.filter(s => s.topic.unit.title === 'Linear Equations and Functions' && s.topic.course.id === 'alg1')), model.skills.filter(s => s.topic.unit.title === 'Linear Equations and Functions' && s.topic.course.id === 'alg1' && !act.skills.includes(s.id)).map(s => s.id));
 ok('Each topic opens its own stage', Object.keys(act.stages).length === 6 && Object.values(act.stages).every(s => Q.MISSIONS.some(m => m.id === s.route)));
 ok('Graded ids are unique across stages, and no id clashes with practice or certification ids', (() => { const seen = new Set(); const stage = Q.MISSIONS.every(m => m.graded.every(id => Q.QUESTIONS[id] && !seen.has(id) && seen.add(id))); const other = [...Q.TWO_POINT_IDS, ...Q.SI_PRACTICE_IDS, ...Q.PS_PRACTICE_IDS, ...Q.DOMAIN_PRACTICE_IDS, ...Q.FN_PRACTICE_IDS, ...Q.FINAL_IDS]; return stage && other.every(id => !seen.has(id)) && new Set(other).size === other.length; })());
+
+// ---- 10. Review fixes (reports/frame-the-line-review.md, 2026-12-05) ----
+const LABSRC = fs.readFileSync(new URL('frame-the-line.js', base), 'utf8');
+ok('F1: the certification counts only answers right on the first try', /passMark: PASS_MARK, firstTry: true/.test(LABSRC) && /right on the first try this round/.test(LABSRC));
+const fbPos = [1, 2, 3, 4].map(r => Q.finalQuestions(r)['fb-mean'].options.findIndex(o => o.correct));
+ok('F2: the final\'s fb-mean right answer moves between rounds', new Set(fbPos).size > 1, fbPos);
+ok('F2: ff-func keeps its Function / Not a function order', [1, 2, 3, 4].every(r => Q.finalQuestions(r)['ff-func'].options.map(o => o.id).join('') === 'yn'));
+const g = Q.QUESTIONS['fn-ctx-graph'];
+ok('F6: fn-ctx-graph has traps (E(1), and 90(2) with no intercept)', g.traps.length === 2 && g.traps.every(t => V.checkNumber(g, String(t.value)).code === t.code && Q.MISCONCEPTIONS[t.code]));
+ok('F7: practice evaluation solutions use a real minus, never "+ -"', Q.FN_PRACTICE.every((_, n) => !/\+ -|\+ \(-/.test(Q.fnPractice(n)['fx-eval'].solution + Q.fnPractice(n)['fx-eval'].hints.join(' '))));
+ok('F8: gr-s-yint and gr-std-y hints 1–2 don\'t state the answer', ['gr-s-yint', 'gr-std-y'].every(id => Q.QUESTIONS[id].hints.slice(0, 2).every(h => !/^S = 600\.?$|^600\.?$/.test(h))));
+ok('F9: Stage 1 "From a graph" is a different line (U = 350d + 1200), checked against its own marked points', Q.QUESTIONS['w-graph-eq'].answer === '350d + 1200' && E.checkExpression(Q.QUESTIONS['w-graph-eq'], '1200 + 350d').correct && Q.QUESTIONS['w-graph-eq'].fig.points.every(p => p.y === 1200 + 350 * p.x));
+ok('F10: gr-std-x solution has no leftover note', !/correct intercept/.test(Q.QUESTIONS['gr-std-x'].solution));
+ok('F11: no final round evaluates the stage model C(d) = 1800 + 420d', [1, 2, 3, 4].every(r => !/1800 \+ 420/.test(Q.finalQuestions(r)['ff-eval'].prompt)));
 
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

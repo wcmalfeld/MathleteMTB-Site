@@ -123,3 +123,45 @@ $ (every scripts/test-*.mjs except the 7 live-Supabase suites)
 ## Changes made during review
 
 None.
+
+## Fixes applied after review (2026-12-05)
+
+The owner wrote "I approve" on 2026-12-05. That approved F1, F2 and F6–F12 as build fixes, and F3 with F5 as a spec addendum. Applied the same day:
+
+| # | Fix | Where |
+|---|---|---|
+| F1 | `firstTry: true` on the final, and "right on the first try this round" in the not-yet message. The `PASS_MARK` comment was updated. | `frame-the-line.js`, `logic/questions.js` |
+| F2 | The final's choice options rotate by id and round (`arrange(…, ':r' + roundNo)`). Round 1–4 positions of `fb-mean`'s right answer: 1, 2, 0, 3. | `logic/questions.js` |
+| F6 | `fn-ctx-graph` traps: 210 → `read-wrong-x` (a new code, "Reading a graph at the wrong input"), 180 → `missing-intercept`. | `logic/questions.js` |
+| F7 | `fx-eval` solution and hints use a real minus: "S(9) = 600 − 40(9) = 600 − 360 = 240." | `logic/questions.js` |
+| F8 | New hints: `gr-s-yint` "Set h = 0." / "Every term with h becomes 0." / "600 − 40(0)."; `gr-std-y` "Set h = 0." / "The h term drops out: 2(0) = 0." / "2(0) + S = 600." | `logic/questions.js` |
+| F9 | `w-graph-eq` is now a second crew's line, U = 350d + 1200, through (0, 1200) and (4, 2600), with its own grid. | `logic/questions.js` |
+| F10 | The `gr-std-x` solution no longer has the "(This is the correct intercept.)" note. | `logic/questions.js` |
+| F11 | Round 3's `ff-eval` uses G(d) = 250 + 65d (G(8) = 770). | `logic/questions.js` |
+| F12 | The production board's (0, 1800) label sits under its point. The kit's `plot.js` gained an opt-in mark option, `labelBelow`; no other lab uses it. | `components/labs.js`, `lesson-kit/plot.js` |
+
+Also: `index.html` loads `main.js?v=3`; `docs/FRAME-THE-LINE.md` has a "Review fixes" section; `scripts/test-frame-the-line.mjs` gained 9 checks (one per fix).
+
+**F3 and F5:** written as `lesson-specifications/drafts/frame-the-line-addendum-1.md`, which awaits Gate B. Its answer key: `addendum-keys.mjs` (scratchpad), 75 passed, 0 failed.
+
+**F4:** still open. The owner is to confirm the rights to the three stage photos.
+
+### Checks after the fixes
+
+```
+node scripts/test-frame-the-line.mjs  → 68/68 checks passed.
+node scripts/check-site.mjs           → 540/540 checks passed.
+29 offline suites                     → 29 suites, 0 failed
+build-classes / build-catalog / build-knowledge-base → no change to generated files (kinds unchanged), so no SQL to re-run
+
+Browser (e2e/ftr-fixes.mjs) → 9 ok, 0 failed, no page errors:
+  F1: 12 right only on a retry → "0 of 12 right on the first try this round", not certified
+  F1: 10 of 12 right first time → CERTIFIED FILM PRODUCER
+  F2: round 1 fb-mean options: "480 units in total", "The total cost", "The fixed amount…", "$480 for each unit"
+  F11: round 1 ff-eval doesn't show the stage model
+  F9: w-graph-eq shows "U =" and the (4, 2600) point; "1200 + 350d" → "Right, first try."
+  F6: 210 → "That's E(1). Find h = 2 on the horizontal axis…"; 180 → "Add the starting 120 credits…"
+  F12: the (0, 1800) label sits under its point (screenshot looked at)
+```
+
+**Verdict:** still NEEDS REVISION until addendum 1 is built and reviewed and F4 is answered.

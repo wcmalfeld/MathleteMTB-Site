@@ -1,7 +1,7 @@
 ---
 slug: map-the-line
 stage: review
-verdict: needs-revision
+verdict: pass (after fixes and addendum 1; originally needs-revision)
 previous: none (built before the current workflow; no implementation report)
 reviewed_on: 2026-12-05
 ---
@@ -179,3 +179,7 @@ Screenshots looked at: the plotted profile at 390 px (clean, no overlapping labe
 ```
 
 **Still open:** M3 and M10, in addendum 1 (Gate B, then `/implement-mathlete-lesson map-the-line-addendum-1`). After that, Gate C for the lab as a whole.
+
+## Gate C
+
+Signed off by the owner on 2026-12-05 ("I approve, and I sign off on gate C"), after addendum 1 had been built, reviewed (`map-the-line-addendum-1-review.md`) and signed off. M1–M10 are all closed. Still open, outside this review: committing the changes, and P1 (the kit's "with no hints" score line).
