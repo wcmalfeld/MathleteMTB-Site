@@ -93,7 +93,7 @@ function checkQ(id, x, where) {
   if (x.type === 'fields') { if (!V.checkFields(x.fields, Object.fromEntries(x.fields.map(f => [f.id, String(f.answer)]))).correct) bad.push('own answer'); }
   if (x.type === 'expression') { if (!E.checkExpression(x, x.answer).correct) bad.push('own answer'); if ((x.traps || []).some(t => E.checkExpression(x, t.expr).correct)) bad.push('trap = answer'); }
   if (x.type === 'line') { if (!EQ.checkLine(x, x.answer).correct) bad.push('own answer'); if ((x.traps || []).some(t => EQ.checkLine(x, t.eq).correct)) bad.push('trap = answer'); }
-  if (x.type === 'interval' && !IV.checkInterval(x, x.answer).correct) bad.push('own answer');
+  if (x.type === 'interval') { if (!IV.checkInterval(x, x.answer).correct) bad.push('own answer'); if ((x.traps || []).some(t => IV.checkInterval(x, t.text).correct || IV.checkInterval(x, t.text).code !== t.code)) bad.push('interval trap'); }
   if (x.type === 'choice' && x.options.filter(o => o.correct).length !== 1) bad.push('one right');
   if ((x.type === 'choice' || x.type === 'multi') && new Set(x.options.map(o => o.text)).size !== x.options.length) bad.push('dup options');
   if (x.type === 'multi' && !x.options.some(o => o.correct)) bad.push('none right');
@@ -103,7 +103,7 @@ function checkQ(id, x, where) {
   return bad.length ? `${where} ${id}: ${bad.join(', ')}` : null;
 }
 const problems = Object.entries(Q.QUESTIONS).map(([id, x]) => checkQ(id, x, 'stage')).filter(Boolean);
-for (const [list, fn, ids, name] of [[Q.TWO_POINT_PRACTICE, Q.twoPointPractice, Q.TWO_POINT_IDS, 'two-point'], [Q.SI_PRACTICE, Q.siPractice, Q.SI_PRACTICE_IDS, 'si'], [Q.PS_PRACTICE, Q.psPractice, Q.PS_PRACTICE_IDS, 'ps'], [Q.DOMAIN_PRACTICE, Q.domainPractice, Q.DOMAIN_PRACTICE_IDS, 'domain'], [Q.FN_PRACTICE, Q.fnPractice, Q.FN_PRACTICE_IDS, 'fn']])
+for (const [list, fn, ids, name] of [[Q.TWO_POINT_PRACTICE, Q.twoPointPractice, Q.TWO_POINT_IDS, 'two-point'], [Q.SI_PRACTICE, Q.siPractice, Q.SI_PRACTICE_IDS, 'si'], [Q.PS_PRACTICE, Q.psPractice, Q.PS_PRACTICE_IDS, 'ps'], [Q.DOMAIN_PRACTICE, Q.domainPractice, Q.DOMAIN_PRACTICE_IDS, 'domain'], [Q.FN_PRACTICE, Q.fnPractice, Q.FN_PRACTICE_IDS, 'fn'], [Q.GRAPH_PRACTICE, Q.graphPractice, Q.GRAPH_PRACTICE_IDS, 'graph']])
   for (let n = 0; n < list.length; n++) { const S_ = fn(n); for (const id of ids) { const r = checkQ(id, S_[id], name + n); if (r) problems.push(r); } }
 for (let r = 1; r <= Q.FINAL_SETS.length; r++) { const X = Q.finalQuestions(r); for (const id of Q.FINAL_IDS) { const x = checkQ(id, X[id], 'round' + r); if (x) problems.push(x); } }
 ok('Every stage, practice and certification question is well-formed and accepts its own answer (traps never do)', problems.length === 0, problems.slice(0, 6));
@@ -138,6 +138,56 @@ ok('F8: gr-s-yint and gr-std-y hints 1–2 don\'t state the answer', ['gr-s-yint
 ok('F9: Stage 1 "From a graph" is a different line (U = 350d + 1200), checked against its own marked points', Q.QUESTIONS['w-graph-eq'].answer === '350d + 1200' && E.checkExpression(Q.QUESTIONS['w-graph-eq'], '1200 + 350d').correct && Q.QUESTIONS['w-graph-eq'].fig.points.every(p => p.y === 1200 + 350 * p.x));
 ok('F10: gr-std-x solution has no leftover note', !/correct intercept/.test(Q.QUESTIONS['gr-std-x'].solution));
 ok('F11: no final round evaluates the stage model C(d) = 1800 + 420d', [1, 2, 3, 4].every(r => !/1800 \+ 420/.test(Q.finalQuestions(r)['ff-eval'].prompt)));
+
+// ---- 11. Spec addendum 1 (lesson-specifications/approved/algebra-1/frame-the-line-addendum-1.md) ----
+const KCS = Q.KNOWLEDGE_CHECKS, QQ = id => Q.QUESTIONS[id];
+const exprTrap = (id, t, c) => (r => !r.correct && r.code === c)(E.checkExpression(QQ(id), t));
+ok('A2: six stages, three objectives each (18), and three knowledge-check questions per stage', Object.keys(Q.STAGE_OBJECTIVES).length === 6 && Object.values(Q.STAGE_OBJECTIVES).every(o => o.length === 3) && Q.MISSIONS.every(m => KCS[m.id].length === 3 && KCS[m.id].every(id => m.graded.includes(id) && QQ(id))));
+ok('A10 kc-wr-1: b = 1030 − 780 = 250; R = 260d + 250, with its three traps', QQ('kc-wr-1').answer === '260d + 250' && E.checkExpression(QQ('kc-wr-1'), '250 + 260d').correct && exprTrap('kc-wr-1', '250d + 260', 'm-b-swap') && exprTrap('kc-wr-1', '260d', 'missing-intercept') && exprTrap('kc-wr-1', '260d + 1030', 'two-point-sub'));
+ok('A10 kc-wr-2: m = 1950 ÷ 3 = 650, b = 400; trap 730w = 3650 ÷ 5', QQ('kc-wr-2').answer === '650w + 400' && E.checkExpression(QQ('kc-wr-2'), '400 + 650w').correct && exprTrap('kc-wr-2', '730w', 'two-point-sub') && exprTrap('kc-wr-2', '400w + 650', 'm-b-swap'));
+ok('A10 kc-wr-3: M = 45s + 900', QQ('kc-wr-3').answer === '45s + 900' && exprTrap('kc-wr-3', '900s + 45', 'm-b-swap') && exprTrap('kc-wr-3', '45s', 'missing-intercept'));
+ok('A10 kc-si-1: m = −35, b = 1400; swapped and sign traps', (F => F.correct)(V.checkFields(QQ('kc-si-1').fields, { m: '-35', b: '1400' })) && V.checkFields(QQ('kc-si-1').fields, { m: '1400', b: '-35' }).fields.every(f => f.code === 'm-b-swap') && V.checkFields(QQ('kc-si-1').fields, { m: '35', b: '1400' }).fields[0].code === 'slope-direction');
+ok('A10 kc-si-2: −150 per flight; the budget runs out after 16 flights', QQ('kc-si-2').options.find(o => o.correct).text === 'The budget goes down by $150 for each flight' && /16 flights/.test(QQ('kc-si-2').solution) && 2400 - 150 * 16 === 0);
+ok('A10 kc-si-3: 5C − 2000d = 7500 → C = 400d + 1500 (lineOf); not dividing → distribute-error', (L => L.m.eq(400) && L.b.eq(1500))(EQ.lineOf('5C - 2000d = 7500', 'd', 'c')) && QQ('kc-si-3').answer === '400d + 1500' && exprTrap('kc-si-3', '2000d + 7500', 'distribute-error'));
+ok('A10 kc-ps-1: C − 980 = 75(d − 4) and an equivalent ordering; ps-sign and swap-xy traps; slope-intercept form refused', EQ.checkLine(QQ('kc-ps-1'), 'C - 980 = 75(d - 4)').correct && EQ.checkLine(QQ('kc-ps-1'), 'C - 980 = 75(-4 + d)').correct && EQ.checkLine(QQ('kc-ps-1'), 'C + 980 = 75(d + 4)').code === 'ps-sign' && EQ.checkLine(QQ('kc-ps-1'), 'C - 4 = 75(d - 980)').code === 'swap-xy' && !EQ.checkLine(QQ('kc-ps-1'), 'C = 75d + 680').correct);
+ok('A10 kc-ps-2: C = 75d + 680; traps 75d + 976 and 75d − 1280', QQ('kc-ps-2').answer === '75d + 680' && exprTrap('kc-ps-2', '75d + 976', 'distribute-error') && exprTrap('kc-ps-2', '75d - 1280', 'ps-sign'));
+ok('A10 kc-ps-3: point-slope is the one right form', QQ('kc-ps-3').options.find(o => o.correct).text === 'Point-slope form' && QQ('kc-ps-3').options.filter(o => !o.correct).every(o => o.code === 'form-choice'));
+ok('A10 kc-gr-1: (0, 2), (1, 5), (2, 8) on y = 3x + 2', JSON.stringify(QQ('kc-gr-1').targets.map(t => [t.x, t.y])) === '[[0,2],[1,5],[2,8]]');
+ok('A10 kc-gr-2: 3x + 5y = 30 → (10, 0), (0, 6); swapped → intercept-swap', V.checkFields(QQ('kc-gr-2').fields, { x: '10', y: '6' }).correct && V.checkFields(QQ('kc-gr-2').fields, { x: '6', y: '10' }).fields.every(f => f.code === 'intercept-swap'));
+ok('A10 kc-gr-3: d = 6, undefined slope; both wrong options hv-swap', QQ('kc-gr-3').options.find(o => o.correct).text === 'd = 6, undefined slope' && QQ('kc-gr-3').options.filter(o => !o.correct).every(o => o.code === 'hv-swap'));
+ok('A10 kc-dr-1: range [20, 100] (or 20 ≤ B ≤ 100); [0, 4] → swap-xy, (20, 100) → open-closed', IV.checkInterval(QQ('kc-dr-1'), '[20, 100]').correct && IV.checkInterval(QQ('kc-dr-1'), '20 <= B <= 100').correct && IV.checkInterval(QQ('kc-dr-1'), '[0, 4]').code === 'swap-xy' && IV.checkInterval(QQ('kc-dr-1'), '(20, 100)').code === 'open-closed');
+ok('A10 kc-dr-2: whole numbers 0 to 12; codes all-reals, discrete-continuous, ignore-constraints', QQ('kc-dr-2').options.find(o => o.correct).text === 'Whole numbers from 0 to 12' && ['all-reals', 'discrete-continuous', 'ignore-constraints'].every(c => QQ('kc-dr-2').options.some(o => o.code === c)));
+ok('A10 kc-dr-3: L(2) = 110, L(10) = 350; [2, 10] → swap-xy, [50, 350] → ignore-constraints, (110, 350) → open-closed', QQ('kc-dr-3').answer === '[110, 350]' && IV.checkInterval(QQ('kc-dr-3'), '110 <= L <= 350').correct && IV.checkInterval(QQ('kc-dr-3'), '[2, 10]').code === 'swap-xy' && IV.checkInterval(QQ('kc-dr-3'), '[50, 350]').code === 'ignore-constraints' && IV.checkInterval(QQ('kc-dr-3'), '(110, 350)').code === 'open-closed');
+ok('A10 kc-fn-1: a function (fixed order, "Not a function" → shared-output)', QQ('kc-fn-1').options.map(o => o.id).join('') === 'yn' && QQ('kc-fn-1').options[0].correct && QQ('kc-fn-1').options[1].code === 'shared-output');
+ok('A10 kc-fn-2: P(6) = 1250 − 450 = 800; traps 7050 (fn-multiply) and 1700 (slope-direction)', QQ('kc-fn-2').answer === 800 && V.checkNumber(QQ('kc-fn-2'), '7050').code === 'fn-multiply' && V.checkNumber(QQ('kc-fn-2'), '1700').code === 'slope-direction');
+ok('A10 kc-fn-3: A(5) = 42 means after 5 days, 42 clips', QQ('kc-fn-3').options.find(o => o.correct).text === 'After 5 days, 42 clips have been approved');
+const GXV = [[10, 4], [6, 8], [8, 4], [2, 5], [3, 9], [6, 4]];
+ok('A10 Stage 4 practice: six equations with the spec\'s intercepts, all within 0–10, none repeating a stage, check or final equation', Q.GRAPH_PRACTICE.length === 6 && GXV.every(([X, Y], n) => { const P = Q.graphPractice(n); return V.checkFields(P['gx-ints'].fields, { x: String(X), y: String(Y) }).correct && JSON.stringify(P['gx-plot'].targets.map(t => [t.x, t.y])) === JSON.stringify([[X, 0], [0, Y]]); }) && !Q.GRAPH_PRACTICE.some(e => ['3x + 4y = 24', '3x + 5y = 30', ...Q.FINAL_SETS.map(s => s.ints)].includes(e)));
+const LABSRC2 = fs.readFileSync(new URL('frame-the-line.js', base), 'utf8');
+ok('A6: predictions in Stages 1, 3, 4, 5 and 6 (Stage 2 keeps its own), and their answers stay hidden until the reveal', ['per-day', 'same-line', 'full-card', 'neg-days', 'repeat-out', 'faster'].every(p => LABSRC2.includes("predict(ctx, '" + p + "'")) && (LABSRC2.match(/note\('key', 'one line, two forms'/g) || []).length === 1 && /reveal: reveal\(ctx, 'outputs may repeat'[^\n]*note\('key', 'function'/.test(LABSRC2));
+ok('A7 fb-explain: a written box after Part B, saved per round, listed for the tutor, not one of the 12 marked questions', /card\('Part B', 'Slope-intercept form', A\('fb-mb'\), A\('fb-mean'\), explainBox\(ctx, F, key\)\)/.test(LABSRC2) && /'fb-explain:' \+ key/.test(LABSRC2) && !Q.FINAL_IDS.includes('fb-explain') && Q.FINAL_IDS.length === 12 && Q.PASS_MARK === 10);
+ok('A10 fb-explain samples: each round\'s note states its b and m', Q.FINAL_SETS.every(s => s.desc.note.includes('$' + s.desc.b) && s.desc.note.includes('$' + s.desc.m)));
+ok('B4: 126 question kinds (106 + 18 knowledge checks + 2 practice), each mapped to skills', Object.keys(Q.questionKinds()).length === 126 && Object.keys(Q.questionKinds()).every(k => (act.tracking.questions[k] || []).length));
+ok('B4: kc-wr-1, kc-wr-2 and kc-ps-3 also map their finer skills', act.tracking.questions['kc-wr-1'].includes('alg1.writing-linear-equations.from-slope-and-point') && act.tracking.questions['kc-wr-2'].includes('alg1.writing-linear-equations.from-two-points') && act.tracking.questions['kc-ps-3'].includes('alg1.point-slope-form.choose-a-form'));
+// Option (a): badges earned under the old question lists are kept.
+{
+  const { LAB, keepEarlierBadges } = await import(new URL('frame-the-line.js', base)).catch(() => ({}));
+  const { createProgress } = await import(new URL('../learning-lab/lesson-kit/progress.js', import.meta.url));
+  const { earnedBadges } = await import(new URL('../learning-lab/dream-line-project/components/park.js', import.meta.url));
+  const mem = () => { const m = {}; return { load: k => m[k] || null, save: (k, v) => { m[k] = v; }, remove: k => { delete m[k]; } }; };
+  if (LAB) {
+    const mk = () => createProgress({ lesson: { id: 'frame-the-line', sections: LAB.missions.map(m => ({ id: m.id, graded: m.graded })), questions: Q.QUESTIONS }, storage: mem() });
+    const old = mk();   // a returning student: every old question and practice sheet done, before the addendum
+    for (const [mid, L] of Object.entries(Q.LEGACY_STAGES)) { for (const id of L.graded) old.attempt(id, null, 'x', true, {}); const PR = LAB.missions.find(m => m.id === mid).practice; if (PR && mid !== 'graph') for (const id of PR.ids) old.attempt(id, 'v0', 'x', true, {}); }
+    keepEarlierBadges(old);
+    ok('Option (a): a returning student keeps all six badges without the new questions', earnedBadges(old, LAB.missions).size === 6);
+    // a new student (the migration runs before any answer): the old questions alone aren't enough
+    const newer = mk(); keepEarlierBadges(newer); for (const L of Object.values(Q.LEGACY_STAGES)) for (const id of L.graded) newer.attempt(id, null, 'x', true, {});
+    ok('Option (a): a new student needs the knowledge check (and, in Stage 4, the practice) for each badge', earnedBadges(newer, LAB.missions).size === 0);
+    for (const m of LAB.missions) { for (const id of KCS[m.id]) newer.attempt(id, null, 'x', true, {}); if (m.practice) for (const id of m.practice.ids) newer.attempt(id, 'v0', 'x', true, {}); }
+    ok('Option (a): with the knowledge checks and practice done, a new student earns all six', earnedBadges(newer, LAB.missions).size === 6);
+  } else ok('frame-the-line.js imports in Node for the badge test', false);
+}
 
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

@@ -123,5 +123,20 @@ The retroactive review (`lesson-specifications/reports/frame-the-line-review.md`
 The question kinds are unchanged, so there's no SQL to re-run for these fixes. The test suite now has 68 checks.
 
 **Still open:**
-- F3 and F5 are covered by `lesson-specifications/drafts/frame-the-line-addendum-1.md`, which awaits approval.
+- F3 and F5 are covered by spec addendum 1 (below), approved and built 2026-12-05.
 - F4: the owner is to confirm the rights to the three stage photos.
+
+## Spec addendum 1 (2026-12-05)
+
+`lesson-specifications/approved/algebra-1/frame-the-line-addendum-1.md` adds the teaching-framework steps the lab was missing (review F3) and one written explanation in the final (F5). Report: `lesson-specifications/reports/frame-the-line-addendum-1-implementation.md`.
+
+- **Objectives:** every stage opens with "In this stage you will:", three items per stage (`STAGE_OBJECTIVES`, 18 in all).
+- **Predictions:** Stages 1, 3, 4, 5 and 6 gained a "Predict first" box (`per-day`, `same-line`, `full-card`, `neg-days`, `repeat-out`), through Unit 1's shared `predict()`. The activity's questions and key note appear only after the student locks in. Stage 2 keeps its own (`faster`).
+- **Knowledge checks:** a "Check your understanding" card (`ft-<stage>-kc`) before each stage's independent practice, three questions each (`kc-wr-*`, `kc-si-*`, `kc-ps-*`, `kc-gr-*`, `kc-dr-*`, `kc-fn-*`). They count toward the stage badge.
+- **Stage 4 practice:** "More graphs" (`ft-g-6`): six standard-form equations (`GRAPH_PRACTICE`). Each asks for both intercepts (`gx-ints`), then has the student plot them (`gx-plot`).
+- **The final:** after Part B, a short written answer, `fb-explain:r<round>`: "what do the two numbers mean?". It is saved per round, listed in the tutor panel and on the session report, and not marked. The final is still 12 marked questions, pass at 10 right on the first try.
+- **Badges (option (a)):** `keepEarlierBadges` (the LAB's `migrate`) records, once per device, the stages a student had already completed under the old question lists (`LEGACY_STAGES`). Those badges, and the unlocked final, are kept (`kept`).
+- **Kit:** `lesson-kit/interval.js` gained opt-in named traps (`traps: [{ text, code, message }]`), checked before the built-in codes. With no `traps`, behaviour is unchanged. Frame the Line is the only lab that uses intervals.
+- **Figures:** the lab's segment figure takes its axes from the question (`x`, `y`, steps, labels), defaulting to the old 0–7 × 0–6.
+- **Curriculum:** 126 question kinds (was 106). `kc-wr-1`, `kc-wr-2` and `kc-ps-3` also map their finer skills. `supabase/curriculum.sql` was regenerated; `catalog.sql` and `rewards.sql` are unchanged.
+- **Tests:** `scripts/test-frame-the-line.mjs` has 96 checks (section 11 covers the addendum), and check-site has a new addendum check.

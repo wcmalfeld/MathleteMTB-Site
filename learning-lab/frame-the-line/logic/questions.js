@@ -343,16 +343,132 @@ export function fnPractice(n) {
       hints: ['Look for repeated inputs.', 'Do they have different outputs?', 'Repeated outputs don’t matter.'], solution: isF ? 'A function: no input has two different outputs.' : 'Not a function: an input has two different outputs.' } });
 }
 
+// ================================================================ spec addendum 1 (2026-12-05)
+// Objectives at the start of each stage, a knowledge check per stage, and Stage 4 practice.
+// lesson-specifications/approved/algebra-1/frame-the-line-addendum-1.md (A2, A7).
+export const STAGE_OBJECTIVES = {
+  plan: ['Write an equation from a rate and one point', 'Write an equation from two points', 'Write an equation from a description of a real situation'],
+  budget: ['Read the slope and y-intercept from y = mx + b', 'Explain what m and b mean in a real situation', 'Rewrite an equation in slope-intercept form'],
+  checkpoint: ['Write an equation in point-slope form', 'Convert between point-slope and slope-intercept form', 'Choose the form that fits the information you have'],
+  graph: ['Graph a line from its slope and y-intercept', 'Graph a line from its x- and y-intercepts', 'Graph horizontal and vertical lines'],
+  limits: ['Find the domain and range from a graph, table or set of points', 'Choose a domain that makes sense for a real situation', 'Write domains and ranges with inequalities or interval notation'],
+  direct: ['Decide whether a relation is a function', 'Evaluate a function written as f(x)', 'Explain what function notation means in context']
+};
+const tx = e => e.replace(/−/g, '-');   // expression text for the checker
+// Stage 1
+const WR1 = { m: 260, d: 3, total: 1030 }, WR1_B = WR1.total - WR1.m * WR1.d;
+const WR2 = [[2, 1700], [5, 3650]], WR2_M = new Frac(WR2[1][1] - WR2[0][1], WR2[1][0] - WR2[0][0]), WR2_B = Frac.of(WR2[0][1]).sub(WR2_M.mul(WR2[0][0]));
+const WR3 = { m: 45, b: 900 };
+const KC1 = {
+  'kc-wr-1': { type: 'expression', ideas: ['write-eq'], level: 'beginner', label: 'R =', answer: tx(lin(WR1.m, WR1_B, 'd')), vars: ['d'], prompt: `A crane-camera rental costs $${WR1.m} per day, and ${WR1.d} days cost ${money(WR1.total)}. Write R, the cost for d days.`,
+    traps: [{ expr: tx(lin(WR1_B, WR1.m, 'd')), code: 'm-b-swap', message: `The rate, ${WR1.m}, multiplies d.` }, { expr: tx(lin(WR1.m, 0, 'd')), code: 'missing-intercept', message: `Add the fixed part: ${WR1.total} − ${WR1.m * WR1.d}.` }, { expr: tx(lin(WR1.m, WR1.total, 'd')), code: 'two-point-sub', message: `${money(WR1.total)} is the cost after ${WR1.d} days, not at d = 0.` }],
+    hints: [`The rate is the slope: m = ${WR1.m}.`, `Substitute (${WR1.d}, ${WR1.total}): ${WR1.total} = ${WR1.m}(${WR1.d}) + b.`, `b = ${WR1.total} − ${WR1.m * WR1.d}.`], solution: `b = ${WR1.total} − ${WR1.m * WR1.d} = ${WR1_B}, so R = ${lin(WR1.m, WR1_B, 'd')}.` },
+  'kc-wr-2': { type: 'expression', ideas: ['write-eq'], level: 'intermediate', label: 'E =', answer: tx(lin(WR2_M, WR2_B, 'w')), vars: ['w'], prompt: `An editing suite: ${WR2[0][0]} weeks cost ${money(WR2[0][1])} and ${WR2[1][0]} weeks cost ${money(WR2[1][1])}. Write E, the cost for w weeks.`,
+    traps: [{ expr: tx(lin(WR2_B, WR2_M, 'w')), code: 'm-b-swap', message: 'The rate multiplies w; the starting value is added on its own.' }, { expr: tx(lin(WR2_M, 0, 'w')), code: 'missing-intercept', message: 'Add the starting value (the intercept).' }, { expr: `${WR2[1][1] / WR2[1][0]}w`, code: 'two-point-sub', message: `${money(WR2[1][1])} ÷ ${WR2[1][0]} counts the fixed cost as weekly: divide the change.` }],
+    hints: ['Slope = change in cost ÷ change in weeks.', `(${WR2[1][1]} − ${WR2[0][1]}) ÷ (${WR2[1][0]} − ${WR2[0][0]}) = ${S(WR2_M)}.`, `Substitute (${WR2[0][0]}, ${WR2[0][1]}) to find b.`],
+    solution: `m = ${WR2[1][1] - WR2[0][1]} ÷ ${WR2[1][0] - WR2[0][0]} = ${S(WR2_M)}; b = ${WR2[0][1]} − ${S(WR2_M.mul(WR2[0][0]))} = ${S(WR2_B)}. E = ${lin(WR2_M, WR2_B, 'w')}.` },
+  'kc-wr-3': { type: 'expression', ideas: ['write-eq'], level: 'advanced', label: 'M =', answer: tx(lin(WR3.m, WR3.b, 's')), vars: ['s'], prompt: `A music licence costs $${WR3.b} up front plus $${WR3.m} for each second of the track used. Write M, the cost for s seconds.`,
+    traps: [{ expr: tx(lin(WR3.b, WR3.m, 's')), code: 'm-b-swap', message: 'The rate multiplies s; the starting value is added on its own.' }, { expr: tx(lin(WR3.m, 0, 's')), code: 'missing-intercept', message: 'Add the starting value (the intercept).' }],
+    hints: ['What changes with s, and what’s fixed?', `$${WR3.m} per second multiplies s.`, `The $${WR3.b} is added once.`], solution: `M = ${lin(WR3.m, WR3.b, 's')}.` }
+};
+// Stage 2
+const SI1 = lineOf('T = -35n + 1400', 'n', 't'), SI1_M = Number(SI1.m), SI1_B = Number(SI1.b);
+const SI2 = { b: 2400, m: -150 };
+const SI3_EQ = '5C - 2000d = 7500', SI3 = lineOf(SI3_EQ, 'd', 'c');
+const KC2 = {
+  'kc-si-1': { type: 'fields', ideas: ['slope-int'], level: 'beginner', prompt: `T = ${lin(SI1_M, SI1_B, 'n')}. What are the slope and the y-intercept?`,
+    fields: [{ id: 'm', label: 'm', answer: SI1_M, traps: [{ value: SI1_B, code: 'm-b-swap', message: 'That’s the intercept.' }, { value: -SI1_M, code: 'slope-direction', message: 'Keep the minus sign: the total falls.' }] }, { id: 'b', label: 'b', answer: SI1_B, traps: [{ value: SI1_M, code: 'm-b-swap', message: 'That’s the slope.' }] }],
+    hints: ['y = mx + b.', 'm multiplies n.', 'b stands alone.'], solution: `m = ${S(SI1_M)}, b = ${SI1_B}.` },
+  'kc-si-2': mean(`A drone budget: B = ${SI2.b} − ${-SI2.m}f, where f is the number of flights. What does −${-SI2.m} mean?`, `The budget goes down by $${-SI2.m} for each flight`,
+    [[`The budget starts at $${-SI2.m}`, 'slope-as-start', `The start is ${SI2.b}; ${-SI2.m} is per flight.`], [`There are ${-SI2.m} flights`, 'swap-xy', `f counts flights; ${-SI2.m} is dollars per flight.`], [`Each flight adds $${-SI2.m}`, 'slope-direction', 'The minus sign means the budget falls.']],
+    { level: 'intermediate', hints: ['Which number multiplies f?', 'What are its units?', 'What does the minus sign do?'], solution: `−${-SI2.m} is the slope: each flight uses $${-SI2.m} of the budget (it runs out after ${SI2.b / -SI2.m} flights).` }),
+  'kc-si-3': { type: 'expression', ideas: ['rearrange'], level: 'advanced', label: 'C =', answer: tx(lin(SI3.m, SI3.b, 'd')), vars: ['d'], prompt: `Rewrite ${SI3_EQ.replace(/-/g, '−')} in slope-intercept form.`,
+    traps: [{ expr: tx(lin(SI3.b, SI3.m, 'd')), code: 'm-b-swap', message: 'The rate multiplies d; the starting value is added on its own.' }, { expr: tx(lin(SI3.m.mul(5), SI3.b.mul(5), 'd')), code: 'distribute-error', message: 'Divide every term by 5.' }],
+    hints: ['Get C alone.', `Add 2000d: 5C = 2000d + 7500.`, 'Divide every term by 5.'], solution: `5C = 2000d + 7500, so C = ${lin(SI3.m, SI3.b, 'd')}.` }
+};
+// Stage 3
+const PS1 = { m: 75, x: 4, y: 980 }, PS1_L = lineOf(`C - ${PS1.y} = ${PS1.m}(d - ${PS1.x})`, 'd', 'c');
+const KC3 = {
+  'kc-ps-1': ps('C', 'd', PS1.m, PS1.x, PS1.y, { level: 'beginner', prompt: `A checkpoint: day ${PS1.x} cost ${money(PS1.y)}, at $${PS1.m} per day. Write the point-slope equation.` }),
+  'kc-ps-2': { type: 'expression', ideas: ['convert'], level: 'intermediate', label: 'C =', answer: tx(lin(PS1_L.m, PS1_L.b, 'd')), vars: ['d'], prompt: `Convert C − ${PS1.y} = ${PS1.m}(d − ${PS1.x}) to slope-intercept form.`,
+    traps: [{ expr: tx(lin(PS1.m, PS1.y - PS1.x, 'd')), code: 'distribute-error', message: `Multiply both d and ${PS1.x} by ${PS1.m}.` }, { expr: tx(lin(PS1.m, -PS1.y - PS1.m * PS1.x, 'd')), code: 'ps-sign', message: `Add ${PS1.y}: −${PS1.m * PS1.x} + ${PS1.y}.` }],
+    hints: [`Distribute: ${PS1.m}d − ${PS1.m * PS1.x}.`, `Add ${PS1.y} to both sides.`, `−${PS1.m * PS1.x} + ${PS1.y}.`], solution: `C = ${PS1.m}d − ${PS1.m * PS1.x} + ${PS1.y} = ${lin(PS1_L.m, PS1_L.b, 'd')}.` },
+  'kc-ps-3': { type: 'choice', ideas: ['point-slope'], level: 'advanced', prompt: `You know the rate ($${PS1.m} per day) and one checkpoint (day ${PS1.x}, ${money(PS1.y)}). Which form can you write straight away, without calculating anything first?`,
+    options: [opt('a', 'Point-slope form', true), opt('b', 'Slope-intercept form', false, 'form-choice', 'You’d have to find b first.'), opt('c', 'Standard form, Ax + By = C', false, 'form-choice'), opt('d', 'None yet: you need a second checkpoint', false, 'form-choice', 'A slope and one point are enough.')],
+    hints: ['What do you know: a slope, a point, an intercept?', 'Which form uses a slope and any point?', 'Which needs b first?'], solution: 'Point-slope uses exactly a slope and one point. Slope-intercept would need b worked out first.' }
+};
+// Stage 4
+const GR1 = { m: 3, b: 2 }, GR2_EQ = '3x + 5y = 30', GR2 = lineOf(GR2_EQ, 'x', 'y'), GR2_X = Number(GR2.b.neg().div(GR2.m)), GR2_Y = Number(GR2.b);
+const GR3_DAY = 6;
+const KC4 = {
+  'kc-gr-1': { type: 'plot', ideas: ['graph'], level: 'beginner', prompt: `Graph y = ${lin(GR1.m, GR1.b, 'x')}: plot the y-intercept, then use the slope for x = 1 and x = 2.`, grid: { x: [0, 5], y: [0, 10], sx: 1, sy: 1, profile: true, xLabel: 'x', yLabel: 'y', map: false }, connect: true,
+    targets: [0, 1, 2].map(x => ({ x, y: GR1.m * x + GR1.b, name: `(${x}, ${GR1.m * x + GR1.b})` })), hints: [`Start at (0, ${GR1.b}).`, `Slope ${GR1.m}: right 1, up ${GR1.m}.`, 'Do it again.'],
+    solution: [0, 1, 2].map(x => `(${x}, ${GR1.m * x + GR1.b})`).join(', ') + `: up ${GR1.m} for every 1 across.` },
+  'kc-gr-2': { type: 'fields', ideas: ['intercepts'], level: 'intermediate', prompt: `Find both intercepts of ${GR2_EQ}.`,
+    fields: [{ id: 'x', label: 'x-intercept', answer: GR2_X, traps: [{ value: GR2_Y, code: 'intercept-swap', message: 'That’s the y-intercept.' }] }, { id: 'y', label: 'y-intercept', answer: GR2_Y, traps: [{ value: GR2_X, code: 'intercept-swap', message: 'That’s the x-intercept.' }] }],
+    hints: ['x-intercept: set y = 0.', '3x = 30.', 'y-intercept: set x = 0: 5y = 30.'], solution: `(${GR2_X}, 0) and (0, ${GR2_Y}).` },
+  'kc-gr-3': { type: 'choice', ideas: ['hv-lines'], level: 'advanced', prompt: `On a graph of cost C against shoot days d, the producer draws a line at the deadline: day ${GR3_DAY}. Which equation and slope does it have?`,
+    options: [opt('a', `d = ${GR3_DAY}, undefined slope`, true), opt('b', `C = ${GR3_DAY}, slope 0`, false, 'hv-swap', `C = ${GR3_DAY} is a horizontal line: a fixed cost, not a day.`), opt('c', `d = ${GR3_DAY}, slope 0`, false, 'hv-swap', 'A vertical line’s run is 0, so its slope is undefined, not 0.')],
+    hints: ['Is it a fixed day or a fixed cost?', `Every point has d = ${GR3_DAY}.`, 'Rise over a run of 0?'], solution: `d = ${GR3_DAY} is vertical: its run is 0, so the slope is undefined.` }
+};
+// Stage 5
+const DR1 = { a: [0, 20], b: [4, 100] };
+const DR3 = { fixed: 50, rate: 30, lo: 2, hi: 10 }, DR3_LO = DR3.fixed + DR3.rate * DR3.lo, DR3_HI = DR3.fixed + DR3.rate * DR3.hi;
+const KC5 = {
+  'kc-dr-1': iv(`[${DR1.a[1]}, ${DR1.b[1]}]`, { ideas: ['range'], level: 'beginner', label: 'Range', prompt: `A battery-charge graph B(t) is a segment from (${DR1.a[0]}, ${DR1.a[1]}) to (${DR1.b[0]}, ${DR1.b[1]}), both endpoints filled in. What is its range?`,
+    fig: { kind: 'segment', a: DR1.a, b: DR1.b, aIn: true, bIn: true, x: [0, 5], y: [0, 120], yStep: 20, xLabel: 't', yLabel: 'B' },
+    traps: [{ text: `[${DR1.a[0]}, ${DR1.b[0]}]`, code: 'swap-xy', message: 'That’s the domain: the inputs.' }],
+    hints: ['Range: the outputs, up the vertical axis.', 'Lowest B, highest B.', 'Filled endpoints are included.'], solution: `[${DR1.a[1]}, ${DR1.b[1]}].` }),
+  'kc-dr-2': { type: 'choice', ideas: ['domain'], level: 'intermediate', prompt: 'A crew rents e-bikes for the shoot at $35 each, up to 12 bikes. Which domain makes sense for n, the number of bikes?',
+    options: [opt('a', 'Whole numbers from 0 to 12', true), opt('b', 'All real numbers', false, 'all-reals'), opt('c', 'Any number from 0 to 12, such as 2.5', false, 'discrete-continuous', 'You can’t rent half a bike.'), opt('d', 'n ≥ 0', false, 'ignore-constraints', 'The crew can rent at most 12.')],
+    hints: ['Can n be negative?', 'Can n be 2.5?', 'What’s the most?'], solution: 'n can be 0, 1, 2, … 12: whole bikes, at most 12.' },
+  'kc-dr-3': iv(`[${DR3_LO}, ${DR3_HI}]`, { ideas: ['range', 'interval'], level: 'advanced', label: 'Range', prompt: `A lighting rig costs L(h) = ${DR3.fixed} + ${DR3.rate}h, booked for ${DR3.lo} to ${DR3.hi} hours. What is the range?`,
+    traps: [{ text: `[${DR3.lo}, ${DR3.hi}]`, code: 'swap-xy', message: 'That’s the domain: the hours booked.' }, { text: `[${DR3.fixed}, ${DR3_HI}]`, code: 'ignore-constraints', message: `The rig is booked for at least ${DR3.lo} hours: start at L(${DR3.lo}).` }],
+    hints: [`L(${DR3.lo}).`, `L(${DR3.hi}).`, 'Smaller first, closed brackets.'], solution: `L(${DR3.lo}) = ${DR3_LO} and L(${DR3.hi}) = ${DR3_HI}: [${DR3_LO}, ${DR3_HI}].` })
+};
+// Stage 6
+const FN1 = [[2, 5], [4, 5], [6, 9], [8, 9]], FN1_F = isFunctionPairs(FN1);
+const FN2 = { b: 1250, m: -75, k: 6 };
+const KC6 = {
+  'kc-fn-1': { type: 'choice', inline: true, keepOrder: true, ideas: ['is-function'], level: 'beginner', prompt: `Is ${FN1.map(p => `(${p[0]}, ${p[1]})`).join(', ')} a function?`,
+    options: [opt('y', 'Function', FN1_F, 'every-relation', 'An input repeats with a different output.'), opt('n', 'Not a function', !FN1_F, 'shared-output', 'Repeated outputs are fine; no input has two outputs.')],
+    hints: ['Any repeated inputs?', `${FN1.map(p => p[0]).join(', ')}: all different.`, 'Repeated outputs are fine.'], solution: FN1_F ? 'A function: no input has two outputs.' : 'Not a function.' },
+  'kc-fn-2': num(FN2.b + FN2.m * FN2.k, { ideas: ['evaluate'], level: 'intermediate', label: `P(${FN2.k})`, prompt: `A storage plan: P(m) = ${FN2.b} − ${-FN2.m}m. Evaluate P(${FN2.k}).`,
+    traps: [{ value: (FN2.b + FN2.m) * FN2.k, code: 'fn-multiply', message: `Only −${-FN2.m} is multiplied by ${FN2.k}.` }, { value: FN2.b - FN2.m * FN2.k, code: 'slope-direction', message: `Subtract: −${-FN2.m} × ${FN2.k} = −${-FN2.m * FN2.k}.` }],
+    hints: [`Replace m with ${FN2.k}.`, `−${-FN2.m} × ${FN2.k} = −${-FN2.m * FN2.k}.`, `${FN2.b} − ${-FN2.m * FN2.k}.`], solution: `P(${FN2.k}) = ${FN2.b} − ${-FN2.m * FN2.k} = ${FN2.b + FN2.m * FN2.k}.` }),
+  'kc-fn-3': { type: 'choice', ideas: ['fn-context'], level: 'advanced', prompt: 'A(t) is the number of clips the editor has approved after t days. What does A(5) = 42 mean?',
+    options: [opt('a', 'After 5 days, 42 clips have been approved', true), opt('b', 'After 42 days, 5 clips have been approved', false, 'swap-xy', 'The input, in brackets, is the days.'), opt('c', 'A times 5 is 42', false, 'fn-multiply', 'A(5) is A evaluated at 5, not multiplication.')],
+    hints: ['What’s the input?', 'What’s the output?', 'Read it as a sentence.'], solution: 'Input 5 days, output 42 clips.' }
+};
+export const KNOWLEDGE_CHECKS = { plan: Object.keys(KC1), budget: Object.keys(KC2), checkpoint: Object.keys(KC3), graph: Object.keys(KC4), limits: Object.keys(KC5), direct: Object.keys(KC6) };
+
+// Stage 4 practice, "More graphs": both intercepts, then the graph.
+export const GRAPH_PRACTICE = ['2x + 5y = 20', '4x + 3y = 24', 'x + 2y = 8', '5x + 2y = 10', '3x + y = 9', '2x + 3y = 12'];
+export const GRAPH_PRACTICE_IDS = ['gx-ints', 'gx-plot'];
+export function graphPractice(n) {
+  const eq = pick(GRAPH_PRACTICE, n), L = lineOf(eq, 'x', 'y'), xi = L.b.neg().div(L.m), yi = L.b;
+  const [, A, B, K] = eq.match(/^(\d*)x \+ (\d*)y = (\d+)$/).map(v => v === '' ? '1' : v);
+  return tidy({ brief: `Equation ${n + 1}: ${eq}.`,
+    'gx-ints': { type: 'fields', ideas: ['intercepts'], level: 'intermediate', prompt: `Find both intercepts of ${eq}.`,
+      fields: [{ id: 'x', label: 'x-intercept', answer: Number(xi), traps: [{ value: Number(yi), code: 'intercept-swap', message: 'That’s the y-intercept.' }] }, { id: 'y', label: 'y-intercept', answer: Number(yi), traps: [{ value: Number(xi), code: 'intercept-swap', message: 'That’s the x-intercept.' }] }],
+      hints: ['Set y = 0 for the x-intercept.', 'Set x = 0 for the y-intercept.', `${K} ÷ ${A} and ${K} ÷ ${B}.`], solution: `(${S(xi)}, 0) and (0, ${S(yi)}).` },
+    'gx-plot': { type: 'plot', ideas: ['graph', 'intercepts'], level: 'intermediate', prompt: `Now plot both intercepts of ${eq}; the line joins them.`, grid: { x: [0, 10], y: [0, 10], sx: 1, sy: 1, profile: true, xLabel: 'x', yLabel: 'y', map: false }, connect: true,
+      targets: [{ x: Number(xi), y: 0, name: `(${S(xi)}, 0)` }, { x: 0, y: Number(yi), name: `(0, ${S(yi)})` }], hints: ['Set y = 0 for the x-intercept.', 'Set x = 0 for the y-intercept.', `${K} ÷ ${A} and ${K} ÷ ${B}.`], solution: `(${S(xi)}, 0) and (0, ${S(yi)}).` } });
+}
+// Badges earned before the addendum (option (a)): the stages' question lists as they were.
+export const LEGACY_STAGES = { plan: { graded: Object.keys(M1) }, budget: { graded: Object.keys(M2) }, checkpoint: { graded: Object.keys(M3) }, graph: { graded: Object.keys(M4) }, limits: { graded: Object.keys(M5) }, direct: { graded: Object.keys(M6) } };
+
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'plan', n: 1, title: 'Plan the Production', short: 'Plan the Production', minutes: '7–9', focus: 'Writing Linear Equations', badge: 'Executive Producer', blurb: 'Model the budget from a description, a slope and a point, two points, a table and a graph.', graded: Object.keys(M1) },
-  { id: 'budget', n: 2, title: 'Understand the Budget', short: 'Understand the Budget', minutes: '6–8', focus: 'Slope-Intercept Form', badge: 'Budget Director', blurb: 'What m and b mean on the budget, the explorer, and rewriting equations into y = mx + b.', graded: Object.keys(M2) },
-  { id: 'checkpoint', n: 3, title: 'Calculate Mid-Project Costs', short: 'Mid-Project Costs', minutes: '6–8', focus: 'Point-Slope Form', badge: 'Production Coordinator', blurb: 'Work from checkpoints with y − y₁ = m(x − x₁), convert forms, and pick the best one.', graded: Object.keys(M3) },
-  { id: 'graph', n: 4, title: 'Build the Production Graph', short: 'Production Graph', minutes: '8–10', focus: 'Graphing Linear Equations', badge: 'Graphing Editor', blurb: 'Graph the budget and the memory cards, from slopes and intercepts, plus horizontal and vertical lines.', graded: Object.keys(M4) },
-  { id: 'limits', n: 5, title: 'Manage the Production Limits', short: 'Production Limits', minutes: '6–8', focus: 'Domain and Range', badge: 'Production Manager', blurb: 'Which inputs make sense? Domains and ranges from models, graphs, tables and points.', graded: Object.keys(M5) },
-  { id: 'direct', n: 6, title: 'Direct the Film', short: 'Direct the Film', minutes: '7–9', focus: 'Function Notation', badge: 'Film Director', blurb: 'f(x) notation, evaluating production functions, and telling functions from relations.', graded: Object.keys(M6) }
+  { id: 'plan', n: 1, title: 'Plan the Production', short: 'Plan the Production', minutes: '7–9', focus: 'Writing Linear Equations', badge: 'Executive Producer', blurb: 'Model the budget from a description, a slope and a point, two points, a table and a graph.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
+  { id: 'budget', n: 2, title: 'Understand the Budget', short: 'Understand the Budget', minutes: '6–8', focus: 'Slope-Intercept Form', badge: 'Budget Director', blurb: 'What m and b mean on the budget, the explorer, and rewriting equations into y = mx + b.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
+  { id: 'checkpoint', n: 3, title: 'Calculate Mid-Project Costs', short: 'Mid-Project Costs', minutes: '6–8', focus: 'Point-Slope Form', badge: 'Production Coordinator', blurb: 'Work from checkpoints with y − y₁ = m(x − x₁), convert forms, and pick the best one.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
+  { id: 'graph', n: 4, title: 'Build the Production Graph', short: 'Production Graph', minutes: '8–10', focus: 'Graphing Linear Equations', badge: 'Graphing Editor', blurb: 'Graph the budget and the memory cards, from slopes and intercepts, plus horizontal and vertical lines.', graded: [...Object.keys(M4), ...Object.keys(KC4)] },
+  { id: 'limits', n: 5, title: 'Manage the Production Limits', short: 'Production Limits', minutes: '6–8', focus: 'Domain and Range', badge: 'Production Manager', blurb: 'Which inputs make sense? Domains and ranges from models, graphs, tables and points.', graded: [...Object.keys(M5), ...Object.keys(KC5)] },
+  { id: 'direct', n: 6, title: 'Direct the Film', short: 'Direct the Film', minutes: '7–9', focus: 'Function Notation', badge: 'Film Director', blurb: 'f(x) notation, evaluating production functions, and telling functions from relations.', graded: [...Object.keys(M6), ...Object.keys(KC6)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)), ...arrange(tidy(M6)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(M5)), ...arrange(tidy(M6)),
+  ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)), ...arrange(tidy(KC5)), ...arrange(tidy(KC6)) };
 
 // ================================================================ Film Producer Certification
 export const FINAL_SETS = [
@@ -392,7 +508,7 @@ export function finalQuestions(roundNo) {
 export function questionKinds() {
   const out = {};
   for (const [id, q] of Object.entries(QUESTIONS)) out[id] = q.ideas;
-  for (const [list, fn, ids] of [[TWO_POINT_PRACTICE, twoPointPractice, TWO_POINT_IDS], [SI_PRACTICE, siPractice, SI_PRACTICE_IDS], [PS_PRACTICE, psPractice, PS_PRACTICE_IDS], [DOMAIN_PRACTICE, domainPractice, DOMAIN_PRACTICE_IDS], [FN_PRACTICE, fnPractice, FN_PRACTICE_IDS]])
+  for (const [list, fn, ids] of [[TWO_POINT_PRACTICE, twoPointPractice, TWO_POINT_IDS], [SI_PRACTICE, siPractice, SI_PRACTICE_IDS], [PS_PRACTICE, psPractice, PS_PRACTICE_IDS], [DOMAIN_PRACTICE, domainPractice, DOMAIN_PRACTICE_IDS], [FN_PRACTICE, fnPractice, FN_PRACTICE_IDS], [GRAPH_PRACTICE, graphPractice, GRAPH_PRACTICE_IDS]])
     for (let n = 0; n < list.length; n++) { const Q = fn(n); for (const id of ids) out[id] = [...new Set([...(out[id] || []), ...Q[id].ideas])]; }
   for (let r = 1; r <= FINAL_SETS.length; r++) { const F = finalQuestions(r); for (const id of FINAL_IDS) out[id] = [...new Set([...(out[id] || []), ...F[id].ideas])]; }
   return out;

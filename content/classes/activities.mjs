@@ -475,6 +475,7 @@ const FILM_EXTRA = {
   'w-sp-b': [WLE + 'from-slope-and-point'], 'w-sp-eq': [WLE + 'from-slope-and-point'],
   'w-2p-m': [WLE + 'from-two-points'], 'w-2p-b': [WLE + 'from-two-points'], 'w-2p-eq': [WLE + 'from-two-points'], 'wx-m': [WLE + 'from-two-points'], 'wx-eq': [WLE + 'from-two-points'], 'fa-2pt': [WLE + 'from-two-points'],
   'ps-choose-a': [PSF + 'choose-a-form'], 'ps-choose-b': [PSF + 'choose-a-form'],
+  'kc-wr-1': [WLE + 'from-slope-and-point'], 'kc-wr-2': [WLE + 'from-two-points'], 'kc-ps-3': [PSF + 'choose-a-form'],   // spec addendum 1
   'dr-g-dom': [DRA + 'find-domain-range'], 'dr-dots': [DRA + 'find-domain-range'], 'dr-table': [DRA + 'find-domain-range']
 };
 const filmQuestionSkills = Object.fromEntries(Object.entries(filmKinds()).map(([q, ideas]) => [q, [...new Set([...ideas.flatMap(i => FILM_IDEAS[i] || []), ...(FILM_EXTRA[q] || [])])]]));

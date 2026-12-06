@@ -28,7 +28,7 @@ export function figure(fig) {
   if (!fig) return null;
   if (fig.kind === 'segment') {
     const [a, b] = [fig.a, fig.b];
-    return el('div', { class: 'ms-figure ftl-fig' }, plot({ x: [0, 7], y: [0, 6], xStep: 1, yStep: 1, xDigits: 0, xLabel: 'x', yLabel: 'y',
+    return el('div', { class: 'ms-figure ftl-fig' }, plot({ x: fig.x || [0, 7], y: fig.y || [0, 6], xStep: fig.xStep || 1, yStep: fig.yStep || 1, xDigits: 0, xLabel: fig.xLabel || 'x', yLabel: fig.yLabel || 'y',
       label: `A line segment from (${a[0]}, ${a[1]}) ${fig.aIn ? 'closed' : 'open'} circle to (${b[0]}, ${b[1]}) ${fig.bIn ? 'closed' : 'open'} circle`,
       series: [{ points: [a, b], cls: 'ftl-seg' }], marks: [{ x: a[0], y: a[1], r: 7, cls: fig.aIn ? 'ftl-closed' : 'ftl-open', label: `(${a[0]}, ${a[1]})${fig.aIn ? '' : ' open'}` }, { x: b[0], y: b[1], r: 7, cls: fig.bIn ? 'ftl-closed' : 'ftl-open', label: `(${b[0]}, ${b[1]})${fig.bIn ? ' closed' : ''}` }] }).node,
       el('p', { class: 'ls-small' }, 'Open circle: that point is not included. Closed circle: it is.'));
