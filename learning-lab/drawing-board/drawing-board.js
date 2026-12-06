@@ -18,7 +18,7 @@
 // options and no account.
 
 import { el } from '../lesson-kit/dom.js';
-import { mountMissions } from '../lesson-kit/missions.js';
+import { mountMissions, photoFigure } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, PRACTICE, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS, KIT_CODES, SLIP_GROUPS, LEVEL_NAMES } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
 import { P1, M0, AT_B, STUDIO, REFS, CAREERS, FICTION_NOTE, ADVICE_NOTE, MODEL_NOTE, AFFILIATION_NOTE, pct1 } from './logic/model.js';
@@ -169,7 +169,12 @@ export function slipCounts(P) {
   return out;
 }
 const MODES = [['figure', 'Drawing explorer'], ['view3d', '3-D view'], ['protractor', 'Protractor and ruler'], ['headAngle', 'Head-angle slider'], ['transversal', 'Transversal explorer']];
-const opening = () => el('div', null, openingArt(), el('div', { class: 'db-notes db-open-notes' }, [FICTION_NOTE, ADVICE_NOTE, MODEL_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small db-note' }, t))));
+// The opening photo: a real frame builder at work (owner-supplied, assets/photos/drawingBoard.webp, metadata stripped).
+// It's labelled real, so it isn't read as the fictional studio or its P1.
+const PHOTO = new URL('../../assets/photos/drawingBoard.webp', import.meta.url).href;
+const openingPhoto = () => photoFigure({ src: PHOTO, alt: 'A frame builder in a workshop holding a bare metal bicycle frame by its head tube, with the frame resting on a jig beside a height gauge and shelves of parts.', width: 1500, height: 750, hero: true,
+  caption: 'A real frame builder checking a bare frame in a workshop. The lab’s design studio and its P1 bike are fictional.' });
+const opening = () => el('div', null, openingPhoto(), openingArt(), el('div', { class: 'db-notes db-open-notes' }, [FICTION_NOTE, ADVICE_NOTE, MODEL_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small db-note' }, t))));
 
 export const LAB = {
   id: ID, title: 'Drawing Board', eventPrefix: 'drawingboard', rootClass: 'board mtl dlp', noun: 'lab',

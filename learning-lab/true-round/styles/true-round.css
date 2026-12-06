@@ -1,0 +1,155 @@
+/* ============================================================
+   True Round (Mathlete MTB, Geometry, Circles): a fictional bike shop's
+   wheel bench, Kettle Gap Cycles. Dark Mathlete Lab ground with the MTB
+   orange accent; the wheel drawings sit on a light bench sheet. Loaded after
+   the lesson kit, its mission-shell styles, the Dream Line styles
+   (workbench, badges, tutor panel) and Map the Line's (tables). Everything
+   is scoped under .tr.
+   The drawings are in millimetres (a 29er is about 738 units across), so
+   strokes and type are sized in those units. Lines differ by style (solid,
+   dashed) and by label, never by colour alone; the right-angle mark is a
+   square plus "90°".
+   ============================================================ */
+/* Public Sans has no π, ⊥, √, ≈ or ∠: these few symbols come from a system math font (spec B2). */
+@font-face {
+  font-family: 'True Round Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+03C0, U+22A5, U+221A, U+2248, U+2220, U+2032, U+00B2, U+00B3, U+2192, U+2260;
+}
+.tr {
+  --f-body: 'True Round Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'True Round Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --rubber: #2B2F33; --steel: #7C8A91;
+  background: var(--bg);
+}
+.tr .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.tr .tr-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.tr .tr-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.tr .tr-tile.is-on { border-color: var(--gold); }
+.tr .tr-tile.is-warn { border-color: #D9534F; border-style: dashed; }
+.tr .tr-tile p { margin: 0; overflow-wrap: anywhere; }
+.tr .tr-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.tr .tr-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; hyphens: manual; }
+.tr .tr-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.tr .tr-presets .ls-btn { min-height: 44px; }
+.tr .tr-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.tr .tr-note { margin: 4px 0; }
+.tr .tr-notes p { overflow-wrap: anywhere; }
+.tr .tr-facts { margin: 10px 0 0; }
+.tr .tr-recap { margin: 6px 0 0; }
+.tr .tr-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: center; justify-items: center; }
+.tr .tr-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.tr .tr-chart { margin-top: 12px; }
+.tr .tr-pad { display: block; max-width: 760px; margin: 8px 0; overflow-x: auto; }
+.tr .tr-desc { margin-top: 8px; }
+.tr .tr-live { min-width: 0; }
+.tr .tr-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.tr .tr-pickers { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.tr .tr-field { min-width: 0; }
+.tr .tr-select { min-height: 44px; min-width: 120px; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.tr .tr-select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tr .tr-modebox, .tr .tr-segbox { margin: 6px 0; }
+.tr .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.tr .ls-top .ls-back, .tr .ls-skip { min-height: 44px; display: inline-flex; align-items: center; }
+.tr .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.tr .ls-range { min-height: 44px; }
+
+/* ---------- the dial (a keyboard slider with − and + buttons) ---------- */
+.tr .tr-dial { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.tr .tr-dial-label { font-weight: 600; color: var(--ink); margin-right: 4px; }
+.tr .tr-dial-btn { min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; }
+.tr .tr-dial-knob { min-width: 96px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 12px; background: var(--deep); border: 2px solid var(--orange); border-radius: 22px; cursor: default; }
+.tr .tr-dial-knob:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tr .tr-dial-v { font-family: var(--f-mono); font-size: 17px; color: var(--ink); }
+
+/* ---------- the drawings (a light bench sheet, in mm) ---------- */
+.tr .tr-draw { display: block; max-width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.tr .tr-draw--wheel { width: auto; }
+.tr .tr-draw--bench { width: 100%; min-width: 520px; }
+.tr .tr-draw--strips { width: 100%; max-width: 520px; }
+.tr .tr-draw--scene { width: 100%; max-width: 560px; }
+.tr .tr-bg { fill: var(--paper); }
+.tr .tr-tire { fill: rgba(43, 47, 51, 0.16); stroke: var(--rubber); stroke-width: 10; }
+.tr .tr-rim { fill: rgba(255, 255, 255, 0.55); stroke: var(--line); stroke-width: 6; }
+.tr .tr-hub { fill: var(--steel); stroke: var(--line); stroke-width: 4; }
+.tr .tr-hole { fill: var(--paper); stroke: var(--line); stroke-width: 3; }
+.tr .tr-hole.is-on { fill: var(--hi); stroke: #101A20; stroke-width: 4; }
+.tr .tr-valve { fill: var(--steel); stroke: #101A20; stroke-width: 3; }
+.tr .tr-valvedot { fill: var(--hi); stroke: #101A20; stroke-width: 4; }
+.tr .tr-sector { fill: rgba(232, 188, 78, 0.55); stroke: #8A5A00; stroke-width: 4; stroke-dasharray: 14 8; }
+.tr .tr-chord { stroke: #101A20; stroke-width: 6; stroke-linecap: round; fill: none; }
+.tr .tr-chord--dash { stroke-dasharray: 22 14; stroke-width: 5; }
+.tr .tr-chord--oct { stroke: var(--hi); stroke-width: 5; }
+.tr .tr-radius { stroke: var(--hi); stroke-width: 7; stroke-linecap: round; }
+.tr .tr-num { fill: #101A20; font-family: var(--f-mono); font-size: 30px; font-weight: 600; text-anchor: middle; }
+.tr .tr-num.is-on { fill: var(--hi); font-weight: 800; }
+.tr .tr-num--start { text-anchor: start; }
+.tr .tr-num--end { text-anchor: end; }
+.tr .tr-floor { stroke: #101A20; stroke-width: 7; stroke-linecap: square; }
+.tr .tr-tick { stroke: #101A20; stroke-width: 3; }
+.tr .tr-ruler-t { fill: #101A20; font-family: var(--f-mono); font-size: 34px; text-anchor: middle; }
+.tr .tr-ruler-t--mark { fill: var(--hi); font-weight: 700; font-size: 40px; }
+.tr .tr-mark { stroke: var(--hi); stroke-width: 7; }
+.tr .tr-trace { fill: none; stroke: var(--hi); stroke-width: 5; stroke-dasharray: 16 10; }
+.tr .tr-strip { fill: rgba(232, 188, 78, 0.45); stroke: var(--line); stroke-width: 2; }
+.tr .tr-right { fill: none; stroke: #101A20; stroke-width: 4; }
+.tr .tr-square { fill: rgba(29, 92, 140, 0.14); stroke: #0E3A5C; stroke-width: 4; stroke-dasharray: 18 10; }
+.tr .tr-ledge { fill: rgba(154, 107, 63, 0.5); stroke: #101A20; stroke-width: 5; }
+.tr .tr-pt { fill: var(--paper); stroke: #101A20; stroke-width: 5; }
+.tr .tr-draw--strips .tr-num { font-size: 18px; }
+
+/* ---------- opening art ---------- */
+.tr .tr-open-fig { margin: 0; }
+.tr .tr-open-fig figcaption { margin-top: 6px; }
+.tr .tr-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.tr .tr-open-notes { margin-top: 12px; }
+
+/* ---------- Know Your Wheel ---------- */
+.tr .tr-kyw, .tr .tr-kyw * { min-width: 0; }
+.tr .tr-kyw section { margin: 14px 0; }
+.tr .tr-kyw > .tr-noprint { margin-bottom: 18px; }
+.tr .tr-kyw td, .tr .tr-kyw th { overflow-wrap: anywhere; }
+.tr .tr-kyw-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.tr .tr-kyw-card { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.tr .tr-kyw-card .tr-draw { margin: 6px auto 10px; max-width: 220px; }
+.tr .tr-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .tr .tr-num { font-size: 38px; }
+  .tr .tr-ruler-t { font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tr .tr-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the two wheel cards side by side, then the written answer, the sources and the disclaimers. */
+@page { size: letter; margin: 0.4in; }
+@media print {
+  .tr .ls-top, .tr .ms-crumbs, .tr .ls-section-foot, .tr .tr-noprint, .tr .ms-mission > .ls-section-head, .tr .ls-skip { display: none; }
+  .tr, .tr .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .tr, .tr .ls-wrap, .tr .ls-main, .tr .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .tr .tr-kyw, .tr .tr-kyw h2, .tr .tr-kyw h3, .tr .tr-kyw p, .tr .tr-kyw b, .tr .tr-kyw span, .tr .tr-kyw th, .tr .tr-kyw td, .tr .tr-kyw a, .tr .tr-kyw li, .tr .tr-kyw .ls-kicker, .tr .tr-kyw .ls-small { color: #000 !important; }
+  .tr .tr-kyw h2 { font-size: 15pt; margin: 0 0 2px; }
+  .tr .tr-kyw h3 { font-size: 10.5pt; margin: 6px 0 2px; }
+  .tr .tr-kyw p, .tr .tr-kyw th, .tr .tr-kyw td, .tr .tr-kyw li { font-size: 8.5pt; line-height: 1.2; }
+  .tr .tr-kyw section { margin: 6px 0 0; break-inside: avoid; }
+  .tr .tr-kyw-cards { grid-template-columns: 1fr 1fr; gap: 0.2in; }
+  .tr .tr-kyw-card { background: none; border: 1px solid #000; padding: 6px; break-inside: avoid; }
+  .tr .tr-kyw-card .tr-draw { max-width: 1.7in; background: #fff; }
+  .tr .tr-kyw .tr-tire { fill: none; stroke: #000; }
+  .tr .tr-kyw .tr-rim, .tr .tr-kyw .tr-hole { fill: #fff; stroke: #000; }
+  .tr .tr-kyw .tr-hub { fill: #888; stroke: #000; }
+  .tr .tr-kyw .tr-sector { fill: #ccc; stroke: #000; }
+  .tr .tr-kyw .ls-table-wrap { overflow: visible; }
+  .tr .tr-kyw .ls-table th, .tr .tr-kyw .ls-table td { padding: 1px 8px 1px 0; vertical-align: top; }
+  .tr .tr-kyw .ls-table td *, .tr .tr-kyw .ls-table th * { font-size: inherit; }
+  .tr .tr-kyw .tr-sources li { margin: 0; }
+  .tr .tr-kyw .tr-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 6px; }
+  .tr .tr-kyw .tr-notes p { font-size: 7.5pt; line-height: 1.15; margin: 0 0 2px; }
+}

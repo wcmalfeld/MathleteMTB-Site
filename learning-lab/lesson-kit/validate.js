@@ -5,12 +5,20 @@
 
 const close = (a, b, tol) => Math.abs(a - b) <= tol;
 
-// 3, -3, −3, 9.19, .5, 1,000, 3/4, and square roots: 8√2, √80, 12/√2 (also sqrt(80)). Returns { ok, value } or { ok: false, empty|unreadable }.
+// 3, -3, −3, 9.19, .5, 1,000, 3/4, square roots: 8√2, √80, 12/√2 (also sqrt(80)), and multiples of π:
+// 738π, 738 pi, 738*π, π, −π, 45π/2 (read as their value, so a π form is right exactly when its value is).
+// Returns { ok, value } or { ok: false, empty|unreadable }.
 export function parseNumber(raw) {
   const s = String(raw == null ? '' : raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/,/g, '.')
-    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|kwh|wh|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times|ft|feet|foot|in|inches)$/i, '');
+    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|kwh|wh|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times|ft|feet|foot|in|inches|cm²|cm2|sqcm|cm)$/i, '');
   if (!s) return { ok: false, empty: true };
   const num = t => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
+  const pi = s.replace(/pi/gi, 'π').match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)[*×·]?π(?:\/(\d+\.?\d*))?$/);
+  if (pi) {
+    const c = pi[1] === '' || pi[1] === '+' ? 1 : pi[1] === '-' ? -1 : num(pi[1]), d = pi[2] ? num(pi[2]) : 1;
+    const v = d ? c * Math.PI / d : NaN;
+    return isFinite(v) ? { ok: true, value: v } : { ok: false, unreadable: true };
+  }
   const root = s.replace(/sqrt/gi, '√').match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)(\/)?\*?√\(?(\d+\.?\d*)\)?$/);
   if (root) {
     const r = Math.sqrt(num(root[3])), c = root[1] === '' || root[1] === '+' ? 1 : root[1] === '-' ? -1 : num(root[1]);
@@ -24,17 +32,17 @@ export function parseNumber(raw) {
   return isFinite(v) ? { ok: true, value: v } : { ok: false, unreadable: true };
 }
 
-// A trap matches when the answer is within 1.5% of it (at least 0.01).
+// A trap matches when the answer is within 1.5% of it (at least 0.01), or within its own tolerance when it has one.
 const trapTol = v => Math.max(0.01, Math.abs(v) * 0.015);
 
-// spec = { answer, tolerance, traps?: [{ value, code, message }] }
+// spec = { answer, tolerance, traps?: [{ value, code, message, tolerance? }] }
 export function checkNumber(spec, raw) {
   const p = parseNumber(raw);
   if (p.empty) return { correct: false, code: 'empty', message: 'Type an answer first.' };
-  if (!p.ok) return { correct: false, code: 'unreadable', message: 'Enter a number like 9.2, 41.4 or 1000.' };
+  if (!p.ok) return { correct: false, code: 'unreadable', message: 'Enter a number like 9.2, 41.4 or 1000 (or a multiple of π, like 738π).' };
   const tol = spec.tolerance === undefined ? 1e-9 : spec.tolerance;
   if (close(p.value, spec.answer, tol)) return { correct: true, code: 'correct', value: p.value };
-  for (const t of spec.traps || []) if (close(p.value, t.value, trapTol(t.value)) && !close(t.value, spec.answer, tol)) return { correct: false, code: t.code, message: t.message, value: p.value };
+  for (const t of spec.traps || []) if (close(p.value, t.value, t.tolerance === undefined ? trapTol(t.value) : t.tolerance) && !close(t.value, spec.answer, tol)) return { correct: false, code: t.code, message: t.message, value: p.value };
   if (spec.answer !== 0 && close(p.value, -spec.answer, tol)) return { correct: false, code: 'sign', message: 'Right size, wrong sign.', value: p.value };
   const near = Math.abs(p.value - spec.answer) <= Math.max(tol * 4, Math.abs(spec.answer) * 0.03);
   return { correct: false, code: 'wrong', message: near ? 'Close. Check your rounding, or carry more decimal places through.' : null, value: p.value };

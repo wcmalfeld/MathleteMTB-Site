@@ -124,3 +124,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [USGS, USGS Maps Will Help You Explore the Great Outdoors (2020)](https://www.usgs.gov/news/usgs-maps-will-help-you-explore-great-outdoors)
 - [Whiteclouds, What Is a Raised Relief Map?](https://www.whiteclouds.com/what-is/what-is-a-raised-relief-map/)
 - [O*NET 17-1021.00, Cartographers and Photogrammetrists](https://www.onetonline.org/link/summary/17-1021.00)
+
+## True Round
+
+- [Michelin, Bike Tire Sizes explained: our complete guide](https://www.michelinman.com/bicycle/bicycle-tips-and-advice/bike-tire-basics/bike-tire-sizes)
+- [Park Tool, Tire, Wheel and Inner Tube Fit Standards](https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards)
+- [Garmin, Edge 830 Owner’s Manual: Wheel Size and Circumference](https://www8.garmin.com/manuals/webhelp/edge830/EN-US/GUID-DB0BC20A-DADF-41EB-A61C-14BEC158B43C.html)
+- [BikeRadar, What are 29in mountain bike wheels?](https://www.bikeradar.com/advice/buyers-guides/what-is-a-29er)
+- [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
+- [O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)

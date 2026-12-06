@@ -28,6 +28,14 @@ Where it's listed: first on the four Geometry Unit 1 topic pages (`classes/geome
 - **`lesson-kit/angles.js` (new):** exact angle facts with no trigonometry: `angleKind`, `supplement`, `complement`, `transversalAngles(theta, theta2?)` (∠1–∠8 numbered upper-left, upper-right, lower-left, lower-right at each crossing), `pairName(i, j)`, `pairRule(name)`, and the angle-equation solvers `linearPairX` and `equalX`, all on `frac.js`. Later Geometry labs and the Ski Geometry units can use it.
 - **`lesson-kit/ask.js`:** a choice or tick-all option can carry `said`, words a screen reader hears in place of its symbols (↔RF is read as "R F with a double-headed arrow"). Options without it render exactly as before, and every older lab's suite still passes.
 
+## The opening photo
+
+Added 2026-12-06 at the owner's request. `assets/photos/drawingBoard.webp` (1500 × 750, about 136 KB) sits at the top of the opening screen, above the P1 drawing.
+- **Shown whole:** the kit's hero style crops to 3:2, so `styles/drawing-board.css` keeps it at 2:1.
+- **Captioned as real:** "A real frame builder checking a bare frame in a workshop. The lab's design studio and its P1 bike are fictional." So nothing presents it as the fictional studio.
+- **Metadata stripped:** the EXIF block held no GPS or author, only a `HostComputer` tag.
+- **Licensing: open.** The photo shows a real, identifiable person, and their shirt carries printed text that may be a brand. Its source and publishing rights still need to be recorded here. The repository is public.
+
 ## The drawing
 
 `logic/model.js` `layout()` places the side view with floating-point trigonometry, **for rendering only**. The wheel radius, the stack's height and the head tube's length are drawing values and are never shown as numbers. No graded answer reads a drawn position. The tests check the drawing agrees with the model where it's labelled (∠PSH 65°, ∠RBT 76°, ∠KBF 45°, ∠BVH 90°, VH 480, QS 100). Parallel lines carry the same arrow mark and the right angle at V carries a square, with words in every caption. The drawing has an `aria-label`, a "Describe the drawing in words" panel and, in Lesson 4, an angle table.

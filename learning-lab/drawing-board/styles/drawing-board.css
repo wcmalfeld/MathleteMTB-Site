@@ -120,3 +120,7 @@
   .board .ls-top, .board .ms-crumbs, .board .ls-section-foot, .board .db-noprint, .board .ms-mission > .ls-section-head { display: none; }
   .board, .board .ls-card { background: #fff; color: #000; }
 }
+
+/* The opening photo (a real frame builder): shown whole at its own 2:1 shape, above the opening drawing. */
+.board .ms-photo--hero img { aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; }
+.board .ms-photo--hero { margin-bottom: 14px; }

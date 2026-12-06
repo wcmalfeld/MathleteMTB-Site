@@ -108,5 +108,9 @@ export function speakNotation(text) {
     .replace(/⟨([^⟨⟩]*)⟩/g, 'the vector $1')
     .replace(/ → /g, ' goes to ')
     .replace(/\b([A-Z]\d*)′/g, '$1 prime')
+    .replace(/\s*⊥\s*/g, ' is perpendicular to ')
+    .replace(/π(?=[A-Za-z(])/g, 'π ')
+    .replace(/(\d)π/g, '$1 pi')
+    .replace(/π/g, 'pi')
     .replace(/ {2,}/g, ' ');
 }

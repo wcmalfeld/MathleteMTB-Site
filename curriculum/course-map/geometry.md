@@ -5,7 +5,7 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 25 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 30 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
 | 5 | Transformations | 5 | Halfturn | — |
 | 6 | Similarity and Scale | 4 | Quad Sheet | — |
-| 7 | Circles | 5 | — | — |
+| 7 | Circles | 5 | True Round | — |
 | 8 | Area and Volume | 5 | — | — |
 | 9 | Coordinate Geometry | 5 | Map the Line | — |
 
@@ -530,7 +530,8 @@ C = πd: the distance around a circle.
 - `find-radius`: Find radius from circumference
 - `rolling-distance`: Solve rolling-distance problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- True Round (`learning-lab/true-round/`) (home topic) → Lesson 1: What “29” Means (`#circumference`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Area of Circles
@@ -546,7 +547,8 @@ A = πr² and areas of sectors.
 - `sector-area`: Find the area of a sector
 - `composite-circles`: Find areas of shapes made with circles
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- True Round (`learning-lab/true-round/`) → Lesson 4: The Sidewall Band (`#area`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Arc Length
@@ -564,7 +566,8 @@ Find the length of part of a circle from its central angle.
 - `arc-measure`: Find arc measures
 - `arc-applications`: Solve arc-length problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- True Round (`learning-lab/true-round/`) → Lesson 2: Part of a Turn (`#arcs`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Central and Inscribed Angles
@@ -580,7 +583,8 @@ Relationships between central angles, inscribed angles and their arcs.
 - `inscribed-angles`: Use the inscribed angle theorem
 - `inscribed-polygons`: Use inscribed quadrilaterals and triangles
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- True Round (`learning-lab/true-round/`) → Lesson 3: Angles in the Rim (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Tangents and Secants
@@ -598,7 +602,8 @@ Properties of tangent lines and angles and segments formed by secants.
 - `tangent-segments`: Use congruent tangent segments
 - `secant-angles-segments`: Use angle and segment relationships for secants
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- True Round (`learning-lab/true-round/`) → Lesson 5: Ground, Wall and Ledge (`#tangents`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Area and Volume
