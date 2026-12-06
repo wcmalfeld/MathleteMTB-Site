@@ -186,7 +186,7 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
 .pr-unit-title { margin: 0 0 4px; font-size: 20px; }
 .pr-unit-title a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
 .pr-unit-title a:hover { color: var(--blaze); border-color: var(--blaze); }
-.pr-unit-n { font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--contour); margin-right: 6px; }
+.pr-unit-n { font-family: var(--f-mono); font-size: 12px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: inherit; margin-right: 6px; }
 .pr-unit > .pr-unit-desc { padding: 0; margin: 0 0 14px; }
 .pr-modules { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
 .pr-module { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: var(--cream); border: 1px solid var(--rule); }
