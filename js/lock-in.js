@@ -3,7 +3,7 @@
 //
 // One small audio manager per page (window.MathleteLockIn). It owns the page's single
 // <audio> element, so two tracks can never play at once; it starts, stops and advances
-// tracks, loops the playlist, and handles errors. The button is placed in the lab's own
+// tracks in a shuffled order, and handles errors. The button is placed in the lab's own
 // top bar (see SLOTS), or floats at the top right when a lab has no known slot.
 //
 // Across labs: the site is separate pages, so no player survives a page change. While
@@ -13,6 +13,11 @@
 // offers "Resume music" instead. Leaving the labs for longer than RESUME_WINDOW, or
 // pressing Stop Music, ends it. Music never starts on a page the student hasn't asked it to.
 // Lock In in one tab stops it in the others (BroadcastChannel).
+//
+// Shuffle: every press of Lock In deals a new random order of the whole playlist (never
+// opening with the track that just played). When the order runs out it's dealt again, so the
+// music keeps going. The order travels with the saved position, so the next lab page carries
+// on through the same shuffle, and "Resume music" picks up the same track.
 //
 // Plain script, no dependencies; the lab modules don't know it exists.
 (function () {
@@ -66,6 +71,8 @@
   // ---------------------------------------------------------------- the manager
   // status: 'off' | 'starting' | 'playing' | 'resume' (the browser wants a tap) | 'error'
   var status = 'off', index = 0, audio = null, token = 0, failures = 0, lastSave = 0, fadeTimer = null;
+  var order = [], pos = 0, last = -1;
+  var pendingAt = null;                   // where a track was asked to start, until it's really playing (so a save before then keeps that spot, not 0)     // the shuffled order of playlist indexes, where we are in it, and the last track played on this page
   var listeners = [];
   var channel = null;
   try { channel = new BroadcastChannel('mathlete-lock-in'); } catch (e) { channel = null; }
@@ -74,20 +81,38 @@
   function set(s) { status = s; emit(); }
   function on() { return status === 'playing' || status === 'starting' || status === 'resume'; }
 
+  // A new random order of every track (Fisher–Yates), never starting with `avoid`.
+  function shuffle(avoid) {
+    var o = PLAYLIST.map(function (_, k) { return k; });
+    for (var k = o.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), x = o[k]; o[k] = o[j]; o[j] = x; }
+    if (o.length > 1 && o[0] === avoid) { var r = 1 + Math.floor(Math.random() * (o.length - 1)), y = o[0]; o[0] = o[r]; o[r] = y; }
+    return o;
+  }
+  // A saved order is used only if it's still a full order of today's playlist.
+  function validOrder(o) {
+    if (!Array.isArray(o) || o.length !== PLAYLIST.length) return false;
+    var seen = {};
+    for (var k = 0; k < o.length; k++) { if (!(o[k] >= 0 && o[k] < PLAYLIST.length) || seen[o[k]]) return false; seen[o[k]] = 1; }
+    return true;
+  }
+  function deal() { order = shuffle(last); pos = 0; return order[0]; }
+  // The next track in the order, dealing a new order when this one is used up.
+  function next() { pos++; if (pos >= order.length) { order = shuffle(index); pos = 0; } return order[pos]; }
+
   function save(force) {
     if (!audio || !on()) return;
     var now = Date.now();
     if (!force && now - lastSave < 2000) return;
     lastSave = now;
-    write({ on: true, i: index, t: Math.floor(audio.currentTime || 0), at: now });
+    write({ on: true, i: index, t: Math.floor(pendingAt !== null ? pendingAt : (audio.currentTime || 0)), at: now, o: order, p: pos });
   }
 
   function element() {
     if (audio) return audio;
     audio = new Audio();
     audio.preload = 'none';                 // nothing downloads until Lock In is pressed
-    audio.addEventListener('ended', function () { play(index + 1, 0); });
-    audio.addEventListener('playing', function () { failures = 0; if (status !== 'off') set('playing'); });
+    audio.addEventListener('ended', function () { play(next(), 0); });
+    audio.addEventListener('playing', function () { failures = 0; pendingAt = null; if (status !== 'off') set('playing'); });
     audio.addEventListener('timeupdate', function () { save(false); });
     audio.addEventListener('error', function () { trackFailed(token); });
     return audio;
@@ -110,6 +135,8 @@
   function play(i, at, fromUser) {
     var a = element();
     index = ((i % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+    last = index;
+    pendingAt = at > 0 ? at : null;
     var my = ++token;
     a.preload = 'auto';
     a.src = MUSIC + PLAYLIST[index].file;
@@ -145,7 +172,7 @@
     token++;                                // ignore the second report (error event + rejected promise)
     failures++;
     if (failures >= PLAYLIST.length) { fail(); return; }
-    play(index + 1, 0, false);
+    play(next(), 0, false);
   }
 
   function release() {
@@ -165,8 +192,14 @@
     // From the button. Resume where this tab left off if there's a recent position.
     var saved = read();
     failures = 0;
-    if (status === 'resume' && saved && saved.on) play(saved.i, saved.t, true);
-    else play(index, 0, true);
+    if (status === 'resume' && saved && saved.on) { restore(saved); play(saved.i, saved.t, true); }
+    else play(deal(), 0, true);                      // every press of Lock In: a new shuffle
+  }
+
+  // Carry on through the saved shuffle; an old or missing one becomes a new shuffle that starts with the saved track.
+  function restore(saved) {
+    if (validOrder(saved.o) && saved.o[saved.p] === saved.i) { order = saved.o.slice(); pos = saved.p; return; }
+    order = shuffle(-1); var k = order.indexOf(saved.i); order[k] = order[0]; order[0] = saved.i; pos = 0;
   }
 
   function toggle() { if (status === 'playing' || status === 'starting') stop(); else start(); }
@@ -177,6 +210,7 @@
     if (!saved || !saved.on) return;
     if (Date.now() - (saved.at || 0) > RESUME_WINDOW || !(saved.i >= 0 && saved.i < PLAYLIST.length)) { write(null); return; }
     index = saved.i;
+    restore(saved);
     play(saved.i, saved.t || 0, false);
   }
 

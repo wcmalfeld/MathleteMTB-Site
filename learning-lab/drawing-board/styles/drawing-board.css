@@ -122,5 +122,5 @@
 }
 
 /* The opening photo (a real frame builder): shown whole at its own 2:1 shape, above the opening drawing. */
-.board .ms-photo--hero img { aspect-ratio: 2 / 1; object-fit: cover; border-radius: 8px; }
+.board .ms-photo--hero img { aspect-ratio: 1223 / 719; object-fit: contain; background: #fff; border-radius: 8px; }
 .board .ms-photo--hero { margin-bottom: 14px; }

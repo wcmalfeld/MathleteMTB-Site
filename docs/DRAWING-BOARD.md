@@ -30,11 +30,12 @@ Where it's listed: first on the four Geometry Unit 1 topic pages (`classes/geome
 
 ## The opening photo
 
-Added 2026-12-06 at the owner's request. `assets/photos/drawingBoard.webp` (1500 × 750, about 136 KB) sits at the top of the opening screen, above the P1 drawing.
-- **Shown whole:** the kit's hero style crops to 3:2, so `styles/drawing-board.css` keeps it at 2:1.
-- **Captioned as real:** "A real frame builder checking a bare frame in a workshop. The lab's design studio and its P1 bike are fictional." So nothing presents it as the fictional studio.
-- **Metadata stripped:** the EXIF block held no GPS or author, only a `HostComputer` tag.
-- **Licensing: open.** The photo shows a real, identifiable person, and their shirt carries printed text that may be a brand. Its source and publishing rights still need to be recorded here. The repository is public.
+Changed 2026-12-06 at the owner's request. `assets/photos/drawingBoardBlueprint.jpg` (1223 × 719, about 149 KB) sits at the top of the opening screen, above the P1 drawing. It's Colin Reay's CAD geometry drawing of his own full-suspension frame (2021), from his portfolio page "Full Suspension Bike (2021)" (colinreay.org).
+- **Rights:** used with Colin Reay's permission (confirmed by the owner, 2026-12-06), and credited by name in the caption. The drawing shows no brand or person.
+- **Shown whole:** the kit's hero style crops to 3:2, so `styles/drawing-board.css` keeps the drawing's own shape (1223 / 719, `object-fit: contain`, white behind it). Nothing is cropped.
+- **Captioned as real, and kept apart from the lab's numbers:** "A real frame builder's drawing: Colin Reay's geometry for his own full-suspension bike (2021), used with permission. Its numbers are his bike's, not the lab's; the design studio and its P1 bike are fictional."
+- **Metadata:** the file carries none (JFIF only).
+- **The earlier photo,** `assets/photos/drawingBoard.webp` (a frame builder in a workshop, licensing never recorded), is no longer used. It was committed in 8b63fe6; since its licence was never recorded, deleting it (`git rm`) is recommended.
 
 ## The drawing
 

@@ -171,9 +171,9 @@ export function slipCounts(P) {
 const MODES = [['figure', 'Drawing explorer'], ['view3d', '3-D view'], ['protractor', 'Protractor and ruler'], ['headAngle', 'Head-angle slider'], ['transversal', 'Transversal explorer']];
 // The opening photo: a real frame builder at work (owner-supplied, assets/photos/drawingBoard.webp, metadata stripped).
 // It's labelled real, so it isn't read as the fictional studio or its P1.
-const PHOTO = new URL('../../assets/photos/drawingBoard.webp', import.meta.url).href;
-const openingPhoto = () => photoFigure({ src: PHOTO, alt: 'A frame builder in a workshop holding a bare metal bicycle frame by its head tube, with the frame resting on a jig beside a height gauge and shelves of parts.', width: 1500, height: 750, hero: true,
-  caption: 'A real frame builder checking a bare frame in a workshop. The lab’s design studio and its P1 bike are fictional.' });
+const PHOTO = new URL('../../assets/photos/drawingBoardBlueprint.jpg', import.meta.url).href;
+const openingPhoto = () => photoFigure({ src: PHOTO, alt: 'A CAD side-view drawing of a full-suspension mountain bike frame: the frame tubes, rear swingarm and shock, both wheels drawn as dashed circles, and dimension lines for reach, stack, rear centre and the head tube angle.', width: 1223, height: 719, hero: true,
+  caption: 'A real frame builder’s drawing: Colin Reay’s geometry for his own full-suspension bike (2021), used with permission. Its numbers are his bike’s, not the lab’s; the design studio and its P1 bike are fictional.' });
 const opening = () => el('div', null, openingPhoto(), openingArt(), el('div', { class: 'db-notes db-open-notes' }, [FICTION_NOTE, ADVICE_NOTE, MODEL_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small db-note' }, t))));
 
 export const LAB = {

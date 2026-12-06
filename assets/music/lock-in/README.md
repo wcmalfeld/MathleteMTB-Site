@@ -108,7 +108,7 @@ e6bc9e39c1c84050dad417bd8338371ce2dc77bd0fac780432d921b8ee964041  Schumann Träu
 
 ## Play order
 
-`PLAYLIST` in `js/lock-in.js` sets the order, and it loops. The Goldberg movements alternate with the other composers:
+Since 2026-12-06 the tracks play **shuffled**: each press of Lock In deals a new random order of all 15, every track plays once before any repeats, and a new order is dealt when it runs out. `PLAYLIST` in `js/lock-in.js` lists the tracks (its numbering is only the track index the shuffle works from):
 1. Aria
 2. Gymnopédie 1
 3. Var. 13
