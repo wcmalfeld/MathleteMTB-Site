@@ -375,17 +375,17 @@ export const COURSES = [
       ] },
       { slug: 'sequences-and-series', title: 'Sequences and Series', topics: [
         T('arithmetic-sequences', 'Arithmetic Sequences', 'Sequences with a common difference: explicit and recursive rules.',
-          'Adding 2 minutes of riding each training day is an arithmetic sequence.',
+          'An e-bike battery that uses the same energy every lap of a loop drops by the same number of watt hours each time: an arithmetic sequence.',
           ['common-difference: Find the common difference and next terms', 'explicit-rule: Write the explicit rule aₙ = a₁ + (n − 1)d', 'recursive-rule: Write a recursive rule']),
         T('geometric-sequences', 'Geometric Sequences', 'Sequences with a common ratio.',
-          'Increasing weekly distance by 10% each week is a geometric sequence.',
+          'A battery that keeps the same percentage of its capacity every 100 charges fades as a geometric sequence.',
           ['common-ratio: Find the common ratio and next terms', 'geometric-rule: Write aₙ = a₁rⁿ⁻¹', 'arith-or-geom: Decide whether a sequence is arithmetic, geometric or neither',
            'recursive-geometric: Write a recursive rule for a geometric sequence']),
         T('series', 'Series', 'Add the terms of arithmetic and geometric sequences, including infinite geometric series.',
-          'Total distance across a training plan is the sum of a series.',
+          'Adding up the energy a battery delivers over hundreds of charges is a series, and an infinite geometric series gives its theoretical ceiling.',
           ['arithmetic-series: Find sums of arithmetic series', 'geometric-series: Find sums of finite geometric series', 'infinite-geometric: Decide when an infinite geometric series converges, and find its sum']),
         T('summation-notation', 'Summation Notation', 'Read and write sums with sigma notation.',
-          null,
+          'Σ notation writes a fleet’s whole recharge total on one line.',
           ['read-sigma: Expand and evaluate sums in sigma notation', 'write-sigma: Write a series in sigma notation', 'sigma-properties: Use properties of sums'])
       ] },
       { slug: 'probability-and-statistics', title: 'Probability and Statistics', topics: [

@@ -1,0 +1,155 @@
+/* Lock In: the focus-music button (js/lock-in.js). It sits inside each lab's own top bar,
+   so it borrows that bar's font and text colour and adds only an outline and an accent.
+   Everything is scoped under .lockin. */
+.lockin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  margin: 0 4px;
+  font-family: inherit;
+  color: inherit;
+  vertical-align: middle;
+}
+.lockin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  margin: 0;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0.92;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+.lockin-btn:hover { opacity: 1; background: rgba(127, 127, 127, 0.14); }
+.lockin-btn:focus-visible { outline: 3px solid #E36A40; outline-offset: 2px; opacity: 1; }
+
+.lockin-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
+.lockin-note { font-size: 15px; line-height: 1; }
+.lockin-bars { display: none; align-items: flex-end; gap: 2px; height: 14px; }
+.lockin-bars i { display: block; width: 3px; height: 100%; border-radius: 1px; background: #E36A40; transform-origin: bottom; }
+
+/* Playing: an accent outline, the equaliser instead of the note, and the label "Stop Music". */
+.lockin[data-state="playing"] .lockin-btn,
+.lockin[data-state="starting"] .lockin-btn {
+  border-color: #E36A40;
+  box-shadow: inset 0 0 0 1px #E36A40;
+  background: rgba(227, 106, 64, 0.12);
+  opacity: 1;
+}
+.lockin[data-state="playing"] .lockin-note,
+.lockin[data-state="starting"] .lockin-note { display: none; }
+.lockin[data-state="playing"] .lockin-bars,
+.lockin[data-state="starting"] .lockin-bars { display: inline-flex; }
+.lockin[data-state="playing"] .lockin-bars i { animation: lockin-eq 1.4s ease-in-out infinite; }
+.lockin[data-state="playing"] .lockin-bars i:nth-child(2) { animation-delay: -0.45s; }
+.lockin[data-state="playing"] .lockin-bars i:nth-child(3) { animation-delay: -0.9s; }
+.lockin[data-state="starting"] .lockin-bars i { transform: scaleY(0.35); }
+.lockin-bars i:nth-child(1) { transform: scaleY(0.55); }
+.lockin-bars i:nth-child(2) { transform: scaleY(0.9); }
+.lockin-bars i:nth-child(3) { transform: scaleY(0.4); }
+@keyframes lockin-eq {
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
+}
+/* Resume (the browser wants a tap): a dashed outline as well as the words. */
+.lockin[data-state="resume"] .lockin-btn { border-style: dashed; border-color: #E36A40; opacity: 1; }
+
+/* "Now playing" beside the button, only where the bar has room; screen readers get it
+   as the button's description at any width. */
+.lockin-now {
+  display: none;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.78;
+}
+@media (min-width: 1180px) {
+  .lockin[data-state="playing"] .lockin-now { display: inline; }
+  .lockin--float[data-state="playing"] .lockin-now { display: none; }
+}
+
+/* Error and resume notes: a small tag under the button, never a modal. */
+.lockin-msg:empty { padding: 0; border: 0; box-shadow: none; }   /* kept in the page so screen readers announce it */
+.lockin-msg {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 60;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #19201C;
+  color: #ECEFE7;
+  border: 1px solid rgba(236, 239, 231, 0.2);
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+/* A lab with no known top bar: the button floats at the top right. */
+.lockin--float {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 60;
+  margin: 0;
+  color: #ECEFE7;
+}
+.lockin--float .lockin-btn { background: rgba(19, 24, 21, 0.92); }
+
+/* Matching each family of top bars (data-slot is the SLOTS entry in js/lock-in.js). */
+/* 0, 1: the square, mono, uppercase buttons of the lesson-kit and simulator bars (like Exit). */
+.lockin[data-slot="0"] .lockin-btn,
+.lockin[data-slot="1"] .lockin-btn {
+  border-radius: 0;
+  border-color: rgba(236, 239, 231, 0.28);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* 2: a bar of rounded buttons. */
+.lockin[data-slot="2"] .lockin-btn { border-radius: 10px; }
+/* 3: under a big sign-style title. */
+.lockin[data-slot="3"] { display: flex; margin: 10px 0 0; }
+/* 4: in a side panel, under the brand. */
+.lockin[data-slot="4"] { display: flex; margin: 16px 0 4px; }
+
+/* Phones: in the busy one-line bars, just the note (its name, "Lock In", is still read out),
+   so the lab's own controls keep their row. */
+@media (max-width: 560px) {
+  .lockin-btn { padding: 0 12px; font-size: 12px; }
+  .lockin[data-slot="0"] .lockin-btn,
+  .lockin[data-slot="1"] .lockin-btn { width: 44px; padding: 0; justify-content: center; }
+  .lockin[data-slot="0"] .lockin-label,
+  .lockin[data-slot="1"] .lockin-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockin-btn { transition: none; }
+  .lockin[data-state="playing"] .lockin-bars i { animation: none; }
+}
+
+@media print { .lockin { display: none !important; } }

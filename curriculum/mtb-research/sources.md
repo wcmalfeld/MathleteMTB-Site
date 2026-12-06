@@ -36,6 +36,15 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [IMBA: Mountain bike trail development guidelines](https://fpr.vermont.gov/sites/fpr/files/doc_library/IMBA-MTB-Trail-Development-Guidelines-for-successfully-managing-the-process.pdf)
 - [IMBA: Trail Solutions](https://www.imba.com/sites/default/files/resource_1/IMBA_Trail%20Solutions%20Book.pdf)
 
+## Cycle Count
+
+- [Bosch eBike Systems: PowerTube / CompactTube (“For many years of service”, footnotes 3 and 4)](https://www.bosch-ebike.com/en/products/batteries/powertube-compacttube)
+- [Bosch eBike Systems: Your eBike Battery Guide (PDF, page 6)](https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/Akku_Guide/Akku_Guide/Bosch-eBike-Akkuguide-EN-GB.pdf)
+- [Bosch eBike Systems: Battery Guide 2022 (PDF, page 13)](https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/Broschueren/MY2022/Bosch-eBike-Batteryguide-MY22-EN-RZ.pdf)
+- [Bosch eBike Systems: Batteries](https://www.bosch-ebike.com/en/products/batteries)
+- [Mishra et al., National Renewable Energy Laboratory: Analysis of Degradation in Residential Battery Energy Storage Systems for Rate-Based Use-Cases (PDF, pages 23 and 25)](https://www.osti.gov/pages/servlets/purl/1603260)
+- [O*NET OnLine: 49-3091.00 Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
+
 ## Suspension & Systems Lab
 
 - [Oregon State University: Damped harmonic motion](https://lipa.physics.oregonstate.edu/sec_damped.html)

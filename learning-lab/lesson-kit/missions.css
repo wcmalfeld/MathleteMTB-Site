@@ -61,7 +61,7 @@
 .lsn .ms-ask { margin: 14px 0 0; background: var(--card); }
 .lsn .ms-unknown { color: var(--unk); font-family: var(--f-mono); }
 .lsn .ms-explain { padding: 10px 16px; background: var(--panel-2); border: 1px solid var(--rule); border-left: 4px solid var(--info); }
-.lsn .ms-explain summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 32px; display: flex; align-items: center; }
+.lsn .ms-explain summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 44px; display: flex; align-items: center; }
 .lsn .ms-explain .ls-steps { margin-top: 10px; }
 .lsn .ms-sim { margin: 18px 0 0; padding: 0; border: 1px solid rgba(142, 197, 224, 0.35); background: var(--deep); }
 .lsn .ms-sim-h { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--in); }

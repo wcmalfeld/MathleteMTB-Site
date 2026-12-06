@@ -61,6 +61,13 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Use radicals in functions](https://openstax.org/books/intermediate-algebra-2e/pages/8-7-use-radicals-in-functions)
 - [OpenStax: Solve equations with square roots](https://openstax.org/books/elementary-algebra/pages/9-6-solve-equations-with-square-roots)
 
+## Cycle Count
+
+- [Common Core: Interpreting Functions (HSF-IF.A.3)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
+- [Common Core: Building Functions (HSF-BF.A.2)](https://www.thecorestandards.org/Math/Content/HSF/BF/)
+- [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1, A.2)](https://www.thecorestandards.org/Math/Content/HSF/LE/)
+- [Common Core: Seeing Structure in Expressions (HSA-SSE.B.4)](https://www.thecorestandards.org/Math/Content/HSA/SSE/)
+
 ## Suspension & Systems Lab
 
 - [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1–4, B.5)](https://www.thecorestandards.org/Math/Content/HSF/LE/)

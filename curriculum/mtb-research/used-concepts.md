@@ -28,6 +28,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Trail bridges: a side truss's triangles, layout and scale model | Panel Point (Geometry, triangles: a fictional volunteer trail crew's creek crossing) |
 | Trail signs and wayfinding: sign shapes, markers and the loop on the trailhead map | Wayfinder (Geometry, quadrilaterals and polygons: a fictional trail network's sign set) |
 | Disc brakes: rotor sizes, the caliper's post mount, the six-bolt pattern and rotor cutout designs | Halfturn (Geometry, transformations: a fictional studio's H6 rotor family) |
+| E-bike batteries: range per lap, capacity fade over charge cycles and lifetime energy | Cycle Count (Algebra 2, sequences and series: a fictional e-MTB tour company's battery log) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
@@ -37,7 +38,6 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 - navigation, maps and bearings (trail signs and a loop map are now used: Wayfinder; bearings are not)
 - lighting for night riding
 - tire pressure and volume
-- e-bike batteries and range
 - trail-count and usage surveys
 - materials and load testing
 - lift and shuttle logistics

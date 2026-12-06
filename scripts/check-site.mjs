@@ -18,7 +18,7 @@
 //   node scripts/check-site.mjs --online   also checks that every live
 //   public tool's address responds
 
-import { readFileSync, existsSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, statSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import vm from 'node:vm';
 import https from 'node:https';
@@ -190,7 +190,8 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     { id: 'drawing-board', name: 'Drawing Board', root: '.board', css: 'drawing-board.css', entry: 'drawing-board.js', home: 'classes/geometry/segments-and-angles/index.html', also: 'classes/geometry/parallel-and-perpendicular-lines/index.html', final: 'drawing-board.final', course: 'geo' },
     { id: 'panel-point', name: 'Panel Point', root: '.panel', css: 'panel-point.css', entry: 'panel-point.js', home: 'classes/geometry/triangle-classification/index.html', also: 'classes/geometry/special-right-triangles/index.html', final: 'panel-point.final', course: 'geo' },
     { id: 'wayfinder', name: 'Wayfinder', root: '.wayf', css: 'wayfinder.css', entry: 'wayfinder.js', home: 'classes/geometry/properties-of-quadrilaterals/index.html', also: 'classes/geometry/interior-and-exterior-angles/index.html', final: 'wayfinder.final', course: 'geo' },
-    { id: 'halfturn', name: 'Halfturn', root: '.half', css: 'halfturn.css', entry: 'halfturn.js', home: 'classes/geometry/translations/index.html', also: 'classes/geometry/symmetry/index.html', final: 'halfturn.final', course: 'geo' }
+    { id: 'halfturn', name: 'Halfturn', root: '.half', css: 'halfturn.css', entry: 'halfturn.js', home: 'classes/geometry/translations/index.html', also: 'classes/geometry/symmetry/index.html', final: 'halfturn.final', course: 'geo' },
+    { id: 'cycle-count', name: 'Cycle Count', root: '.cyc', css: 'cycle-count.css', entry: 'cycle-count.js', home: 'classes/algebra-2/arithmetic-sequences/index.html', also: 'classes/algebra-2/summation-notation/index.html', final: 'cycle-count.final', course: 'alg2' }
   ];
   const cur = read('supabase/curriculum.sql'), rw = read('supabase/rewards.sql');
   for (const Lb of LABS) {
@@ -341,6 +342,22 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check('Halfturn is under “Also in Mountain Biking” on the five Ski Geometry Unit 5 topic pages, opening the same lesson', htTopics.every(([t, r]) => { const h = read('ski/classes/geometry/' + t + '/index.html'), i = h.indexOf('halfturn/?from=ski%2Fclasses%2Fgeometry%2F' + t + '%2F#' + r + '"'); return i > 0 && h.lastIndexOf('Also in Mountain Biking', i) > 0; }));
     check('Halfturn computes every answer exactly: no trigonometry in its logic or sheet (the bolt at 60° is 11√3 from the 30-60-90 triangle)', !/Math\.(sin|cos|tan|asin|acos|atan)/.test(read(htDir + 'logic/model.js') + read(htDir + 'logic/questions.js') + read(htDir + 'components/sheet.js')));
     check('Transformation rules live in the kit (lesson-kit/transforms.js), exact and with no eval, and Halfturn uses them', (t => ['translate', 'vectorBetween', 'vectorLength2', 'reflect', 'rotate', 'dilate', 'composeReflections', 'rotationalOrder', 'smallestTurn'].every(f => new RegExp('export (function|const) ' + f + '\\b').test(t)) && !/\beval\(|new Function|Math\.(sin|cos|tan)/.test(t))(read('learning-lab/lesson-kit/transforms.js')) && read(htDir + 'logic/model.js').includes("from '../../lesson-kit/transforms.js'"));
+    // Cycle Count (Algebra 2 Unit 8): disclaimers (spec B6) word for word and where the spec puts them, the four topic pages, Ski "Also in", and the computed ceiling note.
+    const ccDir = 'learning-lab/cycle-count/';
+    const cc = ['cycle-count.js', 'logic/model.js', 'logic/questions.js', 'components/labs.js', 'components/card.js'].map(f => read(ccDir + f)).join('\n');
+    const ccB6 = ["The battery, the tour company and every number in this lab are fictional classroom data. Real e-bike range depends on the rider, the support mode, the bike, temperature, wind and surface.",
+      "The capacity models are simplified. Real batteries don't lose exactly the same percentage every 100 charges, and they also age with time, even when not used. Bosch's published figure (about 80% after 1,000 cycles under laboratory conditions) is one manufacturer's, not a rule for every battery.",
+      "This lab isn't battery-care, charging or riding advice. Follow your battery manufacturer's instructions.",
+      "The infinite total is a mathematical ceiling. No real battery reaches it: batteries are usually retired at about 80% of their original capacity.",
+      "Real companies are mentioned as context only. Mathlete isn't affiliated with them."];
+    check('Cycle Count carries its five disclaimers word for word (fiction, simplified models, not advice, the ceiling, no affiliation)', ccB6.every(t => cc.includes(t) || cc.includes(t.replace(/'/g, '’'))));
+    check('Cycle Count shows the disclaimers where the spec says: all five on the opening and the Battery Life Card, string 1 beside the lap planner, string 2 beside the fade bench, string 4 beside the lifetime meter and in se-infinite’s solution', (t => /const opening = [^\n]*\[FICTION_NOTE, MODEL_NOTE, ADVICE_NOTE, CEILING_NOTE, AFFILIATION_NOTE\]/.test(t) && /lapPlanner\(ctx\)\), notes\(FICTION_NOTE\)/.test(t) && /fadeBench\(ctx\)\), notes\(MODEL_NOTE\)/.test(t) && /lifetimeMeter\(ctx\)\), notes\(CEILING_NOTE\)/.test(t))(read(ccDir + 'cycle-count.js'))
+      && /DISCLAIMERS\.map/.test(read(ccDir + 'components/card.js')) && /DISCLAIMERS = \[FICTION_NOTE, MODEL_NOTE, ADVICE_NOTE, CEILING_NOTE, AFFILIATION_NOTE\]/.test(read(ccDir + 'logic/model.js'))
+      && /'se-infinite'[\s\S]{0,1500}?CEILING_NOTE/.test(read(ccDir + 'logic/questions.js')));
+    const ccTopics = [['arithmetic-sequences', 'laps'], ['geometric-sequences', 'fade'], ['series', 'lifetime'], ['summation-notation', 'sigma']];
+    check('Each Algebra 2 Unit 8 topic page opens Cycle Count at its own lesson, listed first', ccTopics.every(([t, r]) => { const h = read('classes/algebra-2/' + t + '/index.html'), m = h.indexOf('<main'); return h.includes('cycle-count/?from=classes%2Falgebra-2%2F' + t + '%2F#' + r + '"') && h.indexOf('learning-lab/', m) === h.indexOf('learning-lab/cycle-count/', m); }));
+    check('Cycle Count is under “Also in Mountain Biking” on the four Ski Algebra 2 Unit 8 topic pages, opening the same lesson', ccTopics.every(([t, r]) => { const h = read('ski/classes/algebra-2/' + t + '/index.html'), i = h.indexOf('cycle-count/?from=ski%2Fclasses%2Falgebra-2%2F' + t + '%2F#' + r + '"'); return i > 0 && h.lastIndexOf('Also in Mountain Biking', i) > 0; }));
+    check('Cycle Count’s Unit 8 MTB topic hooks are the battery hooks, not training plans (spec B1)', (t => !/training day|weekly distance by 10%|across a training plan/.test(t) && t.includes('fleet’s whole recharge total on one line'))(read('content/classes/curriculum.mjs')));
   }
   check('Each Unit 3 topic page opens Map the Line at its own stage', [['coordinate-plane', 'scout'], ['graphing-ordered-pairs', 'plot'], ['slope-and-rate-of-change', 'grade'], ['positive-and-negative-slope', 'terrain'], ['linear-relationships', 'data'], ['proportional-relationships', 'flow']].every(([t, r]) => read('classes/algebra-1/' + t + '/index.html').includes('slope-lab/?from=classes%2Falgebra-1%2F' + t + '%2F#' + r + '"')));
   check('Exact fractions live once, in the kit (lesson-kit/frac.js)', read('learning-lab/bike-park-blueprint-lab/logic/matrix.js').includes("from '../../lesson-kit/frac.js'") && read('learning-lab/trail-dynamics-lab/logic/quadratic.js').includes("from '../../lesson-kit/frac.js'") && read('learning-lab/lesson-kit/poly.js').includes("from './frac.js'") && !/class Frac/.test(read('learning-lab/bike-park-blueprint-lab/logic/matrix.js')));
@@ -460,7 +477,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   const msCss = scoped('learning-lab/lesson-kit/missions.css');
   check('Lesson kit mission-board styles (missions.css) are all scoped under .lsn, braces balanced', msCss.ok && msCss.leaking.length === 0, msCss.leaking.slice(0, 5).join(' | '));
   const kitJs = jsIn('learning-lab/lesson-kit/');
-  const kitCoupled = kitJs.filter(f => /MathleteProgress|MathleteAuth|supabase|tools-config|newtons-laws|intro-to-physics|race-day-workshop|ride-systems|bike-park|trail-dynamics|pump-track|enduro-route|suspension-systems|race-intelligence|dream-line|goes-pro|slope-lab|map-the-line|frame-the-line|uplift|project-evolve|evolve|wrap-lab|split-report|pump-track-architect|lift-line|summit express|ptarmigan|drawing-board|drawing board|contour frame|prototype p1|panel-point|panel point|fernback|ridgeback|wayfinder|basin loop|halfturn/i.test(readFileSync(f, 'utf8')));
+  const kitCoupled = kitJs.filter(f => /MathleteProgress|MathleteAuth|supabase|tools-config|newtons-laws|intro-to-physics|race-day-workshop|ride-systems|bike-park|trail-dynamics|pump-track|enduro-route|suspension-systems|race-intelligence|dream-line|goes-pro|slope-lab|map-the-line|frame-the-line|uplift|project-evolve|evolve|wrap-lab|split-report|pump-track-architect|lift-line|summit express|ptarmigan|drawing-board|drawing board|contour frame|prototype p1|panel-point|panel point|fernback|ridgeback|wayfinder|basin loop|halfturn|cycle-count|kestrel ridge/i.test(readFileSync(f, 'utf8')));
   check('Lesson kit doesn’t depend on the site or on any one lesson', kitCoupled.length === 0, kitCoupled.join(', '));
   const curriculumSql = read('supabase/curriculum.sql');
   const LESSONS = [
@@ -941,12 +958,31 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Rewards tab is on the student pages', read('js/student.js').includes("href: 'rewards.html'") && existsSync(root + 'rewards.html'));
 }
 
+// ---- Lock In: focus music on every lab page (docs/LOCK-IN.md) ----
+{
+  const HUBS = ['bike-workshop', 'engineering', 'race-team', 'trail-crew'];   // lab category pages, not labs
+  const labDirs = readdirSync(root + 'learning-lab').filter(d => existsSync(`${root}learning-lab/${d}/index.html`) && !HUBS.includes(d))
+    .filter(d => !/http-equiv="refresh"/i.test(read(`learning-lab/${d}/index.html`)));
+  const missing = labDirs.filter(d => !read(`learning-lab/${d}/index.html`).includes('src="../../js/lock-in.js'));
+  check(`Lock In: all ${labDirs.length} lab pages load js/lock-in.js`, missing.length === 0, missing.join(', '));
+  const li = read('js/lock-in.js'), readme = read('assets/music/lock-in/README.md');
+  const tracks = [...li.matchAll(/file: '([^']+)'/g)].map(m => m[1]);
+  check('Lock In: the playlist has at least 5 tracks, each file present and listed (with its licence) in assets/music/lock-in/README.md',
+    tracks.length >= 5 && tracks.every(t => existsSync(root + 'assets/music/lock-in/' + t) && readme.includes('`' + t + '`')) && /CC0 1\.0/.test(readme), tracks.filter(t => !existsSync(root + 'assets/music/lock-in/' + t) || !readme.includes('`' + t + '`')).join(', '));
+  const onDisk = readdirSync(root + 'assets/music/lock-in').filter(f => /\.(m4a|mp3|ogg|wav|flac)$/i.test(f));
+  check('Lock In: no audio file in assets/music/lock-in/ is left out of the playlist and README', onDisk.every(f => tracks.includes(f)), onDisk.filter(f => !tracks.includes(f)).join(', '));
+  check('Lock In: no streaming or third-party audio URLs, and nothing plays until asked (preload none, no autoplay attribute)',
+    !/youtube|spotify|soundcloud|googlevideo/i.test(li) && /preload = 'none'/.test(li) && !/\.autoplay\s*=\s*true|autoplay=/.test(li));
+  check('Lock In: the lesson kit and lab modules don\'t know about it (only lab pages load it)',
+    !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /lock-?in/i.test(read('learning-lab/lesson-kit/' + f))));
+}
+
 // ---- secrets / private files in the repo ----
 let files = [];
 try {
   files = execSync('git ls-files --cached --others --exclude-standard', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
 } catch { console.log('(git not available; skipping repository scan)'); }
-const textFiles = files.filter(f => !/\.(png|jpe?g|gif|webp|ico|pdf|woff2?)$/i.test(f) && existsSync(root + f));
+const textFiles = files.filter(f => !/\.(png|jpe?g|gif|webp|ico|pdf|woff2?|m4a|mp3|ogg|wav|flac)$/i.test(f) && existsSync(root + f));
 const leaks = [];
 for (const f of textFiles) {
   const s = readFileSync(root + f, 'utf8');

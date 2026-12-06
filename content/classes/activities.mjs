@@ -569,6 +569,9 @@ const wayQuestionSkills = Object.fromEntries(Object.entries(wayKinds()).map(([q,
 // Halfturn (Geometry Unit 5): tracked ideas are the unit's skill ids themselves (learning-lab/halfturn/logic/questions.js).
 import { questionKinds as halfKinds, skillOf as halfSkill } from '../../learning-lab/halfturn/logic/questions.js';
 const halfQuestionSkills = Object.fromEntries(Object.entries(halfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(halfSkill))]]));
+// Cycle Count (Algebra 2 Unit 8): tracked ideas are the unit's skill ids themselves (learning-lab/cycle-count/logic/questions.js).
+import { questionKinds as cycleKinds, skillOf as cycleSkill } from '../../learning-lab/cycle-count/logic/questions.js';
+const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(cycleSkill))]]));
 
 export const ACTIVITIES = [
   {
@@ -768,6 +771,35 @@ export const ACTIVITIES = [
     parts: ['4 missions', 'Race clock and asymptote explorer', 'Split-time simulator and rational workbench', 'Trail survey and radical equation solver', 'Wheel explorer and radical profile studio', 'Final Route Analysis (12)', 'Optional route data diagnostic'],
     skills: [...new Set(Object.values(enduroQuestionSkills).flat())],
     tracking: { gameId: 'enduro-route-lab', questions: enduroQuestionSkills }
+  },
+  // Cycle Count sits before the Suspension & Systems Lab so it lists first on all four Unit 8 topic pages (spec B1).
+  {
+    id: 'cycle-count',
+    title: 'Cycle Count',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/cycle-count/',
+    image: null,
+    home: 'alg2.arithmetic-sequences',
+    summary: 'The Kestrel Ridge Battery Log: keep a fictional e-MTB tour company’s battery log. Track a guest battery lap by lap with arithmetic sequences, model its capacity fade over hundreds of charges with geometric sequences, add up its lifetime energy and the ceiling it never reaches with series, and write every total in Σ notation. Ends with a printable Battery Life Card.',
+    objectives: [
+      'Find common differences, and write explicit and recursive rules for arithmetic sequences',
+      'Find common ratios, write geometric rules explicitly and recursively, and tell arithmetic, geometric and neither apart',
+      'Add arithmetic and finite geometric series, and decide when an infinite geometric series has a sum',
+      'Read, write and evaluate sums in Σ notation, using the properties of sums'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2¾ hours (4 lessons)',
+    parts: ['4 lessons', 'Lap planner', 'Fade bench', 'Recharge tally', 'Lifetime meter', 'Sigma builder', 'Fleet Battery Certified (12)', 'Battery Life Card'],
+    skills: [...new Set(Object.values(cycleQuestionSkills).flat())],
+    stages: {
+      'alg2.arithmetic-sequences': { route: 'laps', label: 'Lesson 1: Lap by Lap' },
+      'alg2.geometric-sequences': { route: 'fade', label: 'Lesson 2: Hundreds of Charges' },
+      'alg2.series': { route: 'lifetime', label: 'Lesson 3: Lifetime Energy' },
+      'alg2.summation-notation': { route: 'sigma', label: 'Lesson 4: The Fleet Log' }
+    },
+    tracking: { gameId: 'cycle-count', questions: cycleQuestionSkills }
   },
   {
     id: 'suspension-systems-lab',

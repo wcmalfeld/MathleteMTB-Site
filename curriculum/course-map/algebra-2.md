@@ -5,7 +5,7 @@
 Build on Algebra 1 by exploring more advanced equations, functions, polynomials, and mathematical relationships.
 
 - **Course id:** `alg2` · **Pages:** `classes/algebra-2/` (MTB), `ski/classes/algebra-2/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 41 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 43 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Build on Algebra 1 by exploring more advanced equations, functions, polynomials,
 | 5 | Polynomial Functions | 5 | Pump Track Profile Lab | — |
 | 6 | Rational and Radical Functions | 5 | Enduro Route Intelligence Lab, Race-Day Workshop | — |
 | 7 | Exponential and Logarithmic Functions | 5 | Suspension & Systems Lab | — |
-| 8 | Sequences and Series | 4 | Suspension & Systems Lab | — |
+| 8 | Sequences and Series | 4 | Cycle Count, Suspension & Systems Lab | — |
 | 9 | Probability and Statistics | 4 | Enduro Race Intelligence Lab | — |
 
 ## Unit 1: Equations and Inequalities
@@ -727,7 +727,7 @@ Use exponential and logarithmic models: half-life, doubling time, pH, decibels.
 
 Sequences with a common difference: explicit and recursive rules.
 
-**MTB hook:** Adding 2 minutes of riding each training day is an arithmetic sequence.
+**MTB hook:** An e-bike battery that uses the same energy every lap of a loop drops by the same number of watt hours each time: an arithmetic sequence.
 
 **Ski hook:** Gates set an equal distance apart down a course form an arithmetic sequence of positions.
 
@@ -736,7 +736,8 @@ Sequences with a common difference: explicit and recursive rules.
 - `explicit-rule`: Write the explicit rule aₙ = a₁ + (n − 1)d
 - `recursive-rule`: Write a recursive rule
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Cycle Count (`learning-lab/cycle-count/`) (home topic) → Lesson 1: Lap by Lap (`#laps`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Geometric Sequences
@@ -745,7 +746,7 @@ Sequences with a common difference: explicit and recursive rules.
 
 Sequences with a common ratio.
 
-**MTB hook:** Increasing weekly distance by 10% each week is a geometric sequence.
+**MTB hook:** A battery that keeps the same percentage of its capacity every 100 charges fades as a geometric sequence.
 
 **Ski hook:** A training plan that adds the same percent of vertical each week is a geometric sequence.
 
@@ -756,6 +757,7 @@ Sequences with a common ratio.
 - `recursive-geometric`: Write a recursive rule for a geometric sequence
 
 **Covered by (MTB):**
+- Cycle Count (`learning-lab/cycle-count/`) → Lesson 2: Hundreds of Charges (`#fade`)
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -765,7 +767,7 @@ Sequences with a common ratio.
 
 Add the terms of arithmetic and geometric sequences, including infinite geometric series.
 
-**MTB hook:** Total distance across a training plan is the sum of a series.
+**MTB hook:** Adding up the energy a battery delivers over hundreds of charges is a series, and an infinite geometric series gives its theoretical ceiling.
 
 **Ski hook:** Adding up a whole season’s weekly vertical, as it grows each week, is a series.
 
@@ -775,6 +777,7 @@ Add the terms of arithmetic and geometric sequences, including infinite geometri
 - `infinite-geometric`: Decide when an infinite geometric series converges, and find its sum
 
 **Covered by (MTB):**
+- Cycle Count (`learning-lab/cycle-count/`) → Lesson 3: Lifetime Energy (`#lifetime`)
 - Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -784,6 +787,8 @@ Add the terms of arithmetic and geometric sequences, including infinite geometri
 
 Read and write sums with sigma notation.
 
+**MTB hook:** Σ notation writes a fleet’s whole recharge total on one line.
+
 **Ski hook:** Summation notation writes a season’s total vertical, week by week, in one line.
 
 **Skills:**
@@ -791,7 +796,8 @@ Read and write sums with sigma notation.
 - `write-sigma`: Write a series in sigma notation
 - `sigma-properties`: Use properties of sums
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Cycle Count (`learning-lab/cycle-count/`) → Lesson 4: The Fleet Log (`#sigma`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Probability and Statistics

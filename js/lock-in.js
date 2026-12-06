@@ -1,0 +1,268 @@
+// Lock In: calm classical music for focus, on every lab page.
+// Spec: product-specs/lockIn.md · write-up: docs/LOCK-IN.md · tracks and licences: assets/music/lock-in/README.md
+//
+// One small audio manager per page (window.MathleteLockIn). It owns the page's single
+// <audio> element, so two tracks can never play at once; it starts, stops and advances
+// tracks, loops the playlist, and handles errors. The button is placed in the lab's own
+// top bar (see SLOTS), or floats at the top right when a lab has no known slot.
+//
+// Across labs: the site is separate pages, so no player survives a page change. While
+// music is on, the page remembers the track and position for this browser tab
+// (sessionStorage). The next lab page opened within RESUME_WINDOW picks up from there.
+// Where the browser won't start sound without a tap (Safari, iOS, Firefox), the button
+// offers "Resume music" instead. Leaving the labs for longer than RESUME_WINDOW, or
+// pressing Stop Music, ends it. Music never starts on a page the student hasn't asked it to.
+// Lock In in one tab stops it in the others (BroadcastChannel).
+//
+// Plain script, no dependencies; the lab modules don't know it exists.
+(function () {
+  'use strict';
+  if (window.MathleteLockIn) return;
+
+  // ---------------------------------------------------------------- settings
+  var SCRIPT = document.currentScript;
+  var ROOT = new URL('../', SCRIPT && SCRIPT.src ? SCRIPT.src : location.href);
+  var MUSIC = new URL('assets/music/lock-in/', ROOT).href;
+  var KEY = 'mathlete.lockIn';
+  var RESUME_WINDOW = 3 * 60 * 1000;      // ms between lab pages that still counts as "the same session"
+  var VOLUME = 0.35;                      // comfortable background level
+  var FADE_MS = 600;                      // a short fade in, so nothing starts loud
+  var BACH = 'J. S. Bach', BY = 'Kimiko Ishizaka';
+  // Open Goldberg Variations, CC0 1.0 (see the README beside the files). Calm movements only.
+  var PLAYLIST = [
+    { file: 'goldberg-aria.m4a', title: 'Goldberg Variations: Aria' },
+    { file: 'goldberg-var-13.m4a', title: 'Goldberg Variations: Variation 13' },
+    { file: 'goldberg-var-09.m4a', title: 'Goldberg Variations: Variation 9' },
+    { file: 'goldberg-var-21.m4a', title: 'Goldberg Variations: Variation 21' },
+    { file: 'goldberg-var-19.m4a', title: 'Goldberg Variations: Variation 19' },
+    { file: 'goldberg-var-24.m4a', title: 'Goldberg Variations: Variation 24' },
+    { file: 'goldberg-aria-da-capo.m4a', title: 'Goldberg Variations: Aria da capo' }
+  ].map(function (t) { return { file: t.file, title: t.title, composer: BACH, performer: BY }; });
+
+  // Where the button goes in each family of lab top bars, first match wins.
+  // where: 'prepend' (first child), 'before' (just before the element), 'append', 'after'.
+  var SLOTS = [
+    { sel: '.ls-top-right', where: 'prepend' },                       // lesson-kit labs
+    { sel: '.bl-top-right, .cl-top-right, .jl-top-right', where: 'prepend' },
+    { sel: 'header.topbar > .btn', where: 'before' },                 // standalone top bar with buttons
+    { sel: 'header.sign > div:first-child, header.bib > div:first-child', where: 'append' },
+    { sel: 'aside.side > .brand', where: 'after' }
+  ];
+
+  // ---------------------------------------------------------------- saved state (this tab only)
+  function read() { try { return JSON.parse(sessionStorage.getItem(KEY)) || null; } catch (e) { return null; } }
+  function write(v) { try { if (v) sessionStorage.setItem(KEY, JSON.stringify(v)); else sessionStorage.removeItem(KEY); } catch (e) { /* private mode: no carry-over */ } }
+
+  // ---------------------------------------------------------------- the manager
+  // status: 'off' | 'starting' | 'playing' | 'resume' (the browser wants a tap) | 'error'
+  var status = 'off', index = 0, audio = null, token = 0, failures = 0, lastSave = 0, fadeTimer = null;
+  var listeners = [];
+  var channel = null;
+  try { channel = new BroadcastChannel('mathlete-lock-in'); } catch (e) { channel = null; }
+
+  function emit() { listeners.forEach(function (f) { try { f(api.state()); } catch (e) { /* a bad listener shouldn't stop music */ } }); }
+  function set(s) { status = s; emit(); }
+  function on() { return status === 'playing' || status === 'starting' || status === 'resume'; }
+
+  function save(force) {
+    if (!audio || !on()) return;
+    var now = Date.now();
+    if (!force && now - lastSave < 2000) return;
+    lastSave = now;
+    write({ on: true, i: index, t: Math.floor(audio.currentTime || 0), at: now });
+  }
+
+  function element() {
+    if (audio) return audio;
+    audio = new Audio();
+    audio.preload = 'none';                 // nothing downloads until Lock In is pressed
+    audio.addEventListener('ended', function () { play(index + 1, 0); });
+    audio.addEventListener('playing', function () { failures = 0; if (status !== 'off') set('playing'); });
+    audio.addEventListener('timeupdate', function () { save(false); });
+    audio.addEventListener('error', function () { trackFailed(token); });
+    return audio;
+  }
+
+  function fadeIn() {
+    clearInterval(fadeTimer);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { audio.volume = VOLUME; return; }
+    var t0 = Date.now(); audio.volume = 0;
+    fadeTimer = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / FADE_MS);
+      audio.volume = VOLUME * k;
+      if (k >= 1) clearInterval(fadeTimer);
+    }, 40);
+  }
+
+  // Load track i (looping round the list) and play it from `at` seconds.
+  // Called straight from the button's click, so the browser sees a user gesture.
+  function play(i, at, fromUser) {
+    var a = element();
+    index = ((i % PLAYLIST.length) + PLAYLIST.length) % PLAYLIST.length;
+    var my = ++token;
+    a.preload = 'auto';
+    a.src = MUSIC + PLAYLIST[index].file;
+    if (at > 0) {
+      var seek = function () { a.removeEventListener('loadedmetadata', seek); if (my === token && at < (a.duration || Infinity)) a.currentTime = at; };
+      a.addEventListener('loadedmetadata', seek);
+    }
+    if (status !== 'playing') set('starting');
+    fadeIn();
+    var p;
+    try { p = a.play(); } catch (e) { p = Promise.reject(e); }
+    if (p && p.then) p.then(function () {
+      if (my !== token) return;
+      if (channel) channel.postMessage('playing');
+      save(true);
+    }, function (err) {
+      if (my !== token) return;
+      var name = err && err.name;
+      if (name === 'NotAllowedError') {
+        // The browser wants a tap first. After a page change, offer Resume; after a click, report it.
+        if (fromUser) fail(); else set('resume');
+      } else if (name === 'AbortError') {
+        /* replaced by a newer load: nothing to do */
+      } else {
+        trackFailed(my);                     // NotSupportedError etc.: a missing or unreadable file
+      }
+    });
+  }
+
+  // A track that won't load: move on, but give up once every track has failed in a row.
+  function trackFailed(my) {
+    if (my !== token || status === 'off') return;
+    token++;                                // ignore the second report (error event + rejected promise)
+    failures++;
+    if (failures >= PLAYLIST.length) { fail(); return; }
+    play(index + 1, 0, false);
+  }
+
+  function release() {
+    clearInterval(fadeTimer);
+    if (!audio) return;
+    token++;
+    audio.pause();
+    audio.removeAttribute('src');
+    try { audio.load(); } catch (e) { /* frees the network connection where supported */ }
+  }
+
+  function fail() { release(); failures = 0; write(null); set('error'); }
+
+  function stop() { release(); failures = 0; write(null); set('off'); }
+
+  function start() {
+    // From the button. Resume where this tab left off if there's a recent position.
+    var saved = read();
+    failures = 0;
+    if (status === 'resume' && saved && saved.on) play(saved.i, saved.t, true);
+    else play(index, 0, true);
+  }
+
+  function toggle() { if (status === 'playing' || status === 'starting') stop(); else start(); }
+
+  // On arrival: carry on if the student had music on in a lab a moment ago.
+  function arrive() {
+    var saved = read();
+    if (!saved || !saved.on) return;
+    if (Date.now() - (saved.at || 0) > RESUME_WINDOW || !(saved.i >= 0 && saved.i < PLAYLIST.length)) { write(null); return; }
+    index = saved.i;
+    play(saved.i, saved.t || 0, false);
+  }
+
+  window.addEventListener('pagehide', function () { save(true); release(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { status = 'off'; emit(); arrive(); } });
+  if (channel) channel.onmessage = function (e) {
+    // Another tab started Lock In: this one goes quiet. Its saved state belongs to this tab only.
+    if (e.data === 'playing' && (status === 'playing' || status === 'starting')) { release(); set('off'); write(null); }
+  };
+
+  var api = {
+    playlist: PLAYLIST.slice(),
+    state: function () { var t = PLAYLIST[index]; return { status: status, index: index, track: t }; },
+    subscribe: function (f) { listeners.push(f); f(api.state()); },
+    start: start, stop: stop, toggle: toggle,
+    _settings: { RESUME_WINDOW: RESUME_WINDOW, VOLUME: VOLUME, KEY: KEY, MUSIC: MUSIC },
+    // For tests and debugging only: a read-out of the one audio element (null until first used).
+    _audio: function () { return audio && { src: audio.currentSrc || audio.src, paused: audio.paused, time: audio.currentTime, duration: audio.duration, volume: audio.volume, el: audio }; }
+  };
+  window.MathleteLockIn = api;
+
+  // ---------------------------------------------------------------- the button
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = new URL('css/lock-in.css?v=1', ROOT).href;
+  document.head.appendChild(css);
+
+  function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  var box = make('div', 'lockin');
+  box.setAttribute('data-state', 'off');
+  var btn = make('button', 'lockin-btn'); btn.type = 'button';
+  var icon = make('span', 'lockin-ico'); icon.setAttribute('aria-hidden', 'true');
+  var note = make('span', 'lockin-note', '♪');
+  var bars = make('span', 'lockin-bars'); bars.appendChild(make('i')); bars.appendChild(make('i')); bars.appendChild(make('i'));
+  icon.appendChild(note); icon.appendChild(bars);
+  var label = make('span', 'lockin-label', 'Lock In');
+  btn.appendChild(icon); btn.appendChild(label);
+  var now = make('span', 'lockin-now'); now.id = 'lockin-now';
+  var msg = make('span', 'lockin-msg'); msg.setAttribute('role', 'status');
+  box.appendChild(btn); box.appendChild(now); box.appendChild(msg);
+  btn.addEventListener('click', function () { msg.textContent = ''; toggle(); });
+
+  var LABEL = { off: 'Lock In', error: 'Lock In', starting: 'Stop Music', playing: 'Stop Music', resume: 'Resume music' };
+  var HINT = { off: 'Play calm classical piano while you work', error: 'Play calm classical piano while you work', resume: 'Pick the music up where it left off' };
+  bindButton();
+  function bindButton() {
+    api.subscribe(function (s) {
+      box.setAttribute('data-state', s.status);
+      label.textContent = LABEL[s.status];
+      btn.title = HINT[s.status] || 'Stop the music';
+      if (s.status === 'playing' || s.status === 'starting') {
+        now.textContent = 'Now playing: ' + s.track.title + ' · ' + s.track.composer + ' · ' + s.track.performer;
+        btn.setAttribute('aria-describedby', 'lockin-now');
+      } else {
+        now.textContent = '';
+        btn.removeAttribute('aria-describedby');
+      }
+      if (s.status === 'error') msg.textContent = 'Couldn’t start music. Try again.';
+      else if (s.status === 'resume') msg.textContent = 'Tap to keep the music going.';
+      else if (s.status !== 'off') msg.textContent = '';
+      keepOnScreen();
+    });
+  }
+
+  // The note under the button opens towards whichever side has room.
+  function keepOnScreen() {
+    msg.style.left = ''; msg.style.right = '';
+    if (!msg.textContent || !box.isConnected) return;
+    var r = msg.getBoundingClientRect();
+    if (r.left < 8) { msg.style.left = '0'; msg.style.right = 'auto'; }
+  }
+
+  // Put the button in the lab's top bar. Lab modules may draw (or redraw) their bar after
+  // this script runs, so keep watching and put it back if it's ever removed.
+  var floated = false;
+  function place() {
+    if (box.isConnected && !floated) return true;
+    for (var k = 0; k < SLOTS.length; k++) {
+      var target = document.querySelector(SLOTS[k].sel);
+      if (!target) continue;
+      box.classList.remove('lockin--float'); floated = false;
+      var w = SLOTS[k].where;
+      if (w === 'prepend') target.insertBefore(box, target.firstChild);
+      else if (w === 'before') target.parentNode.insertBefore(box, target);
+      else if (w === 'after') target.parentNode.insertBefore(box, target.nextSibling);
+      else target.appendChild(box);
+      box.setAttribute('data-slot', String(k));
+      return true;
+    }
+    return false;
+  }
+  function floatIt() { if (box.isConnected) return; box.classList.add('lockin--float'); floated = true; document.body.appendChild(box); }
+
+  function boot() {
+    if (!place()) setTimeout(function () { if (!place()) floatIt(); }, 2500);
+    new MutationObserver(function () { if (!box.isConnected || floated) place(); }).observe(document.body, { childList: true, subtree: true });
+    arrive();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

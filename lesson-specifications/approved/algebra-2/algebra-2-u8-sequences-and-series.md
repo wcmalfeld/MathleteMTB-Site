@@ -343,7 +343,7 @@ Real organizations (Bosch eBike Systems, the National Renewable Energy Laborator
 | `ar-guide-rule` | explicit-rule | Intermediate | expression (n) | Write bₙ, the guide's energy after lap n. | 585 − 40(n − 1) | 625 − 40n, any equivalent | 1. b₁ = 585. 2. d = −40. 3. b₁ + (n − 1)d. | bₙ = 585 − 40(n − 1) = 625 − 40n. | 585 − 40n → `index-shift` · 625 + 40n → `diff-sign` |
 | `ar-guide-lap` | explicit-rule | Intermediate | number | After which lap does the guide's bike read 225 Wh? | 10 | 10 | 1. Set bₙ = 225. 2. 625 − 40n = 225. 3. 40n = 400. | n = 10. | 9 → `index-shift` → "585 − 40n uses the wrong start: use 585 − 40(n − 1)." |
 | `ar-two-terms-d` | common-difference | Advanced | number | A demo bike's log (fictional) shows 576 Wh after lap 3 and 384 Wh after lap 7. The common difference? | −48 | −48 | 1. How many laps from lap 3 to lap 7? 2. 4 steps. 3. (384 − 576) ÷ 4. | d = −192 ÷ 4 = −48. | 48 → `diff-sign` · −64 → `two-term-gap` → "From lap 3 to lap 7 is 4 steps, not 3." |
-| `ar-two-terms-a1` | explicit-rule | Advanced | number | Its reading after lap 1? | 672 | 672 | 1. Lap 3 is two steps after lap 1. 2. a₁ = a₃ − 2d. 3. 576 + 96. | a₁ = 576 − 2(−48) = 672 (so full is 720 Wh, a real size, F7). | 720 → `index-shift` → "720 is full, before lap 1." · 624 → `diff-sign` → "Going back to lap 1 adds energy." |
+| `ar-two-terms-a1` | explicit-rule | Advanced | number | Its reading after lap 1? | 672 | 672 | 1. Lap 3 is two steps after lap 1. 2. a₁ = a₃ − 2d. 3. 576 + 96. | a₁ = 576 − 2(−48) = 672 (so full is 720 Wh, a real size, F7). | 720 → `index-shift` → "720 is full, before lap 1." · 480 → `diff-sign` → "Going back to lap 1 adds energy." · 624 → `two-term-gap` → "Lap 3 to lap 1 is two steps back, not one." (corrected at review, A10.3) |
 | `ar-recursive-write` | recursive-rule | Intermediate | fields (first term, added each lap) | Write the guide's recursive rule: b₁ = ?, bₙ = bₙ₋₁ + ? | 585, −40 | — | 1. The first reading after a lap. 2. What happens each lap? 3. Adding −40. | b₁ = 585, bₙ = bₙ₋₁ − 40. | 625 (first) → `index-shift` · 40 (added) → `diff-sign` |
 | `ar-meaning` | common-difference | Beginner | choice | In aₙ = 750 − 45n, what does −45 mean? | The battery loses 45 Wh on every lap | — | 1. What multiplies n? 2. n counts laps. 3. A rate per lap. | −45 is the change per lap: 45 Wh used each lap. | "The battery has 45 Wh left" → `term-not-diff` · "The battery lasts 45 laps" → `diff-as-count` · "The battery loses 45% each lap" → `diff-as-percent` → "45 is Wh, not a percent: the same amount each lap." |
 | `kc-ar-1` | common-difference | Beginner | number | A guest battery (fictional, 720 Wh): 720, 672, 624, 576. Common difference? | −48 | −48 | 1. 672 − 720. 2. Check the next. 3. Negative. | d = −48. | 48 → `diff-sign` |
@@ -492,7 +492,7 @@ Real organizations (Bosch eBike Systems, the National Renewable Energy Laborator
 - **Final certification:** 12 questions, 3 per lesson, as listed in A7.
   - There are four rounds, A to D, each with new numbers. A student who fails a round gets the next.
   - **Pass: 10 of 12** right on the first try, without the solution shown (hints allowed).
-  - No final number repeats a lesson answer (checked in A10).
+  - No computed final value repeats a lesson answer (checked in A10). The ratios r are the exception: they come from F7-style choices (0.95–0.98), so `f-ge-ratio` may equal a lesson ratio.
   - The batteries are 540, 600, 500 and 625 Wh (F7 sizes, fictional batteries).
 - **Skills in the final:** all 13. The A7 final table maps each item to its skills.
 - **Mastery:**
@@ -691,7 +691,7 @@ const tA = 576, tB = 384; const dT = (tB - tA) / (7 - 3), a1T = tA - 2 * dT;
 fields('ar-two-terms', { d: dT, 'a₁': a1T, full: a1T - dT }, '(384 − 576) ÷ (7 − 3); a₁ = a₃ − 2d; full = a₁ − d');
 ok('ar-two-terms: d = −48, a₁ = 672, full 720 (a real size, F7)', dT === -48 && a1T === 672 && a1T - dT === 720 && 720 - 48 * 3 === 576 && 720 - 48 * 7 === 384);
 num('ar-two-terms-d', -48, 0, [[48, 'diff-sign'], [-64, 'two-term-gap']], '(384 − 576) ÷ 4 (trap: ÷ 3)');
-num('ar-two-terms-a1', 672, 0, [[720, 'index-shift'], [624, 'diff-sign']], '576 + 2(48)');
+num('ar-two-terms-a1', 672, 0, [[720, 'index-shift'], [480, 'diff-sign'], [624, 'two-term-gap']], '576 + 2(48)');
 fields('ar-recursive-write', { 'first term': 585, 'added each lap': -40 }, 'b₁ = 585, bₙ = bₙ₋₁ − 40');
 choice('ar-meaning', 'The battery loses 45 Wh on every lap', [['The battery has 45 Wh left', 'term-not-diff'], ['The battery lasts 45 laps', 'diff-as-count'], ['The battery loses 45% each lap', 'diff-as-percent']], '');
 row('*knowledge check*', '', '');
@@ -776,7 +776,7 @@ FT('ge-recursive-write', [{ id: 'first', answer: 625, traps: [[606.25, 'index-sh
 ok('ge-recursive-write: 625 × 0.97 = 606.25', new Q(625).mul(Q.of('0.97')).eq(Q.of('606.25')));
 FT('se-geo-parts', [{ id: 'a1', answer: 75000, traps: [[750, 'block-not-cycles']] }, { id: 'r', answer: 0.98, tolerance: 0.001, traps: [[0.02, 'ratio-as-loss']] }, { id: 'n', answer: 12, traps: [[11, 'eol-count'], [1200, 'cycles-as-blocks']] }], { a1: '75000', r: '0.98', n: '12' }, [['a1', 750, 'block-not-cycles'], ['r', 0.02, 'ratio-as-loss'], ['n', 11, 'eol-count'], ['n', 1200, 'cycles-as-blocks']]);
 FT('sg-write-limits', [{ id: 'lo', answer: 1, traps: [[0, 'index-shift']] }, { id: 'hi', answer: 8, traps: [[45, 'sigma-upper-as-count'], [360, 'sigma-upper-as-count']] }], { lo: '1', hi: '8' }, [['lo', 0, 'index-shift'], ['hi', 45, 'sigma-upper-as-count'], ['hi', 360, 'sigma-upper-as-count']]);
-ok('ar-two-terms-a1 traps 720, 624 and d trap −64 = −192 ÷ 3', 720 !== 672 && 624 !== 672 && -192 / 3 === -64);
+ok('ar-two-terms-a1 traps 720, 480, 624 and d trap −64 = −192 ÷ 3', 720 !== 672 && 480 !== 672 && 624 !== 672 && 576 + 2 * -48 === 480 && 576 + 48 === 624 && -192 / 3 === -64);
 
 // ================================================================ practice generators (every combination)
 const CAPS = [400, 500, 540, 600, 625, 720, 750, 800];       // F7's capacities
@@ -852,6 +852,14 @@ process.exit(fail ? 1 : 0);
 | "To end of life (11 blocks): Σ ≈ 747,000 Wh ≈ 747 kWh" | 12 blocks: ≈ 807,312 Wh ≈ 807.3 kWh (747.3 kWh is 11 blocks) | follows from the row above |
 | "Linear fade of 15 Wh per block … also reaches 600 after 11 blocks" | 750 − 15(k − 1) = 600 at k = 11: after 10 blocks (1,000 cycles) | the linear model runs 10 blocks, 682.5 kWh |
 | Lap model, reserve, the infinite ceiling (3,750 kWh) | unchanged | — |
+
+### A10.3 Corrections at review (owner-approved 2026-12-05)
+
+| Spec said | Corrected | Why |
+|---|---|---|
+| `ar-two-terms-a1`: 624 → `diff-sign` ("Going back to lap 1 adds energy.") | 480 → `diff-sign` (576 + 2(−48)); 624 → `two-term-gap` ("Lap 3 to lap 1 is two steps back, not one.") | 624 is a₂, one step back from lap 3, so it's a step-count slip; 480 is the sign slip the feedback describes |
+| A9: "No final number repeats a lesson answer" | "No computed final value repeats a lesson answer", ratios excepted | `f-ge-ratio` = 0.98 in round B (= `ge-ratio`), and A10's own check already leaves `f-ge-ratio` out |
+| A6 Lesson 4: `sg-constant` listed 4th in guided practice | accepted as built: it sits in the prediction reveal with the property items | the reveal groups the items the prediction answers; difficulty still rises |
 
 ## A11. Sources
 

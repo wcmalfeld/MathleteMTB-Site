@@ -1,0 +1,156 @@
+/* ============================================================
+   Cycle Count (Mathlete MTB, Algebra 2, Sequences and Series): the
+   battery log of Kestrel Ridge eMTB Tours, a fictional guided e-MTB tour
+   company. Dark Mathlete Lab ground with the MTB orange accent; charts are
+   the kit's plots. Loaded after the lesson kit, its mission-shell styles,
+   the Dream Line styles (workbench, badges, tutor panel) and Map the
+   Line's (tables). Everything is scoped under .cyc.
+   Bikes and batteries are plain outlines, never a real product's look
+   (B8). Model lines differ by dash as well as colour, and every line is
+   named in words in its legend or label, never colour alone (B5).
+   ============================================================ */
+/* Public Sans lacks some of Σ, ∞ and the sub/superscript digits and letters: they come from a system math font (spec B2). */
+@font-face {
+  font-family: 'Cycle Count Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+03A3, U+2211, U+221E, U+2248, U+2212, U+00B2, U+00B3, U+00B9, U+2070-209C, U+1D4F, U+1D57, U+1D50, U+207F;
+}
+.cyc {
+  --f-body: 'Cycle Count Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Cycle Count Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --teal: #5FB8B0; --red: #E0675F;
+  background: var(--bg);
+}
+.cyc .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.cyc .cc-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 10px 0; }
+.cyc .cc-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.cyc .cc-tile.is-on { border-color: var(--gold); }
+.cyc .cc-tile.is-warn { border-color: var(--red); border-style: dashed; }
+.cyc .cc-tile p { margin: 0; overflow-wrap: anywhere; }
+.cyc .cc-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.cyc .cc-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; }
+.cyc .cc-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.cyc .cc-presets .ls-btn, .cyc .cc-toggle { min-height: 44px; }
+.cyc .cc-toggle[aria-pressed="true"] { border-color: var(--gold); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+.cyc .cc-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.cyc .cc-controls { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: flex-end; margin: 8px 0; }
+.cyc .cc-step { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cyc .cc-step-label { width: 100%; margin: 0; font-size: 13px; color: var(--soft); }
+.cyc .cc-step-btn { min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; padding: 0 10px; }
+.cyc .cc-step-out { min-width: 7ch; text-align: center; font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
+.cyc .cc-numfield .ls-input { min-height: 44px; max-width: 12ch; }
+.cyc .cc-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.cyc .cc-note { margin: 4px 0; }
+.cyc .cc-notes p { overflow-wrap: anywhere; }
+.cyc .cc-facts { margin: 10px 0 0; }
+.cyc .cc-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.cyc .cc-desc { margin-top: 8px; }
+.cyc .cc-live { min-width: 0; }
+.cyc .cc-mark.is-on { color: var(--gold); font-weight: 600; }
+.cyc .cc-mark.is-off { color: var(--red); font-weight: 600; }
+.cyc .cc-written { overflow-wrap: anywhere; }
+.cyc .cc-props { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; }
+.cyc .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.cyc .ls-top .ls-back, .cyc .ls-skip { min-height: 44px; display: inline-flex; align-items: center; }
+.cyc .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+
+/* ---------- Σ with stacked limits ---------- */
+.cyc .cc-sigfig { display: inline-flex; align-items: center; gap: 6px; margin: 8px 0; padding: 4px 12px; border-radius: 8px; background: var(--deep); border: 1px solid var(--rule); color: var(--ink); font-family: var(--f-mono); }
+.cyc .cc-sig { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.cyc .cc-sig-s { font-family: 'Cycle Count Symbols', var(--f-body); font-size: 30px; line-height: 1.05; }
+.cyc .cc-sig-hi, .cyc .cc-sig-lo { font-size: 12px; color: var(--soft); }
+.cyc .cc-sig-term { font-size: 18px; }
+.cyc .cc-sigfig--big .cc-sig-s { font-size: 46px; }
+.cyc .cc-sigfig--big .cc-sig-hi, .cyc .cc-sigfig--big .cc-sig-lo { font-size: 15px; }
+.cyc .cc-sigfig--big .cc-sig-term { font-size: 24px; }
+
+/* ---------- the battery gauge ---------- */
+.cyc .cc-gauge { display: block; width: 100%; max-width: 560px; height: auto; margin: 8px 0; }
+.cyc .cc-gauge-shell { fill: var(--deep); stroke: var(--soft); stroke-width: 2; }
+.cyc .cc-gauge-fill { fill: rgba(95, 184, 176, 0.55); }
+.cyc .cc-gauge-fill.is-low { fill: rgba(224, 103, 95, 0.55); }
+.cyc .cc-gauge-num { fill: var(--ink); font-family: var(--f-mono); font-size: 14px; font-weight: 600; }
+.cyc .cc-gauge-text { fill: var(--gold); font-family: var(--f-mono); font-size: 12px; }
+.cyc .cc-reserve { stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 6 4; }
+
+/* ---------- the charts (the kit's plot) ---------- */
+.cyc .ms-line.cc-geo { stroke: var(--teal); stroke-width: 3; }
+.cyc .ms-line.cc-lin { stroke: var(--orange); stroke-width: 2.5; stroke-dasharray: 9 6; }
+.cyc .ms-line.cc-past { stroke: var(--soft); stroke-width: 2; stroke-dasharray: 2 5; }
+.cyc .ms-hline.cc-eol, .cyc .ms-vline.cc-eol { stroke: var(--red); stroke-width: 2; stroke-dasharray: 4 4; }
+.cyc .ms-hline.cc-ceil { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 12 5 2 5; }
+.cyc .cc-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.cyc .cc-key { display: inline-block; width: 28px; height: 0; border-top: 3px solid var(--teal); vertical-align: middle; }
+.cyc .cc-key--lin { border-top: 3px dashed var(--orange); }
+.cyc .cc-key--eol { border-top: 2px dashed var(--red); }
+
+/* ---------- the recharge tally ---------- */
+.cyc .cc-bikes { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 4px; }
+.cyc .cc-bikes li { display: grid; grid-template-columns: minmax(9ch, 12ch) 1fr auto; gap: 8px; align-items: center; }
+.cyc .cc-bike-k { font-size: 13px; color: var(--soft); }
+.cyc .cc-bar { display: block; height: 14px; background: rgba(95, 184, 176, 0.6); border-radius: 3px; min-width: 2px; }
+
+/* ---------- opening art ---------- */
+.cyc .cc-open-fig { margin: 0; }
+.cyc .cc-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.cyc .cc-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: center; }
+.cyc .cc-bike-art, .cyc .cc-loop-art { display: block; width: 100%; height: auto; max-width: 340px; }
+.cyc .cc-art-wheel { fill: none; stroke: var(--soft); stroke-width: 4; }
+.cyc .cc-art-frame { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cyc .cc-art-battery { fill: var(--teal); stroke: var(--ink); stroke-width: 2; }
+.cyc .cc-art-motor { fill: var(--deep); stroke: var(--orange); stroke-width: 3; }
+.cyc .cc-art-loop { fill: none; stroke: var(--orange); stroke-width: 4; stroke-dasharray: 10 5; }
+.cyc .cc-art-base { fill: var(--gold); }
+.cyc .cc-art-label { fill: var(--soft); font-family: var(--f-mono); font-size: 11px; }
+.cyc .cc-open-notes { margin-top: 12px; }
+
+/* ---------- the Battery Life Card ---------- */
+.cyc .cc-card section { margin: 14px 0; }
+.cyc .cc-card, .cyc .cc-card * { min-width: 0; }
+.cyc .cc-card td, .cyc .cc-card th { overflow-wrap: anywhere; }
+.cyc .cc-card-chart .ms-plot { max-width: 520px; }
+
+@media (max-width: 640px) {
+  .cyc .cc-gauge-num { font-size: 20px; }
+  .cyc .cc-gauge-text { font-size: 17px; }
+  .cyc .cc-sigfig { max-width: 100%; flex-wrap: wrap; }
+  .cyc .cc-bikes li { grid-template-columns: 1fr auto; }
+  .cyc .cc-bikes .cc-bar { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cyc * { transition: none !important; animation: none !important; }
+}
+@page { size: letter; margin: 0.45in; }
+@media print {
+  .cyc .ls-top, .cyc .ms-crumbs, .cyc .ls-section-foot, .cyc .cc-noprint, .cyc .ms-mission > .ls-section-head, .cyc .ls-skip { display: none; }
+  .cyc, .cyc .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .cyc, .cyc .ls-wrap, .cyc .ls-main, .cyc .ms-mission { min-height: 0; padding: 0; margin: 0; }
+  /* The Battery Life Card on one Letter page, all text black (the screen theme's light text would vanish on paper). */
+  .cyc .cc-card, .cyc .cc-card h2, .cyc .cc-card h3, .cyc .cc-card p, .cyc .cc-card b, .cyc .cc-card span, .cyc .cc-card th, .cyc .cc-card td, .cyc .cc-card li, .cyc .cc-card .ls-kicker, .cyc .cc-card .ls-small { color: #000 !important; }
+  .cyc .cc-card p, .cyc .cc-card b, .cyc .cc-card span, .cyc .cc-card th, .cyc .cc-card td { font-size: 8.5pt; line-height: 1.18; }
+  .cyc .cc-card .ls-kicker { font-size: 7.5pt; margin: 0; }
+  .cyc .cc-card h2 { font-size: 15pt; line-height: 1.1; margin: 0 0 2px; }
+  .cyc .cc-card h3 { font-size: 10pt; margin: 0 0 3px; }
+  .cyc .cc-card section { margin: 5px 0 0; break-inside: avoid; }
+  .cyc .cc-card .ls-table-wrap { overflow: visible; }
+  .cyc .cc-card .ls-table th, .cyc .cc-card .ls-table td { padding: 1px 8px 1px 0; vertical-align: top; font-size: 7.5pt; line-height: 1.15; }
+  .cyc .cc-card .ls-table td *, .cyc .cc-card .ls-table th * { font-size: inherit; }
+  .cyc .cc-card .ls-table thead th { font-size: 7pt; }
+  .cyc .cc-card-chart svg { display: block; width: auto; max-width: 100%; max-height: 1.6in; }
+  .cyc .cc-card-chart .ms-plot text { fill: #000 !important; }
+  .cyc .cc-card-chart .ms-grid { stroke: #ccc !important; }
+  .cyc .cc-card-chart .ms-axis { stroke: #000 !important; }
+  .cyc .cc-card .ms-line.cc-geo { stroke: #000 !important; }
+  .cyc .cc-card .ms-line.cc-lin { stroke: #000 !important; stroke-dasharray: 9 6; }
+  .cyc .cc-card .ms-hline.cc-eol { stroke: #000 !important; stroke-dasharray: 3 3; }
+  .cyc .cc-card .cc-written { font-size: 8.5pt; }
+  .cyc .cc-card .cc-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 6px; }
+  .cyc .cc-card .cc-notes p { font-size: 7pt; line-height: 1.15; margin: 0 0 1px; }
+}

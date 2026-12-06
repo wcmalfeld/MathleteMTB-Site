@@ -9,7 +9,7 @@
 //   value('4(3) + 3(2) + 5')           -> Frac (parse + evaluate)
 //   toText(tree)                       -> '3(18 + 2²) + 12'  (× ÷ − and superscripts)
 //   variables(tree)                    -> ['b', 't']
-//   equivalent(a, b)                   -> same value for every input (polynomials compared exactly)
+//   equivalent(a, b)                   -> same value for every input (polynomials compared exactly; samples too big for exact fractions in floating point)
 //   toPoly(tree)                       -> Map 'b:1,t:2' -> Frac, or null if it isn't a polynomial
 //   isSimplified(tree)                 -> no grouping left and no like terms to combine
 //   ready(tree) / next(tree) / reduce(tree, node)   the order of operations, one step at a time
@@ -220,8 +220,46 @@ export function toPoly(n) {
 }
 const polyEq = (A, B) => A.size === B.size && [...A].every(([k, c]) => B.has(k) && B.get(k).eq(c));
 const SAMPLES = [new Frac(2), new Frac(3, 7), new Frac(-5), new Frac(11), new Frac(13, 3), new Frac(-2, 9)];
+// Exact evaluation that refuses to lose exactness: it throws TOO_BIG when a
+// numerator or denominator would pass 2⁵³ (0.98¹⁰ = 49¹⁰/50¹⁰ does), so the
+// sample can be compared in floating point instead of as a wrong "exact" value.
+const TOO_BIG = Symbol('too big');
+const safe = (...xs) => { for (const x of xs) if (!Number.isSafeInteger(x)) throw TOO_BIG; };
+function exactChecked(n, vars) {
+  switch (n.t) {
+    case 'num': case 'var': return evaluate(n, vars);
+    case 'neg': return exactChecked(n.a, vars).neg();
+    case 'group': return exactChecked(n.a, vars);
+    case 'bin': {
+      const a = exactChecked(n.a, vars), b = exactChecked(n.b, vars);
+      if (n.op === '+' || n.op === '-') safe(a.n * b.d, b.n * a.d, a.d * b.d);
+      else if (n.op === '*') safe(a.n * b.n, a.d * b.d);
+      else if (n.op === '/') safe(a.n * b.d, a.d * b.n);
+      else { if (b.int && Math.abs(b.n) <= 64) safe(Math.abs(a.n) ** Math.abs(b.n), a.d ** Math.abs(b.n)); }
+      return evaluate({ ...n, a: { t: 'num', v: a }, b: { t: 'num', v: b } }, vars);
+    }
+  }
+  return evaluate(n, vars);
+}
+// The same tree in floating point (whole-number exponents only, as evaluate).
+function approx(n, vars) {
+  switch (n.t) {
+    case 'num': return n.v.n / n.v.d;
+    case 'var': return Number(evaluate(n, vars));
+    case 'neg': return -approx(n.a, vars);
+    case 'group': return approx(n.a, vars);
+    case 'bin': {
+      const a = approx(n.a, vars), b = approx(n.b, vars);
+      return n.op === '+' ? a + b : n.op === '-' ? a - b : n.op === '*' ? a * b : n.op === '/' ? a / b : a ** b;
+    }
+  }
+  throw new ExprError('unknown node');
+}
 // Same value for every input. Polynomials are compared exactly; anything else
-// (a variable in a denominator) is compared at several exact sample points.
+// (a variable in a denominator, a variable exponent) is compared at several
+// exact sample points. A sample too big for exact fractions (powers of 0.98 at
+// k = 11) is compared in floating point to a relative 1e-9; the exact samples
+// still decide, so a rounded constant is still wrong.
 export function equivalent(a, b) {
   const A = typeof a === 'string' ? parse(a) : a, B = typeof b === 'string' ? parse(b) : b;
   const pa = toPoly(A), pb = toPoly(B);
@@ -230,7 +268,15 @@ export function equivalent(a, b) {
   let compared = 0;
   for (let s = 0; s < SAMPLES.length; s++) {
     const vars = Object.fromEntries(vs.map((v, j) => [v, SAMPLES[(s + j) % SAMPLES.length].add(j)]));
-    let x, y; try { x = evaluate(A, vars); y = evaluate(B, vars); } catch (e) { continue; }
+    let x, y;
+    try { x = exactChecked(A, vars); y = exactChecked(B, vars); }
+    catch (e) {
+      if (e !== TOO_BIG) continue;
+      let fx, fy; try { fx = approx(A, vars); fy = approx(B, vars); } catch (e2) { continue; }
+      if (!isFinite(fx) || !isFinite(fy)) continue;
+      if (Math.abs(fx - fy) > 1e-9 * Math.max(Math.abs(fx), Math.abs(fy))) return false;
+      compared++; continue;
+    }
     if (!x.eq(y)) return false; compared++;
   }
   return compared >= 3;

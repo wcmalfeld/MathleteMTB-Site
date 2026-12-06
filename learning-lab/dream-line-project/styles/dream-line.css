@@ -136,7 +136,7 @@
 
 /* ---------- workbench ---------- */
 .dlp .dl-wb { border: 1px solid var(--rule); border-left: 4px solid var(--unk); background: var(--panel-2); padding: 8px 14px; }
-.dlp .dl-wb summary { cursor: pointer; min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; color: var(--ink); }
+.dlp .dl-wb summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; color: var(--ink); }
 .dlp .dl-wb-tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--unk); }
 .dlp .dl-wb-in { padding: 8px 0 4px; }
 .dlp .dl-wb-in > * + * { margin-top: 10px; }
@@ -308,7 +308,7 @@
 .dlp .dl-defs { margin: 0; }
 .dlp .dl-own .ls-input { width: 130px; }
 .dlp .dl-tutor { margin: 0 0 18px; }
-.dlp .dl-tutor summary { cursor: pointer; min-height: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
+.dlp .dl-tutor summary { cursor: pointer; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 600; color: var(--ink); }
 .dlp .dl-tutor > * + * { margin-top: 12px; }
 .dlp .dl-tut-grid { display: grid; gap: 10px; }
 .dlp .dl-tut-opt { padding: 8px 12px; border: 1px solid var(--rule); }

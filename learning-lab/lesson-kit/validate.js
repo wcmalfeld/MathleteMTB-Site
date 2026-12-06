@@ -8,7 +8,7 @@ const close = (a, b, tol) => Math.abs(a - b) <= tol;
 // 3, -3, −3, 9.19, .5, 1,000, 3/4, and square roots: 8√2, √80, 12/√2 (also sqrt(80)). Returns { ok, value } or { ok: false, empty|unreadable }.
 export function parseNumber(raw) {
   const s = String(raw == null ? '' : raw).trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/,(?=\d{3}(\D|$))/g, '').replace(/,/g, '.')
-    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times|ft|feet|foot|in|inches)$/i, '');
+    .replace(/(°|deg|degrees|m\/s²|m\/s\^2|m\/s|ms-2|km\/h|kmh|kph|kwh|wh|%|percent|mm|km|m|min|mins|minutes|n|newtons?|×|x|times|ft|feet|foot|in|inches)$/i, '');
   if (!s) return { ok: false, empty: true };
   const num = t => /^[+-]?(\d+\.?\d*|\.\d+)$/.test(t) ? Number(t) : NaN;
   const root = s.replace(/sqrt/gi, '√').match(/^([+-]?(?:\d+\.?\d*|\.\d+)?)(\/)?\*?√\(?(\d+\.?\d*)\)?$/);
