@@ -124,7 +124,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1, A.2, B.5)](https://www.thecorestandards.org/Math/Content/HSF/LE/)
 - [Common Core: Interpreting Functions, percent rate of change (HSF-IF.C.8b)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [OpenStax Elementary Algebra 2e: Use multiplication properties of exponents](https://openstax.org/books/elementary-algebra-2e/pages/6-2-use-multiplication-properties-of-exponents)
-- [OpenStax Elementary Algebra 2e: Integer exponents and scientific notation](https://openstax.org/books/elementary-algebra-2e/pages/6-5-integer-exponents-and-scientific-notation)
+- [OpenStax Elementary Algebra 2e: Integer exponents and scientific notation](https://openstax.org/books/elementary-algebra-2e/pages/6-7-integer-exponents-and-scientific-notation)
 
 ## Wrap Lab
 

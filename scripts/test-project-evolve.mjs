@@ -80,7 +80,7 @@ function checkQ(id, x, where) {
   if (x.type === 'fields') { if (!V.checkFields(x.fields, Object.fromEntries(x.fields.map(f => [f.id, String(f.answer)]))).correct) bad.push('own answer'); if (x.fields.some(f => (f.traps || []).some(t => V.checkNumber(f, String(t.value)).correct))) bad.push('trap = answer'); }
   if (x.type === 'expression') { if (!E.checkExpression(x, x.answer).correct) bad.push('own answer'); if ((x.traps || []).some(t => E.checkExpression(x, t.expr).correct)) bad.push('trap = answer'); }
   if (x.type === 'monomial') { if (!W.checkMonomial(x, x.answer).correct) bad.push('own answer'); if ((x.traps || []).some(t => W.checkMonomial(x, t.expr).correct)) bad.push('trap = answer'); }
-  if (x.type === 'sci') { const a = SN.parseSci(String(x.answer)), ans = x.form === 'standard' ? SN.plainText(a.value) : SN.sciText(a.value); if (!SN.checkSci(x, ans).correct) bad.push('own answer: ' + ans); if ((x.traps || []).some(t => SN.toValue(t.value).eq(a.value))) bad.push('trap = answer'); }
+  if (x.type === 'sci') { const a = SN.parseSci(String(x.answer)), ans = x.form === 'standard' ? SN.plainText(a.value) : SN.sciText(a.value); if (!SN.checkSci(x, ans).correct) bad.push('own answer: ' + ans); if ((x.traps || []).some(t => SN.toValue(t.value).eq(a.value) && !(t.code === 'not-normalized' && !SN.checkSci(x, t.value).correct))) bad.push('trap = answer'); }   // a same-value trap is allowed only as a form trap the checker rejects
   if (x.type === 'choice' && x.options.filter(o => o.correct).length !== 1) bad.push('one right');
   if ((x.type === 'choice' || x.type === 'multi') && new Set(x.options.map(o => o.text)).size !== x.options.length) bad.push('dup options');
   if (x.type === 'multi' && !x.options.some(o => o.correct)) bad.push('none right');
@@ -109,5 +109,59 @@ ok('It covers all four topics and every skill of the unit', (m => m.length === 1
 ok('Each topic opens its own stage', Object.keys(act.stages).length === 4 && Object.values(act.stages).every(s => Q.MISSIONS.some(m => m.id === s.route)));
 ok('Graded ids are unique, and never clash with practice or certification ids', (() => { const seen = new Set(); const stage = Q.MISSIONS.every(m => m.graded.every(id => Q.QUESTIONS[id] && !seen.has(id) && seen.add(id))); const other = [...Q.RULE_PRACTICE_IDS, ...Q.SCI_PRACTICE_IDS, ...Q.GROWTH_PRACTICE_IDS, ...Q.DECAY_PRACTICE_IDS, ...Q.FINAL_IDS]; return stage && other.every(id => !seen.has(id)) && new Set(other).size === other.length; })());
 
+const { readFileSync } = await import('node:fs');
+// Review fixes (lesson-specifications/reports/project-evolve-review.md)
+ok('F1: the certification counts first tries only', /firstTry: true/.test(readFileSync(new URL('evolve.js', base), 'utf8')));
+ok('F8: two-option certification items move their right option between rounds', ['fb-compare', 'fc-linexp'].every(id => new Set([1, 2, 3, 4].map(r => Q.finalQuestions(r)[id].options.findIndex(o => o.correct))).size > 1));
+ok('F9: no certification growth or decay set repeats a practice sheet', Q.FINAL_SETS.every(X => !Q.GROWTH_PRACTICE.some(g => g.join() === X.growth.join()) && !Q.DECAY_PRACTICE.some(d => d.join() === X.decay.join())));
+
+
+// Spec addendum 1 (lesson-specifications/approved/algebra-1/project-evolve-addendum-1.md): objectives, worked
+// examples, predictions in every stage, knowledge checks, times, and badges kept for returning students.
+{ const src = readFileSync(new URL('evolve.js', base), 'utf8'), qsrc = readFileSync(new URL('logic/questions.js', base), 'utf8');
+  const STAGES = ['prototype', 'testlab', 'launch', 'market'], same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const near = (a, b) => Math.abs(Number(a) - b) < 1e-9;
+  const steps = mid => Q.WORKED[mid].steps.join(' ') + ' ' + Q.WORKED[mid].meaning;
+  // A10, recomputed in plain floats, independently of the lab's engines
+  const g = (a, r, t) => a * (1 + r) ** t, d = (a, r, t) => a * (1 - r) ** t, money2 = x => Math.round(x * 100) / 100;
+  const firstBelow = (f, target) => { let t = 0; while (f(t) >= target) t++; return t; };
+  ok('A10 WE1: (3a⁴)(5a²) = 15a⁶, with the slips 15a⁸ and 8a⁶ named', Q.WORKED.prototype.steps.at(-1) === 'Put it together: 15a⁶.' && /15a⁸/.test(steps('prototype')) && /8a⁶/.test(steps('prototype')));
+  ok('A10 WE2: 4.0e6 × 3.0e-2 = 1.2 × 10⁵ ms = 120 s = 2 min', near(Q.WE_DATA.WE2.P, 4e6 * 3e-2) && 4e6 * 3e-2 === 120000 && /1\.2 × 10⁵/.test(steps('testlab')) && /120 seconds, or 2 minutes/.test(steps('testlab')));
+  ok('A10 WE3: 250(1.40)ᵗ gives 350, 490, 686; increases +100, +140, +196', [1, 2, 3].every(t => near(Q.WE_DATA.WE3.B(t), g(250, 0.4, t))) && /= 350; .*= 490; .*= 686/.test(steps('launch')) && /\+100, then \+140, then \+196/.test(steps('launch')) && /1\.40³ = 2\.744/.test(steps('launch')));
+  ok('A10 WE4: 4500(0.70)ᵗ table and first below $1,500 in year 4', [1, 2, 3, 4].every(t => near(Q.WE_DATA.WE4.V(t), d(4500, 0.3, t))) && Q.WE_DATA.WE4.first === firstBelow(t => d(4500, 0.3, t), 1500) && Q.WE_DATA.WE4.first === 4 && /\$3,150; year 2, \$2,205; year 3, \$1,543\.50; year 4, \$1,080\.45/.test(steps('market')));
+  ok('A10 predictions: 10⁵ × 10³ = 10⁸; the 20% model never reaches 0 while 6000 − 5 × 1200 = 0', 3e5 * 2e3 === 6e8 && d(6000, 0.2, 50) > 0 && 6000 - 5 * 1200 === 0 && /10⁸/.test(Q.WORKED.testlab.intro) && /never zero/.test(Q.WORKED.market.intro));
+  const KCQ = id => Q.QUESTIONS[id], right = id => KCQ(id).options.find(o => o.correct).text;
+  ok('A10 kc-pr: 4w⁵, 27p¹², 5/k³', KCQ('kc-pr-1').answer === '4w⁵' && KCQ('kc-pr-2').answer === '27p¹²' && KCQ('kc-pr-3').answer === '5/k³');
+  ok('A10 kc-tl: 0.00072 = 7.2 × 10⁻⁴; 3.6e5 ÷ 9.0e-2 = 4.0 × 10⁶; 1.2 × 10⁻⁵ is larger', SN.checkSci(KCQ('kc-tl-1'), '7.2e-4').correct && near(SN.parseSci(String(KCQ('kc-tl-2').answer)).value, 3.6e5 / 9e-2) && SN.checkSci(KCQ('kc-tl-2'), '4.0e6').correct && right('kc-tl-3') === '1.2 × 10⁻⁵ m' && 1.2e-5 > 8.9e-6);
+  ok('A10 kc-gr: 40(1.5)ˣ; 900(1.15)ᵗ; E(3) = 798.6 vs L(3) = 780', right('kc-gr-1') === 'y = 40(1.5)ˣ' && E.checkExpression(KCQ('kc-gr-2'), '900*1.15^t').correct && Math.abs(g(600, 0.1, 3) - 798.6) < 1e-9 && right('kc-gr-3') === 'E: 798.6 vs 780');
+  ok('A10 kc-mk: keeps 85%; 5400(0.75)ᵗ; first below $2,000 in year 4', /keeps 85%/.test(right('kc-mk-1')) && E.checkExpression(KCQ('kc-mk-2'), '5400*0.75^t').correct && KCQ('kc-mk-3').answer === firstBelow(t => d(5400, 0.25, t), 2000) && KCQ('kc-mk-3').answer === 4 && /\$2,278\.13, \$1,708\.59/.test(KCQ('kc-mk-3').solution));
+  const kcTraps = { 'kc-pr-1': ['divide-exponents', 'coefficient', 'coefficient'], 'kc-pr-2': ['outside-only', 'add-in-power', 'times-exponent'], 'kc-pr-3': ['negative-value', 'zero-is-zero', 'zero-coef'], 'kc-tl-1': ['exp-sign', 'not-normalized', 'decimal-count'], 'kc-tl-2': ['not-normalized', 'not-normalized', 'exp-arith'], 'kc-gr-2': ['rate-as-factor', 'linear-exponential', 'rate-as-factor'], 'kc-mk-2': ['rate-retention-swap', 'subtract-constant', 'decay-multiplier'], 'kc-mk-3': ['exact-crossing'] };
+  const trapCode = (x, t) => x.type === 'monomial' ? W.checkMonomial(x, t.expr).code : x.type === 'sci' ? SN.checkSci(x, t.value).code : x.type === 'expression' ? E.checkExpression(x, t.expr).code : V.checkNumber(x, String(t.value)).code;
+  ok('A7: every typed knowledge-check trap returns its own code, as in the spec', Object.entries(kcTraps).every(([id, codes]) => same(KCQ(id).traps.map(t => t.code), codes) && KCQ(id).traps.every(t => trapCode(KCQ(id), t) === t.code)), Object.fromEntries(Object.keys(kcTraps).map(id => [id, KCQ(id).traps.map(t => trapCode(KCQ(id), t))])));
+  ok('A7: choice knowledge checks have the spec’s wrong options and codes', same(KCQ('kc-tl-3').options.filter(o => !o.correct).map(o => o.code).sort(), ['coef-only', 'exp-sign']) && same(KCQ('kc-gr-1').options.filter(o => !o.correct).map(o => o.code).sort(), ['decay-multiplier', 'linear-exponential']) && KCQ('kc-gr-3').options.filter(o => !o.correct).every(o => o.code === 'linear-exponential') && same(KCQ('kc-mk-1').options.filter(o => !o.correct).map(o => o.code).sort(), ['rate-retention-swap', 'subtract-constant']));
+  ok('A7: hints 1 and 2 of every knowledge check don’t contain its answer', Object.values(Q.KNOWLEDGE_CHECKS).flat().every(id => { const x = KCQ(id), a = x.options ? right(id) : String(x.answer); return x.hints.slice(0, 2).every(h => !h.includes(a)); }));
+  // structure
+  ok('A2: 12 objectives, 3 per stage, in the spec’s wording', STAGES.every(m => Q.STAGE_OBJECTIVES[m].length === 3) && Q.STAGE_OBJECTIVES.prototype[0] === 'Multiply and divide powers with the same base using the product and quotient rules' && Q.STAGE_OBJECTIVES.market[2] === 'Use a table to find when a decaying value first drops below a target');
+  ok('A6: knowledge checks are 3 per stage and graded in that stage', STAGES.every(m => Q.KNOWLEDGE_CHECKS[m].length === 3 && Q.KNOWLEDGE_CHECKS[m].every(id => Q.MISSIONS.find(x => x.id === m).graded.includes(id))));
+  ok('A6: new predictions powers (Stage 2) and zero-value (Stage 4); the worked examples are placed as specified', /predict\(ctx, 'powers'/.test(src) && /predict\(ctx, 'zero-value'/.test(src) && /reveal: \(\) => \[worked\(ctx, 'prototype'\)/.test(src) && /reveal: \(\) => \[worked\(ctx, 'testlab'\)/.test(src) && /'gw-500'\]\), worked\(ctx, 'launch'\)\)/.test(src) && /reveal: \(\) => \[worked\(ctx, 'market'\)\]/.test(src));
+  ok('A10: no new expression or number repeats one used elsewhere in the lab', (() => { const rest = qsrc.slice(0, qsrc.indexOf('Spec addendum 1')) + qsrc.slice(qsrc.indexOf('// ================================================================ the missions')); return ['12w', '3p^4', 'k^(-3)', '0.00072', '3.6e5', '9.0e-2', '8.9', '900(', '5400', '4500', '3a^4', '4.0e6', '3.0e-2', '250, pct'].every(s => !rest.includes(s)); })());
+  ok('A9a: stage times 75–85, 55–65, 40–50, 40–50; the opening says about 4 hours', same(Q.MISSIONS.map(m => m.minutes), ['75–85', '55–65', '40–50', '40–50']) && /about 4 hours, over several sessions/.test(src));
+  ok('B4: 133 question kinds, every one tracked to a skill', Object.keys(Q.questionKinds()).length === 133 && Object.values(Q.KNOWLEDGE_CHECKS).flat().every(id => (act.tracking.questions[id] || []).length > 0));
+  ok('B2: the tutor’s jump links include each knowledge check', ['p', 't', 'l', 'm'].every(k => src.includes(`['ev-${k}-kc', 'Knowledge check']`)));
+  // option (a): badges kept for returning students
+  const { createProgress } = await import(new URL('../learning-lab/lesson-kit/progress.js', import.meta.url));
+  const U = await import(new URL('evolve.js', base)).catch(e => ({ error: e }));
+  if (U.error) ok('evolve.js loads in Node for the badge test', false, U.error.message);
+  else {
+    const fresh = () => createProgress({ lesson: { id: 'project-evolve', sections: Q.MISSIONS.map(m => ({ id: m.id, graded: m.graded })), questions: Q.QUESTIONS }, storage: 'memory' });
+    const prac = { prototype: Q.RULE_PRACTICE_IDS, testlab: Q.SCI_PRACTICE_IDS, launch: Q.GROWTH_PRACTICE_IDS, market: Q.DECAY_PRACTICE_IDS };
+    const back = fresh(); for (const [mid, Lg] of Object.entries(Q.LEGACY_STAGES)) { for (const id of Lg.graded) back.attempt(id, null, 'x', true, {}); if (mid !== 'market') for (const id of prac[mid]) back.attempt(id, 'v0', 'x', true, {}); }
+    U.keepEarlierBadges(back);
+    ok('Option (a): a returning student keeps stages finished under the old lists; a stage with its practice sheet undone isn’t kept', same(back.getData('kept-before-addendum-1'), ['prototype', 'testlab', 'launch']), back.getData('kept-before-addendum-1'));
+    ok('Option (a): the record is written once', (() => { for (const id of prac.market) back.attempt(id, 'v0', 'x', true, {}); U.keepEarlierBadges(back); return back.getData('kept-before-addendum-1').length === 3; })());
+    ok('Option (a): kept stages count as complete; LAB.migrate is set', same(U.LAB.missions.filter(m => m.kept(back)).map(m => m.id), ['prototype', 'testlab', 'launch']) && U.LAB.migrate === U.keepEarlierBadges);
+    const nu = fresh(); U.keepEarlierBadges(nu);
+    ok('A new student’s record is empty, so the knowledge checks are needed for the badges', same(nu.getData('kept-before-addendum-1'), []) && U.LAB.missions.every(m => !m.kept(nu)));
+  } }
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

@@ -54,7 +54,7 @@ No corrections were needed.
 | 2 Engineering Test Lab (scientific notation) | The **sensor reading counter**, with test hours and readings per second. Then tiny measurements, the **converter** (type any number and move the decimal to see unnormalized forms), multiplication, division and normalizing, and the **measurement comparison** on a powers-of-ten ruler (it warns when units don't match). Then a mixed challenge and practice. |
 | 3 Product Launch (exponential growth) | The waitlist model and its factor 1.20 (not 0.20), the growth table, and a prediction leading to linear vs exponential in tables, equations, graphs and words. Then identifying initial value, factor and rate, writing a model from a description, the **launch growth tracker** (start, rate, months, linear comparison), and practice. |
 | 4 The Used Market (exponential decay) | The retention factor 0.80 (not 0.20 or 1.20), the depreciation table, and linear vs exponential decay. Then the $2,500 target from the table (between years 3 and 4; first whole year 4; the midpoint isn't the exact crossing), the **resale value simulator** (start, rate, years, target, 10/15/20/25% comparison, linear toggle), the model's real-world limitations with a written answer, and practice. |
-| MTB Product Innovation Certification | 12 questions, 3 per topic, over 4 rounds with new values. The pass mark is **10 of 12**. A short written answer is saved for the tutor. |
+| MTB Product Innovation Certification | 12 questions, 3 per topic, over 4 rounds with new values. The pass mark is **10 of 12 right on the first try** (hints are fine). The right option moves between rounds, and no round repeats a practice sheet. A short written answer is saved for the tutor. |
 | Product Lifecycle Report | "‹NAME› — PRODUCT DEVELOPMENT REPORT", with the prototype expressions, test results, the launch model with its projections and graph, the used-market model with its table, graph and target estimate, the badges and the certification. |
 
 The badges are Prototype Designer, Test Engineer, Product Launch Manager and Market Analyst. Passing the certification gives the title Certified MTB Product Innovation Engineer.
@@ -95,7 +95,7 @@ learning-lab/project-evolve/
 ```
 
 ```
-node scripts/test-project-evolve.mjs   # PRD sections 27 and 28, kit engines, every question, curriculum (46)
+node scripts/test-project-evolve.mjs   # PRD sections 27 and 28, kit engines, every question, curriculum, review fixes, addendum 1 (72)
 node scripts/check-site.mjs            # disclaimers, no logarithms, 0⁰ refused, no eval, stage links on all four topic pages
 ```
 
@@ -108,9 +108,34 @@ The real-Chrome run-through passed **49/49**. It covered:
 - the growth tracker and the resale simulator
 - every stage badge
 - the dashboard after a reload, and renaming the project
-- passing at 10 of 12
+- passing at 10 of 12 right on the first try
 - the lifecycle report
 - the report buttons and tutor mode
 - phone width on every page
 
 After the kit changes, every lab's unit tests and the Uplift (52), Frame the Line (49), Map the Line (39), Unit 1 (57), Unit 2 (46) and 10-lab browser runs all pass.
+
+## Review fixes (2026-12-06)
+
+From the retrospective review (`lesson-specifications/reports/project-evolve-review.md`):
+- **F1:** the certification counts first tries only (`firstTry: true`).
+- **F8:** `arrange(qs, round)` moves the right option between certification rounds.
+- **F9:** round 2's growth and decay sets are new (1,600 at 5%; $7,000 at 10% with a $5,000 target), not practice sheets.
+- **F10:** hint 2 of `gw-table`, `dk-table` and `dv-std` shows the method, not the answer.
+- **F11:** SRAM's "Proving Grounds" story is in the references, as real-world context only.
+- **F12:** the OpenStax scientific-notation link points to section 6.7.
+
+## Spec addendum 1 (2026-12-06)
+
+`lesson-specifications/approved/algebra-1/project-evolve-addendum-1.md` brings the lab in line with the teaching framework:
+- **Objectives:** each stage opens with "In this stage you will:" and its three objectives (`STAGE_OBJECTIVES`).
+- **Worked examples** (`WORKED`, built from the engines; rendered with the shell's `ctx.explain`):
+  - Stage 1: in the `product` prediction's reveal.
+  - Stage 2: in the new `powers` prediction's reveal (Activity 4).
+  - Stage 3: open at the end of Activity 1, so the later `month4` prediction stays unspoiled.
+  - Stage 4: in the new `zero-value` prediction's reveal (Activity 1).
+- **Knowledge checks:** `kc-pr-*`, `kc-tl-*`, `kc-gr-*` and `kc-mk-*`, three per stage, in cards `ev-<p|t|l|m>-kc` before each independent challenge, and in the tutor's jump links. 133 question kinds in all.
+- **Times:** 75–85, 55–65, 40–50 and 40–50 minutes; "about 4 hours, over several sessions".
+- **Badges already earned are kept** (owner decision a): `LAB.migrate` (`keepEarlierBadges`) records stages complete under `LEGACY_STAGES` and their practice sheet, and `mission.kept` counts them.
+
+After it: re-run `supabase/curriculum.sql` (the new kinds' skills). `catalog.sql` and `rewards.sql` are unchanged.

@@ -24,10 +24,10 @@ function tidy(qs) {
   }
   return qs;
 }
-function arrange(qs) {
+function arrange(qs, round = 0) {   // round: certification rounds move the right option, so it isn't in the same place every round (review F8)
   for (const [id, q] of Object.entries(qs)) {
     if (!q || q.type !== 'choice' || q.keepOrder) continue;
-    const k = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.options.length;
+    const k = ([...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) + round) % q.options.length;
     q.options = q.options.slice(k).concat(q.options.slice(0, k));
   }
   return qs;
@@ -183,7 +183,7 @@ const M2 = {
   'mu-ans': sciQ('6e8', { ideas: ['sci-multiply'], level: 'intermediate', label: 'Product', prompt: 'So (3.0 × 10⁵)(2.0 × 10³) = ?', traps: [{ value: '6e15', code: 'exp-arith', message: 'Add the exponents, don’t multiply them.' }], hints: H('Coefficient 6.0.', 'Power 10⁸.', '6.0 × 10⁸.'), solution: '6.0 × 10⁸.' }),
   'mu-2': sciQ('2e8', { ideas: ['sci-multiply'], level: 'advanced', label: 'Product', prompt: 'A data rate: (4.0 × 10³)(5.0 × 10⁴). Give the answer normalized.', traps: [{ value: '2e7', code: 'not-normalized', message: '4 × 5 = 20, so 20 × 10⁷ = 2.0 × 10⁸: normalizing adds 1 to the exponent.' }], hints: H('4.0 × 5.0 = 20.', '10³ × 10⁴ = 10⁷.', '20 × 10⁷ isn’t normalized: 2.0 × 10⁸.'), solution: '20 × 10⁷ = 2.0 × 10⁸.' }),
   'dv-1': sciQ(F(R).div(400), { ideas: ['sci-divide'], level: 'intermediate', label: 'Readings per file', prompt: 'Split the 2.016 × 10⁷ readings into 4.0 × 10² equal files. How many per file? (Normalized.)', traps: [{ value: '5.04e9', code: 'exp-arith', message: 'Division: subtract the exponents, 7 − 2.' }], hints: H('Divide the coefficients: 2.016 ÷ 4.0 = 0.504.', 'Subtract the exponents: 10⁵.', '0.504 × 10⁵ isn’t normalized: 5.04 × 10⁴.'), solution: '0.504 × 10⁵ = 5.04 × 10⁴ readings per file.' }),
-  'dv-std': sciQ(F(R).div(400), { ideas: ['sci-divide', 'to-standard'], level: 'beginner', form: 'standard', label: 'Readings per file', prompt: 'Write 5.04 × 10⁴ readings per file as a standard number.', hints: H('Move the decimal 4 places right.', '5.04 → 50400.', '50,400.'), solution: '50,400 readings per file.' }),
+  'dv-std': sciQ(F(R).div(400), { ideas: ['sci-divide', 'to-standard'], level: 'beginner', form: 'standard', label: 'Readings per file', prompt: 'Write 5.04 × 10⁴ readings per file as a standard number.', hints: H('Move the decimal 4 places right.', '5.04 has two decimal places, so after moving them you need two more zeros.', '50,400.'), solution: '50,400 readings per file.' }),
   'dv-2': sciQ('300', { ideas: ['sci-divide'], level: 'advanced', label: 'Ratio', form: 'either', prompt: 'A sensor drift check: (6.0 × 10⁻³) ÷ (2.0 × 10⁻⁵). (Scientific notation or standard.)', traps: [{ value: '3e-8', code: 'exp-arith', message: 'Subtract the exponents: −3 − (−5) = +2.' }, { value: '3e-2', code: 'exp-arith', message: '−3 − (−5) = −3 + 5 = 2.' }], hints: H('6.0 ÷ 2.0 = 3.0.', 'Exponents: −3 − (−5).', '= +2.'), solution: '3.0 × 10² = 300.' }),
   'tl-double': sciQ(F(R).mul(2), { ideas: ['sci-multiply'], level: 'intermediate', label: 'Readings', prompt: 'A second rig runs the same test. Total readings: 2 × (2.016 × 10⁷)?', traps: [{ value: F(R).mul(2).mul(10 ** 7), code: 'exp-arith', message: 'Only the coefficient doubles: the power of ten stays 10⁷.' }], hints: H('Double the coefficient.', '2 × 2.016 = 4.032.', '× 10⁷ stays.'), solution: '4.032 × 10⁷.' }),
   'cmp-1': choice('Wear on two bushings: 3.2 × 10⁻⁴ m and 9.8 × 10⁻⁵ m. Which is larger?', '3.2 × 10⁻⁴ m', [['9.8 × 10⁻⁵ m, because 9.8 > 3.2', 'coef-only', 'Compare the powers first: 10⁻⁴ > 10⁻⁵.']], { ideas: ['compare'], level: 'intermediate', inline: true, hints: H('Exponents first.', '−4 > −5.', '0.00032 vs 0.000098.') }),
@@ -220,7 +220,7 @@ const M3 = {
     hints: H('Starting value: 500.', 'Factor each month: 1.20.', 'N = a(factor)ᵗ.'), solution: 'N(t) = 500(1.20)ᵗ.' }),
   'gw-500': choice('In N(t) = 500(1.20)ᵗ, what does 500 represent?', 'The starting waitlist (month 0)', [['The monthly growth', 'initial-factor-swap', 'The growth is the factor 1.20.'], ['The waitlist after one month', 'initial-factor-swap', 'After one month it’s 600.'], ['The maximum waitlist', 'linear-exponential', 'The model keeps growing.']], { ideas: ['growth-factor'], level: 'beginner', hints: H('Set t = 0.', '1.20⁰ = 1.', '500 × 1.') }),
   'gw-table': { type: 'fields', ideas: ['growth-evaluate'], level: 'intermediate', prompt: 'Build the launch tracker: N(t) for months 1 to 4.', fields: fieldRow([1, 2, 3, 4], N, t => `Month ${t}`, t => [{ value: val(L(t)), code: 'add-percent', message: `That adds 100 a month. Multiply the previous month by 1.20 instead.` }]),
-    hints: H('Each month is 1.20 × the month before.', '500 × 1.2 = 600; 600 × 1.2 = 720.', 'Keep multiplying: 864, then 1036.8.'), solution: '600, 720, 864, 1036.8.' },
+    hints: H('Each month is 1.20 × the month before.', 'Month 1 is 500 × 1.20; month 2 is that answer × 1.20.', 'Keep multiplying: 864, then 1036.8.'), solution: '600, 720, 864, 1036.8.' },
   'gw-n3': numQ(N(3), { ideas: ['growth-evaluate'], level: 'intermediate', label: 'N(3)', prompt: 'Evaluate N(3) = 500(1.20)³.', traps: [{ value: 500 * 1.2 * 3, code: 'times-exponent', message: '(1.20)³ is 1.20 × 1.20 × 1.20, not 1.20 × 3.' }, { value: 800, code: 'add-percent', message: 'That adds 100 a month. Raise 1.20 to the power 3.' }, { value: Math.pow(600, 3), code: 'initial-factor-swap', message: 'Only 1.20 is cubed: work out the power first, then multiply by 500.' }],
     hints: H('What is the starting number of interested riders?', 'Each month, the waitlist becomes 120% of the previous month’s size.', 'Replace t with 3 and calculate the power first.'), solution: '1.20³ = 1.728, and 500 × 1.728 = 864.' }),
   'gw-people': choice('N(4) = 1036.8. How many riders should the dashboard show?', 'About 1,037: people come in whole numbers, so round the model’s value', [['Exactly 1036.8', 'indivisible', 'There’s no 0.8 of a rider: keep 1036.8 inside the model, but report about 1,037.'], ['1,036: always round down', 'indivisible', '1036.8 is closer to 1,037.']], { ideas: ['growth-evaluate'], level: 'beginner', hints: H('Can there be 0.8 of a person?', 'Round for the display.', 'Nearest whole number.') }),
@@ -261,7 +261,7 @@ const M4 = {
     hints: H('Start: 6000.', 'Factor: 0.80.', 'V = a(factor)ᵗ.'), solution: 'V(t) = 6000(0.80)ᵗ.' }),
   'dk-meaning': choice('What does 0.80 mean in V(t) = 6000(0.80)ᵗ?', 'Each year the bike keeps 80% of the previous year’s modeled value', [['The bike loses $0.80 a year', 'subtract-constant', 'It’s a multiplier, not an amount.'], ['The bike loses 80% a year', 'rate-retention-swap', 'It keeps 80%; it loses 20%.'], ['The bike is worth $800 after a year', 'initial-factor-swap', 'After a year it’s 6000 × 0.80 = $4,800.']], { ideas: ['decay-factor'], level: 'beginner', hints: H('What is multiplied by 0.80?', 'Last year’s value.', 'So 80% remains.') }),
   'dk-table': { type: 'fields', ideas: ['decay-evaluate'], level: 'intermediate', prompt: 'Build the depreciation table: V(t) for years 1 to 5.', fields: fieldRow([1, 2, 3, 4, 5], V, t => `Year ${t} ($)`, t => [{ value: val(Lv(t)), code: 'subtract-constant', message: 'That subtracts $1,200 a year. Multiply the previous year by 0.80 instead.' }]),
-    hints: H('Each year is 0.80 × the year before.', '6000 × 0.8 = 4800; 4800 × 0.8 = 3840.', 'Then 3072, 2457.60, 1966.08.'), solution: '$4,800, $3,840, $3,072, $2,457.60, $1,966.08.' },
+    hints: H('Each year is 0.80 × the year before.', 'Year 1 is 6000 × 0.80; year 2 is that answer × 0.80.', 'Then 3072, 2457.60, 1966.08.'), solution: '$4,800, $3,840, $3,072, $2,457.60, $1,966.08.' },
   'dk-v3': numQ(V(3), { ideas: ['decay-evaluate'], level: 'intermediate', label: 'V(3) ($)', prompt: 'Evaluate V(3) = 6000(0.80)³.', traps: [{ value: 6000 * 0.8 * 3, code: 'times-exponent', message: 'Cube 0.80 first: 0.512.' }, { value: val(Lv(3)), code: 'subtract-constant', message: 'That’s the linear model.' }], hints: H('0.80³ = 0.512.', '6000 × 0.512.', '3072.'), solution: '6000 × 0.512 = $3,072.' }),
   'ld-l3': numQ(Lv(3), { ideas: ['decay-compare'], level: 'beginner', label: 'L(3) ($)', prompt: 'A linear model subtracts $1,200 a year: L(t) = 6000 − 1200t. Find L(3).', traps: [{ value: V(3), code: 'linear-exponential', message: 'That’s the exponential model.' }], hints: H('1200 × 3.', '= 3600.', '6000 − 3600.'), solution: 'L(3) = $2,400.' }),
   'ld-5': choice('After 5 years, which model says the bike is worth more?', `Exponential: ${money(V(5))} vs $0 for the linear model`, [['Linear', 'linear-exponential', 'L(5) = 6000 − 6000 = 0.'], ['They’re equal', 'linear-exponential', 'They’re only equal at the start and after year 1.']], { ideas: ['decay-compare'], level: 'intermediate', hints: H('L(5) = 6000 − 1200(5).', 'V(5) = 6000(0.80)⁵.', 'Compare.') }),
@@ -286,26 +286,110 @@ export function decayPractice(n) {
     'dkx-target': numQ(C.t, { ideas: ['target'], level: 'advanced', label: 'First year below', prompt: `Using a table, what is the first whole year the modeled value is below $${target.toLocaleString('en-US')}?`, traps: [{ value: C.t - 1, code: 'exact-crossing', message: `V(${C.t - 1}) = ${money(model(a, p, C.t - 1, -1))} is still above the target.` }], hints: H('Make a table year by year.', `Multiply by ${fs} each year.`, `V(${C.t - 1}) = ${money(model(a, p, C.t - 1, -1))}; V(${C.t}) = ${money(model(a, p, C.t, -1))}.`), solution: `Year ${C.t}: ${money(model(a, p, C.t, -1))} (year ${C.t - 1} was ${money(model(a, p, C.t - 1, -1))}).` }) });
 }
 
+// ================================================================ Spec addendum 1 (2026-12-06)
+// Objectives, worked examples and knowledge checks (review F2, F3, F4). Every number is
+// computed here from the engines; nothing below is used anywhere else in the lab.
+export const STAGE_OBJECTIVES = {
+  prototype: ['Multiply and divide powers with the same base using the product and quotient rules', 'Raise a power to a power, and raise a product to a power', 'Simplify zero and negative exponents, and write answers with positive exponents'],
+  testlab: ['Convert between standard numbers and scientific notation', 'Multiply and divide in scientific notation, and normalize the answer', 'Compare very large and very small measurements written in scientific notation'],
+  launch: ['Recognize exponential growth in a table, a graph or an equation, and name its growth factor', 'Write and evaluate a growth model from a starting value and a percent rate', 'Tell linear growth (adding the same amount) from exponential growth (multiplying by the same factor)'],
+  market: ['Recognize exponential decay and tell the decay rate from the retention factor', 'Write and evaluate a decay model', 'Use a table to find when a decaying value first drops below a target']
+};
+
+// Worked example data, from the engines.
+const WE1 = { a: [3, 4], b: [5, 2] }; WE1.answer = monoText(mono(`(${WE1.a[0]}a^${WE1.a[1]})*(${WE1.b[0]}a^${WE1.b[1]})`));
+const WE2 = { n: '4.0e6', t: '3.0e-2' }; WE2.P = sciTextToFrac(WE2.n).mul(sciTextToFrac(WE2.t)); WE2.raw = Number(F('4.0').mul(F('3.0'))); WE2.e = 6 + -2;
+const WE3 = { a: 250, pct: 40 }; WE3.B = t => model(WE3.a, WE3.pct, t, 1); WE3.f = Number(factorOf(WE3.pct, 1));
+const WE4 = { a: 4500, pct: 30, target: 1500 }; WE4.V = t => model(WE4.a, WE4.pct, t, -1); WE4.f = Number(factorOf(WE4.pct, -1)); WE4.first = firstPast(t => WE4.V(t), WE4.target, -1).t;
+export const WE_DATA = { WE1, WE2, WE3, WE4 };
+const fx = x => x.toFixed(2);   // a factor shown with two decimals: 1.40, 0.70
+export const WORKED = {
+  prototype: { title: 'Worked example: scaling a CAD part', intro: 'The design software multiplies two scale terms, (3a⁴)(5a²).',
+    steps: ['Regroup: numbers together, letters together: (3 × 5)(a⁴ × a²).', `Multiply the numbers: 3 × 5 = ${WE1.a[0] * WE1.b[0]}.`, `Same base, so add the exponents: a⁴ × a² = a⁴⁺² = a${sup(WE1.a[1] + WE1.b[1])} (4 factors of a, then 2 more).`, `Put it together: ${WE1.answer}.`],
+    meaning: `Multiply the numbers, add the exponents. Multiplying the exponents (${monoText(mono('15a^8'))}) or adding the numbers (${monoText(mono('8a^6'))}) are the two slips to watch.` },
+  testlab: { title: 'Worked example: processing a sensor file', intro: 'Multiplying 10⁵ by 10³ is 5 tens times 3 more tens: 8 tens in all, so 10⁸. Here’s the whole method on new numbers. A fictional file holds 4.0 × 10⁶ readings, and each takes 3.0 × 10⁻² milliseconds to process. How long does the whole file take?',
+    steps: ['Multiply: (4.0 × 10⁶)(3.0 × 10⁻²).', `Coefficients: 4.0 × 3.0 = ${WE2.raw}.`, `Powers of ten: add the exponents, 6 + (−2) = ${WE2.e}, so 10${sup(WE2.e)}.`, `That gives ${WE2.raw} × 10${sup(WE2.e)}, which isn’t normalized: ${WE2.raw} isn’t between 1 and 10.`, `Normalize: ${WE2.raw} = ${WE2.raw / 10} × 10¹, so ${WE2.raw} × 10${sup(WE2.e)} = ${sciText(WE2.P)}.`],
+    meaning: `${sciText(WE2.P)} ms is ${num(WE2.P)} ms: ${num(WE2.P.div(F(1000)))} seconds, or ${num(WE2.P.div(F(60000)))} minutes for the whole file.` },
+  launch: { title: 'Worked example: a rental fleet’s bookings', intro: `A fictional rental partner has ${WE3.a} bookings, and bookings grow ${WE3.pct}% a month.`,
+    steps: [`Starting value: a = ${WE3.a}.`, `Growth factor: 1 + ${fx(WE3.pct / 100)} = ${fx(WE3.f)} (not ${fx(WE3.pct / 100)}: the bookings keep all of last month’s and add ${WE3.pct}%).`, `The model: B(t) = ${WE3.a}(${fx(WE3.f)})ᵗ.`,
+      `Table: month 1, ${WE3.a} × ${fx(WE3.f)} = ${num(WE3.B(1))}; month 2, ${num(WE3.B(1))} × ${fx(WE3.f)} = ${num(WE3.B(2))}; month 3, ${num(WE3.B(2))} × ${fx(WE3.f)} = ${num(WE3.B(3))}.`,
+      `Check with the formula: ${fx(WE3.f)}³ = ${num(fpow(factorOf(WE3.pct, 1), 3))}, and ${WE3.a} × ${num(fpow(factorOf(WE3.pct, 1), 3))} = ${num(WE3.B(3))} ✓.`],
+    meaning: `Each month multiplies by the same factor, ${fx(WE3.f)}. The increase gets bigger every month: +${num(WE3.B(1).sub(F(WE3.a)))}, then +${num(WE3.B(2).sub(WE3.B(1)))}, then +${num(WE3.B(3).sub(WE3.B(2)))}.` },
+  market: { title: 'Worked example: an e-MTB’s modeled value', intro: 'Each year the bike keeps 80% of what it had then, so the drops get smaller: 80% of something is never zero. Only a linear model, taking the same $1,200 every year, reaches $0. Here’s how a decay model and its table work, on new numbers. A fictional e-MTB costs $4,500 new and loses 30% of its modeled value each year. When does the model first put it below $1,500?',
+    steps: [`Retention factor: 1 − ${fx(WE4.pct / 100)} = ${fx(WE4.f)} (the bike keeps ${100 - WE4.pct}% each year).`, `The model: V(t) = ${WE4.a}(${fx(WE4.f)})ᵗ.`, `Table: ${[1, 2, 3, 4].map(t => `year ${t}, ${money(WE4.V(t))}`).join('; ')}.`, `Year ${WE4.first - 1} is still above ${money(WE4.target)}. Year ${WE4.first} is the first below.`],
+    meaning: `The model first drops below ${money(WE4.target)} in year ${WE4.first}. It’s an estimate, not a price: real resale values depend on condition and demand.` }
+};
+
+// Knowledge-check data, from the engines.
+const KCT2 = sciTextToFrac('3.6e5').div(sciTextToFrac('9.0e-2'));
+const KCG3 = { a: 600, add: 60, pct: 10 }; KCG3.L = t => F(KCG3.a + KCG3.add * t); KCG3.E = t => model(KCG3.a, KCG3.pct, t, 1);
+const KCM3 = { a: 5400, pct: 25, target: 2000 }; KCM3.V = t => model(KCM3.a, KCM3.pct, t, -1); KCM3.C = firstPast(t => KCM3.V(t), KCM3.target, -1);
+export const KC_DATA = { KCT2, KCG3, KCM3 };
+const KC1 = {
+  'kc-pr-1': mq('12w^7/(3w^2)', { ideas: ['quotient'], vars: ['w'], level: 'intermediate', prompt: 'Simplify 12w⁷ / (3w²) (w ≠ 0).', shown: '12w⁷ / (3w²)',
+    traps: [{ expr: '4w^9', code: 'divide-exponents', message: 'For division, subtract the exponents.' }, { expr: '9w^5', code: 'coefficient', message: 'Divide the numbers: 12 ÷ 3, not 12 − 3.' }, { expr: '36w^5', code: 'coefficient', message: 'Divide the numbers: 12 ÷ 3, not 12 × 3.' }],
+    hints: H('Numbers and letters separately.', 'Divide the numbers; for the w’s, subtract the exponents.', '12 ÷ 3, and 7 − 2.'), solution: `12 ÷ 3 = 4 and w⁷ / w² = w⁵, so ${monoText(mono('12w^7/(3w^2)'))}.` }),
+  'kc-pr-2': mq('(3p^4)^3', { ideas: ['power-product', 'power-power'], vars: ['p'], level: 'intermediate', prompt: 'Simplify (3p⁴)³.',
+    traps: [{ expr: '3p^12', code: 'outside-only', message: 'The 3 is inside the brackets too: 3³ = 27.' }, { expr: '27p^7', code: 'add-in-power', message: 'A power of a power multiplies the exponents: 4 × 3.' }, { expr: '9p^12', code: 'times-exponent', message: '3³ means 3 × 3 × 3, not 3 × 3.' }],
+    hints: H('The power applies to every factor inside.', 'Raise the number; for p⁴, multiply the exponents.', '3³, and 4 × 3.'), solution: `3³ = 27 and (p⁴)³ = p¹², so ${monoText(mono('(3p^4)^3'))}.` }),
+  'kc-pr-3': mq('5*h^0*k^(-3)', { ideas: ['zero', 'negative'], vars: ['h', 'k'], level: 'advanced', label: 'With positive exponents', prompt: 'Simplify 5h⁰k⁻³ and write it with positive exponents (h, k ≠ 0).',
+    traps: [{ expr: '5k^3', code: 'negative-value', message: 'k⁻³ is the reciprocal of k³: it goes in the denominator.' }, { expr: '0', code: 'zero-is-zero', message: 'h⁰ is 1, not 0.' }, { expr: '1/(5k^3)', code: 'zero-coef', message: 'The −3 belongs to k only; the 5 stays on top.' }],
+    hints: H('What is any nonzero number to the power 0?', 'h⁰ = 1, so only 5 and k⁻³ are left.', 'A negative exponent means a reciprocal, and only k is raised to −3.'), solution: `h⁰ = 1, and k⁻³ = 1/k³, so 5h⁰k⁻³ = ${monoText(mono('5*h^0*k^(-3)'))}.` })
+};
+const KC2 = {
+  'kc-tl-1': sciQ('0.00072', { ideas: ['to-sci'], level: 'beginner', label: 'Gap (m)', unit: 'm', prompt: 'A fictional bearing gap measures 0.00072 m. Write it in scientific notation.',
+    traps: [{ value: '7.2e4', code: 'exp-sign', message: 'A number smaller than 1 has a negative exponent.' }, { value: '72e-5', code: 'not-normalized', message: 'The coefficient must be between 1 and 10: 7.2.' }, { value: '7.2e-3', code: 'decimal-count', message: 'Count again: 0.00072 needs 4 moves to reach 7.2.' }],
+    hints: H('Move the decimal until one nonzero digit is in front.', 'That digit gives 7.2; count how many places you moved.', 'Small number: negative exponent.'), solution: `Moving the point 4 places right gives 7.2, so 0.00072 = ${sciText(F('0.00072'))} m.` }),
+  'kc-tl-2': sciQ(KCT2, { ideas: ['sci-divide'], level: 'advanced', label: 'Readings per hour', prompt: 'A fictional rig logs 3.6 × 10⁵ readings over 9.0 × 10⁻² hours of one test. Compute (3.6 × 10⁵) ÷ (9.0 × 10⁻²), normalized.',
+    traps: [{ value: '0.4e7', code: 'not-normalized', message: 'Right value: now make the coefficient between 1 and 10.' }, { value: '4.0e7', code: 'not-normalized', message: 'Moving 0.4 to 4.0 takes one power of ten away: 10⁶.' }, { value: '4.0e3', code: 'exp-arith', message: '5 − (−2) is 7, not 3.' }],
+    hints: H('Divide the coefficients; subtract the exponents.', '3.6 ÷ 9.0 = 0.4, and 5 − (−2) = 7.', '0.4 × 10⁷ isn’t normalized yet.'), solution: `3.6 ÷ 9.0 = 0.4 and 10⁵ ÷ 10⁻² = 10⁷, so 0.4 × 10⁷ = ${sciText(KCT2)} readings per hour.` }),
+  'kc-tl-3': choice('Two fictional seal-wear readings: 8.9 × 10⁻⁶ m and 1.2 × 10⁻⁵ m. Which is larger?', '1.2 × 10⁻⁵ m', [['8.9 × 10⁻⁶ m: 8.9 is bigger than 1.2', 'coef-only', 'Compare the powers first: 10⁻⁵ > 10⁻⁶.'], ['8.9 × 10⁻⁶ m: −6 is bigger than −5', 'exp-sign', '−6 is less than −5: 10⁻⁶ is the smaller power.']],
+    { ideas: ['compare'], level: 'intermediate', hints: H('Compare the powers of ten first.', '−5 is greater than −6.', 'Write both out: 0.0000089 and 0.000012.'), solution: '10⁻⁵ is ten times 10⁻⁶, so 1.2 × 10⁻⁵ m (0.000012) is larger than 8.9 × 10⁻⁶ m (0.0000089).' })
+};
+const KC3 = {
+  'kc-gr-1': choice('Which fictional sign-up model shows exponential growth?', 'y = 40(1.5)ˣ', [['y = 40 + 1.5x', 'linear-exponential', 'That adds 1.5 each step: linear.'], ['y = 40(0.5)ˣ', 'decay-multiplier', 'A factor below 1 shrinks: that’s decay.']],
+    { ideas: ['growth-identify'], level: 'beginner', hints: H('Exponential means multiplying by the same factor.', 'Look for a factor greater than 1 raised to x.', '40, 60, 90, 135: each is × 1.5.'), solution: `y = 40(1.5)ˣ multiplies by 1.5 each step: ${[0, 1, 2, 3].map(x => num(F(40).mul(fpow(F('1.5'), x)))).join(', ')}.` }),
+  'kc-gr-2': exprQ('U =', '900(1.15)^t', ['t'], { ideas: ['growth-model'], level: 'intermediate', prompt: 'A fictional trail app has 900 users and grows 15% a month. Write U(t).',
+    traps: [{ expr: '900(0.15)^t', code: 'rate-as-factor', message: 'The factor is 1 + 0.15 = 1.15.' }, { expr: '900 + 135t', code: 'linear-exponential', message: 'That adds 135 each month: linear.' }, { expr: '900(15)^t', code: 'rate-as-factor', message: '15% is 0.15: the factor is 1.15.' }],
+    hints: H('What’s the starting value?', 'Factor = 1 + rate.', 'a(factor)ᵗ.'), solution: 'a = 900 and the factor is 1 + 0.15 = 1.15, so U(t) = 900(1.15)ᵗ.' }),
+  'kc-gr-3': choice(`Two fictional campaigns both start at ${KCG3.a}. L adds ${KCG3.add} riders a month; E grows ${KCG3.pct}% a month. Both reach ${num(KCG3.E(1))} at month 1. Which is bigger at month 3?`, `E: ${num(KCG3.E(3))} vs ${num(KCG3.L(3))}`,
+    [[`They stay equal: ${KCG3.pct}% of ${KCG3.a} is ${KCG3.add}`, 'linear-exponential', `${KCG3.pct}% of a growing number grows: month 2 adds ${num(KCG3.E(2).sub(KCG3.E(1)))}, not ${KCG3.add}.`], [`L: it adds ${KCG3.add} every month`, 'linear-exponential', `E adds ${KCG3.pct}% of a growing total, so it pulls ahead after month 1.`]],
+    { ideas: ['lin-vs-exp'], level: 'advanced', hints: H(`L: ${KCG3.a} + ${KCG3.add} × 3.`, `E: ${KCG3.a} × 1.10 × 1.10 × 1.10.`, 'Compare.'), solution: `L(3) = ${num(KCG3.L(3))}. E(3) = ${KCG3.a}(1.10)³ = ${num(KCG3.E(3))}. ${KCG3.pct}% of a growing number grows: +${num(KCG3.E(1).sub(F(KCG3.a)))}, then +${num(KCG3.E(2).sub(KCG3.E(1)))}, then +${num(KCG3.E(3).sub(KCG3.E(2)))}.` })
+};
+const KC4 = {
+  'kc-mk-1': choice('A fictional model: V = 3200(0.85)ᵗ. What happens to the value each year?', 'It keeps 85% of its value: it loses 15% a year', [['It loses 85% a year', 'rate-retention-swap', '0.85 is what’s kept, not what’s lost.'], ['It loses $85 a year', 'subtract-constant', 'The model multiplies by 0.85; it doesn’t subtract a fixed amount.']],
+    { ideas: ['decay-factor'], level: 'beginner', hints: H('0.85 is the retention factor.', 'What fraction is kept?', 'Lost = 1 − 0.85.'), solution: 'Multiplying by 0.85 keeps 85%, so the value loses 15% a year.' }),
+  'kc-mk-2': exprQ('V =', '5400(0.75)^t', ['t'], { ideas: ['decay-model'], level: 'intermediate', prompt: 'A fictional used enduro bike: $5,400, losing 25% of its modeled value a year. Write V(t).',
+    traps: [{ expr: '5400(0.25)^t', code: 'rate-retention-swap', message: 'Multiply by what’s kept: 0.75.' }, { expr: '5400 - 1350t', code: 'subtract-constant', message: 'That subtracts a fixed amount: multiply by 0.75 instead.' }, { expr: '5400(1.25)^t', code: 'decay-multiplier', message: '1.25 grows; a value that’s falling keeps 0.75.' }],
+    hints: H('Starting value.', 'Kept = 1 − rate.', 'a(factor)ᵗ.'), solution: 'a = 5400 and the bike keeps 1 − 0.25 = 0.75, so V(t) = 5400(0.75)ᵗ.' }),
+  'kc-mk-3': numQ(KCM3.C.t, { ideas: ['target'], level: 'advanced', label: 'First year below', prompt: `Using a table of V(t) = ${KCM3.a}(0.75)ᵗ, in which whole year does the modeled value first drop below ${money(KCM3.target)}?`,
+    traps: [{ value: KCM3.C.t - 1, code: 'exact-crossing', message: `V(${KCM3.C.t - 1}) = ${money(KCM3.V(KCM3.C.t - 1))} is still above ${money(KCM3.target)}.` }],
+    hints: H('Make a table, multiplying by 0.75 each year.', `Compare each value with ${money(KCM3.target)}.`, 'Look for the first year below.'), solution: `${[1, 2, 3, 4].map(t => money(KCM3.V(t))).join(', ')}: year ${KCM3.C.t} is the first below ${money(KCM3.target)}.` })
+};
+export const KNOWLEDGE_CHECKS = { prototype: Object.keys(KC1), testlab: Object.keys(KC2), launch: Object.keys(KC3), market: Object.keys(KC4) };
+// The stages' question lists before the addendum, for keeping badges already earned (owner decision a).
+export const LEGACY_STAGES = { prototype: { graded: Object.keys(M1) }, testlab: { graded: Object.keys(M2) }, launch: { graded: Object.keys(M3) }, market: { graded: Object.keys(M4) } };
+
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'prototype', n: 1, title: 'Prototype Design Lab', short: 'Prototype Design', minutes: '10–13', focus: 'Exponent Rules', badge: 'Prototype Designer', blurb: 'Scale the CAD models: repeated multiplication, the product, quotient and power rules, and zero and negative exponents.', graded: Object.keys(M1) },
-  { id: 'testlab', n: 2, title: 'Engineering Test Lab', short: 'Engineering Test Lab', minutes: '9–12', focus: 'Scientific Notation', badge: 'Test Engineer', blurb: 'Huge sensor datasets and tiny measurements: convert, multiply, divide and compare in scientific notation.', graded: Object.keys(M2) },
-  { id: 'launch', n: 3, title: 'Product Launch', short: 'Product Launch', minutes: '8–11', focus: 'Exponential Growth', badge: 'Product Launch Manager', blurb: 'Model the early-access waitlist growing 20% a month, and tell exponential growth from linear.', graded: Object.keys(M3) },
-  { id: 'market', n: 4, title: 'The Used Market', short: 'Used Market', minutes: '8–11', focus: 'Exponential Decay', badge: 'Market Analyst', blurb: 'Track the bike’s modeled resale value, compare decay rates, and estimate when it falls below a target from a table.', graded: Object.keys(M4) }
+  { id: 'prototype', n: 1, title: 'Prototype Design Lab', short: 'Prototype Design', minutes: '75–85', focus: 'Exponent Rules', badge: 'Prototype Designer', blurb: 'Scale the CAD models: repeated multiplication, the product, quotient and power rules, and zero and negative exponents.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
+  { id: 'testlab', n: 2, title: 'Engineering Test Lab', short: 'Engineering Test Lab', minutes: '55–65', focus: 'Scientific Notation', badge: 'Test Engineer', blurb: 'Huge sensor datasets and tiny measurements: convert, multiply, divide and compare in scientific notation.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
+  { id: 'launch', n: 3, title: 'Product Launch', short: 'Product Launch', minutes: '40–50', focus: 'Exponential Growth', badge: 'Product Launch Manager', blurb: 'Model the early-access waitlist growing 20% a month, and tell exponential growth from linear.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
+  { id: 'market', n: 4, title: 'The Used Market', short: 'Used Market', minutes: '40–50', focus: 'Exponential Decay', badge: 'Market Analyst', blurb: 'Track the bike’s modeled resale value, compare decay rates, and estimate when it falls below a target from a table.', graded: [...Object.keys(M4), ...Object.keys(KC4)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)) };
 export const GROWTH_TABLE = growthTable;
 
 // ================================================================ MTB Product Innovation Certification
 // Each round: three exponent-rule items, three scientific-notation items, a growth model, a decay model.
 export const FINAL_SETS = [
   { rules: [['(2x^3)^2', '4x^6', '2x^6', '4x^5'], ['power-power'], [3, 'n']], sci: ['0.000058', ['3.0e4', '2.5e-2', '*'], ['6.1e-5', '9.4e-6']], growth: [300, 15, 3], growthTable: [[0, 200], [1, 260], [2, 338], [3, 439.4]], decay: [9000, 25, 4000] },
-  { rules: [['(3a^2)^3', '27a^6', '3a^6', '27a^5'], ['quotient'], [2, 'n']], sci: ['4730000', ['8.4e6', '2.1e2', '/'], ['3.2e8', '9.9e7']], growth: [1200, 5, 2], growthTable: [[0, 400], [1, 450], [2, 500], [3, 550]], decay: [5000, 10, 3500] },
+  { rules: [['(3a^2)^3', '27a^6', '3a^6', '27a^5'], ['quotient'], [2, 'n']], sci: ['4730000', ['8.4e6', '2.1e2', '/'], ['3.2e8', '9.9e7']], growth: [1600, 5, 2], growthTable: [[0, 400], [1, 450], [2, 500], [3, 550]], decay: [7000, 10, 5000] },   // round 2: new numbers, not a practice sheet's (review F9)
   { rules: [['(5y)^2', '25y^2', '5y^2', '10y^2'], ['product'], [4, 'z']], sci: ['0.0000903', ['6.0e-3', '4.0e5', '*'], ['7.7e-3', '2.0e-2']], growth: [800, 25, 2], growthTable: [[0, 1000], [1, 1100], [2, 1210], [3, 1331]], decay: [7200, 20, 3000] },
   { rules: [['(2m^4)^3', '8m^12', '2m^12', '8m^7'], ['power-product'], [5, 'n']], sci: ['812000000', ['1.8e9', '6.0e4', '/'], ['5.5e-4', '5.5e-5']], growth: [2500, 12, 2], growthTable: [[0, 50], [1, 100], [2, 150], [3, 200]], decay: [4800, 15, 2500] }
 ];
 export const FINAL_IDS = ['fa-simplify', 'fa-law', 'fa-negative', 'fb-convert', 'fb-op', 'fb-compare', 'fc-model', 'fc-eval', 'fc-linexp', 'fd-model', 'fd-eval', 'fd-target'];
-export const PASS_MARK = 10;   // of 12, right without the solution shown
+export const PASS_MARK = 10;   // of 12, right on the first try (hints are fine; review F1)
 const LAW_ITEMS = {
   'power-power': ['(y³)⁴ = y¹²', 'Power of a power: multiply the exponents'],
   quotient: ['b⁹ / b⁴ = b⁵', 'Quotient rule: subtract the exponents'],
@@ -334,7 +418,7 @@ export function finalQuestions(roundNo) {
   out['fd-model'] = exprQ('V =', `${da}(${df})^t`, ['t'], { ideas: ['decay-model'], level: 'intermediate', prompt: `A used e-MTB model: $${da.toLocaleString('en-US')}, losing ${dp}% of its modeled value a year. Write V(t).`, traps: [{ expr: `${da}(${dp / 100})^t`, code: 'rate-retention-swap', message: `Multiply by what’s kept: ${df}.` }, { expr: `${da} - ${da * dp / 100}t`, code: 'subtract-constant', message: 'That subtracts a fixed amount.' }], hints: H('Start.', 'Kept = 1 − rate.', 'a(factor)ᵗ.'), solution: `V(t) = ${da}(${df})ᵗ.` });
   out['fd-eval'] = numQ(model(da, dp, 2, -1), { ideas: ['decay-evaluate'], level: 'intermediate', label: 'V(2) ($)', prompt: 'Evaluate V(2).', traps: [{ value: da - 2 * da * dp / 100, code: 'subtract-constant', message: 'Multiply by the factor twice.' }], hints: H(`The factor is ${df}.`, `${df}² first.`, `Then × ${da}.`), solution: `${money(model(da, dp, 2, -1))}.` });
   out['fd-target'] = numQ(C.t, { ideas: ['target'], level: 'advanced', label: 'First year below', prompt: `Using a table, in which whole year does the modeled value first drop below $${dt.toLocaleString('en-US')}?`, traps: [{ value: C.t - 1, code: 'exact-crossing', message: `V(${C.t - 1}) = ${money(model(da, dp, C.t - 1, -1))} is still above.` }], hints: H('Make a table.', `Multiply by ${df} each year.`, 'Find the first value below.'), solution: `Year ${C.t}: ${money(model(da, dp, C.t, -1))}.` });
-  return tidy(arrange(out));
+  return tidy(arrange(out, roundNo - 1));
 }
 
 export function questionKinds() {

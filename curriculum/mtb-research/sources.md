@@ -61,6 +61,10 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 
 - [FOX: suspension setup guides (always follow your own manufacturer’s guidance)](https://tech.ridefox.com/)
 
+## Project Evolve
+
+- [SRAM: Proving Grounds, how a suspension maker tests on rigs that replay recorded ride data (real-world context only; no affiliation)](https://sram.com/en/life/stories/zebs-proving-grounds)
+
 ## The Split Report
 
 - [Gravity Lab: about and methodology (an independent project turning public downhill timing into sector updates and gap charts)](https://gravitylab.live/about)
