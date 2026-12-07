@@ -1,6 +1,6 @@
 # Whiteboard: implementation plan
 
-**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built 2026-12-06 (docs/WHITEBOARD.md); next, its live check, then Phase 2 · **Drafted:** 2026-12-06
+**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; next, Phase 2 · **Drafted:** 2026-12-06
 
 The PRD (§20) asks for an inspection and a plan before any code. This is that plan. Nothing has been built yet.
 
