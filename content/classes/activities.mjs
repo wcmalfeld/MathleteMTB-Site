@@ -1399,7 +1399,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/berm-lab/',
-    image: 'assets/berm-lab.jpg',
+    image: 'assets/berm-lab-photo.jpg',
     home: 'phys1.uniform-circular-motion',
     summary: 'Pick a tight, middle or wide line, set your speed and bank the berm, then watch the forces, lean and grip demand of a corner change.',
     objectives: [

@@ -64,7 +64,7 @@ window.MATHLETE_TOOLS = [
     url: 'https://www.mathletemtb.com/learning-lab/berm-lab/',   // in this repo: learning-lab/berm-lab/
     category: 'engineering',
     summary: 'Pick a tight, middle or wide line, set your speed and bank the berm, then watch the forces, lean and grip demand of a corner change.',
-    image: 'assets/berm-lab.jpg',
+    image: 'assets/berm-lab-photo.jpg',
     difficulty: ['beginner', 'intermediate', 'advanced'],
     subjects: ['geometry', 'trigonometry', 'algebra', 'physics'],
     duration: 'extended',
