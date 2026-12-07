@@ -74,6 +74,7 @@ body.mwb-open .mwb-fab { display: none; }
 }
 .mwb-mini-move { cursor: move; touch-action: none; }
 .mwb-mini-btn:hover, .mwb-mini-move:hover { background: var(--wb-key-hover); }
+.mwb-mini-btn[aria-pressed="true"] { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.18); }
 .mwb-mini svg { width: 18px; height: 18px; display: block; }
 .mwb-mini-body { position: relative; flex: 1; min-height: 0; display: flex; }
 .mwb-mini-body .mwb-board { flex: 1; }
@@ -137,7 +138,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
   .mwb-select { min-height: 44px; }
   .mwb-tools { margin-left: 0; gap: 4px; flex-wrap: nowrap; }
   .mwb-select { max-width: 96px; font-size: 13px; padding: 0 4px; }
-  .mwb-to-scratch { display: none; }   /* on a phone: Back to lesson, then Scratch */
+  .mwb-to-scratch, .mwb-dark-btn { display: none; }   /* on a phone: Back to lesson, then Scratch; dark mode is in the board's ☰ menu */
   .mwb-pages-btn { padding: 0 8px 0 6px; }
   .mwb-status { font-size: 12px; }
 }
@@ -179,6 +180,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
 .mwb-btn--go { background: var(--wb-accent); border-color: var(--wb-accent); color: #1a110c; }
 .mwb-btn--danger { background: #B8432A; border-color: #B8432A; color: #fff; }
 .mwb-board { position: relative; flex: 1; min-width: 0; min-height: 0; background: #fff; }
+.mwb-board.is-dark { background: #121614; }
 .mwb-paper-layer, .mwb-host { position: absolute; inset: 0; }
 .mwb-paper-layer { pointer-events: none; }
 @media (max-width: 760px) {

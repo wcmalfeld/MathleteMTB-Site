@@ -18,6 +18,9 @@ export const MAJOR = 5;          // a darker graph line every 5 squares
 export const LINE = 32;          // lined paper spacing
 export const MARGIN_X = 0;       // lined paper's margin line sits at scene x = 0
 export const COLORS = { minor: '#dbe4ee', major: '#b7c6d6', rule: '#c9d6e6', margin: '#f0a3a3', dot: '#a9b8c9', paper: '#ffffff' };
+// Dark mode (on screen only; downloads stay on light paper so they print cleanly).
+export const DARK = { minor: '#26302b', major: '#3a4842', rule: '#2f3b35', margin: '#7a3b32', dot: '#4a5a52', paper: '#121614' };
+export const palette = theme => (theme === 'dark' ? DARK : COLORS);
 
 // a mod b, always in [0, b)
 export const mod = (a, b) => ((a % b) + b) % b;
@@ -26,7 +29,8 @@ export const mod = (a, b) => ((a % b) + b) % b;
 // same five properties, so switching pages never leaves one paper's settings behind. A scene point x
 // is on screen at (x + scrollX) * zoom, so a pattern repeating every S units
 // has tiles S * zoom wide starting at (scrollX * zoom) mod (S * zoom).
-export function paperCss(type, scrollX = 0, scrollY = 0, zoom = 1) {
+export function paperCss(type, scrollX = 0, scrollY = 0, zoom = 1, theme = 'light') {
+  const C = palette(theme);
   const px = n => +n.toFixed(3) + 'px';
   const at = (s) => `${px(mod(scrollX * zoom, s * zoom))} ${px(mod(scrollY * zoom, s * zoom))}`;
   const size = s => `${px(s * zoom)} ${px(s * zoom)}`;
@@ -34,8 +38,8 @@ export function paperCss(type, scrollX = 0, scrollY = 0, zoom = 1) {
   if (type === 'graph') {
     const big = GRID * MAJOR;
     return {
-      backgroundColor: COLORS.paper,
-      backgroundImage: [line(COLORS.major, 'to right'), line(COLORS.major, 'to bottom'), line(COLORS.minor, 'to right'), line(COLORS.minor, 'to bottom')].join(', '),
+      backgroundColor: C.paper,
+      backgroundImage: [line(C.major, 'to right'), line(C.major, 'to bottom'), line(C.minor, 'to right'), line(C.minor, 'to bottom')].join(', '),
       backgroundSize: [size(big), size(big), size(GRID), size(GRID)].join(', '),
       backgroundPosition: [at(big), at(big), at(GRID), at(GRID)].join(', '),
       backgroundRepeat: 'repeat'
@@ -44,8 +48,8 @@ export function paperCss(type, scrollX = 0, scrollY = 0, zoom = 1) {
   if (type === 'lined') {
     const marginLeft = (MARGIN_X + scrollX) * zoom;
     return {
-      backgroundColor: COLORS.paper,
-      backgroundImage: [`linear-gradient(to right, ${COLORS.margin} 0 1.5px, transparent 1.5px)`, line(COLORS.rule, 'to bottom')].join(', '),
+      backgroundColor: C.paper,
+      backgroundImage: [`linear-gradient(to right, ${C.margin} 0 1.5px, transparent 1.5px)`, line(C.rule, 'to bottom')].join(', '),
       backgroundSize: [`2px 100%`, size(LINE)].join(', '),
       backgroundPosition: [`${px(marginLeft)} 0`, at(LINE)].join(', '),
       backgroundRepeat: 'no-repeat, repeat'
@@ -54,14 +58,14 @@ export function paperCss(type, scrollX = 0, scrollY = 0, zoom = 1) {
   if (type === 'dot') {
     const r = Math.max(1, 1.4 * Math.min(zoom, 2));
     return {
-      backgroundColor: COLORS.paper,
-      backgroundImage: `radial-gradient(circle at ${px(r)} ${px(r)}, ${COLORS.dot} ${px(r)}, transparent ${px(r + 0.5)})`,
+      backgroundColor: C.paper,
+      backgroundImage: `radial-gradient(circle at ${px(r)} ${px(r)}, ${C.dot} ${px(r)}, transparent ${px(r + 0.5)})`,
       backgroundSize: size(GRID),
       backgroundPosition: `${px(mod(scrollX * zoom, GRID * zoom) - r)} ${px(mod(scrollY * zoom, GRID * zoom) - r)}`,
       backgroundRepeat: 'repeat'
     };
   }
-  return { backgroundColor: COLORS.paper, backgroundImage: 'none', backgroundSize: '', backgroundPosition: '', backgroundRepeat: '' };
+  return { backgroundColor: C.paper, backgroundImage: 'none', backgroundSize: '', backgroundPosition: '', backgroundRepeat: '' };
 }
 
 // The lines and dots of the paper inside a scene rectangle, as plain data:

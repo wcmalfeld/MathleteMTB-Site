@@ -36,6 +36,10 @@ Students write and draw straight away, and the board saves itself.
 
 The board is a `role="dialog"`. Focus moves in when it opens and returns to the Whiteboard button when it closes. Escape closes it unless you're in the middle of something on the board (typing, a selection, an open menu); then Escape does that first.
 
+**Dark mode:** **Dark** in the full-screen bar, the moon button in the scratch window, or "Light / dark mode" in the board's ☰ menu (the way on a phone). It darkens the board, its tools and the paper (dark paper with lighter lines), and is remembered in this browser. Downloaded PNGs stay on light paper so they print cleanly.
+
+**If the account's board can't be loaded** (offline, or the database not set up yet), the board still opens and saves in this browser, saying it couldn't reach the account.
+
 **Scratch paper isn't modal:** the lesson isn't made inert and still scrolls, so a student can read and answer the question while working beside it. Escape (or ✕, or Scratch again) closes it.
 
 **Phones and tablets:** the full-screen board fills the screen, the bar's buttons become 44 px icons with spoken labels, and the pages panel starts closed. While the board is open the calculator button moves up, clear of the board's own bottom bar.
@@ -71,12 +75,13 @@ Run `supabase/whiteboard.sql` in the Supabase SQL Editor. Running it again is sa
 
 ## Tests
 
-- `node scripts/test-whiteboard.mjs` (offline, 55 checks): paper geometry, page operations, what gets saved, the scratch board, the account store against a stand-in database (including offline recovery), and the lab context.
+- `node scripts/test-whiteboard.mjs` (offline, 57 checks): paper geometry, page operations, what gets saved, the scratch board, the account store against a stand-in database (including offline recovery), and the lab context.
 - `node scripts/test-whiteboard-live.mjs` (Node 22, live Supabase; run on purpose only): throwaway accounts check the database rules for sessions, the live channel and pages. These include who can read or write a page, a tutor reading their student's board without changing it, the 50-page and 5 MB limits, and the last-saved time.
 - `node scripts/check-site.mjs`: the tag is on every lab page; no `innerHTML`/`eval`; scoped styles; the button loads the engine only on click; the vendored engine and its licences are present; no third-party URLs or outside links; the kit doesn't know about it.
 - **Browser run-throughs** (puppeteer, in the session scratchpad):
-  - signed out: 48 checks for the full-screen board, 26 for scratch paper (moving, resizing, keyboard, Expand and back, reopening where it was, the lesson staying usable, phone)
+  - signed out: 48 checks for the full-screen board, 13 for dark mode and the account fallback, 26 for scratch paper (moving, resizing, keyboard, Expand and back, reopening where it was, the lesson staying usable, phone)
   - signed in to the live project: saving, reopening, offline and back, and a tutor getting their own board
+- **Live result (2026-12-06, after whiteboard.sql part 2 was run): 75 of 75 pass**, covering the database rules, the live channel and both browser checks. The test accounts are removed afterwards.
 
 ## Not in Phase 1 (the plan's later phases)
 

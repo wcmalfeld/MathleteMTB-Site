@@ -19,7 +19,7 @@
 
 import { PAPERS, paperCss, drawPaper } from './paper.js';
 import { pageName, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, MAX_TITLE } from './pages.js';
-import { chooseStore } from './store.js';
+import { chooseStore, localStore } from './store.js';
 
 const VENDOR = new URL('../vendor/whiteboard/', import.meta.url).href;
 const SAVE_DELAY = 1200, SAVE_MAX_WAIT = 8000, START_VIEW = { scrollX: 60, scrollY: 40 };
@@ -51,7 +51,8 @@ const ICONS = {
   shrink: ['M4 14h6v6', 'M10 14l-6 6', 'M20 10h-6V4', 'M14 10l6-6'],
   close: ['M6 6l12 12', 'M18 6L6 18'],
   move: ['M12 3v18', 'M3 12h18', 'M9 6l3-3 3 3', 'M9 18l3 3 3-3', 'M6 9l-3 3 3 3', 'M18 9l3 3-3 3'],
-  resize: ['M20 12l-8 8', 'M20 17l-3 3']
+  resize: ['M20 12l-8 8', 'M20 17l-3 3'],
+  moon: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z']
 };
 function icon(name) {
   const s = document.createElementNS(SVG, 'svg');
@@ -90,13 +91,14 @@ export async function createWorkspace({ root, openers = {} }) {
   const hlBtn = tool('highlighter', 'Highlighter', { 'aria-pressed': 'false' });
   const triBtn = tool('triangle', 'Triangle', { title: 'Add a triangle' });
   const dlBtn = tool('download', 'PNG', { 'aria-label': 'Download this page as a PNG image' });
+  const darkBtn = tool('moon', 'Dark', { 'aria-pressed': 'false', 'aria-label': 'Dark mode', class: 'mwb-tool mwb-dark-btn' });
   const toScratchBtn = tool('shrink', 'Scratch paper', { class: 'mwb-tool mwb-to-scratch', 'aria-label': 'Shrink to scratch paper, so you can see the lesson' });
   const backBtn = h('button', { type: 'button', class: 'mwb-back' }, icon('back'), h('span', null, 'Back to lesson'));
   const title = h('h2', { class: 'mwb-title', id: 'mwb-title' }, h('span', { class: 'mwb-kicker' }, 'Whiteboard'), h('span', { class: 'mwb-lab' }, labTitle));
   const bar = h('header', { class: 'mwb-bar' },
     backBtn, title,
     h('div', { class: 'mwb-tools', role: 'toolbar', 'aria-label': 'Whiteboard tools' }, pagesBtn, hlBtn, triBtn,
-      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), dlBtn, toScratchBtn),
+      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), dlBtn, darkBtn, toScratchBtn),
     status);
   const list = h('ol', { class: 'mwb-page-list', 'aria-label': 'Pages' });
   const actions = h('div', { class: 'mwb-page-actions' });
@@ -110,17 +112,26 @@ export async function createWorkspace({ root, openers = {} }) {
   const miniStatus = h('span', { class: 'mwb-mini-status', 'aria-hidden': 'true' });
   const moveBtn = h('button', { type: 'button', class: 'mwb-mini-move', 'aria-label': 'Move scratch paper (arrow keys)', title: 'Drag to move' }, icon('move'));
   const expandBtn = h('button', { type: 'button', class: 'mwb-mini-btn', 'aria-label': 'Expand to the full-screen whiteboard', title: 'Full screen' }, icon('expand'));
+  const miniDark = h('button', { type: 'button', class: 'mwb-mini-btn', 'aria-pressed': 'false', 'aria-label': 'Dark mode', title: 'Dark mode' }, icon('moon'));
   const miniClose = h('button', { type: 'button', class: 'mwb-mini-btn', 'aria-label': 'Close scratch paper', title: 'Close' }, icon('close'));
   const resizeBtn = h('button', { type: 'button', class: 'mwb-mini-resize', 'aria-label': 'Resize scratch paper (arrow keys)', title: 'Drag to resize' }, icon('resize'));
   const miniBar = h('header', { class: 'mwb-mini-bar' }, moveBtn,
-    h('h2', { class: 'mwb-mini-title', id: 'mwb-mini-title' }, 'Scratch paper'), miniStatus, expandBtn, miniClose);
+    h('h2', { class: 'mwb-mini-title', id: 'mwb-mini-title' }, 'Scratch paper'), miniStatus, miniDark, expandBtn, miniClose);
   const miniBody = h('div', { class: 'mwb-mini-body' });
   const mini = h('div', { class: 'mwb-mini', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'mwb-mini-title', hidden: true }, miniBar, miniBody, resizeBtn);
   root.append(layer, mini);
 
   // ------------------------------------------------------------ state
-  const store = await chooseStore({ labId, labTitle });
-  let { pages, recovered } = await store.load();
+  // If the account's board can't be loaded (offline, or the database isn't set up yet), the board
+  // still opens: it uses this browser instead and says so, rather than failing to open at all.
+  let store = await chooseStore({ labId, labTitle });
+  let loaded;
+  try { loaded = await store.load(); } catch (e) {
+    console.warn('Whiteboard: couldn’t load the board from the account; using this browser.', e);
+    store = localStore({ labId, reason: 'offline' });
+    loaded = await store.load();
+  }
+  let { pages, recovered } = loaded;
   let current = 0, shownId = null, api = null, mounted = null, mode = null, switching = false;
   let dirtyAt = 0, saveTimer = null, saving = null, lastVersion = -1, hlSaved = null;
   const views = new Map();               // page id -> { scrollX, scrollY, zoom } while this page is open
@@ -138,11 +149,26 @@ export async function createWorkspace({ root, openers = {} }) {
       : store.reason === 'offline' ? 'Saved in this browser only (couldn’t reach your account)'
         : 'Saved in this browser only. Sign in to keep your boards.';
 
+  // ------------------------------------------------------------ light or dark (remembered in this browser)
+  const THEME_KEY = 'mathlete.whiteboard.theme';
+  let theme = 'light';
+  try { if (localStorage.getItem(THEME_KEY) === 'dark') theme = 'dark'; } catch (e) { /* private mode */ }
+  function setTheme(t, { remember = false } = {}) {
+    theme = t === 'dark' ? 'dark' : 'light';
+    if (api && api.getAppState().theme !== theme) api.updateScene({ appState: { theme }, captureUpdate: X.CaptureUpdateAction.NEVER });
+    board.classList.toggle('is-dark', theme === 'dark');
+    for (const b of [darkBtn, miniDark]) { b.setAttribute('aria-pressed', String(theme === 'dark')); }
+    darkBtn.querySelector('.mwb-tool-text').textContent = theme === 'dark' ? 'Light' : 'Dark';
+    applyPaper();
+    if (remember) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ } }
+  }
+  for (const b of [darkBtn, miniDark]) b.addEventListener('click', () => setTheme(theme === 'dark' ? 'light' : 'dark', { remember: true }));
+
   // ------------------------------------------------------------ paper
   function applyPaper() {
     if (!api) return;
     const a = api.getAppState();
-    Object.assign(paper.style, paperCss(pages[current].background_type, a.scrollX, a.scrollY, a.zoom.value));
+    Object.assign(paper.style, paperCss(pages[current].background_type, a.scrollX, a.scrollY, a.zoom.value, theme));
     paper.dataset.paper = pages[current].background_type;
   }
 
@@ -346,7 +372,7 @@ export async function createWorkspace({ root, openers = {} }) {
     const pad = 32, scale = 2;
     const art = await X.exportToCanvas({
       elements: els, files: api.getFiles(), exportPadding: pad,
-      appState: { ...api.getAppState(), exportBackground: false, viewBackgroundColor: 'transparent' },
+      appState: { ...api.getAppState(), exportBackground: false, exportWithDarkMode: false, viewBackgroundColor: 'transparent' },   // downloads stay on light paper
       getDimensions: (w, hgt) => ({ width: w * scale, height: hgt * scale, scale })
     });
     const [minX, minY] = X.getCommonBounds(els);
@@ -368,16 +394,16 @@ export async function createWorkspace({ root, openers = {} }) {
     mounted = X.mountExcalidraw(host, {
       initialData: {
         elements: X.restoreElements(first.canvas_state.elements || [], null),
-        appState: { viewBackgroundColor: 'transparent', currentItemRoughness: 0, ...START_VIEW, zoom: { value: 1 } },
+        appState: { viewBackgroundColor: 'transparent', currentItemRoughness: 0, theme, ...START_VIEW, zoom: { value: 1 } },
         scrollToContent: (first.canvas_state.elements || []).length > 0     // a page drawn on a wider screen opens with its drawing in view
       },
-      langCode: 'en', theme: 'light', name: labTitle + ' whiteboard', autoFocus: true, aiEnabled: false,
+      langCode: 'en', name: labTitle + ' whiteboard', autoFocus: true, aiEnabled: false,
       validateEmbeddable: () => false,
       UIOptions: {
         canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, toggleTheme: null, changeViewBackgroundColor: false, clearCanvas: true },
         tools: { image: false }
       }
-    }, { menu: [] });
+    }, { menu: [{ label: 'Light / dark mode', onSelect: () => setTheme(theme === 'dark' ? 'light' : 'dark', { remember: true }) }] });
     api = await mounted.ready;
     shownId = first.id;
     lastVersion = X.getSceneVersion(api.getSceneElementsIncludingDeleted());
@@ -385,11 +411,12 @@ export async function createWorkspace({ root, openers = {} }) {
     api.onChange((elements, appState) => {
       if (switching) return;
       if (hlSaved && appState.activeTool.type !== 'freedraw') highlighter(false);
+      if (appState.theme !== theme) setTheme(appState.theme, { remember: true });   // the engine's own shortcut (Alt+Shift+D)
       const v = X.getSceneVersion(elements);
       if (v !== lastVersion) { lastVersion = v; changed(); }
     });
     paperSelect.value = first.background_type;
-    applyPaper();
+    setTheme(theme);
     renderPages();
   }
 
@@ -507,7 +534,11 @@ export async function createWorkspace({ root, openers = {} }) {
       if (to === 'full' && window.matchMedia('(min-width: 1100px)').matches) setPanel(true);
       say(recovered ? 'Brought back work that hadn’t been saved. Saving it now…' : savedText(), recovered ? 'warn' : 'ok');
       if (recovered) changed();
-    } else refreshSoon();
+    } else {
+      refreshSoon();
+      // moving between sizes: bring the drawing into view in the new size
+      if (from && api.getSceneElements().length) requestAnimationFrame(() => requestAnimationFrame(() => { api.scrollToContent(undefined, { fitToViewport: false, animate: false }); applyPaper(); }));
+    }
     applyPaper();
     focusBoard();
   }

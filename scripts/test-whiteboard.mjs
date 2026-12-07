@@ -27,6 +27,9 @@ c = paperCss('dot', 0, 0, 1);
 check('dot grid: 20 px spacing', c.backgroundSize === `${GRID}px ${GRID}px`, c);
 check('every paper sets the same five CSS properties (so switching never leaves one behind)',
   PAPERS.every(p => Object.keys(paperCss(p.id, 3, 4, 1.5)).sort().join() === 'backgroundColor,backgroundImage,backgroundPosition,backgroundRepeat,backgroundSize'));
+check('dark mode: dark paper with lighter lines, for every paper', PAPERS.every(p => paperCss(p.id, 0, 0, 1, 'dark').backgroundColor === '#121614') &&
+  /#3a4842/.test(paperCss('graph', 0, 0, 1, 'dark').backgroundImage) && paperCss('graph', 0, 0, 1).backgroundColor === '#ffffff');
+check('downloads stay on light paper whatever the mode', paperMarks('graph', 0, 0, 100, 100).lines.every(l => /^#(dbe4ee|b7c6d6)$/.test(l.color)));
 check('blank paper has no pattern', paperCss('blank').backgroundImage === 'none' && paperCss('nonsense').backgroundImage === 'none');
 let m = paperMarks('graph', -10, -10, 220, 120);
 const vx = m.lines.filter(l => l.x1 === l.x2).map(l => l.x1);
