@@ -64,6 +64,11 @@
 .lsn .ls-btn--primary:hover { background: var(--ice); border-color: var(--ice); color: var(--deep); }
 .lsn .ls-btn--quiet { border-color: var(--rule); }
 .lsn .ls-btn--ghost { min-height: 36px; padding: 6px 12px; font-size: 11.5px; border-color: var(--rule); color: var(--soft); }
+/* Fresh start (top bar): stands out from the quiet ghost buttons */
+.lsn .ls-fresh { min-height: 40px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; border-color: var(--ice); color: var(--ink); background: color-mix(in srgb, var(--ice) 16%, transparent); }
+.lsn .ls-fresh:hover, .lsn .ls-fresh:focus-visible { background: var(--ice); color: var(--deep); }
+.lsn .ls-fresh-ico { color: var(--ice); font-size: 16px; line-height: 1; }
+.lsn .ls-fresh:hover .ls-fresh-ico, .lsn .ls-fresh:focus-visible .ls-fresh-ico { color: inherit; }
 .lsn .ls-btn:disabled { opacity: 0.45; cursor: default; }
 .lsn .ls-input { min-height: 44px; padding: 8px 10px; border: 1px solid var(--rule); background: var(--deep); color: var(--ink); font: inherit; font-family: var(--f-mono); font-size: 15px; border-radius: 0; }
 .lsn .ls-input:focus { border-color: var(--ice); }

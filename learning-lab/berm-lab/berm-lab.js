@@ -18,7 +18,7 @@ import { helpContent } from './components/help.js';
 import { createProgress, SECTIONS } from './logic/progress.js';
 import { DEFAULTS, VARIABLES } from './logic/physics.js';
 import { CHALLENGES } from './logic/challenges.js';
-import { FRESH_START, confirmFreshStart } from '../lesson-kit/fresh-start.js';
+import { FRESH_START, FRESH_ICON, confirmFreshStart } from '../lesson-kit/fresh-start.js';
 
 export const VERSION = '1.0.0';
 const NAV = [['simulator', 'Simulator'], ['challenges', 'Challenge Arena'], ['model', 'The Model']];
@@ -36,7 +36,7 @@ export function mount(target, opts = {}) {
   const nav = el('nav', { class: 'bl-nav', 'aria-label': 'Berm Lab sections' });
   const main = el('main', { class: 'bl-main', tabindex: '-1', id: 'bl-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'bl-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button(FRESH_START, () => { if (confirmFreshStart({ name: 'Berm Lab', clears: 'your challenge answers, the hints you’ve seen, your saved experiments and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'bl-btn--ghost');
+  const restart = button([el('span', { class: 'bl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'Berm Lab', clears: 'your challenge answers, the hints you’ve seen, your saved experiments and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'bl-fresh');
   const root = el('div', { class: 'blab' },
     el('a', { class: 'bl-skip', href: '#bl-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lab'),
     el('header', { class: 'bl-top' }, el('div', { class: 'bl-wrap bl-top-row' },

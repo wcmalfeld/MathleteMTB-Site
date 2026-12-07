@@ -43,7 +43,7 @@
 import { el, clear, put, button } from './dom.js';
 import { ask } from './ask.js';
 import { createProgress } from './progress.js';
-import { FRESH_START, confirmFreshStart } from './fresh-start.js';
+import { FRESH_START, FRESH_ICON, confirmFreshStart } from './fresh-start.js';
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const word = n => WORDS[n] || String(n);
@@ -155,7 +155,7 @@ export function mountMissions(target, L, opts = {}) {
   const main = el('main', { class: 'ls-main ms-main', tabindex: '-1', id: 'ms-main' });
   // Fresh start: in the top bar on every page (and on the report).
   const freshStart = () => { if (!confirmFreshStart({ name: L.title, ask: opts.confirm })) return; P.reset(); fire('reset', null); call(opts.onReset); go('start'); };
-  const freshBtn = button(FRESH_START, freshStart, 'ls-btn--ghost ms-fresh', { title: 'Clear your answers, hints and saved work in this ' + NOUN + ' and start again' });
+  const freshBtn = button([el('span', { class: 'ls-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], freshStart, 'ls-fresh ms-fresh', { title: 'Clear your answers, hints and saved work in this ' + NOUN + ' and start again' });
   const link = (o, cls, arrow) => (o && o.href ? el('a', { class: cls, href: o.href }, arrow ? el('span', { 'aria-hidden': 'true' }, '← ') : null, o.label) : null);
   const root = el('div', { class: 'lsn ' + (L.rootClass || '') },
     el('a', { class: 'ls-skip', href: '#ms-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the ' + NOUN),
@@ -353,7 +353,7 @@ export function mountMissions(target, L, opts = {}) {
       s.misconceptions.length ? card('Patterns to watch', 'Mistakes that came up',
         el('ul', { class: 'ms-miscon' }, s.misconceptions.map(m => el('li', null, m.label, el('span', { class: 'ls-small' }, ` · ${m.count} question${m.count === 1 ? '' : 's'}`))))) : null,
       el('div', { class: 'ls-actions ms-report-actions' }, el('a', { class: 'ls-btn ls-btn--quiet', href: '#board' }, 'Mission board'),
-        button(FRESH_START, freshStart, 'ls-btn--ghost')));
+        button([el('span', { class: 'ls-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], freshStart, 'ls-fresh')));
   }
 
   function page(r) {

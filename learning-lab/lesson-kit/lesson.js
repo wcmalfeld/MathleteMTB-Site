@@ -31,7 +31,7 @@
 import { el, clear, button, put, id as uid } from './dom.js';
 import { ask } from './ask.js';
 import { createProgress } from './progress.js';
-import { FRESH_START, confirmFreshStart } from './fresh-start.js';
+import { FRESH_START, FRESH_ICON, confirmFreshStart } from './fresh-start.js';
 
 export const KIT_VERSION = '1.0.0';
 
@@ -52,7 +52,7 @@ export function mountLesson(target, L, opts = {}) {
   const nav = el('nav', { class: 'ls-nav', 'aria-label': 'Lesson sections' });
   const main = el('main', { class: 'ls-main', tabindex: '-1', id: 'ls-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'ls-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button(FRESH_START, () => { if (confirmFreshStart({ name: L.title, clears: 'your answers, the hints and solutions you’ve seen, your experiments and notes', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('start'); } }, 'ls-btn--ghost');
+  const restart = button([el('span', { class: 'ls-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: L.title, clears: 'your answers, the hints and solutions you’ve seen, your experiments and notes', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('start'); } }, 'ls-fresh');
   const root = el('div', { class: 'lsn lsn--' + L.id },
     el('a', { class: 'ls-skip', href: '#ls-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lesson'),
     el('header', { class: 'ls-top' }, el('div', { class: 'ls-wrap ls-top-row' },

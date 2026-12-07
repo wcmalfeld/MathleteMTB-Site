@@ -21,7 +21,7 @@ import { createProgress, SECTIONS, MODULES } from './logic/progress.js';
 import { MISCONCEPTIONS } from './logic/validate.js';
 import { HOOK } from './logic/problems.js';
 import { jumpModel, DEFAULT } from './logic/quadratic.js';
-import { FRESH_START, confirmFreshStart } from '../lesson-kit/fresh-start.js';
+import { FRESH_START, FRESH_ICON, confirmFreshStart } from '../lesson-kit/fresh-start.js';
 
 export const VERSION = '1.0.0';
 const NAV = [['overview', 'Overview'], ['explore', 'Explore'], ['learn', 'Learn'], ['decoder', 'Equation Decoder'], ['challenges', 'Challenges']];
@@ -39,7 +39,7 @@ export function mount(target, opts = {}) {
   const nav = el('nav', { class: 'jl-nav', 'aria-label': 'Lab sections' });
   const main = el('main', { class: 'jl-main', tabindex: '-1', id: 'jl-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'jl-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button(FRESH_START, () => { if (confirmFreshStart({ name: 'the Jump Trajectory Lab', clears: 'your answers, the hints and solutions you’ve seen, and your saved jumps and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('overview'); } }, 'jl-btn--ghost');
+  const restart = button([el('span', { class: 'jl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'the Jump Trajectory Lab', clears: 'your answers, the hints and solutions you’ve seen, and your saved jumps and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('overview'); } }, 'jl-fresh');
   const root = el('div', { class: 'jlab' },
     el('a', { class: 'jl-skip', href: '#jl-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lab'),
     el('header', { class: 'jl-top' }, el('div', { class: 'jl-wrap jl-top-row' },

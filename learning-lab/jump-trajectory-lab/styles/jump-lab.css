@@ -76,6 +76,11 @@
 .jlab .jl-btn--primary:hover { background: var(--blaze); border-color: var(--blaze); color: var(--deep); }
 .jlab .jl-btn--quiet { border-color: var(--rule); }
 .jlab .jl-btn--ghost { min-height: 34px; padding: 5px 12px; font-size: 11.5px; border-color: var(--rule); color: var(--soft); }
+/* Fresh start (top bar): stands out from the quiet ghost buttons */
+.jlab .jl-fresh { min-height: 40px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; border-color: var(--blaze); color: var(--ink); background: color-mix(in srgb, var(--blaze) 16%, transparent); }
+.jlab .jl-fresh:hover, .jlab .jl-fresh:focus-visible { background: var(--blaze); color: var(--deep); }
+.jlab .jl-fresh-ico { color: var(--blaze); font-size: 16px; line-height: 1; }
+.jlab .jl-fresh:hover .jl-fresh-ico, .jlab .jl-fresh:focus-visible .jl-fresh-ico { color: inherit; }
 .jlab .jl-btn--big { min-height: 54px; padding: 14px 26px; font-size: 14px; }
 .jlab .jl-btn:disabled { opacity: 0.45; cursor: default; }
 .jlab .jl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin: 12px 0; }

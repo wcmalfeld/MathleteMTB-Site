@@ -1028,14 +1028,17 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   const fsBad = labDirs.filter(d => {
     const html = read(`learning-lab/${d}/index.html`), js = labJs(d);
     const kit = /from '\.\.\/lesson-kit\/(missions|lesson|fresh-start)\.js'/.test(js) && (/mountMissions|mountLesson/.test(js) || /confirmFreshStart/.test(js));
-    const page = /<script src="\.\.\/\.\.\/js\/fresh-start\.js(\?v=\d+)?" defer><\/script>/.test(html) && /<button type="button"[^>]*data-fresh-start[^>]*data-name="[^"]+"[^>]*>Fresh start<\/button>/.test(html);
+    const page = /<script src="\.\.\/\.\.\/js\/fresh-start\.js(\?v=\d+)?" defer><\/script>/.test(html) && /<button type="button"[^>]*data-fresh-start[^>]*data-name="[^"]+"[^>]*><span aria-hidden="true">↺<\/span> Fresh start<\/button>/.test(html);
     return !(kit || page);
   });
   check(`Fresh start: all ${labDirs.length} lab pages offer it (the kit shells, or js/fresh-start.js with a named button)`, fsBad.length === 0, fsBad.join(', '));
   const fsShells = ['learning-lab/lesson-kit/missions.js', 'learning-lab/lesson-kit/lesson.js', 'learning-lab/berm-lab/berm-lab.js', 'learning-lab/carve-lab/carve-lab.js', 'learning-lab/jump-trajectory-lab/jump-lab.js'];
   check('Fresh start: every shell asks first (confirmFreshStart), clears the saved progress and tells the page (onReset); no old "Start over" wording',
-    fsShells.every(f => { const s = read(f); return /button\(FRESH_START,/.test(s) && /confirmFreshStart\(/.test(s) && /\.reset\(\)/.test(s) && /onReset/.test(s) && !/'Start over'|'Restart'|Start the \$\{NOUN\} over/.test(s); }),
-    fsShells.filter(f => !/button\(FRESH_START,/.test(read(f))).join(', '));
+    fsShells.every(f => { const s = read(f); return /button\(\[el\('span', \{ class: '[a-z]+-fresh-ico', 'aria-hidden': 'true' \}, FRESH_ICON\), FRESH_START\],/.test(s) && /'[a-z]+-fresh'\)/.test(s) && /confirmFreshStart\(/.test(s) && /\.reset\(\)/.test(s) && /onReset/.test(s) && !/'Start over'|'Restart'|Start the \$\{NOUN\} over/.test(s); }),
+    fsShells.filter(f => !/FRESH_ICON\), FRESH_START\]/.test(read(f))).join(', '));
+  check('Fresh start: it stands out (accent outline and tint, ↺ icon, 40px tall) in the kit and the three own-shell labs',
+    [['learning-lab/lesson-kit/lesson-kit.css', 'ls'], ['learning-lab/berm-lab/styles/berm-lab.css', 'bl'], ['learning-lab/carve-lab/styles/carve-lab.css', 'cl'], ['learning-lab/jump-trajectory-lab/styles/jump-lab.css', 'jl']]
+      .every(([c, p]) => new RegExp('\\.' + p + '-fresh \\{ min-height: 40px;[^}]*border-color: var\\(--[a-z]+\\);[^}]*background: color-mix').test(read(c)) && read(c).includes('.' + p + '-fresh-ico {')));
   check('Fresh start: the mission shell shows it in the top bar on every page, beside the progress meter',
     /el\('div', \{ class: 'ls-top-right' \}, meter, freshBtn,/.test(read('learning-lab/lesson-kit/missions.js')));
   const mainNoReset = labDirs.filter(d => existsSync(`${root}learning-lab/${d}/main.js`)).filter(d => { const s = read(`learning-lab/${d}/main.js`); return !/const onReset = \(\) => \{ if \(MP && sessionId\) MP\.endSession\(sessionId, \{ completed: false \}\); sessionId = null; \};/.test(s) || !/onAttempt, onComplete, onReset,/.test(s); });

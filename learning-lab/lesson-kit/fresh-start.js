@@ -6,12 +6,13 @@
 // history: the host page's onReset ends that session so the next answers
 // start a new one.
 //
-// FRESH_START                       the button's label
+// FRESH_START, FRESH_ICON           the button's label and its icon (↺)
 // freshStartQuestion(name, clears)  the question the student is asked
 // confirmFreshStart({ name, clears, ask })  -> true when the student agrees
 //   ask defaults to window.confirm; tests pass their own.
 
 export const FRESH_START = 'Fresh start';
+export const FRESH_ICON = '↺';   // shown before the label, hidden from screen readers
 export const CLEARS = 'every answer, hint and solution you’ve seen, your saved work and the final challenge';
 
 export function freshStartQuestion(name, clears) {

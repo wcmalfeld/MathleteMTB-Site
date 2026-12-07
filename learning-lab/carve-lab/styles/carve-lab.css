@@ -75,6 +75,11 @@
 .clab .cl-btn--primary:hover { background: var(--ice); border-color: var(--ice); color: var(--deep); }
 .clab .cl-btn--quiet { border-color: var(--rule); }
 .clab .cl-btn--ghost { min-height: 36px; padding: 6px 12px; font-size: 11.5px; border-color: var(--rule); color: var(--soft); }
+/* Fresh start (top bar): stands out from the quiet ghost buttons */
+.clab .cl-fresh { min-height: 40px; padding: 7px 14px; font-size: 12.5px; font-weight: 700; border-color: var(--ice); color: var(--ink); background: color-mix(in srgb, var(--ice) 16%, transparent); }
+.clab .cl-fresh:hover, .clab .cl-fresh:focus-visible { background: var(--ice); color: var(--deep); }
+.clab .cl-fresh-ico { color: var(--ice); font-size: 16px; line-height: 1; }
+.clab .cl-fresh:hover .cl-fresh-ico, .clab .cl-fresh:focus-visible .cl-fresh-ico { color: inherit; }
 .clab .cl-btn--a { border-color: var(--a-col); }
 .clab .cl-btn--b { border-color: var(--b-col); }
 .clab .cl-btn:disabled { opacity: 0.45; cursor: default; }

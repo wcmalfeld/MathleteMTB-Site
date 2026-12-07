@@ -11,6 +11,8 @@ Every lab has a **Fresh start** button. It asks first. If the student agrees, it
 | Berm Lab, Carve Lab, Jump Trajectory Lab | Top bar, where "Start over" or "Restart" was | each lab's own shell |
 | Jump Lab, Gear Ratio Lab, Strava Showdown, Trail Builder (older single-page labs) | Header | `js/fresh-start.js`, using a `data-fresh-start` button that names its saved keys |
 
+**Look:** the button is meant to stand out. The first quiet grey version was hard to find, so it now has a ↺ icon, a 40px height, an outline in the lab's accent colour (orange for MTB, ice blue for Ski) and a light tint of that colour. It fills with the accent colour on hover or keyboard focus. The CSS cache versions were bumped (lesson-kit.css v3, missions.css v7, and Berm, Carve and Jump Trajectory's own stylesheets) so browsers pick up the new look.
+
 All of them ask the same question, built by `lesson-kit/fresh-start.js` (`confirmFreshStart`). The older pages use the same wording through `js/fresh-start.js`.
 
 ## What it does and doesn't clear
