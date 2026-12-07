@@ -7,7 +7,7 @@
 // plotter, with both lines drawn) and 'lineplot' (place two points on a line;
 // Frame the Line's). fig: a figure under the prompt ('system' grid, or a table).
 
-import { E, solve, check, eqText, eqAscii, S, F, KIND_TEXT, mixture, rateMeet, breakEven, cost, multipliersFor, scale, satisfies, pointText } from './systems.js';
+import { E, solve, check, eqText, eqAscii, S, F, KIND_TEXT, mixture, rateMeet, breakEven, cost, multipliersFor, scale, satisfies, pointText, addEq, subEq, isolatedText, lhsText } from './systems.js';
 import { PLANS, FLEET, FLEET_2, INVOICES, ORDERS, MIX, CREWS } from './park.js';
 
 const opt = (id, t, correct, code, feedback) => ({ id, text: t, correct: !!correct, code: correct ? 'correct' : code || 'wrong', feedback: feedback || null });
@@ -26,10 +26,10 @@ function tidy(qs) {
   }
   return qs;
 }
-function arrange(qs) {
+function arrange(qs, round = 0) {   // round: certification rounds move the right option, so it isn't in the same place every round (review F8)
   for (const [id, q] of Object.entries(qs)) {
     if (!q || q.type !== 'choice' || q.keepOrder) continue;
-    const k = [...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % q.options.length;
+    const k = ([...id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) + round) % q.options.length;
     q.options = q.options.slice(k).concat(q.options.slice(0, k));
   }
   return qs;
@@ -300,14 +300,145 @@ export function mountainPractice(n) {
       hints: H(`${h} + ${ra}t = ${rb}t.`, `${h} = ${rb - ra}t.`, 'Divide.'), solution: `t = ${S(R.t)} days (both at ${S(R.D)} ft).` }) });
 }
 
+// ================================================================ spec addendum 1 (2026-12-06): objectives, worked examples, knowledge checks
+// Approved 2026-12-06 (lesson-specifications/approved/algebra-1/uplift-addendum-1.md). New numbers only:
+// no system, plan or crew here is used anywhere else in the lab (scripts/test-uplift.mjs checks it).
+export const STAGE_OBJECTIVES = {
+  shuttle: ['Solve a system of two equations by graphing them and finding where they cross', 'Tell whether a system has one solution, no solution or infinitely many', 'Explain what the point where two lines cross means in the situation'],
+  fleet: ['Solve a system by substitution, using parentheses when you substitute an expression', 'Choose the variable that is quickest to isolate', 'Check a solution in both equations'],
+  workshop: ['Solve a system by adding or subtracting the equations to eliminate a variable', 'Multiply every term of an equation to line up the coefficients', 'Choose between graphing, substitution and elimination'],
+  mountain: ['Write a system of equations from a situation', 'Solve break-even and comparison problems', 'Solve mixture and rate problems']
+};
+
+// Worked examples: every value below comes from the engine.
+const WE1 = { p: { fee: 20, rate: 5 }, q: { fee: 8, rate: 8 } }, WE1_BE = breakEven(WE1.p, WE1.q);
+const WE2 = { n: 14, a: 25, b: 15, total: 290 }, WE2_E1 = E(1, 1, WE2.n), WE2_E2 = E(WE2.a, WE2.b, WE2.total), WE2_S = solve(WE2_E1, WE2_E2);
+const WE3_E1 = E(3, 4, 47), WE3_E2 = E(5, 2, 41), WE3_K = 2, WE3_SC = scale(WE3_E2, WE3_K), WE3_D = subEq(WE3_SC, WE3_E1), WE3_S = solve(WE3_E1, WE3_E2);
+const WE4 = { total: 12, target: 65, pa: 80, pb: 60 }, WE4_M = mixture(WE4);
+const pct = p => (p / 100).toFixed(2);
+export const WORKED = {
+  shuttle: { title: 'Worked example: graphing two shuttle passes',
+    intro: `Fictional Pass P costs $${WE1.p.fee} plus $${WE1.p.rate} a ride. Pass Q costs $${WE1.q.fee} plus $${WE1.q.rate} a ride.`,
+    steps: [`Write each plan as an equation: P: C = ${WE1.p.fee} + ${WE1.p.rate}r. Q: C = ${WE1.q.fee} + ${WE1.q.rate}r.`,
+      'Make a table: ' + [0, 2, 4, 6].map((r, i) => `${i ? 'At' : 'at'} ${r} rides, $${N(cost(WE1.p, r))} and $${N(cost(WE1.q, r))}`).join('. ') + '.',
+      `Graph both lines. They cross at ${pointText(WE1_BE.r, WE1_BE.C)}.`,
+      `Check in both equations: ${WE1.p.fee} + ${WE1.p.rate}(${S(WE1_BE.r)}) = ${S(WE1_BE.C)} ✓ and ${WE1.q.fee} + ${WE1.q.rate}(${S(WE1_BE.r)}) = ${S(WE1_BE.C)} ✓.`,
+      `Interpret: at ${S(WE1_BE.r)} rides both passes cost $${S(WE1_BE.C)}. Below ${S(WE1_BE.r)} rides Q is cheaper; above ${S(WE1_BE.r)}, P is cheaper.`],
+    meaning: 'The crossing point is the break-even: the ride count where the two plans cost the same.',
+    data: { r: N(WE1_BE.r), C: N(WE1_BE.C) } },
+  fleet: { title: 'Worked example: the kids’ bike corner',
+    intro: `A fictional corner of the shop rents ${WE2.n} kids’ bikes: x at $${WE2.a} a day and y at $${WE2.b} a day, for $${WE2.total} a day when all are out.`,
+    steps: [`The system: x + y = ${WE2.n} and ${WE2.a}x + ${WE2.b}y = ${WE2.total}.`,
+      `Isolate the easier variable. y has a coefficient of 1 in the first equation: ${isolatedText(WE2_E1, 'y')}.`,
+      `Substitute, with parentheses: ${WE2.a}x + ${WE2.b}(${WE2.n} − x) = ${WE2.total}.`,
+      `Distribute and solve: ${WE2.a}x + ${WE2.b * WE2.n} − ${WE2.b}x = ${WE2.total}, so ${WE2.a - WE2.b}x + ${WE2.b * WE2.n} = ${WE2.total}, ${WE2.a - WE2.b}x = ${WE2.total - WE2.b * WE2.n} and x = ${S(WE2_S.x)}.`,
+      `Back-substitute: y = ${WE2.n} − ${S(WE2_S.x)} = ${S(WE2_S.y)}.`,
+      `Check both conditions: ${S(WE2_S.x)} + ${S(WE2_S.y)} = ${WE2.n} ✓, and ${WE2.a}(${S(WE2_S.x)}) + ${WE2.b}(${S(WE2_S.y)}) = ${WE2.a * N(WE2_S.x)} + ${WE2.b * N(WE2_S.y)} = ${WE2.total} ✓.`],
+    meaning: `${S(WE2_S.x)} bikes at $${WE2.a} and ${S(WE2_S.y)} at $${WE2.b}. Without the parentheses, ${WE2.b} × ${WE2.n} − x would give ${WE2.a - 1}x = ${WE2.total - WE2.b * WE2.n}: not a whole number of bikes.`,
+    data: { x: N(WE2_S.x), y: N(WE2_S.y) } },
+  workshop: { title: 'Worked example: scaling to eliminate',
+    intro: 'Your invoices already line up. Here’s what to do when they don’t. Two fictional parts invoices: 3 tool kits and 4 cable sets cost $47; 5 tool kits and 2 cable sets cost $41.',
+    steps: [`The system: ${eqText(WE3_E1)} and ${eqText(WE3_E2)}.`,
+      `Neither variable lines up yet. Multiply every term of the second equation by ${WE3_K}: ${eqText(WE3_SC)}.`,
+      `Now the y terms match. Subtract the first equation: (${lhsText(WE3_SC)}) − (${lhsText(WE3_E1)}) = ${S(WE3_SC.c)} − ${S(WE3_E1.c)}, so ${eqText(WE3_D).replace(/ \+ 0y| − 0y/, '')} and x = ${S(WE3_S.x)}.`,
+      `Back-substitute: 3(${S(WE3_S.x)}) + 4y = 47, so 4y = ${47 - 3 * N(WE3_S.x)} and y = ${S(WE3_S.y)}.`,
+      `Check the other invoice: 5(${S(WE3_S.x)}) + 2(${S(WE3_S.y)}) = ${5 * N(WE3_S.x)} + ${2 * N(WE3_S.y)} = 41 ✓.`],
+    meaning: `A tool kit is $${S(WE3_S.x)} and a cable set is $${S(WE3_S.y)}. Scaling only the left side (${lhsText(WE3_SC)} = 41) would break the equation.`,
+    data: { x: N(WE3_S.x), y: N(WE3_S.y), scaled: [N(WE3_SC.a), N(WE3_SC.b), N(WE3_SC.c)], diff: [N(WE3_D.a), N(WE3_D.b), N(WE3_D.c)] } },
+  mountain: { title: 'Worked example: a smaller soil order',
+    intro: `The crew needs ${WE4.total} yd³ at ${WE4.target}% clay, from a fictional Stockpile A at ${WE4.pa}% clay and Stockpile B at ${WE4.pb}% clay.`,
+    steps: ['Let x = yd³ from A and y = yd³ from B.', `Volume: x + y = ${WE4.total}.`,
+      `Clay: ${pct(WE4.pa)}x + ${pct(WE4.pb)}y = ${pct(WE4.target)} × ${WE4.total} = ${N(F(WE4.total).mul(WE4.target).div(100))}.`,
+      `Substitute y = ${WE4.total} − x: ${pct(WE4.pa)}x + ${pct(WE4.pb)}(${WE4.total} − x) = ${N(F(WE4.total).mul(WE4.target).div(100))}, so ${pct(WE4.pa - WE4.pb)}x + ${N(F(WE4.total).mul(WE4.pb).div(100))} = ${N(F(WE4.total).mul(WE4.target).div(100))}, ${pct(WE4.pa - WE4.pb)}x = ${N(F(WE4.total).mul(WE4.target - WE4.pb).div(100))} and x = ${S(WE4_M.x)}.`,
+      `Back-substitute: y = ${WE4.total} − ${S(WE4_M.x)} = ${S(WE4_M.y)}.`,
+      `Check the clay: ${pct(WE4.pa)}(${S(WE4_M.x)}) + ${pct(WE4.pb)}(${S(WE4_M.y)}) = ${N(F(WE4_M.x).mul(WE4.pa).div(100))} + ${N(F(WE4_M.y).mul(WE4.pb).div(100))} = ${N(F(WE4.total).mul(WE4.target).div(100))} ✓.`],
+    meaning: `${S(WE4_M.x)} yd³ from A and ${S(WE4_M.y)} yd³ from B. The target, ${WE4.target}%, is closer to B’s ${WE4.pb}%, so most of the mix comes from B.`,
+    data: { x: N(WE4_M.x), y: N(WE4_M.y) } }
+};
+
+// Knowledge checks: one question per objective, in the order of STAGE_OBJECTIVES.
+const KC_G = { x: [0, 8], y: [0, 16], sx: 1, sy: 2, profile: true, xLabel: 'x', yLabel: 'y', map: false };
+const KC_SH1 = [E(-1, 1, 5), E(2, 1, 14)], KC_SH1_S = solve(...KC_SH1);   // y = x + 5, y = −2x + 14
+const KC_SH2 = [E(3, 1, 5), E(6, 2, 10)], KC_SH2_K = solve(...KC_SH2).kind;   // y = −3x + 5, 6x + 2y = 10
+const KC_SH3 = { a: { fee: 27, rate: 5 }, b: { fee: 0, rate: 8 } }, KC_SH3_BE = breakEven(KC_SH3.a, KC_SH3.b);
+const KC_FL1 = [E(-2, 1, -1), E(3, 2, 33)], KC_FL1_S = solve(...KC_FL1);   // y = 2x − 1
+const KC_FL2 = [E(4, 3, 22), E(1, -2, -11)], KC_FL2_S = solve(...KC_FL2);
+const KC_FL3 = [E(2, 1, 11), E(1, -1, 2)], KC_FL3_P = [4, 3], KC_FL3_C = check(...KC_FL3, ...KC_FL3_P);
+const KC_WS1 = [E(5, 2, 31), E(3, -2, 9)], KC_WS1_S = solve(...KC_WS1), KC_WS1_SUM = addEq(...KC_WS1);
+const KC_WS2 = [E(2, 3, 19), E(5, -1, 5)], KC_WS2_K = 3, KC_WS2_SUM = addEq(KC_WS2[0], scale(KC_WS2[1], KC_WS2_K)), KC_WS2_S = solve(...KC_WS2);
+const KC_WS3 = [E(-4, 1, -3), E(2, 5, 73)], KC_WS3_S = solve(...KC_WS3);   // y = 4x − 3
+const KC_MT1 = { n: 40, a: 18, b: 12, total: 624 }, KC_MT1_S = solve(E(1, 1, KC_MT1.n), E(KC_MT1.a, KC_MT1.b, KC_MT1.total));
+const KC_MT2 = { a: { fee: 30, rate: 4 }, b: { fee: 6, rate: 7 } }, KC_MT2_BE = breakEven(KC_MT2.a, KC_MT2.b);
+const KC_MT3 = { start: 280, ra: 60, rb: 100 }, KC_MT3_R = rateMeet({ start: KC_MT3.start, rate: KC_MT3.ra }, { start: 0, rate: KC_MT3.rb });
+export const KC_DATA = { KC_SH1, KC_SH1_S, KC_SH2, KC_SH2_K, KC_SH3, KC_SH3_BE, KC_FL1, KC_FL1_S, KC_FL2, KC_FL2_S, KC_FL3, KC_FL3_P, KC_FL3_C, KC_WS1, KC_WS1_S, KC_WS2, KC_WS2_S, KC_WS2_SUM, KC_WS3, KC_WS3_S, KC_MT1, KC_MT1_S, KC_MT2, KC_MT2_BE, KC_MT3, KC_MT3_R };
+const SWAP = 'Those are the right numbers in the wrong places: x first, then y.';
+const KC1 = {
+  'kc-sh-1': pair(KC_SH1_S.x, KC_SH1_S.y, { ideas: ['graph-solve'], level: 'beginner', swapMsg: SWAP, prompt: 'The graph shows y = x + 5 and y = −2x + 14. Where do they cross?',
+    fig: { kind: 'system', grid: KC_G, label: 'The lines y = x + 5 and y = −2x + 14 on a grid', lines: [slopeLine(1, 5, KC_G, 'is-a', 'y = x + 5'), slopeLine(-2, 14, KC_G, 'is-b', 'y = −2x + 14')] },
+    hints: H('Find the point on both lines.', 'Try x = 3 in each.', '3 + 5 and −6 + 14.'), solution: `They cross at ${pointText(KC_SH1_S.x, KC_SH1_S.y)}: 3 + 5 = 8 ✓ and −2(3) + 14 = 8 ✓.` }),
+  'kc-sh-2': choice('y = −3x + 5 and 6x + 2y = 10. How many solutions?', `${KC_SH2_K === 'infinite' ? 'Infinitely many' : KIND_TEXT[KC_SH2_K]}: they’re the same line`,
+    [['None: they’re parallel', 'none-vs-infinite', 'Same slope and the same intercept: the same line, not parallel ones.'], ['Exactly one', 'always-solution', 'Equivalent equations share every point.']],
+    { ideas: ['num-solutions'], hints: H('Rewrite the second in y = form.', '2y = −6x + 10.', 'y = −3x + 5.'), solution: 'Dividing 6x + 2y = 10 by 2 and rearranging gives y = −3x + 5: the same line, so every point on it is a solution.' }),
+  'kc-sh-3': choice(`Two fictional pump-track session passes are graphed with sessions (x) across and total cost in dollars (y) up. The lines cross at ${pointText(KC_SH3_BE.r, KC_SH3_BE.C)}. What does that point mean?`,
+    `After ${S(KC_SH3_BE.r)} sessions, both passes cost $${S(KC_SH3_BE.C)}`,
+    [[`After ${S(KC_SH3_BE.C)} sessions, both cost $${S(KC_SH3_BE.r)}`, 'swap-xy', `x is the sessions: ${S(KC_SH3_BE.r)} sessions, $${S(KC_SH3_BE.C)}.`],
+      [`Each session costs $${S(KC_SH3_BE.r)} on both passes`, 'no-interpret', 'The point is a total cost at one session count, not a price per session.'],
+      [`The passes cost $${S(KC_SH3_BE.C)} for any number of sessions`, 'no-interpret', `They’re equal only at ${S(KC_SH3_BE.r)} sessions.`]],
+    { ideas: ['interpret'], hints: H('Which axis is sessions?', `x = ${S(KC_SH3_BE.r)}, y = ${S(KC_SH3_BE.C)}.`, 'Read it as a sentence.'),
+      solution: `x is sessions and y is cost: at ${S(KC_SH3_BE.r)} sessions, both passes cost $${S(KC_SH3_BE.C)}. (Pass A: $${KC_SH3.a.fee} + $${KC_SH3.a.rate} a session; Pass B: $${KC_SH3.b.rate} a session; ${KC_SH3.a.fee} + ${KC_SH3.a.rate * N(KC_SH3_BE.r)} = ${S(KC_SH3_BE.C)} = ${KC_SH3.b.rate} × ${S(KC_SH3_BE.r)}.)` })
+};
+const KC2 = {
+  'kc-fl-1': pair(KC_FL1_S.x, KC_FL1_S.y, { ideas: ['substitute'], swapMsg: SWAP, prompt: 'Solve by substitution: y = 2x − 1 and 3x + 2y = 33.',
+    hints: H('y is already isolated.', '3x + 2(2x − 1) = 33.', '7x − 2 = 33.'), solution: `3x + 2(2x − 1) = 33 → 7x − 2 = 33 → 7x = 35 → x = ${S(KC_FL1_S.x)}; y = 2(${S(KC_FL1_S.x)}) − 1 = ${S(KC_FL1_S.y)}. Check: ${3 * N(KC_FL1_S.x)} + ${2 * N(KC_FL1_S.y)} = 33 ✓.` }),
+  'kc-fl-2': choice('4x + 3y = 22 and x − 2y = −11. Which variable is quickest to isolate?', 'x in the second equation',
+    [['y in the first equation', 'inefficient-choice', 'y = (22 − 4x)/3 brings in fractions.'], ['x in the first equation', 'inefficient-choice', 'x = (22 − 3y)/4 brings in fractions; the second equation has x on its own.']],
+    { ideas: ['choose-var'], hints: H('Look for a coefficient of 1.', 'In x − 2y = −11, x has coefficient 1.', isolatedText(KC_FL2[1], 'x') + '.'),
+      solution: `${isolatedText(KC_FL2[1], 'x')}, so 4(2y − 11) + 3y = 22 → 11y = 66 → y = ${S(KC_FL2_S.y)} and x = ${S(KC_FL2_S.x)}. Isolating x avoids fractions.` }),
+  'kc-fl-3': choice(`Is (${KC_FL3_P.join(', ')}) a solution of 2x + y = 11 and x − y = 2?`, 'No: it fits the first equation but not the second',
+    [[`Yes: 2(4) + 3 = 11`, 'one-equation', 'That’s only the first equation: check the second too.'], ['No: it fits neither equation', 'no-verify', 'Check the first again: 8 + 3 = 11 ✓.']],
+    { ideas: ['verify'], level: 'advanced', hints: H('Test the first equation.', '2(4) + 3 = 11 ✓.', 'Now test the second: 4 − 3.'), solution: '2(4) + 3 = 11 ✓, but 4 − 3 = 1, not 2. A solution must make both true, so (4, 3) isn’t one.' })
+};
+const KC3 = {
+  'kc-ws-1': pair(KC_WS1_S.x, KC_WS1_S.y, { ideas: ['eliminate'], level: 'beginner', swapMsg: SWAP, prompt: 'Solve by elimination: 5x + 2y = 31 and 3x − 2y = 9.',
+    hints: H('The y terms are +2y and −2y.', 'Add the equations.', `${eqText(KC_WS1_SUM).replace(/ \+ 0y| − 0y/, '')}.`), solution: `Add: ${eqText(KC_WS1_SUM).replace(/ \+ 0y| − 0y/, '')}, x = ${S(KC_WS1_S.x)}. Then 5(${S(KC_WS1_S.x)}) + 2y = 31, 2y = 6, y = ${S(KC_WS1_S.y)}. Check: 15 − 6 = 9 ✓.` }),
+  'kc-ws-2': choice('To eliminate y from 2x + 3y = 19 and 5x − y = 5, what should you do first?', `Multiply every term of the second equation by ${KC_WS2_K}, then add`,
+    [[`Multiply only the left side of the second by ${KC_WS2_K}`, 'one-side-scale', 'Multiply every term, including the 5.'], ['Add the equations as they are', 'unaligned-add', '3y + (−y) = 2y: y isn’t eliminated yet.'],
+      [`Multiply the second by ${KC_WS2_K}, then subtract`, 'sign-subtract', '3y − (−3y) = 6y: subtracting doubles y. Add instead.']],
+    { ideas: ['scale'], hints: H('Compare 3y and −y.', '−y × 3 = −3y.', '+3y and −3y cancel when you add.'),
+      solution: `${eqText(scale(KC_WS2[1], KC_WS2_K))}; adding gives ${eqText(KC_WS2_SUM).replace(/ \+ 0y| − 0y/, '')}, so x = ${S(KC_WS2_S.x)} and y = ${S(KC_WS2_S.y)}.` }),
+  'kc-ws-3': choice('y = 4x − 3 and 2x + 5y = 73. Which method is most efficient?', 'Substitution: y is already isolated',
+    [['Elimination: the coefficients already match', 'unaligned-add', 'The y coefficients are 1 and 5: they don’t match.'], ['Graphing: read it off the graph', 'inefficient-choice', `${pointText(KC_WS3_S.x, KC_WS3_S.y)} is hard to read exactly, and y is already isolated.`]],
+    { ideas: ['method'], hints: H('Is a variable already on its own?', 'y = 4x − 3.', 'Substitute it straight in.'), solution: `2x + 5(4x − 3) = 73 → 22x = 88 → x = ${S(KC_WS3_S.x)}, y = ${S(KC_WS3_S.y)}.` })
+};
+const KC4 = {
+  'kc-mt-1': choice(`A fictional shuttle carries ${KC_MT1.n} riders one day: x on day tickets at $${KC_MT1.a} and y on youth tickets at $${KC_MT1.b}, for $${KC_MT1.total} in all. Which system?`,
+    `x + y = ${KC_MT1.n} and ${KC_MT1.a}x + ${KC_MT1.b}y = ${KC_MT1.total}`,
+    [[`x + y = ${KC_MT1.total} and ${KC_MT1.a}x + ${KC_MT1.b}y = ${KC_MT1.n}`, 'var-mixup', 'The count equation totals riders; the money equation totals dollars.'], [`${KC_MT1.a}x + ${KC_MT1.b}y = ${KC_MT1.total}`, 'one-equation', 'Two unknowns need two equations.'],
+      [`x + y = ${KC_MT1.n} and ${KC_MT1.b}x + ${KC_MT1.a}y = ${KC_MT1.total}`, 'var-mixup', `x is the day tickets, at $${KC_MT1.a}.`]],
+    { ideas: ['model'], hints: H('One equation counts riders.', 'One counts dollars.', 'Match each price to its ticket.'),
+      solution: `Riders: x + y = ${KC_MT1.n}. Dollars: ${KC_MT1.a}x + ${KC_MT1.b}y = ${KC_MT1.total}. (${S(KC_MT1_S.x)} day and ${S(KC_MT1_S.y)} youth tickets: ${KC_MT1.a * N(KC_MT1_S.x)} + ${KC_MT1.b * N(KC_MT1_S.y)} = ${KC_MT1.total}.)` }),
+  'kc-mt-2': pair(KC_MT2_BE.r, KC_MT2_BE.C, { ideas: ['break-even'], labels: ['Washes r', 'Cost C'], units: ['washes', '$'], swapMsg: 'Those are the right numbers in the wrong places: washes first, then the cost.',
+    prompt: `Fictional bike-wash plans: Plan A costs $${KC_MT2.a.fee} + $${KC_MT2.a.rate} a wash; Plan B costs $${KC_MT2.b.fee} + $${KC_MT2.b.rate} a wash. When do they cost the same, and how much?`,
+    trapsX: [{ value: KC_MT2.a.fee - KC_MT2.b.fee, code: 'rate-time', message: `${KC_MT2.a.fee - KC_MT2.b.fee} is the difference in fees: divide by the difference in rates.` }, { value: KC_MT2.b.rate - KC_MT2.a.rate, code: 'rate-time', message: `${KC_MT2.b.rate - KC_MT2.a.rate} is the difference in rates: divide ${KC_MT2.a.fee - KC_MT2.b.fee} by it.` }],
+    hints: H('Set the costs equal.', `${KC_MT2.a.fee} + ${KC_MT2.a.rate}r = ${KC_MT2.b.fee} + ${KC_MT2.b.rate}r.`, `${KC_MT2.a.fee - KC_MT2.b.fee} = ${KC_MT2.b.rate - KC_MT2.a.rate}r.`),
+    solution: `${KC_MT2.a.fee} + ${KC_MT2.a.rate}r = ${KC_MT2.b.fee} + ${KC_MT2.b.rate}r → ${KC_MT2.a.fee - KC_MT2.b.fee} = ${KC_MT2.b.rate - KC_MT2.a.rate}r → r = ${S(KC_MT2_BE.r)}; C = ${KC_MT2.a.fee} + ${KC_MT2.a.rate * N(KC_MT2_BE.r)} = $${S(KC_MT2_BE.C)}.` }),
+  'kc-mt-3': num(KC_MT3_R.t, { ideas: ['rate'], level: 'advanced', label: 't', unit: 'days', prompt: `Fictional Crew A has ${KC_MT3.start} ft of trail built and adds ${KC_MT3.ra} ft a day. Crew B starts at 0 and builds ${KC_MT3.rb} ft a day. After how many days does Crew B catch up?`,
+    traps: [{ value: N(KC_MT3_R.D), code: 'rate-time', message: 'That’s the distance; the question asks for days.' }, { value: KC_MT3.rb - KC_MT3.ra, code: 'rate-time', message: 'That’s how fast B gains. Divide the head start by it.' },
+      { value: KC_MT3.start / KC_MT3.rb, code: 'rate-time', message: `Divide ${KC_MT3.start} by the gain per day, ${KC_MT3.rb - KC_MT3.ra}, not by ${KC_MT3.rb}.` }],
+    hints: H(`${KC_MT3.start} + ${KC_MT3.ra}t = ${KC_MT3.rb}t.`, `${KC_MT3.start} = ${KC_MT3.rb - KC_MT3.ra}t.`, 'Divide.'), solution: `${KC_MT3.start} = ${KC_MT3.rb - KC_MT3.ra}t, so t = ${S(KC_MT3_R.t)} days. Both are at ${S(KC_MT3_R.D)} ft.` })
+};
+export const KNOWLEDGE_CHECKS = { shuttle: Object.keys(KC1), fleet: Object.keys(KC2), workshop: Object.keys(KC3), mountain: Object.keys(KC4) };
+// The stages' question lists before addendum 1: stages already complete under them keep their badges (owner option a).
+export const LEGACY_STAGES = { shuttle: { graded: Object.keys(M1) }, fleet: { graded: Object.keys(M2) }, workshop: { graded: Object.keys(M3) }, mountain: { graded: Object.keys(M4) } };
+
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'shuttle', n: 1, title: 'The Uplift Showdown', short: 'Uplift Showdown', minutes: '10–13', focus: 'Graphing Systems', badge: 'Uplift Strategist', blurb: 'Compare two shuttle plans on a live pricing graph, find the break-even point, and meet systems with one, no or infinitely many solutions.', graded: Object.keys(M1) },
-  { id: 'fleet', n: 2, title: 'Build the Rental Fleet', short: 'Rental Fleet', minutes: '9–12', focus: 'Substitution', badge: 'Fleet Manager', blurb: 'Stock the right mix of trail and downhill bikes by substitution, choose what to isolate, and check both conditions.', graded: Object.keys(M2) },
-  { id: 'workshop', n: 3, title: 'Stock the Workshop', short: 'Stock the Workshop', minutes: '9–12', focus: 'Elimination', badge: 'Workshop Commander', blurb: 'Price parts from two invoices by elimination, scale equations to line up coefficients, and pick the best method.', graded: Object.keys(M3) },
-  { id: 'mountain', n: 4, title: 'Run the Mountain', short: 'Run the Mountain', minutes: '11–14', focus: 'Applications of Systems', badge: 'Mountain Operations Director', blurb: 'Mix the trail surface, race two trail crews, and solve break-even and operations problems with any method.', graded: Object.keys(M4) }
+  { id: 'shuttle', n: 1, title: 'The Uplift Showdown', short: 'Uplift Showdown', minutes: '50–55', focus: 'Graphing Systems', badge: 'Uplift Strategist', blurb: 'Compare two shuttle plans on a live pricing graph, find the break-even point, and meet systems with one, no or infinitely many solutions.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
+  { id: 'fleet', n: 2, title: 'Build the Rental Fleet', short: 'Rental Fleet', minutes: '45–50', focus: 'Substitution', badge: 'Fleet Manager', blurb: 'Stock the right mix of trail and downhill bikes by substitution, choose what to isolate, and check both conditions.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
+  { id: 'workshop', n: 3, title: 'Stock the Workshop', short: 'Stock the Workshop', minutes: '50–55', focus: 'Elimination', badge: 'Workshop Commander', blurb: 'Price parts from two invoices by elimination, scale equations to line up coefficients, and pick the best method.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
+  { id: 'mountain', n: 4, title: 'Run the Mountain', short: 'Run the Mountain', minutes: '55–60', focus: 'Applications of Systems', badge: 'Mountain Operations Director', blurb: 'Mix the trail surface, race two trail crews, and solve break-even and operations problems with any method.', graded: [...Object.keys(M4), ...Object.keys(KC4)] }
 ];
-export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)) };
+export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)), ...arrange(tidy(KC1)), ...arrange(tidy(KC2)), ...arrange(tidy(KC3)), ...arrange(tidy(KC4)) };
 
 // ================================================================ Mountain Operations Certification
 // Each round: two pricing plans (graphing), a solution-type pair, a substitution system with one
@@ -319,7 +450,7 @@ export const FINAL_SETS = [
   { plans: [[15, 10], [45, 5]], type: ['2x + y = 8', '4x + 2y = 10', 'none'], sub: [[3, 2, 16], [5, -1, 18], 'y2'], elim: [[2, 7, 47], [5, 3, 45], 1, 5], app: { kind: 'fleet', total: 25, ra: 45, rb: 95, revenue: 1625 } }
 ];
 export const FINAL_IDS = ['fa-plot', 'fa-type', 'fa-interp', 'fb-choose', 'fb-sol', 'fc-scale', 'fc-sol', 'fd-model', 'fd-sol', 'fd-verify'];
-export const PASS_MARK = 8;   // of 10, right without the solution shown
+export const PASS_MARK = 8;   // of 10, right on the first try (hints allowed): LAB.final.firstTry (review F1)
 export const FINAL_GRID = { x: [0, 12], y: [0, 120], sx: 1, sy: 5, profile: true, rect: true, xLabel: 'Rides r', yLabel: 'Cost C ($)', map: false };
 const ISO_TEXT = { x1: 'x in equation 1', y1: 'y in equation 1', x2: 'x in equation 2', y2: 'y in equation 2' };
 export function finalQuestions(roundNo) {
@@ -357,7 +488,7 @@ export function finalQuestions(roundNo) {
   // A claim that satisfies equation 1 of the substitution system but not equation 2.
   const cx = SR.x.add(sE1.b), cy = SR.y.sub(sE1.a), v2 = sE2.a.mul(cx).add(sE2.b.mul(cy));
   out['fd-verify'] = choice(`A colleague says ${pointText(cx, cy)} solves ${eqText(sE1)} and ${eqText(sE2)}. Are they right?`, `No: it works in equation 1, but equation 2 gives ${S(v2)}, not ${S(sE2.c)}`, [['Yes: it works in equation 1', 'one-equation', 'Check equation 2 as well.'], ['Yes: any point on one line is a solution', 'no-verify', 'A solution must be on both lines.']], { ideas: ['verify'], level: 'intermediate', hints: H('Substitute into equation 1.', 'Now equation 2.', 'Both must be true.') });
-  return tidy(arrange(out));
+  return tidy(arrange(out, roundNo));
 }
 
 export function questionKinds() {

@@ -5,8 +5,8 @@
 import { E } from './systems.js';
 
 export const PRICE_NOTE = 'All prices, quantities and rates in this lab are fictional instructional scenarios, not real commercial pricing.';
-export const SOIL_NOTE = 'The 70% clay / 30% sand blend comes from one published pump-track project specification (the City of Davis), not a universal recommendation. The stockpiles and this volume-based model are simplified for the classroom: real surface mixes, soil properties, compaction and drainage must be professionally assessed and approved.';
-export const CREW_NOTE = 'Crew rates here are hypothetical instructional values. IMBA guidance reports broad ranges of daily trail production; terrain, soil, crew experience and trail type all change real output, so no rate is guaranteed.';
+export const SOIL_NOTE = 'The 70% clay / 30% sand blend is a classroom value, not a universal recommendation: real pump-track mixes vary with the local soil and climate. The stockpiles and this volume-based model are simplified for the classroom: real surface mixes, soil properties, compaction and drainage must be professionally assessed and approved.';
+export const CREW_NOTE = 'Crew rates here are hypothetical instructional values. Real trail-building output varies widely: terrain, soil, crew experience and trail type all change it, so no rate is guaranteed.';
 export const WHOLE_NOTE = 'Ride counts are whole numbers: the lines are drawn continuously to show the pattern, but a rider takes 5 or 6 rides, never 5.5.';
 
 // The three looks a student can choose. Imagery and story only: the maths is identical.

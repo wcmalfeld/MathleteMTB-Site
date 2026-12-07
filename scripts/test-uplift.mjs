@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { readFileSync } from 'node:fs';
 // Tests for Uplift (learning-lab/uplift/): the PRD's section 29 calculations,
 // the systems engine (classification from structure, substitution and
 // elimination steps, verification), the misconception list (section 30),
@@ -118,6 +119,82 @@ ok('Every question kind maps to real skills', Object.keys(KI).every(k => (act.tr
 ok('It covers all four topics and every skill of Systems of Equations', (m => m.length === 12 && m.every(s => act.skills.includes(s.id)))(model.skills.filter(s => ['graphing-systems', 'substitution', 'elimination', 'applications-of-systems'].includes(s.topic.slug) && s.topic.course.id === 'alg1')));
 ok('Each topic opens its own stage', Object.keys(act.stages).length === 4 && Object.values(act.stages).every(s => Q.MISSIONS.some(m => m.id === s.route)));
 ok('Graded ids are unique, and never clash with practice or certification ids', (() => { const seen = new Set(); const stage = Q.MISSIONS.every(m => m.graded.every(id => Q.QUESTIONS[id] && !seen.has(id) && seen.add(id))); const other = [...Q.SHUTTLE_PRACTICE_IDS, ...Q.FLEET_PRACTICE_IDS, ...Q.WORKSHOP_PRACTICE_IDS, ...Q.MOUNTAIN_PRACTICE_IDS, ...Q.FINAL_IDS]; return stage && other.every(id => !seen.has(id)) && new Set(other).size === other.length; })());
+
+// Review 2026-12-06 fixes (lesson-specifications/reports/uplift-review.md)
+{ const src = readFileSync(new URL('uplift.js', base), 'utf8');
+  ok('F1: the certification counts first tries only (LAB.final.firstTry)', /passMark: PASS_MARK, firstTry: true/.test(src));
+  const pos = id => [1, 2, 3, 4].map(r => Q.finalQuestions(r)[id].options.findIndex(o => o.correct));
+  ok('F8: fa-interp and fd-verify move their right option between rounds', ['fa-interp', 'fd-verify'].every(id => new Set(pos(id)).size > 1), { interp: pos('fa-interp'), verify: pos('fd-verify') });
+  ok('F6: the soil and crew notes make no unsourced attribution', !/Davis|IMBA/.test(K.SOIL_NOTE + K.CREW_NOTE)); }
+
+// Spec addendum 1 (lesson-specifications/approved/algebra-1/uplift-addendum-1.md): objectives, worked
+// examples, knowledge checks, times, and badges kept for returning students (option a).
+{ const W = Q.WORKED, D = Q.KC_DATA, KC = Q.KNOWLEDGE_CHECKS, src = readFileSync(new URL('uplift.js', base), 'utf8');
+  const STAGES = ['shuttle', 'fleet', 'workshop', 'mountain'];
+  ok('A2: three objectives per stage, 12 in all', STAGES.every(m => Q.STAGE_OBJECTIVES[m].length === 3));
+  ok('A2: each stage page opens with its objectives', STAGES.every(m => src.includes(`objectives('${m}'),`)));
+  // A10, recomputed independently of the lab's own numbers
+  ok('WE1: P $20 + $5 and Q $8 + $8 break even at 4 rides, $40', (20 - 8) / (8 - 5) === 4 && 20 + 5 * 4 === 40 && W.shuttle.data.r === 4 && W.shuttle.data.C === 40);
+  ok('WE1: the table rows and the cheaper plan each side', /at 0 rides, \$20 and \$8\. At 2 rides, \$30 and \$24\. At 4 rides, \$40 and \$40\. At 6 rides, \$50 and \$56/.test(W.shuttle.steps[1]) && 8 + 8 * 3 < 20 + 5 * 3 && 20 + 5 * 5 < 8 + 8 * 5);
+  ok('WE2: x + y = 14, 25x + 15y = 290 gives (8, 6), via 10x = 80', W.fleet.data.x === 8 && W.fleet.data.y === 6 && 25 * 8 + 15 * 6 === 290 && /10x = 80/.test(W.fleet.steps[3]) && /24x = 80/.test(W.fleet.meaning) && 80 % 24 !== 0);
+  ok('WE3: ×2 gives 10x + 4y = 82; subtracting gives 7x = 35; (5, 8)', same(W.workshop.data.scaled, [10, 4, 82]) && same(W.workshop.data.diff, [7, 0, 35]) && W.workshop.data.x === 5 && W.workshop.data.y === 8 && 3 * 5 + 4 * 8 === 47 && 5 * 5 + 2 * 8 === 41);
+  ok('WE4: 12 yd³ at 65% from 80% and 60% is 3 + 9; 2.4 + 5.4 = 7.8', W.mountain.data.x === 3 && W.mountain.data.y === 9 && Math.abs(0.8 * 3 + 0.6 * 9 - 0.65 * 12) < 1e-9 && /0\.20x \+ 7\.2 = 7\.8/.test(W.mountain.steps[3]));
+  ok('Review N1: the Stage 3 example opens by bridging from the matching invoices; N2: Stage 1 uses the A6 wording', /^Your invoices already line up\. Here’s what to do when they don’t\./.test(W.workshop.intro) && /^Write each plan as an equation:/.test(W.shuttle.steps[0]) && /^Check in both equations:/.test(W.shuttle.steps[3]));
+  ok('A6: each worked example sits first in its prediction’s reveal', STAGES.every(m => src.includes(`reveal: () => [worked(ctx, '${m}')`)));
+  ok('kc-sh-1: y = x + 5 and y = −2x + 14 cross at (3, 8)', same(sol('y = x + 5', 'y = -2x + 14'), [3, 8]) && Number(D.KC_SH1_S.x) === 3 && Number(D.KC_SH1_S.y) === 8);
+  ok('kc-sh-2: y = −3x + 5 and 6x + 2y = 10 are the same line', sol('y = -3x + 5', '6x + 2y = 10') === 'infinite' && D.KC_SH2_K === 'infinite');
+  ok('kc-sh-3: $27 + $5 and $8 a session meet at (9, 72)', 27 / (8 - 5) === 9 && 8 * 9 === 72 && Number(D.KC_SH3_BE.r) === 9 && Number(D.KC_SH3_BE.C) === 72);
+  ok('kc-fl-1: (5, 9)', same(sol('y = 2x - 1', '3x + 2y = 33'), [5, 9]));
+  ok('kc-fl-2: (1, 6), and x has coefficient 1 in the second equation', same(sol('4x + 3y = 22', 'x - 2y = -11'), [1, 6]) && Number(D.KC_FL2[1].a) === 1);
+  ok('kc-fl-3: (4, 3) satisfies the first equation only', 2 * 4 + 3 === 11 && 4 - 3 !== 2 && D.KC_FL3_C.first && !D.KC_FL3_C.second);
+  ok('kc-ws-1: (5, 3); adding gives 8x = 40', same(sol('5x + 2y = 31', '3x - 2y = 9'), [5, 3]));
+  ok('kc-ws-2: (2, 5); ×3 then add gives 17x = 34', same(sol('2x + 3y = 19', '5x - y = 5'), [2, 5]) && Number(D.KC_WS2_SUM.a) === 17 && Number(D.KC_WS2_SUM.b) === 0 && Number(D.KC_WS2_SUM.c) === 34);
+  ok('kc-ws-3: (4, 13)', same(sol('y = 4x - 3', '2x + 5y = 73'), [4, 13]));
+  ok('kc-mt-1: 24 day and 16 youth tickets', same(sol('x + y = 40', '18x + 12y = 624'), [24, 16]));
+  ok('kc-mt-2: break-even (8, 62)', (30 - 6) / (7 - 4) === 8 && 30 + 4 * 8 === 62 && Number(D.KC_MT2_BE.r) === 8);
+  ok('kc-mt-3: t = 7 days, 700 ft', 280 / (100 - 60) === 7 && Number(D.KC_MT3_R.t) === 7 && Number(D.KC_MT3_R.D) === 700);
+  // A7: every new question is well formed, accepts its answer, rejects its traps with their codes
+  const ids = STAGES.flatMap(m => KC[m]), codes = new Set(Object.keys(Q.MISCONCEPTIONS));
+  ok('A7: 12 knowledge-check ids, three per stage, each in its stage’s graded list and not in the old one', ids.length === 12 && STAGES.every(m => KC[m].length === 3 && KC[m].every(id => Q.MISSIONS.find(x => x.id === m).graded.includes(id) && !Q.LEGACY_STAGES[m].graded.includes(id))));
+  for (const id of ids) {
+    const q = Q.QUESTIONS[id];
+    ok(`${id}: three hints, a solution, a level and tracked ideas`, q.hints.length === 3 && !!q.solution && !!q.level && q.ideas.length > 0 && q.ideas.every(i => Q.IDEAS[i]));
+    if (q.type === 'choice') {
+      ok(`${id}: exactly one right option, accepted`, q.options.filter(o => o.correct).length === 1 && V.checkChoice(q.options, q.options.find(o => o.correct).id).correct);
+      ok(`${id}: every wrong option names a known misconception`, q.options.filter(o => !o.correct).every(o => { const r = V.checkChoice(q.options, o.id); return !r.correct && codes.has(r.code); }));
+    } else {
+      const fs = q.type === 'number' ? [{ id: 'v', ...q }] : q.fields;
+      ok(`${id}: accepts its answer`, V.checkFields(fs, Object.fromEntries(fs.map(f => [f.id, String(f.answer)]))).correct);
+      ok(`${id}: every trap differs from its answer and returns its known code`, fs.every(f => f.traps.length && f.traps.every(t => t.value !== f.answer && (r => !r.correct && r.code === t.code && codes.has(t.code))(V.checkNumber(f, String(t.value))))));
+    }
+  }
+  ok('kc-mt-2 and kc-mt-3 carry the rate-time traps of A7', same(Q.QUESTIONS['kc-mt-2'].fields[0].traps.map(t => t.value), [62, 24, 3]) && same(Q.QUESTIONS['kc-mt-3'].traps.map(t => t.value), [700, 40, 2.8]));
+  // no repeats: no new solution pair is an answer pair elsewhere in the lab
+  const old = new Set(), add = qs => { for (const [k, q] of Object.entries(qs)) if (q && q.type === 'fields' && q.fields.length === 2 && !ids.includes(k)) old.add(q.fields.map(f => f.answer).join()); };
+  add(Q.QUESTIONS);
+  for (const [list, fn] of [[Q.SHUTTLE_PRACTICE, Q.shuttlePractice], [Q.FLEET_PRACTICE, Q.fleetPractice], [Q.WORKSHOP_PRACTICE, Q.workshopPractice], [Q.MOUNTAIN_PRACTICE, Q.mountainPractice]]) for (let n = 0; n < list.length; n++) add(fn(n));
+  for (let r = 1; r <= Q.FINAL_SETS.length; r++) add(Q.finalQuestions(r));
+  const fresh_ = ['8,6', '5,8', '3,9', '3,8', '5,9', '1,6', '5,3', '2,5', '4,13', '24,16', '8,62'];
+  ok('A10: no worked-example or knowledge-check pair repeats an answer pair elsewhere in the lab, and none repeats another', fresh_.every(p => !old.has(p)) && new Set(fresh_).size === fresh_.length, fresh_.filter(p => old.has(p)));
+  // A9a: times; B4: kinds
+  ok('A9a: stage times 50–55, 45–50, 50–55, 55–60; the opening says about 4 hours', same(Q.MISSIONS.map(m => m.minutes), ['50–55', '45–50', '50–55', '55–60']) && /about 4 hours, over several sessions/.test(src));
+  ok('B4: 114 question kinds', Object.keys(Q.questionKinds()).length === 114);
+  ok('B2: the tutor’s jump links include each knowledge check', STAGES.every(m => src.includes(`['up-${m}-kc', 'Knowledge check']`)));
+  // option (a): badges kept for returning students
+  const { createProgress } = await import(new URL('../learning-lab/lesson-kit/progress.js', import.meta.url));
+  const U = await import(new URL('uplift.js', base)).catch(e => ({ error: e }));
+  if (U.error) ok('uplift.js loads in Node for the badge test', false, U.error.message);
+  else {
+    const fresh = () => createProgress({ lesson: { id: 'uplift', sections: Q.MISSIONS.map(m => ({ id: m.id, graded: m.graded })), questions: Q.QUESTIONS }, storage: 'memory' });
+    const prac = { shuttle: Q.SHUTTLE_PRACTICE_IDS, fleet: Q.FLEET_PRACTICE_IDS, workshop: Q.WORKSHOP_PRACTICE_IDS, mountain: Q.MOUNTAIN_PRACTICE_IDS };
+    const back = fresh(); for (const [mid, Lg] of Object.entries(Q.LEGACY_STAGES)) { for (const id of Lg.graded) back.attempt(id, null, 'x', true, {}); if (mid !== 'mountain') for (const id of prac[mid]) back.attempt(id, 'v0', 'x', true, {}); }
+    U.keepEarlierBadges(back);
+    ok('Option (a): a returning student keeps stages finished under the old lists; a stage with its practice sheet undone isn’t kept', same(back.getData('kept-before-addendum-1'), ['shuttle', 'fleet', 'workshop']), back.getData('kept-before-addendum-1'));
+    ok('Option (a): the record is written once', (() => { for (const id of prac.mountain) back.attempt(id, 'v0', 'x', true, {}); U.keepEarlierBadges(back); return back.getData('kept-before-addendum-1').length === 3; })());
+    ok('Option (a): kept stages count as complete; LAB.migrate is set', same(U.LAB.missions.filter(m => m.kept(back)).map(m => m.id), ['shuttle', 'fleet', 'workshop']) && U.LAB.migrate === U.keepEarlierBadges);
+    const nu = fresh(); U.keepEarlierBadges(nu);
+    ok('A new student’s record is empty, so the knowledge checks are needed for the badges', same(nu.getData('kept-before-addendum-1'), []) && U.LAB.missions.every(m => !m.kept(nu)));
+  } }
 
 console.log(`\n${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

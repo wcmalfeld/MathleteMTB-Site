@@ -36,9 +36,9 @@ No corrections were needed.
 
 **Disclaimers:**
 - Every price, quantity and rate is labelled as a fictional instructional scenario.
-- The 70/30 soil blend is described as one published pump-track project's specification, not a universal recipe.
+- The 70/30 soil blend is described as a classroom value, not a universal recipe (the City of Davis attribution was removed after the 2026-12-06 review: no source could be recorded).
 - The stockpiles and the volume model are labelled simplified, needing professional assessment in real life.
-- Crew rates are hypothetical, and the lab points to IMBA's broad ranges of real output.
+- Crew rates are hypothetical, and real output is said to vary widely (the IMBA attribution was removed after the 2026-12-06 review: no source could be recorded).
 
 check-site enforces all of these.
 
@@ -53,11 +53,20 @@ check-site enforces all of these.
 | 2 Build the Rental Fleet (substitution) | A prediction leads to the **fleet builder**: a bike rack with both conditions checked live. Then writing both equations, isolating x, choosing the correct substitution (the no-brackets trap), solving, and verifying both equations. Then (10, 8) is shown to satisfy only one equation, and a fractional fleet (7.5 bikes) has to be handled. The **substitution workbench** lets students pick which variable to isolate and step through the working. Then choosing what to substitute, including negative and fractional cases, the 20-bike challenge, and practice. |
 | 3 Stock the Workshop (elimination) | Invoices and workshop stock fill in as the prices are found. Matching 3y terms are subtracted (with the sign-error trap), then both invoices are verified. Mismatched coefficients come next: scaling every term (with the one-side trap), then the **coefficient scaler**, which shows when a variable cancels and when 0 = 10 means no solution. Then method choice on four systems, with no single method required, a written answer, and practice. |
 | 4 Run the Mountain (applications) | The **dirt mixing station** shows the volume, clay, sand and percentage, and whether both equations hold. The mixture is solved, plus a 75% berm mix. The **crew progress simulator** (prediction first) has progress bars and lines that meet at 7.5 days. A rider problem tests miles versus hours. Then the break-even challenge (higher fee/lower rate, the same rate, the same model) and the operations method challenge: choose the unknowns, write the system, choose a method, solve and check. Plus practice. |
-| Mountain Operations Certification | 10 questions: 3 graphing, 2 substitution, 2 elimination, 3 applications. There are 4 rounds with new values, covering every solution type and a mixture, rate, break-even and fleet problem. The pass mark is **8 of 10**. A short written answer is saved for the tutor. |
+| Mountain Operations Certification | 10 questions: 3 graphing, 2 substitution, 2 elimination, 3 applications. There are 4 rounds with new values, covering every solution type and a mixture, rate, break-even and fleet problem. The pass mark is **8 of 10 right on the first try** (hints allowed; since the 2026-12-06 review). In each round, the right multiple-choice option moves. A short written answer is saved for the tutor. |
 | Opening Day Command Center | All four departments with their verification in both equations, plus a shuttle-plan recommendation from the expected rides. Each department is approved once its stage is done. When all four are approved, **THE MOUNTAIN IS OPEN.** appears, with the four badges and the certification. |
 | Report | Accuracy for each of the four topics, plus equation setup, verification and method-selection lines, and departments approved. The buttons are Revisit a department, Retry certification and View opening day dashboard. |
 
 The badges are Uplift Strategist, Fleet Manager, Workshop Commander and Mountain Operations Director. Passing the certification gives the title Certified Bike Park Operations Director.
+
+### Spec addendum 1 (built 2026-12-06)
+
+`lesson-specifications/approved/algebra-1/uplift-addendum-1.md` brought every stage up to the teaching framework:
+- **Objectives:** each stage opens with "In this stage you will:" and its three objectives (`STAGE_OBJECTIVES`).
+- **Worked examples:** each stage's first prediction reveals a worked example on new numbers, open and first in the reveal (`WORKED`, drawn with the shell's `explain()`): two shuttle passes by graphing, the kids' bike corner by substitution, two parts invoices by scaling and elimination, and a 12 yd³ soil order.
+- **Knowledge checks:** a "Check your understanding" card before each independent challenge, with one question per objective (`kc-sh-1` … `kc-mt-3`, 12 in all). Kinds go from 102 to 114.
+- **Times:** 50–55, 45–50, 50–55 and 55–60 min per stage; the opening says about 4 hours, over several sessions (the course time rule).
+- **Badges already earned are kept (owner option a):** on first load, `keepEarlierBadges` records the stages already complete under the old question lists (`LEGACY_STAGES`, with their practice sheet) in `kept-before-addendum-1`, and those stages count as complete (`mission.kept`).
 
 ## Shared changes
 
@@ -67,7 +76,7 @@ The badges are Uplift Strategist, Fleet Manager, Workshop Commander and Mountain
 ## Setting it up
 
 Re-run these in the Supabase SQL Editor:
-1. `supabase/curriculum.sql`, which registers the lab's questions against the 12 skills.
+1. `supabase/curriculum.sql`, which registers the lab's questions against the 12 skills. Re-run it after spec addendum 1 (2026-12-06): it adds the 12 knowledge-check kinds.
 2. `supabase/catalog.sql`
 3. `supabase/rewards.sql`, which adds the reward activity and the `uplift.final` assessment.
 
@@ -103,7 +112,7 @@ The real-Chrome run-through passed **52/52**. It covered:
 - the mixing station
 - the crew simulator
 - progress after a reload
-- passing at 8 of 10
+- passing at 8 of 10 right on the first try
 - approving all four departments to open the mountain
 - the report and tutor mode
 - phone width on every page
