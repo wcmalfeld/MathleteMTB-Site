@@ -1,9 +1,13 @@
 // The whiteboard workspace (PRD §2B, §4–6, §9–10; Phase 1 of product-specs/whiteboardPlan.md).
 // Loaded by js/whiteboard.js the first time someone opens the board.
 //
-// - A full-screen layer above the lesson (role="dialog"). The lesson underneath
-//   isn't touched: its scroll position, answers and Lock In music carry on. The
-//   floating calculator stays on top and usable.
+// - Two sizes of the same board (one board per lab):
+//   * full screen: a layer above the lesson (a modal dialog). The lesson underneath
+//     isn't touched: its scroll position, answers and Lock In music carry on.
+//   * scratch paper: a small window in the corner, draggable and resizable, while
+//     the lesson stays readable and usable underneath (not modal).
+//   "Expand" and "Scratch paper" move the board between them without losing anything.
+//   The floating calculator stays on top and usable in both.
 // - The drawing engine is Excalidraw (MIT), vendored in js/vendor/whiteboard/.
 //   Its own toolbar gives pen, eraser, select, text, line, arrow, rectangle,
 //   ellipse (circle), laser pointer, colours, thickness and undo/redo. This bar
@@ -42,7 +46,12 @@ const ICONS = {
   rename: ['M4 20h4L19 9l-4-4L4 16z'],
   up: ['M12 19V5', 'M6 11l6-6 6 6'],
   down: ['M12 5v14', 'M6 13l6 6 6-6'],
-  trash: ['M5 7h14', 'M9 7V4h6v3', 'M7 7l1 13h8l1-13']
+  trash: ['M5 7h14', 'M9 7V4h6v3', 'M7 7l1 13h8l1-13'],
+  expand: ['M14 4h6v6', 'M20 4l-7 7', 'M10 20H4v-6', 'M4 20l7-7'],
+  shrink: ['M4 14h6v6', 'M10 14l-6 6', 'M20 10h-6V4', 'M14 10l6-6'],
+  close: ['M6 6l12 12', 'M18 6L6 18'],
+  move: ['M12 3v18', 'M3 12h18', 'M9 6l3-3 3 3', 'M9 18l3 3 3-3', 'M6 9l-3 3 3 3', 'M18 9l3 3-3 3'],
+  resize: ['M20 12l-8 8', 'M20 17l-3 3']
 };
 function icon(name) {
   const s = document.createElementNS(SVG, 'svg');
@@ -62,7 +71,7 @@ export function labContext(loc = location, title = document.title) {
   return { labId: m ? m[1] : 'scratch', labTitle: String(title).split(' — ')[0].split(':')[0].trim() || 'Whiteboard' };
 }
 
-export async function createWorkspace({ root, opener }) {
+export async function createWorkspace({ root, openers = {} }) {
   const { labId, labTitle } = labContext();
   window.EXCALIDRAW_ASSET_PATH = VENDOR;                 // fonts load from our own copy, never a CDN
   const css = VENDOR + 'excalidraw.css';
@@ -81,12 +90,13 @@ export async function createWorkspace({ root, opener }) {
   const hlBtn = tool('highlighter', 'Highlighter', { 'aria-pressed': 'false' });
   const triBtn = tool('triangle', 'Triangle', { title: 'Add a triangle' });
   const dlBtn = tool('download', 'PNG', { 'aria-label': 'Download this page as a PNG image' });
+  const toScratchBtn = tool('shrink', 'Scratch paper', { class: 'mwb-tool mwb-to-scratch', 'aria-label': 'Shrink to scratch paper, so you can see the lesson' });
   const backBtn = h('button', { type: 'button', class: 'mwb-back' }, icon('back'), h('span', null, 'Back to lesson'));
   const title = h('h2', { class: 'mwb-title', id: 'mwb-title' }, h('span', { class: 'mwb-kicker' }, 'Whiteboard'), h('span', { class: 'mwb-lab' }, labTitle));
   const bar = h('header', { class: 'mwb-bar' },
     backBtn, title,
     h('div', { class: 'mwb-tools', role: 'toolbar', 'aria-label': 'Whiteboard tools' }, pagesBtn, hlBtn, triBtn,
-      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), dlBtn),
+      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), dlBtn, toScratchBtn),
     status);
   const list = h('ol', { class: 'mwb-page-list', 'aria-label': 'Pages' });
   const actions = h('div', { class: 'mwb-page-actions' });
@@ -94,20 +104,35 @@ export async function createWorkspace({ root, opener }) {
   const paper = h('div', { class: 'mwb-paper-layer', 'aria-hidden': 'true' });
   const host = h('div', { class: 'mwb-host' });
   const board = h('div', { class: 'mwb-board' }, paper, host);
-  const layer = h('div', { class: 'mwb-layer', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mwb-title', hidden: true },
-    bar, h('div', { class: 'mwb-main' }, panel, board));
-  root.appendChild(layer);
+  const main = h('div', { class: 'mwb-main' }, panel, board);
+  const layer = h('div', { class: 'mwb-layer', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'mwb-title', hidden: true }, bar, main);
+  // the scratch-paper window
+  const miniStatus = h('span', { class: 'mwb-mini-status', 'aria-hidden': 'true' });
+  const moveBtn = h('button', { type: 'button', class: 'mwb-mini-move', 'aria-label': 'Move scratch paper (arrow keys)', title: 'Drag to move' }, icon('move'));
+  const expandBtn = h('button', { type: 'button', class: 'mwb-mini-btn', 'aria-label': 'Expand to the full-screen whiteboard', title: 'Full screen' }, icon('expand'));
+  const miniClose = h('button', { type: 'button', class: 'mwb-mini-btn', 'aria-label': 'Close scratch paper', title: 'Close' }, icon('close'));
+  const resizeBtn = h('button', { type: 'button', class: 'mwb-mini-resize', 'aria-label': 'Resize scratch paper (arrow keys)', title: 'Drag to resize' }, icon('resize'));
+  const miniBar = h('header', { class: 'mwb-mini-bar' }, moveBtn,
+    h('h2', { class: 'mwb-mini-title', id: 'mwb-mini-title' }, 'Scratch paper'), miniStatus, expandBtn, miniClose);
+  const miniBody = h('div', { class: 'mwb-mini-body' });
+  const mini = h('div', { class: 'mwb-mini', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'mwb-mini-title', hidden: true }, miniBar, miniBody, resizeBtn);
+  root.append(layer, mini);
 
   // ------------------------------------------------------------ state
   const store = await chooseStore({ labId, labTitle });
   let { pages, recovered } = await store.load();
-  let current = 0, shownId = null, api = null, mounted = null, isOpen = false, switching = false;
+  let current = 0, shownId = null, api = null, mounted = null, mode = null, switching = false;
   let dirtyAt = 0, saveTimer = null, saving = null, lastVersion = -1, hlSaved = null;
   const views = new Map();               // page id -> { scrollX, scrollY, zoom } while this page is open
   const thumbs = new Map();              // page id -> { sig, url }
   let panelMode = null;                  // null | 'rename' | 'delete'
 
-  const say = (text, tone = '') => { if (status.textContent !== text) status.textContent = text; status.dataset.tone = tone; };
+  const say = (text, tone = '') => {
+    if (status.textContent !== text) status.textContent = text;
+    status.dataset.tone = tone;
+    miniStatus.textContent = tone === 'warn' ? 'Not saved yet' : /Saved/.test(text) ? 'Saved' : text;
+    miniStatus.title = text; miniStatus.dataset.tone = tone;
+  };
   const savedText = () => store.mode === 'account' ? 'Saved to your account'
     : store.reason === 'no-access' ? 'Saved in this browser only (your account can’t save boards yet)'
       : store.reason === 'offline' ? 'Saved in this browser only (couldn’t reach your account)'
@@ -368,53 +393,139 @@ export async function createWorkspace({ root, opener }) {
     renderPages();
   }
 
+  // ------------------------------------------------------------ the scratch-paper window: position and size
+  const GEO_KEY = 'mathlete.whiteboard.scratch', MIN_W = 260, MIN_H = 240, EDGE = 8;
+  let geo = null;
+  try { geo = JSON.parse(localStorage.getItem(GEO_KEY) || 'null'); } catch (e) { geo = null; }
+  function defaultGeo() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    if (vw <= 520) { const hgt = Math.round(Math.min(380, vh * 0.45)); return { w: vw - 2 * EDGE, h: hgt, x: EDGE, y: vh - hgt - 76 }; }
+    const w = Math.min(440, vw - 2 * EDGE), hgt = Math.min(420, vh - 120);
+    return { w, h: hgt, x: vw - w - 16, y: vh - hgt - 84 };     // bottom right, just above the buttons
+  }
+  function placeMini() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const g = { ...(geo || defaultGeo()) };
+    g.w = Math.max(Math.min(MIN_W, vw - 2 * EDGE), Math.min(g.w, vw - 2 * EDGE));
+    g.h = Math.max(Math.min(MIN_H, vh - 2 * EDGE), Math.min(g.h, vh - 2 * EDGE));
+    g.x = Math.max(EDGE, Math.min(g.x, vw - g.w - EDGE));
+    g.y = Math.max(EDGE, Math.min(g.y, vh - g.h - EDGE));
+    Object.assign(mini.style, { left: g.x + 'px', top: g.y + 'px', width: g.w + 'px', height: g.h + 'px' });
+    return g;
+  }
+  let refreshQueued = false;
+  const refreshSoon = () => { if (!api || refreshQueued) return; refreshQueued = true; requestAnimationFrame(() => { refreshQueued = false; api.refresh(); applyPaper(); }); };
+  function setGeo(g, { persist = true } = {}) {
+    geo = g; geo = placeMini(); refreshSoon();
+    if (persist) { try { localStorage.setItem(GEO_KEY, JSON.stringify(geo)); } catch (e) { /* private mode */ } }
+  }
+  // Drag the header (or the move button) to move; drag the corner to resize. Arrow keys on those buttons do the same.
+  function dragger(handle, apply) {
+    handle.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || (handle === miniBar && e.target.closest('button:not(.mwb-mini-move)'))) return;
+      e.preventDefault();
+      const start = { px: e.clientX, py: e.clientY, g: { ...placeMini() } };
+      handle.setPointerCapture(e.pointerId);
+      mini.classList.add('is-dragging');
+      const move = ev => setGeo(apply(start.g, ev.clientX - start.px, ev.clientY - start.py), { persist: false });
+      const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); mini.classList.remove('is-dragging'); setGeo(geo); };
+      handle.addEventListener('pointermove', move); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    });
+  }
+  const moveBy = (g, dx, dy) => ({ ...g, x: g.x + dx, y: g.y + dy });
+  const sizeBy = (g, dx, dy) => ({ ...g, w: Math.max(MIN_W, g.w + dx), h: Math.max(MIN_H, g.h + dy) });
+  dragger(miniBar, moveBy);
+  dragger(resizeBtn, sizeBy);
+  const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  for (const [btn, fn] of [[moveBtn, moveBy], [resizeBtn, sizeBy]]) {
+    btn.addEventListener('keydown', e => {
+      const d = ARROWS[e.key]; if (!d) return;
+      e.preventDefault();
+      const step = e.shiftKey ? 80 : 20;
+      setGeo(fn(placeMini(), d[0] * step, d[1] * step));
+    });
+  }
+  window.addEventListener('resize', () => { if (mode === 'scratch') { placeMini(); refreshSoon(); } });
+
   // ------------------------------------------------------------ open and close
   const outside = () => [...document.body.children].filter(n => n !== root && n.id !== 'mcalc-root' && n.tagName !== 'SCRIPT' && n.tagName !== 'LINK');
   let inerted = [], prevOverflow = '';
   function canEscape(target) {
-    if (!layer.contains(target) || !host.contains(target)) return true;   // focus in our bar or panel
+    if (!host.contains(target)) return true;   // focus in our bar, panel or the window's header
     const a = api.getAppState();
     return !a.editingTextElement && !a.newElement && !a.openDialog && !a.openMenu && !a.openPopup && !a.openSidebar &&
       a.activeTool.type === 'selection' && !Object.keys(a.selectedElementIds || {}).length && !hlSaved;
   }
-  layer.addEventListener('keydown', e => {
+  const onEscape = e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
-    if (!panel.hidden && narrow() && panel.contains(e.target) && !panelMode) { e.preventDefault(); setPanel(false); pagesBtn.focus(); return; }
+    if (mode === 'full' && !panel.hidden && narrow() && panel.contains(e.target) && !panelMode) { e.preventDefault(); setPanel(false); pagesBtn.focus(); return; }
     if (canEscape(e.target)) { e.preventDefault(); close(); }
-  }, true);
+  };
+  layer.addEventListener('keydown', onEscape, true);
+  mini.addEventListener('keydown', onEscape, true);
   backBtn.addEventListener('click', () => close());
+  miniClose.addEventListener('click', () => close());
+  expandBtn.addEventListener('click', () => open('full'));
+  toScratchBtn.addEventListener('click', () => open('scratch'));
 
-  async function open() {
-    if (isOpen) return;
-    isOpen = true;
-    prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    inerted = outside().filter(n => !n.inert);
-    inerted.forEach(n => { n.inert = true; });
-    layer.hidden = false;
-    document.body.classList.add('mwb-open');
-    if (!api) {
-      say('Loading…');
-      await mountEngine();
-      if (window.matchMedia('(min-width: 1100px)').matches) setPanel(true);
-      say(recovered ? 'Brought back work that hadn’t been saved. Saving it now…' : savedText(), recovered ? 'warn' : 'ok');
-      if (recovered) changed();
-    }
-    applyPaper();
-    focusBoard();
-  }
-  function close() {
-    if (!isOpen) return;
-    isOpen = false;
-    if (hlSaved) highlighter(false);
-    syncCurrent();
-    if (store.pending(pages)) save();
+  function leaveFull() {
     layer.hidden = true;
     document.body.classList.remove('mwb-open');
     inerted.forEach(n => { n.inert = false; }); inerted = [];
     document.documentElement.style.overflow = prevOverflow;
-    if (opener) opener.focus();
+  }
+  function leaveScratch() {
+    mini.hidden = true;
+    document.body.classList.remove('mwb-scratch');
+  }
+  // open('full') or open('scratch'); from the other size, the board moves across as it is.
+  async function open(to = 'full') {
+    if (mode === to) { focusBoard(); return; }
+    const from = mode;
+    if (from === 'full') leaveFull();
+    if (from === 'scratch') leaveScratch();
+    mode = to;
+    if (hlSaved && to === 'scratch') highlighter(false);
+    if (to === 'full') {
+      main.appendChild(board);
+      prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      inerted = outside().filter(n => !n.inert);
+      inerted.forEach(n => { n.inert = true; });
+      layer.hidden = false;
+      document.body.classList.add('mwb-open');
+    } else {
+      miniBody.appendChild(board);
+      placeMini();
+      mini.hidden = false;
+      document.body.classList.add('mwb-scratch');
+    }
+    syncOpeners();
+    if (!api) {
+      say('Loading…');
+      await mountEngine();
+      if (to === 'full' && window.matchMedia('(min-width: 1100px)').matches) setPanel(true);
+      say(recovered ? 'Brought back work that hadn’t been saved. Saving it now…' : savedText(), recovered ? 'warn' : 'ok');
+      if (recovered) changed();
+    } else refreshSoon();
+    applyPaper();
+    focusBoard();
+  }
+  function close() {
+    if (!mode) return;
+    const was = mode;
+    if (hlSaved) highlighter(false);
+    syncCurrent();
+    if (store.pending(pages)) save();
+    if (was === 'full') leaveFull(); else leaveScratch();
+    mode = null;
+    syncOpeners();
+    const back = openers[was] || openers.full;
+    if (back) back.focus();
+  }
+  function syncOpeners() {
+    if (openers.scratch) openers.scratch.setAttribute('aria-expanded', String(mode === 'scratch'));
   }
 
-  return { open, close, get isOpen() { return isOpen; }, get api() { return api; }, get store() { return store; }, save, get pages() { return pages; } };
+  return { open, close, get mode() { return mode; }, get isOpen() { return !!mode; }, get api() { return api; }, get store() { return store; }, save, get pages() { return pages; } };
 }

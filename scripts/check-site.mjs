@@ -1056,6 +1056,9 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Whiteboard: the engine\'s outside links are switched off (AI, embeds, image upload, file menus, library)',
     /aiEnabled: false/.test(read('js/whiteboard/workspace.js')) && /validateEmbeddable: \(\) => false/.test(read('js/whiteboard/workspace.js')) &&
     /tools: \{ image: false \}/.test(read('js/whiteboard/workspace.js')) && /loadScene: false/.test(read('js/whiteboard/workspace.js')) && /\.default-sidebar-trigger/.test(read('css/whiteboard.css')));
+  check('Whiteboard: the button is split into the full-screen board and scratch paper, a small non-modal window over the lesson',
+    /mwb-fab-full/.test(read('js/whiteboard.js')) && /mwb-fab-scratch/.test(read('js/whiteboard.js')) &&
+    /class: 'mwb-mini', role: 'dialog', 'aria-modal': 'false'/.test(read('js/whiteboard/workspace.js')) && /\.mwb-mini \{/.test(read('css/whiteboard.css')));
   check('Whiteboard: the lesson kit and lab modules don\'t know about it', !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /mwb|MathleteWhiteboard|whiteboard\.js/.test(read('learning-lab/lesson-kit/' + f))));
   check('Whiteboard: offline unit tests (scripts/test-whiteboard.mjs) and the live database test (scripts/test-whiteboard-live.mjs) exist',
     existsSync(root + 'scripts/test-whiteboard.mjs') && existsSync(root + 'scripts/test-whiteboard-live.mjs'));

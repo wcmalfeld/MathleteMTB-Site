@@ -2,7 +2,13 @@
 
 **Spec:** `product-specs/whiteBoard.md` (PRD) · **Plan:** `product-specs/whiteboardPlan.md` · Phase 0 done 2026-12-06 · **Phase 1 (the core whiteboard) built 2026-12-06**
 
-A **Whiteboard** button sits in the bottom-right corner of every lab and lesson, beside the calculator. It opens a full-screen board above the lesson. Students write and draw straight away, the board saves itself, and **Back to lesson** (or Escape) returns them to the exact spot they left.
+A split button sits in the bottom-right corner of every lab and lesson, beside the calculator:
+- **Whiteboard** opens a full-screen board above the lesson. **Back to lesson** (or Escape) returns to the exact spot.
+- **Scratch** opens the same board as **scratch paper**: a small window in the corner while the question stays in view, and the lesson stays usable underneath. It can be dragged by its header and resized from its corner (or with the arrow keys on those buttons). It reopens where it was left.
+  - Its **Expand** button turns it into the full-screen board, and **Scratch paper** in the full-screen bar shrinks it back, without losing anything.
+  - On a phone it opens across the bottom half, leaving the question above.
+
+Students write and draw straight away, and the board saves itself.
 
 ## What Phase 1 gives students
 
@@ -30,13 +36,16 @@ A **Whiteboard** button sits in the bottom-right corner of every lab and lesson,
 
 The board is a `role="dialog"`. Focus moves in when it opens and returns to the Whiteboard button when it closes. Escape closes it unless you're in the middle of something on the board (typing, a selection, an open menu); then Escape does that first.
 
-**Phones and tablets:** the board fills the screen, the bar's buttons become 44 px icons with spoken labels, and the pages panel starts closed. While the board is open the calculator button moves up, clear of the board's own bottom bar.
+**Scratch paper isn't modal:** the lesson isn't made inert and still scrolls, so a student can read and answer the question while working beside it. Escape (or ✕, or Scratch again) closes it.
+
+**Phones and tablets:** the full-screen board fills the screen, the bar's buttons become 44 px icons with spoken labels, and the pages panel starts closed. While the board is open the calculator button moves up, clear of the board's own bottom bar.
 
 ## How it's built
 
 ```
-js/whiteboard.js              the button (one tag on every lab page; check-site enforces it). Tiny: no imports.
-js/whiteboard/workspace.js    the board: layer, bar, pages panel, paper, saving, export. Loaded on the first click.
+js/whiteboard.js              the split button (one tag on every lab page; check-site enforces it). Tiny: no imports.
+js/whiteboard/workspace.js    the board, in its two sizes (full-screen layer; scratch-paper window), bar, pages panel, paper,
+                              saving, export. Loaded on the first click. One engine instance moves between the two sizes.
 js/whiteboard/paper.js        paper geometry, shared by the screen (CSS) and the PNG (canvas). No DOM.
 js/whiteboard/pages.js        page operations. No DOM.
 js/whiteboard/store.js        saving: the account (Supabase) or this browser. No DOM.
@@ -66,7 +75,7 @@ Run `supabase/whiteboard.sql` in the Supabase SQL Editor. Running it again is sa
 - `node scripts/test-whiteboard-live.mjs` (Node 22, live Supabase; run on purpose only): throwaway accounts check the database rules for sessions, the live channel and pages. These include who can read or write a page, a tutor reading their student's board without changing it, the 50-page and 5 MB limits, and the last-saved time.
 - `node scripts/check-site.mjs`: the tag is on every lab page; no `innerHTML`/`eval`; scoped styles; the button loads the engine only on click; the vendored engine and its licences are present; no third-party URLs or outside links; the kit doesn't know about it.
 - **Browser run-throughs** (puppeteer, in the session scratchpad):
-  - signed out: 48 checks
+  - signed out: 48 checks for the full-screen board, 26 for scratch paper (moving, resizing, keyboard, Expand and back, reopening where it was, the lesson staying usable, phone)
   - signed in to the live project: saving, reopening, offline and back, and a tutor getting their own board
 
 ## Not in Phase 1 (the plan's later phases)

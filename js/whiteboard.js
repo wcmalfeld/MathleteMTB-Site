@@ -7,6 +7,10 @@
 // check-site makes sure every lab page loads it, once. The lesson kit and the
 // labs know nothing about it.
 //
+// The button is split: "Whiteboard" opens the full-screen board; "Scratch"
+// opens the same board as a small window over the lesson, so the question
+// stays in view (draggable and resizable).
+//
 // This file is small on purpose: it only draws the button. The workspace and
 // the drawing engine (js/whiteboard/, js/vendor/whiteboard/) load the first
 // time someone clicks it. The board opens as a full-screen layer above the
@@ -17,55 +21,64 @@ const ROOT_ID = 'mwb-root';
 function mount() {
   if (window.MathleteWhiteboard || document.getElementById(ROOT_ID)) return;   // one per page
 
-  const href = new URL('../css/whiteboard.css?v=1', import.meta.url).href;
+  const href = new URL('../css/whiteboard.css?v=2', import.meta.url).href;
   if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(l => l.href === href)) {
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.appendChild(link);
   }
 
   const SVG = 'http://www.w3.org/2000/svg';
-  const icon = document.createElementNS(SVG, 'svg');
-  icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true'); icon.setAttribute('focusable', 'false');
-  for (const [tag, a] of [
-    ['rect', { x: '3', y: '4', width: '18', height: '13', rx: '2' }],
-    ['path', { d: 'M8 21l4-4 4 4' }],
-    ['path', { d: 'M7 13.5c1.5-3 3-4.5 4.2-2.6 1 1.6 2.3 1.4 3.8-1.4' }]
-  ]) {
-    const e = document.createElementNS(SVG, tag);
-    for (const [k, v] of Object.entries({ ...a, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) e.setAttribute(k, v);
-    icon.appendChild(e);
-  }
-  const label = document.createElement('span'); label.className = 'mwb-fab-label'; label.textContent = 'Whiteboard';
-  const btn = document.createElement('button');
-  btn.type = 'button'; btn.className = 'mwb-fab'; btn.setAttribute('aria-haspopup', 'dialog');
-  btn.setAttribute('aria-label', 'Open the whiteboard');
-  btn.append(icon, label);
+  const icon = paths => {
+    const svg = document.createElementNS(SVG, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
+    for (const d of paths) {
+      const e = document.createElementNS(SVG, 'path');
+      for (const [k, v] of Object.entries({ d, fill: 'none', stroke: 'currentColor', 'stroke-width': '1.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) e.setAttribute(k, v);
+      svg.appendChild(e);
+    }
+    return svg;
+  };
+  // A split button: the full-screen whiteboard, and scratch paper (a small window over the lesson).
+  const half = (cls, paths, text, aria) => {
+    const label = document.createElement('span'); label.className = 'mwb-fab-label'; label.textContent = text;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mwb-fab-btn ' + cls; b.setAttribute('aria-label', aria);
+    b.append(icon(paths), label);
+    return b;
+  };
+  const fullBtn = half('mwb-fab-full', ['M4 5h16v11H4z', 'M8 20l4-4 4 4', 'M7.5 12.5c1.4-2.6 2.8-3.9 3.9-2.2.9 1.4 2.1 1.2 3.4-1.2'], 'Whiteboard', 'Open the full-screen whiteboard');
+  fullBtn.setAttribute('aria-haspopup', 'dialog');
+  const scratchBtn = half('mwb-fab-scratch', ['M6 3h9l3 3v15H6z', 'M9 10h6', 'M9 14h6', 'M9 18h3'], 'Scratch', 'Open scratch paper beside the lesson');
+  scratchBtn.setAttribute('aria-expanded', 'false');
+  const group = document.createElement('div'); group.className = 'mwb-fab'; group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Whiteboard');
+  group.append(fullBtn, scratchBtn);
   const root = document.createElement('div'); root.id = ROOT_ID; root.className = 'mwb';
-  root.appendChild(btn);
+  root.appendChild(group);
   document.body.appendChild(root);
   document.body.classList.add('mwb-on');
 
   let workspace = null, opening = false;
-  async function open() {
+  async function open(mode = 'full') {
     if (opening) return;
-    opening = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-loading'); label.textContent = 'Opening…';
+    const btn = mode === 'scratch' ? scratchBtn : fullBtn;
+    if (mode === 'scratch' && workspace && workspace.mode === 'scratch') { workspace.close(); return; }   // the Scratch button toggles
+    opening = true; btn.setAttribute('aria-busy', 'true'); group.classList.add('is-loading'); group.classList.remove('is-error'); group.removeAttribute('title');
     try {
       if (!workspace) {
-        const m = await import('./whiteboard/workspace.js?v=1');
-        workspace = await m.createWorkspace({ root, opener: btn });
+        const m = await import('./whiteboard/workspace.js?v=2');
+        workspace = await m.createWorkspace({ root, openers: { full: fullBtn, scratch: scratchBtn } });
       }
-      await workspace.open();
+      await workspace.open(mode);
     } catch (e) {
       console.error('Whiteboard failed to open', e);
-      label.textContent = 'Whiteboard';
-      btn.classList.add('is-error');
-      btn.title = 'The whiteboard couldn’t load. Check your connection and try again.';
+      group.classList.add('is-error');
+      group.title = 'The whiteboard couldn’t load. Check your connection and try again.';
     } finally {
-      opening = false; btn.removeAttribute('aria-busy'); btn.classList.remove('is-loading');
-      if (!btn.classList.contains('is-error')) label.textContent = 'Whiteboard';
+      opening = false; btn.removeAttribute('aria-busy'); group.classList.remove('is-loading');
     }
   }
-  btn.addEventListener('click', () => { btn.classList.remove('is-error'); btn.removeAttribute('title'); open(); });
-  window.MathleteWhiteboard = { open, get isOpen() { return !!(workspace && workspace.isOpen); } };
+  fullBtn.addEventListener('click', () => open('full'));
+  scratchBtn.addEventListener('click', () => open('scratch'));
+  window.MathleteWhiteboard = { open, close: () => workspace && workspace.close(), get mode() { return workspace ? workspace.mode : null; } };
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
