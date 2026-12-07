@@ -1,0 +1,155 @@
+/* Mathlete whiteboard (js/whiteboard.js, js/whiteboard/; docs/WHITEBOARD.md).
+   The button sits bottom right, beside the floating calculator; the board is a full-screen
+   layer above the lesson. Every rule is scoped under .mwb (or body.mwb-on / body.mwb-open),
+   so no lab's styles change. Colours follow the site's dark palette and the calculator:
+   ink #ECEFE7 on #1E2622, accent #E36A40. The drawing engine's own styles are its
+   excalidraw.css, loaded only when the board opens. */
+.mwb, .mwb * { box-sizing: border-box; }
+.mwb [hidden] { display: none !important; }
+.mwb {
+  --wb-bg: #1E2622; --wb-bg2: #161C19; --wb-ink: #ECEFE7; --wb-muted: #A8B4AA; --wb-line: rgba(236, 239, 231, 0.18);
+  --wb-key: rgba(236, 239, 231, 0.07); --wb-key-hover: rgba(236, 239, 231, 0.14); --wb-accent: #E36A40; --wb-warn: #F2C185;
+  --wb-gap: 16px;
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--wb-ink);
+  line-height: 1.3;
+}
+
+/* ---- the floating button: left of the calculator's (52 px + 10 px), or in its place when the calculator steps aside */
+.mwb-fab {
+  position: fixed;
+  right: calc(var(--wb-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--wb-gap) + env(safe-area-inset-bottom, 0px));
+  z-index: 2147482000;
+  height: 52px; margin: 0; padding: 0 16px 0 14px; gap: 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(236, 239, 231, 0.28); border-radius: 16px;
+  background: var(--wb-bg); color: var(--wb-ink);
+  font: 600 15px/1 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.mcalc-on .mwb-fab { right: calc(var(--wb-gap) + 62px + env(safe-area-inset-right, 0px)); }
+.mwb-fab:hover { transform: translateY(-2px); border-color: var(--wb-accent); }
+.mwb-fab:active { transform: translateY(0); }
+.mwb-fab:focus-visible { outline: 3px solid var(--wb-accent); outline-offset: 3px; }
+.mwb-fab svg { width: 24px; height: 24px; display: block; flex: none; }
+.mwb-fab.is-loading { cursor: progress; border-color: var(--wb-accent); }
+.mwb-fab.is-error { border-color: var(--wb-warn); }
+body.mwb-open .mwb-fab { display: none; }
+@media (max-width: 520px) {
+  .mwb { --wb-gap: 12px; }
+  .mwb-fab { width: 52px; padding: 0; }
+  .mwb-fab-label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .mwb-fab { transition: none; } .mwb-fab:hover { transform: none; } }
+
+/* On a narrow screen the drawing engine puts undo and its menu along the bottom: lift the calculator clear of them while the board is open. */
+@media (max-width: 760px) {
+  body.mwb-open .mcalc-fab { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  body.mwb-open .mcalc-panel:not(.is-moved) { bottom: calc(76px + 64px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* The site's reward pop-ups also live bottom right: keep them above the buttons. */
+body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
+
+/* ---- the layer: full screen, above the lesson, below the calculator (2147482000+) */
+.mwb-layer {
+  position: fixed; inset: 0; z-index: 2147481000;
+  display: flex; flex-direction: column;
+  background: var(--wb-bg2);
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+.mwb-bar {
+  flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  min-height: 56px; padding: 8px 12px;
+  background: var(--wb-bg); border-bottom: 1px solid var(--wb-line);
+}
+.mwb-back, .mwb-tool, .mwb-select, .mwb-btn, .mwb-act {
+  font: 600 14px/1.1 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--wb-ink); background: var(--wb-key); border: 1px solid var(--wb-line); border-radius: 10px;
+  min-height: 40px; cursor: pointer;
+}
+.mwb-back { display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 8px; border-color: rgba(236, 239, 231, 0.34); }
+.mwb-back:hover, .mwb-tool:hover, .mwb-btn:hover, .mwb-act:hover:not([disabled]), .mwb-select:hover { background: var(--wb-key-hover); }
+.mwb-back svg, .mwb-tool svg, .mwb-act svg { width: 20px; height: 20px; display: block; flex: none; }
+.mwb-title { margin: 0 6px 0 4px; display: flex; flex-direction: column; min-width: 0; font-size: 15px; font-weight: 700; }
+.mwb-kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wb-accent); }
+.mwb-lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+.mwb-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.mwb-tool { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; }
+.mwb-tool[aria-pressed="true"], .mwb-tool[aria-expanded="true"] { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.18); }
+.mwb-count { font-variant-numeric: tabular-nums; color: var(--wb-muted); }
+.mwb-paper { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
+.mwb-select { padding: 0 10px; }
+.mwb-select option { color: #111; }
+.mwb-status { flex-basis: 100%; order: 9; margin: 0; font-size: 12.5px; color: var(--wb-muted); min-height: 1em; }
+.mwb-status[data-tone="warn"] { color: var(--wb-warn); }
+.mwb-status.is-saving::before, .mwb-status.is-pending::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--wb-accent); vertical-align: 1px; }
+.mwb-back:focus-visible, .mwb-tool:focus-visible, .mwb-select:focus-visible, .mwb-btn:focus-visible, .mwb-act:focus-visible, .mwb-page:focus-visible, .mwb-form input:focus-visible {
+  outline: 3px solid var(--wb-accent); outline-offset: 2px;
+}
+@media (min-width: 900px) { .mwb-status { flex-basis: auto; order: 0; max-width: 32ch; } }
+@media (max-width: 760px) {
+  .mwb-bar { gap: 6px; padding: 6px 8px; }
+  .mwb-tool-text, .mwb-back span, .mwb-title { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .mwb-tool, .mwb-back { min-width: 44px; min-height: 44px; justify-content: center; padding: 0 8px; }
+  .mwb-select { min-height: 44px; }
+  .mwb-tools { margin-left: 0; gap: 4px; flex-wrap: nowrap; }
+  .mwb-select { max-width: 96px; font-size: 13px; padding: 0 4px; }
+  .mwb-pages-btn { padding: 0 8px 0 6px; }
+  .mwb-status { font-size: 12px; }
+}
+@media (pointer: coarse) { .mwb-tool, .mwb-back, .mwb-select, .mwb-btn, .mwb-act { min-height: 44px; } .mwb-act { min-width: 44px; } }
+
+/* ---- pages panel and board */
+.mwb-main { flex: 1; min-height: 0; display: flex; }
+.mwb-pages {
+  flex: none; width: 216px; display: flex; flex-direction: column; min-height: 0;
+  background: var(--wb-bg); border-right: 1px solid var(--wb-line);
+}
+.mwb-page-list { list-style: none; margin: 0; padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.mwb-page {
+  width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px; text-align: left;
+  font: 600 13.5px/1.2 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--wb-ink);
+  background: transparent; border: 1px solid transparent; border-radius: 10px; cursor: pointer;
+}
+.mwb-page:hover { background: var(--wb-key); }
+.mwb-page.is-current { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.12); }
+.mwb-page-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mwb-thumb {
+  flex: none; width: 72px; height: 50px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  background: #fff; border: 1px solid rgba(0, 0, 0, 0.25);
+}
+.mwb-thumb[data-paper="graph"] { background-image: linear-gradient(to right, #dbe4ee 0 1px, transparent 1px), linear-gradient(to bottom, #dbe4ee 0 1px, transparent 1px); background-size: 6px 6px; }
+.mwb-thumb[data-paper="lined"] { background-image: linear-gradient(to bottom, #c9d6e6 0 1px, transparent 1px); background-size: 100% 8px; }
+.mwb-thumb[data-paper="dot"] { background-image: radial-gradient(circle at 1px 1px, #a9b8c9 0.8px, transparent 1.2px); background-size: 6px 6px; }
+.mwb-thumb img { max-width: 100%; max-height: 100%; display: block; mix-blend-mode: multiply; }
+.mwb-page-actions { flex: none; padding: 10px; border-top: 1px solid var(--wb-line); }
+.mwb-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.mwb-act { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+.mwb-act[disabled] { opacity: 0.35; cursor: default; }
+.mwb-form { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+.mwb-form p { margin: 0; }
+.mwb-form label { font-weight: 600; }
+.mwb-form input { font: 500 15px/1.2 'Public Sans', sans-serif; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--wb-line); background: var(--wb-bg2); color: var(--wb-ink); min-height: 40px; }
+.mwb-form-row { display: flex; gap: 6px; }
+.mwb-btn { flex: 1; padding: 0 10px; }
+.mwb-btn--go { background: var(--wb-accent); border-color: var(--wb-accent); color: #1a110c; }
+.mwb-btn--danger { background: #B8432A; border-color: #B8432A; color: #fff; }
+.mwb-board { position: relative; flex: 1; min-width: 0; min-height: 0; background: #fff; }
+.mwb-paper-layer, .mwb-host { position: absolute; inset: 0; }
+.mwb-paper-layer { pointer-events: none; }
+@media (max-width: 760px) {
+  .mwb-pages { position: absolute; z-index: 5; top: 0; bottom: 0; left: 0; width: min(240px, 80vw); box-shadow: 8px 0 24px rgba(0, 0, 0, 0.35); }
+  .mwb-main { position: relative; }
+}
+
+/* ---- the drawing engine inside our layer: no links out of the site */
+.mwb .excalidraw .sidebar-trigger,
+.mwb .excalidraw .default-sidebar-trigger,
+.mwb .excalidraw .help-icon,
+.mwb .excalidraw [data-testid="toolbar-embeddable"],
+.mwb .excalidraw [data-testid="toolbar-magicframe"],
+.mwb .excalidraw [data-testid="toolbar-mermaid"] { display: none !important; }

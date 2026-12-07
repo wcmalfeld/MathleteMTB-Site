@@ -1,6 +1,6 @@
 # Whiteboard: implementation plan
 
-**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 spike: engine and sync proven locally (2026-12-06); the Supabase Realtime half waits for the owner's go-ahead · **Drafted:** 2026-12-06
+**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built 2026-12-06 (docs/WHITEBOARD.md); next, its live check, then Phase 2 · **Drafted:** 2026-12-06
 
 The PRD (§20) asks for an inspection and a plan before any code. This is that plan. Nothing has been built yet.
 
@@ -137,11 +137,44 @@ All four recommendations were chosen:
 
 **Found and fixed in the spike:** merging without `reconcileElements` made the two boards keep renumbering each other's elements (versions climbed to 650 in seconds). With it, versions stay stable and deletions arrive every time.
 
-**Still to prove (needs the live Supabase project):**
-- the same sync over Supabase Realtime Broadcast
-- Presence (cursors)
-- a private channel refusing a signed-in outsider
-- the send policy blocking a student when Student Can Draw is off
+**The Realtime half (2026-12-06): proven on the live project. 46 of 46 checks pass, three runs in a row; the test accounts are deleted each time.**
+- **Tables:**
+  - a tutor starts boards only for their own students, and a student only for themself
+  - outsiders and signed-out visitors see nothing
+  - a student can join the waiting room but can't admit themself, change Can Draw or end the session
+- **Live channel:** the tutor and the admitted student join. Refused: a student still waiting, a signed-in outsider, a tutor who isn't this student's, anyone signed out, and anyone after the session ends.
+- **Sync:** updates go both ways, and the refused outsider receives nothing.
+- **Presence:** both people show as online, and cursors update. Presence arrives in batches, usually at once and sometimes after about a second.
+- **Excalidraw over Supabase, in two real browsers:**
+  - each person's drawing appears on the other's board, and the boards match
+  - the student's undo removes only their own stroke
+  - an outsider's board is refused and stays blank
+  - reopening the board brings the whole drawing back
+  - no errors
+- **Student Can Draw: OFF:** after the student rejoins, the server refuses their drawing updates. They can still watch, and their cursor still shows. Turning it back on works.
+- **Found: a channel already open keeps its permission.** Realtime checks the send rule when a channel is joined, not on every message. A student whose channel was open when the tutor turned drawing off could still send until they reconnected (measured). **Phase 2 must close this gap:**
+  - when the tutor turns Can Draw off, the tutor's browser ignores that student's drawing updates (the referee role it already has for protected work)
+  - the student's board reconnects when told to
+  - a tampered browser can ignore that request, but the tutor's referee still drops what it sends, and from its next join the server refuses it
+  - the saved copy is written from the tutor's side
+
+**Before the spike was proven: written, waiting for the owner to run the SQL.**
+- `supabase/whiteboard.sql` part 1: `whiteboard_sessions`, `whiteboard_participants` (with the waiting room and `can_draw`), their row-level security, and policies on `realtime.messages` for private `wb:<session id>` channels.
+- `scripts/test-whiteboard-live.mjs` (Node 22, no dependencies): throwaway tutor, student, outsider and unrelated tutor. It checks the table rules, then joins each account to the live channel to check sync, presence, refusals and Student Can Draw. It also measures whether a channel opened *before* Can Draw was turned off keeps sending (Realtime checks the policies when a channel joins).
+- A browser check (scratchpad, run through the test's `WB_BROWSER_CHECK` hook) draws with Excalidraw over the same live channel.
+
+**Phase 0 is complete.**
+
+## 6b. Phase 1: the core whiteboard (built 2026-12-06)
+
+What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`**.
+
+**Changes from this plan:**
+- Pages save the drawing engine's elements as JSON, not the Yjs document (§3's table). Phase 2 saves the same JSON from the tutor's side.
+- A tutor can read every board of their assigned students, as §3 says. Only the board's lead (its student, or the tutor running a live session) can change it.
+- The 50-page limit is a trigger, so a single request can't add more.
+
+**Owner decision (2026-12-06):** the whiteboard stays available during a lab's final challenge, as scratch paper (the calculator still steps aside there).
 
 ## 7. Not in this work (as the PRD says)
 

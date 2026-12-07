@@ -1,0 +1,2 @@
+import{a as r,c as e}from"./chunk-UZ5BLYZD.js";import"./chunk-GIK2URCW.js";import"./chunk-3S2KYHQA.js";import"./chunk-KGWEWERB.js";var i=import.meta.url?new URL(import.meta.url):void 0;typeof window>"u"&&typeof self<"u"&&(self.onmessage=async a=>{switch(a.data.command){case r.Subset:let t=await e(a.data.arrayBuffer,a.data.codePoints);self.postMessage(t,{transfer:[t]});break}});export{i as WorkerUrl};
+/*! For license information please see subset-worker.chunk-EJM4SH2W.js.LEGAL.txt */

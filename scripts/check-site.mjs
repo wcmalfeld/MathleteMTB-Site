@@ -1035,6 +1035,30 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Calculator: steps aside during a mission-shell final challenge (owner decision 2026-12-06)', /querySelector\('\.ms-final'\)/.test(read('js/calculator.js')) && /\bms-final'/.test(read('learning-lab/lesson-kit/missions.js')));
   check('Calculator: the lesson kit and lab modules don\'t know about it', !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /mcalc|MathleteCalculator|calculator\.js/.test(read('learning-lab/lesson-kit/' + f))));
   check('Calculator: its engine and state have offline unit tests (scripts/test-calculator.mjs)', existsSync(root + 'scripts/test-calculator.mjs'));
+
+  // ---- the whiteboard (docs/WHITEBOARD.md): one shared module on every lab page; the engine loads on click ----
+  const wbTag = /<script type="module" src="\.\.\/\.\.\/js\/whiteboard\.js(\?v=\d+)?"><\/script>/g;
+  const wbBad = labDirs.filter(d => (read(`learning-lab/${d}/index.html`).match(wbTag) || []).length !== 1);
+  check(`Whiteboard: all ${labDirs.length} lab pages load js/whiteboard.js once, as a module`, wbBad.length === 0, wbBad.join(', '));
+  const wbFiles = ['js/whiteboard.js', ...readdirSync(root + 'js/whiteboard').filter(f => f.endsWith('.js')).map(f => 'js/whiteboard/' + f)];
+  const wbSrc = wbFiles.map(f => read(f).replace(/^\s*\/\/.*$/gm, '')).join('\n');
+  check('Whiteboard: no innerHTML, eval() or new Function() in the site\'s whiteboard code', !/innerHTML|insertAdjacentHTML|document\.write|\beval\s*\(|new\s+Function\s*\(/.test(wbSrc));
+  check('Whiteboard: the button script is small and loads the workspace and engine only on click',
+    !/^\s*import\s/m.test(read('js/whiteboard.js')) && /import\('\.\/whiteboard\/workspace\.js/.test(read('js/whiteboard.js')) && read('js/whiteboard.js').length < 6000);
+  check('Whiteboard: it guards against a second instance, and its styles are scoped under .mwb',
+    /window\.MathleteWhiteboard \|\| document\.getElementById\(ROOT_ID\)/.test(read('js/whiteboard.js')) &&
+    read('css/whiteboard.css').split('\n').filter(l => /^[^\s@/*}][^{]*\{/.test(l)).every(l => l.split('{')[0].split(',').every(s => /^\s*(\.mwb|body\.mwb-(on|open) |body\.mcalc-on \.mwb)/.test(s) || !s.trim())));
+  const wbVendor = ['whiteboard-vendor.js', 'excalidraw.css', 'LICENSES.md', 'README.md', 'fonts/Excalifont'];
+  check('Whiteboard: the vendored engine is present, with its licences (js/vendor/whiteboard/, built by scripts/build-whiteboard-vendor.mjs)',
+    wbVendor.every(f => existsSync(root + 'js/vendor/whiteboard/' + f)) && /@excalidraw\/excalidraw 0\.18\.1 \(MIT\)/.test(read('js/vendor/whiteboard/LICENSES.md')), wbVendor.filter(f => !existsSync(root + 'js/vendor/whiteboard/' + f)).join(', '));
+  check('Whiteboard: no third-party URLs in the site\'s whiteboard code, and the engine\'s fonts come from our own copy',
+    !/https?:\/\//.test(wbSrc.replace(/'http:\/\/www\.w3\.org\/2000\/svg'/g, '')) && /window\.EXCALIDRAW_ASSET_PATH = VENDOR/.test(read('js/whiteboard/workspace.js')) && !existsSync(root + 'js/vendor/whiteboard/fonts/Xiaolai'));
+  check('Whiteboard: the engine\'s outside links are switched off (AI, embeds, image upload, file menus, library)',
+    /aiEnabled: false/.test(read('js/whiteboard/workspace.js')) && /validateEmbeddable: \(\) => false/.test(read('js/whiteboard/workspace.js')) &&
+    /tools: \{ image: false \}/.test(read('js/whiteboard/workspace.js')) && /loadScene: false/.test(read('js/whiteboard/workspace.js')) && /\.default-sidebar-trigger/.test(read('css/whiteboard.css')));
+  check('Whiteboard: the lesson kit and lab modules don\'t know about it', !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /mwb|MathleteWhiteboard|whiteboard\.js/.test(read('learning-lab/lesson-kit/' + f))));
+  check('Whiteboard: offline unit tests (scripts/test-whiteboard.mjs) and the live database test (scripts/test-whiteboard-live.mjs) exist',
+    existsSync(root + 'scripts/test-whiteboard.mjs') && existsSync(root + 'scripts/test-whiteboard-live.mjs'));
 }
 
 // ---- secrets / private files in the repo ----
