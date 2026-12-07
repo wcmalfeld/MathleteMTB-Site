@@ -14,6 +14,9 @@ import { mount } from './drawing-board.js?v=2';   // versioned so a changed lab 
 const GAME = 'drawing-board';
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
 
 function onAttempt(r) {
@@ -47,7 +50,7 @@ function exitLink() {
 }
 
 mount(document.getElementById('drawing-board'), {
-  onAttempt, onComplete, backLink: exitLink(),
+  onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Segments and Angles', href: '../../classes/geometry/segments-and-angles/' }, { label: 'Drawing Board' }]
 });

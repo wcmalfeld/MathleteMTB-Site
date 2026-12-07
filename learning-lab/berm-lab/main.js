@@ -10,6 +10,9 @@ import { mount } from './berm-lab.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 
 function onAttempt(r) {
   if (!MP) return;
@@ -39,4 +42,4 @@ function backLink() {
   return { href: '../../learning-lab/engineering/', label: 'Back to Engineering Lab' };
 }
 
-mount(document.getElementById('berm-lab'), { onAttempt, onComplete, backLink: backLink() });
+mount(document.getElementById('berm-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });

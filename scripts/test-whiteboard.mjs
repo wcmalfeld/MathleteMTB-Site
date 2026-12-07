@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Offline unit tests for the whiteboard's plain modules (js/whiteboard/paper.js,
-// pages.js, store.js). No browser, no network:
+// pages.js, store.js, and for live sessions binding.js, live.js, session.js).
+// No browser, no network (the shared map is a small stand-in for Yjs here; the
+// real one is exercised by the browser run in scripts/test-whiteboard-live.mjs):
 //   node scripts/test-whiteboard.mjs
 // The live database rules are tested by scripts/test-whiteboard-live.mjs.
 
@@ -8,6 +10,9 @@ import { PAPERS, isPaper, paperCss, paperMarks, mod, GRID, MAJOR, LINE } from '.
 import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, MAX_PAGES, MAX_TITLE } from '../js/whiteboard/pages.js';
 import { pageSig, changes, localStore, accountStore } from '../js/whiteboard/store.js';
 import { labContext } from '../js/whiteboard/workspace.js';
+import { bindPage, refereeChanges, lockFor } from '../js/whiteboard/binding.js';
+import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES } from '../js/whiteboard/live.js';
+import { sessionApi, inviteLink, joinIdFrom } from '../js/whiteboard/session.js';
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail) => { ok ? pass++ : fail++; if (!ok) console.log('FAIL  ' + name + (detail !== undefined ? '  ' + JSON.stringify(detail) : '')); };
@@ -172,6 +177,215 @@ check('account: unsaved work is kept per person, so another account on this brow
 check('the board is tied to the lab it was opened from', labContext({ pathname: '/learning-lab/wheel-bench/' }, 'Wheel Bench: circles at the bike shop — Mathlete MTB').labId === 'wheel-bench' &&
   labContext({ pathname: '/learning-lab/wheel-bench/' }, 'Wheel Bench: circles — Mathlete MTB').labTitle === 'Wheel Bench');
 check('outside a lab, the board is a general scratch board', labContext({ pathname: '/index.html' }, 'Mathlete').labId === 'scratch');
+
+// ---------------------------------------------------------------- live: a stand-in for the shared document
+// Maps with observe/transact like Yjs, and two "browsers" linked by a pretend network.
+function fakeDoc() {
+  const maps = new Map();
+  let tx = null;
+  const doc = {
+    getMap(name) { if (!maps.has(name)) maps.set(name, fakeMap(doc)); return maps.get(name); },
+    transact(fn, origin = null) {
+      if (tx) { fn(); return; }
+      tx = { origin, changed: new Map() };
+      try { fn(); } finally {
+        const t = tx; tx = null;
+        for (const [m, keys] of t.changed) m.fire(keys, t);
+      }
+    },
+    note(m, k, old) { const keys = tx.changed.get(m) || new Map(); if (!keys.has(k)) keys.set(k, { oldValue: old }); tx.changed.set(m, keys); },
+    get inTx() { return !!tx; }
+  };
+  return doc;
+}
+function fakeMap(doc) {
+  const data = new Map(), obs = [];
+  const m = {
+    doc,
+    get: k => data.get(k), has: k => data.has(k), values: () => data.values(), get size() { return data.size; },
+    set(k, v) { if (!doc.inTx) return doc.transact(() => m.set(k, v)); doc.note(m, k, data.get(k)); data.set(k, v); },
+    observe: f => obs.push(f), unobserve: f => { const i = obs.indexOf(f); if (i >= 0) obs.splice(i, 1); },
+    fire(keys, t) { const ev = { keysChanged: new Set(keys.keys()), changes: { keys } }; for (const f of [...obs]) f(ev, t); }
+  };
+  return m;
+}
+// The drawing engine: a scene of elements; reconcile keeps the higher version (as the engine does).
+function fakeEngine() {
+  let els = [];
+  return {
+    getSceneElementsIncludingDeleted: () => els, getAppState: () => ({}),
+    updateScene({ elements }) { if (elements) els = elements; },
+    draw(e) { els = [...els.filter(x => x.id !== e.id), e]; },
+    find: id => els.find(e => e.id === id)
+  };
+}
+const reconcile = (local, remote) => {
+  const out = new Map(local.map(e => [e.id, e]));
+  for (const r of remote) { const l = out.get(r.id); if (!l || r.version > l.version) out.set(r.id, r); }
+  return [...out.values()];
+};
+const NEVER = { NEVER: 'never' };
+const tick = () => new Promise(r => setTimeout(r, 0));
+// Two browsers: what one writes locally reaches the other (origin { from }).
+function pair() {
+  const T = { me: 'tutor', doc: fakeDoc(), api: fakeEngine() }, S = { me: 'student', doc: fakeDoc(), api: fakeEngine() };
+  for (const [a, b] of [[T, S], [S, T]]) {
+    a.doc.getMap('p:1').observe((ev, t) => {
+      if (t.origin !== 'local' || a.offline) return;
+      const vals = [...ev.keysChanged].map(k => [k, JSON.parse(JSON.stringify(a.doc.getMap('p:1').get(k)))]);
+      b.doc.transact(() => { for (const [k, v] of vals) b.doc.getMap('p:1').set(k, v); }, { from: a.me });
+    });
+  }
+  return { T, S };
+}
+const live = { protect: true, rows: { student: { admitted: true, can_draw: true } } };
+function bindBoth({ T, S }) {
+  T.b = bindPage({ api: T.api, ymap: T.doc.getMap('p:1'), me: 'tutor', reconcileElements: reconcile, CaptureUpdateAction: NEVER,
+    guard: (changes, origin) => refereeChanges(changes, { origin, me: 'tutor', protect: live.protect, tutorIds: ['tutor'], canDraw: id => { const r = live.rows[id]; return !r || (r.admitted && r.can_draw); } }) });
+  S.b = bindPage({ api: S.api, ymap: S.doc.getMap('p:1'), me: 'student', reconcileElements: reconcile, CaptureUpdateAction: NEVER,
+    decorate: e => lockFor({ protect: live.protect, tutorIds: ['tutor'], ymap: S.doc.getMap('p:1') })(e) });
+}
+let net = pair(); bindBoth(net);
+let { T, S } = net;
+T.api.draw(el('t1')); T.b.pushLocal();
+check('live: the tutor draws; the shared copy records who drew it (by) and who changed it last', T.doc.getMap('p:1').get('t1').customData.by === 'tutor' && T.doc.getMap('p:1').get('t1').customData.last === 'tutor');
+check('...and the student\'s board shows it', S.api.find('t1') && S.api.find('t1').version === 1);
+check('...without the engine sharing the map\'s own object (the engine changes elements in place)', S.api.find('t1') !== S.doc.getMap('p:1').get('t1'));
+check('pushing again sends nothing new', T.b.pushLocal() === 0 && S.b.pushLocal() === 0);
+check('the tutor\'s work is locked on the student\'s screen while it\'s protected', S.api.find('t1').locked === true);
+check('...but the lock stays on that screen: the shared copy isn\'t locked', !S.doc.getMap('p:1').get('t1').locked && !T.api.find('t1').locked);
+S.api.draw(el('s1')); S.b.pushLocal();
+check('the student draws; the tutor sees it, marked as the student\'s', T.api.find('s1') && T.doc.getMap('p:1').get('s1').customData.by === 'student');
+S.api.draw({ ...el('t1', 2), x: 99 }); S.b.pushLocal(); await tick();
+check('protected: the student changes the tutor\'s drawing; the tutor\'s browser refuses it', T.api.find('t1').x === undefined && T.api.find('t1').version === 3, T.api.find('t1'));
+check('...and puts it back for the student too (a higher version, so it wins)', S.api.find('t1').x === undefined && S.api.find('t1').version === 3, S.api.find('t1'));
+S.api.draw({ ...el('t1', 4), isDeleted: true }); S.b.pushLocal(); await tick();
+check('protected: the student can\'t erase the tutor\'s drawing either', !T.api.find('t1').isDeleted && !S.api.find('t1').isDeleted);
+T.api.draw({ ...el('s1', 2), x: 5 }); T.b.pushLocal();
+check('the tutor can change the student\'s drawing', S.api.find('s1').x === 5);
+check('...and it stays the student\'s (by), changed last by the tutor', S.doc.getMap('p:1').get('s1').customData.by === 'student' && S.doc.getMap('p:1').get('s1').customData.last === 'tutor');
+S.api.draw({ ...el('s1', 3), x: 6 }); S.b.pushLocal(); await tick();
+check('the student can still change their own drawing after the tutor touched it', T.api.find('s1').x === 6);
+live.protect = false; S.b.redecorate();
+check('protection off: the tutor\'s work unlocks on the student\'s screen', !S.api.find('t1').locked);
+S.api.draw({ ...el('t1', 6), x: 42 }); S.b.pushLocal(); await tick();
+check('...and the student may change it', T.api.find('t1').x === 42 && S.api.find('t1').x === 42);
+live.protect = true; S.b.redecorate();
+check('protection on again: locked again', S.api.find('t1').locked === true);
+live.rows.student.can_draw = false;
+S.api.draw(el('s2')); S.b.pushLocal(); await tick();
+check('drawing off: something the student still sends is removed by the tutor\'s browser', T.api.find('s2').isDeleted === true && S.api.find('s2').isDeleted === true);
+S.api.draw({ ...el('s1', 4), x: 7 }); S.b.pushLocal(); await tick();
+check('...and a change to their own drawing is undone', T.api.find('s1').x === 6 && S.api.find('s1').x === 6, [T.api.find('s1'), S.api.find('s1')]);
+live.rows.student.can_draw = true;
+// offline: the student keeps drawing; it's kept and sent when they're back (catching up = sending the map's contents)
+S.offline = true; S.api.draw(el('s3')); S.b.pushLocal();
+check('offline: what the student draws stays on their board', S.api.find('s3') && !T.api.find('s3'));
+S.offline = false;
+T.doc.transact(() => T.doc.getMap('p:1').set('s3', JSON.parse(JSON.stringify(S.doc.getMap('p:1').get('s3')))), { from: 'student', sync: true });
+check('...and arrives when they\'re back', T.api.find('s3') && T.api.find('s3').customData.by === 'student');
+// repair: the shared copy goes back to an older version (two browsers started the board at once): the newer one is put back
+T.doc.transact(() => T.doc.getMap('p:1').set('s1', { ...T.doc.getMap('p:1').get('s1'), version: 1, x: 0 }), { from: 'student', sync: true });
+await tick();
+check('repair: an older shared copy doesn\'t replace a newer drawing, and the newer one is written back', T.api.find('s1').x === 6 && T.doc.getMap('p:1').get('s1').version === T.api.find('s1').version);
+T.b.unbind();
+S.api.draw(el('s4')); S.b.pushLocal();
+check('unbound: a page that\'s no longer open isn\'t drawn into the engine', !T.api.find('s4'));
+// the referee on its own
+const old = { ...el('k', 3), customData: { by: 'tutor', last: 'tutor' } };
+check('referee: the tutor\'s own change is never refused', !refereeChanges([{ id: 'k', oldValue: old, newValue: { ...old, version: 4, customData: { by: 'tutor', last: 'tutor' } } }], { origin: { from: 'tutor' }, me: 'tutor', protect: true, tutorIds: ['tutor'], canDraw: () => false }).length);
+check('referee: a catch-up from the student that carries the tutor\'s own change is fine',
+  !refereeChanges([{ id: 'k', oldValue: old, newValue: { ...old, version: 4, customData: { by: 'tutor', last: 'tutor' } } }], { origin: { from: 'student', sync: true }, me: 'tutor', protect: true, tutorIds: ['tutor'], canDraw: () => true }).length);
+let back = refereeChanges([{ id: 'k', oldValue: old, newValue: { ...old, version: 9, x: 1, customData: { by: 'tutor', last: 'student' } } }], { origin: { from: 'student' }, me: 'tutor', protect: true, tutorIds: ['tutor'], canDraw: () => true });
+check('referee: a refused change is put back as it was, with a version above both', back.length === 1 && back[0].version === 10 && back[0].x === undefined);
+back = refereeChanges([{ id: 'n', oldValue: undefined, newValue: { ...el('n', 1), customData: { by: 'student', last: 'student' } } }], { origin: { from: 'student' }, me: 'tutor', protect: true, tutorIds: ['tutor'], canDraw: () => false });
+check('referee: a new element from someone who can\'t draw is deleted', back.length === 1 && back[0].isDeleted && back[0].version === 2);
+
+// ---------------------------------------------------------------- live: the channel's helpers
+check('the channel is named by session and epoch (the database checks both)', topicFor('abc', 3) === 'wb:abc:3' && topicFor('abc') === 'wb:abc:0');
+const bytes = Uint8Array.from({ length: 70000 }, (_, i) => (i * 37) % 256);
+check('updates travel as base64, unchanged', fromB64(toB64(bytes)).every((b, i) => b === bytes[i]));
+const long = toB64(bytes), parts = split(long);
+check('a large update is split into parts under the message size', parts.length === Math.ceil(long.length / PART) && parts.every(p => p.u.length <= PART && p.n === parts.length));
+check('a small one isn\'t split', split('abc').length === 1 && !split('abc')[0].n);
+let J = joiner();
+const got2 = [...parts].reverse().map(p => J({ ...p, from: 'x' }));
+check('the parts are put back together, in any order', got2.filter(Boolean).length === 1 && got2[got2.length - 1] === long);
+let t0 = 0; J = joiner(() => t0);
+J({ ...parts[0], from: 'x' }); t0 = 60000; J({ u: 'z', id: 'other', i: 0, n: 2, from: 'y' });
+check('parts that never complete are dropped after 30 s', J({ ...parts[1], from: 'x' }) === null);
+const ld = fakeDoc();
+check('no pages yet: the board hasn\'t arrived', readPages(ld).length === 0);
+const lp1 = { ...newPage('graph', [el('a', 2)]), title: 'Warm-up' }, lp2 = { ...newPage(), page_order: 1 };
+seed(ld, [lp1, lp2], lp1.id);
+let rp = readPages(ld);
+check('seed: the saved pages start the shared board, with their drawings and paper', rp.length === 2 && rp[0].title === 'Warm-up' && rp[0].background_type === 'graph' && rp[0].canvas_state.elements[0].id === 'a' && ld.getMap('meta').get('current') === lp1.id);
+check('only page details go in the shared page list (drawings live in each page\'s map)', JSON.stringify(ld.getMap('meta').get('pages')[0]) === JSON.stringify(metaOf(lp1)) && !('canvas_state' in ld.getMap('meta').get('pages')[0]));
+ld.getMap('p:' + lp1.id).set('gone', { ...el('gone', 3), isDeleted: true });
+check('erased elements aren\'t saved as part of a page', !readPages(ld)[0].canvas_state.elements.some(e => e.id === 'gone'));
+const dup = duplicatePage(readPages(ld), 0);
+writePages(ld, dup.pages, dup.pages[dup.current].id);
+rp = readPages(ld);
+check('the tutor duplicates a page: everyone gets the copy, with its drawing, and moves to it', rp.length === 3 && rp[1].canvas_state.elements.length === 1 && ld.getMap('meta').get('current') === rp[1].id);
+let fired = 0; ld.getMap('meta').observe(() => fired++);
+writePages(ld, readPages(ld), ld.getMap('meta').get('current'));
+check('writing the same pages again changes nothing (no needless updates)', fired === 0);
+
+// The engine's own pointer colour (Excalidraw 0.18.1: hsl(|hash(id)| % 37 × 10, 100%, 83%)), copied here to check against.
+const engineColour = id => { let t = 0; for (let i = 0; i < id.length; i++) t = (t << 5) - t + id.charCodeAt(i); return `hsl(${Math.abs(t) % 37 * 10}, 100%, 83%)`; };
+const uids = ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222', 'a9e0c7d2-5b1f-4e8a-9c3d-0f6b2e7a1c45'];
+const looks = uids.map((u, i) => colourFor(u, i));
+check('colours: each person\'s pointer key gives the engine exactly the colour shown in the panel', looks.every(l => engineColour(l.key) === l.color));
+check('colours: the tutor is orange, students blue then green, so tutor and student never match', looks.map(l => hueOfKey(l.key)).join() === HUES.slice(0, 3).map(h => h * 10).join() && new Set(looks.map(l => l.color)).size === 3);
+check('colours: the same person always gets the same key', colourFor(uids[1], 1).key === looks[1].key);
+
+// ---------------------------------------------------------------- live: sessions in the database
+check('the invitation link opens the session\'s lab with #wb-join', inviteLink({ id: 'S1', activity_id: 'uplift' }, { href: 'https://mathletemtb.com/learning-lab/wheel-bench/?from=x#top' }) === 'https://mathletemtb.com/learning-lab/uplift/#wb-join=S1');
+const sid = '0a1b2c3d-1111-4222-8333-444455556666';
+check('only a well-formed invitation is read from the address', joinIdFrom('#wb-join=' + sid) === sid && joinIdFrom('#wb-join=nope') === null && joinIdFrom('#top') === null);
+function fakeSb2() {
+  const base = fakeSb();
+  base.db.whiteboard_participants = []; base.db.profiles = [{ user_id: 'tutor', display_name: 'Coach Kim' }, { user_id: 'stu', display_name: 'Ava' }, { user_id: 'stu2', display_name: 'Ben' }];
+  const from = base.from;
+  base.from = table => {
+    const ch = from(table);
+    const ins = ch.insert;
+    ch.insert = rows => {
+      if (table === 'whiteboard_participants' && base.db.whiteboard_participants.some(r => r.session_id === rows.session_id && r.user_id === rows.user_id)) {
+        const failed = { then: ok => Promise.resolve({ data: null, error: { code: '23505', message: 'duplicate key' } }).then(ok) };
+        return failed;
+      }
+      return ins(rows);
+    };
+    ch.not = () => ch;
+    return ch;
+  };
+  base.rpc = async name => ({ data: name === 'my_student_ids' ? ['stu2', 'stu'] : name === 'my_role' ? 'tutor' : null, error: null });
+  return base;
+}
+const sb2 = fakeSb2(), api = sessionApi({ sb: sb2, me: 'tutor' });
+check('tutor: their students, by name', JSON.stringify(await api.students()) === JSON.stringify([{ id: 'stu', name: 'Ava' }, { id: 'stu2', name: 'Ben' }]));
+const ses = await api.start({ studentId: 'stu', labId: 'uplift', title: 'Uplift' });
+check('tutor: starting a session ties it to the student and the lab, run by the tutor', ses.student_id === 'stu' && ses.tutor_id === 'tutor' && ses.activity_id === 'uplift' && ses.created_by === 'tutor');
+check('...and lets the tutor in (admitted, can draw)', sb2.db.whiteboard_participants.length === 1 && sb2.db.whiteboard_participants[0].role === 'tutor' && sb2.db.whiteboard_participants[0].admitted);
+await api.enterAsTutor(ses);
+check('...resuming doesn\'t add the tutor twice', sb2.db.whiteboard_participants.length === 1);
+const stuApi = sessionApi({ sb: sb2, me: 'stu' });
+await stuApi.knock(ses.id); await stuApi.knock(ses.id);
+check('student: asking to join puts them in the waiting room once (not admitted)', sb2.db.whiteboard_participants.filter(r => r.user_id === 'stu').length === 1 && !sb2.db.whiteboard_participants.find(r => r.user_id === 'stu').admitted);
+let ppl = await api.participants(ses.id);
+check('tutor: the waiting room shows the student by name', ppl.some(r => r.user_id === 'stu' && r.name === 'Ava' && !r.admitted));
+await api.admit(ses.id, 'stu', false);
+check('tutor: letting them in uses the session\'s Can Draw setting', (await stuApi.myRow(ses.id)).admitted && (await stuApi.myRow(ses.id)).can_draw === false);
+sb2.db.whiteboard_sessions[0].channel_epoch = 0;
+let s2 = await api.nextEpoch({ ...ses, channel_epoch: 0 });
+check('tutor: the channel moves on to the next epoch', s2.channel_epoch === 1);
+s2 = await api.nextEpoch({ ...ses, channel_epoch: 0 });
+check('...and if it already moved on, the current epoch is used (never goes back)', s2.channel_epoch === 1);
+await api.remove(ses.id, 'stu');
+check('tutor: removing the student deletes their place', !(await stuApi.myRow(ses.id)));
+await api.end(ses.id);
+check('tutor: ending the session marks it ended', sb2.db.whiteboard_sessions[0].status === 'ended' && !!sb2.db.whiteboard_sessions[0].ended_at);
 
 console.log(`${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

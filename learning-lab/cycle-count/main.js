@@ -14,6 +14,9 @@ import { mount } from './cycle-count.js';
 const GAME = 'cycle-count';
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
 
 function onAttempt(r) {
@@ -47,7 +50,7 @@ function exitLink() {
 }
 
 mount(document.getElementById('cycle-count'), {
-  onAttempt, onComplete, backLink: exitLink(),
+  onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Arithmetic Sequences', href: '../../classes/algebra-2/arithmetic-sequences/' }, { label: 'Cycle Count' }]
 });

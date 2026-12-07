@@ -20,6 +20,7 @@
 .lsn .ms-pips .ms-pip-flag.is-part { color: var(--unk); background: transparent; }
 .lsn .ms-pips .ms-pip-flag.is-done { color: var(--ok); background: transparent; }
 .lsn .ms-exit { border: 1px solid var(--rule); padding: 6px 12px; }
+.lsn .ms-fresh { white-space: nowrap; }
 .lsn .ms-open-grid { display: grid; gap: 28px; align-items: center; padding: 18px 0 10px; }
 .lsn .ms-open-h span { color: inherit; }   /* titles are one colour (white): no accent half */
 .lsn .ms-open-h { margin-bottom: 20px; }

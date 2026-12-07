@@ -57,6 +57,7 @@ button{font:inherit;cursor:pointer}
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;
   background-image:repeating-linear-gradient(178deg, transparent 0 9px, color-mix(in srgb,var(--wood-2) 55%,transparent) 9px 10px);}
 .sign h1{font-weight:900;font-size:clamp(28px,5vw,44px);letter-spacing:.08em;text-transform:uppercase}
+.sign .fresh{margin-top:8px;color:inherit;border-color:currentColor}
 .sign .sub{font-size:13px;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
 .crew{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0}
 .crew .rank{font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase}
@@ -206,6 +207,7 @@ textarea{min-height:110px;resize:vertical}
     <div>
       <div class="sub">Trail crew work orders</div>
       <h1>Trail Builder</h1>
+      <button type="button" class="btn sm fresh" data-fresh-start data-name="Trail Builder" data-keys="tb-layer,tb-network,tb-region" title="Clear your answers, hints and saved work in this lab and start again">Fresh start</button>
     </div>
     <div class="crew" id="crew"></div>
   </header>
@@ -1103,6 +1105,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 <!-- Lock In: focus music (docs/LOCK-IN.md). -->
 <script src="../../js/lock-in.js?v=2" defer></script>
 <script type="module" src="../../js/calculator.js?v=1"></script>
-<script type="module" src="../../js/whiteboard.js?v=2"></script>
+<script src="../../js/fresh-start.js?v=1" defer></script>
+<script type="module" src="../../js/whiteboard.js?v=3"></script>
 </body>
 </html>

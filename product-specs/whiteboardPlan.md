@@ -1,6 +1,6 @@
 # Whiteboard: implementation plan
 
-**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; next, Phase 2 · **Drafted:** 2026-12-06
+**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; Phase 2 (live tutoring) built 2026-12-07, live test pending whiteboard.sql part 3 · **Drafted:** 2026-12-06
 
 The PRD (§20) asks for an inspection and a plan before any code. This is that plan. Nothing has been built yet.
 
@@ -175,6 +175,20 @@ What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`**.
 - The 50-page limit is a trigger, so a single request can't add more.
 
 **Owner decision (2026-12-06):** the whiteboard stays available during a lab's final challenge, as scratch paper (the calculator still steps aside there).
+
+## 6c. Phase 2: live tutoring (built 2026-12-07)
+
+What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → Live tutoring.
+
+**How the Phase 0 gap is closed:** when the tutor changes Can Draw or removes someone, the session's `channel_epoch` moves on (`supabase/whiteboard.sql` part 3) and the channel is named `wb:<session>:<epoch>`. Everyone still allowed in joins the new channel and is checked afresh; the old one is left empty, so a channel opened earlier reaches nobody. The tutor's browser also refuses anything sent by someone who can't draw.
+
+**Changes from this plan:**
+- The invitation is the lab's address with `#wb-join=<session>`, not a separate token. That's safe because only the session's own student can ask to join, and the tutor must let them in. The tutor can close and reopen it (`invite_open`).
+- A session has one tutor and one student (the session's `tutor_id` and `student_id`), as part 1's rules already said.
+- Pages, the paper and moving between pages follow the tutor. The student draws, but doesn't manage pages.
+- Pointer colours: the drawing engine colours a pointer from a hash of the collaborator's id, so each person is given a key that lands on their colour (the tutor orange, the student blue), and the panel shows the same colour.
+
+**Not yet:** a second tutor or a parent watching, a cursor for a student whose drawing is off (they can't send on the channel), and a list of past sessions (Phase 3).
 
 ## 7. Not in this work (as the PRD says)
 

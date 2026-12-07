@@ -181,7 +181,9 @@ async function main() {
   r = await as('S', 'POST', '/rest/v1/whiteboard_participants', { body: { session_id: session.id, user_id: people.S.id, role: 'student' }, headers: { Prefer: 'return=minimal' } });
   record('The student can join the waiting room', r.ok, r.text);
 
-  const topic = 'wb:' + session.id;
+  // The channel is named by session and epoch (part 3): 'wb:<session id>:<epoch>'.
+  const topicAt = n => `wb:${session.id}:${n}`;
+  const topic = topicAt(0);
   const sWaiting = await connect('S', topic);
   record('Live channel: a student still waiting is refused', !joinedOk(sWaiting), sWaiting.joined);
   sWaiting.close();
@@ -196,6 +198,9 @@ async function main() {
   record('Live channel: the tutor joins the private channel', joinedOk(t), t.joined);
   const s = await connect('S', topic);
   record('Live channel: the admitted student joins', joinedOk(s), s.joined);
+  const oldName = await connect('T', 'wb:' + session.id);
+  record('Live channel: the old name without an epoch is refused', !joinedOk(oldName), oldName.joined);
+  oldName.close();
   const o = await connect('O', topic);
   record('Live channel: a signed-in outsider is refused', !joinedOk(o), o.joined);
   const u = await connect('U', topic);
@@ -252,6 +257,61 @@ async function main() {
   const s3 = await connect('S', topic); await wait(500);
   let m6 = msg('S'); ack = await s3.send(m6); await wait(1200);
   record('Can Draw back on: the student\'s updates arrive again', joinedOk(s3) && t.got(m6.id), { joined: s3.joined, ack });
+
+  // --- part 3: moving the channel on (epoch) when the tutor changes permissions ---
+  const patchMe = (who, body) => as(who, 'PATCH', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { body, headers: { Prefer: 'return=representation' } });
+  const patchSession = (who, body) => as(who, 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body, headers: { Prefer: 'return=representation' } });
+  r = await patchSession('S', { channel_epoch: 1 });
+  record('Epoch: the student cannot move the channel on', rows(r).length === 0, r.text);
+  await patchMe('T', { can_draw: false });
+  r = await patchSession('T', { channel_epoch: 1 });
+  record('Epoch: the tutor turns Can Draw off and moves the channel on', rows(r).length === 1 && rows(r)[0].channel_epoch === 1, r.text);
+  const t1 = await connect('T', topicAt(1));
+  record('Epoch: the tutor joins the new channel', joinedOk(t1), t1.joined);
+  await wait(500);
+  let m7 = msg('S'); await s3.send(m7); await wait(1200);
+  record('Epoch: the student\'s channel from before (opened while they could draw) reaches nobody now', !t1.got(m7.id));
+  const sOld = await connect('S', topic);
+  record('Epoch: the old channel can\'t be joined any more', !joinedOk(sOld), sOld.joined);
+  sOld.close();
+  const s5 = await connect('S', topicAt(1));
+  record('Epoch: the student joins the new channel to watch', joinedOk(s5), s5.joined);
+  await wait(500);
+  let m8 = msg('T'); await t1.send(m8); await wait(1200);
+  record('Epoch: ...receives the tutor\'s drawing there', s5.got(m8.id), s5.inbox.length);
+  let m9 = msg('S'); await s5.send(m9); await wait(1500);
+  record('Epoch: ...and can\'t draw there (Can Draw is off)', !t1.got(m9.id));
+  await patchMe('T', { can_draw: true }); await patchSession('T', { channel_epoch: 2 });
+  const t2 = await connect('T', topicAt(2)), s6 = await connect('S', topicAt(2)); await wait(500);
+  let m10 = msg('S'); await s6.send(m10); await wait(1200);
+  record('Epoch: Can Draw back on and moved on: the student draws again', joinedOk(s6) && t2.got(m10.id), { joined: s6.joined });
+
+  // removing the student, and the invitation
+  r = await as('T', 'DELETE', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { headers: { Prefer: 'return=representation' } });
+  await patchSession('T', { channel_epoch: 3 });
+  record('Remove: the tutor removes the student', rows(r).length === 1, r.text);
+  const sGone = await connect('S', topicAt(3));
+  record('Remove: the removed student can\'t join the moved-on channel', !joinedOk(sGone), sGone.joined);
+  sGone.close();
+  r = await patchSession('S', { invite_open: true });
+  record('Invitation: the student cannot open or close it', rows(r).length === 0, r.text);
+  r = await patchSession('T', { invite_open: false });
+  record('Invitation: the tutor closes it', rows(r).length === 1 && rows(r)[0].invite_open === false, r.text);
+  r = await as('S', 'POST', '/rest/v1/whiteboard_participants', { body: { session_id: session.id, user_id: people.S.id, role: 'student' }, headers: { Prefer: 'return=minimal' } });
+  record('Invitation closed: the student can\'t ask to join', !r.ok, `HTTP ${r.status}`);
+  await patchSession('T', { invite_open: true });
+  r = await as('S', 'POST', '/rest/v1/whiteboard_participants', { body: { session_id: session.id, user_id: people.S.id, role: 'student' }, headers: { Prefer: 'return=minimal' } });
+  record('Invitation reopened: the student asks again (waiting room)', r.ok, r.text);
+  r = await as('T', 'PATCH', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { body: { admitted: true }, headers: { Prefer: 'return=representation' } });
+  record('...and the tutor lets them back in', rows(r).length === 1 && rows(r)[0].admitted, r.text);
+  const s7 = await connect('S', topicAt(3));
+  record('...who can join the current channel again', joinedOk(s7), s7.joined);
+  r = await patchSession('S', { protect_tutor_work: false });
+  record('Protect: the student cannot switch off protection of the tutor\'s work', rows(r).length === 0, r.text);
+  r = await patchSession('T', { protect_tutor_work: false });
+  record('Protect: the tutor can', rows(r).length === 1 && rows(r)[0].protect_tutor_work === false, r.text);
+  await patchSession('T', { protect_tutor_work: true });
+  session.channel_epoch = 3;
 
   // --- ending the session closes the channel to new joins ---
   r = await as('S', 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body: { status: 'ended' }, headers: { Prefer: 'return=representation' } });
@@ -316,7 +376,7 @@ async function main() {
   }
   r = await as('T', 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body: { status: 'ended', ended_at: new Date().toISOString() }, headers: { Prefer: 'return=representation' } });
   record('The tutor ends the session', rows(r).length === 1 && rows(r)[0].status === 'ended', r.text);
-  const late = await connect('S', topic);
+  const late = await connect('S', topicAt(3));
   record('Live channel: nobody can join an ended session', !joinedOk(late), late.joined);
 
   return { staleDelivered };

@@ -3,7 +3,7 @@
 // write-up docs/WHITEBOARD.md).
 //
 // One shared site script, loaded by every lab page with a single tag:
-//   <script type="module" src="../../js/whiteboard.js?v=2"></script>
+//   <script type="module" src="../../js/whiteboard.js?v=3"></script>
 // check-site makes sure every lab page loads it, once. The lesson kit and the
 // labs know nothing about it.
 //
@@ -21,7 +21,7 @@ const ROOT_ID = 'mwb-root';
 function mount() {
   if (window.MathleteWhiteboard || document.getElementById(ROOT_ID)) return;   // one per page
 
-  const href = new URL('../css/whiteboard.css?v=3', import.meta.url).href;
+  const href = new URL('../css/whiteboard.css?v=4', import.meta.url).href;
   if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(l => l.href === href)) {
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.appendChild(link);
   }
@@ -64,7 +64,7 @@ function mount() {
     opening = true; btn.setAttribute('aria-busy', 'true'); group.classList.add('is-loading'); group.classList.remove('is-error'); group.removeAttribute('title');
     try {
       if (!workspace) {
-        const m = await import('./whiteboard/workspace.js?v=3');
+        const m = await import('./whiteboard/workspace.js?v=4');
         workspace = await m.createWorkspace({ root, openers: { full: fullBtn, scratch: scratchBtn } });
       }
       await workspace.open(mode);
@@ -78,7 +78,11 @@ function mount() {
   }
   fullBtn.addEventListener('click', () => open('full'));
   scratchBtn.addEventListener('click', () => open('scratch'));
-  window.MathleteWhiteboard = { open, close: () => workspace && workspace.close(), get mode() { return workspace ? workspace.mode : null; } };
+  window.MathleteWhiteboard = { open, close: () => workspace && workspace.close(), get mode() { return workspace ? workspace.mode : null; }, get workspace() { return workspace; } };
+  // An invitation link from a tutor (…/#wb-join=<session>) opens the board and asks to join their live session.
+  const joinLink = () => { if (/^#wb-join=[0-9a-f-]{36}$/.test(location.hash)) open('full').then(() => workspace && workspace.join(location.hash.slice(9))); };
+  joinLink();
+  window.addEventListener('hashchange', joinLink);
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();

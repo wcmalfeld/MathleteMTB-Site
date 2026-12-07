@@ -12,6 +12,9 @@ import { mount } from './intro-to-physics.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 const session = () => { if (!sessionId) sessionId = MP.startSession('intro-to-physics'); return sessionId; };
 
 function onAttempt(r) {
@@ -39,4 +42,4 @@ function backLink() {
   return { href: '../../classes/trail-physics/introduction-to-physics/', label: 'Trail Physics: Module 1' };
 }
 
-mount(document.getElementById('intro-to-physics'), { onAttempt, onComplete, backLink: backLink() });
+mount(document.getElementById('intro-to-physics'), { onAttempt, onComplete, onReset, backLink: backLink() });

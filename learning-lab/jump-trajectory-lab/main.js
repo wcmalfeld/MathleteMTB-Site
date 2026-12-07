@@ -10,6 +10,9 @@ import { mount } from './jump-lab.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 
 function onAttempt(r) {
   if (!MP) return;
@@ -43,4 +46,4 @@ function backLink() {
   return { href: '../../classes/algebra-1/graphing-quadratics/', label: 'Back to Algebra 1' };
 }
 
-mount(document.getElementById('jump-lab'), { onAttempt, onComplete, backLink: backLink() });
+mount(document.getElementById('jump-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });

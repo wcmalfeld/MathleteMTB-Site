@@ -63,20 +63,25 @@ export function localStore({ labId, storage = globalThis.localStorage, reason = 
 }
 
 // ---------------------------------------------------------------- the member's account
-export function accountStore({ labId, labTitle, sb, userId, storage = globalThis.localStorage }) {
+// boardId: a particular board (a live session, saved by its tutor's browser) instead of
+// the member's own board for this lab. It must exist already; it's never created here.
+export function accountStore({ labId, labTitle, sb, userId, boardId = null, storage = globalThis.localStorage }) {
   const saved = new Map();          // page id -> signature as last saved to the server
   let board = null;                 // { id, updated_at }
-  const stash = pages => { try { storage.setItem(UNSAVED(userId, labId), JSON.stringify({ at: Date.now(), board: board && board.id, pages: pages.map(p => ({ id: p.id, ...row(p) })) })); } catch (e) { /* storage full: nothing more to do */ } };
-  const unstash = () => { try { storage.removeItem(UNSAVED(userId, labId)); } catch (e) { /* ignore */ } };
+  const key = boardId ? 'live-' + boardId : labId;
+  const stash = pages => { try { storage.setItem(UNSAVED(userId, key), JSON.stringify({ at: Date.now(), board: board && board.id, pages: pages.map(p => ({ id: p.id, ...row(p) })) })); } catch (e) { /* storage full: nothing more to do */ } };
+  const unstash = () => { try { storage.removeItem(UNSAVED(userId, key)); } catch (e) { /* ignore */ } };
   const must = ({ data, error }) => { if (error) throw new Error(error.message || 'save failed'); return data; };
 
   return {
-    mode: 'account', reason: null,
+    mode: 'account', reason: null, sb, userId, live: !!boardId,
     get boardId() { return board && board.id; },
     async load() {
-      const found = must(await sb.from('whiteboard_sessions').select('id,updated_at')
-        .eq('student_id', userId).is('tutor_id', null).eq('activity_id', labId).eq('status', 'active')
-        .order('updated_at', { ascending: false }).limit(1));
+      const found = boardId
+        ? must(await sb.from('whiteboard_sessions').select('id,updated_at').eq('id', boardId).limit(1))
+        : must(await sb.from('whiteboard_sessions').select('id,updated_at')
+          .eq('student_id', userId).is('tutor_id', null).eq('activity_id', labId).eq('status', 'active')
+          .order('updated_at', { ascending: false }).limit(1));
       board = found && found[0] ? found[0] : null;
       let pages = [];
       if (board) {
@@ -87,7 +92,7 @@ export function accountStore({ labId, labTitle, sb, userId, storage = globalThis
         for (const p of loaded) saved.set(p.id, pageSig(p));
       } else pages = sortPages([]);
       // Work that couldn't be saved last time (offline), if it's newer than the server's copy.
-      const s = readJSON(storage, UNSAVED(userId, labId));
+      const s = readJSON(storage, UNSAVED(userId, key));
       if (s && Array.isArray(s.pages) && s.pages.length && (!board || s.board === board.id || !s.board) &&
           (!board || !board.updated_at || s.at > Date.parse(board.updated_at))) {
         return { pages: sortPages(s.pages), recovered: true };
@@ -100,6 +105,7 @@ export function accountStore({ labId, labTitle, sb, userId, storage = globalThis
       if (!c.any) return { saved: false };
       try {
         if (!board) {
+          if (boardId) throw new Error('This session can no longer be saved.');
           const made = must(await sb.from('whiteboard_sessions').insert({ student_id: userId, activity_id: labId, title: labTitle ? String(labTitle).slice(0, 120) : null, created_by: userId }).select('id,updated_at'));
           board = made[0];
         }

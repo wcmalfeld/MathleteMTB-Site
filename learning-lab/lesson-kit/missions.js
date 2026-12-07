@@ -9,7 +9,8 @@
 //   mountMissions(element, LAB, { studentId, storage, routing: 'hash' | 'memory',
 //     backLink: { href, label },     // "Exit": where the student came from
 //     courseLink: { href, label },   // "← Algebra 2"
-//     onAttempt(record), onProgress(summary), onComplete(summary) })
+//     onAttempt(record), onProgress(summary), onComplete(summary),
+//     onReset() })                 // after a Fresh start (fresh-start.js): the host starts a new session
 //
 // LAB = {
 //   id, title, eventPrefix, rootClass, noun,            // noun: 'workshop', 'lab' (used in words)
@@ -42,6 +43,7 @@
 import { el, clear, put, button } from './dom.js';
 import { ask } from './ask.js';
 import { createProgress } from './progress.js';
+import { FRESH_START, confirmFreshStart } from './fresh-start.js';
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const word = n => WORDS[n] || String(n);
@@ -151,13 +153,16 @@ export function mountMissions(target, L, opts = {}) {
   const N = MISSIONS.length;
   const meter = el('div', { class: 'ms-meter' });
   const main = el('main', { class: 'ls-main ms-main', tabindex: '-1', id: 'ms-main' });
+  // Fresh start: in the top bar on every page (and on the report).
+  const freshStart = () => { if (!confirmFreshStart({ name: L.title, ask: opts.confirm })) return; P.reset(); fire('reset', null); call(opts.onReset); go('start'); };
+  const freshBtn = button(FRESH_START, freshStart, 'ls-btn--ghost ms-fresh', { title: 'Clear your answers, hints and saved work in this ' + NOUN + ' and start again' });
   const link = (o, cls, arrow) => (o && o.href ? el('a', { class: cls, href: o.href }, arrow ? el('span', { 'aria-hidden': 'true' }, '← ') : null, o.label) : null);
   const root = el('div', { class: 'lsn ' + (L.rootClass || '') },
     el('a', { class: 'ls-skip', href: '#ms-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the ' + NOUN),
     el('header', { class: 'ls-top' }, el('div', { class: 'ls-wrap ls-top-row' },
       el('div', { class: 'ls-top-left' }, el('p', { class: 'ls-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), L.brand || 'MTB'), link(opts.courseLink, 'ls-back', true)),
       el('a', { class: 'ls-titlebar ms-titlebar', href: '#board' }, L.title),
-      el('div', { class: 'ls-top-right' }, meter, link(opts.backLink ? { ...opts.backLink, label: 'Exit' } : null, 'ls-back ms-exit')))),
+      el('div', { class: 'ls-top-right' }, meter, freshBtn, link(opts.backLink ? { ...opts.backLink, label: 'Exit' } : null, 'ls-back ms-exit')))),
     el('div', { class: 'ls-wrap' }, opts.breadcrumb ? el('nav', { class: 'ms-crumbs', 'aria-label': 'Breadcrumb' }, el('ol', null, opts.breadcrumb.map((c, i, a) => el('li', null,
       c.href && i < a.length - 1 ? el('a', { href: c.href }, c.label) : el('span', { 'aria-current': i === a.length - 1 ? 'page' : null }, c.label))))) : null, main));
   clear(target).appendChild(root);
@@ -348,7 +353,7 @@ export function mountMissions(target, L, opts = {}) {
       s.misconceptions.length ? card('Patterns to watch', 'Mistakes that came up',
         el('ul', { class: 'ms-miscon' }, s.misconceptions.map(m => el('li', null, m.label, el('span', { class: 'ls-small' }, ` · ${m.count} question${m.count === 1 ? '' : 's'}`))))) : null,
       el('div', { class: 'ls-actions ms-report-actions' }, el('a', { class: 'ls-btn ls-btn--quiet', href: '#board' }, 'Mission board'),
-        button(`Start the ${NOUN} over`, () => { if (window.confirm(`Start the ${NOUN} over? This clears your answers and settings on this device.`)) { P.reset(); go('start'); } }, 'ls-btn--ghost')));
+        button(FRESH_START, freshStart, 'ls-btn--ghost')));
   }
 
   function page(r) {

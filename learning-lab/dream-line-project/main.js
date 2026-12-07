@@ -13,6 +13,9 @@ import { mount } from './dream-line.js';
 const GAME = 'dream-line-project';
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
 
 function onAttempt(r) {
@@ -46,7 +49,7 @@ function exitLink() {
 }
 
 mount(document.getElementById('dream-line-project'), {
-  onAttempt, onComplete, backLink: exitLink(),
+  onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Variables and Expressions', href: '../../classes/algebra-1/variables-and-expressions/' }, { label: 'The Dream Line Project' }]
 });

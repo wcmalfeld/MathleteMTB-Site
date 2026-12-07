@@ -67,6 +67,7 @@ button{font:inherit;cursor:pointer}
 .side{position:sticky;top:calc(16px + env(safe-area-inset-top, 0px));background:var(--plate);color:var(--plate-ink);padding:20px 18px;display:flex;flex-direction:column;gap:22px;
   max-height:calc(100vh - 32px);overflow:auto;border-left:6px solid var(--mark)}
 .brand{display:flex;flex-direction:column;gap:8px}
+.side .fresh{align-self:flex-start;color:inherit;border-color:currentColor;font-size:14px;padding:6px 12px}
 .brand .evt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--plate-dim)}
 .brand h1{font-size:52px;font-weight:800;text-transform:uppercase;line-height:.86;letter-spacing:.005em}
 .brand h1 span{color:inherit}
@@ -208,6 +209,7 @@ details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;
       <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g><circle cx="32" cy="32" r="24" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="4.7 4.7"/><circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="4" fill="currentColor"/><path d="M32 32 L32 10 M32 32 L51 43 M32 32 L13 43" stroke="currentColor" stroke-width="3"/></g></svg>
       <div><div class="evt">Race mechanic's bench</div><h1>Gear<br>Ratio <span>Lab</span></h1></div>
     </div>
+    <button type="button" class="btn fresh" data-fresh-start data-name="Gear Ratio Lab" data-keys="grl-best,grl-history,grl-math" title="Clear your answers, hints and saved work in this lab and start again">Fresh start</button>
     <nav id="phases" aria-label="Round phases"></nav>
     <div id="order"></div>
     <div class="crew" id="crew"></div>
@@ -765,6 +767,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.
 <!-- Lock In: focus music (docs/LOCK-IN.md). -->
 <script src="../../js/lock-in.js?v=2" defer></script>
 <script type="module" src="../../js/calculator.js?v=1"></script>
-<script type="module" src="../../js/whiteboard.js?v=2"></script>
+<script src="../../js/fresh-start.js?v=1" defer></script>
+<script type="module" src="../../js/whiteboard.js?v=3"></script>
 </body>
 </html>

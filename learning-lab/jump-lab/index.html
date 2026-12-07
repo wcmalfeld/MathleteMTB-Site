@@ -298,6 +298,7 @@ table.cmp td { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
   </div>
   <button class="btn" id="tutorBtn" aria-pressed="false">Tutor mode</button>
   <button class="btn ghost" id="sessionBtn">Session</button>
+  <button type="button" class="btn ghost" data-fresh-start data-name="Jump Lab" data-keys="" title="Clear your answers, hints and saved work in this lab and start again">Fresh start</button>
 </header>
 
 <figure class="field-photo">
@@ -1982,6 +1983,7 @@ return {  };
 <!-- Lock In: focus music (docs/LOCK-IN.md). -->
 <script src="../../js/lock-in.js?v=2" defer></script>
 <script type="module" src="../../js/calculator.js?v=1"></script>
-<script type="module" src="../../js/whiteboard.js?v=2"></script>
+<script src="../../js/fresh-start.js?v=1" defer></script>
+<script type="module" src="../../js/whiteboard.js?v=3"></script>
 </body>
 </html>

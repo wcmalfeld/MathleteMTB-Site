@@ -1023,6 +1023,26 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Lock In: the lesson kit and lab modules don\'t know about it (only lab pages load it)',
     !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /lock-?in/i.test(read('learning-lab/lesson-kit/' + f))));
 
+  // ---- Fresh start: every lab can clear its answers, hints and saved work (docs/FRESH-START.md) ----
+  const labJs = d => { const out = []; const walk = p => { for (const f of readdirSync(root + p)) { const q = p + '/' + f; if (statSync(root + q).isDirectory()) walk(q); else if (f.endsWith('.js')) out.push(read(q)); } }; walk('learning-lab/' + d); return out.join('\n'); };
+  const fsBad = labDirs.filter(d => {
+    const html = read(`learning-lab/${d}/index.html`), js = labJs(d);
+    const kit = /from '\.\.\/lesson-kit\/(missions|lesson|fresh-start)\.js'/.test(js) && (/mountMissions|mountLesson/.test(js) || /confirmFreshStart/.test(js));
+    const page = /<script src="\.\.\/\.\.\/js\/fresh-start\.js(\?v=\d+)?" defer><\/script>/.test(html) && /<button type="button"[^>]*data-fresh-start[^>]*data-name="[^"]+"[^>]*>Fresh start<\/button>/.test(html);
+    return !(kit || page);
+  });
+  check(`Fresh start: all ${labDirs.length} lab pages offer it (the kit shells, or js/fresh-start.js with a named button)`, fsBad.length === 0, fsBad.join(', '));
+  const fsShells = ['learning-lab/lesson-kit/missions.js', 'learning-lab/lesson-kit/lesson.js', 'learning-lab/berm-lab/berm-lab.js', 'learning-lab/carve-lab/carve-lab.js', 'learning-lab/jump-trajectory-lab/jump-lab.js'];
+  check('Fresh start: every shell asks first (confirmFreshStart), clears the saved progress and tells the page (onReset); no old "Start over" wording',
+    fsShells.every(f => { const s = read(f); return /button\(FRESH_START,/.test(s) && /confirmFreshStart\(/.test(s) && /\.reset\(\)/.test(s) && /onReset/.test(s) && !/'Start over'|'Restart'|Start the \$\{NOUN\} over/.test(s); }),
+    fsShells.filter(f => !/button\(FRESH_START,/.test(read(f))).join(', '));
+  check('Fresh start: the mission shell shows it in the top bar on every page, beside the progress meter',
+    /el\('div', \{ class: 'ls-top-right' \}, meter, freshBtn,/.test(read('learning-lab/lesson-kit/missions.js')));
+  const mainNoReset = labDirs.filter(d => existsSync(`${root}learning-lab/${d}/main.js`)).filter(d => { const s = read(`learning-lab/${d}/main.js`); return !/const onReset = \(\) => \{ if \(MP && sessionId\) MP\.endSession\(sessionId, \{ completed: false \}\); sessionId = null; \};/.test(s) || !/onAttempt, onComplete, onReset,/.test(s); });
+  check('Fresh start: every lab page (main.js) ends the account session on a fresh start, so the next answers start a new one', mainNoReset.length === 0, mainNoReset.join(', '));
+  check('Fresh start: js/fresh-start.js only removes the keys a page names, then reloads (no innerHTML, no other storage)',
+    (s => /removeItem\(k\)/.test(s) && /location\.reload\(\)/.test(s) && !/innerHTML|localStorage\.clear|sessionStorage/.test(s))(read('js/fresh-start.js')));
+
   // ---- the floating calculator (docs/CALCULATOR.md): one shared module on every lab page ----
   const calcTag = /<script type="module" src="\.\.\/\.\.\/js\/calculator\.js(\?v=\d+)?"><\/script>/g;
   const calcBad = labDirs.filter(d => (read(`learning-lab/${d}/index.html`).match(calcTag) || []).length !== 1);
@@ -1062,6 +1082,17 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Whiteboard: the lesson kit and lab modules don\'t know about it', !readdirSync(root + 'learning-lab/lesson-kit').some(f => /\.js$/.test(f) && /mwb|MathleteWhiteboard|whiteboard\.js/.test(read('learning-lab/lesson-kit/' + f))));
   check('Whiteboard: offline unit tests (scripts/test-whiteboard.mjs) and the live database test (scripts/test-whiteboard-live.mjs) exist',
     existsSync(root + 'scripts/test-whiteboard.mjs') && existsSync(root + 'scripts/test-whiteboard-live.mjs'));
+  // ---- live tutoring (Phase 2) ----
+  const wbSql = read('supabase/whiteboard.sql'), wbLive = read('js/whiteboard/live.js'), wbUi = read('js/whiteboard/live-ui.js');
+  check('Whiteboard live: the channel is private and named by session and epoch, matching the database\'s rule (wb:<session>:<epoch>)',
+    /private: true/.test(wbLive) && /`wb:\$\{id\}:\$\{epoch\}`/.test(wbLive) && /\^wb:\[0-9a-f\]\{8\}.*:\[0-9\]\{1,9\}\$/.test(wbSql) && /s\.channel_epoch = v_epoch/.test(wbSql));
+  check('Whiteboard live: changing Can Draw or removing someone moves the channel on, and the tutor\'s browser referees protected work',
+    /nextEpoch/.test(wbUi) && /kind: 'rotate'/.test(wbUi) && /refereeChanges\(/.test(wbUi) && /lockFor\(/.test(wbUi) &&
+    /grant update \([^)]*channel_epoch[^)]*protect_tutor_work[^)]*invite_open\)/.test(wbSql) && /s\.invite_open\)/.test(wbSql));
+  check('Whiteboard live: accounts only (no guest links), and a student must be let in from the waiting room',
+    /base\.mode !== 'account'/.test(wbUi) && /admitted: false/.test(read('js/whiteboard/session.js')) && /and not admitted and s\.invite_open/.test(wbSql));
+  check('Whiteboard live: the shared document, binding and database calls have no DOM (unit-tested offline)',
+    ['live.js', 'binding.js', 'session.js'].every(f => !/\bdocument\.|\bwindow\.|createElement/.test(read('js/whiteboard/' + f).replace(/^\s*\/\/.*$/gm, ''))));
 }
 
 // ---- secrets / private files in the repo ----

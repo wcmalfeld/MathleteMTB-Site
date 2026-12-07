@@ -19,6 +19,9 @@ import { questionById } from './content/questions.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 
 // What gets saved with an answer: the question as it was asked, so Review
 // My Mistakes can show it again later.
@@ -73,7 +76,7 @@ function exitLink() {
 }
 
 mount(document.getElementById('slope-lab'), {
-  onAttempt, onComplete, backLink: exitLink(),
+  onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Map the Line' }]
 });

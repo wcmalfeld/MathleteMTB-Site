@@ -2,7 +2,8 @@
 -- Whiteboard (product-specs/whiteBoard.md, plan: product-specs/whiteboardPlan.md)
 --
 -- Part 1: sessions, participants, and who may use a session's live
--- channel. Part 2 (below): pages. Files and invitations come in later parts.
+-- channel. Part 2: pages. Part 3 (Phase 2): the invitation (open or revoked), protecting
+-- the tutor's work, and the channel epoch. Files come in a later part.
 --
 -- Run in the Supabase SQL Editor after setup.sql and progress.sql.
 -- Safe to run again. Test it with: node scripts/test-whiteboard-live.mjs
@@ -13,14 +14,19 @@
 --   see it (a tutor sees all their students' boards, read-only unless they
 --   run that session); nobody else can.
 -- - Live drawing goes over a Supabase Realtime PRIVATE channel named
---   'wb:<session id>'. The policies on realtime.messages below decide:
+--   'wb:<session id>:<epoch>'. The policies on realtime.messages below decide:
 --     * receiving (and presence): admitted participants only;
 --     * sending drawing updates (broadcast): admitted participants whose
 --       can_draw is on. So "Student Can Draw: OFF" is enforced here, on
 --       the server, not just hidden in the toolbar;
 --     * presence (cursors, who's online): any admitted participant.
 -- - Only the session's tutor can admit someone or change can_draw.
---   A student can only add themself, as "waiting" (not admitted).
+--   A student can only add themself, as "waiting" (not admitted), and only
+--   while the invitation is open.
+-- - Realtime checks these policies when a channel is joined. So when the
+--   tutor changes someone's permissions (Can Draw, removing them), their
+--   browser moves the session's channel_epoch on and everyone still allowed
+--   joins the new channel, checked afresh; the old one is left empty.
 -- ============================================================
 
 -- 1. Sessions -------------------------------------------------------
@@ -38,6 +44,10 @@ create table if not exists public.whiteboard_sessions (
   ended_at     timestamptz,
   check (tutor_id is null or tutor_id <> student_id)
 );
+-- Part 3 (Phase 2, live tutoring) columns; added here so the policies below can use them.
+alter table public.whiteboard_sessions add column if not exists invite_open boolean not null default true;        -- the tutor can revoke and reopen the invitation
+alter table public.whiteboard_sessions add column if not exists protect_tutor_work boolean not null default true; -- the student can't change the tutor's drawing
+alter table public.whiteboard_sessions add column if not exists channel_epoch integer not null default 0 check (channel_epoch >= 0);
 create index if not exists whiteboard_sessions_student_idx on public.whiteboard_sessions (student_id, updated_at desc);
 create index if not exists whiteboard_sessions_tutor_idx on public.whiteboard_sessions (tutor_id, updated_at desc) where tutor_id is not null;
 
@@ -84,7 +94,11 @@ as $$
   );
 $$;
 
--- The live channel. p_topic is 'wb:<uuid>'; anything else is refused.
+-- The live channel. p_topic is 'wb:<session uuid>:<channel_epoch>'; anything else is refused.
+-- The epoch (part 3) moves on whenever the tutor changes someone's permissions, and everyone
+-- still allowed in moves to the new name. Realtime checks these policies when a channel is
+-- joined, so this is what makes a change (Can Draw off, removing someone) take effect at once:
+-- the old channel is left empty, and joining the new one is checked afresh.
 -- p_send: true to send drawing updates (needs can_draw), false to receive or use presence.
 create or replace function public.whiteboard_channel_ok(p_topic text, p_send boolean)
 returns boolean
@@ -95,12 +109,14 @@ set search_path = ''
 as $$
 declare
   v_id uuid;
+  v_epoch integer;
 begin
-  if p_topic is null or p_topic !~ '^wb:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+  if p_topic is null or p_topic !~ '^wb:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9]{1,9}$' then
     return false;
   end if;
   if not public.has_tool_access() then return false; end if;
-  v_id := substr(p_topic, 4)::uuid;
+  v_id := substr(p_topic, 4, 36)::uuid;
+  v_epoch := substr(p_topic, 41)::integer;
   return exists (
     select 1
     from public.whiteboard_participants p
@@ -109,6 +125,7 @@ begin
       and p.user_id = auth.uid()
       and p.admitted
       and s.status = 'active'
+      and s.channel_epoch = v_epoch
       and (not p_send or p.can_draw)
   );
 end;
@@ -151,7 +168,7 @@ create policy "Whiteboard sessions: lead updates" on public.whiteboard_sessions
 revoke all on public.whiteboard_sessions from anon, authenticated;
 grant select on public.whiteboard_sessions to authenticated;
 grant insert (student_id, tutor_id, activity_id, course, title, created_by) on public.whiteboard_sessions to authenticated;
-grant update (title, status, ended_at, updated_at) on public.whiteboard_sessions to authenticated;
+grant update (title, status, ended_at, updated_at, channel_epoch, protect_tutor_work, invite_open) on public.whiteboard_sessions to authenticated;
 
 -- 5. Row-level security: participants -------------------------------
 alter table public.whiteboard_participants enable row level security;
@@ -173,7 +190,7 @@ create policy "Whiteboard participants: join" on public.whiteboard_participants
         and (
           (public.whiteboard_is_lead(session_id)
              and ((user_id = s.tutor_id and role = 'tutor') or (user_id = s.student_id and role = 'student')))
-          or (user_id = auth.uid() and user_id = s.student_id and role = 'student' and not admitted)
+          or (user_id = auth.uid() and user_id = s.student_id and role = 'student' and not admitted and s.invite_open)
         )
     )
   );

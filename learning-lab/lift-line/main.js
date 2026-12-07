@@ -14,6 +14,9 @@ import { mount } from './lift-line.js';
 const GAME = 'lift-line';
 const MP = window.MathleteProgress || null;
 let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
 const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
 
 function onAttempt(r) {
@@ -47,7 +50,7 @@ function exitLink() {
 }
 
 mount(document.getElementById('lift-line'), {
-  onAttempt, onComplete, backLink: exitLink(),
+  onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Algebra 1', href: '../../ski/classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../ski/classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Lift Line' }]
 });

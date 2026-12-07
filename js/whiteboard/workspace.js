@@ -15,11 +15,15 @@
 //   (blank, graph, lined, dot), pages, PNG download and the save status.
 // - Saving: js/whiteboard/store.js (a member's account, or this browser for
 //   visitors), automatically, a moment after each change.
+// - Live tutoring (Phase 2): js/whiteboard/live-ui.js adds the Live panel. While a
+//   session runs, the board's pages come from the shared document (live.js) instead
+//   of the member's own board, and the member's board comes back when they leave.
 // No innerHTML: every node is built with h() below.
 
 import { PAPERS, paperCss, drawPaper } from './paper.js';
 import { pageName, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, MAX_TITLE } from './pages.js';
 import { chooseStore, localStore } from './store.js';
+import { attachLive } from './live-ui.js';
 
 const VENDOR = new URL('../vendor/whiteboard/', import.meta.url).href;
 const SAVE_DELAY = 1200, SAVE_MAX_WAIT = 8000, START_VIEW = { scrollX: 60, scrollY: 40 };
@@ -52,7 +56,9 @@ const ICONS = {
   close: ['M6 6l12 12', 'M18 6L6 18'],
   move: ['M12 3v18', 'M3 12h18', 'M9 6l3-3 3 3', 'M9 18l3 3 3-3', 'M6 9l-3 3 3 3', 'M18 9l3 3-3 3'],
   resize: ['M20 12l-8 8', 'M20 17l-3 3'],
-  moon: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z']
+  moon: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'],
+  live: ['M12 12h.01', 'M8.5 8.5a5 5 0 0 0 0 7', 'M15.5 8.5a5 5 0 0 1 0 7', 'M5.6 5.6a9 9 0 0 0 0 12.8', 'M18.4 5.6a9 9 0 0 1 0 12.8'],
+  pencil: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4']
 };
 function icon(name) {
   const s = document.createElementNS(SVG, 'svg');
@@ -137,6 +143,7 @@ export async function createWorkspace({ root, openers = {} }) {
   const views = new Map();               // page id -> { scrollX, scrollY, zoom } while this page is open
   const thumbs = new Map();              // page id -> { sig, url }
   let panelMode = null;                  // null | 'rename' | 'delete'
+  let live = null, practice = null, viewOnly = false, enforcing = false;   // the live session's controller (live-ui.js), the member's own board while it runs
 
   const say = (text, tone = '') => {
     if (status.textContent !== text) status.textContent = text;
@@ -144,7 +151,8 @@ export async function createWorkspace({ root, openers = {} }) {
     miniStatus.textContent = tone === 'warn' ? 'Not saved yet' : /Saved/.test(text) ? 'Saved' : text;
     miniStatus.title = text; miniStatus.dataset.tone = tone;
   };
-  const savedText = () => store.mode === 'account' ? 'Saved to your account'
+  const savedText = () => live ? (live.isTutor ? 'Saved to this session' : 'Your tutor’s board keeps this session')
+    : store.mode === 'account' ? 'Saved to your account'
     : store.reason === 'no-access' ? 'Saved in this browser only (your account can’t save boards yet)'
       : store.reason === 'offline' ? 'Saved in this browser only (couldn’t reach your account)'
         : 'Saved in this browser only. Sign in to keep your boards.';
@@ -176,6 +184,7 @@ export async function createWorkspace({ root, openers = {} }) {
   const sceneElements = () => api.getSceneElements().map(e => JSON.parse(JSON.stringify(e)));
   function syncCurrent() {
     if (!api || switching) return;
+    if (live) { live.push(); pages = live.pages(); current = Math.max(0, pages.findIndex(p => p.id === shownId)); return; }
     const elements = sceneElements();
     pages = pages.map((p, i) => (i === current ? { ...p, canvas_state: { elements } } : p));
   }
@@ -196,6 +205,7 @@ export async function createWorkspace({ root, openers = {} }) {
     });
     if (!keepHistory) api.history.clear();     // undo stays on its own page
     if (!views.has(p.id) && (p.canvas_state.elements || []).length) api.scrollToContent(undefined, { fitToViewport: false, animate: false });
+    if (live) live.bind(p.id);          // the page's shared drawing, kept in step from here on
     lastVersion = X.getSceneVersion(api.getSceneElementsIncludingDeleted());
     switching = false;
     paperSelect.value = p.background_type;
@@ -233,6 +243,7 @@ export async function createWorkspace({ root, openers = {} }) {
   function flushNow() {                    // the page is going away: keep what we can, synchronously
     if (!api) return;
     syncCurrent();
+    if (live) live.stash();
     if (!store.pending(pages)) return;
     if (store.mode === 'account') { store.stash(pages); save(); } else { try { store.save(pages); } catch (e) { /* storage full */ } }
   }
@@ -271,7 +282,11 @@ export async function createWorkspace({ root, openers = {} }) {
       paintThumb(box, p);
       return h('li', { 'data-page': p.id },
         h('button', { type: 'button', class: 'mwb-page' + (i === current ? ' is-current' : ''), 'aria-current': i === current ? 'page' : null,
-          onclick: () => { if (i !== current) { syncCurrent(); renderThumb(current); showPage(i); changedIfNeeded(); } if (narrow()) { setPanel(false); pagesBtn.focus(); } } },
+          disabled: live && !live.isTutor && i !== current, title: live && !live.isTutor ? 'Your tutor chooses the page' : null,
+          onclick: () => {
+            if (i !== current) { syncCurrent(); renderThumb(current); if (live) live.setCurrent(pages[i].id); else { showPage(i); changedIfNeeded(); } }
+            if (narrow()) { setPanel(false); pagesBtn.focus(); }
+          } },
         box, h('span', { class: 'mwb-page-name' }, pageName(pages, i))));
     }));
     renderActions();
@@ -279,6 +294,11 @@ export async function createWorkspace({ root, openers = {} }) {
   }
   function apply(result, { show = true } = {}) {
     if (!result) return false;
+    if (live) {                        // in a live session the tutor changes the shared pages; everyone follows
+      if (!live.isTutor) return false;
+      live.setPages(result.pages, result.pages[result.current].id);
+      return true;
+    }
     pages = result.pages;
     if (show) showPage(result.current); else { current = result.current; renderPages(); }
     changed();
@@ -287,6 +307,7 @@ export async function createWorkspace({ root, openers = {} }) {
   function changedIfNeeded() { if (store.pending(pages)) changed(); }
   function renderActions() {
     const name = pageName(pages, current);
+    if (live && !live.isTutor) { actions.replaceChildren(h('p', { class: 'mwb-note' }, 'Your tutor chooses the pages in a live session.')); return; }
     if (panelMode === 'rename') {
       const input = h('input', { type: 'text', id: 'mwb-rename', maxlength: String(MAX_TITLE), value: pages[current].title || '', placeholder: `Page ${current + 1}` });
       const form = h('form', { class: 'mwb-form', onsubmit: e => { e.preventDefault(); panelMode = null; apply(renamePage(pages, current, input.value), { show: false }); focusAction('rename'); } },
@@ -398,6 +419,7 @@ export async function createWorkspace({ root, openers = {} }) {
         scrollToContent: (first.canvas_state.elements || []).length > 0     // a page drawn on a wider screen opens with its drawing in view
       },
       langCode: 'en', name: labTitle + ' whiteboard', autoFocus: true, aiEnabled: false,
+      onPointerUpdate: p => { if (live) live.pointer(p); },
       validateEmbeddable: () => false,
       UIOptions: {
         canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, toggleTheme: null, changeViewBackgroundColor: false, clearCanvas: true },
@@ -410,10 +432,15 @@ export async function createWorkspace({ root, openers = {} }) {
     api.onScrollChange(() => applyPaper());
     api.onChange((elements, appState) => {
       if (switching) return;
+      if (viewOnly && !appState.viewModeEnabled && !enforcing) {      // drawing is off in this live session: put view only back
+        enforcing = true;
+        setTimeout(() => { enforcing = false; if (viewOnly) setViewOnly(true); }, 0);
+        return;
+      }
       if (hlSaved && appState.activeTool.type !== 'freedraw') highlighter(false);
       if (appState.theme !== theme) setTheme(appState.theme, { remember: true });   // the engine's own shortcut (Alt+Shift+D)
       const v = X.getSceneVersion(elements);
-      if (v !== lastVersion) { lastVersion = v; changed(); }
+      if (v !== lastVersion) { lastVersion = v; if (live) { live.local(); if (live.isTutor) changed(); } else changed(); }
     });
     paperSelect.value = first.background_type;
     setTheme(theme);
@@ -514,7 +541,7 @@ export async function createWorkspace({ root, openers = {} }) {
     mode = to;
     if (hlSaved && to === 'scratch') highlighter(false);
     if (to === 'full') {
-      main.appendChild(board);
+      panel.after(board);                 // between the pages panel and the Live panel
       prevOverflow = document.documentElement.style.overflow;
       document.documentElement.style.overflow = 'hidden';
       inerted = outside().filter(n => !n.inert);
@@ -558,5 +585,67 @@ export async function createWorkspace({ root, openers = {} }) {
     if (openers.scratch) openers.scratch.setAttribute('aria-expanded', String(mode === 'scratch'));
   }
 
-  return { open, close, get mode() { return mode; }, get isOpen() { return !!mode; }, get api() { return api; }, get store() { return store; }, save, get pages() { return pages; } };
+  // ------------------------------------------------------------ live sessions (js/whiteboard/live-ui.js)
+  // ctrl: { isTutor, store, pages(), currentId(), bind(pageId), push(), local(), setPages(), setCurrent(), pointer(), stash(), unbind() }
+  async function enterLive(ctrl) {
+    if (!api) await open('full');
+    syncCurrent();
+    if (!live) { if (store.pending(pages)) await save().catch(() => {}); practice = { store, pages, current }; }
+    else live.unbind();
+    clearTimeout(saveTimer); dirtyAt = 0;
+    if (hlSaved) highlighter(false);
+    live = ctrl; store = ctrl.store;
+    views.clear(); thumbs.clear(); panelMode = null;
+    pages = ctrl.pages();
+    showPage(Math.max(0, pages.findIndex(p => p.id === ctrl.currentId())));
+    api.history.clear();
+    paperSelect.disabled = !ctrl.isTutor;
+    layer.classList.add('is-live'); mini.classList.add('is-live');
+    say(savedText(), 'ok');
+  }
+  // The shared pages changed (another page, a new page, the paper…): show them.
+  function refreshLive() {
+    if (!live || !api) return;
+    const next = live.pages();
+    const at = Math.max(0, next.findIndex(p => p.id === live.currentId()));
+    pages = next;
+    if (next[at].id !== shownId) showPage(at);
+    else { current = at; paperSelect.value = next[at].background_type; applyPaper(); renderPages(); }
+  }
+  async function leaveLive() {
+    if (!live) return;
+    syncCurrent();
+    if (live.isTutor && store.pending(pages)) await save().catch(() => {});
+    clearTimeout(saveTimer); dirtyAt = 0;
+    live.unbind(); live = null;
+    setViewOnly(false); setCollaborators(new Map());
+    ({ store, pages, current } = practice); practice = null;
+    views.clear(); thumbs.clear(); panelMode = null; shownId = null;
+    showPage(current);
+    api.history.clear();
+    paperSelect.disabled = false;
+    layer.classList.remove('is-live'); mini.classList.remove('is-live');
+    say(savedText(), 'ok');
+  }
+  function setViewOnly(on) {
+    viewOnly = !!on;
+    if (api && api.getAppState().viewModeEnabled !== viewOnly) api.updateScene({ appState: { viewModeEnabled: viewOnly }, captureUpdate: X.CaptureUpdateAction.NEVER });
+    if (viewOnly && hlSaved) highlighter(false);
+    hlBtn.disabled = triBtn.disabled = viewOnly;
+    layer.classList.toggle('is-view-only', viewOnly);
+  }
+  function setCollaborators(map) { if (api) api.updateScene({ collaborators: map, captureUpdate: X.CaptureUpdateAction.NEVER }); }
+
+  const ws = {
+    X, h, icon, tool, labId, labTitle, root, layer, main, mini, tools: bar.querySelector('.mwb-tools'), bar, say,
+    get api() { return api; }, get store() { return practice ? practice.store : store; }, get mode() { return mode; },
+    get shownPageId() { return shownId; }, open, enterLive, leaveLive, refreshLive, setViewOnly, setCollaborators,
+    changed: () => { if (live && live.isTutor) changed(); }, savedText: () => savedText()
+  };
+  const liveUi = attachLive(ws);
+
+  return {
+    open, close, get mode() { return mode; }, get isOpen() { return !!mode; }, get api() { return api; }, get store() { return store; }, save, get pages() { return pages; },
+    join: id => liveUi.join(id), get live() { return liveUi; }
+  };
 }
