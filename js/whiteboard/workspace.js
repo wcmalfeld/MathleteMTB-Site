@@ -260,7 +260,8 @@ export async function createWorkspace({ root, openers = {} }) {
     let url = null;
     if (els.length) {
       try {
-        const c = await X.exportToCanvas({ elements: els, appState: { exportBackground: true, viewBackgroundColor: '#ffffff' }, files: api ? api.getFiles() : {}, maxWidthOrHeight: 160, exportPadding: 12 });
+        // Repaired first (restoreElements), as when the page opens: a damaged saved element would break the drawing.
+        const c = await X.exportToCanvas({ elements: X.restoreElements(els, null), appState: { exportBackground: true, viewBackgroundColor: '#ffffff' }, files: api ? api.getFiles() : {}, maxWidthOrHeight: 160, exportPadding: 12 });
         url = c.toDataURL('image/png');
       } catch (e) { url = null; }
     }

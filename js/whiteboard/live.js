@@ -37,7 +37,7 @@ export function colourFor(userId, slot) {
   return { key, color: `hsl(${hueOfKey(key)}, 100%, 83%)` };
 }
 export const PART = 60000;                 // characters per message part (Realtime messages are limited in size)
-const REFRESH = 20000, PUSH_EVERY = 40, CURSOR_EVERY = 50;
+const REFRESH = 20000, PUSH_EVERY = 40, CURSOR_EVERY = 50, REJOIN_AFTER = 500, STUCK = 15000, LEAVE_WAIT = 2000;
 
 export function toB64(u) {
   let s = '';
@@ -106,10 +106,12 @@ export function writePages(doc, pages, currentId, origin = 'local') {
 export function createLive({ Y, sb, me, name, role, sessionId, epoch = 0, canSend = true, handlers = {}, storage = globalThis.localStorage, online = () => globalThis.navigator ? navigator.onLine !== false : true }) {
   const doc = new Y.Doc();
   const join = joiner();
-  let ch = null, status = 'connecting', stopped = false, outbox = [], pushTimer = null, refreshTimer = null, lastCursor = 0, cursorTimer = null, pendingCursor = null;
+  let ch = null, status = 'connecting', stopped = false, outbox = [], pushTimer = null, refreshTimer = null, lastCursor = 0, cursorTimer = null, pendingCursor = null, rejoinTimer = null, rejoining = false, statusAt = Date.now();
   const peers = new Map();
   const call = (k, ...a) => { try { if (handlers[k]) handlers[k](...a); } catch (e) { console.error('Whiteboard live:', e); } };
-  const setStatus = s => { if (s !== status) { status = s; call('onStatus', s); } };
+  const setStatus = s => { if (s !== status) { status = s; statusAt = Date.now(); call('onStatus', s); } };
+  // Leave a channel without waiting long: on a dead connection the library's goodbye can hang.
+  const drop = c => (c ? Promise.race([Promise.resolve().then(() => sb.removeChannel(c)).catch(() => {}), new Promise(r => setTimeout(r, LEAVE_WAIT))]) : Promise.resolve());
   const ready = () => ch && status === 'connected';
 
   doc.on('update', (u, origin) => {
@@ -188,10 +190,29 @@ export function createLive({ Y, sb, me, name, role, sessionId, epoch = 0, canSen
     });
   }
 
-  const onOnline = () => { if (!stopped && status !== 'connected') setStatus('reconnecting'); };
+  // Back online: join the channel again instead of waiting for the library. After a short drop the
+  // old connection can look alive while messages were lost (what was drawn offline never arrives),
+  // and only a fresh join makes everyone catch up (presence join -> sync both ways).
+  async function rejoin() {
+    if (stopped || rejoining) return;
+    rejoining = true;
+    try {
+      const old = ch; ch = null;
+      await drop(old);
+      if (stopped) return;
+      setStatus(online() ? 'reconnecting' : 'offline');
+      await connect();
+    } finally { rejoining = false; }
+  }
+  const onOnline = () => {
+    if (stopped) return;
+    if (status !== 'connected') setStatus('reconnecting');
+    clearTimeout(rejoinTimer); rejoinTimer = setTimeout(rejoin, REJOIN_AFTER);
+  };
   const onOffline = () => { if (!stopped) setStatus('offline'); };
   if (globalThis.addEventListener) { globalThis.addEventListener('online', onOnline); globalThis.addEventListener('offline', onOffline); }
-  refreshTimer = setInterval(() => { if (ready()) trackMe(); }, REFRESH);
+  // Every 20 s: refresh presence, or, if still reconnecting after 15 s while online, join again.
+  refreshTimer = setInterval(() => { if (ready()) trackMe(); else if (status === 'reconnecting' && online() && Date.now() - statusAt > STUCK) rejoin(); }, REFRESH);
 
   const STASH = 'mathlete.whiteboard.live.' + sessionId + '.' + me;
   return {
@@ -209,7 +230,7 @@ export function createLive({ Y, sb, me, name, role, sessionId, epoch = 0, canSen
       if (stopped || next === epoch && ready()) return;
       epoch = next;
       const old = ch; ch = null;
-      if (old) { try { await sb.removeChannel(old); } catch (e) { /* already gone */ } }
+      await drop(old);
       setStatus(online() ? 'reconnecting' : 'offline');
       await connect();
     },
@@ -234,7 +255,7 @@ export function createLive({ Y, sb, me, name, role, sessionId, epoch = 0, canSen
     clearStash() { try { storage.removeItem(STASH); } catch (e) { /* ignore */ } },
     async stop() {
       stopped = true;
-      clearTimeout(pushTimer); clearTimeout(cursorTimer); clearInterval(refreshTimer);
+      clearTimeout(pushTimer); clearTimeout(cursorTimer); clearTimeout(rejoinTimer); clearInterval(refreshTimer);
       flush();
       if (globalThis.removeEventListener) { globalThis.removeEventListener('online', onOnline); globalThis.removeEventListener('offline', onOffline); }
       const old = ch; ch = null;

@@ -319,7 +319,11 @@ async function main() {
 
   // --- pages (part 2) ---
   const page = (who, body) => as(who, 'POST', '/rest/v1/whiteboard_pages', { body, headers: { Prefer: 'return=representation' } });
-  const stroke = { elements: [{ id: 'e1', type: 'freedraw', version: 3, points: [[0, 0], [10, 4]] }] };
+  // A complete stroke, as the drawing engine saves one: the browser checks later open this board.
+  const stroke = { elements: [{ id: 'e1', type: 'freedraw', version: 3, versionNonce: 1, index: 'a0', x: 100, y: 100, width: 10, height: 4, angle: 0,
+    strokeColor: '#1e1e1e', backgroundColor: 'transparent', fillStyle: 'solid', strokeWidth: 2, strokeStyle: 'solid', roughness: 1, opacity: 100,
+    seed: 1, groupIds: [], frameId: null, roundness: null, boundElements: null, updated: 1, link: null, locked: false, isDeleted: false,
+    points: [[0, 0], [10, 4]], pressures: [], simulatePressure: true, lastCommittedPoint: null }] };
   const before = rows(await admin('GET', `/rest/v1/whiteboard_sessions?select=updated_at&id=eq.${session.id}`))[0];
   await wait(1100);
   r = await page('T', { session_id: session.id, page_order: 0, background_type: 'graph', canvas_state: stroke });

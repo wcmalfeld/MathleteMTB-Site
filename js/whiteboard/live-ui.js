@@ -275,7 +275,10 @@ export function attachLive(ws) {
     await ws.enterLive(ctrl);
     rt.doc.getMap('meta').observe(onMeta);
     const startBoard = () => {
-      const pages = saved.loaded.pages.length ? saved.loaded.pages : [newPage()];
+      // Saved drawing goes through the engine's repair (restoreElements) first, as it does when a
+      // board opens: an old or damaged element would otherwise reach everyone's screen as it is.
+      const fix = p => ({ ...p, canvas_state: { ...(p.canvas_state || {}), elements: X.restoreElements((p.canvas_state && p.canvas_state.elements) || [], null) } });
+      const pages = saved.loaded.pages.length ? saved.loaded.pages.map(fix) : [newPage()];
       seed(rt.doc, pages, pages[0].id);
       if (saved.loaded.recovered) ws.changed();
     };

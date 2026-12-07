@@ -11,7 +11,7 @@ import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, moveP
 import { pageSig, changes, localStore, accountStore } from '../js/whiteboard/store.js';
 import { labContext } from '../js/whiteboard/workspace.js';
 import { bindPage, refereeChanges, lockFor } from '../js/whiteboard/binding.js';
-import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES } from '../js/whiteboard/live.js';
+import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES, createLive } from '../js/whiteboard/live.js';
 import { sessionApi, inviteLink, joinIdFrom } from '../js/whiteboard/session.js';
 
 let pass = 0, fail = 0;
@@ -386,6 +386,43 @@ await api.remove(ses.id, 'stu');
 check('tutor: removing the student deletes their place', !(await stuApi.myRow(ses.id)));
 await api.end(ses.id);
 check('tutor: ending the session marks it ended', sb2.db.whiteboard_sessions[0].status === 'ended' && !!sb2.db.whiteboard_sessions[0].ended_at);
+
+// ---------------------------------------------------------------- reconnecting (createLive)
+// A stand-in Y and Supabase client: enough for createLive's channel handling.
+{
+  const FY = { Doc: class { on() {} getMap() { return new Map(); } transact(f) { f(); } destroy() {} }, encodeStateVector: () => new Uint8Array([0]), encodeStateAsUpdate: () => new Uint8Array([0, 0]), applyUpdate() {} };
+  const chans = [], removed = [];
+  const fsb = {
+    auth: { getSession: async () => ({ data: { session: { access_token: 't' } } }) },
+    realtime: { setAuth: async () => {} },
+    channel(topic) { const c = { topic, cb: null, tracked: 0, on() { return c; }, subscribe(cb) { c.cb = cb; return c; }, send: async () => 'ok', track: async () => { c.tracked++; }, untrack: async () => {}, presenceState: () => ({}) }; chans.push(c); return c; },
+    removeChannel: async c => { removed.push(c); }
+  };
+  const et = new EventTarget(), oldAdd = globalThis.addEventListener, oldRemove = globalThis.removeEventListener;
+  globalThis.addEventListener = et.addEventListener.bind(et); globalThis.removeEventListener = et.removeEventListener.bind(et);
+  let net = true; const statuses = [];
+  const rt = createLive({ Y: FY, sb: fsb, me: 'stu', name: 'S', role: 'student', sessionId: '00000000-0000-0000-0000-000000000001', epoch: 2, storage: { getItem: () => null, setItem() {}, removeItem() {} }, online: () => net, handlers: { onStatus: s => statuses.push(s) } });
+  await rt.start();
+  chans[0].cb('SUBSCRIBED');
+  check('live: joins wb:<session>:<epoch> and says connected', chans.length === 1 && chans[0].topic === 'wb:00000000-0000-0000-0000-000000000001:2' && rt.status === 'connected', statuses);
+  net = false; et.dispatchEvent(new Event('offline'));
+  check('live: the browser goes offline: the status says so', rt.status === 'offline');
+  net = true; et.dispatchEvent(new Event('online'));
+  check('live: back online: reconnecting at once, still on the old channel for a moment', rt.status === 'reconnecting' && chans.length === 1);
+  await new Promise(r => setTimeout(r, 650));
+  check('live: ...then it leaves the old channel and joins the same one again (the old one may have lost messages)', removed[0] === chans[0] && chans.length === 2 && chans[1].topic === chans[0].topic, { removed: removed.length, chans: chans.length });
+  chans[0].cb && chans[0].cb('SUBSCRIBED');
+  check('live: the old channel can no longer change the status', rt.status === 'reconnecting');
+  chans[1].cb('SUBSCRIBED');
+  check('live: the new channel connects and shows presence (so everyone catches up)', rt.status === 'connected' && chans[1].tracked >= 1);
+  et.dispatchEvent(new Event('online')); et.dispatchEvent(new Event('online'));
+  await new Promise(r => setTimeout(r, 650));
+  check('live: several online events close together rejoin once', chans.length === 3, chans.length);
+  await rt.stop();
+  et.dispatchEvent(new Event('online')); await new Promise(r => setTimeout(r, 650));
+  check('live: after stop, going online does nothing', chans.length === 3);
+  globalThis.addEventListener = oldAdd; globalThis.removeEventListener = oldRemove;
+}
 
 console.log(`${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);
