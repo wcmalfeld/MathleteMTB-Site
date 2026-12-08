@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 // Offline unit tests for the whiteboard's plain modules (js/whiteboard/paper.js,
-// pages.js, store.js, for live sessions binding.js, live.js, session.js, and for
-// documents and history files.js, pdf-out.js, boards.js).
+// pages.js, store.js, for live sessions binding.js, live.js, session.js, for
+// documents and history files.js, pdf-out.js, boards.js, and for the math tools
+// geometry.js, equation.js, templates.js and the coordinate plane in paper.js).
 // No browser, no network (the shared map is a small stand-in for Yjs here; the
 // real one is exercised by the browser run in scripts/test-whiteboard-live.mjs):
 //   node scripts/test-whiteboard.mjs
 // The live database rules are tested by scripts/test-whiteboard-live.mjs.
 
-import { PAPERS, isPaper, paperCss, paperMarks, mod, GRID, MAJOR, LINE } from '../js/whiteboard/paper.js';
+import { PAPERS, isPaper, paperCss, paperMarks, mod, GRID, MAJOR, LINE, UNIT, toPlane, toScene, labelStep, axisLabels, labelOffset, COLORS } from '../js/whiteboard/paper.js';
+import * as G from '../js/whiteboard/geometry.js';
+import { SNIPPETS, insertSnippet, checkTex, prepareSvg, svgDataUrl, equationFileId, isEquation, MAX_TEX, FONT } from '../js/whiteboard/equation.js';
+import { TEMPLATES, STAMPS, templateById, stampById } from '../js/whiteboard/templates.js';
 import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, insertPages, MAX_PAGES, MAX_TITLE } from '../js/whiteboard/pages.js';
 import { pageSig, changes, localStore, accountStore } from '../js/whiteboard/store.js';
 import { labContext } from '../js/whiteboard/workspace.js';
@@ -23,8 +27,8 @@ const check = (name, ok, detail) => { ok ? pass++ : fail++; if (!ok) console.log
 const el = (id, version = 1) => ({ id, version, type: 'freedraw', isDeleted: false });
 
 // ---------------------------------------------------------------- paper
-check('four papers: blank, graph, lined, dot', PAPERS.map(p => p.id).join() === 'blank,graph,lined,dot');
-check('isPaper rejects anything else', isPaper('graph') && !isPaper('coordinate') && !isPaper(''));
+check('five papers: blank, graph, lined, dot, coordinate plane', PAPERS.map(p => p.id).join() === 'blank,graph,lined,dot,coordinate');
+check('isPaper rejects anything else', isPaper('graph') && isPaper('coordinate') && !isPaper('isometric') && !isPaper(''));
 check('mod is never negative', mod(-5, 20) === 15 && mod(45, 20) === 5 && mod(0, 20) === 0);
 let c = paperCss('graph', 0, 0, 1);
 check('graph paper at rest: 20 px minor and 100 px major squares', c.backgroundSize === '100px 100px, 100px 100px, 20px 20px, 20px 20px', c);
@@ -79,7 +83,7 @@ check('deleting a middle page shows the one after it', r.current === 1 && r.page
 check('the only page can\'t be deleted', deletePage([newPage()], 0) === null);
 let big = Array.from({ length: MAX_PAGES }, () => newPage());
 check('no more than 50 pages (the database limit)', addPage(big, 0) === null && duplicatePage(big, 0) === null);
-check('setPaper refuses an unknown paper', setPaper(pages, 0, 'coordinate') === null);
+check('setPaper refuses an unknown paper', setPaper(pages, 0, 'isometric') === null);
 const loaded = sortPages([{ ...newPage(), id: 'b', page_order: 4 }, { ...newPage(), id: 'a', page_order: 1 }, { ...newPage(), id: 'c', page_order: 4 }]);
 check('loaded pages sort by order, ties in loaded order, then renumber', loaded.map(p => p.id + p.page_order).join() === 'a0,b1,c2');
 
@@ -617,6 +621,108 @@ check('tutor: ending the session marks it ended', sb2.db.whiteboard_sessions[0].
   r4 = null; try { await accountStore({ labId: 'uplift', sb: fakeSb3(), userId: me, boardId: 'gone', storage: st5 }).ensureBoard(); } catch (e) { r4 = e.message; }
   check('store: a session that\'s gone isn\'t recreated by an upload', /no longer be saved/.test(r4));
 }
+
+// ---------------------------------------------------------------- Phase 4: the coordinate plane (paper.js)
+check('plane: one unit is one grid square; y goes up', UNIT === GRID && toPlane(40, -60).x === 2 && toPlane(40, -60).y === 3 && toScene(2, 3).x === 40 && toScene(2, 3).y === -60);
+check('plane: numbers every 2 units at 100% (34 px apart at least), every 1 when zoomed in, further apart zoomed out',
+  labelStep(1) === 2 && labelStep(2) === 1 && labelStep(0.5) === 5 && labelStep(0.1) === 20);
+let al = axisLabels(-60, -60, 200, 120, 1);
+check('plane: the numbers in view, with a true minus sign and one 0 at the origin', al.map(l => l.axis + l.text).join(' ') === 'x−2 x2 x4 x6 y−2 y2 o0', al);
+check('plane: each number sits on its tick', al.every(l => (l.axis === 'x' ? l.y === 0 && l.x === Number(l.text.replace('−', '-')) * UNIT : l.axis === 'y' ? l.x === 0 && l.y === -Number(l.text.replace('−', '-')) * UNIT : l.x === 0 && l.y === 0)));
+check('plane: no y numbers when the y axis is out of view', axisLabels(100, -60, 200, 120, 1).every(l => l.axis === 'x'));
+check('plane: nothing when both axes are out of view', axisLabels(100, 100, 200, 120, 1).length === 0);
+check('plane: numbers below the x axis, left of the y axis', labelOffset({ axis: 'x' }).base === 'top' && labelOffset({ axis: 'y' }).align === 'right' && labelOffset({ axis: 'o' }).dx < 0);
+c = paperCss('coordinate', 100, 50, 1);
+check('plane on screen: graph paper plus two axes through the origin', c.backgroundImage.split('linear-gradient').length - 1 === 6 && c.backgroundPosition.startsWith('99px 0, 0 49px') && c.backgroundRepeat === 'no-repeat, no-repeat, repeat, repeat, repeat, repeat', c);
+check('plane on screen: the axes follow scrolling and zoom', paperCss('coordinate', 100, 50, 2).backgroundPosition.startsWith('199px 0, 0 99px'));
+m = paperMarks('coordinate', -50, -50, 200, 200);
+check('plane in downloads: the axes drawn darker and thicker', m.lines.filter(l => l.color === COLORS.axis && l.width === 2).length === 2);
+check('plane in downloads: with its numbers', m.labels.some(l => l.text === '0') && m.labels.some(l => l.text === '4' && l.axis === 'x'));
+check('graph paper has no numbers', paperMarks('graph', -50, -50, 200, 200).labels.length === 0);
+check('a page can be switched to the coordinate plane', setPaper([newPage()], 0, 'coordinate').pages[0].background_type === 'coordinate' && newPage('coordinate').background_type === 'coordinate');
+
+// ---------------------------------------------------------------- Phase 4: instruments and graphs (geometry.js)
+const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
+check('angles are as seen: up is 90°, left 180°, down 270°', G.angleOf({ x: 0, y: 0 }, { x: 0, y: -5 }) === 90 && G.angleOf({ x: 0, y: 0 }, { x: -5, y: 0 }) === 180 && G.angleOf({ x: 0, y: 0 }, { x: 0, y: 5 }) === 270);
+let pt = G.polar({ x: 10, y: 10 }, 20, 90);
+check('polar goes the same way round', near(pt.x, 10) && near(pt.y, -10));
+check('angles snap onto 15° marks within 2°, else whole degrees', G.snapAngle(44.2) === 45 && G.snapAngle(41.6) === 42 && G.snapAngle(-1) === 0 && G.snapAngle(359.4) === 0 && G.snapAngle(181.3) === 180);
+check('lengths: tenths of a unit, pulled onto halves', G.snapUnits(3 * UNIT + 1) === 3 && G.snapUnits(3.3 * UNIT) === 3.3 && G.snapUnits(2.46 * UNIT) === 2.5);
+check('numbers shown with a true minus sign', G.fmtNum(-2.5) === '−2.5' && G.fmtNum(1 / 3) === '0.33' && G.fmtNum(4) === '4');
+const ruler = { x: 0, y: 0, angle: 0, length: G.RULER.length };
+check('ruler: 15 units, a tick every half unit, numbers on whole units', G.RULER.length === 15 * UNIT && G.rulerTicks().length === 31 && G.rulerTicks().filter(t => t.label).length === 16 && G.rulerTicks()[30].label === '15');
+let oe = G.onEdge(ruler, { x: 55, y: 30 });
+check('ruler: a point is read off square to the edge', oe.t === 55 && oe.x === 55 && oe.y === 0);
+check('ruler: ...and stays on the ruler', G.onEdge(ruler, { x: -40, y: 0 }).t === 0 && G.onEdge(ruler, { x: 900, y: 0 }).t === G.RULER.length);
+oe = G.onEdge({ x: 0, y: 0, angle: 90, length: 300 }, { x: 5, y: -100 });
+check('ruler: turned to 90°, it reads upwards', near(oe.t, 100) && near(oe.x, 0) && near(oe.y, -100));
+const pr = { x: 0, y: 0, angle: 0 };
+check('protractor: the reading is the angle from its baseline, 0 to 180', near(G.protractorReading(pr, G.polar(pr, 50, 60)), 60) && near(G.protractorReading(pr, G.polar(pr, 50, 135)), 135));
+check('protractor: below the baseline reads the nearer end', G.protractorReading(pr, G.polar(pr, 50, 200)) === 180 && G.protractorReading(pr, G.polar(pr, 50, 330)) === 0);
+check('protractor: turned 30°, a ray at 100° reads 70°', near(G.protractorReading({ x: 0, y: 0, angle: 30 }, G.polar(pr, 50, 100)), 70));
+const pt2 = G.protractorTicks();
+check('protractor: 181 marks, both scales numbered every 10° (inner 0→180, outer 180→0)', pt2.length === 181 && pt2.filter(t => t.inner).length === 19 && pt2[30].inner === '30' && pt2[30].outer === '150');
+const arc = G.arcPoints({ x: 0, y: 0 }, 100, 0, 90);
+check('compass: an arc\'s points are all on its circle, end to end', arc.every(p => near(Math.hypot(p.x, p.y), 100, 1e-6)) && near(arc[0].x, 100) && near(arc[arc.length - 1].y, -100) && arc.length === 31);
+check('compass: the swing follows the pencil past 180° and stops at a full turn', G.sweepTo(170, 170, -170) === 190 && G.sweepTo(0, 10, 350) === -20 && G.sweepTo(355, 0, 20) === 360);
+check('points: (x, y) pairs, with minus signs and decimals', JSON.stringify(G.parsePoints('(2, 3), (−1, 4.5); (-0.5,-2)')) === JSON.stringify([{ x: 2, y: 3 }, { x: -1, y: 4.5 }, { x: -0.5, y: -2 }]));
+const throwsWith = (f, re) => { try { f(); return false; } catch (e) { return re.test(e.message); } };
+check('points: friendly errors', throwsWith(() => G.parsePoints(''), /Type a point/) && throwsWith(() => G.parsePoints('(2, 3) (4)'), /\(x, y\)/) && throwsWith(() => G.parsePoints('2, 3'), /\(x, y\)/) &&
+  throwsWith(() => G.parsePoints('(2000, 1)'), /1000/) && throwsWith(() => G.parsePoints(Array(51).fill('(1,1)').join(',')), /50/));
+const fx = (t, x) => G.compileFunction(t).f(x);
+check('graphs: y = 2x^2 − 3, implied multiplication, brackets', fx('y = 2x^2 − 3', 2) === 5 && fx('3(x + 1)', 1) === 6 && fx('f(x) = (x − 1)^2', 4) === 9 && fx('x^2x', 2) === 8);
+check('graphs: functions, pi and e, powers (right to left) and a leading minus', near(fx('sin(pi/2)', 0), 1) && near(fx('sqrt x', 9), 3) && near(fx('2^x', 3), 8) && fx('2^3^2', 0) === 512 && fx('-x^2', 3) === -9 && near(fx('e^x', 1), Math.E) && near(fx('ln(e)', 0), 1) && fx('log(100)', 0) === 2 && fx('abs(x)', -4) === 4 && fx('2×x÷4', 6) === 3);
+check('graphs: the name keeps what was typed', G.compileFunction('y = 0.5x^2').text === 'y = 0.5x^2' && G.compileFunction('x + 1').text === 'y = x + 1');
+check('graphs: anything else is refused, never run', throwsWith(() => G.compileFunction('z + 1'), /understands/) && throwsWith(() => G.compileFunction('alert(1)'), /understands/) &&
+  throwsWith(() => G.compileFunction('(x + 1'), /bracket/) && throwsWith(() => G.compileFunction('x +'), /ends too soon/) && throwsWith(() => G.compileFunction('x; 1'), /can't be used/) &&
+  throwsWith(() => G.compileFunction('x'.repeat(121)), /too long/) && throwsWith(() => G.compileFunction(''), /Type a function/));
+let pcs = G.sampleFunction(x => 2 * x + 1, -5, 5, { step: 0.5 });
+check('graphs: a line is one piece, end to end', pcs.length === 1 && pcs[0][0][0] === -5 && pcs[0][0][1] === -9 && pcs[0].at(-1)[0] === 5);
+check('graphs: 1/x breaks at 0', G.sampleFunction(G.compileFunction('1/x').f, -5, 5, { step: 0.1, ymin: -10, ymax: 10 }).length === 2);
+check('graphs: tan x breaks at each asymptote', G.sampleFunction(G.compileFunction('tan x').f, -5, 5, { step: 0.01, ymin: -10, ymax: 10 }).length === 5);
+check('graphs: sqrt x starts at 0', G.sampleFunction(G.compileFunction('sqrt(x)').f, -5, 5, { step: 0.5 })[0][0][0] === 0);
+check('graphs: never more than maxPoints', G.sampleFunction(x => x, -1000, 1000, { step: 0.001, maxPoints: 1500 })[0].length === 1501);
+
+// ---------------------------------------------------------------- Phase 4: equations (equation.js)
+check('equations: buttons for fractions, powers, roots, subscripts, sums, Greek letters, trig and symbols',
+  ['Fraction', 'Power (exponent)', 'Square root', 'Subscript', 'Sum', 'theta', 'pi', 'sine', 'less than or equal to'].every(n => SNIPPETS.some(g => g.items.some(i => i.name === n))));
+let ins = insertSnippet('x = ', 4, 4, SNIPPETS[0].items[0]);
+check('equations: a fraction goes in at the cursor, the cursor in its top', ins.value === 'x = \\frac{}{}' && ins.caret === 10);
+ins = insertSnippet('1 + 2', 0, 5, SNIPPETS[0].items[0]);
+check('equations: a selection becomes the top of the fraction', ins.value === '\\frac{1 + 2}{}' && ins.caret === ins.value.length);
+ins = insertSnippet('ab', 1, 1, SNIPPETS[2].items[0]);
+check('equations: a Greek letter goes where the cursor is', ins.value === 'a\\alpha b' && ins.caret === 8);
+ins = insertSnippet('x+1', 0, 3, SNIPPETS[0].items[5]);
+check('equations: growing brackets wrap a selection', ins.value === '\\left( x+1 \\right)');
+check('equations: empty or too long is refused', /Type an equation/.test(checkTex('  ')) && /too long/.test(checkTex('x'.repeat(MAX_TEX + 1))) && checkTex('x'.repeat(MAX_TEX)) === null);
+check('equations: commands that load files, make links or define macros are refused', ['\\href{a}{b}', '\\require{x}', '\\url{x}', '\\style{color:red}{x}', '\\def\\a{1}', '\\newcommand{\\a}{1}', '\\includegraphics{x}', '\\class{a}{b}', '\\data{a}{b}', '\\unicode{65}'].every(t => checkTex(t)));
+check('equations: ordinary LaTeX is fine', ['\\frac{a}{b}', 'x^{2} + y_{1}', '\\sqrt[3]{x}', '\\sum_{i=1}^{n} i', '\\theta = 30^{\\circ}', '\\left| x \\right| \\le 3', '\\textcolor{red}{x}'].every(t => checkTex(t) === null));
+const mj = '<svg style="vertical-align: -0.5ex;" xmlns="http://www.w3.org/2000/svg" width="5ex" height="2ex" role="img" focusable="false" viewBox="0 -750 2000 1000"><g stroke="currentColor" fill="currentColor"><path d="M0 0"/></g></svg>';
+let ps = prepareSvg(mj, '#1971c2');
+check('equations: MathJax\'s picture sized to the board (28 units per em, a little padding)', ps.width === Math.round((2000 + 2 * (4000 / FONT)) / 1000 * FONT) && ps.height === Math.round((1000 + 2 * (4000 / FONT)) / 1000 * FONT), ps);
+check('equations: ...in the pen\'s colour, with its own size, and nothing else from MathJax\'s tag', !/currentColor/.test(ps.svg) && /fill="#1971c2"/.test(ps.svg) && /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" xmlns:xlink="http:\/\/www\.w3\.org\/1999\/xlink" width="\d+" height="\d+" viewBox="[-\d. ]+">/.test(ps.svg) && !/vertical-align|role=/.test(ps.svg));
+check('equations: a colour that isn\'t a hex colour falls back to ink', /fill="#1e1e1e"/.test(prepareSvg(mj, 'red;" onload="x').svg));
+check('equations: MathJax\'s error is shown, not drawn', prepareSvg('<svg viewBox="0 0 1 1"><g data-mjx-error="Missing close brace"></g></svg>').error === 'Missing close brace');
+check('equations: a data: URL (works without a DOM)', svgDataUrl('<svg>é</svg>') === 'data:image/svg+xml;base64,' + Buffer.from('<svg>é</svg>').toString('base64'));
+const id1 = await equationFileId('x^2', '#1e1e1e'), id2 = await equationFileId('x^2', '#1e1e1e'), id3 = await equationFileId('x^2', '#e03131'), id4 = await equationFileId('x^3', '#1e1e1e');
+check('equations: the same LaTeX and colour always give the same picture id (40 characters, starting eq)', id1 === id2 && id1 !== id3 && id1 !== id4 && /^eq[0-9a-f]{38}$/.test(id1));
+check('equations: ...which can\'t be mistaken for a stored file\'s id', !/^eq/.test(elementFileId()) && elementFileId().length === 40);
+check('equations: told apart from other pictures', isEquation({ type: 'image', customData: { equation: { tex: 'x' } } }) && !isEquation({ type: 'image', customData: { doc: 'a' } }) && !isEquation({ type: 'text', customData: { equation: { tex: 'x' } } }) && !isEquation(null));
+check('equations: the board never asks Storage for them', imageIds([{ elements: [{ type: 'image', fileId: 'a' }, { type: 'image', fileId: id1, customData: { equation: { tex: 'x' } } }].filter(e => !isEquation(e)) }]).join() === 'a');
+
+// ---------------------------------------------------------------- Phase 4: templates and shapes (templates.js)
+const TYPES = new Set(['line', 'arrow', 'rectangle', 'ellipse', 'text']);
+const okSkeleton = list => Array.isArray(list) && list.length > 0 && list.every(k => TYPES.has(k.type) && Number.isFinite(k.x) && Number.isFinite(k.y) &&
+  (k.type === 'text' ? typeof k.text === 'string' && k.text.length > 0 : true) &&
+  (k.type === 'line' || k.type === 'arrow' ? k.points.length >= 2 && k.points[0][0] === 0 && k.points[0][1] === 0 && k.points.flat().every(Number.isFinite) : true) &&
+  (k.type === 'rectangle' || k.type === 'ellipse' ? k.width > 0 && k.height > 0 : true));
+check('templates: six, each on a real paper, with a page name and a well-formed outline',
+  TEMPLATES.length === 6 && TEMPLATES.every(t => isPaper(t.paper) && t.title && t.title.length <= MAX_TITLE && okSkeleton(t.build())), TEMPLATES.map(t => t.id));
+check('templates: ids are unique', new Set(TEMPLATES.map(t => t.id)).size === TEMPLATES.length && new Set(STAMPS.map(s => s.id)).size === STAMPS.length);
+check('templates: MTB ones (trail profile, bike side view) and a coordinate-plane one', ['trail-profile', 'bike-side'].every(id => templateById(id)) && templateById('table-graph').paper === 'coordinate');
+check('templates: each build is fresh (changing one page\'s outline never changes the next)', (() => { const a = templateById('worked').build(); a[0].x = 999; return templateById('worked').build()[0].x !== 999; })());
+check('templates: the bike is labelled simplified, and the trail fictional', templateById('bike-side').build().some(k => k.type === 'text' && /simplified, not to scale/.test(k.text)) && templateById('trail-profile').build().some(k => k.type === 'text' && /fictional/.test(k.text)));
+check('shapes: wheel, bike, jump take-off and berm, each well-formed', ['wheel', 'bike', 'ramp', 'berm'].every(id => stampById(id) && okSkeleton(stampById(id).build())) && stampById('nope') === null && templateById('nope') === null);
 
 console.log(`${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

@@ -1075,7 +1075,7 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Whiteboard: the vendored engine is present, with its licences (js/vendor/whiteboard/, built by scripts/build-whiteboard-vendor.mjs)',
     wbVendor.every(f => existsSync(root + 'js/vendor/whiteboard/' + f)) && /@excalidraw\/excalidraw 0\.18\.1 \(MIT\)/.test(read('js/vendor/whiteboard/LICENSES.md')), wbVendor.filter(f => !existsSync(root + 'js/vendor/whiteboard/' + f)).join(', '));
   check('Whiteboard: no third-party URLs in the site\'s whiteboard code, and the engine\'s fonts come from our own copy',
-    !/https?:\/\//.test(wbSrc.replace(/'http:\/\/www\.w3\.org\/2000\/svg'/g, '')) && /window\.EXCALIDRAW_ASSET_PATH = VENDOR/.test(read('js/whiteboard/workspace.js')) && !existsSync(root + 'js/vendor/whiteboard/fonts/Xiaolai'));
+    !/https?:\/\//.test(wbSrc.replace(/'http:\/\/www\.w3\.org\/2000\/svg'/g, '').replace(/xmlns(:xlink)?="http:\/\/www\.w3\.org\/(2000\/svg|1999\/xlink)"/g, '')) && /window\.EXCALIDRAW_ASSET_PATH = VENDOR/.test(read('js/whiteboard/workspace.js')) && !existsSync(root + 'js/vendor/whiteboard/fonts/Xiaolai'));
   check('Whiteboard: the engine\'s outside links are switched off (AI, embeds, image upload, file menus, library)',
     /aiEnabled: false/.test(read('js/whiteboard/workspace.js')) && /validateEmbeddable: \(\) => false/.test(read('js/whiteboard/workspace.js')) &&
     /tools: \{ image: false \}/.test(read('js/whiteboard/workspace.js')) && /loadScene: false/.test(read('js/whiteboard/workspace.js')) && /\.default-sidebar-trigger/.test(read('css/whiteboard.css')));
@@ -1122,6 +1122,27 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Whiteboard: the whole board downloads as a PDF, and the Boards panel opens earlier boards (others\' view only)',
     /makePdf\(images/.test(wbWs) && /pdfBtn\.addEventListener\('click', downloadPdf\)/.test(wbWs) && /attachBoards\(ws\)/.test(wbWs) &&
     /readOnly: true/.test(read('js/whiteboard/boards-ui.js')) && /if \(readOnly\) return \{ saved: false \}/.test(read('js/whiteboard/store.js')));
+  // Phase 4 (math tools): equations (MathJax), coordinate plane, instruments, templates
+  const mjVendor = ['tex-svg-full.js', 'LICENSE', 'README.md'];
+  const wbEqUi = read('js/whiteboard/equation-ui.js');
+  check('Whiteboard: MathJax is vendored with its licence (js/vendor/mathjax/, built by scripts/build-mathjax-vendor.mjs), pinned 3.2.2 Apache-2.0',
+    mjVendor.every(f => existsSync(root + 'js/vendor/mathjax/' + f)) && /\| mathjax \| 3\.2\.2 \| Apache-2\.0/.test(read('js/vendor/mathjax/README.md')) && /Apache License/.test(read('js/vendor/mathjax/LICENSE')) &&
+    /const VERSION = '3\.2\.2'/.test(read('scripts/build-mathjax-vendor.mjs')), mjVendor.filter(f => !existsSync(root + 'js/vendor/mathjax/' + f)).join(', '));
+  check('Whiteboard: MathJax loads only when an equation is needed, from our own copy, without the TeX extensions that load files or make links',
+    /new URL\('\.\.\/vendor\/mathjax\/tex-svg-full\.js', import\.meta\.url\)/.test(wbEqUi) && /'\[-\]': \['require', 'autoload', 'html'/.test(wbEqUi) && /enableMenu: false/.test(wbEqUi) &&
+    wbFiles.filter(f => /mathjax/i.test(read(f).replace(/^\s*\/\/.*$/gm, ''))).join() === 'js/whiteboard/equation-ui.js' &&
+    /\\\\\(require\|href\|url\|class\|cssId\|style\|data\|html/.test(read('js/whiteboard/equation.js')));
+  check('Whiteboard: equations are kept as LaTeX and drawn by each browser, never uploaded (loadFiles leaves them out of Storage)',
+    /imageIds\(\[\{ elements: elements\.filter\(e => !isEquation\(e\)\) \}\]\)/.test(wbWs) && /customData: \{ equation \}/.test(wbWs));
+  check('Whiteboard: coordinate-plane paper, allowed by whiteboard.sql (part 5)',
+    /\{ id: 'coordinate', label: 'Coordinate plane' \}/.test(read('js/whiteboard/paper.js')) &&
+    /add constraint whiteboard_pages_background_type_check\s+check \(background_type in \('blank', 'graph', 'lined', 'dot', 'coordinate'\)\)/.test(wbSql) &&
+    /background_type in \('blank', 'graph', 'lined', 'dot', 'coordinate'\)\),/.test(wbSql));
+  check('Whiteboard: the Math menu has the equation editor, ruler, protractor, compass, graphs and templates',
+    /attachMath\(\{/.test(wbWs) && /createInstruments\(\{/.test(wbWs) && /ruler: makeRuler, protractor: makeProtractor, compass: makeCompass/.test(read('js/whiteboard/instruments.js')) &&
+    /role: 'menu'/.test(read('js/whiteboard/math-ui.js')) && /compileFunction\(v\)/.test(read('js/whiteboard/math-ui.js')));
+  check('Whiteboard: the math helpers have no DOM and run nothing typed as code (unit-tested offline)',
+    ['paper.js', 'geometry.js', 'equation.js', 'templates.js'].every(f => !/\bdocument\.|\bwindow\.|createElement/.test(read('js/whiteboard/' + f).replace(/^\s*\/\/.*$/gm, ''))));
 }
 
 // ---- secrets / private files in the repo ----

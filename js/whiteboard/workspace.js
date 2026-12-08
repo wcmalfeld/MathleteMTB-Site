@@ -26,9 +26,13 @@
 //   * PDF: the whole board as one PDF (pdf-out.js); PNG stays for one page.
 //   * Boards (boards-ui.js): every board the member can see, by course and lab; open
 //     one (view only if it isn't theirs to change), start a new one, copy a session.
+// - Math tools (Phase 4): the Math menu (math-ui.js) has the equation editor (equation-ui.js,
+//   MathJax), the ruler, protractor and compass (instruments.js), plotting points and graphing
+//   y = … on coordinate-plane paper (paper.js, geometry.js), template pages and MTB shapes
+//   (templates.js). Double-click an equation to change it.
 // No innerHTML: every node is built with h() below.
 
-import { PAPERS, paperCss, drawPaper } from './paper.js';
+import { PAPERS, paperCss, drawPaper, axisLabels, labelOffset, toScene, UNIT } from './paper.js';
 import { pageName, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, insertPages, newPage, MAX_TITLE, MAX_PAGES } from './pages.js';
 import { chooseStore, localStore, accountStore } from './store.js';
 import { attachLive } from './live-ui.js';
@@ -37,6 +41,12 @@ import { boardsApi } from './boards.js';
 import { fileStore, sniff, elementFileId, imageIds, safeName, toDataURL, LIMITS } from './files.js';
 import { prepareImage, openPdf, jpegBytes } from './uploads.js';
 import { makePdf } from './pdf-out.js';
+import { isEquation } from './equation.js';
+import { equationFiles, equationFile, openEquationEditor } from './equation-ui.js';
+import { createInstruments } from './instruments.js';
+import { attachMath } from './math-ui.js';
+import { templateById, stampById } from './templates.js';
+import { sampleFunction, fmtNum } from './geometry.js';
 
 const VENDOR = new URL('../vendor/whiteboard/', import.meta.url).href;
 const SAVE_DELAY = 1200, SAVE_MAX_WAIT = 8000, START_VIEW = { scrollX: 60, scrollY: 40 };
@@ -74,7 +84,8 @@ const ICONS = {
   pencil: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
   upload: ['M12 16V4', 'M7 9l5-5 5 5', 'M5 20h14'],
   pdf: ['M7 3h7l5 5v13H7z', 'M14 3v5h5', 'M10 13h6', 'M10 17h6'],
-  boards: ['M4 6h6l2 2h8v11H4z', 'M4 10h16']
+  boards: ['M4 6h6l2 2h8v11H4z', 'M4 10h16'],
+  math: ['M3 13h3l3 6 5-15h7', 'M15 10l5 5', 'M20 10l-5 5']
 };
 function icon(name) {
   const s = document.createElementNS(SVG, 'svg');
@@ -87,7 +98,8 @@ function icon(name) {
   return s;
 }
 // A bar button: icon + text; the text hides on narrow screens but stays the accessible name.
-const tool = (name, text, attrs = {}) => h('button', { type: 'button', class: 'mwb-tool', ...attrs }, icon(name), h('span', { class: 'mwb-tool-text' }, text));
+// 'mwb-tool--short' tools show only their icon on mid-sized screens (css/whiteboard.css); the title says what they are.
+const tool = (name, text, attrs = {}) => h('button', { type: 'button', class: 'mwb-tool', title: text, ...attrs }, icon(name), h('span', { class: 'mwb-tool-text' }, text));
 
 export function labContext(loc = location, title = document.title) {
   const m = String(loc.pathname).match(/\/learning-lab\/([a-z0-9]+(?:-[a-z0-9]+)*)\//);
@@ -111,24 +123,26 @@ export async function createWorkspace({ root, openers = {} }) {
   const pagesCount = h('span', { class: 'mwb-count' });
   pagesBtn.appendChild(pagesCount);
   const hlBtn = tool('highlighter', 'Highlighter', { 'aria-pressed': 'false' });
-  const triBtn = tool('triangle', 'Triangle', { title: 'Add a triangle' });
+  const triBtn = tool('triangle', 'Triangle', { title: 'Add a triangle', class: 'mwb-tool mwb-tool--short' });
   const upBtn = tool('upload', 'Upload', { title: 'Add a PDF worksheet, a photo or an image (PDF, PNG or JPG, up to 15 MB)', 'aria-label': 'Upload a PDF, photo or image' });
   const upInput = h('input', { type: 'file', accept: 'application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg', class: 'mwb-file', tabindex: '-1', 'aria-hidden': 'true' });
-  const dlBtn = tool('download', 'PNG', { 'aria-label': 'Download this page as a PNG image' });
-  const pdfBtn = tool('pdf', 'PDF', { 'aria-label': 'Download the whole board as a PDF', title: 'Download every page as one PDF' });
-  const darkBtn = tool('moon', 'Dark', { 'aria-pressed': 'false', 'aria-label': 'Dark mode', class: 'mwb-tool mwb-dark-btn' });
+  const dlBtn = tool('download', 'PNG', { 'aria-label': 'Download this page as a PNG image', title: 'Download this page as a PNG', class: 'mwb-tool mwb-tool--short' });
+  const pdfBtn = tool('pdf', 'PDF', { 'aria-label': 'Download the whole board as a PDF', title: 'Download every page as one PDF', class: 'mwb-tool mwb-tool--short' });
+  const darkBtn = tool('moon', 'Dark', { 'aria-pressed': 'false', 'aria-label': 'Dark mode', class: 'mwb-tool mwb-tool--short mwb-dark-btn' });
   const toScratchBtn = tool('shrink', 'Scratch paper', { class: 'mwb-tool mwb-to-scratch', 'aria-label': 'Shrink to scratch paper, so you can see the lesson' });
+  const paperLabel = h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect);
   const backBtn = h('button', { type: 'button', class: 'mwb-back' }, icon('back'), h('span', null, 'Back to lesson'));
   const title = h('h2', { class: 'mwb-title', id: 'mwb-title' }, h('span', { class: 'mwb-kicker' }, 'Whiteboard'), h('span', { class: 'mwb-lab' }, labTitle));
   const bar = h('header', { class: 'mwb-bar' },
     backBtn, title,
     h('div', { class: 'mwb-tools', role: 'toolbar', 'aria-label': 'Whiteboard tools' }, pagesBtn, hlBtn, triBtn,
-      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), upBtn, upInput, dlBtn, pdfBtn, darkBtn, toScratchBtn),
+      paperLabel, upBtn, upInput, dlBtn, pdfBtn, darkBtn, toScratchBtn),
     status);
   const list = h('ol', { class: 'mwb-page-list', 'aria-label': 'Pages' });
   const actions = h('div', { class: 'mwb-page-actions' });
   const panel = h('aside', { class: 'mwb-pages', id: 'mwb-pages', 'aria-label': 'Pages', hidden: true }, list, actions);
-  const paper = h('div', { class: 'mwb-paper-layer', 'aria-hidden': 'true' });
+  const axes = h('div', { class: 'mwb-axis-labels' });          // the coordinate plane's numbers
+  const paper = h('div', { class: 'mwb-paper-layer', 'aria-hidden': 'true' }, axes);
   const host = h('div', { class: 'mwb-host' });
   const board = h('div', { class: 'mwb-board' }, paper, host);
   const main = h('div', { class: 'mwb-main' }, panel, board);
@@ -168,6 +182,7 @@ export async function createWorkspace({ root, openers = {} }) {
   let panelMode = null;                  // null | 'rename' | 'delete'
   let live = null, practice = null, viewOnly = false, liveViewOnly = false, enforcing = false;   // the live session's controller (live-ui.js), the member's own board while it runs
   let uploading = false, exporting = false;
+  let instruments = null, mathUi = null, eqEditor = null, viewAt = '';   // Phase 4: the instruments layer, the Math menu, the open equation editor
   const acct = () => (practice ? practice.store : store);     // the member's own store (it has their account, if they're signed in)
   // A board opened from the history (boards-ui.js): { row, readOnly, why } while it's shown, null for this lab's own board.
   let opened = null;
@@ -204,7 +219,7 @@ export async function createWorkspace({ root, openers = {} }) {
     if (api && api.getAppState().theme !== theme) api.updateScene({ appState: { theme }, captureUpdate: X.CaptureUpdateAction.NEVER });
     board.classList.toggle('is-dark', theme === 'dark');
     for (const b of [darkBtn, miniDark]) { b.setAttribute('aria-pressed', String(theme === 'dark')); }
-    darkBtn.querySelector('.mwb-tool-text').textContent = theme === 'dark' ? 'Light' : 'Dark';
+    darkBtn.querySelector('.mwb-tool-text').textContent = darkBtn.title = theme === 'dark' ? 'Light' : 'Dark';
     applyPaper();
     if (remember) { try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* private mode */ } }
   }
@@ -213,9 +228,25 @@ export async function createWorkspace({ root, openers = {} }) {
   // ------------------------------------------------------------ paper
   function applyPaper() {
     if (!api) return;
-    const a = api.getAppState();
-    Object.assign(paper.style, paperCss(pages[current].background_type, a.scrollX, a.scrollY, a.zoom.value, theme));
-    paper.dataset.paper = pages[current].background_type;
+    const a = api.getAppState(), type = pages[current].background_type, z = a.zoom.value;
+    Object.assign(paper.style, paperCss(type, a.scrollX, a.scrollY, z, theme));
+    paper.dataset.paper = type;
+    if (type === 'coordinate') {
+      const sig = [a.scrollX, a.scrollY, z, a.width, a.height].join();
+      if (axes.dataset.sig !== sig) {
+        axes.dataset.sig = sig;
+        axes.replaceChildren(...axisLabels(-a.scrollX, -a.scrollY, a.width / z, a.height / z, z).map(l => {
+          const o = labelOffset(l);
+          return h('span', { class: 'mwb-axis-num is-' + l.axis, style: `left:${((l.x + a.scrollX) * z + o.dx).toFixed(1)}px;top:${((l.y + a.scrollY) * z + o.dy).toFixed(1)}px` }, l.text);
+        }));
+      }
+    } else if (axes.firstChild) { axes.replaceChildren(); axes.dataset.sig = ''; }
+    if (instruments) instruments.update();
+  }
+  // A coordinate plane opens with its origin in the middle of the board.
+  function centreOrigin() {
+    const a = api.getAppState(), z = a.zoom.value;
+    api.updateScene({ appState: { scrollX: a.width / 2 / z, scrollY: a.height / 2 / z }, captureUpdate: X.CaptureUpdateAction.NEVER });
   }
 
   // ------------------------------------------------------------ the current page <-> the engine
@@ -229,6 +260,7 @@ export async function createWorkspace({ root, openers = {} }) {
   // A page first opens with its drawing in view; a PDF page opens at its top, as wide as the board allows.
   const sheetOf = p => ((p && p.canvas_state && p.canvas_state.elements) || []).find(e => e.type === 'image' && e.locked && !e.isDeleted && e.customData && e.customData.page);
   function toContent(p) {
+    if (p && p.background_type === 'coordinate') { centreOrigin(); return; }
     const sheet = sheetOf(p);
     if (!sheet) { api.scrollToContent(undefined, { fitToViewport: false, animate: false }); return; }
     const a = api.getAppState();
@@ -251,7 +283,7 @@ export async function createWorkspace({ root, openers = {} }) {
       captureUpdate: X.CaptureUpdateAction.NEVER
     });
     if (!keepHistory) api.history.clear();     // undo stays on its own page
-    if (!views.has(p.id) && (p.canvas_state.elements || []).length) toContent(p);
+    if (!views.has(p.id) && ((p.canvas_state.elements || []).length || p.background_type === 'coordinate')) toContent(p);
     if (live) live.bind(p.id);          // the page's shared drawing, kept in step from here on
     // Pictures this browser already has (a PDF page just added, a page seen before) are handed to the engine
     // again now that their elements are on screen, so it draws them rather than a placeholder.
@@ -441,7 +473,16 @@ export async function createWorkspace({ root, openers = {} }) {
     focusBoard();                     // so Escape, Delete and the arrow keys act on the new triangle
   });
   function focusBoard() { const t = host.querySelector('.excalidraw'); if (t) t.focus(); }
-  paperSelect.addEventListener('change', () => { syncCurrent(); if (apply(setPaper(pages, current, paperSelect.value), { show: false })) { applyPaper(); renderThumb(current); } });
+  paperSelect.addEventListener('change', () => { setPaperTo(paperSelect.value); });
+  function setPaperTo(type) {
+    syncCurrent();
+    const empty = !api.getSceneElements().length;
+    if (!apply(setPaper(pages, current, type), { show: false })) return false;
+    paperSelect.value = type;
+    if (type === 'coordinate' && empty) centreOrigin();
+    applyPaper(); renderThumb(current);
+    return true;
+  }
   dlBtn.addEventListener('click', downloadPng);
   pdfBtn.addEventListener('click', downloadPdf);
   // A page as a picture on its paper (light, whatever the screen's mode), its images loaded first. null: nothing on it.
@@ -505,9 +546,10 @@ export async function createWorkspace({ root, openers = {} }) {
   const fileLoads = new Map(), fileFailed = new Map();       // '<board>:<file id>' -> promise, or when it last failed
   const filesBoard = () => (live ? live.sessionId : store.boardId) || null;
   function loadFiles(elements) {
+    const eqs = loadEquations(elements);
     const sb = acct().sb, sid = filesBoard();
-    if (!api || !sb || !sid) return Promise.resolve();
-    const have = api.getFiles(), ids = imageIds([{ elements }]).filter(id => !have[id]);
+    if (!api || !sb || !sid) return eqs;
+    const have = api.getFiles(), ids = imageIds([{ elements: elements.filter(e => !isEquation(e)) }]).filter(id => !have[id]);
     const want = ids.filter(id => !fileLoads.has(sid + ':' + id) && !(Date.now() - (fileFailed.get(sid + ':' + id) || 0) < 10000));
     if (want.length) {
       const p = fileStore({ sb, sessionId: sid }).images(want).then(list => {
@@ -515,7 +557,22 @@ export async function createWorkspace({ root, openers = {} }) {
       }, e => { for (const id of want) { fileLoads.delete(sid + ':' + id); fileFailed.set(sid + ':' + id, Date.now()); } console.warn('Whiteboard: couldn’t load images', e); });
       for (const id of want) fileLoads.set(sid + ':' + id, p);
     }
-    return Promise.all(ids.map(id => fileLoads.get(sid + ':' + id)).filter(Boolean));
+    return Promise.all([eqs, ...ids.map(id => fileLoads.get(sid + ':' + id)).filter(Boolean)]);
+  }
+  // Equations aren't stored: this browser draws each one from its LaTeX (equation-ui.js).
+  const eqLoads = new Map();                 // file id -> promise
+  function loadEquations(elements) {
+    if (!api) return Promise.resolve();
+    const have = api.getFiles(), need = (elements || []).filter(e => isEquation(e) && !e.isDeleted && !have[e.fileId]);
+    if (!need.length) return Promise.resolve();
+    const fresh = need.filter(e => !eqLoads.has(e.fileId));
+    if (fresh.length) {
+      const p = equationFiles(fresh, have).then(list => {
+        if (list.length && api) { api.addFiles(list.map(({ width, height, ...f }) => f)); if (!panel.hidden) pages.forEach((_, i) => renderThumb(i)); }
+      }, e => { for (const el of fresh) eqLoads.delete(el.fileId); console.warn('Whiteboard: couldn’t draw equations', e); });
+      for (const el of fresh) eqLoads.set(el.fileId, p);
+    }
+    return Promise.all(need.map(e => eqLoads.get(e.fileId)));
   }
   // Why a file can't be added right now (null: it can).
   function uploadBlocked(type) {
@@ -630,6 +687,148 @@ export async function createWorkspace({ root, openers = {} }) {
     } finally { doc.close(); }
   }
 
+  // ------------------------------------------------------------ math tools (Phase 4: math-ui.js, equation-ui.js, instruments.js, templates.js)
+  const canDraw = () => !viewOnly;
+  const canAddPage = () => !viewOnly && !(live && !live.isTutor);
+  const inkColor = () => { const c = api ? api.getAppState().currentItemStrokeColor : ''; return /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#1e1e1e'; };
+  const newId = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  // Add drawing to this page in the current pen's colour and thickness (one undo step).
+  function addElements(skeletons, { group = false, select = true } = {}) {
+    if (!api || !skeletons.length) return [];
+    if (hlSaved) highlighter(false);
+    const a = api.getAppState();
+    const base = { strokeColor: inkColor(), strokeWidth: a.currentItemStrokeWidth, roughness: 0, opacity: 100 };
+    let els = X.convertToExcalidrawElements(skeletons.map(k => ({ ...base, ...k })));
+    const gid = group && els.length > 1 ? 'g' + newId() : null;
+    if (gid) els = els.map(e => ({ ...e, groupIds: [gid] }));
+    api.updateScene({
+      elements: [...api.getSceneElementsIncludingDeleted(), ...els],
+      appState: select ? { selectedElementIds: Object.fromEntries(els.map(e => [e.id, true])), selectedGroupIds: gid ? { [gid]: true } : {} } : {},
+      captureUpdate: X.CaptureUpdateAction.IMMEDIATELY
+    });
+    if (select) api.setActiveTool({ type: 'selection' });
+    return els;
+  }
+  const viewRect = () => { const a = api.getAppState(), z = a.zoom.value; return { x0: -a.scrollX, y0: -a.scrollY, w: a.width / z, h: a.height / z }; };
+  // Plotting and graphing want the coordinate plane: switch this page to it when that's allowed.
+  function ensurePlane() {
+    if (pages[current].background_type === 'coordinate') return true;
+    return !paperSelect.disabled && setPaperTo('coordinate');
+  }
+  function plotPoints(points, { labels = true } = {}) {
+    const switched = pages[current].background_type !== 'coordinate', plane = ensurePlane(), ink = inkColor(), sk = [];
+    for (const p of points) {
+      const q = toScene(p.x, p.y);
+      sk.push({ type: 'ellipse', x: q.x - 4, y: q.y - 4, width: 8, height: 8, backgroundColor: ink, fillStyle: 'solid', strokeWidth: 1 });
+      if (labels) sk.push({ type: 'text', x: q.x + 7, y: q.y - 24, text: `(${fmtNum(p.x)}, ${fmtNum(p.y)})`, fontSize: 16 });
+    }
+    addElements(sk, { group: true });
+    notify(`Plotted ${points.length} ${points.length === 1 ? 'point' : 'points'}${switched && plane ? ' (this page is a coordinate plane now)' : !plane ? ' (only your tutor can switch this page to the coordinate plane, to show the axes)' : ''}.`, 'ok');
+  }
+  function graphFunction({ f, text }) {
+    const switched = pages[current].background_type !== 'coordinate';
+    ensurePlane();
+    const v = viewRect(), pad = v.w * 0.5;
+    const pieces = sampleFunction(f, (v.x0 - pad) / UNIT, (v.x0 + v.w + pad) / UNIT, { step: (2 * v.w) / UNIT / 1200, ymin: -(v.y0 + v.h) / UNIT, ymax: -v.y0 / UNIT, maxPoints: 1500 });
+    if (!pieces.length) throw new Error('That graph has no points here. Check the function, or move the board to where it should be.');
+    const sk = pieces.map(pc => { const pts = pc.map(([x, y]) => toScene(x, y)); return { type: 'line', x: pts[0].x, y: pts[0].y, points: pts.map(q => [q.x - pts[0].x, q.y - pts[0].y]) }; });
+    // its name beside the right-most point that's on screen (and not under the edge)
+    const inView = q => q.x > v.x0 + 20 && q.x < v.x0 + v.w - 140 && q.y > v.y0 + 40 && q.y < v.y0 + v.h - 20;
+    let at = null;
+    for (const pc of pieces) for (const [x, y] of pc) { const q = toScene(x, y); if (inView(q) && (!at || q.x > at.x)) at = q; }
+    if (at) sk.push({ type: 'text', x: at.x + 8, y: at.y - 30, text, fontSize: 18 });
+    addElements(sk, { group: true });
+    notify(`Graphed ${text}${switched && pages[current].background_type === 'coordinate' ? ' (this page is a coordinate plane now)' : ''}.`, 'ok');
+  }
+  // A template: a new page with a locked outline to write on.
+  function addTemplate(id) {
+    const t = templateById(id);
+    if (!t || !api) return;
+    if (!canAddPage()) { notify('Pages can’t be added here right now.', 'warn'); return; }
+    syncCurrent(); renderThumb(current);
+    const els = X.convertToExcalidrawElements(t.build().map(k => ({ roughness: 0, ...k })))
+      .map(e => ({ ...e, locked: true, customData: { ...(e.customData || {}), template: t.id } }));
+    const page = newPage(t.paper, JSON.parse(JSON.stringify(els)));
+    page.title = t.title;
+    const res = insertPages(pages, current, [page]);
+    if (!res) { notify(`A board holds at most ${MAX_PAGES} pages. Delete a page or start a new board.`, 'warn'); return; }
+    if (apply(res)) notify(`Added a “${t.label}” page. Its outline is locked, so write straight on it.`, 'ok');
+  }
+  // A shape for this page, in the middle of the view, grouped and selected.
+  function addStamp(id) {
+    const st = stampById(id);
+    if (!st || !api) return;
+    if (!canDraw()) { notify('Drawing is off for this board right now.', 'warn'); return; }
+    const sk = st.build(), v = viewRect();
+    const els = addElements(sk.map(k => ({ ...k, x: k.x + v.x0 + v.w / 2, y: k.y + v.y0 + v.h / 2 })), { group: true });
+    if (els.length) { const [x0, y0, x1, y1] = X.getCommonBounds(els); const dx = (x1 - x0) / 2, dy = (y1 - y0) / 2;
+      api.updateScene({ elements: api.getSceneElementsIncludingDeleted().map(e => els.some(n => n.id === e.id) ? { ...e, x: e.x - dx, y: e.y - dy } : e), captureUpdate: X.CaptureUpdateAction.NEVER }); }
+    notify(`Added a ${st.label.toLowerCase()}. Drag it to move it; drag a corner to resize it.`, 'ok');
+    focusBoard();
+  }
+  // Equations: an image element drawn from its LaTeX (customData.equation = { tex, color, w, h }).
+  function selectedEquation() {
+    if (!api) return null;
+    const ids = Object.keys(api.getAppState().selectedElementIds || {});
+    if (ids.length !== 1) return null;
+    const el = api.getSceneElements().find(e => e.id === ids[0]);
+    return isEquation(el) ? el : null;
+  }
+  function editEquation(target = selectedEquation()) {
+    if (!api) return;
+    if (!canDraw()) { notify('Drawing is off for this board right now.', 'warn'); return; }
+    if (eqEditor && eqEditor.open) eqEditor.close();
+    const color = target ? (target.customData.equation.color || '#1e1e1e') : inkColor();
+    const targetId = target ? target.id : null;
+    eqEditor = openEquationEditor({
+      h, parent: board, tex: target ? target.customData.equation.tex : '', editing: !!target, color,
+      onClose: () => { eqEditor = null; focusBoard(); },
+      onDone: async ({ tex }) => {
+        if (!api || !canDraw()) return { error: 'Drawing is off for this board right now.' };
+        const f = await equationFile(tex, color);
+        if (f.error) return f;
+        api.addFiles([{ id: f.id, dataURL: f.dataURL, mimeType: f.mimeType, created: f.created }]);
+        const all = api.getSceneElementsIncludingDeleted(), old = targetId && all.find(e => e.id === targetId && !e.isDeleted);
+        const equation = { tex, color, w: f.width, h: f.height };
+        if (old) {                         // keep its place and its size relative to the text
+          const k = old.customData.equation.w ? old.width / old.customData.equation.w : 1;
+          const next = { ...old, fileId: f.id, width: Math.round(f.width * k), height: Math.round(f.height * k), customData: { ...old.customData, equation },
+            version: old.version + 1, versionNonce: Math.floor(Math.random() * 2 ** 31), updated: Date.now() };
+          api.updateScene({ elements: all.map(e => (e.id === old.id ? next : e)), appState: { selectedElementIds: { [old.id]: true } }, captureUpdate: X.CaptureUpdateAction.IMMEDIATELY });
+          notify('Updated the equation.', 'ok');
+        } else {
+          const v = viewRect();
+          const [el] = X.convertToExcalidrawElements([{ type: 'image', fileId: f.id, status: 'saved', x: Math.round(v.x0 + v.w / 2 - f.width / 2), y: Math.round(v.y0 + v.h / 2 - f.height / 2), width: f.width, height: f.height }]);
+          api.updateScene({ elements: [...all, { ...el, status: 'saved', customData: { equation } }], appState: { selectedElementIds: { [el.id]: true } }, captureUpdate: X.CaptureUpdateAction.IMMEDIATELY });
+          api.setActiveTool({ type: 'selection' });
+          notify('Added the equation. Drag it to move it; double-click it to change it.', 'ok');
+        }
+        return null;
+      }
+    });
+  }
+  // Double-click an equation to change it (instead of the engine's picture cropping).
+  board.addEventListener('dblclick', e => {
+    if (!api || !host.contains(e.target)) return;
+    const el = selectedEquation();
+    if (!el) return;
+    const r = host.getBoundingClientRect(), a = api.getAppState(), z = a.zoom.value;
+    const x = (e.clientX - r.left) / z - a.scrollX, y = (e.clientY - r.top) / z - a.scrollY;
+    if (x < el.x || x > el.x + el.width || y < el.y || y > el.y + el.height) return;
+    e.preventDefault(); e.stopPropagation();
+    editEquation(el);
+  }, true);
+  instruments = createInstruments({
+    board, getApi: () => api, canDraw, say: (t, tone) => notify(t, tone),
+    draw: (sk, message, { group = false } = {}) => { addElements(sk, { group, select: false }); notify(message, 'ok'); },
+    onChange: () => mathUi && mathUi.refresh()
+  });
+  mathUi = attachMath({
+    h, tool, layer, board, tools: bar.querySelector('.mwb-tools'), before: paperLabel, instruments,
+    canDraw, canAddPage, notify, focusBoard: () => focusBoard(),
+    equation: () => editEquation(), selectedEquation, plot: plotPoints, graph: graphFunction, template: addTemplate, stamp: addStamp
+  });
+
   // ------------------------------------------------------------ the engine
   async function mountEngine() {
     const first = pages[current];
@@ -650,7 +849,7 @@ export async function createWorkspace({ root, openers = {} }) {
     }, { menu: [{ label: 'Light / dark mode', onSelect: () => setTheme(theme === 'dark' ? 'light' : 'dark', { remember: true }) }] });
     api = await mounted.ready;
     shownId = first.id;
-    if (sheetOf(first)) toContent(first);
+    if (sheetOf(first) || first.background_type === 'coordinate') toContent(first);
     lastVersion = X.getSceneVersion(api.getSceneElementsIncludingDeleted());
     api.onScrollChange(() => applyPaper());
     api.onChange((elements, appState) => {
@@ -661,6 +860,8 @@ export async function createWorkspace({ root, openers = {} }) {
         return;
       }
       if (hlSaved && appState.activeTool.type !== 'freedraw') highlighter(false);
+      const at = appState.scrollX + ',' + appState.scrollY + ',' + appState.zoom.value;
+      if (at !== viewAt) { viewAt = at; applyPaper(); }     // zoom buttons and pinches don't always count as scrolling
       if (appState.theme !== theme) setTheme(appState.theme, { remember: true });   // the engine's own shortcut (Alt+Shift+D)
       const v = X.getSceneVersion(elements);
       if (v !== lastVersion) { lastVersion = v; loadFiles(elements); if (live) { live.local(); if (live.isTutor) changed(); } else if (!(opened && opened.readOnly)) changed(); }
@@ -735,6 +936,7 @@ export async function createWorkspace({ root, openers = {} }) {
   }
   const onEscape = e => {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
+    if (e.target && e.target.closest && e.target.closest('[data-mwb-own-escape]')) return;    // the Math menu, an equation or graph window, an instrument
     if (mode === 'full' && !panel.hidden && narrow() && panel.contains(e.target) && !panelMode) { e.preventDefault(); setPanel(false); pagesBtn.focus(); return; }
     if (canEscape(e.target)) { e.preventDefault(); close(); }
   };
@@ -763,6 +965,7 @@ export async function createWorkspace({ root, openers = {} }) {
     if (from === 'scratch') leaveScratch();
     mode = to;
     if (hlSaved && to === 'scratch') highlighter(false);
+    if (to === 'scratch') mathUi.hide();
     if (to === 'full') {
       panel.after(board);                 // between the pages panel and the Live panel
       prevOverflow = document.documentElement.style.overflow;
@@ -798,6 +1001,7 @@ export async function createWorkspace({ root, openers = {} }) {
     if (hlSaved) highlighter(false);
     syncCurrent();
     if (store.pending(pages)) save();
+    mathUi.hide();
     if (was === 'full') leaveFull(); else leaveScratch();
     mode = null;
     syncOpeners();
@@ -865,6 +1069,8 @@ export async function createWorkspace({ root, openers = {} }) {
     if (uploading) upBtn.disabled = true;
     paperSelect.disabled = viewOnly || !!(live && !live.isTutor);
     layer.classList.toggle('is-view-only', viewOnly);
+    if (viewOnly) { if (eqEditor && eqEditor.open) eqEditor.close(); mathUi.closeDialog(); }
+    mathUi.refresh();
     if (api && was !== viewOnly) renderActions();
   }
 

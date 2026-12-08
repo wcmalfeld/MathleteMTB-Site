@@ -357,8 +357,10 @@ async function main() {
   record('Pages: an outsider sees none of them', r.ok && rows(r).length === 0, r.text);
   r = await as('U', 'GET', `/rest/v1/whiteboard_pages?select=id&session_id=eq.${session.id}`);
   record('Pages: neither does a tutor who isn\'t this student\'s', r.ok && rows(r).length === 0, r.text);
-  r = await page('T', { session_id: session.id, page_order: 1, background_type: 'coordinate' });
+  r = await page('T', { session_id: session.id, page_order: 1, background_type: 'isometric' });
   record('Pages: an unknown paper is refused', !r.ok, `HTTP ${r.status}`);
+  r = await as('T', 'PATCH', `/rest/v1/whiteboard_pages?id=eq.${tPage.id}`, { body: { background_type: 'coordinate' }, headers: { Prefer: 'return=representation' } });
+  record('Pages: the coordinate-plane paper is allowed (part 5)', r.ok && rows(r).length === 1 && rows(r)[0].background_type === 'coordinate', r.text);
   r = await page('T', { session_id: session.id, page_order: 1, canvas_state: { elements: [{ id: 'big', text: 'x'.repeat(5100000) }] } });
   record('Pages: a page over 5 MB is refused', !r.ok, `HTTP ${r.status}`);
 

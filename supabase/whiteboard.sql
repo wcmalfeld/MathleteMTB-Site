@@ -4,7 +4,8 @@
 -- Part 1: sessions, participants, and who may use a session's live
 -- channel. Part 2: pages. Part 3 (Phase 2): the invitation (open or revoked), protecting
 -- the tutor's work, and the channel epoch. Part 4 (Phase 3): uploaded files
--- (whiteboard_files and the private Storage bucket 'whiteboard-files').
+-- (whiteboard_files and the private Storage bucket 'whiteboard-files'). Part 5 (Phase 4):
+-- the coordinate-plane paper.
 --
 -- Run in the Supabase SQL Editor after setup.sql and progress.sql.
 -- Safe to run again. Test it with: node scripts/test-whiteboard-live.mjs
@@ -248,7 +249,7 @@ create table if not exists public.whiteboard_pages (
   session_id       uuid not null references public.whiteboard_sessions (id) on delete cascade,
   page_order       integer not null default 0 check (page_order between 0 and 999),
   title            text check (title is null or char_length(title) <= 60),
-  background_type  text not null default 'blank' check (background_type in ('blank', 'graph', 'lined', 'dot')),
+  background_type  text not null default 'blank' check (background_type in ('blank', 'graph', 'lined', 'dot', 'coordinate')),
   canvas_state     jsonb not null default '{"elements": []}'::jsonb
                    check (jsonb_typeof(canvas_state) = 'object' and octet_length(canvas_state::text) <= 5000000),
   created_at       timestamptz not null default now(),
@@ -455,3 +456,14 @@ create policy "Whiteboard files bucket: lead deletes" on storage.objects
   for delete to authenticated
   using (bucket_id = 'whiteboard-files' and public.whiteboard_is_lead(public.whiteboard_path_session(name)));
 -- No update policy: a stored file can't be overwritten (uploads use upsert: false).
+
+-- ============================================================
+-- Part 5 (Phase 4, math tools): the coordinate-plane paper.
+-- Boards made before this part only allowed blank, graph, lined and dot paper;
+-- this lets a page be a coordinate plane too. (Equations, graphs and the ruler,
+-- protractor and compass need nothing else here: equations are kept as their
+-- LaTeX inside the page's drawing and drawn again by each browser.)
+-- ============================================================
+alter table public.whiteboard_pages drop constraint if exists whiteboard_pages_background_type_check;
+alter table public.whiteboard_pages add constraint whiteboard_pages_background_type_check
+  check (background_type in ('blank', 'graph', 'lined', 'dot', 'coordinate'));

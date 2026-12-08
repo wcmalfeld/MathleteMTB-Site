@@ -1,6 +1,6 @@
 # Whiteboard: implementation plan
 
-**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; Phase 2 (live tutoring) built 2026-12-07 and live-tested after whiteboard.sql part 3 (146/146, four runs; reconnect fix); Phase 3 (documents and history) built 2026-12-07 and live-tested after whiteboard.sql part 4 (179/179, two runs) · **Drafted:** 2026-12-06
+**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; Phase 2 (live tutoring) built 2026-12-07 and live-tested after whiteboard.sql part 3 (146/146, four runs; reconnect fix); Phase 3 (documents and history) built 2026-12-07 and live-tested after whiteboard.sql part 4 (179/179, two runs); Phase 4 (math tools: equations with MathJax, coordinate plane, ruler, protractor, compass, templates) built 2026-12-07 and live-tested after whiteboard.sql part 5 (180/180, two runs) · **Drafted:** 2026-12-06
 
 The PRD (§20) asks for an inspection and a plan before any code. This is that plan. Nothing has been built yet.
 
@@ -49,7 +49,7 @@ The site is plain HTML and ES modules on GitHub Pages.
 
 ### Other libraries (all MIT or Apache-2.0, loaded only when needed)
 
-- **KaTeX** (MIT): the equation editor, Phase 4.
+- **KaTeX** (MIT): the equation editor, Phase 4. *Replaced by MathJax (Apache-2.0) at the owner's choice, 2026-12-07: see §6e.*
 - **pdf.js** (Apache-2.0): showing uploaded PDFs, Phase 3.
 - **jsPDF** (MIT): PDF export, Phase 3. Phase 1's export is PNG, which Excalidraw already does.
 
@@ -205,6 +205,22 @@ What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → D
 - **Reopening:** a tutor can reopen a session they ended and resume it live. A student can look at a session with their tutor, or copy it to their own boards to keep working; they can't change the session itself.
 
 **Not yet:** deleting a board or a file (see the doc), and clearing stored files when an account is deleted.
+
+## 6e. Phase 4: math tools (built 2026-12-07)
+
+What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → Math tools.
+
+**What you need to do:** run `supabase/whiteboard.sql` again. Part 5 allows the coordinate-plane paper (the database only knew blank, graph, lined and dot). Then the live test checks it.
+
+**Changes from this plan:**
+- **MathJax instead of KaTeX** (owner's choice, 2026-12-07). MathJax draws SVG, which goes on the board as a picture on every device; KaTeX draws HTML, which can't be turned into a picture reliably (on iPads especially). Vendored like pdf.js, loaded only when an equation is needed.
+- **Equations aren't stored as pictures:** each keeps its LaTeX and every browser draws it again, so they need no upload, work signed out and live, and stay editable.
+- **The compass came in the same phase** as the ruler and protractor.
+- **"Coordinate plane tools"** are plotting points and graphing y = …, read by the board's own parser (never run as code).
+- **"Improved board templates"** are six template pages with locked outlines; **"MTB-specific drawing tools"** are a trail-profile template, a bike side view to measure, and four shapes (wheel, bike, jump take-off, berm). All simplified and labelled as such.
+- **The scientific calculator** the plan lists here already exists on every lab (the floating calculator), so nothing was added.
+
+**Not yet:** shared instruments in a live session; a point-and-click equation editor.
 
 ## 7. Not in this work (as the PRD says)
 
