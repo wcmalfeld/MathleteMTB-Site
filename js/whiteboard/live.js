@@ -5,6 +5,8 @@
 // - meta: 'pages' (each page's id, title, paper and order) and 'current' (the page
 //   everyone is on). Only the tutor's browser writes meta.
 // - one map per page, 'p:<page id>', with one entry per drawn element (binding.js).
+// - 'inst': the ruler, protractor and compass that are out, and where (instruments.js),
+//   written by whoever moves them (anyone who can draw). Not saved with the pages.
 //
 // The channel: 'wb:<session id>:<epoch>', private, so supabase/whiteboard.sql
 // decides who may receive (admitted participants) and who may send (those who may
@@ -22,6 +24,7 @@
 // No DOM; unit-tested by scripts/test-whiteboard.mjs with a stand-in channel.
 
 import { sortPages } from './pages.js';
+import { INSTRUMENT_KINDS, cleanInstrument } from './geometry.js';
 
 export const topicFor = (id, epoch = 0) => `wb:${id}:${epoch}`;
 // Each person's colour. The drawing engine colours a collaborator's pointer from a hash of
@@ -98,6 +101,20 @@ export function writePages(doc, pages, currentId, origin = 'local') {
       if (m.size === 0) for (const e of (p.canvas_state && p.canvas_state.elements) || []) m.set(e.id, JSON.parse(JSON.stringify(e)));
     }
   }, origin);
+}
+
+// The instruments that are out in the session (checked: anything malformed is left out).
+export function readInstruments(doc) {
+  const m = doc.getMap('inst'), out = {};
+  for (const k of INSTRUMENT_KINDS) { const st = cleanInstrument(k, m.get(k)); if (st) out[k] = st; }
+  return out;
+}
+// Put an instrument out, move it (state), or put it away (null).
+export function writeInstrument(doc, kind, state, origin = 'local') {
+  if (!INSTRUMENT_KINDS.includes(kind)) return;
+  const st = state === null ? null : cleanInstrument(kind, state);
+  if (state !== null && !st) return;
+  doc.transact(() => { const m = doc.getMap('inst'); if (st) m.set(kind, st); else if (m.has(kind)) m.delete(kind); }, origin);
 }
 
 // ------------------------------------------------------------------ the channel

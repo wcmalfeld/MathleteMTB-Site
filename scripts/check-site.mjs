@@ -1141,6 +1141,11 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Whiteboard: the Math menu has the equation editor, ruler, protractor, compass, graphs and templates',
     /attachMath\(\{/.test(wbWs) && /createInstruments\(\{/.test(wbWs) && /ruler: makeRuler, protractor: makeProtractor, compass: makeCompass/.test(read('js/whiteboard/instruments.js')) &&
     /role: 'menu'/.test(read('js/whiteboard/math-ui.js')) && /compileFunction\(v\)/.test(read('js/whiteboard/math-ui.js')));
+  check('Whiteboard: instruments are shared in a live session through the board\'s own channel, every state cleaned on the way in and out, and only people who can draw can move them',
+    /export function readInstruments\(doc\)[\s\S]*?cleanInstrument\(k, m\.get\(k\)\)/.test(wbLive) && /export function writeInstrument\([\s\S]*?cleanInstrument\(kind, state\)/.test(wbLive) &&
+    /write: \(kind, state\) => \{ if \(isTutor \|\| canDraw\) writeInstrument\(rt\.doc, kind, state\); \}/.test(wbUi) &&
+    /instruments\.setShared\(ctrl\.instruments \|\| null\)/.test(wbWs) && /instruments\.setShared\(null\)/.test(wbWs) &&
+    /if \(!INSTRUMENT_KINDS\.includes\(kind\)/.test(read('js/whiteboard/geometry.js')));
   check('Whiteboard: the math helpers have no DOM and run nothing typed as code (unit-tested offline)',
     ['paper.js', 'geometry.js', 'equation.js', 'templates.js'].every(f => !/\bdocument\.|\bwindow\.|createElement/.test(read('js/whiteboard/' + f).replace(/^\s*\/\/.*$/gm, ''))));
 }

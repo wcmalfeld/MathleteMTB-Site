@@ -368,3 +368,8 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-inst-pinhit { fill: rgba(30, 38, 34, 0.12); stroke: #1e2622; stroke-width: 1; pointer-events: auto; cursor: move; touch-action: none; }
 .mwb-inst-ring { stroke: #4a5866; stroke-width: 1; stroke-dasharray: 3 5; pointer-events: none; }
 .mwb-inst-legs { stroke: #4a5866; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }
+/* in a live session with drawing off, the shared instruments can be watched, not moved */
+.mwb-inst.is-locked .mwb-inst-body, .mwb-inst.is-locked .mwb-inst-strip, .mwb-inst.is-locked .mwb-inst-knob,
+.mwb-inst.is-locked .mwb-inst-btn, .mwb-inst.is-locked .mwb-inst-pencil, .mwb-inst.is-locked .mwb-inst-pinhit { cursor: not-allowed; }
+.mwb-inst.is-locked .mwb-inst-strip { fill: rgba(134, 142, 150, 0.15); }
+.mwb-inst.is-locked > g { opacity: 0.85; }

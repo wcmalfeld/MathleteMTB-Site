@@ -2,9 +2,15 @@
 // interactive instruments laid over the board, not pictures.
 //
 // - They sit on an SVG layer above the drawing, in scene units, so they pan and zoom
-//   with it (update() after every scroll or zoom). They're this person's own tools:
-//   not saved and not shared in a live session. What they draw is ordinary drawing
-//   (lines, arcs, circles, labels), saved and shared like any other.
+//   with it (update() after every scroll or zoom). On a member's own board they're
+//   that person's tools, not saved. What they draw is ordinary drawing (lines, arcs,
+//   circles, labels), saved and shared like any other.
+// - In a live session they're shared (setShared): everyone sees the same ruler,
+//   protractor and compass, where they are, as they move. Anyone who can draw moves
+//   them; with drawing off they can be watched but not moved. Their positions travel
+//   in the session's shared document (live-ui.js), checked on arrival (geometry.js
+//   cleanInstrument), so someone joining late, or back from a dropped connection,
+//   sees them where they are.
 // - Ruler: drag it to move; turn it with the round handle (it pivots on 0); drag along
 //   the orange strip on its edge to draw a line, its length shown in grid units.
 // - Protractor: drag it to move; turn it with its handle; drag the arm's knob to read
@@ -15,10 +21,10 @@
 // - Keyboard: each instrument is focusable. Arrows move it (Shift: further); [ and ]
 //   turn it (or swing the compass); - and + change the protractor's angle or the
 //   compass's width; Enter draws (the angle, or a circle); Escape puts it away.
-// - When drawing is off (view only), they still measure; they just don't draw.
+// - When drawing is off (view only), they still measure on a board of one's own; they just don't draw.
 // The math (edges, readings, arcs, snapping) is in geometry.js.
 
-import { RULER, PROTRACTOR, onEdge, rulerTicks, protractorTicks, protractorReading, angleOf, polar, dist, snapAngle, snapUnits, arcPoints, sweepTo, fmtNum, DEG, norm360 } from './geometry.js';
+import { INSTRUMENT_KINDS, cleanInstrument, RULER, PROTRACTOR, onEdge, rulerTicks, protractorTicks, protractorReading, angleOf, polar, dist, snapAngle, snapUnits, arcPoints, sweepTo, fmtNum, DEG, norm360 } from './geometry.js';
 import { UNIT } from './paper.js';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -39,7 +45,25 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
   const world = s('g');
   svg.appendChild(world);
   board.appendChild(svg);
-  const open = new Map();                 // kind -> { g, state, render(), keys(e), remove() }
+  const open = new Map();                 // kind -> { g, state, render(), focus() }
+  // Live sharing (setShared): adapter = { read() -> { kind: state }, write(kind, state | null), subscribe(fn) -> unsubscribe, canMove() }.
+  let shared = null, unsubscribe = null, dragging = null;
+  const movable = () => !shared || shared.canMove();
+  const lockedSay = () => say('Drawing is off for now, so the instruments can be watched but not moved.', 'warn');
+  const sendAt = new Map(), sendTimers = new Map(), sentSig = new Map();
+  // Tell the others where an instrument is now: at most every 50 ms while it moves, and its last position always.
+  function publish(kind, now = false) {
+    if (!shared || !movable() || !open.has(kind)) return;
+    clearTimeout(sendTimers.get(kind));
+    const go = () => {
+      sendTimers.delete(kind); sendAt.set(kind, Date.now());
+      const inst = open.get(kind), st = inst && cleanInstrument(kind, inst.state), sig = JSON.stringify(st);
+      if (inst && shared && sig !== sentSig.get(kind)) { sentSig.set(kind, sig); shared.write(kind, st); }      // unchanged (drawing along the ruler): nothing to send
+    };
+    const wait = (sendAt.get(kind) || 0) + 50 - Date.now();
+    if (now || wait <= 0) go(); else sendTimers.set(kind, setTimeout(go, wait));
+  }
+  const kindOf = el => { const k = el.closest('[data-kind]'); return k ? k.getAttribute('data-kind') : null; };
 
   const view = () => { const a = getApi().getAppState(); return { z: a.zoom.value, sx: a.scrollX, sy: a.scrollY, w: a.width, h: a.height }; };
   const toScene = e => { const r = svg.getBoundingClientRect(), v = view(); return { x: (e.clientX - r.left) / v.z - v.sx, y: (e.clientY - r.top) / v.z - v.sy }; };
@@ -54,12 +78,17 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
     el.addEventListener('pointerdown', e => {
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       e.preventDefault(); e.stopPropagation();
+      if (!movable()) { lockedSay(); return; }
+      const kind = kindOf(el);
       el.setPointerCapture(e.pointerId);
+      dragging = kind;
       const ctx = start(toScene(e), e) || {};
-      const mv = ev => { ev.preventDefault(); move && move(toScene(ev), ctx, ev); };
+      const mv = ev => { ev.preventDefault(); move && move(toScene(ev), ctx, ev); publish(kind); };
       const up = ev => {
         el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
+        dragging = null;
         end && end(toScene(ev), ctx, ev.type === 'pointercancel');
+        publish(kind, true);
       };
       el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
     });
@@ -69,7 +98,7 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
     const b = s('g', { class: 'mwb-inst-btn', transform: `translate(${x} ${y})`, role: 'button', 'aria-label': 'Put the ' + NAMES[kind].toLowerCase() + ' away' },
       s('circle', { r: 11 }), s('path', { d: 'M-4-4L4 4M4-4L-4 4', class: 'mwb-inst-x' }));
     b.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); });
-    b.addEventListener('click', e => { e.stopPropagation(); toggle(kind, false); });
+    b.addEventListener('click', e => { e.stopPropagation(); if (!movable()) { lockedSay(); return; } toggle(kind, false); });
     return b;
   };
   const pill = (x, y, w, label, onClick) => {
@@ -92,17 +121,18 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
     const SHIFTED = { '{': '[', '}': ']', '_': '-', '+': '=' };     // with Shift held, [ ] - = arrive as { } _ +
     g.addEventListener('keydown', ev => {
       const e = SHIFTED[ev.key] ? { key: SHIFTED[ev.key], shiftKey: ev.shiftKey } : ev;
+      if (!movable()) { if (ARROWS[e.key] || /^(Escape|Delete|Backspace|Enter|\[|\]|-|=)$/.test(e.key)) { ev.preventDefault(); ev.stopPropagation(); lockedSay(); } return; }
       const r = baseKeys(e, st, kind, extra);
       if (!r) return;
       ev.preventDefault(); ev.stopPropagation();
-      if (r !== 'gone') render();
+      if (r !== 'gone') { render(); publish(kind); }
     });
   }
 
   // ------------------------------------------------------------ ruler
-  function makeRuler() {
+  function makeRuler(init) {
     const c = centre(), L = RULER.length, D = RULER.depth;
-    const st = { x: c.x - L / 2, y: c.y, angle: 0, length: L };
+    const st = { x: c.x - L / 2, y: c.y, angle: 0, ...init, length: L };
     const g = s('g', { class: 'mwb-inst-ruler', role: 'group', 'aria-label': 'Ruler, 15 units. Arrow keys move it; [ and ] turn it; Escape puts it away.' });
     const body = s('rect', { class: 'mwb-inst-body', x: 0, y: 0, width: L, height: D, rx: 4 });
     const strip = s('rect', { class: 'mwb-inst-strip', x: 0, y: -16, width: L, height: 16 });
@@ -114,7 +144,7 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
     const preview = s('line', { class: 'mwb-inst-preview', visibility: 'hidden' });
     const outer = s('g', null, preview);
     g.append(body, strip, ...ticks.flat().filter(Boolean), unitTag, knob, readout, closeBtn(-18, D / 2, 'ruler'));
-    const wrap = s('g', null, g, outer);
+    const wrap = s('g', { 'data-kind': 'ruler' }, g, outer);
     function render() {
       st.angle = norm360(st.angle);
       set(g, { transform: `translate(${r2(st.x)} ${r2(st.y)}) rotate(${-st.angle})` });
@@ -148,14 +178,14 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
       return false;
     });
     render();
-    return { g: wrap, focus: () => g.focus(), state: st };
+    return { g: wrap, focus: () => g.focus(), state: st, render };
   }
 
   // ------------------------------------------------------------ protractor
-  function makeProtractor() {
+  function makeProtractor(init) {
     const c = centre(), R = PROTRACTOR.r;
-    const st = { x: c.x, y: c.y + R / 2, angle: 0, arm: 45 };
-    const g = s('g', { class: 'mwb-inst-protractor', role: 'group', 'aria-label': 'Protractor. Arrow keys move it; [ and ] turn it; - and + change the angle; Enter draws it; Escape puts it away.' });
+    const st = { x: c.x, y: c.y + R / 2, angle: 0, arm: 45, ...init };
+    const g = s('g', { 'data-kind': 'protractor', class: 'mwb-inst-protractor', role: 'group', 'aria-label': 'Protractor. Arrow keys move it; [ and ] turn it; - and + change the angle; Enter draws it; Escape puts it away.' });
     const body = s('path', { class: 'mwb-inst-body', d: `M${-R} 14L${-R} 0A${R} ${R} 0 0 1 ${R} 0L${R} 14Z` });
     const marks = protractorTicks().map(t => {
       const a = t.deg * DEG, len = t.size === 3 ? 12 : t.size === 2 ? 8 : 5;
@@ -209,14 +239,14 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
       return false;
     });
     render();
-    return { g, focus: () => g.focus(), state: st };
+    return { g, focus: () => g.focus(), state: st, render };
   }
 
   // ------------------------------------------------------------ compass
-  function makeCompass() {
+  function makeCompass(init) {
     const c = centre();
-    const st = { x: c.x - 2 * UNIT, y: c.y, r: 4 * UNIT, a: 0 };
-    const g = s('g', { class: 'mwb-inst-compass', role: 'group', 'aria-label': 'Compass. Arrow keys move the pin; - and + change the width; [ and ] swing the pencil; Enter draws a circle; Escape puts it away.' });
+    const st = { x: c.x - 2 * UNIT, y: c.y, r: 4 * UNIT, a: 0, ...init };
+    const g = s('g', { 'data-kind': 'compass', class: 'mwb-inst-compass', role: 'group', 'aria-label': 'Compass. Arrow keys move the pin; - and + change the width; [ and ] swing the pencil; Enter draws a circle; Escape puts it away.' });
     const ring = s('circle', { class: 'mwb-inst-ring', fill: 'none' });
     const arcPrev = s('path', { class: 'mwb-inst-preview', fill: 'none', visibility: 'hidden' });
     const legs = s('path', { class: 'mwb-inst-legs', fill: 'none' });
@@ -282,20 +312,25 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
       return false;
     });
     render();
-    return { g, focus: () => g.focus(), state: st };
+    return { g, focus: () => g.focus(), state: st, render };
   }
 
   const MAKERS = { ruler: makeRuler, protractor: makeProtractor, compass: makeCompass };
   // Show or put away an instrument (on = undefined: the other way round).
-  function toggle(kind, on) {
+  // remote: the change came from the shared document (nothing is sent back, nothing is announced).
+  function toggle(kind, on, { remote = false, state = null } = {}) {
     const has = open.has(kind);
     const want = on === undefined ? !has : !!on;
     if (want === has || !getApi()) return has;
+    if (!remote && !movable()) { lockedSay(); return has; }
     if (want) {
-      const inst = MAKERS[kind]();
+      const inst = MAKERS[kind](state || undefined);
       open.set(kind, inst);
       world.appendChild(inst.g);
       update();
+      svg.classList.add('has-any');
+      if (remote) { onChange(); return true; }
+      publish(kind, true);
       requestAnimationFrame(() => inst.focus());
       say(NAMES[kind] + ' out. ' + ({
         ruler: 'Drag it to move it, the round handle to turn it, and along the orange edge to draw.',
@@ -305,14 +340,48 @@ export function createInstruments({ board, getApi, canDraw, draw, say, onChange 
     } else {
       open.get(kind).g.remove();
       open.delete(kind);
+      clearTimeout(sendTimers.get(kind)); sendTimers.delete(kind);
+      sentSig.delete(kind);
+      if (!remote && shared) shared.write(kind, null);
     }
     svg.classList.toggle('has-any', open.size > 0);
     onChange();
     return want;
   }
+  // The shared document changed: show the instruments where the others put them.
+  function applyShared() {
+    if (!shared || !getApi()) return;
+    const all = shared.read() || {};
+    for (const kind of INSTRUMENT_KINDS) {
+      const st = cleanInstrument(kind, all[kind]);
+      if (!st) { if (open.has(kind)) toggle(kind, false, { remote: true }); continue; }
+      if (!open.has(kind)) { toggle(kind, true, { remote: true, state: st }); continue; }
+      if (dragging === kind) continue;                 // this person is moving it right now
+      const inst = open.get(kind);
+      Object.assign(inst.state, st);
+      sentSig.set(kind, JSON.stringify(st));
+      inst.render();
+    }
+    refresh();
+  }
+  function refresh() { svg.classList.toggle('is-locked', !movable()); }
+  // Share the instruments in a live session (adapter), or go back to this person's own (null).
+  // Either way, the instruments that were out are put away first: they belong to the board being left.
+  function setShared(adapter) {
+    if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+    for (const t of sendTimers.values()) clearTimeout(t);
+    sendTimers.clear(); sentSig.clear(); dragging = null;
+    shared = null;
+    for (const k of [...open.keys()]) toggle(k, false, { remote: true });
+    shared = adapter || null;
+    if (shared) { unsubscribe = shared.subscribe(applyShared); applyShared(); }
+    refresh();
+  }
   return {
-    update, toggle,
+    update, toggle, setShared, refresh,
     has: kind => open.has(kind),
+    get locked() { return !movable(); },
+    get shared() { return !!shared; },
     closeAll() { for (const k of [...open.keys()]) toggle(k, false); },
     get element() { return svg; }
   };

@@ -220,7 +220,9 @@ What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → M
 - **"Improved board templates"** are six template pages with locked outlines; **"MTB-specific drawing tools"** are a trail-profile template, a bike side view to measure, and four shapes (wheel, bike, jump take-off, berm). All simplified and labelled as such.
 - **The scientific calculator** the plan lists here already exists on every lab (the floating calculator), so nothing was added.
 
-**Not yet:** shared instruments in a live session; a point-and-click equation editor.
+**Shared instruments** (2026-12-07): in a live session the ruler, protractor and compass are shared, moving for both as either moves them; with drawing off the student watches them.
+
+**Not yet:** a point-and-click equation editor.
 
 ## 7. Not in this work (as the PRD says)
 

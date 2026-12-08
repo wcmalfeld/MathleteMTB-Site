@@ -16,7 +16,7 @@ import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, moveP
 import { pageSig, changes, localStore, accountStore } from '../js/whiteboard/store.js';
 import { labContext } from '../js/whiteboard/workspace.js';
 import { bindPage, refereeChanges, lockFor } from '../js/whiteboard/binding.js';
-import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES, createLive } from '../js/whiteboard/live.js';
+import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES, createLive, readInstruments, writeInstrument } from '../js/whiteboard/live.js';
 import { sessionApi, inviteLink, joinIdFrom } from '../js/whiteboard/session.js';
 import { BUCKET, LIMITS, sniff, fileUuid, elementFileId, safeName, toDataURL, fileStore, imageIds } from '../js/whiteboard/files.js';
 import { makePdf, pageSize } from '../js/whiteboard/pdf-out.js';
@@ -212,6 +212,7 @@ function fakeMap(doc) {
     doc,
     get: k => data.get(k), has: k => data.has(k), values: () => data.values(), get size() { return data.size; },
     set(k, v) { if (!doc.inTx) return doc.transact(() => m.set(k, v)); doc.note(m, k, data.get(k)); data.set(k, v); },
+    delete(k) { if (!doc.inTx) return doc.transact(() => m.delete(k)); doc.note(m, k, data.get(k)); data.delete(k); },
     observe: f => obs.push(f), unobserve: f => { const i = obs.indexOf(f); if (i >= 0) obs.splice(i, 1); },
     fire(keys, t) { const ev = { keysChanged: new Set(keys.keys()), changes: { keys } }; for (const f of [...obs]) f(ev, t); }
   };
@@ -723,6 +724,32 @@ check('templates: MTB ones (trail profile, bike side view) and a coordinate-plan
 check('templates: each build is fresh (changing one page\'s outline never changes the next)', (() => { const a = templateById('worked').build(); a[0].x = 999; return templateById('worked').build()[0].x !== 999; })());
 check('templates: the bike is labelled simplified, and the trail fictional', templateById('bike-side').build().some(k => k.type === 'text' && /simplified, not to scale/.test(k.text)) && templateById('trail-profile').build().some(k => k.type === 'text' && /fictional/.test(k.text)));
 check('shapes: wheel, bike, jump take-off and berm, each well-formed', ['wheel', 'bike', 'ramp', 'berm'].every(id => stampById(id) && okSkeleton(stampById(id).build())) && stampById('nope') === null && templateById('nope') === null);
+
+// ---------------------------------------------------------------- Phase 4+: instruments shared in a live session
+check('shared instruments: three kinds', G.INSTRUMENT_KINDS.join() === 'ruler,protractor,compass');
+check('shared instruments: a ruler keeps only its own fields, rounded, its angle 0–360', JSON.stringify(G.cleanInstrument('ruler', { x: 10.123, y: -4, angle: -30, length: 999, evil: '<script>' })) === JSON.stringify({ x: 10.12, y: -4, angle: 330 }));
+check('shared instruments: the protractor\'s arm stays 0–180, the compass\'s width ½ to 40 units', G.cleanInstrument('protractor', { x: 0, y: 0, angle: 0, arm: 270 }).arm === 180 &&
+  G.cleanInstrument('compass', { x: 0, y: 0, r: 1, a: 725 }).r === UNIT / 2 && G.cleanInstrument('compass', { x: 0, y: 0, r: 1e9, a: 725 }).r === 40 * UNIT && G.cleanInstrument('compass', { x: 0, y: 0, r: 80, a: 725 }).a === 5);
+check('shared instruments: anything malformed is dropped', [
+  ['ruler', null], ['ruler', 'x'], ['ruler', { x: 1, y: 2 }], ['ruler', { x: '1', y: 2, angle: 0 }], ['ruler', { x: NaN, y: 2, angle: 0 }], ['ruler', { x: Infinity, y: 2, angle: 0 }],
+  ['ruler', { x: 2e6, y: 0, angle: 0 }], ['set-square', { x: 0, y: 0, angle: 0 }], ['__proto__', {}]].every(([k, v]) => G.cleanInstrument(k, v) === null));
+{
+  const d = fakeDoc(); let seen = [];
+  d.getMap('inst').observe((ev, t) => seen.push(t.origin));
+  writeInstrument(d, 'ruler', { x: 40, y: 20, angle: 15, length: 300 });
+  check('shared instruments: putting one out writes it to the session\'s document (as this person)', JSON.stringify(readInstruments(d)) === JSON.stringify({ ruler: { x: 40, y: 20, angle: 15 } }) && seen.join() === 'local');
+  writeInstrument(d, 'ruler', { x: 60, y: 20, angle: 15 });
+  writeInstrument(d, 'compass', { x: 0, y: 0, r: 80, a: 0 });
+  check('shared instruments: moving one replaces where it is; several can be out', readInstruments(d).ruler.x === 60 && Object.keys(readInstruments(d)).join() === 'ruler,compass');
+  writeInstrument(d, 'ruler', null);
+  check('shared instruments: putting one away removes it', Object.keys(readInstruments(d)).join() === 'compass' && !d.getMap('inst').has('ruler'));
+  const before = seen.length;
+  writeInstrument(d, 'compass', { x: 'nope' }); writeInstrument(d, 'pen', { x: 0, y: 0 });
+  check('shared instruments: nothing malformed is written', seen.length === before && readInstruments(d).compass.r === 80);
+  d.getMap('inst').set('protractor', { x: 1, y: 1, angle: 0, arm: 'wide' });
+  d.getMap('inst').set('ruler', { x: 5, y: 5, angle: 0, onclick: 'x' });
+  check('shared instruments: what arrives malformed is left out; extra fields are dropped', !('protractor' in readInstruments(d)) && JSON.stringify(readInstruments(d).ruler) === JSON.stringify({ x: 5, y: 5, angle: 0 }));
+}
 
 console.log(`${pass}/${pass + fail} checks passed.`);
 process.exit(fail ? 1 : 0);

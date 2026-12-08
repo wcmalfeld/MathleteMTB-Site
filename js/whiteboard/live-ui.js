@@ -15,7 +15,7 @@
 // display; each person keeps one colour. The connection shows as Live,
 // Reconnecting… or Offline, and nothing drawn while offline is thrown away.
 
-import { createLive, readPages, seed, writePages, colourFor } from './live.js';
+import { createLive, readPages, seed, writePages, colourFor, readInstruments, writeInstrument } from './live.js';
 import { bindPage, refereeChanges, lockFor } from './binding.js';
 import { sessionApi, inviteLink, joinIdFrom } from './session.js';
 import { accountStore } from './store.js';
@@ -327,7 +327,19 @@ export function attachLive(ws) {
         rt.cursor({ x: Math.round(p.pointer.x), y: Math.round(p.pointer.y), tool: p.pointer.tool === 'laser' ? 'laser' : 'pointer', button: p.button === 'down' ? 'down' : 'up', page: pageId });
       },
       stash() { rt.stash(); },
-      unbind() { if (binding) binding.unbind(); binding = null; }
+      unbind() { if (binding) binding.unbind(); binding = null; },
+      // The ruler, protractor and compass, shared by everyone in the session (instruments.js setShared).
+      instruments: {
+        read: () => readInstruments(rt.doc),
+        write: (kind, state) => { if (isTutor || canDraw) writeInstrument(rt.doc, kind, state); },
+        subscribe(fn) {
+          const m = rt.doc.getMap('inst');
+          const f = (ev, tr) => { if (tr.origin !== 'local') fn(); };
+          m.observe(f);
+          return () => m.unobserve(f);
+        },
+        canMove: () => drawable()
+      }
     };
   }
   const drawable = () => hasBoard && (isTutor || canDraw);

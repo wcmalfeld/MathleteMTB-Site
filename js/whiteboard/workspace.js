@@ -1029,6 +1029,7 @@ export async function createWorkspace({ root, openers = {} }) {
     paperSelect.disabled = !ctrl.isTutor;
     layer.classList.add('is-live'); mini.classList.add('is-live');
     applyViewOnly(); showTitle();
+    instruments.setShared(ctrl.instruments || null);     // everyone in the session sees the same instruments
     say(savedText(), 'ok');
     boardsUi.render();
   }
@@ -1047,6 +1048,7 @@ export async function createWorkspace({ root, openers = {} }) {
     if (live.isTutor && store.pending(pages)) await save().catch(() => {});
     clearTimeout(saveTimer); dirtyAt = 0;
     live.unbind(); live = null;
+    instruments.setShared(null);                         // back to this member's own (none out)
     setViewOnly(false); setCollaborators(new Map());
     ({ store, pages, current, opened } = practice); practice = null;
     views.clear(); thumbs.clear(); panelMode = null; shownId = null;
@@ -1070,6 +1072,7 @@ export async function createWorkspace({ root, openers = {} }) {
     paperSelect.disabled = viewOnly || !!(live && !live.isTutor);
     layer.classList.toggle('is-view-only', viewOnly);
     if (viewOnly) { if (eqEditor && eqEditor.open) eqEditor.close(); mathUi.closeDialog(); }
+    instruments.refresh();
     mathUi.refresh();
     if (api && was !== viewOnly) renderActions();
   }

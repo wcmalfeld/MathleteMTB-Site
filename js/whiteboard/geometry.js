@@ -178,3 +178,26 @@ export function sampleFunction(f, xmin, xmax, { step = 0.05, ymin = -Infinity, y
   if (cur.length > 1) pieces.push(cur);
   return pieces;
 }
+
+// ---------------------------------------------------------------- instruments shared in a live session
+// Each instrument's position, as it travels between browsers (live.js keeps them in the shared
+// document). What arrives from another browser is checked here first: only known instruments,
+// only their own fields, only finite numbers in range; anything else is dropped (null).
+export const INSTRUMENT_KINDS = ['ruler', 'protractor', 'compass'];
+const FIELDS = { ruler: ['x', 'y', 'angle'], protractor: ['x', 'y', 'angle', 'arm'], compass: ['x', 'y', 'r', 'a'] };
+const FAR = 1e6;                                         // scene units: far beyond any board
+export function cleanInstrument(kind, st) {
+  if (!INSTRUMENT_KINDS.includes(kind) || !st || typeof st !== 'object') return null;     // own kinds only (never __proto__ and the like)
+  const out = {};
+  for (const k of FIELDS[kind]) {
+    const v = st[k];
+    if (typeof v !== 'number' || !Number.isFinite(v)) return null;
+    out[k] = Math.round(v * 100) / 100;
+  }
+  if (Math.abs(out.x) > FAR || Math.abs(out.y) > FAR) return null;
+  if ('angle' in out) out.angle = norm360(out.angle);
+  if ('a' in out) out.a = norm360(out.a);
+  if ('arm' in out) out.arm = Math.max(0, Math.min(180, out.arm));
+  if ('r' in out) out.r = Math.max(UNIT / 2, Math.min(40 * UNIT, out.r));
+  return out;
+}
