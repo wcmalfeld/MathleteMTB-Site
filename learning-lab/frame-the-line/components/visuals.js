@@ -3,6 +3,7 @@
 // timeline; each concept has its own small landscape.
 
 import { el, svg } from '../../lesson-kit/dom.js';
+import { creditLine } from '../logic/film.js';
 
 const SCENES = {
   desert: g => {
@@ -44,7 +45,8 @@ export function conceptScene(c, big) {
   const frame = svg('svg', { class: 'ftl-scene-frame', viewBox: '0 0 320 180', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
     svg('path', { class: 'ftl-frame', d: 'M12 30 V12 H40 M280 12 H308 V30 M308 150 V168 H280 M40 168 H12 V150' }), svg('circle', { class: 'ftl-rec', cx: 26, cy: 24, r: 4 }));
   const box = el('div', { class: 'ftl-scene ftl-scene--photo' + (big ? ' is-big' : '') },
-    el('img', { src: X.src, alt: big ? X.alt : '', width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: () => box.replaceWith(conceptArt(c.id, big)) }), frame);
+    el('img', { src: X.src, alt: big ? X.alt : '', width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: () => box.replaceWith(conceptArt(c.id, big)) }), frame,
+    creditLine(X.credit) ? el('span', { class: 'ftl-scene-credit' }, creditLine(X.credit)) : null);
   return box;
 }
 

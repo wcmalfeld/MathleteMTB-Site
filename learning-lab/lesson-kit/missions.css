@@ -165,3 +165,4 @@
   .lsn .ls-top-right { width: 100%; justify-content: space-between; }
 }
 @media (prefers-reduced-motion: reduce) { .lsn .ms-overall-bar span { transition: none; } }
+.lsn .ms-credits { margin-top: 10px; }

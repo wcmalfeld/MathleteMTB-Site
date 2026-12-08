@@ -20,7 +20,7 @@ import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, 
   DOMAIN_PRACTICE, DOMAIN_PRACTICE_IDS, domainPractice, FN_PRACTICE, FN_PRACTICE_IDS, fnPractice,
   STAGE_OBJECTIVES, KNOWLEDGE_CHECKS, LEGACY_STAGES, GRAPH_PRACTICE, GRAPH_PRACTICE_IDS, graphPractice } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
-import { MONEY_NOTE, STORAGE_NOTE, BUDGET_TABLE, PHOTOS, PHOTO_NOTE } from './logic/film.js';
+import { MONEY_NOTE, STORAGE_NOTE, BUDGET_TABLE, PHOTOS, PHOTO_NOTE, creditLine, photoCredits } from './logic/film.js';
 import { tableEl } from '../slope-lab/components/figures.js';
 import { plotPoints } from '../slope-lab/components/labs.js';
 import { figure, linePlot, budgetExplorer, psBuilder, verticalLineTest, domainBuilder, directorDashboard, studio, productionBoard, conceptOf } from './components/labs.js';
@@ -71,7 +71,7 @@ function badgeNote(ctx, mid) {
 }
 const WB = k => WORKBENCH[k];
 // A stage photo (logic/film.js); a missing file removes its figure rather than leaving a broken image.
-const photo = k => { const X = PHOTOS[k]; return el('figure', { class: 'ftl-photo' }, el('img', { src: X.src, alt: X.alt, width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: e => { e.target.closest('figure').remove(); } }), el('figcaption', { class: 'ls-small' }, X.caption)); };
+const photo = k => { const X = PHOTOS[k]; return el('figure', { class: 'ftl-photo' }, el('img', { src: X.src, alt: X.alt, width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: e => { e.target.closest('figure').remove(); } }), el('figcaption', { class: 'ls-small' }, X.caption, creditLine(X.credit) ? el('span', { class: 'ftl-credit' }, ' ' + creditLine(X.credit)) : null)); };
 const filmName = ctx => { const K = conceptOf(ctx.progress); return K ? K.name : 'your film'; };
 
 // ================================================================ Stage 01: Plan the Production
@@ -270,7 +270,7 @@ export const LAB = {
     art: () => openingArt()
   },
   board: { title: 'The film studio', hook: 'Six stages, from planning the production to directing the film. Each earns a badge; all six unlock the Film Producer Certification.',
-    extra: ctx => el('div', null, studio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MONEY_NOTE + ' ' + STORAGE_NOTE + ' The riders and film concepts are fictional. ' + PHOTO_NOTE, refs: REFS },
+    extra: ctx => el('div', null, studio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MONEY_NOTE + ' ' + STORAGE_NOTE + ' The riders and film concepts are fictional. ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], ...(practiceFor[m.id] ? { practice: practiceFor[m.id] } : {}), kept: P => (P.getData(KEPT, []) || []).includes(m.id) })),
   migrate: keepEarlierBadges,
   extension: { kicker: 'Your film', title: 'Your MTB Film', blurb: 'The production board: your film, its budget, checkpoint, graphs, limits and functions.', hook: 'Bring it all together. Name the film and finish the production plan.', page: ctx => [ctx.card(null, null, productionBoard(ctx, MISSION_LIST, certified(ctx.progress)))] },

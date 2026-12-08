@@ -112,3 +112,5 @@
 .ftl .ftl-scene--photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
 .ftl .ftl-scene--photo .ftl-scene-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .ftl .ftl-scene--photo.is-big { max-width: calc(260px * 16 / 9); }
+.ftl .ftl-scene-credit { position: absolute; right: 8px; bottom: 6px; max-width: 70%; padding: 1px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 11px; line-height: 1.4; text-align: right; pointer-events: none; }
+.ftl .ftl-credit { display: block; margin-top: 2px; opacity: 0.8; font-size: 12px; }

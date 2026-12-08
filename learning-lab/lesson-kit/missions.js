@@ -17,7 +17,7 @@
 //   brand?,                                             // the logo's second word: 'MTB' (default), 'Ski', …
 //   questions, kinds: { id: [ideas] }, ideas: { idea: label }, reportIdeas: [...], misconceptions: { code: label },
 //   open: { kicker, lines: [..], accent, lede, body, enter, back, meta, art: () => element },
-//   board: { title, hook, refsNote, refs: [[title, url]] },
+//   board: { title, hook, refsNote, refs: [[title, url]], credits?: [[what, credit, url|null]] },   // credits: photo credits, listed under References
 //   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements],
 //               kept?(progress) -> bool }],   // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
 //   migrate?(progress)                        // run once per mount, right after saved progress loads and before anything is drawn
@@ -271,7 +271,9 @@ export function mountMissions(target, L, opts = {}) {
         el('a', { class: 'ls-btn ls-btn--quiet', href: '#report' }, 'See your report')),
       B.refs ? el('details', { class: 'ms-refs' }, el('summary', null, 'References'),
         B.refsNote ? el('p', { class: 'ls-small' }, B.refsNote) : null,
-        el('ul', null, B.refs.map(([t, u]) => el('li', null, el('a', { href: u, target: '_blank', rel: 'noopener' }, t, el('span', { class: 'ls-sr' }, ' (opens in a new tab)')))))) : null);
+        el('ul', null, B.refs.map(([t, u]) => el('li', null, el('a', { href: u, target: '_blank', rel: 'noopener' }, t, el('span', { class: 'ls-sr' }, ' (opens in a new tab)'))))),
+        B.credits && B.credits.length ? el('div', { class: 'ms-credits' }, el('p', { class: 'ls-kicker' }, 'Photo credits'),
+          el('ul', null, B.credits.map(([what, by, u]) => el('li', null, el('b', null, what + ': '), u ? el('a', { href: u, target: '_blank', rel: 'noopener' }, by, el('span', { class: 'ls-sr' }, ' (opens in a new tab)')) : by)))) : null) : null);
   }
 
   function missionPage(m) {
