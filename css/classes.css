@@ -288,3 +288,16 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
 .cont-when { margin: 0; font-size: 13px; color: var(--ink-soft); }
 .cont-x { flex: none; width: 40px; height: 40px; border: 1px solid var(--rule); background: transparent; color: var(--ink-soft); font-size: 20px; line-height: 1; cursor: pointer; }
 .cont-x:hover, .cont-x:focus-visible { color: var(--ink); border-color: var(--ink-soft); }
+
+/* ---------- "My course" (js/my-course.js) ---------- */
+.cont-slot[data-my-course] { margin-bottom: 12px; }
+.mc-card { border-left-color: var(--moss); }
+.mc-card .cont-kicker { color: var(--moss); }
+.mc-change { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.mc-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 18px; }
+.mc-set, .mc-off { min-height: 44px; padding: 0 16px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.mc-set:hover, .mc-set:focus-visible, .mc-off:hover, .mc-off:focus-visible { border-color: var(--ink-soft); }
+.mc-on, .mc-badge { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--moss); }
+.mc-badge { margin: 0 0 -6px; }
+.mc-note { font-size: 13px; color: var(--ink-soft); }
+.cls-course--mine, .cls-course--mine:hover { border-color: var(--moss); border-top-color: var(--moss); }

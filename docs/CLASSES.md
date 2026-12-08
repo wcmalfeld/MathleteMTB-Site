@@ -164,6 +164,21 @@ Progress is stored against skill ids, so:
 - Per browser only, nothing is sent to the server, and no SQL.
   check-site checks the script tags, the slots and the safeguards.
 
+## My course
+
+- Every course page (both sports, Physics too) has a `[data-my-course-pick]`
+  slot: "Make this my course", or "Your course" with Unpick.
+- `js/my-course.js` loads right after `auth.js` on every page that has it
+  (the builders emit it). When a course is picked, the nav's Courses link
+  goes straight to that course page (the breadcrumb and "All courses"
+  still reach the list). The home pages and Courses pages show a "Your
+  course" card above the Continue card (`[data-my-course]`) and badge that
+  course's card in the list.
+- Kept in this browser only (`localStorage` `mathlete-my-course`), for
+  whoever is signed in now (or nobody), and only for a course page on this
+  site. No SQL. check-site checks the tags, the pick slots and the
+  safeguards.
+
 ## Physics
 
 Built from [lesson-specifications/approved/physics/collegePhysics.md](../lesson-specifications/approved/physics/collegePhysics.md), Phase 1

@@ -707,6 +707,18 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
       /dispatchEvent\(new CustomEvent\('mathlete:place'/.test(read('learning-lab/lesson-kit/missions.js')) && labDirs.length >= 25 && noTag.length === 0 && slots.length === 0 &&
       !/innerHTML/.test(cj) && /\(p\.who \|\| null\) !== who\(\)/.test(cj) && /\^\\\/learning-lab\\\//.test(cj), [...noTag, ...slots].slice(0, 5).join(', '));
   }
+  { // "My course": every page that loads auth.js loads my-course.js right after it (so the nav's Courses link follows the student's course), every course page offers the pick, and the home and Courses pages show it.
+    const pages = execSync(`grep -rl --include='*.html' 'js/auth.js' ${root} || true`, { encoding: 'utf8' }).split('\n').filter(f => f && !f.includes('node_modules'));
+    const noMc = pages.filter(f => { const h = readFileSync(f, 'utf8'), a = h.indexOf('js/auth.js'), m = h.indexOf('js/my-course.js'); return m < a; }).map(f => f.replace(root, ''));
+    const { sportView: mcView } = await import('./build-classes.mjs'), { SPORTS: mcSports, DEFAULT_SPORT: mcMain } = await import('../content/sports.mjs');
+    const coursePages = mcSports.filter(s => s.status === 'available').flatMap(s => { const v = mcView(s.id, model); return model.courses.filter(c => v.offers(c) || (s.id === mcMain && c.pathway)).map(c => v.courseHref(c)); });
+    const noPick = coursePages.filter(h => !new RegExp(`data-my-course-pick data-course="[a-z0-9]+" data-name="[^"]+" data-href="${h.replace(/\//g, '\\/')}"`).test(read(h + 'index.html')));
+    const noCard = ['index.html', 'ski/index.html', 'classes/index.html', 'ski/classes/index.html'].filter(p => !read(p).includes('data-my-course hidden'));
+    const mj = read('js/my-course.js');
+    check(`My course: every page with sign-in loads it (${pages.length}), all ${coursePages.length} course pages offer the pick, the home and Courses pages show it (text only, only for whoever is using the browser, only course pages on this site)`,
+      pages.length > 400 && noMc.length === 0 && coursePages.length >= 10 && noPick.length === 0 && noCard.length === 0 &&
+      !/innerHTML/.test(mj) && /\(p\.who \|\| null\) === who\(\)/.test(mj) && mj.includes("/^(ski\\/)?classes\\/[a-z0-9-]+\\/$/"), [...noMc, ...noPick, ...noCard].slice(0, 5).join(', '));
+  }
   const emptyWithCard = model.topics.filter(t => !t.activities.length && read(t.href + 'index.html').includes('class="cls-activity"')).map(t => t.id);
   check('Topics without activities show the honest empty state (no placeholder cards)', emptyWithCard.length === 0 &&
     model.topics.filter(t => !t.activities.length).every(t => read(t.href + 'index.html').includes('Learning activities for this topic are being developed.')), emptyWithCard.join(', '));
