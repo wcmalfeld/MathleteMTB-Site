@@ -278,3 +278,13 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
 .cls-chips .cls-chip-topic { display: block; padding: 0; border: 0; }
 .cls-chips .cls-topic-title { margin: 0; font-size: 14px; }
 .cls-chips .cls-chip-status { color: var(--moss); }
+
+/* ---------- "Continue where you left off" (js/continue.js) ---------- */
+.cont-slot { margin: 0 0 22px; }
+.cont-card { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px; background: var(--cream); border: 1px solid var(--rule); border-left: 4px solid var(--blaze); }
+.cont-body { flex: 1 1 260px; min-width: 0; display: grid; gap: 2px; }
+.cont-kicker { margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blaze); }
+.cont-title { margin: 0; color: var(--ink); font-size: 17px; overflow-wrap: anywhere; }
+.cont-when { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.cont-x { flex: none; width: 40px; height: 40px; border: 1px solid var(--rule); background: transparent; color: var(--ink-soft); font-size: 20px; line-height: 1; cursor: pointer; }
+.cont-x:hover, .cont-x:focus-visible { color: var(--ink); border-color: var(--ink-soft); }

@@ -147,6 +147,23 @@ Progress is stored against skill ids, so:
 - Slope Lab answers also appear on the student dashboard (under Algebra)
   and in Review My Mistakes, like any other game.
 
+## Continue where you left off
+
+- The mission shell (`lesson-kit/missions.js`) announces each page it
+  shows as a `mathlete:place` event (lab, stage, label). Not the opening
+  screen; a Fresh start sends `route: null`.
+- `js/continue.js`, loaded on every mission lab before its module,
+  remembers the latest place in this browser (`localStorage`
+  `mathlete-continue`): the lab page's own URL including `?from=`, so
+  Exit still goes back where the student came from.
+- On pages with a `[data-continue]` slot (home, Ski home, Courses, Ski
+  Courses, every math course page) it shows a "Pick up where you left
+  off" card with a Continue button and ×. It shows only if the place is
+  under 30 days old, belongs to whoever is signed in now (or nobody), and
+  is a lab URL on this site. × hides it until a lab is opened again.
+- Per browser only, nothing is sent to the server, and no SQL.
+  check-site checks the script tags, the slots and the safeguards.
+
 ## Physics
 
 Built from [lesson-specifications/approved/physics/collegePhysics.md](../lesson-specifications/approved/physics/collegePhysics.md), Phase 1

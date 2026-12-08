@@ -698,6 +698,15 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     const noCover = ALL.filter(a => a.cover && !existsSync(root + a.cover)).map(a => a.id);
     check('Course pages: a card per unit, its topic buttons opening the unit’s lab at each topic’s stage, every topic page still linked, every cover photo present', bad.length === 0 && noCover.length === 0, [...bad, ...noCover].slice(0, 6).join('; '));
   }
+  { // "Continue where you left off": the kit announces the place, every mission-shell lab page remembers it (before its module runs), and the home, Courses and course pages show it.
+    const labDirs = readdirSync(root + 'learning-lab').filter(d => d !== 'lesson-kit' && existsSync(root + 'learning-lab/' + d + '/index.html') && readdirSync(root + 'learning-lab/' + d).some(f => f.endsWith('.js') && read('learning-lab/' + d + '/' + f).includes('mountMissions')));
+    const noTag = labDirs.filter(d => { const h = read('learning-lab/' + d + '/index.html'), c = h.indexOf('js/continue.js'), m = h.indexOf('type="module"'); return c < 0 || m < 0 || c > m; });
+    const slots = ['index.html', 'ski/index.html', 'classes/index.html', ...model.courses.filter(c => !c.pathway).map(c => c.href + 'index.html')].filter(p => !(read(p).includes('data-continue') && read(p).includes('js/continue.js')));
+    const cj = read('js/continue.js');
+    check('Continue where you left off: the kit announces each page, every mission lab remembers it, and the home, Courses and course pages offer it (text only, only for whoever is using the browser)',
+      /dispatchEvent\(new CustomEvent\('mathlete:place'/.test(read('learning-lab/lesson-kit/missions.js')) && labDirs.length >= 25 && noTag.length === 0 && slots.length === 0 &&
+      !/innerHTML/.test(cj) && /\(p\.who \|\| null\) !== who\(\)/.test(cj) && /\^\\\/learning-lab\\\//.test(cj), [...noTag, ...slots].slice(0, 5).join(', '));
+  }
   const emptyWithCard = model.topics.filter(t => !t.activities.length && read(t.href + 'index.html').includes('class="cls-activity"')).map(t => t.id);
   check('Topics without activities show the honest empty state (no placeholder cards)', emptyWithCard.length === 0 &&
     model.topics.filter(t => !t.activities.length).every(t => read(t.href + 'index.html').includes('Learning activities for this topic are being developed.')), emptyWithCard.join(', '));

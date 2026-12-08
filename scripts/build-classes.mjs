@@ -105,7 +105,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
 <link rel="stylesheet" href="css/lab.css?v=10">
-<link rel="stylesheet" href="css/classes.css?v=8">
+<link rel="stylesheet" href="css/classes.css?v=9">
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -148,6 +148,7 @@ ${body}
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
 <script src="js/classes.js?v=5" defer></script>
+<script src="js/continue.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -221,6 +222,7 @@ function landing(model, v) {
     <p class="eyebrow">Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with mountain biking labs built for exactly that idea. Then take on the physics of the ride.</p>
+    <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
 
@@ -364,7 +366,8 @@ function coursePage(c, model, v) {
     <h1 class="page-title">${esc(c.name)}</h1>
     <p class="hero-lede">${esc(k.intro)}</p>
     <p class="cls-course-count">${plural(c.units.length, 'unit')} &middot; ${plural(topicCount, c.pathway ? 'module' : 'topic')} &middot; ${acts ? plural(acts, 'learning activity', 'learning activities') : v.main ? 'activities in development' : 'coming to ' + brand}</p>
-    <p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topicCount}"${c.pathway ? ' data-word="modules"' : ''} hidden></p>
+    <p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topicCount}"${c.pathway ? ' data-word="modules"' : ''} hidden></p>${c.pathway ? '' : `
+    <div class="cont-slot" data-continue hidden></div>`}
   </div>
 </header>
 
@@ -777,6 +780,7 @@ function sportLanding(model, v) {
     <p class="eyebrow">${brand} &middot; Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with ${esc(v.s.name.toLowerCase())} labs as they’re built. Until a topic has its own ${brand} lab, it links to the ${mainName} labs for the same skills, and your progress counts either way.</p>
+    <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
 

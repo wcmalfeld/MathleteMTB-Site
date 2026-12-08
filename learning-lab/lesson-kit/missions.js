@@ -11,6 +11,9 @@
 //     courseLink: { href, label },   // "← Algebra 2"
 //     onAttempt(record), onProgress(summary), onComplete(summary),
 //     onReset() })                 // after a Fresh start (fresh-start.js): the host starts a new session
+//   With hash routing, each page shown is announced on document as 'mathlete:place'
+//   { lab, title, route, label } (route null after a Fresh start), so a host page can
+//   offer "continue where you left off". The kit itself stores nothing for it.
 //
 // LAB = {
 //   id, title, eventPrefix, rootClass, noun,            // noun: 'workshop', 'lab' (used in words)
@@ -156,7 +159,14 @@ export function mountMissions(target, L, opts = {}) {
   const meter = el('div', { class: 'ms-meter' });
   const main = el('main', { class: 'ls-main ms-main', tabindex: '-1', id: 'ms-main' });
   // Fresh start: in the top bar on every page (and on the report).
-  const freshStart = () => { if (!confirmFreshStart({ name: L.title, ask: opts.confirm })) return; P.reset(); fire('reset', null); call(opts.onReset); go('start'); };
+  // Where the student is, for the host page (see the header). Not the opening screen.
+  const place = r => {
+    if (routing !== 'hash' || r === 'start') return;
+    const m = MISSIONS.find(x => x.id === r);
+    const label = r === null ? null : m ? m.title : r === 'board' ? 'Mission board' : r === 'final' ? 'Final challenge' : r === 'report' ? 'Your report' : r === 'extension' && L.extension ? L.extension.title : r;
+    try { document.dispatchEvent(new CustomEvent('mathlete:place', { detail: { lab: L.id, title: L.title, route: r, label } })); } catch (e) { /* old browsers */ }
+  };
+  const freshStart = () => { if (!confirmFreshStart({ name: L.title, ask: opts.confirm })) return; P.reset(); fire('reset', null); call(opts.onReset); place(null); go('start'); };
   const freshBtn = button([el('span', { class: 'ls-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], freshStart, 'ls-fresh ms-fresh', { title: 'Clear your answers, hints and saved work in this ' + NOUN + ' and start again' });
   const link = (o, cls, arrow) => (o && o.href ? el('a', { class: cls, href: o.href }, arrow ? el('span', { 'aria-hidden': 'true' }, '← ') : null, o.label) : null);
   const root = el('div', { class: 'lsn ' + (L.rootClass || '') },
@@ -372,6 +382,7 @@ export function mountMissions(target, L, opts = {}) {
     cleanups.forEach(fn => { try { fn(); } catch (e) { /* ignore */ } }); cleanups = []; refreshers = [];
     route = r;
     if (r !== 'start') P.visit(r);
+    place(r);
     root.classList.toggle('ms-is-open', r === 'start');
     clear(main).appendChild(page(r));
     drawMeter();

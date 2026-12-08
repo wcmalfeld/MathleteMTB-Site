@@ -111,7 +111,7 @@ ok('Same activity id and route, now titled Map the Line', act && act.title === '
 ok('Every question kind maps to real skills', Object.keys(K).every(k => (act.tracking.questions[k] || []).length && act.tracking.questions[k].every(s => skillIds.has(s))));
 ok('It covers all six topics and every skill of Unit 3', model.skills.filter(s => s.topic.unit.title === 'Linear Relationships' && s.topic.course.id === 'alg1').every(s => act.skills.includes(s.id)));
 ok('The original questions keep their wider skills (slope-intercept and writing equations)', act.skills.includes('alg1.slope-intercept-form.identify-m-and-b') && act.skills.includes('alg1.writing-linear-equations.from-two-points'));
-ok('Each topic opens its own stage', Object.keys(act.stages).length === 6 && Object.values(act.stages).every(s => Q.MISSIONS.some(m => m.id === s.route)));
+ok('Each topic opens its own stage (six Algebra 1 topics; Geometry’s Slope Review opens Stage 3)', Object.keys(act.stages).filter(t => t.startsWith('alg1.')).length === 6 && act.stages['geo.slope-review']?.route === 'grade' && Object.values(act.stages).every(s => Q.MISSIONS.some(m => m.id === s.route)));
 ok('Graded ids are unique across stages', (() => { const seen = new Set(); return Q.MISSIONS.every(m => m.graded.every(id => Q.QUESTIONS[id] && !seen.has(id) && seen.add(id))); })());
 
 // ---- 9. Review fixes (lesson-specifications/reports/map-the-line-review.md, 2026-12-05) ----
@@ -139,7 +139,7 @@ ok('M5–M7: one shrinkable column on phones, 44 px targets, no labels on the pl
   const KC = Q.KNOWLEDGE_CHECKS, num = (id, raw) => V.checkNumber(QS[id], raw), fld = (id, o) => V.checkFields(QS[id].fields, Object.fromEntries(Object.entries(o).map(([k, v]) => [k, String(v)])));
   const right = id => QS[id].options.find(o => o.correct).id, counts = { scout: 3, plot: 3, grade: 4, terrain: 3, data: 3, flow: 3 };
   ok('Addendum: 19 objectives, one per skill; every stage’s knowledge check is graded and as long as its objectives list', Object.values(Q.STAGE_OBJECTIVES).flat().length === 19 && Q.MISSIONS.every(m => Q.STAGE_OBJECTIVES[m.id].length === counts[m.id] && KC[m.id].length === counts[m.id] && KC[m.id].every(id => m.graded.includes(id) && id.startsWith('kc-'))));
-  ok('Addendum: each stage’s knowledge check reaches every skill of its own topic', Object.entries(act.stages).every(([topic, st]) => { const sk = new Set(KC[st.route].flatMap(id => act.tracking.questions[id] || [])); return model.skills.filter(x => x.topic.id === topic).every(x => sk.has(x.id)); }));
+  ok('Addendum: each stage’s knowledge check reaches every skill of its own topic', Object.entries(act.stages).filter(([topic]) => topic.startsWith('alg1.')).every(([topic, st]) => { const sk = new Set(KC[st.route].flatMap(id => act.tracking.questions[id] || [])); return model.skills.filter(x => x.topic.id === topic).every(x => sk.has(x.id)); }));
   ok('Addendum: graded counts 20, 13, 17, 17, 16, 17; 160 question kinds', Q.MISSIONS.map(m => m.graded.length).join() === '20,13,17,17,16,17' && Object.keys(K).length === 160);
   // A10 by hand
   ok('A10: kc-sc-1 (0, 4) is on an axis; kc-sc-2 (−1, 5); kc-sc-3 4 × 50 = 200, −3 × 10 = −30', right('kc-sc-1') === 'y' && L.quadrant(0, 4) === 'y-axis' && fld('kc-sc-2', { x: -1, y: 5 }).correct && fld('kc-sc-3', { x: 4 * 50, y: -3 * 10 }).correct);
