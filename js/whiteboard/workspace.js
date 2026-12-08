@@ -18,12 +18,25 @@
 // - Live tutoring (Phase 2): js/whiteboard/live-ui.js adds the Live panel. While a
 //   session runs, the board's pages come from the shared document (live.js) instead
 //   of the member's own board, and the member's board comes back when they leave.
+// - Documents and history (Phase 3):
+//   * Upload: a PDF worksheet (each page becomes a whiteboard page, the PDF's page
+//     locked underneath so writing on it never changes it) or a photo or image (added
+//     to this page). Files are stored with the board (files.js, uploads.js); a member
+//     has to be signed in to add them.
+//   * PDF: the whole board as one PDF (pdf-out.js); PNG stays for one page.
+//   * Boards (boards-ui.js): every board the member can see, by course and lab; open
+//     one (view only if it isn't theirs to change), start a new one, copy a session.
 // No innerHTML: every node is built with h() below.
 
 import { PAPERS, paperCss, drawPaper } from './paper.js';
-import { pageName, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, MAX_TITLE } from './pages.js';
-import { chooseStore, localStore } from './store.js';
+import { pageName, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, insertPages, newPage, MAX_TITLE, MAX_PAGES } from './pages.js';
+import { chooseStore, localStore, accountStore } from './store.js';
 import { attachLive } from './live-ui.js';
+import { attachBoards } from './boards-ui.js';
+import { boardsApi } from './boards.js';
+import { fileStore, sniff, elementFileId, imageIds, safeName, toDataURL, LIMITS } from './files.js';
+import { prepareImage, openPdf, jpegBytes } from './uploads.js';
+import { makePdf } from './pdf-out.js';
 
 const VENDOR = new URL('../vendor/whiteboard/', import.meta.url).href;
 const SAVE_DELAY = 1200, SAVE_MAX_WAIT = 8000, START_VIEW = { scrollX: 60, scrollY: 40 };
@@ -58,7 +71,10 @@ const ICONS = {
   resize: ['M20 12l-8 8', 'M20 17l-3 3'],
   moon: ['M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'],
   live: ['M12 12h.01', 'M8.5 8.5a5 5 0 0 0 0 7', 'M15.5 8.5a5 5 0 0 1 0 7', 'M5.6 5.6a9 9 0 0 0 0 12.8', 'M18.4 5.6a9 9 0 0 1 0 12.8'],
-  pencil: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4']
+  pencil: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
+  upload: ['M12 16V4', 'M7 9l5-5 5 5', 'M5 20h14'],
+  pdf: ['M7 3h7l5 5v13H7z', 'M14 3v5h5', 'M10 13h6', 'M10 17h6'],
+  boards: ['M4 6h6l2 2h8v11H4z', 'M4 10h16']
 };
 function icon(name) {
   const s = document.createElementNS(SVG, 'svg');
@@ -96,7 +112,10 @@ export async function createWorkspace({ root, openers = {} }) {
   pagesBtn.appendChild(pagesCount);
   const hlBtn = tool('highlighter', 'Highlighter', { 'aria-pressed': 'false' });
   const triBtn = tool('triangle', 'Triangle', { title: 'Add a triangle' });
+  const upBtn = tool('upload', 'Upload', { title: 'Add a PDF worksheet, a photo or an image (PDF, PNG or JPG, up to 15 MB)', 'aria-label': 'Upload a PDF, photo or image' });
+  const upInput = h('input', { type: 'file', accept: 'application/pdf,image/png,image/jpeg,.pdf,.png,.jpg,.jpeg', class: 'mwb-file', tabindex: '-1', 'aria-hidden': 'true' });
   const dlBtn = tool('download', 'PNG', { 'aria-label': 'Download this page as a PNG image' });
+  const pdfBtn = tool('pdf', 'PDF', { 'aria-label': 'Download the whole board as a PDF', title: 'Download every page as one PDF' });
   const darkBtn = tool('moon', 'Dark', { 'aria-pressed': 'false', 'aria-label': 'Dark mode', class: 'mwb-tool mwb-dark-btn' });
   const toScratchBtn = tool('shrink', 'Scratch paper', { class: 'mwb-tool mwb-to-scratch', 'aria-label': 'Shrink to scratch paper, so you can see the lesson' });
   const backBtn = h('button', { type: 'button', class: 'mwb-back' }, icon('back'), h('span', null, 'Back to lesson'));
@@ -104,7 +123,7 @@ export async function createWorkspace({ root, openers = {} }) {
   const bar = h('header', { class: 'mwb-bar' },
     backBtn, title,
     h('div', { class: 'mwb-tools', role: 'toolbar', 'aria-label': 'Whiteboard tools' }, pagesBtn, hlBtn, triBtn,
-      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), dlBtn, darkBtn, toScratchBtn),
+      h('label', { class: 'mwb-paper', for: 'mwb-paper' }, h('span', { class: 'mwb-tool-text' }, 'Paper'), paperSelect), upBtn, upInput, dlBtn, pdfBtn, darkBtn, toScratchBtn),
     status);
   const list = h('ol', { class: 'mwb-page-list', 'aria-label': 'Pages' });
   const actions = h('div', { class: 'mwb-page-actions' });
@@ -130,7 +149,11 @@ export async function createWorkspace({ root, openers = {} }) {
   // ------------------------------------------------------------ state
   // If the account's board can't be loaded (offline, or the database isn't set up yet), the board
   // still opens: it uses this browser instead and says so, rather than failing to open at all.
-  let store = await chooseStore({ labId, labTitle });
+  // A new board is filed under this lab's course (from the catalog), looked up only when it's created.
+  let history = null;
+  const boardsDb = () => { if (!history && store && store.sb) history = boardsApi({ sb: store.sb, me: store.userId }); return history; };
+  const courseOf = async () => { const b = boardsDb(); return b ? ((await b.catalog()).labs.get(labId) || {}).course || null : null; };
+  let store = await chooseStore({ labId, labTitle, course: courseOf });
   let loaded;
   try { loaded = await store.load(); } catch (e) {
     console.warn('Whiteboard: couldn’t load the board from the account; using this browser.', e);
@@ -143,7 +166,11 @@ export async function createWorkspace({ root, openers = {} }) {
   const views = new Map();               // page id -> { scrollX, scrollY, zoom } while this page is open
   const thumbs = new Map();              // page id -> { sig, url }
   let panelMode = null;                  // null | 'rename' | 'delete'
-  let live = null, practice = null, viewOnly = false, enforcing = false;   // the live session's controller (live-ui.js), the member's own board while it runs
+  let live = null, practice = null, viewOnly = false, liveViewOnly = false, enforcing = false;   // the live session's controller (live-ui.js), the member's own board while it runs
+  let uploading = false, exporting = false;
+  const acct = () => (practice ? practice.store : store);     // the member's own store (it has their account, if they're signed in)
+  // A board opened from the history (boards-ui.js): { row, readOnly, why } while it's shown, null for this lab's own board.
+  let opened = null;
 
   const say = (text, tone = '') => {
     if (status.textContent !== text) status.textContent = text;
@@ -151,7 +178,18 @@ export async function createWorkspace({ root, openers = {} }) {
     miniStatus.textContent = tone === 'warn' ? 'Not saved yet' : /Saved/.test(text) ? 'Saved' : text;
     miniStatus.title = text; miniStatus.dataset.tone = tone;
   };
+  // A message about something the member just did (an upload, a download) stays a few seconds
+  // before the save status takes the line back.
+  let holdUntil = 0, holdTimer = null;
+  const notify = (text, tone = 'ok') => {
+    say(text, tone);
+    holdUntil = Date.now() + 6000;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => { if (!dirtyAt && !saving && !uploading && !exporting) say(savedText(), 'ok'); }, 6000);
+  };
+  const held = () => Date.now() < holdUntil || uploading;
   const savedText = () => live ? (live.isTutor ? 'Saved to this session' : 'Your tutor’s board keeps this session')
+    : opened && opened.readOnly ? 'View only: ' + opened.why
     : store.mode === 'account' ? 'Saved to your account'
     : store.reason === 'no-access' ? 'Saved in this browser only (your account can’t save boards yet)'
       : store.reason === 'offline' ? 'Saved in this browser only (couldn’t reach your account)'
@@ -188,6 +226,15 @@ export async function createWorkspace({ root, openers = {} }) {
     const elements = sceneElements();
     pages = pages.map((p, i) => (i === current ? { ...p, canvas_state: { elements } } : p));
   }
+  // A page first opens with its drawing in view; a PDF page opens at its top, as wide as the board allows.
+  const sheetOf = p => ((p && p.canvas_state && p.canvas_state.elements) || []).find(e => e.type === 'image' && e.locked && !e.isDeleted && e.customData && e.customData.page);
+  function toContent(p) {
+    const sheet = sheetOf(p);
+    if (!sheet) { api.scrollToContent(undefined, { fitToViewport: false, animate: false }); return; }
+    const a = api.getAppState();
+    const zoom = Math.max(0.25, Math.min(1, (a.width - 48) / sheet.width));
+    api.updateScene({ appState: { zoom: { value: zoom }, scrollX: (a.width / zoom - sheet.width) / 2 - sheet.x, scrollY: 72 / zoom - sheet.y }, captureUpdate: X.CaptureUpdateAction.NEVER });
+  }
   function showPage(i, { keepHistory = false } = {}) {
     switching = true;
     if (api && shownId) {
@@ -204,8 +251,13 @@ export async function createWorkspace({ root, openers = {} }) {
       captureUpdate: X.CaptureUpdateAction.NEVER
     });
     if (!keepHistory) api.history.clear();     // undo stays on its own page
-    if (!views.has(p.id) && (p.canvas_state.elements || []).length) api.scrollToContent(undefined, { fitToViewport: false, animate: false });
+    if (!views.has(p.id) && (p.canvas_state.elements || []).length) toContent(p);
     if (live) live.bind(p.id);          // the page's shared drawing, kept in step from here on
+    // Pictures this browser already has (a PDF page just added, a page seen before) are handed to the engine
+    // again now that their elements are on screen, so it draws them rather than a placeholder.
+    const have = api.getFiles(), known = imageIds([p]).map(id => have[id]).filter(Boolean);
+    if (known.length) api.addFiles(known);
+    loadFiles(p.canvas_state.elements || []);
     lastVersion = X.getSceneVersion(api.getSceneElementsIncludingDeleted());
     switching = false;
     paperSelect.value = p.background_type;
@@ -227,11 +279,12 @@ export async function createWorkspace({ root, openers = {} }) {
     syncCurrent();
     const snapshot = pages;
     dirtyAt = 0;
+    if (store.pending(snapshot) && !held()) say('Saving…');      // the saved / saving indicator (the dot shows unsaved changes meanwhile)
     saving = (async () => {
       try {
         status.classList.add('is-saving');
         await store.save(snapshot);
-        if (!dirtyAt) { status.classList.remove('is-pending'); say(savedText(), 'ok'); }
+        if (!dirtyAt) { status.classList.remove('is-pending'); if (!held()) say(savedText(), 'ok'); }
         renderThumb(current);
       } catch (e) {
         say(store.mode === 'account' ? 'Not saved yet: we’ll keep trying. Your work is kept in this browser meanwhile.' : 'This browser’s storage is full, so the board can’t be saved here.', 'warn');
@@ -254,14 +307,16 @@ export async function createWorkspace({ root, openers = {} }) {
   async function renderThumb(i) {
     const p = pages[i]; if (!p) return;
     const els = (p.canvas_state.elements || []).filter(e => !e.isDeleted);
-    const sig = p.background_type + ':' + X.getSceneVersion(els) + ':' + els.length;
+    const files = api ? api.getFiles() : {};
+    const sig = p.background_type + ':' + X.getSceneVersion(els) + ':' + els.length + ':' + els.filter(e => e.type === 'image' && files[e.fileId]).length;
+    if (els.some(e => e.type === 'image' && !files[e.fileId])) loadFiles(els);
     const have = thumbs.get(p.id);
     if (have && have.sig === sig) return;
     let url = null;
     if (els.length) {
       try {
         // Repaired first (restoreElements), as when the page opens: a damaged saved element would break the drawing.
-        const c = await X.exportToCanvas({ elements: X.restoreElements(els, null), appState: { exportBackground: true, viewBackgroundColor: '#ffffff' }, files: api ? api.getFiles() : {}, maxWidthOrHeight: 160, exportPadding: 12 });
+        const c = await X.exportToCanvas({ elements: X.restoreElements(els, null), appState: { exportBackground: true, viewBackgroundColor: '#ffffff' }, files, maxWidthOrHeight: 160, exportPadding: 12 });
         url = c.toDataURL('image/png');
       } catch (e) { url = null; }
     }
@@ -309,6 +364,7 @@ export async function createWorkspace({ root, openers = {} }) {
   function renderActions() {
     const name = pageName(pages, current);
     if (live && !live.isTutor) { actions.replaceChildren(h('p', { class: 'mwb-note' }, 'Your tutor chooses the pages in a live session.')); return; }
+    if (!live && opened && opened.readOnly) { actions.replaceChildren(h('p', { class: 'mwb-note' }, 'View only: look through the pages, or download them as a PNG or PDF.')); return; }
     if (panelMode === 'rename') {
       const input = h('input', { type: 'text', id: 'mwb-rename', maxlength: String(MAX_TITLE), value: pages[current].title || '', placeholder: `Page ${current + 1}` });
       const form = h('form', { class: 'mwb-form', onsubmit: e => { e.preventDefault(); panelMode = null; apply(renamePage(pages, current, input.value), { show: false }); focusAction('rename'); } },
@@ -387,27 +443,191 @@ export async function createWorkspace({ root, openers = {} }) {
   function focusBoard() { const t = host.querySelector('.excalidraw'); if (t) t.focus(); }
   paperSelect.addEventListener('change', () => { syncCurrent(); if (apply(setPaper(pages, current, paperSelect.value), { show: false })) { applyPaper(); renderThumb(current); } });
   dlBtn.addEventListener('click', downloadPng);
-  async function downloadPng() {
-    syncCurrent();
-    const els = api.getSceneElements();
-    if (!els.length) { say('There’s nothing on this page to download yet.', 'warn'); return; }
-    const pad = 32, scale = 2;
+  pdfBtn.addEventListener('click', downloadPdf);
+  // A page as a picture on its paper (light, whatever the screen's mode), its images loaded first. null: nothing on it.
+  async function renderPageCanvas(p, { maxSide = 4000 } = {}) {
+    const els = X.restoreElements(((p.canvas_state && p.canvas_state.elements) || []).filter(e => !e.isDeleted), null);
+    if (!els.length) return null;
+    await loadFiles(els);
+    const pad = 32;
+    const [minX, minY, maxX, maxY] = X.getCommonBounds(els);
+    const scale = Math.max(0.25, Math.min(2, maxSide / (Math.max(maxX - minX, maxY - minY) + 2 * pad)));
     const art = await X.exportToCanvas({
       elements: els, files: api.getFiles(), exportPadding: pad,
-      appState: { ...api.getAppState(), exportBackground: false, exportWithDarkMode: false, viewBackgroundColor: 'transparent' },   // downloads stay on light paper
+      appState: { exportBackground: false, exportWithDarkMode: false, viewBackgroundColor: 'transparent' },   // downloads stay on light paper
       getDimensions: (w, hgt) => ({ width: w * scale, height: hgt * scale, scale })
     });
-    const [minX, minY] = X.getCommonBounds(els);
     const out = document.createElement('canvas'); out.width = art.width; out.height = art.height;
     const ctx = out.getContext('2d');
-    drawPaper(ctx, pages[current].background_type, { x0: minX - pad, y0: minY - pad, scale, width: out.width, height: out.height });
+    drawPaper(ctx, p.background_type, { x0: minX - pad, y0: minY - pad, scale, width: out.width, height: out.height });
     ctx.drawImage(art, 0, 0);
-    const blob = await new Promise(res => out.toBlob(res, 'image/png'));
-    const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
-    const a = h('a', { href: URL.createObjectURL(blob), download: `${labId}-whiteboard-${slug(pageName(pages, current))}.png` });
+    return out;
+  }
+  const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'page';
+  const boardName = () => (opened && opened.row.title) || labTitle || 'Whiteboard';
+  function download(blob, name) {
+    const a = h('a', { href: URL.createObjectURL(blob), download: name });
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-    say('Downloaded ' + pageName(pages, current) + ' as a PNG.', 'ok');
+  }
+  async function downloadPng() {
+    syncCurrent();
+    const out = await renderPageCanvas(pages[current]);
+    if (!out) { notify('There’s nothing on this page to download yet.', 'warn'); return; }
+    download(await new Promise(res => out.toBlob(res, 'image/png')), `${labId}-whiteboard-${slug(pageName(pages, current))}.png`);
+    notify('Downloaded ' + pageName(pages, current) + ' as a PNG.', 'ok');
+  }
+  // Every page with something on it, as one PDF (PRD §9: "Download the complete session as a PDF").
+  async function downloadPdf() {
+    if (exporting) return;
+    exporting = true; pdfBtn.disabled = true;
+    try {
+      syncCurrent();
+      const list = [...pages], images = [];
+      for (let i = 0; i < list.length; i++) {
+        notify(`Making the PDF: page ${i + 1} of ${list.length}…`);
+        const c = await renderPageCanvas(list[i], { maxSide: 2400 });
+        if (c) images.push({ jpeg: await jpegBytes(c, 0.88), width: c.width, height: c.height });
+      }
+      if (!images.length) { notify('There’s nothing on this board to download yet.', 'warn'); return; }
+      const pdf = makePdf(images, { title: boardName() });
+      download(new Blob([pdf], { type: 'application/pdf' }), `${slug(boardName())}-whiteboard.pdf`);
+      const left = list.length - images.length;
+      notify(`Downloaded the board as a PDF (${images.length} ${images.length === 1 ? 'page' : 'pages'}${left ? `; ${left} empty ${left === 1 ? 'page' : 'pages'} left out` : ''}).`, 'ok');
+    } catch (e) {
+      console.error('Whiteboard: PDF', e);
+      notify('The PDF couldn’t be made. Try again, or download pages as PNGs.', 'warn');
+    } finally { exporting = false; pdfBtn.disabled = false; }
+  }
+
+  // ------------------------------------------------------------ files on the board (files.js, uploads.js)
+  // Images and PDF pages are stored with the board; their pictures are fetched when a page shows them.
+  const fileLoads = new Map(), fileFailed = new Map();       // '<board>:<file id>' -> promise, or when it last failed
+  const filesBoard = () => (live ? live.sessionId : store.boardId) || null;
+  function loadFiles(elements) {
+    const sb = acct().sb, sid = filesBoard();
+    if (!api || !sb || !sid) return Promise.resolve();
+    const have = api.getFiles(), ids = imageIds([{ elements }]).filter(id => !have[id]);
+    const want = ids.filter(id => !fileLoads.has(sid + ':' + id) && !(Date.now() - (fileFailed.get(sid + ':' + id) || 0) < 10000));
+    if (want.length) {
+      const p = fileStore({ sb, sessionId: sid }).images(want).then(list => {
+        if (list.length && api) { api.addFiles(list); if (!panel.hidden) pages.forEach((_, i) => renderThumb(i)); }
+      }, e => { for (const id of want) { fileLoads.delete(sid + ':' + id); fileFailed.set(sid + ':' + id, Date.now()); } console.warn('Whiteboard: couldn’t load images', e); });
+      for (const id of want) fileLoads.set(sid + ':' + id, p);
+    }
+    return Promise.all(ids.map(id => fileLoads.get(sid + ':' + id)).filter(Boolean));
+  }
+  // Why a file can't be added right now (null: it can).
+  function uploadBlocked(type) {
+    if (uploading) return 'Still adding the last file…';
+    if (!acct().sb || acct().mode !== 'account') return 'Sign in to add PDFs and images to your board.';
+    if (viewOnly) return opened && opened.readOnly && !live ? 'This board is view only. Copy it to your boards to add to it.' : 'Drawing is off for now, so files can’t be added.';
+    if (type === 'application/pdf' && live && !live.isTutor) return 'In a live session your tutor adds PDFs. You can add a photo or image.';
+    return null;
+  }
+  upBtn.addEventListener('click', () => {
+    const why = uploadBlocked();
+    if (why) { notify(why, 'warn'); return; }
+    upInput.value = '';
+    upInput.click();
+  });
+  upInput.addEventListener('change', () => { const file = upInput.files && upInput.files[0]; if (file) addFile(file); });
+  // Files dropped on the board, or pasted, take the same way in (never straight into the drawing, where they wouldn't be stored).
+  const hasFiles = e => e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  board.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'copy'; } }, true);
+  board.addEventListener('drop', e => {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); e.stopPropagation();
+    const file = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) addFile(file);
+  }, true);
+  // Pasting a file while the board is open: caught before the drawing engine sees it (the engine's own onPaste is the fallback).
+  const pastedFile = e => { const fl = e && e.clipboardData && e.clipboardData.files; return fl && fl.length ? fl[0] : null; };
+  document.addEventListener('paste', e => {
+    const file = pastedFile(e);
+    if (!file || !mode || !(board.contains(e.target) || e.target === document.body || e.target === document.documentElement)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    addFile(file);
+  }, true);
+  const onPaste = (data, event) => { const file = pastedFile(event); if (file) { addFile(file); return false; } return true; };
+  async function addFile(file) {
+    let why = uploadBlocked();
+    if (why) { notify(why, 'warn'); return; }
+    if (file.size > LIMITS.bytes) { notify('That file is over 15 MB. Try a smaller one.', 'warn'); return; }
+    const type = sniff(new Uint8Array(await file.slice(0, 16).arrayBuffer()));
+    if (!type) { notify('Only PDF, PNG and JPG files can be added.', 'warn'); return; }
+    why = uploadBlocked(type);
+    if (why) { notify(why, 'warn'); return; }
+    uploading = true; upBtn.disabled = true; status.classList.add('is-saving');
+    try {
+      syncCurrent();
+      const sessionId = live ? live.sessionId : await store.ensureBoard();
+      const files = fileStore({ sb: acct().sb, sessionId });
+      if (type === 'application/pdf') await addPdf(file, files); else await addImage(file, type, files);
+    } catch (e) {
+      console.warn('Whiteboard: upload', e);
+      notify(e && e.friendly ? e.message : 'That file couldn’t be added. Check your connection and try again.', 'warn');
+    } finally { uploading = false; status.classList.remove('is-saving'); applyViewOnly(); }
+  }
+  const friendly = text => Object.assign(new Error(text), { friendly: true });
+  async function show(efid, blob, type) {
+    api.addFiles([{ id: efid, dataURL: await toDataURL(blob, type), mimeType: type, created: Date.now() }]);
+    fileLoads.set(filesBoard() + ':' + efid, Promise.resolve());
+  }
+  // A photo or image: added to this page, in the middle of the view, selected (to move or resize it).
+  async function addImage(file, type, files) {
+    notify('Adding the image…');
+    let img;
+    try { img = await prepareImage(file, type); } catch (e) { throw friendly('That image couldn’t be read.'); }
+    const efid = elementFileId(), name = safeName(file.name, 'image');
+    await files.put({ blob: img.blob, type: img.type, kind: 'image', name, pageId: pages[current].id, elementFileId: efid });
+    await show(efid, img.blob, img.type);
+    const a = api.getAppState(), z = a.zoom.value, vw = a.width / z, vh = a.height / z;
+    const k = Math.min(1, (vw * 0.6) / img.width, (vh * 0.6) / img.height);
+    const w = Math.round(img.width * k), ht = Math.round(img.height * k);
+    const [el] = X.convertToExcalidrawElements([{ type: 'image', fileId: efid, status: 'saved', x: -a.scrollX + vw / 2 - w / 2, y: -a.scrollY + vh / 2 - ht / 2, width: w, height: ht }]);
+    api.updateScene({ elements: [...api.getSceneElementsIncludingDeleted(), { ...el, status: 'saved' }], appState: { selectedElementIds: { [el.id]: true } }, captureUpdate: X.CaptureUpdateAction.IMMEDIATELY });
+    api.setActiveTool({ type: 'selection' });
+    notify('Added ' + name + '. Drag it to move it; drag a corner to resize it.', 'ok');
+    focusBoard();
+  }
+  // A PDF: each of its pages becomes a whiteboard page, with the PDF's page locked underneath.
+  const PDF_PAGE_WIDTH = 800;
+  async function addPdf(file, files) {
+    notify('Opening the PDF…');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let doc;
+    // A copy goes to pdf.js (it hands its bytes to its worker); the original is stored below.
+    try { doc = await openPdf(bytes.slice()); } catch (e) { throw friendly(e.message || 'That PDF couldn’t be read.'); }
+    try {
+      const n = doc.pages;
+      if (n > LIMITS.pdfPages) throw friendly(`That PDF has ${n} pages; a board takes at most ${LIMITS.pdfPages} at a time. Split it into smaller PDFs first.`);
+      if (!insertPages(pages, current, Array.from({ length: n }, () => newPage()))) throw friendly(`That PDF has ${n} pages, which would take this board over ${MAX_PAGES} pages. Start a new board (Boards → New board) or delete some pages.`);
+      const name = safeName(file.name, 'worksheet.pdf'), base = name.replace(/\.pdf$/i, '').trim() || 'Worksheet';
+      const parent = await files.put({ blob: new Blob([bytes], { type: 'application/pdf' }), type: 'application/pdf', kind: 'document', name, pageId: pages[current].id });
+      const added = [];
+      let failed = null;
+      for (let i = 1; i <= n; i++) {
+        notify(`Adding page ${i} of ${n}…`);
+        try {
+          const img = await doc.render(i);
+          const efid = elementFileId(), page = newPage('blank');
+          const tag = n > 1 ? ` (p. ${i})` : '';
+          page.title = base.slice(0, MAX_TITLE - tag.length) + tag;
+          await files.put({ blob: img.blob, type: img.type, kind: 'document-page', name: `${name} page ${i}`, pageId: page.id, elementFileId: efid, parentId: parent.id, pageNumber: i });
+          await show(efid, img.blob, img.type);
+          const [el] = X.convertToExcalidrawElements([{ type: 'image', fileId: efid, status: 'saved', x: 0, y: 0, width: PDF_PAGE_WIDTH, height: Math.round(PDF_PAGE_WIDTH * img.height / img.width) }]);
+          page.canvas_state = { elements: [JSON.parse(JSON.stringify({ ...el, status: 'saved', locked: true, customData: { doc: parent.id, page: i } }))] };
+          added.push(page);
+        } catch (e) { failed = e; break; }
+      }
+      if (added.length) {
+        syncCurrent();
+        if (!apply(insertPages(pages, current, added))) throw friendly('The pages couldn’t be added to this board.');
+      }
+      if (failed) throw friendly(added.length ? `Added the first ${added.length} of ${n} pages; page ${added.length + 1} couldn’t be added. Check your connection and try the rest again.` : 'That PDF’s pages couldn’t be added. Check your connection and try again.');
+      notify(`Added ${name} (${n} ${n === 1 ? 'page' : 'pages'}). Write on it: the PDF underneath stays as it was.`, 'ok');
+    } finally { doc.close(); }
   }
 
   // ------------------------------------------------------------ the engine
@@ -422,6 +642,7 @@ export async function createWorkspace({ root, openers = {} }) {
       langCode: 'en', name: labTitle + ' whiteboard', autoFocus: true, aiEnabled: false,
       onPointerUpdate: p => { if (live) live.pointer(p); },
       validateEmbeddable: () => false,
+      onPaste,
       UIOptions: {
         canvasActions: { loadScene: false, saveToActiveFile: false, export: false, saveAsImage: false, toggleTheme: null, changeViewBackgroundColor: false, clearCanvas: true },
         tools: { image: false }
@@ -429,19 +650,20 @@ export async function createWorkspace({ root, openers = {} }) {
     }, { menu: [{ label: 'Light / dark mode', onSelect: () => setTheme(theme === 'dark' ? 'light' : 'dark', { remember: true }) }] });
     api = await mounted.ready;
     shownId = first.id;
+    if (sheetOf(first)) toContent(first);
     lastVersion = X.getSceneVersion(api.getSceneElementsIncludingDeleted());
     api.onScrollChange(() => applyPaper());
     api.onChange((elements, appState) => {
       if (switching) return;
       if (viewOnly && !appState.viewModeEnabled && !enforcing) {      // drawing is off in this live session: put view only back
         enforcing = true;
-        setTimeout(() => { enforcing = false; if (viewOnly) setViewOnly(true); }, 0);
+        setTimeout(() => { enforcing = false; if (viewOnly) applyViewOnly(); }, 0);
         return;
       }
       if (hlSaved && appState.activeTool.type !== 'freedraw') highlighter(false);
       if (appState.theme !== theme) setTheme(appState.theme, { remember: true });   // the engine's own shortcut (Alt+Shift+D)
       const v = X.getSceneVersion(elements);
-      if (v !== lastVersion) { lastVersion = v; if (live) { live.local(); if (live.isTutor) changed(); } else changed(); }
+      if (v !== lastVersion) { lastVersion = v; loadFiles(elements); if (live) { live.local(); if (live.isTutor) changed(); } else if (!(opened && opened.readOnly)) changed(); }
     });
     paperSelect.value = first.background_type;
     setTheme(theme);
@@ -565,7 +787,7 @@ export async function createWorkspace({ root, openers = {} }) {
     } else {
       refreshSoon();
       // moving between sizes: bring the drawing into view in the new size
-      if (from && api.getSceneElements().length) requestAnimationFrame(() => requestAnimationFrame(() => { api.scrollToContent(undefined, { fitToViewport: false, animate: false }); applyPaper(); }));
+      if (from && api.getSceneElements().length) requestAnimationFrame(() => requestAnimationFrame(() => { toContent(pages[current]); applyPaper(); }));
     }
     applyPaper();
     focusBoard();
@@ -591,7 +813,7 @@ export async function createWorkspace({ root, openers = {} }) {
   async function enterLive(ctrl) {
     if (!api) await open('full');
     syncCurrent();
-    if (!live) { if (store.pending(pages)) await save().catch(() => {}); practice = { store, pages, current }; }
+    if (!live) { if (store.pending(pages)) await save().catch(() => {}); practice = { store, pages, current, opened }; opened = null; }
     else live.unbind();
     clearTimeout(saveTimer); dirtyAt = 0;
     if (hlSaved) highlighter(false);
@@ -602,7 +824,9 @@ export async function createWorkspace({ root, openers = {} }) {
     api.history.clear();
     paperSelect.disabled = !ctrl.isTutor;
     layer.classList.add('is-live'); mini.classList.add('is-live');
+    applyViewOnly(); showTitle();
     say(savedText(), 'ok');
+    boardsUi.render();
   }
   // The shared pages changed (another page, a new page, the paper…): show them.
   function refreshLive() {
@@ -620,30 +844,96 @@ export async function createWorkspace({ root, openers = {} }) {
     clearTimeout(saveTimer); dirtyAt = 0;
     live.unbind(); live = null;
     setViewOnly(false); setCollaborators(new Map());
-    ({ store, pages, current } = practice); practice = null;
+    ({ store, pages, current, opened } = practice); practice = null;
     views.clear(); thumbs.clear(); panelMode = null; shownId = null;
     showPage(current);
     api.history.clear();
     paperSelect.disabled = false;
     layer.classList.remove('is-live'); mini.classList.remove('is-live');
+    applyViewOnly(); showTitle();
     say(savedText(), 'ok');
+    boardsUi.render();
   }
-  function setViewOnly(on) {
-    viewOnly = !!on;
+  // View only: drawing is off in a live session (liveViewOnly), or the board on screen isn't this member's to change.
+  function setViewOnly(on) { liveViewOnly = !!on; applyViewOnly(); }
+  function applyViewOnly() {
+    const was = viewOnly;
+    viewOnly = liveViewOnly || !!(!live && opened && opened.readOnly);
     if (api && api.getAppState().viewModeEnabled !== viewOnly) api.updateScene({ appState: { viewModeEnabled: viewOnly }, captureUpdate: X.CaptureUpdateAction.NEVER });
     if (viewOnly && hlSaved) highlighter(false);
-    hlBtn.disabled = triBtn.disabled = viewOnly;
+    hlBtn.disabled = triBtn.disabled = upBtn.disabled = viewOnly;
+    if (uploading) upBtn.disabled = true;
+    paperSelect.disabled = viewOnly || !!(live && !live.isTutor);
     layer.classList.toggle('is-view-only', viewOnly);
+    if (api && was !== viewOnly) renderActions();
+  }
+
+  // ------------------------------------------------------------ other boards (boards-ui.js)
+  // opened: a board from the Boards list, shown instead of this lab's board until "Back to this lab's board".
+  const labName = title.querySelector('.mwb-lab');
+  function showTitle() {
+    labName.textContent = !live && opened ? (opened.row.title || 'Whiteboard') : labTitle;
+    labName.title = !live && opened ? 'A board from your Boards list' : '';
+  }
+  async function leaveBoard() {
+    if (live) throw new Error('Leave the live session first.');
+    if (!api) await open('full');
+    syncCurrent();
+    if (store.pending(pages)) await save();
+    clearTimeout(saveTimer); saveTimer = null; dirtyAt = 0;
+  }
+  function switchTo(next, loaded, nextOpened) {
+    holdUntil = 0; clearTimeout(holdTimer);
+    store = next; pages = loaded.pages; opened = nextOpened;
+    views.clear(); thumbs.clear(); panelMode = null; shownId = null;
+    showPage(0);
+    api.history.clear();
+    applyViewOnly(); showTitle();
+    say(loaded.recovered ? 'Brought back work that hadn’t been saved. Saving it now…' : savedText(), loaded.recovered ? 'warn' : 'ok');
+    if (loaded.recovered) changed();
+    boardsUi.render();
+  }
+  async function openBoard(row, { readOnly = false, why = '' } = {}) {
+    await leaveBoard();
+    const own = acct();
+    const next = accountStore({ labId: row.activity_id || labId, labTitle: row.title, sb: own.sb, userId: own.userId, boardId: row.id, readOnly });
+    const loaded = await next.load();
+    switchTo(next, loaded, { row, readOnly: !!readOnly, why: why || (row.status !== 'active' ? 'this board has ended' : 'it isn’t yours to change') });
+  }
+  async function newBoard() {
+    await leaveBoard();
+    const own = acct();
+    const next = accountStore({ labId, labTitle, course: courseOf, sb: own.sb, userId: own.userId, fresh: true });
+    switchTo(next, await next.load(), null);
+  }
+  async function backToLab() {
+    await leaveBoard();
+    const own = acct();
+    const next = accountStore({ labId, labTitle, course: courseOf, sb: own.sb, userId: own.userId });
+    switchTo(next, await next.load(), null);
   }
   function setCollaborators(map) { if (api) api.updateScene({ collaborators: map, captureUpdate: X.CaptureUpdateAction.NEVER }); }
 
+  // The Live and Boards panels share the right-hand side: opening one closes the other.
+  const sides = new Map();
+  let boardsUi = { render() {}, refresh() {} };
   const ws = {
     X, h, icon, tool, labId, labTitle, root, layer, main, mini, tools: bar.querySelector('.mwb-tools'), bar, say,
     get api() { return api; }, get store() { return practice ? practice.store : store; }, get mode() { return mode; },
     get shownPageId() { return shownId; }, open, enterLive, leaveLive, refreshLive, setViewOnly, setCollaborators,
-    changed: () => { if (live && live.isTutor) changed(); }, savedText: () => savedText()
+    changed: () => { if (live && live.isTutor) changed(); }, savedText: () => savedText(),
+    side: (name, close) => sides.set(name, close),
+    sideOpened: name => { for (const [n, close] of sides) if (n !== name) close(); },
+    // Boards (boards-ui.js)
+    boardsApi: () => boardsDb(), inLive: () => !!live, openBoard, newBoard, backToLab,
+    resumeLive: row => liveUi.resume(row),
+    get board() {
+      return { id: live ? null : store.boardId || null, opened: !live && !!opened, readOnly: !!(opened && opened.readOnly),
+        title: (opened && opened.row.title) || labTitle, retitle(t) { if (opened) { opened.row = { ...opened.row, title: t }; showTitle(); } } };
+    }
   };
   const liveUi = attachLive(ws);
+  boardsUi = attachBoards(ws);
 
   return {
     open, close, get mode() { return mode; }, get isOpen() { return !!mode; }, get api() { return api; }, get store() { return store; }, save, get pages() { return pages; },

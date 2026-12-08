@@ -82,7 +82,9 @@ export function attachLive(ws) {
   }
 
   // ------------------------------------------------------------ the panel
+  ws.side('live', () => setPanel(false));      // the Live and Boards panels share the right-hand side
   function setPanel(open) {
+    if (open) ws.sideOpened('live');
     panel.hidden = !open;
     if (open && state === 'idle') poll(POLL_IDLE, async () => { if (panel.hidden || state !== 'idle' || !ws.mode) return; await refreshLists(); render(); });
     liveBtn.setAttribute('aria-expanded', String(open));
@@ -301,7 +303,7 @@ export function attachLive(ws) {
     const rt = currentRt();                  // this session's channel, even while leaving
     const metaMap = () => rt.doc.getMap('meta');
     return {
-      isTutor, store, doc: rt.doc,
+      isTutor, store, doc: rt.doc, sessionId: session.id,
       pages: () => { const p = readPages(rt.doc); return p.length ? p : [placeholder]; },
       currentId: () => metaMap().get('current') || placeholder.id,
       bind(id) {
@@ -464,6 +466,17 @@ export function attachLive(ws) {
   }
   function stopPoll() { pollGen++; clearTimeout(pollTimer); pollTimer = null; }
 
+  // Resume a session this tutor ran (from the Boards panel): here if it's this lab's, otherwise on its own lab.
+  async function resume(s) {
+    await ready;
+    const now = (await db.get(s.id)) || s;
+    if (now.activity_id && now.activity_id !== ws.labId) return go(now);
+    if (now.status !== 'active' || now.tutor_id !== me) throw new Error('This session can’t be resumed.');
+    setPanel(true);
+    setBusy(true);
+    try { await goLive(now); } finally { setBusy(false); }
+  }
+
   render();
-  return { join, get state() { return state; }, get session() { return session; }, get live() { return rt; } };
+  return { join, resume, get state() { return state; }, get session() { return session; }, get live() { return rt; } };
 }

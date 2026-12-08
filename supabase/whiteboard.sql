@@ -3,7 +3,8 @@
 --
 -- Part 1: sessions, participants, and who may use a session's live
 -- channel. Part 2: pages. Part 3 (Phase 2): the invitation (open or revoked), protecting
--- the tutor's work, and the channel epoch. Files come in a later part.
+-- the tutor's work, and the channel epoch. Part 4 (Phase 3): uploaded files
+-- (whiteboard_files and the private Storage bucket 'whiteboard-files').
 --
 -- Run in the Supabase SQL Editor after setup.sql and progress.sql.
 -- Safe to run again. Test it with: node scripts/test-whiteboard-live.mjs
@@ -322,3 +323,135 @@ revoke all on public.whiteboard_pages from anon, authenticated;
 grant select, delete on public.whiteboard_pages to authenticated;
 grant insert (id, session_id, page_order, title, background_type, canvas_state) on public.whiteboard_pages to authenticated;
 grant update (page_order, title, background_type, canvas_state) on public.whiteboard_pages to authenticated;
+
+-- ============================================================
+-- Part 4 (Phase 3): uploaded files (PDF worksheets, photos, images).
+-- Run again after adding this part; every part is safe to re-run.
+--
+-- Files live in a PRIVATE Storage bucket, 'whiteboard-files', at
+-- '<session id>/<file id>.<pdf|png|jpg>'. Nothing in it is public: the
+-- site downloads a file with the signed-in user's own token, so the same
+-- rules as the board's pages apply.
+--   * reading: anyone who can see the board (its student, its tutor, the
+--     student's tutors);
+--   * adding: the board's lead (the student on their own board, the tutor
+--     in a session), or a student let into a live session whose drawing
+--     is on;
+--   * deleting: the lead; nobody can change a file once it's stored.
+-- The bucket itself refuses anything but PDF, PNG and JPEG, and anything
+-- over 15 MB. The site also checks the file's first bytes, re-saves photos
+-- (which drops their location data), and turns a PDF's pages into images
+-- (at most 30 pages). The original PDF is kept as it was uploaded.
+-- whiteboard_files lists them: which board, which page, who uploaded it,
+-- and the drawing engine's id for the image (element_file_id).
+-- ============================================================
+create table if not exists public.whiteboard_files (
+  id               uuid primary key default gen_random_uuid(),
+  session_id       uuid not null references public.whiteboard_sessions (id) on delete cascade,
+  page_id          uuid,                                    -- the page it was added to (the page may be deleted later)
+  uploaded_by      uuid not null default auth.uid() references public.profiles (user_id) on delete cascade,
+  kind             text not null check (kind in ('image', 'document', 'document-page')),
+  file_name        text not null check (char_length(file_name) between 1 and 200),
+  file_type        text not null check (file_type in ('application/pdf', 'image/png', 'image/jpeg')),
+  byte_size        integer not null check (byte_size between 1 and 15728640),
+  storage_path     text not null unique check (storage_path ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|png|jpg)$'),
+  element_file_id  text check (element_file_id is null or element_file_id ~ '^[A-Za-z0-9_-]{8,80}$'),
+  parent_id        uuid references public.whiteboard_files (id) on delete cascade,   -- a PDF page's image -> its PDF
+  page_number      integer check (page_number is null or page_number between 1 and 30),
+  created_at       timestamptz not null default now(),
+  check (split_part(storage_path, '/', 1) = session_id::text),
+  check ((kind = 'document') = (file_type = 'application/pdf')),
+  check ((kind = 'document') = (element_file_id is null))
+);
+create index if not exists whiteboard_files_session_idx on public.whiteboard_files (session_id, created_at);
+create index if not exists whiteboard_files_element_idx on public.whiteboard_files (session_id, element_file_id);
+
+-- May the signed-in user add files to this board? Its lead, or an admitted student whose drawing is on.
+create or replace function public.whiteboard_can_upload(p_session uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select public.whiteboard_is_lead(p_session) or (public.has_tool_access() and exists (
+    select 1 from public.whiteboard_participants p
+    join public.whiteboard_sessions s on s.id = p.session_id
+    where p.session_id = p_session and p.user_id = auth.uid() and p.admitted and p.can_draw and s.status = 'active'
+  ));
+$$;
+-- The board a Storage path belongs to: '<session uuid>/<file uuid>.<ext>', or null for anything else.
+create or replace function public.whiteboard_path_session(p_name text)
+returns uuid
+language sql
+immutable
+set search_path = ''
+as $$
+  select case when p_name ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|png|jpg)$'
+    then split_part(p_name, '/', 1)::uuid end;
+$$;
+revoke all on function public.whiteboard_can_upload(uuid) from public, anon;
+grant execute on function public.whiteboard_can_upload(uuid) to authenticated;
+grant execute on function public.whiteboard_path_session(text) to authenticated;
+
+-- A board holds at most 200 files (a 30-page PDF is 31 of them).
+create or replace function public.whiteboard_file_limit()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if (select count(*) from public.whiteboard_files where session_id = new.session_id) >= 200 then
+    raise exception 'A whiteboard holds at most 200 files.' using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.whiteboard_file_limit() from public, anon, authenticated;
+drop trigger if exists whiteboard_files_limit on public.whiteboard_files;
+create trigger whiteboard_files_limit before insert on public.whiteboard_files
+  for each row execute function public.whiteboard_file_limit();
+
+alter table public.whiteboard_files enable row level security;
+
+drop policy if exists "Whiteboard files: read" on public.whiteboard_files;
+create policy "Whiteboard files: read" on public.whiteboard_files
+  for select to authenticated
+  using (public.whiteboard_can_see(session_id));
+
+drop policy if exists "Whiteboard files: add" on public.whiteboard_files;
+create policy "Whiteboard files: add" on public.whiteboard_files
+  for insert to authenticated
+  with check (uploaded_by = auth.uid() and public.whiteboard_can_upload(session_id));
+
+drop policy if exists "Whiteboard files: lead deletes" on public.whiteboard_files;
+create policy "Whiteboard files: lead deletes" on public.whiteboard_files
+  for delete to authenticated
+  using (public.whiteboard_is_lead(session_id));
+
+revoke all on public.whiteboard_files from anon, authenticated;
+grant select, delete on public.whiteboard_files to authenticated;
+grant insert (id, session_id, page_id, uploaded_by, kind, file_name, file_type, byte_size, storage_path, element_file_id, parent_id, page_number) on public.whiteboard_files to authenticated;
+
+-- The private bucket: PDF, PNG and JPEG only, at most 15 MB each.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('whiteboard-files', 'whiteboard-files', false, 15728640, array['application/pdf', 'image/png', 'image/jpeg'])
+on conflict (id) do update set public = false, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "Whiteboard files bucket: read" on storage.objects;
+create policy "Whiteboard files bucket: read" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'whiteboard-files' and public.whiteboard_can_see(public.whiteboard_path_session(name)));
+
+drop policy if exists "Whiteboard files bucket: add" on storage.objects;
+create policy "Whiteboard files bucket: add" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'whiteboard-files' and public.whiteboard_path_session(name) is not null
+              and public.whiteboard_can_upload(public.whiteboard_path_session(name)));
+
+drop policy if exists "Whiteboard files bucket: lead deletes" on storage.objects;
+create policy "Whiteboard files bucket: lead deletes" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'whiteboard-files' and public.whiteboard_is_lead(public.whiteboard_path_session(name)));
+-- No update policy: a stored file can't be overwritten (uploads use upsert: false).

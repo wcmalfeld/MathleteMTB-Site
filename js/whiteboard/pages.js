@@ -67,3 +67,14 @@ export function setPaper(pages, current, background) {
   if (!isPaper(background)) return null;
   return { pages: pages.map((p, i) => (i === current ? { ...p, background_type: background } : p)), current };
 }
+
+// A PDF's pages (or any ready-made pages) go after the current page. If the current page is
+// still empty (nothing drawn, no name), they take its place instead of leaving a blank page.
+export function insertPages(pages, current, added) {
+  if (!added || !added.length) return null;
+  const cur = pages[current];
+  const empty = cur && !cur.title && !((cur.canvas_state && cur.canvas_state.elements) || []).some(e => !e.isDeleted);
+  const before = pages.slice(0, empty ? current : current + 1), after = pages.slice(current + 1);
+  if (before.length + added.length + after.length > MAX_PAGES) return null;
+  return { pages: renumber([...before, ...added, ...after]), current: before.length };
+}

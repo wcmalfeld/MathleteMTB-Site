@@ -63,9 +63,15 @@ export function localStore({ labId, storage = globalThis.localStorage, reason = 
 }
 
 // ---------------------------------------------------------------- the member's account
-// boardId: a particular board (a live session, saved by its tutor's browser) instead of
-// the member's own board for this lab. It must exist already; it's never created here.
-export function accountStore({ labId, labTitle, sb, userId, boardId = null, storage = globalThis.localStorage }) {
+// boardId: a particular board (a live session saved by its tutor's browser, or a board
+// reopened from the history) instead of the member's own board for this lab. It must
+// exist already; it's never created here.
+// readOnly: look, don't save (someone else's board, or a session that has ended).
+// fresh: a new board for this lab (Boards → New board): nothing is loaded, and it's
+// created on the first save like any other.
+// course: the course name to file a new board under, or an async function giving it
+// (looked up in the catalog only when a board is created).
+export function accountStore({ labId, labTitle, course = null, sb, userId, boardId = null, readOnly = false, fresh = false, storage = globalThis.localStorage }) {
   const saved = new Map();          // page id -> signature as last saved to the server
   let board = null;                 // { id, updated_at }
   const key = boardId ? 'live-' + boardId : labId;
@@ -74,9 +80,10 @@ export function accountStore({ labId, labTitle, sb, userId, boardId = null, stor
   const must = ({ data, error }) => { if (error) throw new Error(error.message || 'save failed'); return data; };
 
   return {
-    mode: 'account', reason: null, sb, userId, live: !!boardId,
+    mode: 'account', reason: null, sb, userId, live: !!boardId, readOnly: !!readOnly,
     get boardId() { return board && board.id; },
     async load() {
+      if (fresh && !boardId) { board = null; saved.clear(); return { pages: sortPages([]), recovered: false }; }
       const found = boardId
         ? must(await sb.from('whiteboard_sessions').select('id,updated_at').eq('id', boardId).limit(1))
         : must(await sb.from('whiteboard_sessions').select('id,updated_at')
@@ -92,7 +99,7 @@ export function accountStore({ labId, labTitle, sb, userId, boardId = null, stor
         for (const p of loaded) saved.set(p.id, pageSig(p));
       } else pages = sortPages([]);
       // Work that couldn't be saved last time (offline), if it's newer than the server's copy.
-      const s = readJSON(storage, UNSAVED(userId, key));
+      const s = readOnly ? null : readJSON(storage, UNSAVED(userId, key));   // nothing to bring back on a board this member only looks at
       if (s && Array.isArray(s.pages) && s.pages.length && (!board || s.board === board.id || !s.board) &&
           (!board || !board.updated_at || s.at > Date.parse(board.updated_at))) {
         return { pages: sortPages(s.pages), recovered: true };
@@ -100,15 +107,25 @@ export function accountStore({ labId, labTitle, sb, userId, boardId = null, stor
       if (s) unstash();
       return { pages, recovered: false };
     },
+    // The board's id, creating the board first if it hasn't been saved yet (an upload needs it).
+    async ensureBoard() {
+      if (readOnly) throw new Error('This board is view only.');
+      if (!board) {
+        if (boardId) throw new Error('This session can no longer be saved.');
+        let c = course;
+        if (typeof c === 'function') { try { c = await c(); } catch (e) { c = null; } }
+        const made = must(await sb.from('whiteboard_sessions').insert({ student_id: userId, activity_id: labId, course: c ? String(c).slice(0, 40) : null,
+          title: labTitle ? String(labTitle).slice(0, 120) : null, created_by: userId }).select('id,updated_at'));
+        board = made[0];
+      }
+      return board.id;
+    },
     async save(pages) {
+      if (readOnly) return { saved: false };
       const c = changes(pages, saved);
       if (!c.any) return { saved: false };
       try {
-        if (!board) {
-          if (boardId) throw new Error('This session can no longer be saved.');
-          const made = must(await sb.from('whiteboard_sessions').insert({ student_id: userId, activity_id: labId, title: labTitle ? String(labTitle).slice(0, 120) : null, created_by: userId }).select('id,updated_at'));
-          board = made[0];
-        }
+        await this.ensureBoard();
         if (c.remove.length) must(await sb.from('whiteboard_pages').delete().in('id', c.remove));
         if (c.insert.length) must(await sb.from('whiteboard_pages').insert(c.insert.map(p => ({ id: p.id, session_id: board.id, ...row(p) }))));
         for (const p of c.update) {
@@ -124,14 +141,14 @@ export function accountStore({ labId, labTitle, sb, userId, boardId = null, stor
       unstash();
       return { saved: true };
     },
-    stash,
-    pending: pages => changes(pages, saved).any
+    stash(pages) { if (!readOnly) stash(pages); },
+    pending: pages => !readOnly && changes(pages, saved).any
   };
 }
 
 // Which store to use on this page: the member's account when they're signed in
 // with access, otherwise a scratch board in this browser.
-export async function chooseStore({ labId, labTitle, auth = globalThis.MathleteAuth }) {
+export async function chooseStore({ labId, labTitle, course = null, auth = globalThis.MathleteAuth }) {
   if (!auth || !auth.configured || !auth.hasStoredSession || !auth.hasStoredSession()) return localStore({ labId, reason: 'signed-out' });
   try {
     const sb = await auth.client();
@@ -140,7 +157,7 @@ export async function chooseStore({ labId, labTitle, auth = globalThis.MathleteA
     if (!user) return localStore({ labId, reason: 'signed-out' });
     const access = await sb.rpc('has_tool_access');
     if (access.error || access.data !== true) return localStore({ labId, reason: 'no-access' });
-    return accountStore({ labId, labTitle, sb, userId: user.id });
+    return accountStore({ labId, labTitle, course, sb, userId: user.id });
   } catch (e) {
     return localStore({ labId, reason: 'offline' });
   }

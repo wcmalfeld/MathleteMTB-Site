@@ -1096,6 +1096,32 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
     /base\.mode !== 'account'/.test(wbUi) && /admitted: false/.test(read('js/whiteboard/session.js')) && /and not admitted and s\.invite_open/.test(wbSql));
   check('Whiteboard live: the shared document, binding and database calls have no DOM (unit-tested offline)',
     ['live.js', 'binding.js', 'session.js'].every(f => !/\bdocument\.|\bwindow\.|createElement/.test(read('js/whiteboard/' + f).replace(/^\s*\/\/.*$/gm, ''))));
+  // ---- documents and history (Phase 3) ----
+  const wbWs = read('js/whiteboard/workspace.js'), wbUp = read('js/whiteboard/uploads.js'), wbFilesJs = read('js/whiteboard/files.js');
+  const pdfjsFiles = ['pdf.min.mjs', 'pdf.worker.min.mjs', 'LICENSE', 'README.md'];
+  check('Whiteboard files: pdf.js is vendored with its licence (js/vendor/pdfjs/, Apache-2.0, built by scripts/build-pdfjs-vendor.mjs), without its GPL standard fonts',
+    pdfjsFiles.every(f => existsSync(root + 'js/vendor/pdfjs/' + f)) && /Apache License/.test(read('js/vendor/pdfjs/LICENSE')) && /Apache-2\.0/.test(read('js/vendor/pdfjs/README.md')) &&
+    !existsSync(root + 'js/vendor/pdfjs/standard_fonts') && existsSync(root + 'scripts/build-pdfjs-vendor.mjs'), pdfjsFiles.filter(f => !existsSync(root + 'js/vendor/pdfjs/' + f)).join(', '));
+  check('Whiteboard files: pdf.js loads only when a PDF is uploaded, with scripting and eval off',
+    !wbFiles.some(f => /^\s*import[^(]*vendor\/pdfjs/m.test(read(f))) && /import\('\.\.\/vendor\/pdfjs\/pdf\.min\.mjs'\)/.test(wbUp) &&
+    /isEvalSupported: false/.test(wbUp) && /enableScripting: false/.test(wbUp));
+  check('Whiteboard files: Storage is reached only through files.js, in the private bucket, with no public or signed links',
+    wbFiles.filter(f => /\.storage\b/.test(read(f).replace(/^\s*\/\/.*$/gm, ''))).join() === 'js/whiteboard/files.js' &&
+    !/getPublicUrl|createSignedUrl/.test(wbSrc) && /upsert: false/.test(wbFilesJs) &&
+    /values \('whiteboard-files', 'whiteboard-files', false, 15728640, array\['application\/pdf', 'image\/png', 'image\/jpeg'\]\)/.test(wbSql) &&
+    /on conflict \(id\) do update set public = false/.test(wbSql) && !/on storage\.objects\s+for update/.test(wbSql));
+  check('Whiteboard files: a file is checked by its first bytes, photos are saved again (no location data), and dropped or pasted files take the same way in',
+    /sniff\(new Uint8Array\(await file\.slice\(0, 16\)/.test(wbWs) && /prepareImage\(file, type\)/.test(wbWs) && /imageOrientation: 'from-image'/.test(wbUp) &&
+    /board\.addEventListener\('drop'/.test(wbWs) && /onPaste,/.test(wbWs) && /LIMITS\.bytes/.test(wbWs));
+  check('Whiteboard files: who may add or read files is the database\'s rule (lead, or a student let in with drawing on), the same as the board\'s pages',
+    /create policy "Whiteboard files: add" on public\.whiteboard_files[\s\S]{0,120}uploaded_by = auth\.uid\(\) and public\.whiteboard_can_upload\(session_id\)/.test(wbSql) &&
+    /create policy "Whiteboard files bucket: read" on storage\.objects[\s\S]{0,160}whiteboard_can_see\(public\.whiteboard_path_session\(name\)\)/.test(wbSql) &&
+    /p\.admitted and p\.can_draw and s\.status = 'active'/.test(wbSql));
+  check('Whiteboard: files, PDF export and board history have no DOM (unit-tested offline)',
+    ['files.js', 'pdf-out.js', 'boards.js'].every(f => !/\bdocument\.|\bwindow\.|createElement/.test(read('js/whiteboard/' + f).replace(/^\s*\/\/.*$/gm, ''))));
+  check('Whiteboard: the whole board downloads as a PDF, and the Boards panel opens earlier boards (others\' view only)',
+    /makePdf\(images/.test(wbWs) && /pdfBtn\.addEventListener\('click', downloadPdf\)/.test(wbWs) && /attachBoards\(ws\)/.test(wbWs) &&
+    /readOnly: true/.test(read('js/whiteboard/boards-ui.js')) && /if \(readOnly\) return \{ saved: false \}/.test(read('js/whiteboard/store.js')));
 }
 
 // ---- secrets / private files in the repo ----

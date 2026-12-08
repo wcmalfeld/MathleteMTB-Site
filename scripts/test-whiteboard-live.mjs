@@ -8,8 +8,9 @@
 // signed-in outsider, and a second tutor with no students), checks who can
 // see and change whiteboard sessions, then joins each account to the
 // session's private Realtime channel and checks who can receive, send and
-// show presence. Then it deletes all of it. No real student's data is read
-// or touched.
+// show presence, and (part 4) who can store, read, copy and delete files in
+// the private bucket. Then it deletes all of it, stored files included. No
+// real student's data is read or touched.
 //
 // Optional: WB_BROWSER_CHECK=<module>[,<module>…] runs extra browser checks
 // (the drawing engine over this channel, the board saving to an account)
@@ -48,6 +49,20 @@ async function call(method, path, { key = ANON, token, body, headers = {} } = {}
 const admin = (m, p, o = {}) => call(m, p, { ...o, key: SERVICE });
 const as = (who, m, p, o = {}) => call(m, p, { ...o, token: people[who].token });
 const rows = r => (Array.isArray(r.data) ? r.data : []);
+// Storage (part 4): files go up and come down as bytes, with the member's own token.
+const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4e30000000049454e44ae426082', 'hex');
+const JPG = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0xff, 0xd9]);
+const stored = new Set();
+async function put(who, path, bytes = PNG, type = 'image/png', upsert = false) {
+  const res = await fetch(`${BASE}/storage/v1/object/whiteboard-files/${path}`, { method: 'POST', headers: { apikey: ANON, Authorization: 'Bearer ' + (who ? people[who].token : ANON), 'Content-Type': type, 'x-upsert': String(upsert) }, body: bytes });
+  const text = await res.text();
+  if (res.ok) stored.add(path);
+  return { ok: res.ok, status: res.status, text };
+}
+async function get(who, path) {
+  const res = await fetch(`${BASE}/storage/v1/object/authenticated/whiteboard-files/${path}`, { headers: { apikey: ANON, Authorization: 'Bearer ' + (who ? people[who].token : ANON) } });
+  return { ok: res.ok, status: res.status, buf: Buffer.from(await res.arrayBuffer()) };
+}
 const wait = ms => new Promise(r => setTimeout(r, ms));
 // Presence is batched by the server, so wait for it (up to 8 s) rather than a fixed time.
 async function until(test, ms = 8000) { const end = Date.now() + ms; while (Date.now() < end) { if (test()) return true; await wait(200); } return test(); }
@@ -372,6 +387,84 @@ async function main() {
   r = await as('S', 'DELETE', `/rest/v1/whiteboard_pages?session_id=eq.${practice.id}&page_order=gt.0`, { headers: { Prefer: 'return=representation' } });
   record('Practice board: the student deletes pages', rows(r).length === 49, `${rows(r).length} deleted`);
 
+  // --- files (part 4): the private bucket and whiteboard_files ---
+  r = await admin('GET', '/storage/v1/bucket/whiteboard-files');
+  if (r.status === 404 || (r.status === 400 && /not found/i.test(r.text))) throw new Error('the whiteboard-files bucket was not found (run the updated supabase/whiteboard.sql, part 4): ' + r.text);
+  record('Files: the bucket is private, 15 MB, PDF/PNG/JPEG only', r.ok && r.data.public === false && r.data.file_size_limit === 15728640 &&
+    ['application/pdf', 'image/jpeg', 'image/png'].join() === [...(r.data.allowed_mime_types || [])].sort().join(), r.text);
+  await as('T', 'PATCH', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { body: { can_draw: true }, headers: { Prefer: 'return=minimal' } });
+  const tPath = `${session.id}/${crypto.randomUUID()}.png`;
+  let f = await put('T', tPath);
+  record('Files: the tutor running the session uploads an image', f.ok, f.text);
+  const efid = randomBytes(20).toString('hex');
+  r = await as('T', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: session.id, kind: 'image', file_name: 'diagram.png', file_type: 'image/png', byte_size: PNG.length, storage_path: tPath, element_file_id: efid }, headers: { Prefer: 'return=representation' } });
+  const tFile = rows(r)[0];
+  record('Files: ...and lists it (uploaded_by is them)', r.ok && tFile && tFile.uploaded_by === people.T.id, r.text);
+  f = await get('S', tPath);
+  record('Files: the admitted student downloads it with their own sign-in', f.ok && f.buf.equals(PNG), `HTTP ${f.status}`);
+  r = await as('S', 'GET', `/rest/v1/whiteboard_files?select=id&session_id=eq.${session.id}`);
+  record('Files: ...and sees it listed', rows(r).length === 1, r.text);
+  f = await get('O', tPath);
+  record('Files: an outsider can\'t download it', !f.ok, `HTTP ${f.status}`);
+  f = await get('U', tPath);
+  record('Files: neither can a tutor who isn\'t this student\'s', !f.ok, `HTTP ${f.status}`);
+  r = await as('O', 'GET', `/rest/v1/whiteboard_files?select=id&session_id=eq.${session.id}`);
+  record('Files: an outsider sees none listed', r.ok && rows(r).length === 0, r.text);
+  f = await fetch(`${BASE}/storage/v1/object/public/whiteboard-files/${tPath}`);
+  record('Files: there is no public link', !f.ok, `HTTP ${f.status}`);
+  f = await get(null, tPath);
+  record('Files: signed-out visitors can\'t download it', !f.ok, `HTTP ${f.status}`);
+  const sPath = `${session.id}/${crypto.randomUUID()}.jpg`;
+  f = await put('S', sPath, JPG, 'image/jpeg');
+  r = await as('S', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: session.id, kind: 'image', file_name: 'photo.jpg', file_type: 'image/jpeg', byte_size: JPG.length, storage_path: sPath, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: the admitted student, drawing on, adds a photo', f.ok && r.ok, f.text + ' ' + r.text);
+  r = await as('S', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: session.id, uploaded_by: people.T.id, kind: 'image', file_name: 'x.jpg', file_type: 'image/jpeg', byte_size: JPG.length, storage_path: `${session.id}/${crypto.randomUUID()}.jpg`, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: ...but can\'t list a file in the tutor\'s name', !r.ok, `HTTP ${r.status}`);
+  await as('T', 'PATCH', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { body: { can_draw: false }, headers: { Prefer: 'return=minimal' } });
+  f = await put('S', `${session.id}/${crypto.randomUUID()}.jpg`, JPG, 'image/jpeg');
+  record('Files: with drawing off, the student can\'t upload', !f.ok, `HTTP ${f.status}`);
+  await as('T', 'PATCH', `/rest/v1/whiteboard_participants?session_id=eq.${session.id}&user_id=eq.${people.S.id}`, { body: { can_draw: true }, headers: { Prefer: 'return=minimal' } });
+  f = await put('O', `${session.id}/${crypto.randomUUID()}.png`);
+  record('Files: an outsider can\'t upload into the session', !f.ok, `HTTP ${f.status}`);
+  f = await put('T', tPath, PNG, 'image/png', true);
+  record('Files: a stored file can\'t be overwritten', !f.ok, `HTTP ${f.status}`);
+  f = await put('T', `${session.id}/not-a-uuid.png`);
+  record('Files: a path that isn\'t <board>/<uuid>.<ext> is refused', !f.ok, `HTTP ${f.status}`);
+  f = await put('T', `${session.id}/${crypto.randomUUID()}.png`, Buffer.from('GIF89a'), 'image/gif');
+  record('Files: a type other than PDF, PNG or JPEG is refused by the bucket', !f.ok, `HTTP ${f.status}`);
+  f = await put('T', `${session.id}/${crypto.randomUUID()}.pdf`, Buffer.alloc(15728640 + 1024, 32), 'application/pdf');
+  record('Files: a file over 15 MB is refused by the bucket', !f.ok, `HTTP ${f.status}`);
+  r = await as('T', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: session.id, kind: 'image', file_name: 'x.png', file_type: 'image/png', byte_size: 10, storage_path: `${crypto.randomUUID()}/${crypto.randomUUID()}.png`, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: a listing whose path is under another board is refused', !r.ok, `HTTP ${r.status}`);
+  r = await as('T', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: session.id, kind: 'document', file_name: 'x.pdf', file_type: 'application/pdf', byte_size: 10, storage_path: `${session.id}/${crypto.randomUUID()}.pdf`, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: a PDF listing can\'t carry a drawing id (only its page pictures do)', !r.ok, `HTTP ${r.status}`);
+  r = await as('S', 'DELETE', `/rest/v1/whiteboard_files?id=eq.${tFile.id}`, { headers: { Prefer: 'return=representation' } });
+  f = await call('DELETE', '/storage/v1/object/whiteboard-files', { token: people.S.token, body: { prefixes: [tPath] } });
+  record('Files: the student can\'t delete the tutor\'s file (listing or stored file)', rows(r).length === 0 && (await get('T', tPath)).ok, r.text + ' ' + f.text);
+  // the student's own practice board
+  const pPath = `${practice.id}/${crypto.randomUUID()}.png`;
+  f = await put('S', pPath);
+  r = await as('S', 'POST', '/rest/v1/whiteboard_files', { body: { session_id: practice.id, kind: 'image', file_name: 'mine.png', file_type: 'image/png', byte_size: PNG.length, storage_path: pPath, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: the student adds an image to their own board', f.ok && r.ok, f.text + ' ' + r.text);
+  record('Files: their tutor can look at it', (await get('T', pPath)).ok);
+  f = await put('T', `${practice.id}/${crypto.randomUUID()}.png`);
+  record('Files: ...but can\'t add files to the student\'s own board', !f.ok, `HTTP ${f.status}`);
+  const cPath = `${practice.id}/${crypto.randomUUID()}.png`;
+  f = await call('POST', '/storage/v1/object/copy', { token: people.S.token, body: { bucketId: 'whiteboard-files', sourceKey: tPath, destinationKey: cPath } });
+  if (f.ok) stored.add(cPath);
+  record('Files: "copy to my boards": the student copies a session file to their own board', f.ok && (await get('S', cPath)).buf.equals(PNG), f.text);
+  f = await call('POST', '/storage/v1/object/copy', { token: people.O.token, body: { bucketId: 'whiteboard-files', sourceKey: tPath, destinationKey: `${people.O.id}/${crypto.randomUUID()}.png` } });
+  record('Files: an outsider can\'t copy it anywhere', !f.ok, `HTTP ${f.status}`);
+  const lots = Array.from({ length: 199 }, () => ({ session_id: practice.id, kind: 'image', file_name: 'n.png', file_type: 'image/png', byte_size: 1, storage_path: `${practice.id}/${crypto.randomUUID()}.png`, element_file_id: randomBytes(20).toString('hex') }));
+  r = await as('S', 'POST', '/rest/v1/whiteboard_files', { body: lots, headers: { Prefer: 'return=minimal' } });
+  const twoHundred = r.ok;
+  r = await as('S', 'POST', '/rest/v1/whiteboard_files', { body: { ...lots[0], storage_path: `${practice.id}/${crypto.randomUUID()}.png`, element_file_id: randomBytes(20).toString('hex') }, headers: { Prefer: 'return=minimal' } });
+  record('Files: 200 files is a board\'s limit', twoHundred && !r.ok, `199 more: ${twoHundred}; 201st: HTTP ${r.status}`);
+  r = await as('S', 'DELETE', `/rest/v1/whiteboard_files?session_id=eq.${practice.id}&file_name=eq.n.png`, { headers: { Prefer: 'return=representation' } });
+  record('Files: the lead of a board deletes its listings', rows(r).length === 199, `${rows(r).length} deleted`);
+  f = await call('DELETE', '/storage/v1/object/whiteboard-files', { token: people.T.token, body: { prefixes: [sPath] } });
+  record('Files: the tutor (lead) deletes a stored file from the session', f.ok && !(await get('T', sPath)).ok, f.text);
+
   if (process.env.WB_BROWSER_CHECK) {
     for (const file of process.env.WB_BROWSER_CHECK.split(',')) {
       const mod = await import(pathToFileURL(file).href);
@@ -382,12 +475,22 @@ async function main() {
   record('The tutor ends the session', rows(r).length === 1 && rows(r)[0].status === 'ended', r.text);
   const late = await connect('S', topicAt(3));
   record('Live channel: nobody can join an ended session', !joinedOk(late), late.joined);
+  let f2 = await put('T', `${session.id}/${crypto.randomUUID()}.png`);
+  record('Files: nobody can add files to an ended session', !f2.ok, `HTTP ${f2.status}`);
+  record('Files: ...its files can still be read', (await get('S', tPath)).ok);
+  r = await as('T', 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body: { status: 'active', ended_at: null }, headers: { Prefer: 'return=representation' } });
+  record('Boards: the tutor reopens the ended session (Boards → Reopen)', rows(r).length === 1 && rows(r)[0].status === 'active', r.text);
+  r = await as('S', 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body: { status: 'ended' }, headers: { Prefer: 'return=representation' } });
+  record('Boards: the student can\'t end or reopen the tutor\'s session', rows(r).length === 0, r.text);
+  await as('T', 'PATCH', `/rest/v1/whiteboard_sessions?id=eq.${session.id}`, { body: { status: 'ended', ended_at: new Date().toISOString() }, headers: { Prefer: 'return=minimal' } });
 
   return { staleDelivered };
 }
 
 async function cleanup() {
   for (const c of channels) c.close();
+  // Stored files aren't removed with the accounts: delete every one this run stored.
+  if (stored.size) await admin('DELETE', '/storage/v1/object/whiteboard-files', { body: { prefixes: [...stored] } }).catch(() => {});
   // Deleting a test user deletes their profile, sessions and participant rows with them.
   for (const p of Object.values(people)) if (p.id) await admin('DELETE', `/auth/v1/admin/users/${p.id}`).catch(() => {});
   if (!session) return true;

@@ -1,18 +1,22 @@
 #!/usr/bin/env node
 // Offline unit tests for the whiteboard's plain modules (js/whiteboard/paper.js,
-// pages.js, store.js, and for live sessions binding.js, live.js, session.js).
+// pages.js, store.js, for live sessions binding.js, live.js, session.js, and for
+// documents and history files.js, pdf-out.js, boards.js).
 // No browser, no network (the shared map is a small stand-in for Yjs here; the
 // real one is exercised by the browser run in scripts/test-whiteboard-live.mjs):
 //   node scripts/test-whiteboard.mjs
 // The live database rules are tested by scripts/test-whiteboard-live.mjs.
 
 import { PAPERS, isPaper, paperCss, paperMarks, mod, GRID, MAJOR, LINE } from '../js/whiteboard/paper.js';
-import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, MAX_PAGES, MAX_TITLE } from '../js/whiteboard/pages.js';
+import { newPage, pageName, sortPages, addPage, duplicatePage, deletePage, movePage, renamePage, setPaper, insertPages, MAX_PAGES, MAX_TITLE } from '../js/whiteboard/pages.js';
 import { pageSig, changes, localStore, accountStore } from '../js/whiteboard/store.js';
 import { labContext } from '../js/whiteboard/workspace.js';
 import { bindPage, refereeChanges, lockFor } from '../js/whiteboard/binding.js';
 import { topicFor, split, joiner, toB64, fromB64, PART, readPages, seed, writePages, metaOf, colourFor, hueOfKey, HUES, createLive } from '../js/whiteboard/live.js';
 import { sessionApi, inviteLink, joinIdFrom } from '../js/whiteboard/session.js';
+import { BUCKET, LIMITS, sniff, fileUuid, elementFileId, safeName, toDataURL, fileStore, imageIds } from '../js/whiteboard/files.js';
+import { makePdf, pageSize } from '../js/whiteboard/pdf-out.js';
+import { boardKind, canEdit, catalogMaps, groupBoards, boardsApi, pageCount } from '../js/whiteboard/boards.js';
 
 let pass = 0, fail = 0;
 const check = (name, ok, detail) => { ok ? pass++ : fail++; if (!ok) console.log('FAIL  ' + name + (detail !== undefined ? '  ' + JSON.stringify(detail) : '')); };
@@ -422,6 +426,196 @@ check('tutor: ending the session marks it ended', sb2.db.whiteboard_sessions[0].
   et.dispatchEvent(new Event('online')); await new Promise(r => setTimeout(r, 650));
   check('live: after stop, going online does nothing', chans.length === 3);
   globalThis.addEventListener = oldAdd; globalThis.removeEventListener = oldRemove;
+}
+
+// ---------------------------------------------------------------- Phase 3: files, the PDF, board history
+{
+  // A fake Supabase with any table, .neq, and Storage.
+  function fakeSb3({ failInsert = null } = {}) {
+    const db = {}, objects = new Map(), log = [];
+    const T = t => (db[t] = db[t] || []);
+    const from = table => {
+      const st = { filters: [], op: 'select', rows: null, patch: null };
+      const run = () => {
+        log.push(st.op + ' ' + table);
+        if (st.op === 'insert' && failInsert === table) return { data: null, error: { message: 'new row violates row-level security policy' } };
+        const match = r => st.filters.every(([k, v, how]) => how === 'in' ? v.includes(r[k]) : how === 'is' ? (r[k] ?? null) === v : how === 'neq' ? r[k] !== v : r[k] === v);
+        if (st.op === 'insert') {
+          const rows = (Array.isArray(st.rows) ? st.rows : [st.rows]).map((r, i) => ({ id: r.id || `${table}-${T(table).length + i + 1}`, created_at: new Date(Date.now() + T(table).length).toISOString(), updated_at: new Date().toISOString(),
+            ...(table === 'whiteboard_sessions' ? { status: 'active', tutor_id: null } : {}), ...r }));
+          T(table).push(...rows); return { data: rows, error: null };
+        }
+        if (st.op === 'update') { const hit = T(table).filter(match); hit.forEach(r => Object.assign(r, st.patch)); return { data: hit, error: null }; }
+        if (st.op === 'delete') { db[table] = T(table).filter(r => !match(r)); return { data: null, error: null }; }
+        return { data: T(table).filter(match).map(r => ({ ...r })), error: null };
+      };
+      const chain = {
+        select() { return chain; }, insert(rows) { st.op = 'insert'; st.rows = rows; return chain; }, update(p) { st.op = 'update'; st.patch = p; return chain; },
+        delete() { st.op = 'delete'; return chain; }, eq(k, v) { st.filters.push([k, v, 'eq']); return chain; }, neq(k, v) { st.filters.push([k, v, 'neq']); return chain; },
+        is(k, v) { st.filters.push([k, v, 'is']); return chain; }, in(k, v) { st.filters.push([k, v, 'in']); return chain; }, order() { return chain; }, limit() { return chain; },
+        then(ok, bad) { return Promise.resolve(run()).then(ok, bad); }
+      };
+      return chain;
+    };
+    const storage = { from: bucket => ({
+      async upload(path, blob, opts) { log.push('upload ' + bucket + ' ' + path); if (objects.has(path) && !opts.upsert) return { data: null, error: { message: 'exists' } }; objects.set(path, { blob, type: opts.contentType }); return { data: { path }, error: null }; },
+      async download(path) { const o = objects.get(path); return o ? { data: o.blob, error: null } : { data: null, error: { message: 'not found' } }; },
+      async copy(a, b) { const o = objects.get(a); if (!o) return { data: null, error: { message: 'not found' } }; objects.set(b, o); return { data: { path: b }, error: null }; },
+      async remove(paths) { for (const p of paths) objects.delete(p); log.push('remove ' + paths.join()); return { data: [], error: null }; }
+    }) };
+    return { from, storage, db, objects, log, T };
+  }
+  const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  const PATH = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.(pdf|png|jpg)$/;   // supabase/whiteboard.sql
+  const PNG = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+  const JPG = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 0xff, 0xd9]);
+  const PDF = new TextEncoder().encode('%PDF-1.7\n%âãÏÓ\n');
+
+  // ---- what a file really is
+  check('files: a file is known by its first bytes (PDF, PNG, JPEG)', sniff(PDF) === 'application/pdf' && sniff(PNG) === 'image/png' && sniff(JPG) === 'image/jpeg');
+  check('files: anything else is refused (GIF, SVG, HTML, a renamed text file, nothing)', [new TextEncoder().encode('GIF89a'), new TextEncoder().encode('<svg xmlns'), new TextEncoder().encode('<!DOCTYPE html>'),
+    new TextEncoder().encode('PDF-1.4'), new Uint8Array(0), null].every(b => sniff(b) === null));
+  check('files: names lose folders and control characters, and are cut to 200 characters', safeName('C:\\Users\\kid\\hw 3.pdf') === 'hw 3.pdf' && safeName('../../a\u0000b\n.png') === 'ab.png' &&
+    safeName('   ') === 'file' && safeName('', 'image') === 'image' && safeName('x'.repeat(300)).length === 200);
+  const efids = new Set(Array.from({ length: 200 }, () => elementFileId()));
+  check('files: drawing-engine file ids are 40 hex characters, unique, and fit the database\'s check', efids.size === 200 && [...efids].every(id => /^[0-9a-f]{40}$/.test(id) && /^[A-Za-z0-9_-]{8,80}$/.test(id)));
+  check('files: storage ids are UUIDs', Array.from({ length: 50 }, () => fileUuid()).every(id => UUID.test(id)));
+  const url = await toDataURL(new Blob([PNG]), 'image/png');
+  check('files: bytes become a data: URL without the DOM', url === 'data:image/png;base64,' + Buffer.from(PNG).toString('base64'));
+  check('files: the limits are the database\'s (15 MB, 30 PDF pages, 200 files)', LIMITS.bytes === 15728640 && LIMITS.pdfPages === 30 && LIMITS.boardFiles === 200 && BUCKET === 'whiteboard-files');
+  check('files: the images a page needs (live, image elements only, each once)', imageIds([{ canvas_state: { elements: [{ type: 'image', fileId: 'a' }, { type: 'image', fileId: 'a' }, { type: 'image', fileId: 'b', isDeleted: true }, { type: 'freedraw' }] } },
+    { elements: [{ type: 'image', fileId: 'c' }] }]).join() === 'a,c');
+
+  // ---- storing files
+  const sid = '0a1b2c3d-1111-4222-8333-444455556666', sid2 = '9f8e7d6c-5555-4666-8777-888899990000';
+  let sb3 = fakeSb3();
+  let fs3 = fileStore({ sb: sb3, sessionId: sid });
+  const efA = elementFileId();
+  const rowA = await fs3.put({ blob: new Blob([PNG]), type: 'image/png', kind: 'image', name: 'my/graph.png', pageId: 'p1', elementFileId: efA });
+  check('files: a file is stored at <board>/<uuid>.<ext> (the path the database and bucket accept) and listed', PATH.test(rowA.storage_path) && rowA.storage_path.startsWith(sid + '/') &&
+    sb3.objects.has(rowA.storage_path) && sb3.T('whiteboard_files').length === 1 && rowA.file_name === 'graph.png' && rowA.byte_size === PNG.length, rowA);
+  check('files: an upload never overwrites a stored file', sb3.log.includes('upload whiteboard-files ' + rowA.storage_path));
+  let threw3 = null;
+  try { await fs3.put({ blob: new Blob(['x']), type: 'image/gif', kind: 'image', name: 'a.gif' }); } catch (e) { threw3 = e.message; }
+  check('files: only PDF, PNG and JPEG are stored', /Only PDF, PNG and JPEG/.test(threw3));
+  threw3 = null;
+  try { await fs3.put({ blob: { size: LIMITS.bytes + 1 }, type: 'image/png', kind: 'image', name: 'big.png' }); } catch (e) { threw3 = e.message; }
+  check('files: nothing over 15 MB', /15 MB/.test(threw3));
+  const sbNo = fakeSb3({ failInsert: 'whiteboard_files' });
+  threw3 = null;
+  try { await fileStore({ sb: sbNo, sessionId: sid }).put({ blob: new Blob([PNG]), type: 'image/png', kind: 'image', name: 'x.png', elementFileId: elementFileId() }); } catch (e) { threw3 = e.message; }
+  check('files: if the database refuses the row, the stored file is removed again', threw3 && sbNo.objects.size === 0 && sbNo.log.some(l => l.startsWith('remove ')));
+  const imgs = await fs3.images([efA, 'missing', efA]);
+  check('files: a page\'s images come back as data: URLs for the drawing engine (missing ones left out)', imgs.length === 1 && imgs[0].id === efA && imgs[0].mimeType === 'image/png' && imgs[0].dataURL === url);
+  check('files: asking for no images asks nothing', (await fs3.images([])).length === 0);
+  const docRow = await fs3.put({ blob: new Blob([PDF]), type: 'application/pdf', kind: 'document', name: 'worksheet.pdf', pageId: 'p1' });
+  const efP = elementFileId();
+  await fs3.put({ blob: new Blob([JPG]), type: 'image/jpeg', kind: 'document-page', name: 'worksheet.pdf page 1', pageId: 'p2', elementFileId: efP, parentId: docRow.id, pageNumber: 1 });
+  check('files: a PDF is kept as .pdf, its page pictures as .jpg tied to it', docRow.storage_path.endsWith('.pdf') && sb3.T('whiteboard_files').some(r => r.parent_id === docRow.id && r.storage_path.endsWith('.jpg') && r.page_number === 1));
+  const copied = await fs3.copyTo(sid2);
+  const copies = sb3.T('whiteboard_files').filter(r => r.session_id === sid2);
+  const cDoc = copies.find(r => r.kind === 'document'), cPage = copies.find(r => r.kind === 'document-page');
+  check('files: copying a board copies its files to the new board, with new ids and paths', copied === 3 && copies.length === 3 && copies.every(r => PATH.test(r.storage_path) && r.storage_path.startsWith(sid2 + '/') && sb3.objects.has(r.storage_path)) &&
+    !copies.some(c => sb3.T('whiteboard_files').some(r => r.session_id === sid && r.id === c.id)));
+  check('...keeping the drawing\'s image ids, and each PDF page tied to the copied PDF', cPage.element_file_id === efP && cPage.parent_id === cDoc.id && copies.some(r => r.element_file_id === efA));
+
+  // ---- the PDF download
+  const fakeJpeg = n => Uint8Array.from({ length: n }, (_, i) => (i === 0 ? 0xff : i === 1 ? 0xd8 : i % 251));
+  const pdf = makePdf([{ jpeg: fakeJpeg(500), width: 1600, height: 2070 }, { jpeg: fakeJpeg(300), width: 1200, height: 800 }], { title: 'Café 😀', date: new Date(Date.UTC(2026, 11, 7, 9, 5, 3)) });
+  const txt = Buffer.from(pdf).toString('latin1');
+  check('pdf: a PDF 1.4 file that ends properly', txt.startsWith('%PDF-1.4\n') && txt.endsWith('%%EOF\n'));
+  const xrefAt = +txt.match(/startxref\n(\d+)\n%%EOF/)[1];
+  check('pdf: startxref points at the cross-reference table', txt.slice(xrefAt, xrefAt + 5) === 'xref\n');
+  const offs = [...txt.slice(xrefAt).matchAll(/^(\d{10}) 00000 n $/gm)].map(m => +m[1]);
+  check('pdf: every object is where the table says (10 objects for 2 pages)', offs.length === 9 && offs.every((o, i) => txt.slice(o).startsWith(`${i + 1} 0 obj\n`)) && /\/Size 10 /.test(txt), offs);
+  check('pdf: two pages, each the shape of its picture, the longer side 11 in (792 pt)', /\/Count 2 /.test(txt) && txt.includes('/MediaBox [0 0 612.17 792]') && txt.includes('/MediaBox [0 0 792 528]'));
+  check('pdf: the pictures go in as JPEG at full size', (txt.match(/\/Filter \/DCTDecode/g) || []).length === 2 && txt.includes('/Width 1600 /Height 2070') && txt.includes('/Length 500 >>'));
+  check('pdf: the title is stored as UTF-16 (any name is safe) with the date', txt.includes('/Title <FEFF00430061006600E90020D83DDE00>') && txt.includes('/CreationDate (D:20261207090503Z)'));
+  check('pdf: page size helper', pageSize(1000, 500).w === 792 && pageSize(1000, 500).h === 396);
+  let pdfErr = 0;
+  try { makePdf([]); } catch (e) { pdfErr++; }
+  try { makePdf([{ jpeg: PNG, width: 10, height: 10 }]); } catch (e) { pdfErr++; }
+  check('pdf: no pages, or a picture that isn\'t a JPEG, is refused', pdfErr === 2);
+
+  // ---- a PDF's pages go into the board
+  const blankP = newPage(), drawn = { ...newPage(), canvas_state: { elements: [el('d1')] } }, named = { ...newPage(), title: 'Notes' };
+  const add3 = [newPage(), newPage(), newPage()];
+  let ins = insertPages([drawn, blankP], 1, add3);
+  check('pages: a PDF on an empty page takes its place', ins.pages.length === 4 && ins.pages[1].id === add3[0].id && ins.current === 1 && !ins.pages.some(p => p.id === blankP.id) && ins.pages.every((p, i) => p.page_order === i));
+  ins = insertPages([drawn, blankP], 0, add3);
+  check('pages: after a page with drawing on it, it goes after it', ins.pages.length === 5 && ins.pages[0].id === drawn.id && ins.pages[1].id === add3[0].id && ins.pages[4].id === blankP.id && ins.current === 1);
+  ins = insertPages([named], 0, add3);
+  check('pages: a named page counts as used', ins.pages.length === 4 && ins.pages[0].id === named.id);
+  check('pages: never more than 50 pages', insertPages(Array.from({ length: 48 }, () => ({ ...newPage(), title: 'x' })), 0, add3) === null &&
+    insertPages([...Array.from({ length: 47 }, () => ({ ...newPage(), title: 'x' })), newPage()], 47, add3).pages.length === 50 && insertPages([blankP], 0, []) === null);
+
+  // ---- board history
+  const me = 'u-me', tutorId = 'u-tutor', kid = 'u-kid';
+  check('boards: own practice board, a session I ran, a session with my tutor, a student\'s board',
+    boardKind({ student_id: me, tutor_id: null }, me) === 'own' && boardKind({ student_id: kid, tutor_id: me }, me) === 'run' &&
+    boardKind({ student_id: me, tutor_id: tutorId }, me) === 'shared' && boardKind({ student_id: kid, tutor_id: null }, me) === 'watch');
+  check('boards: only an open board of one\'s own can be drawn on from the list', canEdit({ student_id: me, tutor_id: null, status: 'active' }, me) &&
+    !canEdit({ student_id: me, tutor_id: null, status: 'ended' }, me) && !canEdit({ student_id: me, tutor_id: tutorId, status: 'active' }, me));
+  const maps3 = catalogMaps([{ id: 'algebra-1', type: 'course', course_id: 'algebra-1', name: 'Algebra 1' }, { id: 'uplift', type: 'lab', course_id: 'algebra-1', name: 'Uplift' },
+    { id: 'wrap-lab', type: 'lab', course_id: 'algebra-1', name: 'Wrap Lab' }, { id: 'halfturn', type: 'lab', course_id: 'geometry', name: 'Halfturn' }]);
+  check('boards: course and lab names come from the catalog', maps3.labs.get('uplift').course === 'Algebra 1' && maps3.labs.get('halfturn').course === null && maps3.courses.size === 1);
+  const at = d => new Date(Date.UTC(2026, 11, d)).toISOString();
+  const grouped = groupBoards([
+    { id: 'b1', activity_id: 'uplift', updated_at: at(1) }, { id: 'b2', activity_id: 'wrap-lab', updated_at: at(5) }, { id: 'b3', activity_id: 'uplift', updated_at: at(3) },
+    { id: 'b4', activity_id: null, title: 'Loose', updated_at: at(9) }, { id: 'b5', activity_id: 'halfturn', course: 'Geometry', updated_at: at(2) }], maps3);
+  check('boards: grouped by course then lab, newest first, "Other" last', grouped.map(g => g.course).join() === 'Algebra 1,Geometry,Other' &&
+    grouped[0].labs.map(l => l.lab).join() === 'Wrap Lab,Uplift' && grouped[0].labs[1].boards.map(b => b.id).join() === 'b3,b1' && grouped[2].labs[0].lab === 'Loose', grouped);
+  check('boards: page counts from the embedded count', pageCount({ whiteboard_pages: [{ count: 4 }] }) === 4 && pageCount({}) === null);
+
+  const sb4 = fakeSb3();
+  sb4.T('resources').push({ id: 'algebra-1', type: 'course', course_id: 'algebra-1', name: 'Algebra 1' }, { id: 'uplift', type: 'lab', course_id: 'algebra-1', name: 'Uplift' });
+  sb4.T('whiteboard_sessions').push(
+    { id: sid, student_id: me, tutor_id: tutorId, activity_id: 'uplift', course: null, title: 'Uplift', status: 'ended', updated_at: at(4) },
+    { id: 's-own', student_id: me, tutor_id: null, activity_id: 'uplift', course: 'Algebra 1', title: 'Uplift', status: 'active', updated_at: at(3) },
+    { id: 's-other', student_id: kid, tutor_id: me, activity_id: 'uplift', title: 'Uplift', status: 'ended', updated_at: at(2) });
+  sb4.T('whiteboard_pages').push({ id: 'pg1', session_id: sid, title: 'Warm-up', background_type: 'graph', canvas_state: { elements: [el('t1')] }, page_order: 0 },
+    { id: 'pg2', session_id: sid, title: null, background_type: 'blank', canvas_state: { elements: [] }, page_order: 1 });
+  const ef5 = elementFileId();
+  await fileStore({ sb: sb4, sessionId: sid }).put({ blob: new Blob([PNG]), type: 'image/png', kind: 'image', name: 'a.png', elementFileId: ef5 });
+  const api4 = boardsApi({ sb: sb4, me });
+  check('boards: "mine" lists the boards where I\'m the student', (await api4.mine()).map(b => b.id).sort().join() === [sid, 's-own'].sort().join());
+  check('boards: a tutor\'s list is their students\' boards (one student, or all)', (await api4.tutored()).map(b => b.id).join() === 's-other' && (await api4.tutored('nobody')).length === 0);
+  check('boards: the catalog is read once', (await api4.catalog()) === (await api4.catalog()) && sb4.log.filter(l => l === 'select resources').length === 1);
+  check('boards: rename tidies the name (blank goes back to none)', (await api4.rename('s-own', '  My   board ')) === 'My board' && (await api4.rename('s-own', '   ')) === null);
+  let r4 = null; try { await api4.rename('nope', 'x'); } catch (e) { r4 = e.message; }
+  check('boards: renaming a board that isn\'t yours says so', /can’t be renamed/.test(r4));
+  r4 = null; try { await api4.reopen(sid); } catch (e) { r4 = e.message; }
+  check('boards: only the tutor who ran a session can reopen it', /Only the tutor/.test(r4) && sb4.T('whiteboard_sessions').find(s => s.id === sid).status === 'ended');
+  await boardsApi({ sb: sb4, me: tutorId }).reopen(sid);
+  check('boards: reopening makes the session active again', sb4.T('whiteboard_sessions').find(s => s.id === sid).status === 'active' && sb4.T('whiteboard_sessions').find(s => s.id === sid).ended_at === null);
+  const copy = await api4.copyToMine({ id: sid, activity_id: 'uplift', course: null, title: 'Uplift' }, { course: 'Algebra 1' });
+  const cPages = sb4.T('whiteboard_pages').filter(p => p.session_id === copy.id);
+  check('boards: "copy to my boards" makes my own practice board for the same lab', copy.student_id === me && !copy.tutor_id && copy.activity_id === 'uplift' && copy.title === 'Uplift (copy)' && copy.course === 'Algebra 1');
+  check('...with the session\'s pages (in order, new ids) and files', cPages.length === 2 && cPages.map(p => p.title).join() === 'Warm-up,' && !cPages.some(p => p.id === 'pg1') &&
+    cPages[0].canvas_state.elements[0].id === 't1' && sb4.T('whiteboard_files').some(f => f.session_id === copy.id && f.element_file_id === ef5));
+
+  // ---- the store: view only, a new board, the board's id for uploads
+  const st5 = memory();
+  const ro = accountStore({ labId: 'uplift', sb: sb4, userId: me, boardId: sid, readOnly: true, storage: st5 });
+  const roLoaded = await ro.load();
+  const roEdit = roLoaded.pages.map(p => ({ ...p, canvas_state: { elements: [el('zz')] } }));
+  const before = sb4.log.length;
+  check('store: a view-only board loads its pages', roLoaded.pages.length === 2 && roLoaded.pages[0].title === 'Warm-up' && ro.readOnly);
+  check('store: ...never saves, never counts as unsaved, never keeps a copy in the browser', (await ro.save(roEdit)).saved === false && !ro.pending(roEdit) && (ro.stash(roEdit), st5.map.size === 0) && sb4.log.length === before);
+  r4 = null; try { await ro.ensureBoard(); } catch (e) { r4 = e.message; }
+  check('store: ...and can\'t take uploads', /view only/.test(r4));
+  const nb = accountStore({ labId: 'uplift', labTitle: 'Uplift', course: async () => 'Algebra 1', sb: sb4, userId: me, fresh: true, storage: st5 });
+  const nbLoaded = await nb.load();
+  check('store: a new board starts blank even though the lab has a board', nbLoaded.pages.length === 1 && !(nbLoaded.pages[0].canvas_state.elements || []).length && !nb.boardId);
+  const nSessions = sb4.T('whiteboard_sessions').length;
+  const nbId = await nb.ensureBoard();
+  check('store: an upload creates the board first, filed under the course (looked up then)', nbId && nb.boardId === nbId && sb4.T('whiteboard_sessions').length === nSessions + 1 &&
+    sb4.T('whiteboard_sessions').find(s => s.id === nbId).course === 'Algebra 1');
+  check('store: ...only once', (await nb.ensureBoard()) === nbId && sb4.T('whiteboard_sessions').length === nSessions + 1);
+  await nb.save(nbLoaded.pages.map(p => ({ ...p, canvas_state: { elements: [el('n1')] } })));
+  check('store: the new board\'s pages save to it', sb4.T('whiteboard_pages').filter(p => p.session_id === nbId).length === 1);
+  r4 = null; try { await accountStore({ labId: 'uplift', sb: fakeSb3(), userId: me, boardId: 'gone', storage: st5 }).ensureBoard(); } catch (e) { r4 = e.message; }
+  check('store: a session that\'s gone isn\'t recreated by an upload', /no longer be saved/.test(r4));
 }
 
 console.log(`${pass}/${pass + fail} checks passed.`);

@@ -246,3 +246,22 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
   .mwb-conn { padding: 4px 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .mwb-live-wait::before, .mwb-conn::before, .mwb-mini-live::before { animation: none !important; } }
+
+/* ---- documents and history (Phase 3): uploads, the Boards panel */
+.mwb-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.mwb-tool[disabled] { opacity: 0.45; cursor: default; }
+.mwb-boards h3 { margin-top: 10px; }
+.mwb-board-lab { font-weight: 700; font-size: 13px; }
+.mwb-board-list li { padding: 8px 10px; border: 1px solid var(--wb-line); border-radius: 10px; }
+.mwb-board-list li.is-here { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.1); }
+.mwb-board-name { flex: 1 1 100%; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
+.mwb-board-name small { display: block; margin-top: 2px; }
+.mwb-board-here { align-self: center; font-size: 12px; font-weight: 700; color: var(--wb-accent); }
+.mwb-board-list .mwb-live-acts { flex-wrap: wrap; }
+.mwb-board-list .mwb-form { flex-basis: 100%; }
+.mwb-boards .mwb-form-row { flex-wrap: wrap; }
+.mwb-boards .mwb-btn:focus-visible, .mwb-boards .mwb-select:focus-visible { outline: 3px solid var(--wb-accent); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .mwb-tools { flex: 1 1 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }      /* more tools than a phone's width: the row scrolls, beside Back */
+  .mwb-tools::-webkit-scrollbar { display: none; }
+}

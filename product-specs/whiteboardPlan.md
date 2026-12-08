@@ -1,6 +1,6 @@
 # Whiteboard: implementation plan
 
-**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; Phase 2 (live tutoring) built 2026-12-07 and live-tested after whiteboard.sql part 3 (146/146, four runs; reconnect fix) · **Drafted:** 2026-12-06
+**For:** `product-specs/whiteBoard.md` (the PRD) · **Status:** decisions made 2026-12-06; Phase 0 complete (2026-12-06); Phase 1 built and live-tested 2026-12-06 (75/75; docs/WHITEBOARD.md), with scratch paper and dark mode; Phase 2 (live tutoring) built 2026-12-07 and live-tested after whiteboard.sql part 3 (146/146, four runs; reconnect fix); Phase 3 (documents and history) built 2026-12-07 and live-tested after whiteboard.sql part 4 (179/179, two runs) · **Drafted:** 2026-12-06
 
 The PRD (§20) asks for an inspection and a plan before any code. This is that plan. Nothing has been built yet.
 
@@ -188,7 +188,23 @@ What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → L
 - Pages, the paper and moving between pages follow the tutor. The student draws, but doesn't manage pages.
 - Pointer colours: the drawing engine colours a pointer from a hash of the collaborator's id, so each person is given a key that lands on their colour (the tutor orange, the student blue), and the panel shows the same colour.
 
-**Not yet:** a second tutor or a parent watching, a cursor for a student whose drawing is off (they can't send on the channel), and a list of past sessions (Phase 3).
+**Not yet:** a second tutor or a parent watching, and a cursor for a student whose drawing is off (they can't send on the channel). (The list of past sessions came in Phase 3.)
+
+## 6d. Phase 3: documents and history (built 2026-12-07)
+
+What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → Documents and history.
+
+**What you need to do:** run `supabase/whiteboard.sql` again. Part 4 creates the `whiteboard_files` table, the private Storage bucket and its rules (the "SQL provided" in §5), so nothing is set up by hand in the dashboard. Then the live test checks the file rules.
+
+**Changes from this plan:**
+- **No jsPDF:** a PDF made of page pictures is small enough to write directly (`js/whiteboard/pdf-out.js`, tested byte by byte), so one dependency fewer.
+- **pdf.js** (as planned; Apache-2.0) is vendored without its standard fonts, some of which are GPL-licensed. A PDF that doesn't embed its fonts uses the browser's own.
+- **A PDF page is a picture, locked under the page** rather than a separate PDF layer. Annotations stay apart from it, the drawing engine needs nothing new, and the same page works live, in thumbnails and in the PDF download.
+- **Autosave** already existed (Phase 1); Phase 3 adds the Saving… / Saved indicator and keeps it honest (it says Saving… only while a save is being sent).
+- **Board organisation by student and course:** each board is filed under its lab's course (from the catalog) and listed by course, then lab; a tutor picks a student, or all of them.
+- **Reopening:** a tutor can reopen a session they ended and resume it live. A student can look at a session with their tutor, or copy it to their own boards to keep working; they can't change the session itself.
+
+**Not yet:** deleting a board or a file (see the doc), and clearing stored files when an account is deleted.
 
 ## 7. Not in this work (as the PRD says)
 
