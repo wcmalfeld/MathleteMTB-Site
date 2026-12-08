@@ -5,12 +5,12 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 30 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 34 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Foundations of Geometry | 4 | Drawing Board | — |
-| 2 | Reasoning and Proof | 4 | — | — |
+| 2 | Reasoning and Proof | 4 | Center Line | — |
 | 3 | Triangles | 6 | Panel Point | — |
 | 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
 | 5 | Transformations | 5 | Halfturn | — |
@@ -101,12 +101,15 @@ Angles formed by a transversal, and conditions that make lines parallel or perpe
 
 Inductive and deductive reasoning, and counterexamples.
 
+**MTB hook:** Six frames pass the alignment gauge with straight dropouts. Does the seventh? Only a counterexample, or a rule, can tell you.
+
 **Skills:**
 - `inductive`: Make conjectures by inductive reasoning
 - `counterexamples`: Disprove a conjecture with a counterexample
 - `deductive`: Draw conclusions by deductive reasoning
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Center Line (`learning-lab/center-line/`) (home topic) → Lesson 1: The Log (`#log`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conditional Statements
@@ -115,12 +118,15 @@ Inductive and deductive reasoning, and counterexamples.
 
 If-then statements, their converse, inverse and contrapositive, and biconditionals.
 
+**MTB hook:** A frame alignment gauge’s instructions are if-then rules: if there’s a gap at the seat tube, the rear triangle is right of center.
+
 **Skills:**
 - `if-then`: Write statements in if-then form
 - `related-conditionals`: Write converse, inverse and contrapositive
 - `truth-values`: Decide whether statements are true
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Center Line (`learning-lab/center-line/`) → Lesson 2: The Rules (`#rules`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Geometric Proofs
@@ -129,12 +135,15 @@ If-then statements, their converse, inverse and contrapositive, and biconditiona
 
 Write two-column and paragraph proofs using definitions, postulates and theorems.
 
+**MTB hook:** Half the hub width either side of the bike’s center line: a short proof behind every frame inspection.
+
 **Skills:**
 - `properties-of-equality`: Use properties of equality and congruence
 - `two-column`: Write two-column proofs
 - `paragraph-proofs`: Write paragraph proofs
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Center Line (`learning-lab/center-line/`) → Lesson 3: The Proof (`#proof`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Congruence Statements
@@ -143,12 +152,15 @@ Write two-column and paragraph proofs using definitions, postulates and theorems
 
 Write congruence statements and use corresponding parts.
 
+**MTB hook:** A frame’s left and right rear triangles should be mirror images: congruent, part for part.
+
 **Skills:**
 - `write-congruence`: Write congruence statements
 - `corresponding-parts`: Identify corresponding parts
 - `cpctc`: Use CPCTC in proofs
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Center Line (`learning-lab/center-line/`) → Lesson 4: The Mirror (`#mirror`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Triangles

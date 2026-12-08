@@ -575,6 +575,9 @@ const halfQuestionSkills = Object.fromEntries(Object.entries(halfKinds()).map(([
 // Quad Sheet (Geometry Unit 6): tracked ideas are the unit's skill ids themselves (learning-lab/quad-sheet/logic/questions.js).
 import { questionKinds as quadKinds, skillOf as quadSkill } from '../../learning-lab/quad-sheet/logic/questions.js';
 const quadQuestionSkills = Object.fromEntries(Object.entries(quadKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(quadSkill))]]));
+// Center Line (Geometry Unit 2): tracked ideas are the unit's skill ids themselves (learning-lab/center-line/logic/questions.js).
+import { questionKinds as centerLineKinds, skillOf as centerLineSkill } from '../../learning-lab/center-line/logic/questions.js';
+const centerLineQuestionSkills = Object.fromEntries(Object.entries(centerLineKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(centerLineSkill))]]));
 // Wheel Bench (Geometry Unit 7): tracked ideas are the unit's skill ids themselves (learning-lab/wheel-bench/logic/questions.js).
 import { questionKinds as wheelBenchKinds, skillOf as wheelBenchSkill } from '../../learning-lab/wheel-bench/logic/questions.js';
 const wheelBenchQuestionSkills = Object.fromEntries(Object.entries(wheelBenchKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(wheelBenchSkill))]]));
@@ -1391,6 +1394,34 @@ export const ACTIVITIES = [
       'geo.tangents-and-secants': { route: 'tangents', label: 'Lesson 5: Ground, Wall and Ledge' }
     },
     tracking: { gameId: 'wheel-bench', questions: wheelBenchQuestionSkills }
+  },
+  {
+    id: 'center-line',
+    title: 'Center Line',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/center-line/',
+    image: null,
+    home: 'geo.logical-reasoning',
+    summary: 'The Alignment Table: work as an inspection tech at a fictional bike shop’s frame-inspection table. Make conjectures from an inspection log and break them with counterexamples, read a frame alignment gauge’s instructions as if-then rules and turn them every way round, prove where the bike’s center line runs, and match a frame’s left and right rear triangles part for part. Ends with a printable Inspection Report.',
+    objectives: [
+      'Make conjectures from cases, find counterexamples, and reach conclusions by deduction from accepted rules',
+      'Write rules in if-then form, form their converse, inverse and contrapositive, and decide which are true',
+      'Name the properties of equality and congruence, and complete two-column and paragraph proofs',
+      'Write congruence statements in the right vertex order, find corresponding parts, and use CPCTC'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2.5 hours (4 lessons)',
+    parts: ['4 lessons', 'Inspection log', 'Gauge rules', 'Statement builder', 'Proof bench', 'The mirror', 'Alignment Inspector (12)', 'Inspection Report'],
+    skills: [...new Set(Object.values(centerLineQuestionSkills).flat())],
+    stages: {
+      'geo.logical-reasoning': { route: 'log', label: 'Lesson 1: The Log' },
+      'geo.conditional-statements': { route: 'rules', label: 'Lesson 2: The Rules' },
+      'geo.geometric-proofs': { route: 'proof', label: 'Lesson 3: The Proof' },
+      'geo.congruence-statements': { route: 'mirror', label: 'Lesson 4: The Mirror' }
+    },
+    tracking: { gameId: 'center-line', questions: centerLineQuestionSkills }
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------

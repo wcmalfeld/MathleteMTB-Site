@@ -156,3 +156,8 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [Common Core: High School Geometry, Similarity, Right Triangles and Trigonometry (HSG-SRT)](https://www.thecorestandards.org/Math/Content/HSG/SRT/)
 - [Common Core: Grade 8 Geometry (8.G)](https://www.thecorestandards.org/Math/Content/8/G/)
 - [Common Core: Grade 7 Geometry (7.G)](https://www.thecorestandards.org/Math/Content/7/G/)
+
+## Center Line
+
+- [Common Core: HSG-CO (congruence, proving theorems)](https://www.thecorestandards.org/Math/Content/HSG/CO/)
+- [Common Core: Standards for Mathematical Practice (MP3)](https://www.thecorestandards.org/Math/Practice/)

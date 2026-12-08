@@ -31,6 +31,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | E-bike batteries: range per lap, capacity fade over charge cycles and lifetime energy | Cycle Count (Algebra 2, sequences and series: a fictional e-MTB tour company's battery log) |
 | Trail maps and map scale: a 1:24,000 topographic planning sheet, a pocket ride map and a raised-relief model | Quad Sheet (Geometry, similarity and scale: a fictional trail alliance's Cinder Ridge map) |
 | Wheels and tires: wheel size from the rim standard, rollout, spoke-hole spacing, the sidewall band, and a wheel meeting the floor, a wall and a square step | Wheel Bench (Geometry, circles: a fictional bike shop's wheel bench) |
+| Frame alignment: an alignment gauge's if-then rules, an inspection log, the center line between the dropouts and the mirrored rear triangles | Center Line (Geometry, reasoning and proof: a fictional bike shop's frame-inspection table) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

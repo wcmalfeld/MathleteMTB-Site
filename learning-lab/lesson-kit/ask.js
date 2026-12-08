@@ -13,6 +13,8 @@
 //         'monomial' (one simplified term, powers.js: answer, vars, positive, traps), 'sci' (scientific notation, scinot.js: answer, form, traps),
 //         'factored' (a polynomial in factored form, factor.js: answer, vars, traps)
 //         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
+//         'congruence' (a typed triangle congruence statement, congruence.js: answer 'ABC≅DEF', traps [{ value, code, message }], mismatchCode)
+//         'proof' (a two-column proof with blanks chosen from banks, congruence.js checkProof: given, prove, rows, bank, statements)
 //   q.setTraps (multi): [{ ids: [...], code, message }] an exact set of ticks that names a mistake
 //   q.comboTraps (fields): [{ values: { fieldId: n, … }, code, message }] a mistake read from several boxes together (validate.js)
 //   option.said (choice, multi): words a screen reader hears in place of the option's symbols
@@ -31,6 +33,7 @@ import { checkMonomial } from './powers.js';
 import { checkFactored } from './factor.js';
 import { checkSci, parseSci, sciText, plainText } from './scinot.js';
 import { checkPoints, pointsGrid, pointsText } from './points.js';
+import { checkCongruence, checkProof, parseCongruence, congruenceText } from './congruence.js';
 
 // An option's text; op.said (optional) is what a screen reader hears instead, for notation such as ↔RF.
 const voiced = (text, said) => el('span', null, el('span', { 'aria-hidden': 'true' }, text), el('span', { class: 'ls-sr' }, said));
@@ -74,6 +77,49 @@ export function ask(q, o) {
     read = () => G.get();
     lock = () => G.lock();
     answerText = v => pointsText(v);
+  } else if (q.type === 'congruence') {
+    const iid = uid('x'), pid = uid('xp');
+    const input = el('input', { id: iid, type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', class: 'ls-input ls-expr-input', 'aria-describedby': pid });
+    const preview = el('p', { class: 'ls-small ls-expr-preview', id: pid, 'aria-live': 'polite' });
+    const sync = () => { const v = parseCongruence(input.value); preview.textContent = v.ok ? 'Reads as: ' + congruenceText(v) : ''; };
+    input.addEventListener('input', sync);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+    const insert = t => { if (input.readOnly) return; const a = input.selectionStart ?? input.value.length, b = input.selectionEnd ?? a; input.setRangeText(t, a, b, 'end'); input.focus(); sync(); };
+    const tiles = el('div', { class: 'ls-expr-tiles', role: 'group', 'aria-label': 'Symbols' },
+      el('button', { type: 'button', class: 'ls-expr-tile', 'aria-label': 'Insert the triangle symbol', onclick: () => insert('△') }, '△'),
+      el('button', { type: 'button', class: 'ls-expr-tile', 'aria-label': 'Insert is congruent to', onclick: () => insert(' ≅ ') }, '≅'),
+      el('button', { type: 'button', class: 'ls-expr-tile ls-expr-tile--key', 'aria-label': 'Delete the last character', onclick: () => { if (input.readOnly) return; input.value = input.value.slice(0, -1); sync(); input.focus(); } }, '⌫'),
+      el('button', { type: 'button', class: 'ls-expr-tile ls-expr-tile--key', onclick: () => { if (input.readOnly) return; input.value = ''; sync(); input.focus(); } }, 'Clear'));
+    area.append(el('div', { class: 'ls-field ls-field--wide' }, el('label', { for: iid }, q.label || 'Your congruence statement'), input), tiles, preview);
+    read = () => input.value;
+    lock = () => { input.readOnly = true; tiles.querySelectorAll('button').forEach(b => { b.disabled = true; }); };
+    answerText = v => { const x = parseCongruence(v); return x.ok ? congruenceText(x) : String(v || '').trim(); };
+  } else if (q.type === 'proof') {
+    // A two-column proof: each blank is a select from the item's bank (reasons) or its statement bank.
+    const selects = {};
+    const head = el('thead', null, el('tr', null, el('th', { scope: 'col' }, 'Statement'), el('th', { scope: 'col' }, 'Reason'), el('th', { scope: 'col' }, el('span', { class: 'ls-sr' }, 'Mark'))));
+    const body = el('tbody', null, q.rows.map((r, i) => {
+      const cell = which => {
+        const text = which === 'statement' ? r.statement : r.reason;
+        if (r.blank !== which) return el('td', { class: 'ms-mono' }, spoken(text, q.speak));
+        const sid = uid('pf'), bank = which === 'statement' ? q.statements : q.bank;
+        selects[i] = el('select', { id: sid, class: 'ls-input ls-proof-select' }, el('option', { value: '' }, 'Choose…'), bank.map(b => el('option', { value: b }, b)));
+        return el('td', null, el('label', { for: sid, class: 'ls-sr' }, `${which === 'statement' ? 'Statement' : 'Reason'} ${i + 1}`), selects[i]);
+      };
+      return el('tr', null, r.blank === 'statement' ? el('td', null, `${i + 1}. `, cell('statement').firstChild, selects[i]) : el('td', { class: 'ms-mono' }, `${i + 1}. `, spoken(r.statement, q.speak)),
+        cell('reason'), el('td', { class: 'ls-mark', 'data-row': String(i) }));
+    }));
+    if (q.given || q.prove) area.appendChild(el('p', { class: 'ls-small ls-proof-gp' }, q.given ? [el('b', null, 'Given: '), spoken(q.given, q.speak), ' '] : null, q.prove ? [el('b', null, 'Prove: '), spoken(q.prove, q.speak)] : null));
+    area.appendChild(el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table ls-proof' }, el('caption', { class: 'ls-sr' }, 'Two-column proof'), head, body)));
+    read = () => Object.fromEntries(Object.entries(selects).map(([k, s]) => [k, s.value]));
+    lock = () => Object.values(selects).forEach(s => { s.disabled = true; });
+    answerText = v => Object.entries(v).map(([k, x]) => `${Number(k) + 1}: ${x || '—'}`).join('; ');
+    marks = res => (res.rows || []).forEach(r => {
+      const m = body.querySelector(`[data-row="${r.i}"]`);
+      m.textContent = r.empty ? '' : r.correct ? '✓ right' : '✗ not yet';
+      m.className = 'ls-mark ' + (r.correct ? 'is-right' : r.empty ? '' : 'is-wrong');
+      selects[r.i].setAttribute('aria-invalid', r.correct ? 'false' : 'true');
+    });
   } else if (q.type === 'expression' || q.type === 'equation' || q.type === 'inequality' || q.type === 'line' || q.type === 'interval' || q.type === 'monomial' || q.type === 'sci' || q.type === 'factored') {
     const rel = q.type !== 'expression' && q.type !== 'interval' && q.type !== 'monomial' && q.type !== 'sci' && q.type !== 'factored';
     const iid = uid('x'), pid = uid('xp');
@@ -146,6 +192,8 @@ export function ask(q, o) {
     if (q.type === 'choice') return (q.options.find(x => x.correct) || {}).text || '';
     if (q.type === 'multi') return q.options.filter(x => x.correct).map(x => x.text).join('; ');
     if (q.type === 'points') return pointsText(q.answer);
+    if (q.type === 'congruence') return congruenceText(q.answer);
+    if (q.type === 'proof') return q.rows.map((r, i) => (r.blank ? `${i + 1}: ${r.blank === 'statement' ? r.statement : r.reason}` : null)).filter(Boolean).join('; ');
     if (q.type === 'expression') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'monomial' || q.type === 'factored') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'sci') { const v = parseSci(String(q.answer)); return v ? (q.form === 'standard' ? plainText(v.value) : sciText(v.value)) : String(q.answer); }
@@ -164,6 +212,8 @@ export function ask(q, o) {
     if (q.type === 'choice') return checkChoice(q.options, ans);
     if (q.type === 'multi') return checkMulti(q.options, ans, q.setTraps);
     if (q.type === 'points') return checkPoints(q, ans);
+    if (q.type === 'congruence') return checkCongruence(q, ans);
+    if (q.type === 'proof') return checkProof(q, ans);
     if (q.type === 'expression') return checkExpression(q, ans);
     if (q.type === 'equation') return checkEquation(q, ans);
     if (q.type === 'inequality') return checkInequality(q, ans);

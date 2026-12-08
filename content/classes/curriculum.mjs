@@ -451,16 +451,16 @@ export const COURSES = [
       ] },
       { slug: 'reasoning-and-proof', title: 'Reasoning and Proof', topics: [
         T('logical-reasoning', 'Logical Reasoning', 'Inductive and deductive reasoning, and counterexamples.',
-          null,
+          'Six frames pass the alignment gauge with straight dropouts. Does the seventh? Only a counterexample, or a rule, can tell you.',
           ['inductive: Make conjectures by inductive reasoning', 'counterexamples: Disprove a conjecture with a counterexample', 'deductive: Draw conclusions by deductive reasoning']),
         T('conditional-statements', 'Conditional Statements', 'If-then statements, their converse, inverse and contrapositive, and biconditionals.',
-          null,
+          'A frame alignment gauge’s instructions are if-then rules: if there’s a gap at the seat tube, the rear triangle is right of center.',
           ['if-then: Write statements in if-then form', 'related-conditionals: Write converse, inverse and contrapositive', 'truth-values: Decide whether statements are true']),
         T('geometric-proofs', 'Geometric Proofs', 'Write two-column and paragraph proofs using definitions, postulates and theorems.',
-          null,
+          'Half the hub width either side of the bike’s center line: a short proof behind every frame inspection.',
           ['properties-of-equality: Use properties of equality and congruence', 'two-column: Write two-column proofs', 'paragraph-proofs: Write paragraph proofs']),
         T('congruence-statements', 'Congruence Statements', 'Write congruence statements and use corresponding parts.',
-          null,
+          'A frame’s left and right rear triangles should be mirror images: congruent, part for part.',
           ['write-congruence: Write congruence statements', 'corresponding-parts: Identify corresponding parts', 'cpctc: Use CPCTC in proofs'])
       ] },
       { slug: 'triangles', title: 'Triangles', topics: [
