@@ -59,6 +59,12 @@
 .cl .cl-logbox { max-width: 100%; margin: 8px 0; }
 .cl .cl-log { overflow-x: auto; max-width: 100%; }
 .cl .cl-log table { min-width: 640px; }
+/* The log scrolls sideways, so its cells wrap only at spaces (never mid-word); short cells stay on one line. */
+.cl .cl-log td, .cl .cl-log th { overflow-wrap: normal; word-break: normal; }
+.cl .cl-log tbody th, .cl .cl-log td.ms-mono, .cl .cl-log td:nth-child(2) { white-space: nowrap; }
+/* The caption stays in view while the table scrolls: pinned left, no wider than the screen. */
+.cl .cl-log { container-type: inline-size; }
+.cl .cl-log caption { position: sticky; left: 0; max-width: 100cqw; }
 .cl .cl-log th:first-child, .cl .cl-log td:first-child { position: sticky; left: 0; background: var(--card); z-index: 1; }
 .cl .cl-log tr.is-on td, .cl .cl-log tr.is-on th { background: rgba(232, 188, 78, 0.12); }
 .cl .cl-log tr.is-counter td, .cl .cl-log tr.is-counter th { border-top: 2px dashed var(--orange); border-bottom: 2px dashed var(--orange); }
