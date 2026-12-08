@@ -32,6 +32,15 @@ row ("Lab coming soon", or "Coming to Mathlete Ski" with the other sport's lab).
 The physics pathway's course pages keep the expandable list. Signed-in students
 see a ✓ on each topic button they've practised.
 
+**Straight to the right page.** A topic button opens its stage directly (the lab's
+`stages`). The Algebra 2 labs' stages (added 2026-12-07) send each topic to the
+mission whose graded questions practise its skills most, with two set by the
+mission's own focus (Remainder and Factor Theorems → Diagnostics Center;
+exponential Applications → Decode the Sound); topics no mission practises open
+at the start. "Launch lab" has no stage: a first visit shows the opening screen
+(the lab's story); a returning student goes straight to the mission board
+(`lesson-kit/missions.js`).
+
 ## How it's built
 
 Same pattern as the Lab pages: the content is data, a script turns it into

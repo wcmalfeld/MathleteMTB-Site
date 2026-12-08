@@ -609,6 +609,7 @@ export const ACTIVITIES = [
       'alg1.coordinate-plane': { route: 'scout', label: 'Stage 1: Scout the Mountain' },
       'alg1.graphing-ordered-pairs': { route: 'plot', label: 'Stage 2: Plot Your Line' },
       'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Stage 3: Measure the Grade' },
+      'geo.slope-review': { route: 'grade', label: 'Stage 3: Measure the Grade' },
       'alg1.positive-and-negative-slope': { route: 'terrain', label: 'Stage 4: Read the Terrain' },
       'alg1.linear-relationships': { route: 'data', label: 'Stage 5: Analyze Rider Data' },
       'alg1.proportional-relationships': { route: 'flow', label: 'Stage 6: Find Your Flow' }
@@ -664,6 +665,15 @@ export const ACTIVITIES = [
     minutes: '20-25 min',
     parts: ['3 missions', 'Sag calculator and tolerance gauge', 'Race clock simulator', 'Trail survey simulator', 'Algebra debugger', 'Race-Day Certification (6)', 'Optional complex-number extension'],
     skills: [...new Set(Object.values(raceDayQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.solving-equations-and-modeling-constraints': { route: 'timing', label: 'Mission 2: Race Timing' },
+      'alg2.linear-equations-review': { route: 'suspension', label: 'Mission 1: Suspension Setup' },
+      'alg2.absolute-value-equations': { route: 'suspension', label: 'Mission 1: Suspension Setup' },
+      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Trail Survey' },
+      'alg2.rational-equations': { route: 'timing', label: 'Mission 2: Race Timing' },
+      'alg2.rational-equations-applications': { route: 'timing', label: 'Mission 2: Race Timing' }
+    },
     tracking: { gameId: 'race-day-workshop', questions: raceDayQuestionSkills }
   },
   {
@@ -687,6 +697,14 @@ export const ACTIVITIES = [
     minutes: '20-25 min',
     parts: ['4 missions', 'GPS trail explorer', 'Drivetrain simulator', 'Trail transformation studio', 'Inverse trail explorer', 'Engineer the Ride (14)', 'Optional function mixer'],
     skills: [...new Set(Object.values(rideQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.function-notation': { route: 'trail', label: 'Mission 1: Read the Trail' },
+      'alg2.domain-and-range': { route: 'reverse', label: 'Mission 4: Reverse the Ride' },
+      'alg2.transformations-of-functions': { route: 'transform', label: 'Mission 3: Transform the Trail' },
+      'alg2.inverse-functions': { route: 'reverse', label: 'Mission 4: Reverse the Ride' },
+      'alg2.composite-functions': { route: 'gearbox', label: 'Mission 2: The Gearbox Lab' }
+    },
     tracking: { gameId: 'ride-systems-lab', questions: rideQuestionSkills }
   },
   {
@@ -710,6 +728,13 @@ export const ACTIVITIES = [
     minutes: '20-25 min',
     parts: ['4 missions', 'Blueprint graph', 'Matrix elimination console', 'Matrix cost calculator', 'Matrix equation solver', 'Final Build Plan (10)', 'Optional park optimizer'],
     skills: [...new Set(Object.values(parkQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.systems-of-equations': { route: 'design', label: 'Mission 1: Trail Design Puzzle' },
+      'alg2.three-variable-systems': { route: 'park', label: 'Mission 2: Build the Entire Park' },
+      'alg2.matrix-operations': { route: 'workshop', label: 'Mission 3: Matrix Workshop' },
+      'alg2.applications-of-matrices': { route: 'solver', label: 'Mission 4: Matrix Solver' }
+    },
     tracking: { gameId: 'bike-park-blueprint-lab', questions: parkQuestionSkills }
   },
   {
@@ -733,6 +758,15 @@ export const ACTIVITIES = [
     minutes: '20-25 min',
     parts: ['3 missions', 'Stopping distance simulator', 'Jump equation decoder and tuner', 'Trajectory height analyzer', 'Final Course Analysis (12)', 'Optional complex-number practice'],
     skills: [...new Set(Object.values(trailQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.systems-of-equations': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
+      'alg2.quadratic-graphs': { route: 'brake', label: 'Mission 1: Brake Zone Lab' },
+      'alg2.vertex-form': { route: 'jump', label: 'Mission 2: Rebuild the Jump' },
+      'alg2.completing-the-square': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
+      'alg2.quadratic-formula': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
+      'alg2.complex-solutions': { route: 'landing', label: 'Mission 3: Landing Analyzer' }
+    },
     tracking: { gameId: 'trail-dynamics-lab', questions: trailQuestionSkills }
   },
   {
@@ -756,6 +790,14 @@ export const ACTIVITIES = [
     minutes: '25-30 min',
     parts: ['4 missions', 'Flow line decoder', 'Expansion workbench and factor builder', 'Synthetic division console', 'Final Track Analysis (12)', 'Optional complex-zeros extension'],
     skills: [...new Set(Object.values(pumpQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.polynomial-operations': { route: 'shape', label: 'Mission 2: Shape the Trail' },
+      'alg2.polynomial-graphs': { route: 'decoder', label: 'Mission 1: Flow Line Decoder' },
+      'alg2.factoring-higher-degree-polynomials': { route: 'features', label: 'Mission 3: Hidden Features' },
+      'alg2.roots-and-zeros': { route: 'features', label: 'Mission 3: Hidden Features' },
+      'alg2.remainder-and-factor-theorems': { route: 'diagnostics', label: 'Mission 4: Diagnostics Center' }
+    },
     tracking: { gameId: 'pump-track-lab', questions: pumpQuestionSkills }
   },
   {
@@ -779,6 +821,16 @@ export const ACTIVITIES = [
     minutes: '25-30 min',
     parts: ['4 missions', 'Race clock and asymptote explorer', 'Split-time simulator and rational workbench', 'Trail survey and radical equation solver', 'Wheel explorer and radical profile studio', 'Final Route Analysis (12)', 'Optional route data diagnostic'],
     skills: [...new Set(Object.values(enduroQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Survey the Line' },
+      'alg2.rational-equations': { route: 'console', label: 'Mission 2: Stage Timing Console' },
+      'alg2.rational-expressions': { route: 'console', label: 'Mission 2: Stage Timing Console' },
+      'alg2.rational-equations-applications': { route: 'clock', label: 'Mission 1: Beat the Clock' },
+      'alg2.radical-functions': { route: 'wheel', label: 'Mission 4: Wheel Geometry' },
+      'alg2.graphing-rational-functions': { route: 'console', label: 'Mission 2: Stage Timing Console' },
+      'alg2.asymptotes': { route: 'console', label: 'Mission 2: Stage Timing Console' }
+    },
     tracking: { gameId: 'enduro-route-lab', questions: enduroQuestionSkills }
   },
   // Cycle Count sits before the Suspension & Systems Lab so it lists first on all four Unit 8 topic pages (spec B1).
@@ -831,6 +883,15 @@ export const ACTIVITIES = [
     minutes: '20-25 min',
     parts: ['3 missions', 'Suspension decay simulator', 'Event growth simulator and target calculator', 'Decibel analyzer and logarithm workbench', 'Final Engineering Report (12)', 'Optional advanced engineering bench'],
     skills: [...new Set(Object.values(suspensionQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.exponential-functions': { route: 'bounce', label: 'Mission 1: Tune the Bounce' },
+      'alg2.exponential-growth-and-decay': { route: 'bounce', label: 'Mission 1: Tune the Bounce' },
+      'alg2.logarithms': { route: 'sound', label: 'Mission 3: Decode the Sound' },
+      'alg2.logarithmic-properties': { route: 'sound', label: 'Mission 3: Decode the Sound' },
+      'alg2.applications': { route: 'sound', label: 'Mission 3: Decode the Sound' },
+      'alg2.geometric-sequences': { route: 'bounce', label: 'Mission 1: Tune the Bounce' }
+    },
     tracking: { gameId: 'suspension-systems-lab', questions: suspensionQuestionSkills }
   },
   {
@@ -854,6 +915,12 @@ export const ACTIVITIES = [
     minutes: '30-35 min',
     parts: ['4 missions', 'Race outcome explorer and conditional filter', 'Consistency analyzer and bell curve', 'Survey simulator and margin of error explorer', 'Treatment shuffle simulator', 'Final Race Intelligence Report (14)', 'Optional podium probability challenge'],
     skills: [...new Set(Object.values(raceQuestionSkills).flat())],
+    // Each topic opens at the mission whose graded questions practise its skills most.
+    stages: {
+      'alg2.probability': { route: 'race', label: 'Mission 1: Race-Day Probability' },
+      'alg2.conditional-probability': { route: 'race', label: 'Mission 1: Race-Day Probability' },
+      'alg2.statistical-analysis': { route: 'fast', label: 'Mission 2: Who’s Actually Fast?' }
+    },
     tracking: { gameId: 'race-intelligence-lab', questions: raceQuestionSkills }
   },
 

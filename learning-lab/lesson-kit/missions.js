@@ -17,6 +17,8 @@
 //   brand?,                                             // the logo's second word: 'MTB' (default), 'Ski', …
 //   questions, kinds: { id: [ideas] }, ideas: { idea: label }, reportIdeas: [...], misconceptions: { code: label },
 //   open: { kicker, lines: [..], accent, lede, body, enter, back, meta, art: () => element },
+//   (Routing: a route in the address opens that page; with none, a returning student
+//   goes straight to the board and a first visit gets the opening screen.)
 //   board: { title, hook, refsNote, refs: [[title, url]], credits?: [[what, credit, url|null]] },   // credits: photo credits, listed under References
 //   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements],
 //               kept?(progress) -> bool }],   // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
@@ -384,7 +386,15 @@ export function mountMissions(target, L, opts = {}) {
     const r = parse(a.getAttribute('href'));
     if (routing === 'memory' || location.hash === a.getAttribute('href')) { e.preventDefault(); show(r, true); }
   });
-  const onHash = () => { show(parse(location.hash), !first); first = false; };
+  // Opened with no route in the address (the lab's plain link, e.g. "Launch lab"): a first
+  // visit gets the opening screen (the story); a returning student goes straight to the
+  // board. A route in the address (a topic's stage) always opens that page directly.
+  const begun = () => { const s = summary(); return s.questionsAnswered > 0 || Object.keys(P.state.visited).length > 0; };
+  const onHash = () => {
+    let r = parse(location.hash);
+    if (first && r === 'start' && !location.hash && begun()) { r = 'board'; history.replaceState(history.state, '', location.pathname + location.search + '#board'); }
+    show(r, !first); first = false;
+  };
   if (routing === 'hash') { window.addEventListener('hashchange', onHash); onHash(); }
   else { show('start', false); first = false; }
   checkCertified();

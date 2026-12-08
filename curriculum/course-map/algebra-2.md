@@ -41,7 +41,7 @@ Turn real constraints into equations and inequalities, solve them, check every c
 - `no-real-solution`: Recognize when an equation has no real solution
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`) (home topic)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) (home topic) → Mission 2: Race Timing (`#timing`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Linear Equations Review
@@ -58,7 +58,7 @@ Solve linear equations and inequalities fluently, including literal equations.
 - `rearrange-formulas`: Rearrange formulas for a variable
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) → Mission 1: Suspension Setup (`#suspension`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Absolute Value Equations
@@ -77,7 +77,7 @@ Solve |ax + b| = c and related inequalities by splitting into cases.
 - `tolerance-problems`: Model tolerances with absolute value
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) → Mission 1: Suspension Setup (`#suspension`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Complex Numbers
@@ -110,8 +110,8 @@ Solve equations with square roots and other radicals, checking for extraneous so
 - `rational-exponents`: Solve equations with rational exponents
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`)
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) → Mission 3: Trail Survey (`#survey`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 3: Survey the Line (`#survey`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rational Equations
@@ -130,8 +130,8 @@ Solve equations with variable denominators by clearing fractions.
 - `work-rate`: Solve work-rate problems
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`)
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) → Mission 2: Race Timing (`#timing`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 2: Stage Timing Console (`#console`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Functions
@@ -155,7 +155,7 @@ Use and interpret f(x), including piecewise functions.
 - `increasing-decreasing`: Identify increasing and decreasing intervals, maximums and minimums
 
 **Covered by (MTB):**
-- Ride Systems Lab (`learning-lab/ride-systems-lab/`) (home topic)
+- Ride Systems Lab (`learning-lab/ride-systems-lab/`) (home topic) → Mission 1: Read the Trail (`#trail`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Domain and Range
@@ -173,7 +173,7 @@ Find domain and range for a variety of functions, using interval notation.
 - `domain-in-context`: Choose and interpret the domain and range of a real-world model
 
 **Covered by (MTB):**
-- Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+- Ride Systems Lab (`learning-lab/ride-systems-lab/`) → Mission 4: Reverse the Ride (`#reverse`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Transformations of Functions
@@ -192,7 +192,7 @@ Shift, stretch, compress and reflect graphs: y = a f(b(x − h)) + k.
 - `describe-transformations`: Describe a transformation from an equation
 
 **Covered by (MTB):**
-- Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+- Ride Systems Lab (`learning-lab/ride-systems-lab/`) → Mission 3: Transform the Trail (`#transform`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Inverse Functions
@@ -213,7 +213,7 @@ Find and graph inverses, and decide when a function has one.
 - `restrict-domain`: Restrict a domain so a function has an inverse
 
 **Covered by (MTB):**
-- Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+- Ride Systems Lab (`learning-lab/ride-systems-lab/`) → Mission 4: Reverse the Ride (`#reverse`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Composite Functions
@@ -233,7 +233,7 @@ Combine functions by composition, f(g(x)), and by arithmetic.
 - `composition-order`: Explain why the order of composition matters (units and meaning)
 
 **Covered by (MTB):**
-- Ride Systems Lab (`learning-lab/ride-systems-lab/`)
+- Ride Systems Lab (`learning-lab/ride-systems-lab/`) → Mission 2: The Gearbox Lab (`#gearbox`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Linear Systems and Matrices
@@ -260,8 +260,8 @@ Solve and interpret systems of two equations, including nonlinear ones.
 - `interpret-solution`: Interpret and check a solution in context
 
 **Covered by (MTB):**
-- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) (home topic)
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) (home topic) → Mission 1: Trail Design Puzzle (`#design`)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) → Mission 3: Landing Analyzer (`#landing`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Three-Variable Systems
@@ -282,7 +282,7 @@ Solve systems of three linear equations in three unknowns.
 - `row-operations`: Use row operations (Gaussian elimination) to solve a system
 
 **Covered by (MTB):**
-- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) → Mission 2: Build the Entire Park (`#park`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Matrix Operations
@@ -302,7 +302,7 @@ Add, subtract, scale and multiply matrices; find determinants and inverses of 2�
 - `dimensions`: Identify matrix dimensions and when a product is defined
 
 **Covered by (MTB):**
-- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) → Mission 3: Matrix Workshop (`#workshop`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications of Matrices
@@ -321,7 +321,7 @@ Use matrices to organize data and solve systems.
 - `transformations-matrices`: Represent transformations with matrices
 
 **Covered by (MTB):**
-- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`)
+- Bike Park Blueprint Lab (`learning-lab/bike-park-blueprint-lab/`) → Mission 4: Matrix Solver (`#solver`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Quadratic Functions
@@ -348,7 +348,7 @@ Graph quadratics in standard, vertex and factored form, and connect each form to
 - `domain-range`: Find a quadratic model’s domain and range
 
 **Covered by (MTB):**
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) (home topic)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) (home topic) → Mission 1: Brake Zone Lab (`#brake`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Vertex Form
@@ -367,7 +367,7 @@ y = a(x − h)² + k: read and use the vertex directly.
 - `apply-vertex-form`: Use vertex form to solve problems
 
 **Covered by (MTB):**
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) → Mission 2: Rebuild the Jump (`#jump`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Completing the Square
@@ -387,7 +387,7 @@ Rewrite quadratics in vertex form and solve equations by completing the square.
 - `square-root-property`: Solve equations using the square root property
 
 **Covered by (MTB):**
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) → Mission 3: Landing Analyzer (`#landing`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Quadratic Formula
@@ -408,7 +408,7 @@ Solve with the quadratic formula and connect it to completing the square.
 - `interpret-solutions`: Choose the solutions that make sense in context
 
 **Covered by (MTB):**
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) → Mission 3: Landing Analyzer (`#landing`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Complex Solutions
@@ -428,7 +428,7 @@ Find and interpret complex solutions of quadratic equations.
 
 **Covered by (MTB):**
 - Race-Day Workshop (`learning-lab/race-day-workshop/`)
-- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`)
+- Trail Dynamics Lab (`learning-lab/trail-dynamics-lab/`) → Mission 3: Landing Analyzer (`#landing`)
 - Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -449,7 +449,7 @@ Add, subtract, multiply and divide polynomials, including long and synthetic div
 - `expand-factored`: Expand a factored polynomial into standard form
 
 **Covered by (MTB):**
-- Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) → Mission 2: Shape the Trail (`#shape`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Polynomial Graphs
@@ -472,7 +472,7 @@ Sketch polynomial graphs from degree, leading coefficient, zeros and multiplicit
 - `polynomial-models`: Interpret a polynomial model in context
 
 **Covered by (MTB):**
-- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) (home topic)
+- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) (home topic) → Mission 1: Flow Line Decoder (`#decoder`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Factoring Higher-Degree Polynomials
@@ -489,7 +489,7 @@ Factor cubics and quartics using grouping, patterns and known factors.
 - `factor-with-known-root`: Factor using a known root
 
 **Covered by (MTB):**
-- Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) → Mission 3: Hidden Features (`#features`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Roots and Zeros
@@ -507,7 +507,7 @@ Find real and complex zeros; use the rational root theorem and the fundamental t
 - `zeros-factors`: Connect zeros and factors
 
 **Covered by (MTB):**
-- Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) → Mission 3: Hidden Features (`#features`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Remainder and Factor Theorems
@@ -522,7 +522,7 @@ Use P(a) to find remainders and test factors.
 - `build-polynomials`: Write a polynomial from its zeros
 
 **Covered by (MTB):**
-- Pump Track Profile Lab (`learning-lab/pump-track-lab/`)
+- Pump Track Profile Lab (`learning-lab/pump-track-lab/`) → Mission 4: Diagnostics Center (`#diagnostics`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Rational and Radical Functions
@@ -541,7 +541,7 @@ Simplify, multiply, divide, add and subtract rational expressions.
 - `add-subtract`: Add and subtract with unlike denominators
 
 **Covered by (MTB):**
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 2: Stage Timing Console (`#console`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rational Equations
@@ -561,8 +561,8 @@ Solve rational equations and use them to model rates, averages and inverse varia
 - `rational-models`: Model a situation with a rational function
 
 **Covered by (MTB):**
-- Race-Day Workshop (`learning-lab/race-day-workshop/`)
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Race-Day Workshop (`learning-lab/race-day-workshop/`) → Mission 2: Race Timing (`#timing`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 1: Beat the Clock (`#clock`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Radical Functions
@@ -583,7 +583,7 @@ Graph square-root and cube-root functions and their transformations.
 - `radical-models`: Interpret a radical model in context
 
 **Covered by (MTB):**
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 4: Wheel Geometry (`#wheel`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Graphing Rational Functions
@@ -604,7 +604,7 @@ Sketch rational functions using intercepts, asymptotes and holes.
 - `rational-domain`: Find the algebraic and contextual domain of a rational function
 
 **Covered by (MTB):**
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) (home topic)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) (home topic) → Mission 2: Stage Timing Console (`#console`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Asymptotes
@@ -621,7 +621,7 @@ Find vertical, horizontal and slant asymptotes and explain behavior near them.
 - `slant-asymptotes`: Find slant asymptotes
 
 **Covered by (MTB):**
-- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`)
+- Enduro Route Intelligence Lab (`learning-lab/enduro-route-lab/`) → Mission 2: Stage Timing Console (`#console`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Exponential and Logarithmic Functions
@@ -642,7 +642,7 @@ Graph y = abˣ, including base e, and describe asymptotes and growth.
 - `continuous-models`: Use continuous models with base e
 
 **Covered by (MTB):**
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) → Mission 1: Tune the Bounce (`#bounce`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Exponential Growth and Decay
@@ -663,7 +663,7 @@ Model growth and decay, including compound and continuous interest.
 - `solve-for-time`: Solve for time with logarithms
 
 **Covered by (MTB):**
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) (home topic)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) (home topic) → Mission 1: Tune the Bounce (`#bounce`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Logarithms
@@ -683,7 +683,7 @@ Understand logarithms as inverses of exponentials; convert between forms and eva
 - `log-domain`: Find the domain of a logarithmic function
 
 **Covered by (MTB):**
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) → Mission 3: Decode the Sound (`#sound`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Logarithmic Properties
@@ -698,7 +698,7 @@ Use product, quotient and power properties and change of base.
 - `solve-exp-log`: Solve exponential and logarithmic equations
 
 **Covered by (MTB):**
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) → Mission 3: Decode the Sound (`#sound`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Applications
@@ -716,7 +716,7 @@ Use exponential and logarithmic models: half-life, doubling time, pH, decibels.
 - `sound-level`: Calculate sound intensity levels in decibels
 
 **Covered by (MTB):**
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) → Mission 3: Decode the Sound (`#sound`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Sequences and Series
@@ -758,7 +758,7 @@ Sequences with a common ratio.
 
 **Covered by (MTB):**
 - Cycle Count (`learning-lab/cycle-count/`) → Lesson 2: Hundreds of Charges (`#fade`)
-- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`)
+- Suspension & Systems Lab (`learning-lab/suspension-systems-lab/`) → Mission 1: Tune the Bounce (`#bounce`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Series
@@ -822,7 +822,7 @@ Find probabilities of single and compound events, including independent events.
 - `multiplication-rule`: Use the multiplication rule for independent events
 
 **Covered by (MTB):**
-- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`)
+- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`) → Mission 1: Race-Day Probability (`#race`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conditional Probability
@@ -842,7 +842,7 @@ Find P(A | B) from tables and diagrams.
 - `joint-marginal`: Find joint and marginal relative frequencies
 
 **Covered by (MTB):**
-- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`)
+- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`) → Mission 1: Race-Day Probability (`#race`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Combinations and Permutations
@@ -888,6 +888,6 @@ Use the normal distribution, sampling and margin of error to draw conclusions.
 - `evaluate-claims`: Evaluate statistical claims, including causation
 
 **Covered by (MTB):**
-- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`) (home topic)
+- Enduro Race Intelligence Lab (`learning-lab/race-intelligence-lab/`) (home topic) → Mission 2: Who’s Actually Fast? (`#fast`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

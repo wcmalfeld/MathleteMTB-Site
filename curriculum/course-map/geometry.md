@@ -748,7 +748,7 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 - `classify-with-slope`: Classify figures using slope
 
 **Covered by (MTB):**
-- Map the Line (`learning-lab/slope-lab/`)
+- Map the Line (`learning-lab/slope-lab/`) → Stage 3: Measure the Grade (`#grade`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Equations of Lines
