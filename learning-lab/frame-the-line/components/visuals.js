@@ -2,7 +2,7 @@
 // The opening scene is a film frame over a budget line and a production
 // timeline; each concept has its own small landscape.
 
-import { svg } from '../../lesson-kit/dom.js';
+import { el, svg } from '../../lesson-kit/dom.js';
 
 const SCENES = {
   desert: g => {
@@ -34,6 +34,18 @@ export function conceptArt(id, big) {
   s.appendChild(svg('path', { class: 'ftl-frame', d: 'M12 30 V12 H40 M280 12 H308 V30 M308 150 V168 H280 M40 168 H12 V150' }));
   s.appendChild(svg('circle', { class: 'ftl-rec', cx: 26, cy: 24, r: 4 }));
   return s;
+}
+
+// A concept's picture: its photo when it has one (with the camera frame over it),
+// otherwise its drawn landscape. A missing photo falls back to the drawing.
+export function conceptScene(c, big) {
+  if (!c.photo) return conceptArt(c.id, big);
+  const X = c.photo;
+  const frame = svg('svg', { class: 'ftl-scene-frame', viewBox: '0 0 320 180', preserveAspectRatio: 'none', 'aria-hidden': 'true' },
+    svg('path', { class: 'ftl-frame', d: 'M12 30 V12 H40 M280 12 H308 V30 M308 150 V168 H280 M40 168 H12 V150' }), svg('circle', { class: 'ftl-rec', cx: 26, cy: 24, r: 4 }));
+  const box = el('div', { class: 'ftl-scene ftl-scene--photo' + (big ? ' is-big' : '') },
+    el('img', { src: X.src, alt: big ? X.alt : '', width: X.w, height: X.h, loading: 'lazy', decoding: 'async', onerror: () => box.replaceWith(conceptArt(c.id, big)) }), frame);
+  return box;
 }
 
 export function openingArt() {

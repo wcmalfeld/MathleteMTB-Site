@@ -14,7 +14,7 @@ import { tutorOf } from '../../dream-line-project/components/labs.js';
 import { earnedBadges } from '../../dream-line-project/components/park.js';
 import { gridSvg, tableEl, figure as mtFigure } from '../../slope-lab/components/figures.js';
 import { BUDGET, C, Sf, Ef, STORAGE, CONCEPTS, TIMELINE, FIXED_PARTS, APPROVED, FUNCTIONS, MONEY_NOTE, STORAGE_NOTE } from '../logic/film.js';
-import { conceptArt } from './visuals.js';
+import { conceptScene } from './visuals.js';
 
 const money = x => (x < 0 ? '−$' : '$') + Math.abs(Math.round(x)).toLocaleString('en-US');
 const S = x => show(Frac.of(x)).replace(/^-/, '−');
@@ -241,7 +241,7 @@ export function studio(ctx, missions) {
   const setFilm = patch => { P.setData('film', { ...film(P), ...patch }, true); };
   const plan = { days: 5, hours: 6, ...(P.getData('plan', {}) || {}) };
   const picker = el('div', { class: 'ftl-concepts', role: 'radiogroup', 'aria-label': 'Film concept' }, CONCEPTS.map(c => el('button', { type: 'button', role: 'radio', class: 'ftl-concept' + (F.concept === c.id ? ' is-on' : ''), 'aria-checked': String(F.concept === c.id),
-    onclick: () => { setFilm({ concept: c.id, rider: film(P).rider || c.rider }); ctx.rerender(); } }, conceptArt(c.id), el('span', { class: 'ftl-concept-n' }, c.name), el('span', { class: 'ftl-concept-b' }, c.blurb))));
+    onclick: () => { setFilm({ concept: c.id, rider: film(P).rider || c.rider }); ctx.rerender(); } }, conceptScene(c), el('span', { class: 'ftl-concept-n' }, c.name), el('span', { class: 'ftl-concept-b' }, c.blurb))));
   const tid = uid('ft'), rid = uid('fr');
   const title = el('input', { class: 'ls-input', id: tid, maxlength: 60, placeholder: 'e.g. Beyond the Ridgeline', value: F.title });
   const rider = el('input', { class: 'ls-input', id: rid, maxlength: 40, placeholder: K ? K.rider : 'Your featured rider', value: F.rider });
@@ -285,7 +285,7 @@ export function productionBoard(ctx, missions, certified) {
   stmt.addEventListener('change', () => P.write('project-statement', stmt.value));
   const row = (k, ok, v) => el('li', { class: ok ? 'is-ok' : 'is-off' }, el('b', null, k + ': '), ok ? v : 'complete the stage to fill this in');
   return el('div', { class: 'ftl-board' },
-    el('div', { class: 'ftl-board-head' }, K ? conceptArt(K.id, true) : null, heading),
+    el('div', { class: 'ftl-board-head' }, K ? conceptScene(K, true) : null, heading),
     el('div', { class: 'ls-field' }, el('label', { for: tid }, 'Name your film'), title),
     el('p', { class: 'ls-kicker' }, 'Film information'),
     tiles([['Concept', K ? K.name : 'Choose one on the studio board'], ['Featured rider (fictional)', F.rider || (K ? K.rider : '—')], ['Location', K ? K.location : '—']]),
