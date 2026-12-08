@@ -32,7 +32,8 @@ export const Ef = h => EDIT.base + EDIT.rate * h;
 export const CONCEPTS = [
   { id: 'desert', name: 'Utah Desert Freeride', blurb: 'Red sandstone, natural cliffs and massive freeride lines, shot at golden hour with drones overhead.', location: 'Sandstone ridges, southern Utah', rider: 'Jess Ortega',
     photo: { src: PH + 'utah-desert-freeride.jpeg', w: 1180, h: 787, alt: 'A rider flips upside down high above a red dirt ridge in the desert, with pale sandstone peaks and a stormy sky behind' } },
-  { id: 'forest', name: 'British Columbia Forest Film', blurb: 'Dense evergreen forest, technical singletrack and North Shore wooden features in soft forest light.', location: 'Coastal rainforest, British Columbia', rider: 'Kai Lindqvist' },
+  { id: 'forest', name: 'British Columbia Forest Film', blurb: 'Dense evergreen forest, technical singletrack and North Shore wooden features in soft forest light.', location: 'Coastal rainforest, British Columbia', rider: 'Kai Lindqvist',
+    photo: { src: PH + 'bc-forest-film.jpeg', w: 800, h: 534, alt: 'A rider in a blue jacket comes down a narrow dirt trail through dense rainforest, under branches hanging with thick green moss and ferns' } },
   { id: 'slopestyle', name: 'Slopestyle Action Film', blurb: 'Sculpted dirt jumps, wooden ramps, slow-motion tricks and FPV drone chase shots.', location: 'A purpose-built slopestyle course', rider: 'Remy Duval' }
 ];
 // The riders are fictional characters for the story.
