@@ -223,7 +223,7 @@ function landing(model, v) {
   <div class="wrap">
     <p class="eyebrow">Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
-    <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with mountain biking labs built for exactly that idea. Then take on the physics of the ride.</p>
+    <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with mountain biking labs built for exactly that idea.</p>
 ${searchBox(v)}
     <div class="cont-slot" data-my-course hidden></div>
     <div class="cont-slot" data-continue hidden></div>
