@@ -224,6 +224,71 @@ What it does, how it's built and how it's tested: **`docs/WHITEBOARD.md`** → M
 
 **Not yet:** a point-and-click equation editor.
 
+## 6f. Follow-ups (proposed 2026-12-07, not approved)
+
+All five planned phases are done and live-tested. This section gathers what's still open (the "Not yet" lines above and in `docs/WHITEBOARD.md`) into small steps. Each step is built, tested (offline, browser, then live) and committed on its own, with an owner go-ahead before each.
+
+| Step | What | Size | SQL | New dependency |
+|---|---|---|---|---|
+| **5a. Deleting boards and files** | Delete a board, a page's files, a single upload; Storage tidied as they go; an admin tidy-up for leftovers | medium | yes (part 6) | none |
+| **5b. A pointer for a view-only student** | With drawing off, the tutor still sees where the student is pointing | small | none | none |
+| **5c. Templates gallery** | The Math menu's templates and shapes shown as picture previews | small | none | none |
+| **5d. A second tutor watching** | A tutor invites another tutor into a live session to watch (never draw) | medium | yes (part 7) | none |
+| **5e. Point-and-click equations** | Build an equation with boxes (fractions, powers, roots) instead of typing LaTeX | medium | none | probably (see below) |
+| **Later: parents** | A parent sees their child's saved boards | large | yes | none |
+
+**Recommended order:** 5a, 5b, 5c, 5d, then 5e once its dependency is decided. 5a comes first because it's about students' data: today nothing a student uploads can ever be removed.
+
+### 5a. Deleting boards and files
+
+**Today:** a page can be deleted, but its stored files stay in Storage. Boards (`whiteboard_sessions`) have no delete rule at all. When an account is deleted the database rows go (cascade), but the Storage objects don't, because the database can't empty a bucket.
+
+**Proposed:**
+- **Who deletes what:**
+  - a student deletes their own practice boards
+  - a tutor deletes the session boards they ran
+  - a student can't delete a session board, but can hide it from their own list
+  - uploads: whoever can delete the board (the session's lead) can delete a single file, as now
+- **Order of work, so nothing is left behind:** the browser lists the board's files, removes them from Storage, then deletes the board row (pages, files and participants follow by cascade). If the Storage step fails, the board isn't deleted and says why.
+- **Boards panel:** a Delete button with a plain confirmation ("Delete 'Fractions practice' and its 3 pages? This can't be undone."). It isn't offered while a session is live.
+- **Leftovers:** `scripts/whiteboard-tidy.mjs`, run by the owner with the service key from `.env`: it lists Storage objects with no `whiteboard_files` row (deleted pages, deleted accounts, interrupted uploads) older than a day, prints them, and removes them only with `--delete`.
+- **SQL, part 6:** delete rules for `whiteboard_sessions` (the student for practice boards, the tutor for sessions they led, never while live), and a `hidden_by_student` flag.
+- **Tests:** offline (the order of work, refusal handling), browser (delete from Boards, confirmation, a live board not offered), live (who can and can't delete; Storage really emptied; the tidy-up finds a planted leftover).
+
+### 5b. A pointer for a view-only student
+
+**Today:** with drawing off, the student can't send on the channel, so the tutor loses their pointer.
+**Proposed:** send the view-only student's pointer through presence, which the channel rules already allow for every admitted participant (`whiteboard.sql` part 1). Presence is slower and rate-limited, so it's about 5 updates a second instead of 20. No SQL change. Tests: browser and live (the pointer moves on the tutor's board with drawing off; the student still can't draw).
+
+### 5c. Templates gallery
+
+A grid of small previews (drawn from the same template data, as SVG) in a dialog, in place of the plain menu list, with keyboard navigation. No new data and no SQL.
+
+### 5d. A second tutor watching
+
+**Proposed:** the lead tutor invites another tutor (from their organization) by the same invitation link. They join as an **observer**: they see everything, their pointer shows, and they can't draw, change pages or admit anyone. The channel rules already stop people without `can_draw` from sending; part 7 adds the observer role and limits who can be invited. Tests: live, with a third browser.
+
+### 5e. Point-and-click equations
+
+**Options:**
+1. **MathLive** (MIT), a ready-made point-and-click math editor that outputs LaTeX, which goes into the existing equation flow (MathJax still draws it). It would be vendored like MathJax and loaded only when the editor opens. Its size is to be measured in a short spike before deciding.
+2. **Our own box editor:** a fraction, power, root and brackets palette that builds LaTeX in structured boxes. No dependency, but it handles less and takes longer to get right on tablets.
+
+**Recommendation:** a half-day spike of MathLive (size, iPad typing, keyboard and screen-reader behaviour), then the owner chooses. Either way, typing LaTeX stays available.
+
+### Later: parents
+
+The site has a `parent` role but no link between a parent and a child's account, so "parent access to saved work" (PRD §17) needs that link first (who creates it, consent, what else a parent sees). That's a site-wide decision, not a whiteboard one, so it isn't planned here.
+
+### Not planned
+
+The engine's own limits (the eraser has no size; "Reset the canvas" wording), and the PRD's other §17 ideas (voice and video, recording, a shared calculator, AI explanations), which stay out of this work as §7 says.
+
+**Decisions needed before 5a:**
+1. Approve the order (or change it).
+2. Deleting: is the rule above right (students delete practice boards, tutors delete sessions they ran, students hide session boards)? Should deleted boards be gone at once, or kept 30 days first?
+3. 5e: OK to spike MathLive (a possible new dependency) when we get there?
+
 ## 7. Not in this work (as the PRD says)
 
 Video, audio, recording, AI transcription, group classrooms, advertising and tracking.
