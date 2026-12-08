@@ -13,6 +13,9 @@
 //        The sport whose course pages list it first. Its skills are the
 //        shared ones, so its answers count the same for every sport.
 //
+// cover: a photo for the unit card on the course page (optional; one the lab
+//        already shows). Without one, the card shows the lab's name.
+//
 // tracking: how the activity reports student attempts (optional).
 //   gameId:    the game id used with js/progress.js
 //   questions: question kind ids (without the "<gameId>:" prefix) mapped
@@ -861,6 +864,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/dream-line-project/',
+    cover: 'assets/photos/Alg1_Foundations/image1.jpeg',
     image: null,
     home: 'alg1.variables-and-expressions',
     summary: 'Design your own mountain bike park, then use algebra to plan it: write and take apart the build-plan expression, substitute crew-hours, elevations, fractions and decimals, simplify the inventory with the order of operations, and use number sets and the properties of real numbers to simplify the builder’s calculations.',
@@ -922,6 +926,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/frame-the-line/',
+    cover: 'assets/photos/Alg1_LinearEquations/image1.jpeg',
     image: null,
     home: 'alg1.writing-linear-equations',
     summary: 'The MTB Film Studio: produce a fictional mountain bike film and model it with linear equations. Write the budget from descriptions, points, tables and graphs, read slope-intercept and point-slope forms, graph the budget and storage models, set the production limits with domain and range, and direct the film with function notation.',
@@ -955,6 +960,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/uplift/',
+    cover: 'assets/photos/Alg1_SystemsofEquations/uplift-shuttle.jpg',
     image: null,
     home: 'alg1.graphing-systems',
     summary: 'The Ultimate Bike Park Operations Challenge: run a fictional mountain bike destination. Compare shuttle plans on a live pricing graph, stock the rental fleet by substitution, price workshop parts by elimination, then mix trail dirt, race two trail crews and solve break-even problems with whichever method fits.',
@@ -986,6 +992,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/project-evolve/',
+    cover: 'assets/photos/EVOLVE/image1.jpeg',
     image: null,
     home: 'alg1.exponent-rules',
     summary: 'The MTB Innovation Lab: help a fictional bike company take a new gravity bike from prototype to used market. Simplify scaling expressions with the exponent rules, handle huge test datasets and tiny measurements in scientific notation, model a launch waitlist growing 20% a month, and track the bike’s modeled resale value as it decays, estimating targets from tables (no logarithms).',
@@ -1017,6 +1024,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/wrap-lab/',
+    cover: 'assets/photos/Alg1_polynomials_Factoring/image1.jpg',
     image: null,
     home: 'alg1.adding-and-subtracting-polynomials',
     summary: 'The Custom MTB Frame Protection Studio: design a frame protection kit for a mountain bike. Classify, add and subtract panel-area polynomials with algebra tiles, expand graphics with the area model and special products, optimize cut sheets with the GCF and grouping, and recover panel dimensions by factoring quadratics, checking every factorization by multiplying back.',
@@ -1144,6 +1152,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/drawing-board/',
+    cover: 'assets/photos/drawingBoardBlueprint.jpg',
     image: null,
     home: 'geo.segments-and-angles',
     summary: 'Draft a trail bike: as a design intern at a fictional frame-design studio, name every point, line, ray, segment and plane in Prototype P1’s side-view drawing, work out its wheelbase and trail by segment addition, measure and add its angles with a protractor, follow supplementary, complementary and vertical angles around the steering axis, and prove the reach line parallel to the ground. Ends with a printable geometry chart sheet.',

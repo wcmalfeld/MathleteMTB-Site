@@ -10,7 +10,7 @@ main nav. The Lab is unchanged.
 | Page | Address |
 |---|---|
 | Classes (the four courses) | `/classes/` |
-| A course: units, expandable, with their topics | `/classes/algebra-1/` (units open from `#unit-slug`) |
+| A course: one card per unit (its lab, Launch, and a button per topic into the lab at that topic's stage) | `/classes/algebra-1/` (`#unit-slug` scrolls to a unit) |
 | A topic: objectives, MTB connection, activities, progress | `/classes/algebra-1/slope-and-rate-of-change/` |
 
 Four courses (Algebra 1, Algebra 2, Geometry, Precalculus), 36 units, 168
@@ -20,6 +20,17 @@ the Slope & Linear Relationships Lab, at its own address
 Slope and Rate of Change and on six related topics (including Geometry →
 Slope Review). Topics without activities say so plainly; there are no
 placeholder cards.
+
+**Course pages are unit cards (2026-12-07).** Each unit is one card: its lab's
+cover photo (or its name), pitch, stage count and time, a Launch button, and
+"Jump to a topic": one button per topic that opens the lab straight at that
+topic's stage (the activity's `stages`), so a student goes Courses → course →
+topic button → the right stage. A topic the lab doesn't teach links to its topic
+page. Topic pages stay (objectives, standards, every activity), listed under
+"What you'll learn in this unit". A unit with no lab of this sport is one short
+row ("Lab coming soon", or "Coming to Mathlete Ski" with the other sport's lab).
+The physics pathway's course pages keep the expandable list. Signed-in students
+see a ✓ on each topic button they've practised.
 
 ## How it's built
 
@@ -102,7 +113,8 @@ Progress is stored against skill ids, so:
   `card`, `description` and `intro`, and a `sports: { mtb: { … } }` block
   with each sport's own copy, `cover` and card `art` (one of `climb`,
   `jump`, `frame`, `wheel`, or add a drawing in `build-classes.mjs`).
-- **An activity:** add it to `activities.mjs` with its `route`, its
+- **An activity:** add it to `activities.mjs` with its `route`, its optional
+  `cover` (a photo the lab already shows, for its unit card), its
   `sport` (left out means `mtb`) and the `skills` it practices. It then appears on every topic that has one of
   those skills. To count its answers toward skill progress, give it a
   `tracking` block (game id + each question kind → skills), make the game

@@ -80,7 +80,7 @@ ok('…shows no MTB hook, and lists Map the Line under “Also in Mountain Bikin
 ok('…sends the lab back to the Ski topic page', skiSlope.includes('learning-lab/slope-lab/?from=' + encodeURIComponent('ski/classes/algebra-1/slope-and-rate-of-change/')));
 ok('…keeps the pager and crumbs inside Mathlete Ski', skiSlope.includes('href="ski/classes/algebra-1/positive-and-negative-slope/"') && skiSlope.includes('<li><a href="ski/">Mathlete Ski</a></li><li><a href="ski/classes/">Courses</a></li>'));
 const skiCourse = pages['ski/classes/algebra-1/index.html'];
-ok('The Ski course page marks 8 of 9 units “Coming to Mathlete Ski” (not Unit 3, Lift Line’s) and uses its Ski copy', (skiCourse.match(/Coming to Mathlete Ski<\/span>/g) || []).length === 8 && !(h => h.slice(h.indexOf('id="linear-relationships"'), h.indexOf('</summary>', h.indexOf('id="linear-relationships"'))))(skiCourse).includes('Coming to Mathlete Ski') && skiCourse.includes(alg1.copy.ski.intro) && !skiCourse.includes(alg1.copy.mtb.intro));
+ok('The Ski course page marks 8 of 9 units “Coming to Mathlete Ski” (not Unit 3, Lift Line’s) and uses its Ski copy', (skiCourse.match(/class="cls-ucard-soon">Coming to Mathlete Ski/g) || []).length === 8 && !(h => { const i = h.indexOf('id="linear-relationships"'); return h.slice(i, h.indexOf('<li class="cls-ucard', i)); })(skiCourse).includes('Coming to Mathlete Ski') && skiCourse.includes(alg1.copy.ski.intro) && !skiCourse.includes(alg1.copy.mtb.intro));
 
 // ---- 6. Catalog and access (scripts/build-catalog.mjs, Step 3) ----
 const { buildCatalog } = await import('./build-catalog.mjs');

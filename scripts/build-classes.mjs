@@ -105,7 +105,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
 <link rel="stylesheet" href="css/lab.css?v=10">
-<link rel="stylesheet" href="css/classes.css?v=7">
+<link rel="stylesheet" href="css/classes.css?v=8">
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -147,7 +147,7 @@ ${body}
 <script src="js/auth.js?v=8" defer></script>
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/classes.js?v=4" defer></script>
+<script src="js/classes.js?v=5" defer></script>
 </body>
 </html>
 `;
@@ -267,9 +267,62 @@ function landing(model, v) {
   });
 }
 
+// ---------- unit cards (math course pages) ----------
+// One card per unit: the unit's lab (its cover, pitch, stages and time), a Launch
+// button, and each topic as a link straight into the lab at that topic's stage
+// (stages: { topicId: { route, label } }). A topic the lab doesn't teach links to its
+// topic page. Topic pages stay, under "What you'll learn". A unit with no lab of this
+// sport is one short row (with another sport's lab when there is one).
+const tagline = a => a.summary.split(/[:.]/)[0].trim();
+const stageCount = a => (a.parts || []).find(p => /^\d+ (stages|lessons|missions)\b/.test(p)) || '';
+const stageNumber = st => { const m = st && /(\d+)/.exec(st.label); return m ? +m[1] : 99; };
+function unitCard(c, u, v) {
+  const own = new Map();
+  u.topics.forEach(t => v.own(t).forEach(a => own.set(a.id, a)));
+  const main = [...own.values()].find(a => u.topics.some(t => t.id === a.home)) || [...own.values()][0];
+  const others = SPORTS.filter(o => o.id !== v.sport).map(o => ({ o, acts: [...new Map(u.topics.flatMap(t => t.activities.filter(a => a.sport === o.id)).map(a => [a.id, a])).values()] })).filter(g => g.acts.length);
+  const from = encodeURIComponent(v.courseHref(c));
+  const open = (a, st) => `${a.route}?from=${from}${st ? '#' + st.route : ''}`;
+  const otherLine = others.map(({ o, acts }) => `Also in ${esc(o.name)}: ${acts.map(a => `<a href="${esc(open(a))}">${esc(a.title)}</a>`).join(', ')}`);
+  const topicLinks = `<ul class="cls-ucard-topics">${u.topics.map(t => `<li><a href="${v.topicHref(t)}"><b>${esc(t.title)}</b></a> ${esc(t.desc)}</li>`).join('')}</ul>`;
+  if (!main) return `
+      <li class="cls-ucard cls-ucard--soon" id="${esc(u.slug)}">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit ${u.number}</span> ${esc(u.title)}</p>
+        <p class="cls-ucard-soon">${v.main ? 'Lab coming soon' : 'Coming to ' + esc(v.s.brand)}${otherLine.length ? ' &middot; ' + otherLine.join(' &middot; ') : ''}</p>
+        <p class="cls-ucard-soon-topics">${plural(u.topics.length, 'topic')}: ${u.topics.map(t => `<a href="${v.topicHref(t)}">${esc(t.title)}</a>`).join(', ')}</p>
+      </li>`;
+  const extra = [...own.values()].filter(a => a !== main);
+  const chips = [...u.topics].sort((a, b) => stageNumber(main.stages && main.stages[a.id]) - stageNumber(main.stages && main.stages[b.id])).map(t => {
+    const st = main.stages && main.stages[t.id], teaches = t.activities.includes(main);
+    return `
+            <li class="cls-topic cls-chip-topic" data-topic="${esc(t.id)}" data-skills="${esc(t.skills.map(s => s.id).join(' '))}"><a class="cls-chip" href="${esc(teaches ? open(main, st) : v.topicHref(t))}"${st ? ` title="${esc(st.label)}"` : ''}>${st ? `<span class="cls-chip-n">${esc(st.label.replace(/:.*/, ''))}</span> ` : ''}<span class="cls-topic-title">${esc(t.title)}</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>`;
+  }).join('');
+  const meta = [stageCount(main), main.minutes].filter(Boolean).map(esc).join(' &middot; ');
+  const also = [...(extra.length ? [`Also practise with ${extra.map(a => `<a href="${esc(open(a))}">${esc(a.title)}</a>`).join(', ')}`] : []), ...otherLine];
+  return `
+      <li class="cls-ucard" id="${esc(u.slug)}" data-activity="${esc(main.id)}">
+        <div class="cls-ucard-media">${main.cover ? `<img src="${esc(main.cover)}" alt="" loading="lazy" decoding="async">` : `<span class="cls-ucard-art" aria-hidden="true">${esc(main.title)}</span>`}</div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit ${u.number}</span> ${esc(u.title)}</p>
+          <h3 class="cls-ucard-lab"><a href="${esc(open(main))}">${esc(main.title)}</a></h3>
+          <p class="cls-ucard-tag">${esc(tagline(main))}</p>${meta ? `
+          <p class="cls-ucard-meta">${meta}</p>` : ''}
+          <p class="cls-ucard-jump" id="${esc(u.slug)}-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="${esc(u.slug)}-jump">${chips}
+          </ul>
+          <p class="cls-activity-status" data-activity-status="${esc(main.tracking ? main.tracking.gameId : main.id)}" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="${esc(open(main))}">${main.type === 'lesson' ? 'Start the lesson' : 'Launch ' + (main.type === 'lab' ? 'lab' : 'activity')} <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> ${esc(main.title)}</span></a>${also.length ? `
+            <p class="cls-ucard-also">${also.join(' &middot; ')}</p>` : ''}
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary>${topicLinks}</details>
+        </div>
+      </li>`;
+}
+
 function coursePage(c, model, v) {
   const k = v.copy(c), brand = esc(v.s.brand);
-  const units = c.units.map(u => {
+  const units = !c.pathway ? c.units.map(u => unitCard(c, u, v)).join('') : c.units.map(u => {
     const withActs = u.topics.filter(t => v.own(t).length).length;
     const topics = u.topics.map(t => { const n = v.own(t).length, also = v.others(t); return `
           <li class="cls-topic" data-topic="${esc(t.id)}" data-skills="${esc(t.skills.map(s => s.id).join(' '))}"${c.pathway ? ' data-module' : ''}>
@@ -318,10 +371,10 @@ function coursePage(c, model, v) {
 <section class="section" aria-labelledby="units-title">
   <div class="wrap">
     <div class="lab-section-head cls-units-head">
-      <h2 class="label" id="units-title">Units</h2>
-      <button type="button" class="read-link cls-expand" data-expand-all hidden>Open all units</button>
+      <h2 class="label" id="units-title">Units</h2>${c.pathway ? `
+      <button type="button" class="read-link cls-expand" data-expand-all hidden>Open all units</button>` : ''}
     </div>
-    <ol class="cls-units">${units}
+    <ol class="${c.pathway ? 'cls-units' : 'cls-ucards'}">${units}
     </ol>
   </div>
 </section>

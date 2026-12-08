@@ -27,6 +27,8 @@ import { render as renderLab, loadRegistry, detailsPath, catHref, SPORTS, SUBJEC
 const root = new URL('..', import.meta.url).pathname;
 const read = p => readFileSync(root + p, 'utf8');
 const results = [];
+// One unit's card on a generated course page (from its id to the next unit card).
+const unitCardHtml = (h, slug) => { const i = h.indexOf(`id="${slug}"`); if (i < 0) return ''; const j = h.indexOf('<li class="cls-ucard', i); return h.slice(i, j < 0 ? h.indexOf('</ol>', i) : j); };
 const check = (name, pass, detail) => {
   results.push(pass);
   console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${detail ? '  (' + detail + ')' : ''}`);
@@ -284,7 +286,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
       'A run\u2019s steepness here is a math example, not a trail rating or a guide to what you should ski.'].every(t => ll.includes(t.replace(/\u2019/g, '\\u2019')) || ll.includes(t)));
     check('Lift Line shows the disclaimers where the spec says: opening and proposal (1–3), Lessons 3 and 5 (model, safety), Lesson 4 (run)', (t => /const opening = [^\n]*FICTION_NOTE[^\n]*AFFILIATION_NOTE[^\n]*MODEL_NOTE[^\n]*SAFETY_NOTE/.test(t) && /function gradePage[\s\S]*?notes\(ctx, MODEL_NOTE, SAFETY_NOTE\)[\s\S]*?function signsPage[\s\S]*?RUN_NOTE[\s\S]*?function speedPage[\s\S]*?notes\(ctx, MODEL_NOTE, SAFETY_NOTE\)/.test(t))(read('learning-lab/lift-line/lift-line.js')) && /DISCLAIMERS\.slice\(0, 3\)/.test(read('learning-lab/lift-line/components/proposal.js')) && /RUN_NOTE/.test(read('learning-lab/lift-line/components/labs.js')));
     const { ACTIVITIES: ACTS } = await import('../content/classes/activities.mjs');
-    const skiUnit = (h => h.slice(h.indexOf('id="linear-relationships"'), h.indexOf('</summary>', h.indexOf('id="linear-relationships"'))))(read('ski/classes/algebra-1/index.html'));
+    const skiUnit = unitCardHtml(read('ski/classes/algebra-1/index.html'), 'linear-relationships');
     check('Lift Line is a Ski activity, listed first on the six Ski Unit 3 topic pages at its own lesson, and Unit 3 is no longer “Coming to Mathlete Ski”', ACTS.some(a => a.id === 'lift-line' && a.sport === 'ski') && [['coordinate-plane', 'map'], ['graphing-ordered-pairs', 'towers'], ['slope-and-rate-of-change', 'grade'], ['positive-and-negative-slope', 'signs'], ['linear-relationships', 'speed'], ['proportional-relationships', 'capacity']].every(([t, r]) => { const h = read('ski/classes/algebra-1/' + t + '/index.html'), m = h.indexOf('<main'); return h.includes('lift-line/?from=ski%2Fclasses%2Falgebra-1%2F' + t + '%2F#' + r + '"') && h.indexOf('learning-lab/', m) === h.indexOf('learning-lab/lift-line/', m); }) && skiUnit.length > 0 && !skiUnit.includes('Coming to Mathlete Ski'));
     check('Lift Line is under “Also in Skiing” on the MTB Unit 3 topic pages, and Map the Line still opens there first', ['coordinate-plane', 'slope-and-rate-of-change', 'proportional-relationships'].every(t => { const h = read('classes/algebra-1/' + t + '/index.html'); return h.indexOf('slope-lab/?from=') > 0 && h.indexOf('slope-lab/?from=') < h.indexOf('lift-line/?from=') && h.lastIndexOf('Also in Skiing', h.indexOf('lift-line/?from=')) > 0; }));
     check('Lift Line requires sport.ski in the catalog', read('supabase/catalog.sql').includes("('lift-line', 'sport.ski', 'requires')"));
@@ -627,7 +629,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check(`Every link on the ${sp.brand} Classes pages resolves`, broken.length === 0, [...new Set(broken)].slice(0, 5).join('; '));
     const unitsNoOwn = v.courses.flatMap(c => c.units.filter(u => !u.topics.some(t => v.own(t).length)).map(u => [c, u]));
     check(`${sp.brand} course pages mark every unit without a ${sp.name} activity “Coming to ${sp.brand}”`,
-      unitsNoOwn.every(([c, u]) => new RegExp(`id="${u.slug}"[\\s\\S]*?Coming to ${sp.brand}[\\s\\S]*?</summary>`).test(want[v.courseHref(c) + 'index.html'])));
+      unitsNoOwn.every(([c, u]) => unitCardHtml(want[v.courseHref(c) + 'index.html'], u.slug).includes('Coming to ' + sp.brand)));
     check(`${sp.home}index.html links to ${v.classes}`, read(sp.home + 'index.html').includes(`href="${v.classes}"`));
     check(`${sp.home}index.html has a Courses section with a card for every course ${sp.brand} offers (${v.courses.map(c => c.name).join(', ')})`, v.courses.every(c => read(sp.home + 'index.html').includes(`<a href="${v.courseHref(c)}">${c.name}</a>`)) && /<!-- BUILD:home-courses -->/.test(read(sp.home + 'index.html')));
     // The labs listed there accept the topic page as their back link (each lab's main.js).
@@ -679,6 +681,23 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Map the Line: original question objectives in activities.mjs match the bank', objMismatch.length === 0, objMismatch.join(', '));
   check('Classes progress function exists in supabase/curriculum.sql', read('js/classes.js').includes("rpc('curriculum_progress'") && read('supabase/curriculum.sql').includes('function public.curriculum_progress('));
   check('Classes pages never build HTML from strings', !/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read('js/classes.js')));
+  { // Course pages: one card per unit; its topic buttons open the unit's lab at the topic's stage, and every topic page is still linked.
+    const math = model.courses.filter(c => !c.pathway), bad = [];
+    for (const c of math) {
+      const h = read(c.href + 'index.html'), from = encodeURIComponent(c.href);
+      if ((h.match(/<li class="cls-ucard[ "]/g) || []).length !== c.units.length) bad.push(c.id + ': card count');
+      for (const u of c.units) {
+        const card = unitCardHtml(h, u.slug);
+        u.topics.forEach(t => { if (!card.includes(`href="${t.href}"`)) bad.push(t.id + ': topic page not linked'); });
+        for (const t of u.topics) for (const a of t.activities.filter(x => x.sport === 'mtb' && x.stages && x.stages[t.id])) {
+          if (card.includes(`data-activity="${a.id}"`) && !card.includes(`href="${a.route}?from=${from}#${a.stages[t.id].route}"`)) bad.push(t.id + ': no button into ' + a.id + ' at its stage');
+        }
+      }
+    }
+    const { ACTIVITIES: ALL } = await import('../content/classes/activities.mjs');
+    const noCover = ALL.filter(a => a.cover && !existsSync(root + a.cover)).map(a => a.id);
+    check('Course pages: a card per unit, its topic buttons opening the unit’s lab at each topic’s stage, every topic page still linked, every cover photo present', bad.length === 0 && noCover.length === 0, [...bad, ...noCover].slice(0, 6).join('; '));
+  }
   const emptyWithCard = model.topics.filter(t => !t.activities.length && read(t.href + 'index.html').includes('class="cls-activity"')).map(t => t.id);
   check('Topics without activities show the honest empty state (no placeholder cards)', emptyWithCard.length === 0 &&
     model.topics.filter(t => !t.activities.length).every(t => read(t.href + 'index.html').includes('Learning activities for this topic are being developed.')), emptyWithCard.join(', '));

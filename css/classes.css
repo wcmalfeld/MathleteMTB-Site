@@ -240,3 +240,41 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
   .pr-feature, .pr-hook { padding: 18px; }
   .pr-table tbody th { white-space: normal; }
 }
+
+/* ---------- course page: unit cards ---------- */
+.cls-ucards { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.cls-ucard { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); background: var(--cream); border: 1px solid var(--rule); overflow: hidden; scroll-margin-top: 90px; }
+.cls-ucard-media { position: relative; min-height: 200px; background: var(--lab-deep); }
+.cls-ucard-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cls-ucard-art { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16px; text-align: center; font-family: var(--f-display); font-weight: 800; font-size: 30px; line-height: 1; text-transform: uppercase; color: var(--contour); background: repeating-linear-gradient(160deg, rgba(201, 167, 100, 0.10) 0 2px, transparent 2px 18px), var(--lab-deep); }
+.cls-ucard-body { padding: 18px 22px 16px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.cls-ucard-kicker { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.cls-ucard-n { color: var(--blaze); margin-right: 6px; }
+.cls-ucard-lab { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase; letter-spacing: 0.01em; }
+.cls-ucard-lab a { color: var(--ink); text-decoration: none; }
+.cls-ucard-lab a:hover { color: var(--blaze-dim); }
+.cls-ucard-tag { margin: 0; color: var(--text); }
+.cls-ucard-meta { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.cls-ucard-jump { margin: 8px 0 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.cls-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cls-chip { display: inline-flex; flex-wrap: wrap; gap: 4px 6px; align-items: baseline; padding: 7px 12px; min-height: 40px; box-sizing: border-box; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; background: var(--tint); }
+.cls-chip:hover, .cls-chip:focus-visible { border-color: var(--chalk); background: rgba(134, 182, 212, 0.12); }
+.cls-chip:focus-visible { outline: 2px solid var(--chalk); outline-offset: 2px; }
+.cls-chip-n { font-family: var(--f-mono); font-size: 11px; color: var(--chalk); }
+.cls-chip-status { font-size: 12px; color: var(--moss); }
+.cls-ucard-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
+.cls-ucard-also { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.cls-ucard-more { margin-top: 6px; font-size: 14px; }
+.cls-ucard-more summary { cursor: pointer; color: var(--ink-soft); }
+.cls-ucard-topics { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; color: var(--text); }
+.cls-ucard--soon { display: block; padding: 14px 22px; background: transparent; border-style: dashed; }
+.cls-ucard-soon { margin: 4px 0 2px; color: var(--ink); }
+.cls-ucard-soon-topics { margin: 0; font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 720px) {
+  .cls-ucard { grid-template-columns: 1fr; }
+  .cls-ucard-media { min-height: 0; aspect-ratio: 16 / 9; }
+  .cls-ucard-lab { font-size: 26px; }
+}
+.cls-chips .cls-chip-topic { display: block; padding: 0; border: 0; }
+.cls-chips .cls-topic-title { margin: 0; font-size: 14px; }
+.cls-chips .cls-chip-status { color: var(--moss); }
