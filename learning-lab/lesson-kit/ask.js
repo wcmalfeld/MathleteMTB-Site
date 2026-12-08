@@ -104,7 +104,10 @@ export function ask(q, o) {
         if (r.blank !== which) return el('td', { class: 'ms-mono' }, spoken(text, q.speak));
         const sid = uid('pf'), bank = which === 'statement' ? q.statements : q.bank;
         selects[i] = el('select', { id: sid, class: 'ls-input ls-proof-select' }, el('option', { value: '' }, 'Choose…'), bank.map(b => el('option', { value: b }, b)));
-        return el('td', null, el('label', { for: sid, class: 'ls-sr' }, `${which === 'statement' ? 'Statement' : 'Reason'} ${i + 1}`), selects[i]);
+        // The label carries the row's other half, so a screen reader hears what the blank belongs to.
+        const said = t => (q.speak && typeof t === 'string' ? q.speak(t) : t);
+        const name = which === 'statement' ? `Statement ${i + 1}, whose reason is: ${said(r.reason)}` : `Reason for statement ${i + 1}: ${said(r.statement)}`;
+        return el('td', null, el('label', { for: sid, class: 'ls-sr' }, name), selects[i]);
       };
       return el('tr', null, r.blank === 'statement' ? el('td', null, `${i + 1}. `, cell('statement').firstChild, selects[i]) : el('td', { class: 'ms-mono' }, `${i + 1}. `, spoken(r.statement, q.speak)),
         cell('reason'), el('td', { class: 'ls-mark', 'data-row': String(i) }));

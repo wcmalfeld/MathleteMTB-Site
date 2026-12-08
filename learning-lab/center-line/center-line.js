@@ -63,10 +63,10 @@ function logPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'cl-l-1', 'Lesson 1 · the log', 'The log', objectives(ctx, ['Make a conjecture from a pattern in the shop’s log, and say why a pattern alone doesn’t prove it', 'Find the one frame that disproves a conjecture', 'Apply a rule to a reading to reach a conclusion, and spot a conclusion that doesn’t follow']),
-      Pa(HOOKS.log), facts(FACTS.F1, FACTS.F3, FACTS.F4, FACTS.F5, FACTS.F8), wb(ctx, 'inductive'), logDetails(LOG.slice(0, 6), 'The log so far: frames 1–6'), Qs(ctx, ['lr-pattern', 'lr-conj-1'])),
+      Pa(HOOKS.log), facts(FACTS.F1, FACTS.F3, FACTS.F4, FACTS.F5, FACTS.F8), wb(ctx, 'inductive'), logDetails(LOG.slice(0, 6), 'The log so far: frames 1–6', true), Qs(ctx, ['lr-pattern', 'lr-conj-1'])),
     act(ctx, 'cl-l-2', 'Activity', 'The log table', wb(ctx, 'counterexample'),
       predict(ctx, 'pattern', { prompt: 'Frames 1–6: every one that passed the gauge had parallel dropouts. Will frames 7–10 keep the pattern?', options: [{ id: 'yes', text: 'Yes, all four', right: false }, { id: 'break', text: 'At least one breaks it', right: true }, { id: 'tell', text: 'Can’t tell until we check', right: false }],
-        reveal: () => [explain('Worked example: frame 4', ['The fact: the gauge touches the head tube and the dropout, with a 3 mm gap at the seat tube.', 'The rule: R2 (F4) says that if so, “the rear triangle is right of center and out of alignment”.', 'The conclusion (detachment): frame 4’s rear triangle is right of center.', 'The pass line: 3 mm isn’t under 2 mm (F8), so frame 4 is out of the shop’s tolerance and fails.'],
+        reveal: () => [explain('Worked example: frame 4', ['The fact: the gauge touches the head tube and the dropout, with a 3 mm gap at the seat tube.', 'The rule: R2 (F4) says that if so, “the rear triangle is right of center and out of alignment”.', 'The conclusion (detachment): frame 4’s rear triangle is right of center.', 'The pass line, the shop’s rule (fictional): under 2 mm at either gap, adapted from Park Tool’s guide for the dropout gap (F8). 3 mm isn’t under 2 mm, so frame 4 fails.'],
           'This is deduction: the conclusion follows from the rule, whatever frames come next.'), sim('The log table', logBench(ctx)),
           ctx.note('key', 'one counterexample is enough', `Frame ${counters(LOG, 'triOK', 'parallel')[0]} passed the gauge but its dropouts weren’t parallel. Examples suggest; one counterexample disproves; a rule decides.`), Qs(ctx, ['lr-counter-1', 'lr-counter-2', 'lr-enough'])] })),
     act(ctx, 'cl-l-3', 'Activity', 'Apply a rule', wb(ctx, 'deductive'), sim('Apply a rule', ruleBench(ctx)), Qs(ctx, ['lr-detach', 'lr-detach-2', 'lr-syllogism', 'lr-invalid', 'lr-which'])),
@@ -196,7 +196,7 @@ export const LAB = {
     doneLede: 'You read the log, turned the gauge’s rules every way round, proved where the center line runs and matched the two sides part for part.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next batch.`,
     page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Alignment Inspector' }); return [
-      el('p', { class: 'ms-brief' }, Fq.brief), logDetails(Fq.round.frames, `Round ${Fq.round.id}: this round’s log (frames 1–5, fictional)`),
+      el('p', { class: 'ms-brief' }, Fq.brief), logDetails(Fq.round.frames, `Round ${Fq.round.id}: this round’s log (frames 1–5, fictional)`, true),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Inspection Report →'))
     ]; }

@@ -159,12 +159,12 @@ function ifThenOptions(c) {
   return [{ text: sentence(c), correct: true }, { text: sentence(form(c, 'converse')), correct: false, code: 'swap-hyp-concl', feedback: 'That swaps the hypothesis and the conclusion: it’s the converse.' },
     { text: sentence(form(c, 'inverse')), correct: false, code: 'inverse-assumed', feedback: 'That negates both parts: it’s the inverse, a different statement.' }];
 }
-// A gauge reading in words, and the shop's conclusion from the rules (F3–F5) and the 2 mm guide (F8).
+// A gauge reading in words, and the shop's conclusion from the rules (F3–F5) and the shop's 2 mm rule (fictional, adapted from F8).
 export function readingText(r) {
   if (r.reading === 'same') return 'The gauge shows the same three points of contact on both sides';
   return r.reading === 'seat' ? `The gauge touches the head tube and the dropout, with a ${S(r.gap)} mm gap at the seat tube` : `The gauge touches the head tube and the seat tube, with a ${S(r.gap)} mm gap at the right dropout`;
 }
-const conclusionText = (s, inside) => (s === 'aligned' ? 'Aligned: the same three contacts' : `${cap(SIDE_TEXT[s])}, ${inside ? 'within' : 'outside'} the 2 mm guide`);
+const conclusionText = (s, inside) => (s === 'aligned' ? 'Aligned: the same three contacts' : `${cap(SIDE_TEXT[s])}, ${inside ? 'within' : 'outside'} the shop’s 2 mm rule`);
 function deduceOptions(r) {
   const s = side(r), inside = triOK(r);
   if (s === 'aligned') return [{ text: conclusionText('aligned'), correct: true },
@@ -174,7 +174,7 @@ function deduceOptions(r) {
   const other = s === 'right' ? 'left' : 'right';
   return [{ text: conclusionText(s, inside), correct: true },
     { text: conclusionText(other, inside), correct: false, code: 'left-right', feedback: 'A seat-tube gap means right of center (F4); a dropout gap means left of center (F5).' },
-    { text: conclusionText(s, !inside), correct: false, code: 'guide-misread', feedback: `The guide is under ${PASS_LINE} mm (F8): ${S(r.gap)} mm is ${inside ? 'under' : 'not under'} it.` },
+    { text: conclusionText(s, !inside), correct: false, code: 'guide-misread', feedback: `The shop’s rule is under ${PASS_LINE} mm at either gap (adapted from F8): ${S(r.gap)} mm is ${inside ? 'under' : 'not under'} it.` },
     { text: conclusionText('aligned'), correct: false, code: 'ignore-rule', feedback: 'There’s a gap, so it isn’t aligned.' }];
 }
 const ruleFor = r => (r.reading === 'same' ? 'R1 (F3)' : r.reading === 'seat' ? 'R2 (F4)' : 'R3 (F5)');
@@ -189,7 +189,7 @@ const L1 = {
     { text: 'Every frame that passes the rear-triangle check has parallel dropouts.', correct: holds(log6, 'triOK', 'parallel') },
     { text: 'Every carbon frame shows a gap on the gauge.', correct: holds(log6, 'carbon', 'gap'), code: 'one-case-true', feedback: 'Frame 3 fits, but frame 6 doesn’t.' },
     { text: 'Every steel frame fails inspection.', correct: holds(log6, 'steel', 'fails'), code: 'one-case-true', feedback: 'Frame 4 fits, but frame 1 doesn’t.' },
-    { text: 'Every frame with a 148 mm hub is aluminium.', correct: holds(log6, 'h148', 'alu'), code: 'one-case-true', feedback: 'Frame 2 fits, but frames 3 and 6 don’t.' }],
+    { text: 'Every frame with a 148 mm hub is aluminum.', correct: holds(log6, 'h148', 'alu'), code: 'one-case-true', feedback: 'Frame 2 fits, but frames 3 and 6 don’t.' }],
   { ideas: ['inductive'], level: 'beginner', log: log6, hints: H('Test each against frames 1–6.', 'Frame 6 is carbon with no gap.', 'Frame 1 is steel and passes.'),
     solution: `Frames ${log6.filter(triOK).map(f => f.id).join(', ')} pass the check, and all have parallel dropouts. Each other option is broken by a frame in 1–6.` }),
   'lr-counter-1': computed('Frames 7–10 arrive. Which one is a counterexample to that conjecture (“Every frame that passes the rear-triangle check has parallel dropouts”)?', counterOptions(LOG, [7, 8, 9, 10], 'triOK', 'parallel'),
@@ -197,7 +197,7 @@ const L1 = {
       solution: `Frame ${counters(LOG.slice(FIRST), 'triOK', 'parallel')[0]} passes the rear-triangle check (same contacts) but its dropouts aren’t parallel. One frame is enough.` }),
   'lr-counter-2': computed('Another conjecture: “Every frame that shows a gap on the gauge fails inspection.” Which of frames 3–6 disproves it?', counterOptions(log6, [3, 4, 5, 6], 'gap', 'fails'),
     { ideas: ['counterexamples'], level: 'intermediate', log: log6, hints: H('Which frames show a gap?', 'Frames 3 and 4.', 'Did both fail?'),
-      solution: `Frame ${counters(log6, 'gap', 'fails')[0]} shows a ${S(frame(3).gap)} mm gap but passes: under 2 mm is inside the guide (F8).` }),
+      solution: `Frame ${counters(log6, 'gap', 'fails')[0]} shows a ${S(frame(3).gap)} mm gap but passes: under 2 mm is inside the shop’s rule (fictional, adapted from Park Tool’s dropout-gap guide, F8).` }),
   'lr-enough': choice('All three carbon frames in the log passed. Does that prove every carbon frame will pass?', 'No: examples can’t prove a statement about every frame',
     [['Yes: three out of three is proof', 'pattern-is-proof', 'A pattern suggests; it doesn’t prove.'], ['Yes, because carbon can’t be bent', 'irrelevant-fact', 'F6 is about correcting frames, not about passing.'], ['No, because frame 9 had a gap', 'counter-fits', 'Frame 9 passed: it isn’t a counterexample.']],
     { ideas: ['inductive'], level: 'intermediate', log: LOG, hints: H('Is this inductive or deductive?', 'What could the next frame do?', 'One counterexample would break it.'),
@@ -209,11 +209,11 @@ const L1 = {
     { text: 'Nothing follows', correct: false, code: 'no-deduction', feedback: 'The rule’s “if” is true, so its “then” must be.' }],
   { ideas: ['deductive'], level: 'beginner', hints: H('Find the rule whose “if” matches.', 'R2.', 'Its “then”.'), solution: 'R2’s hypothesis is true for frame 4, so its conclusion is: right of center and out of alignment (the law of detachment).' }),
   'lr-detach-2': computed('Frame 8: the gauge touches the head tube and the seat tube, with a 4 mm gap at the right dropout. What does the shop conclude?', [
-    { text: 'Left of center, outside the 2 mm guide, so it fails', correct: side(frame(8)) === 'left' && !triOK(frame(8)) && !passes(frame(8)) },
+    { text: 'Left of center, outside the shop’s 2 mm rule, so it fails', correct: side(frame(8)) === 'left' && !triOK(frame(8)) && !passes(frame(8)) },
     { text: 'Right of center, so it fails', correct: side(frame(8)) === 'right', code: 'left-right', feedback: 'A dropout gap means left of center (F5).' },
-    { text: 'Left of center but within the guide, so it passes', correct: side(frame(8)) === 'left' && triOK(frame(8)), code: 'guide-misread', feedback: 'The guide is under 2 mm. 4 mm is over it.' },
+    { text: 'Left of center but within the shop’s rule, so it passes', correct: side(frame(8)) === 'left' && triOK(frame(8)), code: 'guide-misread', feedback: 'The shop’s rule is under 2 mm. 4 mm is over it.' },
     { text: 'Aligned', correct: side(frame(8)) === 'aligned', code: 'ignore-rule', feedback: 'There’s a gap, so it isn’t aligned.' }],
-  { ideas: ['deductive'], level: 'intermediate', hints: H('R3 (F5).', '4 mm against the 2 mm guide (F8).', 'Both together.'), solution: 'R3 gives left of center; 4 mm isn’t under 2 mm, so it’s out of tolerance and fails.' }),
+  { ideas: ['deductive'], level: 'intermediate', hints: H('R3 (F5).', '4 mm against the shop’s 2 mm rule (adapted from F8).', 'Both together.'), solution: 'R3 gives left of center; 4 mm isn’t under 2 mm, so by the shop’s rule it’s out of tolerance and fails.' }),
   'lr-syllogism': choice('Rule: “If there’s a seat-tube gap, the rear triangle is right of center and out of alignment” (F4). Shop policy: “If a rear triangle is out of alignment by 2 mm or more, the frame doesn’t pass.” What can you conclude?',
     'If there’s a seat-tube gap of 2 mm or more, the frame doesn’t pass',
     [['If a frame doesn’t pass, it has a seat-tube gap', 'affirm-conclusion', 'That runs backwards. Frame 8 failed with no seat-tube gap.'], ['If there’s no seat-tube gap, the frame passes', 'inverse-assumed', 'That’s an inverse, and frame 7 breaks it.'],
@@ -231,7 +231,7 @@ const L1 = {
   'kc-lr-2': computed('Conjecture: “Every frame with a 148 mm hub passes inspection.” Which frame disproves it?', counterOptions(LOG, [7, 2, 9, 4], 'h148', 'passes'),
     { ideas: ['counterexamples'], level: 'intermediate', log: LOG, hints: H('Which frames have 148 mm hubs?', LOG.filter(PRED.h148.test).map(f => f.id).join(', ') + '.', 'Which failed?'), solution: `Frame ${counters(LOG, 'h148', 'passes')[0]} has a 148 mm hub and failed.` }),
   'kc-lr-3': computed('Frame 9: a 1.5 mm gap at the seat tube, the head tube and dropout touching. What does the shop conclude?', deduceOptions(frame(9)),
-    { ideas: ['deductive'], level: 'intermediate', hints: H('Which gap?', 'R2 (F4).', '1.5 against 2 (F8).'), solution: 'R2 gives right of center; 1.5 mm is under 2 mm, so it passes the check.' })
+    { ideas: ['deductive'], level: 'intermediate', hints: H('Which gap?', 'R2 (F4).', '1.5 against the shop’s 2 mm rule (adapted from F8).'), solution: 'R2 gives right of center; 1.5 mm is under 2 mm, so by the shop’s rule it passes the check.' })
 };
 export const LR_IDS = ['p-lr-log'];
 export const LR_COUNT = LR_LOG.length;
@@ -500,7 +500,7 @@ export function finalQuestions(roundNo) {
     'f-lr-counter': computed(`Frame 5 arrives. Which frame is a counterexample to “${conjecture(cp, cq)}”?`, counterOptions(all, [2, 3, 4, 5], cp, cq),
       { ideas: ideas('f-lr-counter'), level: 'intermediate', log: all, hints: H('A counterexample meets the hypothesis…', '…and breaks the conclusion.', 'Check frame 5’s row.'), solution: `Frame ${counters(all, cp, cq)[0]} ${PRED[cp].vp} but ${PRED[cq].negVp}.` }),
     'f-lr-deduce': computed(`${readingText(X.deduce)}. What does the shop conclude?`, deduceOptions(X.deduce),
-      { ideas: ideas('f-lr-deduce'), level: 'intermediate', hints: H('Which rule’s “if” matches?', ruleFor(X.deduce) + '.', 'Then the 2 mm guide (F8).'), solution: `${ruleFor(X.deduce)} gives ${SIDE_TEXT[side(X.deduce)]}${side(X.deduce) === 'aligned' ? '' : `; ${S(X.deduce.gap)} mm is ${triOK(X.deduce) ? 'under' : 'not under'} 2 mm`}.` }),
+      { ideas: ideas('f-lr-deduce'), level: 'intermediate', hints: H('Which rule’s “if” matches?', ruleFor(X.deduce) + '.', 'Then the shop’s 2 mm rule (adapted from F8).'), solution: `${ruleFor(X.deduce)} gives ${SIDE_TEXT[side(X.deduce)]}${side(X.deduce) === 'aligned' ? '' : `; ${S(X.deduce.gap)} mm is ${triOK(X.deduce) ? 'under' : 'not under'} the shop’s 2 mm rule`}.` }),
     'f-cs-ifthen': computed(`Rewrite in if-then form: “${X.ifthen.quote}” (${X.ifthen.src}).`, ifThenOptions(X.ifthen.c),
       { ideas: ideas('f-cs-ifthen'), level: 'beginner', hints: H('What is the sentence about?', 'That’s the hypothesis.', 'The rest is the conclusion.'), solution: sentence(X.ifthen.c) }),
     'f-cs-form': computed(`${X.form.name}: “${sentence(fc)}” Its ${X.form.kind}?`, formOptions(fc, X.form.kind), { ideas: ideas('f-cs-form'), level: 'intermediate', hints: FORM_HINTS[X.form.kind], solution: sentence(form(fc, X.form.kind)) }),

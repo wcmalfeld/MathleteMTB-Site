@@ -45,13 +45,13 @@ const triOK = f => f.reading === 'same' || f.gap < 2;                           
 const passes = f => triOK(f) && f.parallel;
 const P = {
   triOK, parallel: f => f.parallel, passes, fails: f => !passes(f), carbon: f => f.material === 'carbon', steel: f => f.material === 'steel',
-  alu: f => f.material === 'aluminium', h148: f => f.hub === 148, gap: f => f.gap > 0, same: f => f.reading === 'same', right: f => side(f) === 'right', left: f => side(f) === 'left'
+  alu: f => f.material === 'aluminum', h148: f => f.hub === 148, gap: f => f.gap > 0, same: f => f.reading === 'same', right: f => side(f) === 'right', left: f => side(f) === 'left'
 };
 const holds = (frames, p, q) => frames.every(f => !P[p](f) || P[q](f));
 const counters = (frames, p, q) => frames.filter(f => P[p](f) && !P[q](f)).map(f => f.id);
 const mk = (id, material, reading, gap, parallel, hub) => ({ id, material, reading, gap, parallel, hub });
-const LOG = [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'aluminium', 'same', 0, true, 148), mk(3, 'carbon', 'drop', 1, true, 148), mk(4, 'steel', 'seat', 3, true, 135), mk(5, 'titanium', 'same', 0, true, 135),
-  mk(6, 'carbon', 'same', 0, true, 148), mk(7, 'aluminium', 'same', 0, false, 148), mk(8, 'steel', 'drop', 4, true, 130), mk(9, 'carbon', 'seat', 1.5, true, 148), mk(10, 'steel', 'same', 0, true, 130)];
+const LOG = [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'aluminum', 'same', 0, true, 148), mk(3, 'carbon', 'drop', 1, true, 148), mk(4, 'steel', 'seat', 3, true, 135), mk(5, 'titanium', 'same', 0, true, 135),
+  mk(6, 'carbon', 'same', 0, true, 148), mk(7, 'aluminum', 'same', 0, false, 148), mk(8, 'steel', 'drop', 4, true, 130), mk(9, 'carbon', 'seat', 1.5, true, 148), mk(10, 'steel', 'same', 0, true, 130)];
 const first6 = LOG.slice(0, 6);
 ok('The lab’s log is the spec’s ten frames, field for field', JSON.stringify(M.LOG) === JSON.stringify(LOG), M.LOG);
 ok('Frames 1–6 arrive first', M.FIRST === 6);
@@ -193,16 +193,16 @@ ok('Practice proof: every mid answer is w ÷ 2 and every solve answer satisfies 
 
 // ============================================================ 6. the final, rounds A–D (A9, A10)
 const ROUNDS = {
-  A: { frames: [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'aluminium', 'seat', 3, true, 148), mk(4, 'steel', 'same', 0, true, 130), mk(5, 'titanium', 'same', 0, false, 135)],
+  A: { frames: [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'aluminum', 'seat', 3, true, 148), mk(4, 'steel', 'same', 0, true, 130), mk(5, 'titanium', 'same', 0, false, 135)],
     conj: [['triOK', 'parallel'], ['steel', 'fails'], ['h148', 'passes'], ['carbon', 'gap']], deduce: [/right/i, /outside/], truth: ['parallel', 'passes', 'False', 3], hub: 142, mid: 71, x: 33.5, xTraps: [37.5, 31.5],
     cong: 'DEF≅MNP', congTraps: ['DEF≅NMP', 'DEF≅PNM'], part: ['DEF≅MNP', 'EF', 'NP'], reason: 'Symmetric', cx: 24, angle: 86, form: ['R2', 'converse'], src: 'F6' },
-  B: { frames: [mk(1, 'carbon', 'same', 0, true, 148), mk(2, 'steel', 'drop', 1, true, 135), mk(3, 'aluminium', 'same', 0, true, 148), mk(4, 'steel', 'seat', 4, true, 130), mk(5, 'carbon', 'drop', 3, true, 148)],
+  B: { frames: [mk(1, 'carbon', 'same', 0, true, 148), mk(2, 'steel', 'drop', 1, true, 135), mk(3, 'aluminum', 'same', 0, true, 148), mk(4, 'steel', 'seat', 4, true, 130), mk(5, 'carbon', 'drop', 3, true, 148)],
     conj: [['carbon', 'passes'], ['gap', 'fails'], ['alu', 'fails'], ['h148', 'gap']], deduce: [/left/i, /outside/], truth: ['steel', 'fails', 'False', 2], hub: 110, mid: 55, x: 25, xTraps: [30, 22.5],
     cong: 'RST≅WYX', congTraps: ['RST≅WXY', 'RST≅XYW'], part: ['RST≅WYX', '∠S', '∠Y'], reason: 'Transitive', cx: 30, angle: 129, form: ['R5', 'contrapositive'], src: 'F7' },
-  C: { frames: [mk(1, 'aluminium', 'same', 0, true, 148), mk(2, 'steel', 'same', 0, true, 135), mk(3, 'titanium', 'drop', 1.5, true, 135), mk(4, 'carbon', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
+  C: { frames: [mk(1, 'aluminum', 'same', 0, true, 148), mk(2, 'steel', 'same', 0, true, 135), mk(3, 'titanium', 'drop', 1.5, true, 135), mk(4, 'carbon', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
     conj: [['parallel', 'passes'], ['steel', 'h148'], ['gap', 'fails'], ['carbon', 'gap']], deduce: [/aligned/i], truth: ['triOK', 'passes', 'True'], hub: 150, mid: 75, x: 14, xTraps: [16, 10],
     cong: 'GHK≅PQR', congTraps: ['GHK≅QPR', 'GHK≅PRQ'], part: ['GHK≅PQR', 'GK', 'PR'], reason: 'Division', cx: 43, angle: 117, form: ['the midpoint definition', 'inverse'], src: 'F8' },
-  D: { frames: [mk(1, 'steel', 'seat', 1, true, 130), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'steel', 'same', 0, true, 135), mk(4, 'aluminium', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
+  D: { frames: [mk(1, 'steel', 'seat', 1, true, 130), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'steel', 'same', 0, true, 135), mk(4, 'aluminum', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
     conj: [['steel', 'passes'], ['alu', 'fails'], ['carbon', 'gap'], ['h148', 'steel']], deduce: [/left/i, /within/], truth: ['gap', 'fails', 'False', 1], hub: 100, mid: 50, x: 12, xTraps: [13, 10.5],
     cong: 'UVW≅ZXY', congTraps: ['UVW≅XYZ', 'UVW≅ZYX'], part: ['UVW≅ZXY', '∠W', '∠Y'], reason: 'Substitution', cx: 26, angle: 142, form: ['R6', 'converse'], src: 'A5' }
 };
@@ -234,7 +234,7 @@ ok('Every mission has a practice set wired to its sheets (p-lr-log; p-cs-forms; 
 ok('The workbench has the eleven key-idea cards, each simple and advanced', ['inductive', 'counterexample', 'deductive', 'ifthen', 'forms', 'truth', 'properties', 'twoColumn', 'paragraph', 'congruence', 'cpctc'].every(k => WORKBENCH[k] && WORKBENCH[k].simple && WORKBENCH[k].advanced));
 const B6 = ['The shop, its frames and its inspection log are made up for this lab.',
   "The gauge rules are quoted from Park Tool's published instructions as real examples of if-then rules. Mathlete isn't affiliated with Park Tool.",
-  "This lab is about reasoning, not repair. It doesn't teach you to check, bend or fix a real frame, and it can't tell you whether a frame is safe to ride. That's a job for a professional mechanic and the frame's manufacturer. Never try to bend a carbon or aluminium frame.",
+  "This lab is about reasoning, not repair. It doesn't teach you to check, bend or fix a real frame, and it can't tell you whether a frame is safe to ride. That's a job for a professional mechanic and the frame's manufacturer. Never try to bend a carbon or aluminum frame.",
   "Hub widths and gaps are rounded classroom numbers. Park Tool's 1–2 mm guide is for its own gauge, not a rule for every frame."];
 ok('The four disclaimers (B6), word for word', JSON.stringify(M.DISCLAIMERS.map(t => t.replace(/’/g, "'"))) === JSON.stringify(B6));
 const page = read('center-line.js'), report = read('components/report.js');
@@ -253,6 +253,20 @@ ok('Stages open each topic at its lesson (B1)', act && JSON.stringify(act.stages
 ok('Tracking covers every kind with its skills', act && Object.keys(act.tracking.questions).length === 81 && Object.entries(kinds).every(([id, ideas]) => JSON.stringify(act.tracking.questions[id]) === JSON.stringify([...new Set(ideas.map(Q.skillOf))])));
 const cur = readFileSync(new URL('../content/classes/curriculum.mjs', import.meta.url), 'utf8');
 ok('The four approved topic hooks (B1) are in the curriculum', ['Six frames pass the alignment gauge with straight dropouts.', 'A frame alignment gauge’s instructions are if-then rules', 'Half the hub width either side of the bike’s center line', 'A frame’s left and right rear triangles should be mirror images'].every(h => cur.includes(h)));
+
+// ---- review fixes (approved 2026-12-08)
+{
+  const src = ['logic/model.js', 'logic/questions.js', 'components/labs.js', 'components/report.js', 'center-line.js'].map(p => readFileSync(new URL(p, base), 'utf8')).join('\n');
+  ok('N3: the lab spells it “aluminum” (no “aluminium” anywhere)', !/aluminium/i.test(src) && M.LOG.some(f => f.material === 'aluminum'));
+  ok('I1: F8 names the gap it is about (pointer and dropout)', /pointer and the dropout/.test(M.FACTS.F8) && /under 2mm\), it means a wheel will sit within 1mm of center/.test(M.FACTS.F8), M.FACTS.F8);
+  ok('I1: the pass line is labelled the shop’s rule (fictional), adapted from F8', /shop’s rule \(fictional\)/.test(M.SHOP_RULE) && /F8/.test(M.SHOP_RULE));
+  ok('I1: no “2 mm guide” wording is left in the lab', !/the 2 mm guide|the guide is|inside the guide/i.test(src));
+  const deduce = [Q.QUESTIONS['kc-lr-3'], ...[1, 2, 3, 4].map(r => Q.finalQuestions(r)['f-lr-deduce'])];
+  ok('I1: the deduction items name the shop’s rule in their options and hints', deduce.every(x => x.options.some(o => /shop’s 2 mm rule/.test(o.text)) && x.hints.some(h => /shop’s 2 mm rule/.test(h))));
+  ok('I1: R4 (F8) is about the pointer-to-dropout gap', /pointer and the dropout/.test(M.RULES.R4.c.p.text));
+  ok('I4: the second pair’s partners by position (A↔E, B↔F, C↔D)', ['AB', 'BC', 'AC', '∠A', '∠B', '∠C'].map(p => CG.partner(M.SECOND, p)).join() === 'EF,FD,ED,∠E,∠F,∠D');
+  ok('N5: no unused `shown` in the proof bench; report.js no longer imports LOG or S', !/shown = \(i, r\)/.test(src) && !/REFS, LOG, frame, S \}/.test(src));
+}
 void CURRICULUM;
 
 console.log(`(${nearTraps} trap values sit inside the kit's 1.5% window of their answer without equalling it; the answer is checked first.)`);

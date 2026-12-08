@@ -15,7 +15,7 @@ import { segs } from '../../lesson-kit/controls.js';
 import { sentence, form, verdict, holdsOver, counterexamples, biconditional } from '../../lesson-kit/logic.js';
 import { parseCongruence, congruenceText, correspondence, sameCorrespondence, mismatches, partner } from '../../lesson-kit/congruence.js';
 import { say } from '../logic/questions.js';
-import { LOG, FIRST, PRED, BUILDER_PRED, RULES, S, side, triOK, passes, cond, conjecture, READING_TEXT, SIDE_TEXT, SL, HL, HS, ANG, MIRROR, SECOND, PARTS, MEASURE, centre } from '../logic/model.js';
+import { LOG, FIRST, PRED, BUILDER_PRED, RULES, S, side, triOK, passes, cond, conjecture, READING_TEXT, SIDE_TEXT, SL, HL, HS, ANG, MIRROR, SECOND, PARTS, MEASURE, centre, SHOP_RULE } from '../logic/model.js';
 import { HALF_HUB_ROWS, TEMPLATE_ROWS, CENTER_ROWS, REASONS } from '../logic/questions.js';
 
 // Notation a screen reader hears in words (spec B5): the symbols are hidden from it.
@@ -30,16 +30,27 @@ const pickBox = (label, options, value, onChange) => {
   s.value = value; s.addEventListener('change', () => onChange(s.value));
   return { node: el('div', { class: 'ls-field cl-field' }, el('label', { for: sid }, label), s), select: s };
 };
-const MAT = { steel: 'Steel', aluminium: 'Aluminium', carbon: 'Carbon', titanium: 'Titanium' };
+// Redraw a bench and keep keyboard focus on the same control (review I2): match by tag and name, else by position.
+const FOCUSABLE = 'button, select, input, textarea, a[href]';
+const nameOf = e => e.tagName + '|' + (e.getAttribute('aria-label') || (e.id && e.ownerDocument.querySelector(`label[for="${e.id}"]`) || {}).textContent || e.textContent.trim());
+function reput(box, ...nodes) {
+  const a = typeof document !== 'undefined' ? document.activeElement : null, inside = a && a !== box && box.contains(a);
+  const before = inside ? [...box.querySelectorAll(FOCUSABLE)] : [], idx = before.indexOf(a), key = inside ? nameOf(a) : null;
+  put(box, ...nodes);
+  if (!inside) return;
+  const after = [...box.querySelectorAll(FOCUSABLE)], hit = after.find(e => nameOf(e) === key) || after[Math.min(Math.max(idx, 0), after.length - 1)];
+  if (hit) hit.focus();
+}
+const MAT = { steel: 'Steel', aluminum: 'Aluminum', carbon: 'Carbon', titanium: 'Titanium' };
 const readingCell = f => (f.reading === 'same' ? 'Same three contacts' : `${f.reading === 'seat' ? 'Seat-tube gap' : 'Dropout gap'}, ${S(f.gap)} mm`);
-const MARK = { fits: ['✓', 'fits'], 'not-applicable': ['—', 'doesn’t apply'], counterexample: ['✗', 'counterexample'] };
+const MARK = { hyp: ['•', 'meets the “every frame that …” part'], fits: ['✓', 'fits'], 'not-applicable': ['—', 'doesn’t apply'], counterexample: ['✗', 'counterexample'] };
 
 // ---------------------------------------------------------------- the log, as a real table (B5)
 // o: { mark: f -> 'fits' | 'not-applicable' | 'counterexample' | null, caption, highlight: id }
 export function logTable(frames, o = {}) {
   const head = ['Frame', 'Material', 'Hub', 'Gauge reading', 'Dropouts parallel?', 'Rear-triangle check', 'Inspection', ...(o.mark ? [o.markHead || 'This statement'] : [])];
   return el('div', { class: 'ls-table-wrap cl-log' }, el('table', { class: 'ls-table cl-table' },
-    el('caption', { class: 'ls-small' }, o.caption || 'The inspection log (fictional). Rear-triangle check: the same contacts, or a gap under 2 mm (F8). Inspection: the check and parallel dropouts.'),
+    el('caption', { class: 'ls-small' }, o.caption || 'The inspection log (fictional). Rear-triangle check: the same contacts, or a gap under 2 mm at the seat tube or the dropout (the shop’s rule, fictional, adapted from Park Tool’s guide for the dropout gap, F8). Inspection: the check and parallel dropouts.'),
     el('thead', null, el('tr', null, head.map(h => el('th', { scope: 'col' }, h)))),
     el('tbody', null, frames.map(f => {
       const m = o.mark ? o.mark(f) : null;
@@ -50,26 +61,35 @@ export function logTable(frames, o = {}) {
     }))));
 }
 // The log one tap away on any question that refers to frames (B5).
-export const logDetails = (frames, label) => el('details', { class: 'ms-explain cl-logbox', open: frames.length <= 6 ? true : null }, el('summary', null, label || `The log: frames ${frames[0].id}–${frames[frames.length - 1].id}`), logTable(frames));
+// Open only where asked (a section's first log); the copies under each question start closed (review N4).
+export const logDetails = (frames, label, open) => el('details', { class: 'ms-explain cl-logbox', open: open ? true : null }, el('summary', null, label || `The log: frames ${frames[0].id}–${frames[frames.length - 1].id}`), logTable(frames));
 
 // ---------------------------------------------------------------- Lesson 1: the log table
 const CONJ = [['triOK', 'parallel'], ['gap', 'fails'], ['carbon', 'passes'], ['h148', 'passes'], ['steel', 'fails'], ['parallel', 'passes']];
 export function logBench(ctx) {
   const P = ctx.progress, box = el('div', { class: 'cl-live' });
-  const st = () => ({ shown: FIRST, conj: 0, ...(P.getData('logBench', null) || {}) });
+  const st = () => ({ shown: FIRST, conj: 0, guess: '', ...(P.getData('logBench', null) || {}) });
   const save = x => P.setData('logBench', x, true);
   function draw() {
     const X = st(), frames = LOG.slice(0, X.shown), [p, q2] = CONJ[X.conj], c = cond(p, q2);
-    const pick = pickBox('Conjecture', CONJ.map(([a, b], i) => [String(i), conjecture(a, b)]), String(X.conj), v => { save({ ...X, conj: Number(v) }); draw(); });
-    const cx = counterexamples(c, frames).map(f => f.id), hyp = frames.filter(f => PRED[p].test(f)).length;
-    put(box,
-      presets('Frames on the table', [button('Frames 1–6', () => { save({ ...X, shown: FIRST }); draw(); }, 'ls-btn--quiet'), button('All ten', () => { save({ ...X, shown: LOG.length }); draw(); }, 'ls-btn--quiet'),
-        X.shown < LOG.length ? button(`Next frame (${X.shown + 1})`, () => { save({ ...X, shown: X.shown + 1 }); draw(); }, 'ls-btn--primary') : null]),
-      pick.node,
-      logTable(frames, { mark: f => verdict(c, f), markHead: 'This conjecture' }),
-      el('p', { class: 'ls-p cl-verdict', role: 'status', 'aria-live': 'polite' }, !hyp ? 'No frame on the table meets the “every frame that …” part yet.'
-        : cx.length ? [el('b', null, `Frame ${cx[0]} is a counterexample`), `: it ${PRED[p].vp} but ${PRED[q2].negVp.replace(/^doesn’t /, 'doesn’t ').replace(/^isn’t /, 'isn’t ')}. One is enough to disprove the conjecture.`]
-          : `It fits all ${frames.length} frames on the table (${hyp} meet${hyp === 1 ? 's' : ''} the hypothesis). That makes it believable, not proved.`));
+    const pick = pickBox('Conjecture', CONJ.map(([a, b], i) => [String(i), conjecture(a, b)]), String(X.conj), v => { save({ ...X, conj: Number(v), guess: '' }); draw(); });
+    const cx = counterexamples(c, frames).map(f => f.id), meet = frames.filter(f => PRED[p].test(f)), hyp = meet.length;
+    // Ungraded: with a counterexample on the table, the student picks a frame before the bench says which one it is.
+    const asking = cx.length > 0 && !X.guess, g = Number(X.guess);
+    const guess = cx.length ? pickBox('Which frame breaks it?', [['', 'Choose a frame…'], ...meet.map(f => [String(f.id), 'Frame ' + f.id])], X.guess, v => { save({ ...X, guess: v }); draw(); }) : null;
+    const frameBtns = [button('Frames 1–6', () => { save({ ...X, shown: FIRST, guess: '' }); draw(); }, 'ls-btn--quiet'), button('All ten', () => { save({ ...X, shown: LOG.length, guess: '' }); draw(); }, 'ls-btn--quiet'),
+      X.shown < LOG.length ? button(`Next frame (${X.shown + 1})`, () => { save({ ...X, shown: X.shown + 1, guess: '' }); draw(); }, 'ls-btn--primary') : null];
+    const why = id => `: it ${PRED[p].vp} but ${PRED[q2].negVp}`;
+    const verdictText = !hyp ? 'No frame on the table meets the “every frame that …” part yet.'
+      : asking ? `${hyp} frame${hyp === 1 ? '' : 's'} on the table meet${hyp === 1 ? 's' : ''} the “every frame that …” part (marked •). Does one of them break the conclusion? Pick the frame you think does.`
+        : cx.length ? (cx.includes(g) ? [el('b', null, `✓ Frame ${g} is a counterexample`), why(g) + '. One is enough to disprove the conjecture.']
+          : [el('b', null, `Not frame ${g}`), `: it fits the conjecture. `, el('b', null, `Frame ${cx[0]} is the counterexample`), why(cx[0]) + '. One is enough to disprove the conjecture.'])
+          : `It fits all ${frames.length} frames on the table (${hyp} meet${hyp === 1 ? 's' : ''} the hypothesis). That makes it believable, not proved.`;
+    reput(box,
+      presets('Frames on the table', frameBtns),
+      el('div', { class: 'cl-pickers' }, pick.node, guess ? guess.node : null),
+      logTable(frames, { mark: f => (asking ? (PRED[p].test(f) ? 'hyp' : null) : verdict(c, f)), markHead: 'This conjecture' }),
+      el('p', { class: 'ls-p cl-verdict', role: 'status', 'aria-live': 'polite' }, verdictText));
   }
   draw();
   return box;
@@ -82,14 +102,14 @@ export function ruleBench(ctx) {
   const save = x => P.setData('ruleBench', x, true);
   function draw() {
     const X = st(), r = READINGS[X.i % READINGS.length], s = side(r), want = r.reading === 'same' ? 'R1' : r.reading === 'seat' ? 'R2' : 'R3';
-    const concls = [['aligned', 'Aligned'], ['right-in', 'Right of center, within the 2 mm guide'], ['right-out', 'Right of center, outside the 2 mm guide'], ['left-in', 'Left of center, within the 2 mm guide'], ['left-out', 'Left of center, outside the 2 mm guide']];
+    const concls = [['aligned', 'Aligned'], ['right-in', 'Right of center, within the shop’s 2 mm rule'], ['right-out', 'Right of center, outside the shop’s 2 mm rule'], ['left-in', 'Left of center, within the shop’s 2 mm rule'], ['left-out', 'Left of center, outside the shop’s 2 mm rule']];
     const right = s === 'aligned' ? 'aligned' : s + (triOK(r) ? '-in' : '-out');
     const rp = pickBox('The rule whose “if” matches', [['', 'Choose…'], ['R1', 'R1 (F3): same three contacts → aligned'], ['R2', 'R2 (F4): seat-tube gap → right of center'], ['R3', 'R3 (F5): dropout gap → left of center']], X.rule, v => { save({ ...X, rule: v }); draw(); });
     const cp = pickBox('So the shop concludes', [['', 'Choose…'], ...concls], X.concl, v => { save({ ...X, concl: v }); draw(); });
     const msg = !X.rule ? 'Pick the rule first.' : X.rule !== want ? `Not that one: its “if” doesn’t match this reading. Look for the rule about ${r.reading === 'same' ? 'the same contacts' : r.reading === 'seat' ? 'a seat-tube gap' : 'a dropout gap'}.`
-      : !X.concl ? `Right rule: ${want}. Now its “then”, and the 2 mm guide (F8).` : X.concl === right ? `✓ That follows: ${concls.find(c => c[0] === right)[1].toLowerCase()}. That’s deduction: the rule decides, whatever frames come next.`
-        : '✗ Not quite. ' + (X.concl.split('-')[0] !== (s === 'aligned' ? 'aligned' : s) ? 'Check which side the rule names.' : `Check the gap against the guide: under 2 mm is within it.`);
-    put(box, el('p', { class: 'ls-p cl-reading' }, el('b', null, 'The reading: '), `${READINGS[X.i % READINGS.length].reading === 'same' ? 'The gauge shows the same three points of contact on both sides' : r.reading === 'seat' ? `The gauge touches the head tube and the dropout, with a ${S(r.gap)} mm gap at the seat tube` : `The gauge touches the head tube and the seat tube, with a ${S(r.gap)} mm gap at the right dropout`}.`),
+      : !X.concl ? `Right rule: ${want}. Now its “then”, and ${SHOP_RULE}.` : X.concl === right ? `✓ That follows: ${concls.find(c => c[0] === right)[1].toLowerCase()}. That’s deduction: the rule decides, whatever frames come next.`
+        : '✗ Not quite. ' + (X.concl.split('-')[0] !== (s === 'aligned' ? 'aligned' : s) ? 'Check which side the rule names.' : `Check the gap against the shop’s rule: under 2 mm at either gap passes.`);
+    reput(box, el('p', { class: 'ls-p cl-reading' }, el('b', null, 'The reading: '), `${READINGS[X.i % READINGS.length].reading === 'same' ? 'The gauge shows the same three points of contact on both sides' : r.reading === 'seat' ? `The gauge touches the head tube and the dropout, with a ${S(r.gap)} mm gap at the seat tube` : `The gauge touches the head tube and the seat tube, with a ${S(r.gap)} mm gap at the right dropout`}.`),
       el('div', { class: 'cl-pickers' }, rp.node, cp.node), el('p', { class: 'ls-p', role: 'status', 'aria-live': 'polite' }, msg),
       presets('Readings', [button('Next reading', () => { save({ i: X.i + 1, rule: '', concl: '' }); draw(); }, 'ls-btn--quiet')]));
   }
@@ -109,7 +129,7 @@ export function statementBuilder(ctx) {
     const X = st(), base = cond(X.p, X.q), c = form(base, X.kind), ok = holdsOver(c, LOG), cx = counterexamples(c, LOG).map(f => f.id);
     const hp = pickBox('Hypothesis (p)', opts, X.p, v => { save({ ...X, p: v }); draw(); }), cp = pickBox('Conclusion (q)', opts, X.q, v => { save({ ...X, q: v }); draw(); });
     const fam = ['conditional', 'converse', 'inverse', 'contrapositive'].map(k => [k, holdsOver(form(base, k), LOG)]);
-    put(box,
+    reput(box,
       presets('Presets', BUILD_PRESETS.map(([t, a, b]) => button(t, () => { save({ p: a, q: b, kind: 'conditional' }); draw(); }, 'ls-btn--quiet'))),
       el('div', { class: 'cl-pickers' }, hp.node, cp.node),
       segs('Form', FORM_LABELS, X.kind, v => { save({ ...st(), kind: v }); draw(); }),
@@ -138,19 +158,19 @@ export function proofBench(ctx) {
   const st = () => ({ which: 'template', picks: {}, checked: false, para: false, ...(P.getData('bench', null) || {}) });
   const save = x => P.setData('bench', x, true);
   function draw() {
-    const X = st(), Pr = PROOFS[X.which], shown = (i, r) => (r[1] === 'Given' || i === Pr.rows.length - 1 && Pr === PROOFS.hub && false);
+    const X = st(), Pr = PROOFS[X.which];
     const rows = Pr.rows.map((r, i) => {
       const fixed = r[1] === 'Given' || /\(5 into 4\)/.test(r[1]);
       if (fixed) return el('tr', null, el('td', { class: 'ms-mono' }, `${i + 1}. `, voice(r[0])), el('td', null, r[1]), el('td', null, ''));
       const sid = uid('pb'), s = el('select', { id: sid, class: 'cl-select' }, el('option', { value: '' }, 'Choose…'), REASONS.map(x => el('option', { value: x }, x)));
       s.value = X.picks[i] || ''; s.addEventListener('change', () => { save({ ...st(), picks: { ...st().picks, [i]: s.value }, checked: false }); draw(); });
       const right = X.picks[i] === r[1], mark = X.checked && X.picks[i] ? (right ? ['✓', 'right'] : ['✗', 'not yet']) : null;
-      return el('tr', null, el('td', { class: 'ms-mono' }, `${i + 1}. `, voice(r[0])), el('td', null, el('label', { for: sid, class: 'ls-sr' }, `Reason ${i + 1}`), s),
+      return el('tr', null, el('td', { class: 'ms-mono' }, `${i + 1}. `, voice(r[0])), el('td', null, el('label', { for: sid, class: 'ls-sr' }, `Reason for statement ${i + 1}: ${say(r[0])}`), s),
         el('td', { class: 'cl-mark' }, mark ? [el('span', { 'aria-hidden': 'true' }, mark[0] + ' '), mark[1]] : ''));
     });
     const reasonOf = (r, i) => (r[1] === 'Given' || /\(5 into 4\)/.test(r[1]) ? r[1] : X.picks[i] || '[reason?]');
     const para = Pr.rows.map((r, i) => (i === 0 ? `We’re given ${r[0]}` : `${r[0]}, by ${lower(reasonOf(r, i))}`)).join('. ').replace(/by given/g, 'given') + '.';
-    put(box,
+    reput(box,
       presets('Proofs', Object.entries(PROOFS).map(([k, v]) => button(v.label, () => { save({ which: k, picks: {}, checked: false, para: false }); draw(); }, 'ls-btn--quiet'))),
       el('p', { class: 'ls-small' }, el('b', null, 'Given: '), voice(Pr.given), ' ', el('b', null, 'Prove: '), voice(Pr.prove)),
       el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table cl-table cl-proof' }, el('caption', { class: 'ls-small' }, Pr.label + ': choose a reason for each step'),
@@ -211,32 +231,57 @@ export function hubSvg(w) {
 }
 
 // ---------------------------------------------------------------- Lesson 4: the mirror
+// A plain pair of triangles for △ABC ≅ △EFD (not to scale): the same shape, slid along.
+const Q = { A: [-200, 50], B: [-150, -100], C: [-40, 50] };
+Q.E = [Q.A[0] + 240, Q.A[1]]; Q.F = [Q.B[0] + 240, Q.B[1]]; Q.D = [Q.C[0] + 240, Q.C[1]];
+const SEC_PARTS = ['AB', 'BC', 'AC', '∠A', '∠B', '∠C'];
+const SEC_TICKS = { AB: 1, BC: 2, AC: 3, '∠A': 1, '∠B': 2, '∠C': 3 };
+const OTHERS = { A: ['B', 'C'], B: ['A', 'C'], C: ['A', 'B'], E: ['F', 'D'], F: ['E', 'D'], D: ['E', 'F'] };
+export function pairSvg(part) {
+  const twin = partner(SECOND, part), kids = [svg('rect', { x: -230, y: -140, width: 460, height: 240, class: 'cl-bg' }),
+    svg('polygon', { points: ['A', 'B', 'C'].map(v => Q[v].join(',')).join(' '), class: 'cl-tri is-dim' }), svg('polygon', { points: ['E', 'F', 'D'].map(v => Q[v].join(',')).join(' '), class: 'cl-tri cl-tri--r is-dim' })];
+  for (const p of [part, twin]) {
+    if (p.startsWith('∠')) { const v = p.slice(1), [a, b] = OTHERS[v]; kids.push(...arcs(Q[v], Q[a], Q[b], SEC_TICKS[part], 'cl-hi-arc')); }
+    else kids.push(line(Q[p[0]], Q[p[1]], 'cl-hi'), ...ticks(Q[p[0]], Q[p[1]], SEC_TICKS[part]));
+  }
+  const lbl = (v, dx, dy) => svg('text', { x: Q[v][0] + dx, y: Q[v][1] + dy, class: 'cl-lbl' }, v);
+  kids.push(...Object.keys(Q).map(v => svg('circle', { cx: Q[v][0], cy: Q[v][1], r: 6, class: 'cl-pt' })),
+    lbl('A', -24, 20), lbl('B', -8, -14), lbl('C', 8, 20), lbl('E', -24, 20), lbl('F', -8, -14), lbl('D', 8, 20),
+    svg('text', { x: 0, y: 90, class: 'cl-lbl cl-lbl--mid' }, `${part} matches ${twin}`));
+  return svg('svg', { viewBox: '-230 -140 460 240', class: 'cl-draw', role: 'img', 'aria-label': `Two triangles, not to scale: △ABC on the left and △EFD on the right, the same shape. ${say(part)} and its partner ${say(twin)} are marked the same way.` }, kids);
+}
+const PAIRS = {
+  frame: { label: '△HSL ≅ △HSR (the frame)', stmt: MIRROR, parts: PARTS.map(([p]) => p), left: '△HSL', right: '△HSR', letters: 'HSLR', example: '△HSL ≅ △HSR', matching: 'H with H, S with S, L with R', own: 'H, S, L and H, S, R' },
+  second: { label: '△ABC ≅ △EFD', stmt: SECOND, parts: SEC_PARTS, left: '△ABC', right: '△EFD', letters: 'ABCDEF', example: '△ABC ≅ △EFD', matching: 'A with E, B with F, C with D', own: 'A, B, C and E, F, D' }
+};
 export function mirror(ctx) {
   const P = ctx.progress, box = el('div', { class: 'cl-live' });
-  const st = () => ({ part: 'SL', typed: '', ...(P.getData('mirror', null) || {}) });
+  const st = () => ({ pair: 'frame', part: 'SL', typed: '', ...(P.getData('mirror', null) || {}) });
   const save = x => P.setData('mirror', x, true);
-  const iid = uid('mx'), input = el('input', { id: iid, type: 'text', class: 'ls-input cl-input', autocomplete: 'off', spellcheck: 'false', placeholder: 'e.g. △SHL ≅ △SHR' });
+  const iid = uid('mx'), input = el('input', { id: iid, type: 'text', class: 'ls-input cl-input', autocomplete: 'off', spellcheck: 'false' });
   const out = el('div', { role: 'status', 'aria-live': 'polite' });
   function readTyped() {
-    const v = parseCongruence(input.value);
-    if (!input.value.trim()) return put(out, el('p', { class: 'ls-small' }, 'Type a congruence for the two rear triangles to see the matching it says.'));
-    if (!v.ok) return put(out, el('p', { class: 'ls-small' }, 'Write it like △HSL ≅ △HSR: three letters each side of ≅ (or =~).'));
-    const m = correspondence(v), good = sameCorrespondence(v, MIRROR), bad = good ? [] : mismatches(v, MIRROR);
+    const Pa = PAIRS[st().pair] || PAIRS.frame, v = parseCongruence(input.value);
+    if (!input.value.trim()) return put(out, el('p', { class: 'ls-small' }, `Type a congruence for ${Pa.left} and ${Pa.right} to see the matching it says.`));
+    if (!v.ok) return put(out, el('p', { class: 'ls-small' }, `Write it like ${Pa.example}: three letters each side of ≅ (or =~).`));
+    const m = correspondence(v), good = sameCorrespondence(v, Pa.stmt), bad = good ? [] : mismatches(v, Pa.stmt);
     put(out, el('p', { class: 'ls-p' }, voice(congruenceText(v)), ' says: ', Object.entries(m).map(([a, b]) => `${a} ↔ ${b}`).join(', '), '.'),
-      el('p', { class: 'ls-p' }, good ? '✓ That’s the gauge’s matching: H with H, S with S, L with R.' : bad.length && [...v.left, ...v.right].every(x => 'HSLR'.includes(x)) ? `✗ That pairs ${bad.join(' and ')}. The gauge matches H with H, S with S and L with R.` : '✗ Use the two triangles’ letters: H, S, L and H, S, R.'));
+      el('p', { class: 'ls-p' }, good ? `✓ That’s the right matching: ${Pa.matching}.` : bad.length && [...v.left, ...v.right].every(x => Pa.letters.includes(x)) ? `✗ That pairs ${bad.join(' and ')}. The matching is ${Pa.matching}.` : `✗ Use the two triangles’ letters: ${Pa.own}.`));
   }
   input.addEventListener('input', () => { save({ ...st(), typed: input.value }); readTyped(); });
   function draw() {
-    const X = st(), twin = partner(MIRROR, X.part);
-    input.value = X.typed || '';
-    put(box,
-      segs('Match a part', PARTS.map(([p]) => ({ label: p, value: p })), X.part, v => { save({ ...st(), part: v }); draw(); }),
-      el('div', { class: 'cl-pair' }, frameSvg({ part: X.part, label: `The rear triangle from above, not to scale, with ${X.part} and its partner ${twin} marked the same way.` }),
-        el('div', null, el('p', { class: 'ls-p cl-match' }, voice(`${X.part} matches ${twin}`), ': ', MEASURE[X.part], ' each.'),
-          el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table cl-table' }, el('caption', { class: 'ls-small' }, '△HSL ≅ △HSR: every part and its partner (fictional measurements)'),
-            el('thead', null, el('tr', null, ['Left (△HSL)', 'Right (△HSR)', 'Measure'].map(h => el('th', { scope: 'col' }, voice(h))))),
-            el('tbody', null, PARTS.map(([p]) => el('tr', { class: p === X.part ? 'is-on' : '' }, el('th', { scope: 'row' }, voice(p)), el('td', null, voice(partner(MIRROR, p))), el('td', { class: 'ms-mono' }, MEASURE[p])))))))),
-      description(`Two triangles share the side HS, which lies on the center line. △HSL is on the left, △HSR on the right, mirror images across the center line. SL = SR = ${SL} mm, HL = HR = ${HL} mm, HS = ${HS} mm; the angles are ${ANG.S}° at S, ${ANG.H}° at H and ${ANG.L}° at L and at R. The drawing isn’t to scale.`),
+    const X = st(), Pa = PAIRS[X.pair] || PAIRS.frame, part = Pa.parts.includes(X.part) ? X.part : Pa.parts[0], twin = partner(Pa.stmt, part), frame = Pa === PAIRS.frame;
+    input.value = X.typed || ''; input.placeholder = frame ? 'e.g. △SHL ≅ △SHR' : 'e.g. △BAC ≅ △FED';
+    reput(box,
+      presets('Pairs', Object.entries(PAIRS).map(([k, v]) => { const b = button(v.label, () => { save({ pair: k, part: v.parts[0], typed: '' }); draw(); }, 'ls-btn--quiet'); b.setAttribute('aria-pressed', String(k === X.pair)); return b; })),
+      segs('Match a part', Pa.parts.map(p => ({ label: p, value: p })), part, v => { save({ ...st(), part: v }); draw(); }),
+      el('div', { class: 'cl-pair' }, frame ? frameSvg({ part, label: `The rear triangle from above, not to scale, with ${part} and its partner ${twin} marked the same way.` }) : pairSvg(part),
+        el('div', null, el('p', { class: 'ls-p cl-match' }, voice(`${part} matches ${twin}`), frame ? [': ', MEASURE[part], ' each.'] : ': same position in the statement, so the same size.'),
+          el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table cl-table' }, el('caption', { class: 'ls-small' }, voice(`${Pa.left} ≅ ${Pa.right}`), frame ? ': every part and its partner (fictional measurements)' : ': every part and its partner'),
+            el('thead', null, el('tr', null, [`Left (${Pa.left})`, `Right (${Pa.right})`, ...(frame ? ['Measure'] : [])].map(h => el('th', { scope: 'col' }, voice(h))))),
+            el('tbody', null, Pa.parts.map(p => el('tr', { class: p === part ? 'is-on' : '' }, el('th', { scope: 'row' }, voice(p)), el('td', null, voice(partner(Pa.stmt, p))), frame ? el('td', { class: 'ms-mono' }, MEASURE[p]) : null))))))),
+      description(frame ? `Two triangles share the side HS, which lies on the center line. △HSL is on the left, △HSR on the right, mirror images across the center line. SL = SR = ${SL} mm, HL = HR = ${HL} mm, HS = ${HS} mm; the angles are ${ANG.S}° at S, ${ANG.H}° at H and ${ANG.L}° at L and at R. The drawing isn’t to scale.`
+        : 'Two triangles of the same shape side by side: △ABC on the left and △EFD on the right. A sits where E sits, B where F sits and C where D sits. Matching parts carry the same number of tick marks or arcs. The drawing isn’t to scale.'),
       el('div', { class: 'ls-field ls-field--wide' }, el('label', { for: iid }, 'Write the statement'), input), out);
     readTyped();
   }

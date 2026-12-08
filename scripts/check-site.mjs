@@ -404,7 +404,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     const clSrc = plain(['center-line.js', 'logic/model.js', 'logic/questions.js', 'components/labs.js', 'components/report.js'].map(f => read(clDir + f)).join('\n'));
     const clB6 = ['The shop, its frames and its inspection log are made up for this lab.',
       "The gauge rules are quoted from Park Tool's published instructions as real examples of if-then rules. Mathlete isn't affiliated with Park Tool.",
-      "This lab is about reasoning, not repair. It doesn't teach you to check, bend or fix a real frame, and it can't tell you whether a frame is safe to ride. That's a job for a professional mechanic and the frame's manufacturer. Never try to bend a carbon or aluminium frame.",
+      "This lab is about reasoning, not repair. It doesn't teach you to check, bend or fix a real frame, and it can't tell you whether a frame is safe to ride. That's a job for a professional mechanic and the frame's manufacturer. Never try to bend a carbon or aluminum frame.",
       "Hub widths and gaps are rounded classroom numbers. Park Tool's 1–2 mm guide is for its own gauge, not a rule for every frame."];
     check('Center Line carries its four disclaimers word for word (fiction, the quoted gauge rules and no affiliation, reasoning not repair, rounded numbers)', clB6.every(t => clSrc.includes(t)));
     check('Center Line shows the disclaimers where the spec says: all four on the opening and on the Inspection Report, strings 2 and 3 beside the rules in Lesson 2, string 4 beside the hub in Lesson 3', (t => /const opening = [^\n]*\[FICTION_NOTE, AFFILIATION_NOTE, REPAIR_NOTE, NUMBERS_NOTE\]/.test(t)

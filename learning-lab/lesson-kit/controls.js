@@ -25,7 +25,18 @@ export function segs(label, items, value, onPick) {
   const box = el('div', { class: 'ls-segs', role: 'radiogroup', 'aria-label': label });
   // The buttons are built once and only re-marked, so the one just pressed keeps keyboard focus.
   const btns = items.map(it => el('button', { type: 'button', role: 'radio', class: 'ls-seg', onclick: () => { mark(it.value); onPick(it.value); } }, it.label));
-  const mark = cur => btns.forEach((b, i) => b.setAttribute('aria-checked', String(items[i].value === cur)));
+  // A radio group is one Tab stop (the checked button); the arrow keys, Home and End move and pick, as native radios do.
+  const mark = cur => { const on = items.findIndex(it => it.value === cur); btns.forEach((b, i) => { b.setAttribute('aria-checked', String(i === on)); b.tabIndex = i === (on < 0 ? 0 : on) ? 0 : -1; }); };
+  box.addEventListener('keydown', e => {
+    const i = btns.indexOf(e.target), n = btns.length;
+    if (i < 0) return;
+    const j = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (j === undefined) return;
+    e.preventDefault();
+    const k = (j + n) % n;
+    btns[k].focus(); mark(items[k].value); onPick(items[k].value);
+    if (btns[k].isConnected) btns[k].focus();   // still on the page if the caller re-marks rather than redraws
+  });
   mark(value); put(box, btns);
   return box;
 }

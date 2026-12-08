@@ -8,7 +8,7 @@
 // on one page (the print rules in styles/center-line.css).
 
 import { el, button, put } from '../../lesson-kit/dom.js';
-import { SHOP, DISCLAIMERS, REFS, LOG, frame, S } from '../logic/model.js';
+import { SHOP, DISCLAIMERS, REFS, frame } from '../logic/model.js';
 import { HALF_HUB_ROWS } from '../logic/questions.js';
 import { frameSvg, logTable, voice } from './labs.js';
 

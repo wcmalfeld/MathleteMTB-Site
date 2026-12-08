@@ -22,7 +22,7 @@ export const SHOP = { name: 'Fennwick Cycle Works', mechanic: 'Rue Okonjo', role
 // ---------------------------------------------------------------- disclaimers (spec B6, word for word)
 export const FICTION_NOTE = 'The shop, its frames and its inspection log are made up for this lab.';
 export const AFFILIATION_NOTE = 'The gauge rules are quoted from Park Tool’s published instructions as real examples of if-then rules. Mathlete isn’t affiliated with Park Tool.';
-export const REPAIR_NOTE = 'This lab is about reasoning, not repair. It doesn’t teach you to check, bend or fix a real frame, and it can’t tell you whether a frame is safe to ride. That’s a job for a professional mechanic and the frame’s manufacturer. Never try to bend a carbon or aluminium frame.';
+export const REPAIR_NOTE = 'This lab is about reasoning, not repair. It doesn’t teach you to check, bend or fix a real frame, and it can’t tell you whether a frame is safe to ride. That’s a job for a professional mechanic and the frame’s manufacturer. Never try to bend a carbon or aluminum frame.';
 export const NUMBERS_NOTE = 'Hub widths and gaps are rounded classroom numbers. Park Tool’s 1–2 mm guide is for its own gauge, not a rule for every frame.';
 export const DISCLAIMERS = [FICTION_NOTE, AFFILIATION_NOTE, REPAIR_NOTE, NUMBERS_NOTE];
 
@@ -35,7 +35,7 @@ export const FACTS = {
   F5: '“If the FAI-2 contacts the head tube and seat tube but there is a gap between the FAI-2 indicator and the right dropout, the rear triangle is left of center and out of alignment.”',
   F6: '“Frames made of steel or titanium can sometimes be cold-set (bent) to correct alignment problems.” “Do not attempt to correct alignment problems on frames made of carbon fiber or aluminum.”',
   F7: '“The FAI-2 compares left and right side of the frame for symmetry.” “Generally, dropout alignment should be inspected after checking the frame.”',
-  F8: 'A gap “under 2mm” means “a wheel will sit within 1mm of center”; Park Tool says to “check with the frame manufacturer for specific tolerances”.',
+  F8: 'For a small gap between the gauge’s pointer and the dropout: “(under 2mm), it means a wheel will sit within 1mm of center”. Park Tool says to “check with the frame manufacturer for specific tolerances”.',
   F9: 'The FFG-2 “determines whether rear frame or front fork dropouts are aligned and parallel”, “measures dropout widths from 100 to 160 mm”, and “is not intended for thru axle frames or forks”.',
   F10: '“When the manufacturer advises against bending, the FFG-2 should only be used to check dropout alignment.”',
   F11: '“Taking the hub width and dividing by two defines the mid plane or center of the bike.”',
@@ -57,7 +57,8 @@ export const REFS = [
 
 // ---------------------------------------------------------------- the gauge reading (A5) and the shop's policy (fictional)
 // reading: 'same' (the same three points of contact), 'seat' (a gap at the seat tube), 'drop' (a gap at the right dropout)
-export const PASS_LINE = 2;                                                      // mm: under 2 mm is inside Park Tool's guide (F8)
+export const PASS_LINE = 2;                                                      // mm: the shop's rule (fictional), adapted from Park Tool's dropout-gap guide (F8)
+export const SHOP_RULE = 'the shop’s rule (fictional): under 2 mm at either gap passes, adapted from Park Tool’s guide for the gap between the pointer and the dropout (F8)';
 export const side = f => (f.reading === 'same' ? 'aligned' : f.reading === 'seat' ? 'right' : 'left');   // F3, F4, F5
 export const triOK = f => f.reading === 'same' || f.gap < PASS_LINE;            // passes the rear-triangle check
 export const passes = f => triOK(f) && f.parallel;                              // passes inspection
@@ -66,9 +67,9 @@ export const SIDE_TEXT = { aligned: 'aligned', right: 'right of center', left: '
 
 export const mk = (id, material, reading, gap, parallel, hub) => ({ id, material, reading, gap, parallel, hub });
 export const LOG = [
-  mk(1, 'steel', 'same', 0, true, 135), mk(2, 'aluminium', 'same', 0, true, 148), mk(3, 'carbon', 'drop', 1, true, 148),
+  mk(1, 'steel', 'same', 0, true, 135), mk(2, 'aluminum', 'same', 0, true, 148), mk(3, 'carbon', 'drop', 1, true, 148),
   mk(4, 'steel', 'seat', 3, true, 135), mk(5, 'titanium', 'same', 0, true, 135), mk(6, 'carbon', 'same', 0, true, 148),
-  mk(7, 'aluminium', 'same', 0, false, 148), mk(8, 'steel', 'drop', 4, true, 130), mk(9, 'carbon', 'seat', 1.5, true, 148),
+  mk(7, 'aluminum', 'same', 0, false, 148), mk(8, 'steel', 'drop', 4, true, 130), mk(9, 'carbon', 'seat', 1.5, true, 148),
   mk(10, 'steel', 'same', 0, true, 130)
 ];
 export const FIRST = 6;                                                          // frames 1–6 arrive first (Lesson 1)
@@ -84,7 +85,7 @@ export const PRED = {
   fails: fs('fails', 'fails inspection', 'doesn’t fail inspection', f => !passes(f)),
   carbon: fs('carbon', 'is carbon', 'isn’t carbon', f => f.material === 'carbon', { ref: 'it’s carbon' }),
   steel: fs('steel', 'is steel', 'isn’t steel', f => f.material === 'steel', { ref: 'it’s steel' }),
-  alu: fs('alu', 'is aluminium', 'isn’t aluminium', f => f.material === 'aluminium', { ref: 'it’s aluminium' }),
+  alu: fs('alu', 'is aluminum', 'isn’t aluminum', f => f.material === 'aluminum', { ref: 'it’s aluminum' }),
   h148: fs('h148', 'has a 148 mm hub', 'doesn’t have a 148 mm hub', f => f.hub === 148),
   gap: fs('gap', 'shows a gap on the gauge', 'doesn’t show a gap on the gauge', f => f.gap > 0),
   same: fs('same', 'shows the same three points of contact', 'doesn’t show the same three points of contact', f => f.reading === 'same'),
@@ -110,7 +111,7 @@ export const RULES = {
   R1: { src: 'F3', c: conditional(st('the gauge has the same three points of contact on both sides', 'the gauge doesn’t have the same three points of contact on both sides'), st('the rear triangle is aligned', 'the rear triangle isn’t aligned')) },
   R2: { src: 'F4', c: conditional(st('the gauge touches the head tube and dropout with a gap at the seat tube', 'the gauge doesn’t touch the head tube and dropout with a gap at the seat tube'), st('the rear triangle is right of center and out of alignment', 'the rear triangle isn’t right of center and out of alignment')) },
   R3: { src: 'F5', c: conditional(st('the gauge touches the head tube and seat tube with a gap at the right dropout', 'the gauge doesn’t touch the head tube and seat tube with a gap at the right dropout'), st('the rear triangle is left of center and out of alignment', 'the rear triangle isn’t left of center and out of alignment')) },
-  R4: { src: 'F8', c: conditional(st('the gap is under 2 mm', 'the gap isn’t under 2 mm'), st('the wheel will sit within 1 mm of center', 'the wheel won’t sit within 1 mm of center')) },
+  R4: { src: 'F8', c: conditional(st('the gap between the pointer and the dropout is under 2 mm', 'the gap between the pointer and the dropout isn’t under 2 mm'), st('the wheel will sit within 1 mm of center', 'the wheel won’t sit within 1 mm of center')) },
   R5: { src: 'F6', c: conditional(st('a frame is made of carbon fiber or aluminum', 'a frame isn’t made of carbon fiber or aluminum', 'it’s made of carbon fiber or aluminum', 'it isn’t made of carbon fiber or aluminum'),
     st('you shouldn’t attempt to correct a frame’s alignment problems', 'you may attempt to correct a frame’s alignment problems', 'you shouldn’t attempt to correct its alignment problems', 'you may attempt to correct its alignment problems')) },
   R6: { src: 'F9', c: conditional(st('a frame or fork has thru axles', 'a frame or fork doesn’t have thru axles', 'it has thru axles', 'it doesn’t have thru axles'),
@@ -142,25 +143,25 @@ export const partnerOf = (stmt, part) => partner(stmt, part);
 
 // ---------------------------------------------------------------- the final's four rounds (A10)
 export const ROUNDS = [
-  { id: 'A', frames: [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'aluminium', 'seat', 3, true, 148), mk(4, 'steel', 'same', 0, true, 130), mk(5, 'titanium', 'same', 0, false, 135)],
+  { id: 'A', frames: [mk(1, 'steel', 'same', 0, true, 135), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'aluminum', 'seat', 3, true, 148), mk(4, 'steel', 'same', 0, true, 130), mk(5, 'titanium', 'same', 0, false, 135)],
     conj: [['triOK', 'parallel'], ['steel', 'fails'], ['h148', 'passes'], ['carbon', 'gap']], deduce: { reading: 'seat', gap: 2.5 },
     ifthen: { quote: 'Frames made of steel or titanium can sometimes be cold-set', src: 'F6', c: conditional(st('a frame is made of steel or titanium', 'a frame isn’t made of steel or titanium', 'it’s made of steel or titanium', 'it isn’t made of steel or titanium'), st('it can sometimes be cold-set', 'it can’t ever be cold-set', 'it can sometimes be cold-set', 'it can’t ever be cold-set')) },
     form: { name: 'R2', c: () => RULES.R2.c, kind: 'converse' },
     truth: ['parallel', 'passes'], hub: 142, solve: [2, 4], reason: { step: 'LM = MR, so MR = LM', answer: 'Symmetric Property' },
     cong: ['DEF≅MNP', ['DEF≅NMP', 'DEF≅PNM']], part: ['DEF≅MNP', 'EF'], cpctc: [3, 14, 5, -34] },
-  { id: 'B', frames: [mk(1, 'carbon', 'same', 0, true, 148), mk(2, 'steel', 'drop', 1, true, 135), mk(3, 'aluminium', 'same', 0, true, 148), mk(4, 'steel', 'seat', 4, true, 130), mk(5, 'carbon', 'drop', 3, true, 148)],
+  { id: 'B', frames: [mk(1, 'carbon', 'same', 0, true, 148), mk(2, 'steel', 'drop', 1, true, 135), mk(3, 'aluminum', 'same', 0, true, 148), mk(4, 'steel', 'seat', 4, true, 130), mk(5, 'carbon', 'drop', 3, true, 148)],
     conj: [['carbon', 'passes'], ['gap', 'fails'], ['alu', 'fails'], ['h148', 'gap']], deduce: { reading: 'drop', gap: 3.5 },
     ifthen: { quote: 'Dropout alignment should be inspected after checking the frame', src: 'F7', c: conditional(st('you’re inspecting dropout alignment', 'you aren’t inspecting dropout alignment'), st('the frame has already been checked', 'the frame hasn’t already been checked')) },
     form: { name: 'R5', c: () => RULES.R5.c, kind: 'contrapositive' },
     truth: ['steel', 'fails'], hub: 110, solve: [2, 5], reason: { step: 'SL ≅ T and T ≅ SR, so SL ≅ SR', answer: 'Transitive Property' },
     cong: ['RST≅WYX', ['RST≅WXY', 'RST≅XYW']], part: ['RST≅WYX', '∠S'], cpctc: [4, 9, 6, -51] },
-  { id: 'C', frames: [mk(1, 'aluminium', 'same', 0, true, 148), mk(2, 'steel', 'same', 0, true, 135), mk(3, 'titanium', 'drop', 1.5, true, 135), mk(4, 'carbon', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
+  { id: 'C', frames: [mk(1, 'aluminum', 'same', 0, true, 148), mk(2, 'steel', 'same', 0, true, 135), mk(3, 'titanium', 'drop', 1.5, true, 135), mk(4, 'carbon', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
     conj: [['parallel', 'passes'], ['steel', 'h148'], ['gap', 'fails'], ['carbon', 'gap']], deduce: { reading: 'same', gap: 0 },
-    ifthen: { quote: 'A gap under 2 mm means a wheel will sit within 1 mm of center', src: 'F8', c: conditional(st('the gap is under 2 mm', 'the gap isn’t under 2 mm'), st('the wheel will sit within 1 mm of center', 'the wheel won’t sit within 1 mm of center')) },
+    ifthen: { quote: 'A gap under 2 mm between the pointer and the dropout means a wheel will sit within 1 mm of center', src: 'F8', c: conditional(st('the gap between the pointer and the dropout is under 2 mm', 'the gap between the pointer and the dropout isn’t under 2 mm'), st('the wheel will sit within 1 mm of center', 'the wheel won’t sit within 1 mm of center')) },
     form: { name: 'the midpoint definition', c: () => MIDPOINT, kind: 'inverse' },
     truth: ['triOK', 'passes'], hub: 150, solve: [5, 5], reason: { step: '2·LM = 150, so LM = 75', answer: 'Division Property of Equality' },
     cong: ['GHK≅PQR', ['GHK≅QPR', 'GHK≅PRQ']], part: ['GHK≅PQR', 'GK'], cpctc: [2, 31, 3, -12] },
-  { id: 'D', frames: [mk(1, 'steel', 'seat', 1, true, 130), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'steel', 'same', 0, true, 135), mk(4, 'aluminium', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
+  { id: 'D', frames: [mk(1, 'steel', 'seat', 1, true, 130), mk(2, 'carbon', 'same', 0, true, 148), mk(3, 'steel', 'same', 0, true, 135), mk(4, 'aluminum', 'same', 0, true, 148), mk(5, 'steel', 'seat', 3, true, 130)],
     conj: [['steel', 'passes'], ['alu', 'fails'], ['carbon', 'gap'], ['h148', 'steel']], deduce: { reading: 'drop', gap: 1 },
     ifthen: { quote: 'A 148 mm hub has its center 74 mm from each dropout face', src: 'A5', c: conditional(st('a hub is 148 mm wide', 'a hub isn’t 148 mm wide'), st('its center is 74 mm from each dropout face', 'its center isn’t 74 mm from each dropout face')) },
     form: { name: 'R6', c: () => RULES.R6.c, kind: 'converse' },
@@ -197,7 +198,7 @@ for (let s = 0; s < LETTER_SETS.length; s++) for (const p of PERMS) for (let k =
 export const LR_PAIRS = [['triOK', 'parallel'], ['carbon', 'passes'], ['steel', 'fails'], ['h148', 'passes'], ['gap', 'fails'], ['parallel', 'passes']];
 export const LR_LOG = (() => {
   let seed = 7; const rnd = n => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
-  const MATS = ['steel', 'aluminium', 'carbon', 'titanium'], READ = [['same', 0], ['same', 0], ['same', 0], ['seat', 1], ['seat', 3], ['drop', 1.5], ['drop', 4]], HB = [130, 135, 148];
+  const MATS = ['steel', 'aluminum', 'carbon', 'titanium'], READ = [['same', 0], ['same', 0], ['same', 0], ['seat', 1], ['seat', 3], ['drop', 1.5], ['drop', 4]], HB = [130, 135, 148];
   const out = [];
   for (let t = 0; t < 4000 && out.length < 40; t++) {
     const fr = Array.from({ length: 6 }, (_, i) => { const [rd, g] = READ[rnd(READ.length)]; return mk(i + 1, MATS[rnd(4)], rd, g, rnd(5) !== 0, HB[rnd(3)]); });
