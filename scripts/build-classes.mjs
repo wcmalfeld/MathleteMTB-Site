@@ -105,7 +105,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
 <link rel="stylesheet" href="css/lab.css?v=10">
-<link rel="stylesheet" href="css/classes.css?v=10">
+<link rel="stylesheet" href="css/classes.css?v=11">
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -150,6 +150,7 @@ ${body}
 <script src="js/track.js?v=1" defer></script>
 <script src="js/classes.js?v=5" defer></script>
 <script src="js/continue.js?v=1" defer></script>
+<script src="js/topic-search.js?v=1" defer></script>
 </body>
 </html>
 `;
@@ -223,6 +224,7 @@ function landing(model, v) {
     <p class="eyebrow">Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with mountain biking labs built for exactly that idea. Then take on the physics of the ride.</p>
+${searchBox(v)}
     <div class="cont-slot" data-my-course hidden></div>
     <div class="cont-slot" data-continue hidden></div>
   </div>
@@ -280,10 +282,14 @@ function landing(model, v) {
 const tagline = a => a.summary.split(/[:.]/)[0].trim();
 const stageCount = a => (a.parts || []).find(p => /^\d+ (stages|lessons|missions)\b/.test(p)) || '';
 const stageNumber = st => { const m = st && /(\d+)/.exec(st.label); return m ? +m[1] : 99; };
-function unitCard(c, u, v) {
+// The unit's lab in this sport: the one whose home topic is in the unit, else the first.
+function unitLab(u, v) {
   const own = new Map();
   u.topics.forEach(t => v.own(t).forEach(a => own.set(a.id, a)));
-  const main = [...own.values()].find(a => u.topics.some(t => t.id === a.home)) || [...own.values()][0];
+  return { own, main: [...own.values()].find(a => u.topics.some(t => t.id === a.home)) || [...own.values()][0] };
+}
+function unitCard(c, u, v) {
+  const { own, main } = unitLab(u, v);
   const others = SPORTS.filter(o => o.id !== v.sport).map(o => ({ o, acts: [...new Map(u.topics.flatMap(t => t.activities.filter(a => a.sport === o.id)).map(a => [a.id, a])).values()] })).filter(g => g.acts.length);
   const from = encodeURIComponent(v.courseHref(c));
   const open = (a, st) => `${a.route}?from=${from}${st ? '#' + st.route : ''}`;
@@ -369,7 +375,7 @@ function coursePage(c, model, v) {
     <p class="hero-lede">${esc(k.intro)}</p>
     <p class="cls-course-count">${plural(c.units.length, 'unit')} &middot; ${plural(topicCount, c.pathway ? 'module' : 'topic')} &middot; ${acts ? plural(acts, 'learning activity', 'learning activities') : v.main ? 'activities in development' : 'coming to ' + brand}</p>
     <p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topicCount}"${c.pathway ? ' data-word="modules"' : ''} hidden></p>
-    <div class="mc-pick" data-my-course-pick data-course="${esc(c.id)}" data-name="${esc(c.name)}" data-href="${esc(v.courseHref(c))}" data-sport="${esc(v.sport)}" data-sport-name="${esc(v.s.brand)}" hidden></div>${c.pathway ? '' : `
+    <div class="mc-pick" data-my-course-pick data-course="${esc(c.id)}" data-name="${esc(c.name)}" data-href="${esc(v.courseHref(c))}" data-sport="${esc(v.sport)}" data-sport-name="${esc(v.s.brand)}" hidden></div>${searchBox(v, c)}${c.pathway ? '' : `
     <div class="cont-slot" data-continue hidden></div>`}
   </div>
 </header>
@@ -783,6 +789,7 @@ function sportLanding(model, v) {
     <p class="eyebrow">${brand} &middot; Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with ${esc(v.s.name.toLowerCase())} labs as they’re built. Until a topic has its own ${brand} lab, it links to the ${mainName} labs for the same skills, and your progress counts either way.</p>
+${searchBox(v)}
     <div class="cont-slot" data-my-course hidden></div>
     <div class="cont-slot" data-continue hidden></div>
   </div>
@@ -799,6 +806,36 @@ function sportLanding(model, v) {
 `
   });
 }
+
+// ---------- topic search (js/topic-search.js) ----------
+// <classes>/topic-index.json: every topic of this sport's courses (and the physics
+// pathway on the main sport), with the words a student might type and where to go.
+function topicIndex(courses, v) {
+  const rows = [];
+  for (const c of courses) for (const u of c.units) {
+    const { main } = c.pathway ? {} : unitLab(u, v);
+    const from = encodeURIComponent(v.courseHref(c));
+    for (const t of u.topics) {
+      const lab = main && t.activities.includes(main) ? main : v.own(t)[0];
+      const st = lab && lab.stages && lab.stages[t.id];
+      rows.push({
+        id: t.id, t: t.title, c: c.id, cn: c.name,
+        u: (c.pathway ? 'Module ' + t.module : 'Unit ' + u.number) + ': ' + u.title,
+        k: [t.desc, ...t.skills.map(x => x.title)].filter(Boolean).join(' · '),
+        h: lab ? `${lab.route}?from=${from}${st ? '#' + st.route : ''}` : v.topicHref(t),
+        w: lab ? lab.title + (st ? ' · ' + st.label : '') : 'Topic page'
+      });
+    }
+  }
+  return JSON.stringify({ topics: rows }) + '\n';
+}
+const searchBox = (v, c) => `
+    <div class="ts" data-topic-search data-index="${v.main ? '' : esc(v.s.home)}classes/topic-index.json"${c ? ` data-course="${esc(c.id)}" data-course-name="${esc(c.name)}" data-from="${esc(v.courseHref(c))}"` : ''} hidden>
+      <label class="ts-label" for="ts-q">Find your topic</label>
+      <input class="ts-input" id="ts-q" type="search" autocomplete="off" spellcheck="false" placeholder="What’s class on today? Try “point slope” or “factoring”" aria-describedby="ts-status" aria-controls="ts-results">
+      <p class="ts-status" id="ts-status" role="status" aria-live="polite"></p>
+      <ul class="ts-results" id="ts-results"></ul>
+    </div>`;
 
 export function render() {
   const model = loadClasses();
@@ -825,6 +862,8 @@ export function render() {
       for (const u of c.units) for (const t of u.topics) pages[v.topicHref(t) + 'index.html'] = topicPage(t, model, v);
     }
   }
+  pages['classes/topic-index.json'] = topicIndex(model.courses, mainView);
+  for (const s of sportsWithClasses()) { const v = sportView(s.id, model); pages[v.classes + 'topic-index.json'] = topicIndex(v.courses, v); }
   pages['supabase/curriculum.sql'] = curriculumSql(model);
   pages['docs/PHYSICS-ROADMAP.md'] = roadmapMd(model);
   return pages;

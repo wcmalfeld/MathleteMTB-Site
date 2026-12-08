@@ -179,6 +179,23 @@ Progress is stored against skill ids, so:
   site. No SQL. check-site checks the tags, the pick slots and the
   safeguards.
 
+## Find your topic
+
+- `build-classes.mjs` writes `classes/topic-index.json` (every MTB topic,
+  Physics included) and `ski/classes/topic-index.json` (the Ski courses):
+  each topic's title, unit, course, description and skills, and where to
+  go: the same place as its unit card's button (`unitLab()`: the lab at
+  that topic's stage, else the topic's own lab, else the topic page).
+- A search box (`[data-topic-search]`) sits on both Courses pages and every
+  course page. `js/topic-search.js` fetches the index the first time it's
+  used and matches in the browser: every word typed must start a word of
+  the topic (title words count most, then unit and course, then
+  description and skills; plurals are folded). On a course page that
+  course's topics come first, and a lab opened from there gets Exit back
+  to that page. Enter opens the first result; arrows move through them.
+- check-site checks that every page has the box, every index lists every
+  topic, and every result matches its unit card. No SQL.
+
 ## Physics
 
 Built from [lesson-specifications/approved/physics/collegePhysics.md](../lesson-specifications/approved/physics/collegePhysics.md), Phase 1

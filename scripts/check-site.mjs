@@ -718,6 +718,28 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check(`My course: every page with sign-in loads it (${pages.length}), all ${coursePages.length} course pages offer the pick, the home and Courses pages show it (text only, only for whoever is using the browser, only course pages on this site)`,
       pages.length > 400 && noMc.length === 0 && coursePages.length >= 10 && noPick.length === 0 && noCard.length === 0 &&
       !/innerHTML/.test(mj) && /\(p\.who \|\| null\) === who\(\)/.test(mj) && mj.includes("/^(ski\\/)?classes\\/[a-z0-9-]+\\/$/"), [...noMc, ...noPick, ...noCard].slice(0, 5).join(', '));
+    // "Find your topic": both Courses pages and every course page have the box; each sport's index lists every topic of its
+    // courses, and each result goes where that topic's unit-card button goes.
+    const { SPORTS: tsSports, DEFAULT_SPORT: tsMain } = await import('../content/sports.mjs');
+    const tsBad = [];
+    for (const s of tsSports.filter(x => x.status === 'available')) {
+      const v = mcView(s.id, model), dir = v.main ? 'classes/' : s.home + 'classes/';
+      if (!existsSync(root + dir + 'topic-index.json')) { tsBad.push(dir + 'topic-index.json missing'); continue; }
+      const rows = JSON.parse(read(dir + 'topic-index.json')).topics, byId = new Map(rows.map(r => [r.id, r]));
+      const courses = model.courses.filter(c => v.offers(c) || (s.id === tsMain && c.pathway));
+      const want = courses.flatMap(c => c.units.flatMap(u => u.topics.map(t => t.id)));
+      if (rows.length !== want.length || want.some(id => !byId.has(id))) tsBad.push(dir + 'topic-index.json: not every topic');
+      for (const p of [dir, ...courses.map(c => v.courseHref(c))]) {
+        const h = read(p + 'index.html');
+        if (!h.includes(`data-topic-search data-index="${dir}topic-index.json"`) || !/js\/topic-search\.js/.test(h)) tsBad.push(p + ': no search box');
+        for (const m of h.matchAll(/data-topic="([a-z0-9.-]+)"[^>]*><a class="cls-chip" href="([^"]+)"/g)) {
+          const r = byId.get(m[1]); if (!r || r.h !== m[2].replace(/&amp;/g, '&')) tsBad.push(p + ': ' + m[1] + ' search ≠ unit card');
+        }
+      }
+    }
+    const tj = read('js/topic-search.js');
+    check('Find your topic: a search box on both Courses pages and every course page; each index has every topic, and each result goes where its unit card goes (text only, only links on this site)',
+      tsBad.length === 0 && !/innerHTML/.test(tj) && /SAFE = \/\^\(learning-lab/.test(tj), tsBad.slice(0, 5).join(', '));
   }
   const emptyWithCard = model.topics.filter(t => !t.activities.length && read(t.href + 'index.html').includes('class="cls-activity"')).map(t => t.id);
   check('Topics without activities show the honest empty state (no placeholder cards)', emptyWithCard.length === 0 &&

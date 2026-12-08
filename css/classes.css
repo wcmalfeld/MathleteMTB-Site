@@ -301,3 +301,20 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
 .mc-badge { margin: 0 0 -6px; }
 .mc-note { font-size: 13px; color: var(--ink-soft); }
 .cls-course--mine, .cls-course--mine:hover { border-color: var(--moss); border-top-color: var(--moss); }
+
+/* ---------- "Find your topic" (js/topic-search.js) ---------- */
+.ts { margin: 18px 0 22px; max-width: 760px; }
+.ts-label { display: block; margin: 0 0 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.ts-input { box-sizing: border-box; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--rule); background: var(--cream); color: var(--ink); font: inherit; font-size: 17px; }
+.ts-input::placeholder { color: var(--ink-soft); opacity: 0.8; }
+.ts-input:focus { outline: 2px solid var(--blaze); outline-offset: 1px; border-color: var(--blaze); }
+.ts-status { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); min-height: 1em; }
+.ts-status:empty { display: none; }
+.ts-results { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.ts-results:empty { display: none; }
+.ts-link { display: grid; gap: 2px; padding: 10px 14px; background: var(--cream); border: 1px solid var(--rule); border-left: 4px solid var(--moss); color: var(--ink); text-decoration: none; }
+.ts-link:hover, .ts-link:focus-visible { border-color: var(--ink-soft); border-left-color: var(--blaze); outline: none; }
+.ts-link:focus-visible { box-shadow: 0 0 0 2px var(--blaze); }
+.ts-title { font-size: 17px; font-weight: 600; }
+.ts-where { font-size: 13px; color: var(--ink-soft); }
+.ts-go { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--blaze); overflow-wrap: anywhere; }

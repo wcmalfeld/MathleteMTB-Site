@@ -26,7 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
 <link rel="stylesheet" href="css/lab.css?v=10">
-<link rel="stylesheet" href="css/classes.css?v=10">
+<link rel="stylesheet" href="css/classes.css?v=11">
 </head>
 <body class="lab lab--ski cls" data-sport="ski" data-sport-name="Mathlete Ski">
 <a class="skip-link" href="ski/classes/algebra-1/#main">Skip to content</a>
@@ -60,6 +60,12 @@
     <p class="cls-course-count">9 units &middot; 42 topics &middot; 1 learning activity</p>
     <p class="cls-course-progress" data-course-progress="alg1" data-topics="42" hidden></p>
     <div class="mc-pick" data-my-course-pick data-course="alg1" data-name="Algebra 1" data-href="ski/classes/algebra-1/" data-sport="ski" data-sport-name="Mathlete Ski" hidden></div>
+    <div class="ts" data-topic-search data-index="ski/classes/topic-index.json" data-course="alg1" data-course-name="Algebra 1" data-from="ski/classes/algebra-1/" hidden>
+      <label class="ts-label" for="ts-q">Find your topic</label>
+      <input class="ts-input" id="ts-q" type="search" autocomplete="off" spellcheck="false" placeholder="What’s class on today? Try “point slope” or “factoring”" aria-describedby="ts-status" aria-controls="ts-results">
+      <p class="ts-status" id="ts-status" role="status" aria-live="polite"></p>
+      <ul class="ts-results" id="ts-results"></ul>
+    </div>
     <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
@@ -172,5 +178,6 @@
 <script src="js/track.js?v=1" defer></script>
 <script src="js/classes.js?v=5" defer></script>
 <script src="js/continue.js?v=1" defer></script>
+<script src="js/topic-search.js?v=1" defer></script>
 </body>
 </html>
