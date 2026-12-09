@@ -29,7 +29,7 @@ export const PHYSICS_COURSES = [
       alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, with pale sandstone peaks and a stormy sky behind' },
     card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
     description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
-    intro: 'Why does a little more speed send you so much farther off a jump? How does a two-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
+    intro: 'Why does a little more speed send you so much farther off a jump? How does a one-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
     concepts: ['Kinematics', 'Forces', 'Energy', 'Momentum', 'Circular motion', 'Rotation', 'Fluids', 'Heat', 'Waves', 'Electricity', 'Engineering'],
     units: [
       // ---------------------------------------------------------- 1
@@ -306,7 +306,7 @@ export const PHYSICS_COURSES = [
           { prereq: ['phys1.rotational-dynamics'] })
       ] },
       // ---------------------------------------------------------- 8
-      { slug: 'fluids-and-hydraulics', title: 'Fluids, Pressure, and Hydraulics', desc: 'How does a two-finger squeeze stop a bike and rider?', topics: [
+      { slug: 'fluids-and-hydraulics', title: 'Fluids, Pressure, and Hydraulics', desc: 'How does a one-finger squeeze stop a bike and rider?', topics: [
         T('pressure-and-density', 'Density and Pressure',
           'Density, pressure as force over area, units of pressure, and gauge versus absolute pressure.',
           'A tire pumped to a few bar carries a rider on a patch of rubber smaller than a hand. Pressure is force spread over area.',

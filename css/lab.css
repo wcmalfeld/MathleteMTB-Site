@@ -247,6 +247,8 @@
 }
 .hero-slogan::before, .hero-slogan::after { content: ''; width: 36px; height: 1px; background: var(--contour); opacity: 0.7; flex-shrink: 0; }
 .hero-slogan::before { display: none; }   /* left-aligned: one rule after; centred heroes show both */
+.hero-tagline > span { display: block; }   /* two deliberate lines: "Math. Applied." / "To the sport you love." */
+.hero-tagline { margin: 26px 0 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase; color: var(--ink); }
 .hero-sub { margin: 18px 0 0; max-width: 34rem; font-size: 16px; line-height: 1.6; color: var(--text); }
 
 /* The main home page's hero, centred: logo, slogan, one line on what Mathlete is, the actions.
