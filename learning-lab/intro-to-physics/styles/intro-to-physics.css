@@ -147,3 +147,16 @@
   .lsn .ip-scene--map .ip-branch-svg { display: none; }
   .lsn .ip-branch { position: static; transform: none; max-width: none; width: 100%; font-size: 13.5px; }
 }
+
+/* ---------- Find the Physics: the photo, with the spots it doesn't show beside it ---------- */
+.lsn .ip-photo-row { display: grid; gap: 12px; }
+@media (min-width: 640px) { .lsn .ip-photo-row { grid-template-columns: minmax(0, 1fr) 132px; align-items: stretch; } }
+.lsn .ip-photo { display: block; width: 100%; height: auto; }
+.lsn .ip-side { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 14px 18px; padding: 14px; background: var(--card); border: 1px dashed var(--rule); }
+@media (min-width: 640px) { .lsn .ip-side { flex-direction: column; flex-wrap: nowrap; } }
+.lsn .ip-side-t { margin: 0; width: 100%; font: 600 11px/1.4 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.lsn .ip-side-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink); }
+.lsn .ip-hot--side { position: relative; transform: none; flex-shrink: 0; }
+/* The photo gets the card's full width (the info panel goes below it), so the spots on the bike stay apart. */
+@media (min-width: 980px) { .lsn .ip-explorer--photo { grid-template-columns: none; } }
+@media (min-width: 640px) { .lsn .ip-photo-row { grid-template-columns: minmax(0, 1fr) 150px; } }

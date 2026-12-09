@@ -19,8 +19,9 @@ const ok = (name, cond, detail) => { cond ? pass++ : fail++; if (!cond || proces
 ok('PRD 3: seven sections, 35–45 minutes in all', L.SECTIONS.length === 7 && (t => t >= 35 && t <= 45)(L.SECTIONS.reduce((n, s) => n + s.minutes, 0)));
 ok('PRD 2: 12 learning objectives', L.OBJECTIVES.length === 12);
 ok('PRD 4.3: eight hotspots, the PRD’s eight', L.HOTSPOTS.map(h => h.id).join() === 'mountain,rider,front-wheel,tires,suspension,brakes,berm,jump');
-ok('Every hotspot has a question, an explanation, a concept and where it’s studied, and sits on the picture', L.HOTSPOTS.every(h => h.q && h.text && h.concept && h.module && h.x > 0 && h.x < 100 && h.y > 0 && h.y < 100));
-ok('Hotspots don’t overlap (at least 6% apart)', L.HOTSPOTS.every((a, i) => L.HOTSPOTS.every((b, j) => i === j || Math.hypot(a.x - b.x, (a.y - b.y) * 0.56) >= 6)));
+ok('Every hotspot has a question, an explanation, a concept and where it’s studied; each one in the photo sits on it', L.HOTSPOTS.every(h => h.q && h.text && h.concept && h.module && (h.off || (h.x > 0 && h.x < 100 && h.y > 0 && h.y < 100))));
+ok('The photo shows no mountain top and no jump: exactly those two sit beside it (off), with no position', L.HOTSPOTS.filter(h => h.off).map(h => h.id).join() === 'mountain,jump' && L.HOTSPOTS.filter(h => h.off).every(h => h.x === undefined && h.y === undefined));
+{ const on = L.HOTSPOTS.filter(h => !h.off); ok('Hotspots on the photo don’t overlap (at least 6% apart; the photo is 1600 × 900)', on.every((a, i) => on.every((b, j) => i === j || Math.hypot(a.x - b.x, (a.y - b.y) * 0.5625) >= 6))); }
 ok('PRD 5.2: seven ride stages in order, each with what’s happening, 2+ concepts, an MTB link and a question', L.STAGES.length === 7 && L.STAGES.every((s, i) => s.n === i + 1 && s.happening && s.concepts.length >= 2 && s.mtb && s.investigate) && L.STAGES.every((s, i) => i === 0 || s.x > L.STAGES[i - 1].x));
 ok('PRD 6.5: scenarios A–C match the PRD’s categories', ['matter', 'motion', 'interaction', 'energy'].every(k => L.CLASSIFY['classify-fork'].fits.includes(k)) &&
   L.CLASSIFY['classify-descent'].fits.sort().join() === 'energy,interaction,motion' && L.CLASSIFY['classify-tire'].fits.sort().join() === 'interaction,matter');

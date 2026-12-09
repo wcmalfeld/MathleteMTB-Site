@@ -2,7 +2,7 @@
 // Each takes the lesson kit's ctx = { progress, refresh(), ask(id), cleanup(fn) }.
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
-import { trailScene, rideProfile, stagePoint, realJump, modelJump, branchMap, branchPos } from './scene.js';
+import { findPhoto, rideProfile, stagePoint, realJump, modelJump, branchMap, branchPos } from './scene.js';
 import { HOTSPOTS, STAGES, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js';
 import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js';
 
@@ -63,11 +63,15 @@ function findPhysics(ctx) {
   const panel = el('div', { class: 'ip-info', 'aria-live': 'polite' }, el('p', { class: 'ls-small' }, 'Tap a numbered spot on the picture to see the physics hiding there.'));
   const count = el('p', { class: 'ip-count' });
   const done = el('p', { class: 'ip-congrats', hidden: true }, 'Congratulations. You’ve just found eight different ways to study physics through mountain biking.');
+  // Spots in the photo sit on it; the two it doesn't show (the mountain, the jump) sit beside it, with their names.
   const buttons = HOTSPOTS.map((h, i) => {
-    const b = el('button', { type: 'button', class: 'ip-hot', style: { left: h.x + '%', top: h.y + '%' }, 'aria-label': `${i + 1}: ${h.label}` }, String(i + 1));
+    const b = el('button', { type: 'button', class: 'ip-hot' + (h.off ? ' ip-hot--side' : ''), style: h.off ? null : { left: h.x + '%', top: h.y + '%' }, 'aria-label': `${i + 1}: ${h.label}${h.off ? ' (not in the photo)' : ''}` }, String(i + 1));
     b.addEventListener('click', () => open(h, b)); return b;
   });
-  const sceneBox = el('div', { class: 'ip-scene' }, trailScene(), buttons);
+  const photo = el('div', { class: 'ip-scene ip-scene--photo' }, findPhoto(), buttons.filter((b, i) => !HOTSPOTS[i].off));
+  const side = el('div', { class: 'ip-side' }, el('p', { class: 'ip-side-t' }, 'Not in this photo, but part of the ride'),
+    HOTSPOTS.map((h, i) => h.off ? el('div', { class: 'ip-side-item' }, buttons[i], el('span', { 'aria-hidden': 'true' }, h.label)) : null).filter(Boolean));
+  const sceneBox = el('div', { class: 'ip-photo-row' }, photo, side);
   function sync() {
     const seen = T.seen();
     buttons.forEach((b, i) => b.classList.toggle('is-seen', seen.includes(HOTSPOTS[i].id)));
@@ -81,7 +85,7 @@ function findPhysics(ctx) {
     T.mark(h.id); sync();
   }
   sync();
-  return card('Find the Physics', el('div', { class: 'ip-explorer' }, sceneBox, el('div', null, count, panel, done)));
+  return card('Find the Physics', el('div', { class: 'ip-explorer ip-explorer--photo' }, sceneBox, el('div', null, count, panel, done)));
 }
 
 // ---- Section 2: One Ride, Seven Physics Lessons (PRD 5.3)

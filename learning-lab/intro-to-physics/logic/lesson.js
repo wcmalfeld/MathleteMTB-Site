@@ -13,24 +13,25 @@
 const ch = (id, text, correct, feedback, code) => ({ id, text, correct: !!correct, feedback, code });
 
 // ------------------------------------------------------------ the scene
-// Find the Physics (PRD 4.3): eight hotspots on the trail picture.
-// x, y are percentages of the picture (components/scene.js draws it).
+// Find the Physics (PRD 4.3): eight hotspots on the trail photo (assets/find-the-physics.jpg,
+// a rider on a forest trail, 1600 × 900). x, y are percentages of the photo. The photo has no
+// mountain top and no jump, so those two are `off: true`: listed beside the photo, not on it.
 export const HOTSPOTS = [
-  { id: 'mountain', label: 'The mountain', x: 13, y: 14, concept: 'Energy',
+  { id: 'mountain', label: 'The mountain', off: true, concept: 'Energy',
     q: 'How does elevation give you energy?', text: 'Up high, you and your bike have gravitational potential energy. Ride down and some of it becomes speed.', module: 'Module 10: Energy and Gravitation' },
-  { id: 'rider', label: 'The rider', x: 41, y: 37, concept: 'Matter and mass',
+  { id: 'rider', label: 'The rider', x: 43, y: 39, concept: 'Matter and mass',
     q: 'How does mass change how fast you can speed up?', text: 'More mass takes more force to speed up or slow down. Physicists call that inertia.', module: 'Module 7: Newton’s Laws' },
-  { id: 'front-wheel', label: 'Front wheel', x: 50, y: 73, concept: 'Rotation',
+  { id: 'front-wheel', label: 'Front wheel', x: 60, y: 66, concept: 'Rotation',
     q: 'Why does a spinning wheel keep spinning?', text: 'A rotating wheel resists changes to its spin, just as a moving bike resists changes to its motion.', module: 'Module 13: Rotational Dynamics' },
-  { id: 'tires', label: 'Tires', x: 24, y: 86, concept: 'Friction',
+  { id: 'tires', label: 'Tires', x: 38, y: 84, concept: 'Friction',
     q: 'How does a tire grip the dirt?', text: 'Friction between rubber and trail lets the tire push on the ground, and the ground push back to drive you forward.', module: 'Module 8: Friction, Slopes and Springs' },
-  { id: 'suspension', label: 'Suspension fork', x: 46, y: 60, concept: 'Springs and oscillations',
+  { id: 'suspension', label: 'Suspension fork', x: 51, y: 65, concept: 'Springs and oscillations',
     q: 'How does a spring soak up a hit?', text: 'Compressing a spring stores energy. Let go and it pushes back, and can bounce.', module: 'Module 15: Oscillations' },
-  { id: 'brakes', label: 'Brakes', x: 27, y: 71, concept: 'Friction and heat',
+  { id: 'brakes', label: 'Brakes', x: 54, y: 76, concept: 'Friction and heat',
     q: 'How does braking change your motion?', text: 'Brake pads grip the rotor. Your motion slows, and its energy becomes heat.', module: 'Module 17: Thermodynamics' },
-  { id: 'berm', label: 'The berm', x: 66, y: 58, concept: 'Circular motion',
+  { id: 'berm', label: 'The berm', x: 68, y: 50, concept: 'Circular motion',
     q: 'Why do you lean into a corner?', text: 'Turning needs a push toward the centre of the turn. Leaning and a banked berm help supply it.', module: 'Module 9: Uniform Circular Motion' },
-  { id: 'jump', label: 'The jump', x: 85, y: 50, concept: 'Projectile motion',
+  { id: 'jump', label: 'The jump', off: true, concept: 'Projectile motion',
     q: 'Why does a rider follow a curve through the air?', text: 'Once you leave the lip, gravity pulls you down while you keep moving forward: the path is a curve called a parabola.', module: 'Module 6: Projectile Motion' }
 ];
 
