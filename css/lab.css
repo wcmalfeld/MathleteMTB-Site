@@ -231,15 +231,45 @@
 
 /* ---------- home page (index.html is the Lab) ---------- */
 .lab-home-title { margin: 0; line-height: 0; }  /* the logo is the page heading */
-/* The slogan under the home-page logo */
+/* The slogan under the home-page logo: quiet, a serif italic between two short gold rules */
 .hero-slogan {
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: clamp(26px, 3.4vw, 40px);
-  line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--ink);
-  margin: 18px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(18px, 1.9vw, 22px);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  margin: 20px 0 0;
+}
+.hero-slogan::before, .hero-slogan::after { content: ''; width: 36px; height: 1px; background: var(--contour); opacity: 0.7; flex-shrink: 0; }
+.hero-slogan::before { display: none; }   /* left-aligned: one rule after; centred heroes show both */
+.hero-sub { margin: 18px 0 0; max-width: 34rem; font-size: 16px; line-height: 1.6; color: var(--text); }
+
+/* The main home page's hero, centred: logo, slogan, one line on what Mathlete is, the actions.
+   Scoped to --center so Mathlete Ski's hero (same base classes) keeps its own layout. */
+.lab-home-head--center {
+  text-align: center;
+  padding: clamp(72px, 10vw, 128px) 0 clamp(64px, 8vw, 104px);
+  background:
+    radial-gradient(55% 65% at 50% 40%, rgba(141, 186, 116, 0.13), transparent 70%),
+    radial-gradient(45% 40% at 50% 100%, rgba(227, 106, 64, 0.07), transparent 70%);
+}
+.lab-home-head--center .eyebrow { justify-content: center; }
+.lab-home-head--center .eyebrow::after { content: ''; width: 22px; height: 1px; background: var(--blaze); flex-shrink: 0; }
+.lab-home-head--center .hero-brand { flex-direction: column; align-items: center; margin: 10px 0 34px; }
+.lab-home-head--center .hero-brand .hero-id { flex: none; width: min(100%, 660px); display: flex; flex-direction: column; align-items: center; }
+.lab-home-head--center .hero-logo { max-width: 660px; margin: 0 auto; filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.45)); }
+.lab-home-head--center .hero-slogan { justify-content: center; }
+.lab-home-head--center .hero-slogan::before { display: block; }
+.lab-home-head--center .hero-sub { margin-left: auto; margin-right: auto; }
+.lab-home-head--center .hero-actions { justify-content: center; }
+@media (max-width: 560px) {
+  .lab-home-head--center .hero-slogan::before, .lab-home-head--center .hero-slogan::after { width: 20px; }
+  .lab-home-head--center .hero-sub { font-size: 15px; }
 }
 .lab-extras { margin-top: 24px; }
 

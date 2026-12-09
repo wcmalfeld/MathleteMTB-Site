@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
-<link rel="stylesheet" href="css/lab.css?v=12">
-<link rel="stylesheet" href="css/classes.css?v=11">
+<link rel="stylesheet" href="css/lab.css?v=13">
+<link rel="stylesheet" href="css/classes.css?v=12">
 <link rel="stylesheet" href="css/carousel.css?v=5">
 </head>
 <body class="lab">
@@ -54,7 +54,7 @@
      js/lab-categories.js and content/tool-details/. Don't edit inside
      the markers; everything else on this page is hand-edited.
      ============================================================ -->
-<header class="page-head lab-head lab-home-head" id="top">
+<header class="page-head lab-head lab-home-head lab-home-head--center" id="top">
   <svg class="contour-field" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-20,60 C 180,20 320,100 500,60 C 680,20 820,90 1120,50" fill="none" stroke-opacity="0.08" stroke-width="1"/>
     <path d="M-20,190 C 220,150 340,220 540,180 C 720,145 880,210 1120,175" fill="none" stroke-opacity="0.22" stroke-width="1"/>
@@ -66,6 +66,7 @@
       <div class="hero-id">
         <h1 class="lab-home-title"><img class="hero-logo" src="assets/logo.png" alt="Mathlete MTB: The Mathlete Lab" width="972" height="231"></h1>
         <p class="hero-slogan">A Better Way to Learn Math</p>
+        <p class="hero-sub">Algebra, geometry and physics courses taught through mountain biking, with hands-on labs for every unit and one-on-one math coaching.</p>
       </div>
       <!-- CAROUSEL HIDDEN (2026-11-30, owner's request; bring it back later).
            To restore: delete these note lines (from the line with
@@ -94,6 +95,7 @@
   <div class="wrap">
     <div class="cont-slot" data-my-course hidden></div>
     <div class="cont-slot" data-continue hidden></div>
+    <p class="eyebrow">Learn</p>
     <div class="lab-section-head">
       <h2 class="label" id="courses-title">Courses</h2>
       <a class="read-link" href="classes/">All courses <span aria-hidden="true">&rarr;</span></a>
@@ -101,6 +103,17 @@
     <!-- The course cards (between the BUILD markers) are written by
          node scripts/build-classes.mjs from content/classes/curriculum.mjs. -->
     <ul class="cls-courses"><!-- BUILD:home-courses -->
+    <li class="cls-courses-feature"><article class="cls-course cls-course--feature">
+      <a class="cls-course-art cls-course-art--cover" href="classes/physics/" tabindex="-1" aria-hidden="true"><img class="cls-cover" src="assets/classes/physics-cover.jpg" alt="" width="1180" height="787" loading="lazy" decoding="async"></a>
+      <div class="cls-course-body">
+        <h3 class="cls-course-name"><a href="classes/physics/">Physics</a></h3>
+        <p class="cls-course-desc">A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.</p>
+        <ul class="pill-row" aria-label="Concepts"><li class="pill">Kinematics</li><li class="pill">Forces</li><li class="pill">Energy</li><li class="pill">Momentum</li><li class="pill">Circular motion</li><li class="pill">Rotation</li><li class="pill">Fluids</li><li class="pill">Heat</li><li class="pill">Waves</li><li class="pill">Electricity</li><li class="pill">Engineering</li></ul>
+        <p class="cls-course-count">12 units &middot; 55 topics &middot; 6 learning activities</p>
+        <p class="cls-course-progress" data-course-progress="phys1" data-topics="55" hidden></p>
+        <a class="button" href="classes/physics/">Enter Physics <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </article></li>
     <li><article class="cls-course">
       <a class="cls-course-art cls-course-art--cover" href="classes/algebra-1/" tabindex="-1" aria-hidden="true"><img class="cls-cover" src="assets/classes/algebra-1-cover.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"></a>
       <div class="cls-course-body">
@@ -143,17 +156,6 @@
         <p class="cls-course-count">9 units &middot; 41 topics &middot; activities in development</p>
         <p class="cls-course-progress" data-course-progress="precalc" data-topics="41" hidden></p>
         <a class="button" href="classes/precalculus/">Enter Precalculus <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article></li>
-    <li><article class="cls-course">
-      <a class="cls-course-art cls-course-art--cover" href="classes/physics/" tabindex="-1" aria-hidden="true"><img class="cls-cover" src="assets/classes/physics-cover.jpg" alt="" width="1180" height="787" loading="lazy" decoding="async"></a>
-      <div class="cls-course-body">
-        <h3 class="cls-course-name"><a href="classes/physics/">Physics</a></h3>
-        <p class="cls-course-desc">A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.</p>
-        <ul class="pill-row" aria-label="Concepts"><li class="pill">Kinematics</li><li class="pill">Forces</li><li class="pill">Energy</li><li class="pill">Momentum</li><li class="pill">Circular motion</li><li class="pill">Rotation</li><li class="pill">Fluids</li><li class="pill">Heat</li><li class="pill">Waves</li><li class="pill">Electricity</li><li class="pill">Engineering</li></ul>
-        <p class="cls-course-count">12 units &middot; 55 topics &middot; 6 learning activities</p>
-        <p class="cls-course-progress" data-course-progress="phys1" data-topics="55" hidden></p>
-        <a class="button" href="classes/physics/">Enter Physics <span aria-hidden="true">&rarr;</span></a>
       </div>
     </article></li>
     <!-- /BUILD:home-courses -->
@@ -235,6 +237,7 @@
 
 <section class="section" id="labs" aria-labelledby="cats-title">
   <div class="wrap">
+    <p class="eyebrow">The Lab</p>
     <div class="lab-section-head">
       <h2 class="label" id="cats-title">Pick a lab</h2>
     </div>
@@ -266,6 +269,7 @@
 
 <section class="section section--panel" id="tools" aria-labelledby="tools-title">
   <div class="wrap">
+    <p class="eyebrow">Explore</p>
     <div class="lab-section-head">
       <h2 class="label" id="tools-title">All tools</h2>
     </div>

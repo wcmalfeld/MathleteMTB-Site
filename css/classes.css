@@ -318,3 +318,15 @@ a.pr-chip--live:hover { border-color: var(--moss); color: var(--ink); }
 .ts-title { font-size: 17px; font-weight: 600; }
 .ts-where { font-size: 13px; color: var(--ink-soft); }
 .ts-go { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--blaze); overflow-wrap: anywhere; }
+
+/* ---------- a featured course (Physics): the full row, photo beside the text ---------- */
+.cls-courses > .cls-courses-feature { grid-column: 1 / -1; }
+@media (min-width: 860px) {
+  .cls-course--feature { grid-template-rows: none; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .cls-course--feature .cls-course-art { border-bottom: 0; border-right: 1px solid var(--rule); overflow: hidden; }
+  .cls-course--feature .cls-cover { height: 100%; object-fit: cover; }
+  .cls-course--feature .cls-course-body { justify-content: center; gap: 14px; padding: clamp(28px, 3.4vw, 44px); }
+  .cls-course--feature .cls-course-name { font-size: clamp(40px, 4.4vw, 56px); }
+  .cls-course--feature .cls-course-desc { font-size: 17px; }
+  .cls-course--feature .button { margin-top: 10px; }
+}

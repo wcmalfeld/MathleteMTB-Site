@@ -103,8 +103,8 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=16">
-<link rel="stylesheet" href="css/lab.css?v=10">
-<link rel="stylesheet" href="css/classes.css?v=11">
+<link rel="stylesheet" href="css/lab.css?v=13">
+<link rel="stylesheet" href="css/classes.css?v=12">
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -188,12 +188,16 @@ function activityCard(a, topic, model, v) {
 }
 
 // ---------- pages ----------
+// A science course (Physics) is a featured card: the full row, its photo beside the text.
+const featured = c => c.subject && c.subject !== 'Mathematics';
+// The home page lists the featured (science) courses first, then the math courses in order.
+const featuredFirst = list => [...list.filter(featured), ...list.filter(c => !featured(c))];
 function courseCards(list, h = 'h2', v) {
   return list.map(c => {
     const topics = c.units.reduce((n, u) => n + u.topics.length, 0);
-    const acts = v.courseActs(c).size, k = v.copy(c), href = v.courseHref(c), art = courseArt(k);
+    const acts = v.courseActs(c).size, k = v.copy(c), href = v.courseHref(c), art = courseArt(k), feat = featured(c);
     return `
-    <li><article class="cls-course">${art ? `
+    <li${feat ? ' class="cls-courses-feature"' : ''}><article class="cls-course${feat ? ' cls-course--feature' : ''}">${art ? `
       <a class="cls-course-art${k.cover ? ' cls-course-art--cover' : ''}" href="${href}" tabindex="-1" aria-hidden="true">${art}</a>` : ''}
       <div class="cls-course-body">
         <${h} class="cls-course-name"><a href="${href}">${esc(c.name)}</a></${h}>
@@ -677,7 +681,7 @@ export function render() {
   // The home page's Courses section: the same cards, between its BUILD markers.
   const home = readFileSync(new URL('../index.html', import.meta.url), 'utf8'), re = /(<!-- BUILD:home-courses -->)[\s\S]*?(\n\s*<!-- \/BUILD:home-courses -->)/;
   if (!re.test(home)) throw new Error('index.html is missing the <!-- BUILD:home-courses --> markers');
-  pages['index.html'] = home.replace(re, (m, a, b) => a + courseCards(model.courses, 'h3', mainView) + b);
+  pages['index.html'] = home.replace(re, (m, a, b) => a + courseCards(featuredFirst(model.courses), 'h3', mainView) + b);
   for (const c of model.courses) {
     pages[c.href + 'index.html'] = coursePage(c, model, mainView);
     for (const u of c.units) for (const t of u.topics) pages[t.href + 'index.html'] = topicPage(t, model, mainView);
