@@ -51,6 +51,7 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 
 | Activity | Sport | Type | Topics | Route | Spec | Write-up |
 |---|---|---|---|---|---|---|
+| Frame by Frame | mtb | lab | Motion in One Dimension, Motion Graphs, Constant Acceleration and Free Fall, Vectors, Projectile Motion | `learning-lab/frame-by-frame/` | [spec](../../lesson-specifications/approved/physics/physics-u2-kinematics.md) | [docs/FRAME-BY-FRAME.md](../../docs/FRAME-BY-FRAME.md) |
 | Introduction to Physics | mtb | lesson | What Physics Is | `learning-lab/intro-to-physics/` | [spec](../../lesson-specifications/approved/physics/introToPhysicsLesson.md) | [docs/INTRO-TO-PHYSICS-LESSON.md](../../docs/INTRO-TO-PHYSICS-LESSON.md) |
 | Newton’s Laws of Motion | mtb | lesson | Vectors, Forces and Newton’s Laws, Free-Body Diagrams and Net Force, Slopes and Inclined Planes | `learning-lab/newtons-laws/` | [spec](../../lesson-specifications/approved/physics/NewtonPhysicsLesson.md) | [docs/NEWTONS-LAWS-LESSON.md](../../docs/NEWTONS-LAWS-LESSON.md) |
 | Jump Lab | mtb | lab | Projectile Motion | `learning-lab/jump-lab/` | — | — |

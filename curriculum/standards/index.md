@@ -161,3 +161,8 @@ The standards and open-textbook sections each lab cites in its reference list (a
 
 - [Common Core: HSG-CO (congruence, proving theorems)](https://www.thecorestandards.org/Math/Content/HSG/CO/)
 - [Common Core: Standards for Mathematical Practice (MP3)](https://www.thecorestandards.org/Math/Practice/)
+
+## Frame by Frame
+
+- [OpenStax College Physics 2e, Ch. 2: One-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/2-introduction-to-one-dimensional-kinematics)
+- [OpenStax College Physics 2e, Ch. 3: Two-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/3-introduction-to-two-dimensional-kinematics)

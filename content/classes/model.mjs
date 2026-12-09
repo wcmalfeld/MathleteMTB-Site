@@ -119,11 +119,13 @@ export function loadClasses() {
     return { ...a, sport, skillSet: new Set(a.skills) };
   });
 
-  // Which activities serve each topic (home topic first).
+  // Which activities serve each topic (home topic first). leadsOn: [topicIds] ranks an
+  // activity with the home lab on those topics too; between them, activities.mjs order decides.
   topics.forEach(t => {
     // listed: false keeps an activity live and tracked but off the topic pages (e.g. a lab a newer one replaced there).
+    const leads = a => a.home === t.id || !!(a.leadsOn && a.leadsOn.includes(t.id));
     t.activities = activities.filter(a => a.listed !== false && t.skills.some(s => a.skillSet.has(s.id)))
-      .sort((a, b) => (b.home === t.id) - (a.home === t.id));
+      .sort((a, b) => leads(b) - leads(a));
   });
   courses.forEach(c => { c.activityIds = new Set(c.units.flatMap(u => u.topics.flatMap(t => t.activities.map(a => a.id)))); });
 

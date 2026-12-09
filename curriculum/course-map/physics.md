@@ -5,13 +5,13 @@
 An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 13 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 16 of 55
 - **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
 | # | Unit | Topics | MTB activities |
 |---|---|---|---|
 | 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab |
-| 2 | Kinematics: The Science of Motion | 5 | Newton’s Laws of Motion, Jump Lab |
+| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab |
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab |
 | 4 | Work, Energy, and Power | 4 | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | — |
@@ -119,7 +119,8 @@ Position, distance and displacement, speed and velocity, and average and instant
 - `acceleration`: Calculate acceleration, including braking
 - `reference-frames`: Choose a coordinate system and sign convention for motion
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Frame by Frame (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Frame Count (`#frames`)
 
 ### Motion Graphs
 
@@ -135,7 +136,8 @@ Position-time, velocity-time and acceleration-time graphs: their slopes, their a
 - `area-displacement`: Find displacement from the area under a velocity-time graph
 - `sketch-graphs`: Sketch matching x-t, v-t and a-t graphs for a described motion
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 2: The Graphs (`#graphs`)
 
 ### Constant Acceleration and Free Fall
 
@@ -151,7 +153,8 @@ The constant-acceleration equations, stopping distances, and free fall with g = 
 - `free-fall`: Solve free-fall problems with g = 9.8 m/s²
 - `multi-stage`: Solve a two-stage motion problem, such as rolling in and then braking
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 3: Speed Up, Slow Down (`#brakes`)
 
 ### Vectors
 
@@ -168,6 +171,7 @@ Quantities with a size and a direction: components, adding vectors, and finding 
 - `resultant`: Find a resultant’s magnitude and direction
 
 **Covered by:**
+- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 4: Arrows (`#vectors`)
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
 
 ### Projectile Motion
@@ -186,6 +190,7 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 - `launch-variables`: Explain how takeoff speed and angle change a trajectory
 
 **Covered by:**
+- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 5: Air Time (`#air`)
 - Jump Lab (`learning-lab/jump-lab/`) (home topic)
 
 ## Unit 3: Forces and Newton’s Laws

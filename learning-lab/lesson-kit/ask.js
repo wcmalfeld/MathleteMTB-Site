@@ -12,6 +12,9 @@
 //         'interval' (interval notation or an inequality, interval.js),
 //         'monomial' (one simplified term, powers.js: answer, vars, positive, traps), 'sci' (scientific notation, scinot.js: answer, form, traps),
 //         'factored' (a polynomial in factored form, factor.js: answer, vars, traps)
+//         'quantity' (a number with its unit, quantity.js: answer and traps in q.unit, tolerance, expect: 'a speed, e.g. 7.5 m/s', show: the key as text;
+//                    or several boxes, q.fields: [{ id, label, answer, unit, traps, tolerance, expect, show }]);
+//                    a bare number or unreadable text is explained and not counted; a unit of the wrong kind is a counted wrong answer ('wrong-unit')
 //         'points' (plot ordered pairs on a grid, points.js: answer [[x, y]…], grid, traps)
 //         'congruence' (a typed triangle congruence statement, congruence.js: answer 'ABC≅DEF', traps [{ value, code, message }], mismatchCode)
 //         'proof' (a two-column proof with blanks chosen from banks, congruence.js checkProof: given, prove, rows, bank, statements)
@@ -34,6 +37,7 @@ import { checkFactored } from './factor.js';
 import { checkSci, parseSci, sciText, plainText } from './scinot.js';
 import { checkPoints, pointsGrid, pointsText } from './points.js';
 import { checkCongruence, checkProof, parseCongruence, congruenceText } from './congruence.js';
+import { checkQuantity, parseQuantity, unitOf, quantityText, KIND_EXAMPLES } from './quantity.js';
 
 // An option's text; op.said (optional) is what a screen reader hears instead, for notation such as ↔RF.
 const voiced = (text, said) => el('span', null, el('span', { 'aria-hidden': 'true' }, text), el('span', { class: 'ls-sr' }, said));
@@ -41,6 +45,15 @@ const voiced = (text, said) => el('span', null, el('span', { 'aria-hidden': 'tru
 const spoken = (text, speak) => { const s = speak && typeof text === 'string' ? speak(text) : null; return s && s !== text ? voiced(text, s) : text; };
 const optText = (op, speak) => (op.said ? voiced(op.text, op.said) : el('span', null, spoken(op.text, speak)));
 const digitsFor = tol => (tol >= 1 ? 0 : tol >= 0.1 ? 1 : 2);
+
+// Several quantities: a box left empty, unreadable or without its unit is explained and nothing is counted.
+function checkQuantities(fields, ans) {
+  const each = fields.map(f => ({ id: f.id, label: f.label, ...checkQuantity(f, (ans || {})[f.id]) }));
+  const open = ['empty', 'no-unit', 'unreadable'].map(c => each.find(e => e.code === c)).find(Boolean);
+  if (open) return { correct: false, code: open.code, fields: each, message: open.code === 'empty' && each.length > 1 ? 'Fill in every box first, with its unit.' : (each.length > 1 ? open.label + ': ' : '') + open.message };
+  const firstWrong = each.find(e => !e.correct);
+  return { correct: !firstWrong, fields: each, code: firstWrong ? firstWrong.code : 'correct', message: firstWrong ? firstWrong.message : null };
+}
 
 export function ask(q, o) {
   const P = o.progress, key = o.key || null;
@@ -140,6 +153,32 @@ export function ask(q, o) {
     read = () => input.value;
     lock = () => { input.readOnly = true; if (tiles) tiles.querySelectorAll('button').forEach(b => { b.disabled = true; }); };
     answerText = v => String(v || '').trim();
+  } else if (q.type === 'quantity') {
+    // One box, or several (q.fields: [{ id, label, answer, unit, traps, tolerance, expect, show }]), each a number with its unit.
+    const fields = q.fields || [{ id: 'v', label: q.label || 'Your answer, with its unit', answer: q.answer, unit: q.unit, traps: q.traps, tolerance: q.tolerance, expect: q.expect, show: q.show }];
+    const inputs = {}, grid = el('div', { class: 'ls-fields ls-quantities' });
+    fields.forEach(f => {
+      const iid = uid('q'), hid = uid('qh'), pid = uid('qp'), key = unitOf(f.unit);
+      const input = el('input', { id: iid, type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', class: 'ls-input ls-quantity-input', 'aria-describedby': hid + ' ' + pid });
+      const preview = el('p', { class: 'ls-small ls-expr-preview', id: pid, 'aria-live': 'polite' });
+      input.addEventListener('input', () => { const v = input.value.trim() ? parseQuantity(input.value) : null; preview.textContent = v && v.ok ? 'Reads as: ' + (v.unit ? quantityText(v.value, v.unit) : String(v.value).replace('-', '−') + ' (no unit yet)') : ''; });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+      inputs[f.id] = input;
+      grid.appendChild(el('div', { class: 'ls-field ls-field--wide' }, el('label', { for: iid }, f.label), input,
+        el('p', { class: 'ls-small ls-quantity-hint', id: hid }, 'Type the number and its unit: ' + (f.expect || (key ? KIND_EXAMPLES[key.kind] : 'e.g. 7.5 m/s')) + '.'), preview,
+        el('span', { class: 'ls-mark', 'data-for': f.id })));
+    });
+    area.appendChild(grid);
+    read = () => Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value]));
+    lock = () => Object.values(inputs).forEach(i => { i.readOnly = true; });
+    answerText = v => fields.map(f => (fields.length > 1 ? f.label + ': ' : '') + ((v[f.id] || '').trim() || '—')).join('; ');
+    marks = res => (res.fields || []).forEach(f => {
+      const m = grid.querySelector(`[data-for="${f.id}"]`), open = ['empty', 'unreadable', 'no-unit'].includes(f.code);
+      m.textContent = open ? '' : f.correct ? '✓ right' : '✗ not yet';
+      m.className = 'ls-mark ' + (f.correct ? 'is-right' : open ? '' : 'is-wrong');
+      inputs[f.id].setAttribute('aria-invalid', f.correct || open ? 'false' : 'true');
+    });
+    q._fields = fields;
   } else {
     const fields = q.type === 'number' ? [{ id: 'v', label: q.label || 'Your answer', answer: q.answer, tolerance: q.tolerance, unit: q.unit, traps: q.traps }] : q.fields;
     const inputs = {};
@@ -200,6 +239,7 @@ export function ask(q, o) {
     if (q.type === 'expression') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'monomial' || q.type === 'factored') { try { return exprText(parseExpr(q.answer)); } catch (e) { return q.answer; } }
     if (q.type === 'sci') { const v = parseSci(String(q.answer)); return v ? (q.form === 'standard' ? plainText(v.value) : sciText(v.value)) : String(q.answer); }
+    if (q.type === 'quantity') return q._fields.map(f => (q._fields.length > 1 ? f.label + ': ' : '') + (f.show || quantityText(f.answer, f.unit))).join('; ');
     if (q.type === 'equation' || q.type === 'inequality' || q.type === 'line' || q.type === 'interval') return q.answer.replace(/-/g, '−').replace(/<=/g, '≤').replace(/>=/g, '≥');
     return q._fields.map(f => (q._fields.length > 1 ? f.label + ': ' : '') + fmt(f.answer, digitsFor(f.tolerance)) + (f.unit ? ' ' + f.unit : '')).join('; ');
   }
@@ -225,6 +265,7 @@ export function ask(q, o) {
     if (q.type === 'monomial') return checkMonomial(q, ans);
     if (q.type === 'factored') return checkFactored(q, ans);
     if (q.type === 'sci') return checkSci(q, ans);
+    if (q.type === 'quantity') return checkQuantities(q._fields, ans);
     const r = checkFields(q._fields, ans, q.comboTraps);
     return q.type === 'number' ? { ...r.fields[0], fields: r.fields } : r;
   }
@@ -232,7 +273,7 @@ export function ask(q, o) {
     const ans = read();
     const res = grade(ans);
     marks(res);
-    if (res.code === 'empty' || res.code === 'unreadable' || (res.fields && res.fields.some(f => f.code === 'unreadable'))) {
+    if (res.code === 'empty' || res.code === 'unreadable' || res.code === 'no-unit' || (res.fields && res.fields.some(f => f.code === 'unreadable'))) {
       return say('info', res.message || (res.fields || []).map(f => f.message).find(Boolean) || 'Fill in every answer first.');
     }
     if (res.fields && res.fields.some(f => f.code === 'empty')) return say('info', 'Fill in every box first.');

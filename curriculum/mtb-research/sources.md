@@ -163,3 +163,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [Determining Spoke Length for Wheel Building, Park Tool (F12)](https://www.parktool.com/en-us/blog/repair-help/determining-spoke-length-for-wheel-building)
 - [O*NET 49-3091.00 Bicycle Repairers (F13)](https://www.onetonline.org/link/summary/49-3091.00)
 - [O*NET 51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers (F14)](https://www.onetonline.org/link/summary/51-9061.00)
+
+## Frame by Frame
+
+- [F1, F2: Tracker video analysis and modeling tool, Open Source Physics](https://opensourcephysics.github.io/tracker-website/)
+- [F4: standard acceleration of gravity, NIST CODATA](https://physics.nist.gov/cgi-bin/cuu/Value?gn)
+- [F5–F8: Building A Dirt Jump Or Freeride Park, IMBA Canada](https://imbacanada.com/?p=74686)
+- [F10: Crankworx](https://www.crankworx.com/)
+- [F11: Red Bull Rampage](https://www.redbull.com/us-en/events/red-bull-rampage)
+- [Careers: O*NET OnLine (27-4031.00, 19-2012.00, 17-2141.00)](https://www.onetonline.org/)

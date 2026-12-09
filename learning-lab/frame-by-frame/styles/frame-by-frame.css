@@ -1,0 +1,184 @@
+/* ============================================================
+   Frame by Frame (Mathlete MTB, Physics, Kinematics): one fictional clip of
+   a rider on Copperline's jump line, stepped frame by frame. Dark Mathlete
+   Lab ground with the MTB orange accent; the drawings sit on a light sheet.
+   Loaded after the lesson kit, its mission-shell styles, the Dream Line
+   styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .fbf.
+   Nothing relies on colour alone: the positive direction is a labelled "+"
+   arrow, negative values carry "−", the tangent is dashed and the chord
+   dotted, negative area is hatched-looking (dashed outline) and labelled.
+   ============================================================ */
+/* Public Sans has no −, ², Δ, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Frame Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+221A, U+2248, U+2192, U+2260, U+2080-2089;
+}
+.fbf {
+  --f-body: 'Frame Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Frame Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --dirt: #9A6B3F; --sky: #1D5C8C;
+  background: var(--bg);
+}
+.fbf .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.fbf .fbf-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.fbf .fbf-notes p, .fbf .fbf-note { margin: 4px 0; overflow-wrap: anywhere; }
+.fbf .fbf-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.fbf .fbf-facts, .fbf .fbf-recap { margin: 10px 0 0; }
+.fbf .fbf-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.fbf .fbf-desc { margin-top: 8px; }
+.fbf .fbf-fig { margin: 8px 0; max-width: 760px; }
+.fbf .fbf-tool, .fbf .fbf-live, .fbf .fbf-view, .fbf .fbf-stack { min-width: 0; }
+.fbf .fbf-tool { display: grid; gap: 10px; }
+.fbf .fbf-view { display: grid; gap: 10px; overflow-x: auto; }
+.fbf .fbf-stack { display: grid; gap: 8px; }
+.fbf .fbf-stack svg { max-width: 100%; height: auto; }
+.fbf .fbf-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.fbf .fbf-table td, .fbf .fbf-table th { overflow-wrap: anywhere; }
+
+/* readouts and controls */
+.fbf .fbf-readout { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0; }
+.fbf .fbf-readout > div { padding: 8px 10px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.fbf .fbf-readout dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); }
+.fbf .fbf-readout dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.fbf .fbf-steps, .fbf .fbf-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fbf .fbf-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.fbf .fbf-ctl-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.fbf .fbf-step, .fbf .fbf-toggle { min-height: 44px; min-width: 44px; }
+.fbf .fbf-toggle[aria-pressed="true"] { background: rgba(227, 106, 64, 0.18); border-color: var(--orange); color: var(--ink); }
+.fbf .fbf-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.fbf .fbf-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.fbf .fbf-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.fbf .fbf-fieldset { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; margin: 0; min-width: 0; }
+.fbf .fbf-select, .fbf .fbf-box { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.fbf .fbf-box { width: 100%; font-family: var(--f-mono); }
+.fbf .fbf-select:focus-visible, .fbf .fbf-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.fbf .fbf-check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.fbf .fbf-check input { width: 20px; height: 20px; }
+.fbf .fbf-pick { margin: 8px 0 0; padding: 8px 10px; background: var(--deep); border-radius: 6px; font-family: var(--f-mono); }
+.fbf .fbf-jumplab { padding: 12px; border: 1px solid rgba(227, 106, 64, 0.4); border-radius: 8px; background: var(--panel); }
+.fbf .fbf-jumplab a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold); font-weight: 600; }
+.fbf .fbf-jumplab a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* the kit's quantity boxes, in this lab */
+.fbf .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.fbf .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.fbf .ls-top .ls-back, .fbf .ls-skip, .fbf .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.fbf .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.fbf .ls-range { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.fbf .fbf-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.fbf .fbf-draw--line, .fbf .fbf-draw--air { max-width: 760px; }
+.fbf .fbf-draw--strip, .fbf .fbf-draw--bars { max-width: 640px; }
+.fbf .fbf-draw--drop { max-width: 300px; }
+.fbf .fbf-draw--vec { max-width: 460px; }
+.fbf .fbf-bg { fill: var(--paper); }
+.fbf .fbf-draw text { fill: var(--line); font-family: var(--f-mono); }
+.fbf .fbf-svg-small { font-size: 11px; }
+.fbf .fbf-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.fbf .fbf-mid { text-anchor: middle; }
+.fbf .fbf-end { text-anchor: end; }
+.fbf .fbf-ground { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.fbf .fbf-deck { fill: rgba(154, 107, 63, 0.35); stroke: var(--line); stroke-width: 1.5; }
+.fbf .fbf-gate { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.fbf .fbf-tower { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 3; }
+.fbf .fbf-board { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.fbf .fbf-path { fill: none; stroke: var(--sky); stroke-width: 2; stroke-dasharray: 6 5; }
+.fbf .fbf-track { stroke: var(--line); stroke-width: 2; }
+.fbf .fbf-tick { stroke: var(--line); stroke-width: 1.5; }
+.fbf .fbf-axis { stroke: rgba(16, 26, 32, 0.45); stroke-width: 1; }
+.fbf .fbf-rider circle { fill: none; stroke: var(--line); stroke-width: 2; }
+.fbf .fbf-rider line { stroke: var(--line); stroke-width: 2; }
+.fbf .fbf-rider .fbf-rider-dot { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.fbf .fbf-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.fbf .fbf-arrow polygon { fill: var(--line); }
+.fbf .fbf-arrow--plus line { stroke: var(--sky); stroke-width: 2; }
+.fbf .fbf-arrow--plus polygon { fill: var(--sky); }
+.fbf .fbf-arrow--v line { stroke: var(--hi); stroke-width: 3; }
+.fbf .fbf-arrow--v polygon { fill: var(--hi); }
+.fbf .fbf-arrow--sum line { stroke: var(--line); stroke-width: 3.5; stroke-dasharray: 9 4; }
+.fbf .fbf-leg { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.fbf .fbf-strobe { fill: var(--sky); stroke: var(--line); stroke-width: 1; }
+.fbf .fbf-glove { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.fbf .fbf-proj { stroke: rgba(16, 26, 32, 0.35); stroke-width: 1; stroke-dasharray: 2 3; }
+.fbf .fbf-proj-dot { fill: var(--line); }
+.fbf .fbf-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.fbf .fbf-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+/* the graphs (plot.js on the dark ground) */
+.fbf .ms-line.fbf-l-x, .fbf .ms-line.fbf-l-v, .fbf .ms-line.fbf-l-a { stroke: var(--orange); stroke-width: 2.5; }
+.fbf .ms-line.fbf-l-tan { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 8 5; }
+.fbf .ms-line.fbf-l-chord { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 4; }
+.fbf .ms-mark.fbf-m-tan { fill: var(--gold); }
+.fbf .ms-mark.fbf-m-chord { fill: var(--ink); }
+.fbf .ms-vline.fbf-cursor { stroke: var(--gold); stroke-width: 1.5; }
+.fbf .ms-hline.fbf-zero { stroke: var(--soft); stroke-width: 1; }
+.fbf .ms-poly.fbf-p-pos { fill: rgba(227, 106, 64, 0.3); stroke: var(--orange); stroke-width: 1; }
+.fbf .ms-poly.fbf-p-neg { fill: rgba(29, 92, 140, 0.35); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* ---------- opening art ---------- */
+.fbf .fbf-open-fig { margin: 0; }
+.fbf .fbf-open-fig figcaption { margin-top: 6px; }
+.fbf .fbf-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.fbf .fbf-open-notes { margin-top: 12px; }
+
+/* ---------- the Run Report ---------- */
+.fbf .fbf-rr, .fbf .fbf-rr * { min-width: 0; }
+.fbf .fbf-rr section { margin: 14px 0; }
+.fbf .fbf-rr > .fbf-noprint { margin-bottom: 18px; }
+.fbf .fbf-rr-clip { margin: 10px 0; }
+.fbf .fbf-rr-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.fbf .fbf-rr-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.fbf .fbf-rr-plots { display: grid; gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px; }
+.fbf .fbf-rr-plot { width: 100%; height: auto; }
+.fbf .fbf-rr-note { margin: 8px 0; }
+.fbf .fbf-rr-note-h { margin: 0; font-weight: 600; }
+.fbf .fbf-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .fbf .fbf-svg-small { font-size: 13px; }
+  .fbf .fbf-rr-plots { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fbf .fbf-draw *, .fbf .fbf-stack * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the clip across the top, five blocks in two columns, then the written answers, the sources and the disclaimers. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .fbf .ls-top, .fbf .ms-crumbs, .fbf .ls-section-foot, .fbf .fbf-noprint, .fbf .ms-mission > .ls-section-head, .fbf .ls-skip { display: none; }
+  .fbf, .fbf .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .fbf, .fbf .ls-wrap, .fbf .ls-main, .fbf .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .fbf .fbf-rr, .fbf .fbf-rr h2, .fbf .fbf-rr h3, .fbf .fbf-rr p, .fbf .fbf-rr b, .fbf .fbf-rr span, .fbf .fbf-rr th, .fbf .fbf-rr td, .fbf .fbf-rr a, .fbf .fbf-rr li, .fbf .fbf-rr .ls-kicker, .fbf .fbf-rr .ls-small { color: #000 !important; }
+  .fbf .fbf-rr h2 { font-size: 13pt; margin: 0 0 2px; }
+  .fbf .fbf-rr h3 { font-size: 9.5pt; margin: 2px 0; }
+  .fbf .fbf-rr p, .fbf .fbf-rr th, .fbf .fbf-rr td, .fbf .fbf-rr li { font-size: 7.5pt; line-height: 1.15; }
+  .fbf .fbf-rr section { margin: 3px 0 0; break-inside: avoid; }
+  .fbf .fbf-rr-clip { margin: 2px 0; }
+  .fbf .fbf-rr-clip .fbf-draw { max-height: 1.3in; width: auto; margin: 0 auto; background: #fff; }
+  .fbf .fbf-rr .fbf-bg { fill: #fff; }
+  .fbf .fbf-rr-grid { grid-template-columns: 1fr 1fr; gap: 0.06in 0.18in; }
+  .fbf .fbf-rr-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .fbf .fbf-rr-plots { grid-template-columns: repeat(3, 1fr); gap: 2px; margin: 0; }
+  .fbf .fbf-rr-plot { max-height: 0.9in; }
+  .fbf .fbf-rr-plot text { fill: #000; font-size: 9px; }
+  .fbf .fbf-rr .ms-line { stroke: #000 !important; }
+  .fbf .fbf-rr .ls-small, .fbf .fbf-rr .ls-kicker { font-size: 7pt; }
+  .fbf .fbf-rr .ls-table-wrap { overflow: visible; }
+  .fbf .fbf-rr .ls-table th, .fbf .fbf-rr .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .fbf .fbf-rr .ls-table td *, .fbf .fbf-rr .ls-table th * { font-size: inherit; }
+  .fbf .fbf-rr-notes { columns: 2; column-gap: 0.18in; }
+  .fbf .fbf-rr-notes h3 { column-span: all; }
+  .fbf .fbf-rr-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen). */
+  .fbf .fbf-rr .fbf-written { font-size: 7pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .fbf .fbf-rr .fbf-sources li { margin: 0; font-size: 6.5pt; }
+  .fbf .fbf-rr .fbf-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
+  .fbf .fbf-rr .fbf-notes p { font-size: 6.5pt; line-height: 1.12; margin: 0 0 2px; }
+}

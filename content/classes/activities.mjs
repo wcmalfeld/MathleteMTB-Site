@@ -590,6 +590,10 @@ const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(
 import { questionKinds as runoffKinds, skillOf as runoffSkill } from '../../learning-lab/runoff/logic/questions.js';
 const runoffQuestionSkills = Object.fromEntries(Object.entries(runoffKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(runoffSkill))]]));
 
+// Frame by Frame (Physics Unit 2, Kinematics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/frame-by-frame/logic/questions.js).
+import { questionKinds as fbfKinds, skillOf as fbfSkill } from '../../learning-lab/frame-by-frame/logic/questions.js';
+const FRAME_BY_FRAME = Object.fromEntries(Object.entries(fbfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(fbfSkill))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -1460,6 +1464,39 @@ export const ACTIVITIES = [
   },
 
   // ---------- Physics (content/classes/physics.mjs) ----------
+  // Frame by Frame comes before Jump Lab and leads on Projectile Motion (Lesson 5),
+  // so it is listed first there (spec B1); Jump Lab stays listed second.
+  {
+    id: 'frame-by-frame',
+    title: 'Frame by Frame',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/frame-by-frame/',
+    image: null,
+    home: 'phys1.kinematics',
+    leadsOn: ['phys1.projectile-motion'],
+    summary: 'Clip 01: step through one fictional clip of a rider on a bike park jump line, frame by frame. Turn frames into seconds, read the run’s motion graphs, work out a braking zone and measure g from a dropped glove, split velocities into components, and predict the jump’s airtime, peak and touchdown, then check it in Jump Lab. Ends with a printable Run Report.',
+    objectives: [
+      'Turn frame counts into times, and find distance, displacement, average and instantaneous velocity and acceleration, with signs',
+      'Read slopes and areas on position–time and velocity–time graphs, and match the three motion graphs',
+      'Choose and use the constant-acceleration equations, including stopping distance and free fall with g = 9.8 m/s²',
+      'Find vector components, add and subtract vectors, and find a resultant’s size and direction',
+      'Treat the horizontal and vertical motion of a jump separately to predict airtime, peak, range and touchdown'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (5 lessons)',
+    parts: ['5 lessons', 'Frame scrubber', 'Graph bench', 'Braking bench', 'Drop', 'Equation picker', 'Vector board', 'Air frames', 'Ride-Data Analyst (15)', 'Run Report'],
+    skills: [...new Set(Object.values(FRAME_BY_FRAME).flat())],
+    stages: {
+      'phys1.kinematics': { route: 'frames', label: 'Lesson 1: Frame Count' },
+      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: The Graphs' },
+      'phys1.accelerated-motion': { route: 'brakes', label: 'Lesson 3: Speed Up, Slow Down' },
+      'phys1.vectors': { route: 'vectors', label: 'Lesson 4: Arrows' },
+      'phys1.projectile-motion': { route: 'air', label: 'Lesson 5: Air Time' }
+    },
+    tracking: { gameId: 'frame-by-frame', questions: FRAME_BY_FRAME }
+  },
   {
     id: 'intro-to-physics',
     title: 'Introduction to Physics',

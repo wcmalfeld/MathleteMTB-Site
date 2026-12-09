@@ -433,7 +433,7 @@ const __physics = (() => {
  * rider is a point mass, no in-flight input.
  */
 
-const G = 9.80665; // standard gravity, m/s²
+const G = 9.8; // gravity, m/s² (9.8 across the Physics course)
 const EPS = 1e-9;
 
 const degToRad = (d) => (d * Math.PI) / 180;
@@ -686,9 +686,9 @@ const CHALLENGES = [
       'More airtime × horizontal speed (vₓ = v₀ cos θ) = more distance. Try somewhere in the mid-20s.',
     ],
     solution: [
-      'Convert speed: 18 mph × 5280/3600 = 26.4 ft/s. Use g = 32.17 ft/s².',
+      'Convert speed: 18 mph × 5280/3600 = 26.4 ft/s. Use g = 32.2 ft/s².',
       'Try θ = 25°: vₓ = 26.4·cos 25° = 23.93 ft/s, vᵧ = 26.4·sin 25° = 11.16 ft/s.',
-      'Landing time: t = [11.16 + √(11.16² + 2·32.17·(0 − (−2)))] / 32.17 = (11.16 + 15.91)/32.17 = 0.841 s.',
+      'Landing time: t = [11.16 + √(11.16² + 2·32.2·(0 − (−2)))] / 32.2 = (11.16 + 15.91)/32.2 = 0.841 s.',
       'Distance: x = 23.93 × 0.841 = 20.1 ft → right in the 18–22 ft zone. ✓',
       'Any angle from about 20° to 30° works at this speed.',
     ],
@@ -724,10 +724,10 @@ const CHALLENGES = [
       'Solve for v: v = √( g x² / (2 cos²θ · (y₀ − yL + x tanθ)) ).',
     ],
     solution: [
-      'Known: x = 24 ft, θ = 18°, y₀ = 2 ft, yL = 0 ft, g = 32.17 ft/s².',
+      'Known: x = 24 ft, θ = 18°, y₀ = 2 ft, yL = 0 ft, g = 32.2 ft/s².',
       'tan 18° = 0.3249, cos² 18° = 0.9045.',
       'Denominator: 2 × 0.9045 × (2 − 0 + 24 × 0.3249) = 2 × 0.9045 × 9.798 = 17.72.',
-      'Numerator: g x² = 32.17 × 576 = 18,532.',
+      'Numerator: g x² = 32.2 × 576 = 18,532.',
       'v = √(18,532 / 17.72) = √1,045.6 = 32.33 ft/s.',
       'Convert: 32.33 × 3600/5280 = 22.05 mph. Anything slower lands in the gap. ✓',
     ],
@@ -757,7 +757,7 @@ const CHALLENGES = [
     solution: [
       'Choose v₀ = 22 mph = 32.27 ft/s and try θ = 26°.',
       'vₓ = 32.27 cos 26° = 29.00 ft/s, vᵧ = 32.27 sin 26° = 14.14 ft/s.',
-      't = [14.14 + √(14.14² + 2·32.17·(1 − (−3)))] / 32.17 = (14.14 + 21.39)/32.17 = 1.104 s.',
+      't = [14.14 + √(14.14² + 2·32.2·(1 − (−3)))] / 32.2 = (14.14 + 21.39)/32.2 = 1.104 s.',
       'x = 29.00 × 1.104 = 32.0 ft → dead center. ✓',
       'Other answers exist, e.g. faster with a flatter lip. Every solution is a point on a curve in (speed, angle) space.',
     ],
@@ -791,7 +791,7 @@ const CHALLENGES = [
       'Use Compare to put both side by side. Look at flight time and max height.',
     ],
     solution: [
-      'Jump 1: 20 mph at 33° → vₓ = 24.60, vᵧ = 15.98 ft/s → t = 2·15.98/32.17 = 0.993 s → x = 24.4 ft. ✓',
+      'Jump 1: 20 mph at 33° → vₓ = 24.60, vᵧ = 15.98 ft/s → t = 2·15.98/32.2 = 0.993 s → x = 24.4 ft. ✓',
       'Jump 2: 22 mph at 23° → vₓ = 29.70, vᵧ = 12.61 ft/s → t = 0.784 s → x = 23.3 ft. ✓',
       'Same distance, but Jump 1 has 27% more airtime and peaks at 4.0 ft vs 2.5 ft.',
       'On flat ground x = v² sin(2θ)/g — the trade-off between v and θ is visible right in the formula.',
@@ -825,7 +825,7 @@ const CHALLENGES = [
       'v₀ = 22 mph × 5280/3600 = 32.27 ft/s.',
       'vₓ = 32.27 cos 15° = 31.17 ft/s, vᵧ = 32.27 sin 15° = 8.35 ft/s.',
       'Drop: y₀ − yL = 2 − (−1) = 3 ft, so 2g·3 = 193.0.',
-      't = [8.35 + √(69.74 + 193.0)] / 32.17 = (8.35 + 16.21)/32.17 = 0.763 s.',
+      't = [8.35 + √(69.74 + 193.0)] / 32.2 = (8.35 + 16.21)/32.2 = 0.763 s.',
       'x = 31.17 × 0.763 = 23.8 ft. ✓',
     ],
     explanation:
@@ -1661,7 +1661,7 @@ function missionHTML(c) {
     ${fb ? `<div class="block">${fb}</div>` : ''}${jumps}
     ${st.solved ? `<div class="block"><div class="eyebrow">Why it works</div><p style="margin:0">${esc(c.explanation)}</p></div>` : ''}
     <div class="block"><div class="eyebrow">Hints</div>${hintsShown.map((h, i) => `<div class="hint"><b>${i + 1}</b>${esc(h)}</div>`).join('')}${hintBtn || '<span style="font-size:13px;color:var(--muted)">All hints shown.</span>'}</div>
-    <div class="block"><div class="eyebrow">Worked solution</div>${st.solution ? `<ol class="steps">${c.solution.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p style="margin:0;font-size:12px;color:var(--muted)">Worked in feet and ft/s, with g = 32.17 ft/s².</p>` : `<button class="btn small" id="solBtn" ${solOk ? '' : 'disabled'}>Show worked solution</button>${solOk ? '' : '<span style="font-size:13px;color:var(--muted)"> Unlocks after your first attempt.</span>'}`}</div>
+    <div class="block"><div class="eyebrow">Worked solution</div>${st.solution ? `<ol class="steps">${c.solution.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p style="margin:0;font-size:12px;color:var(--muted)">Worked in feet and ft/s, with g = 32.2 ft/s².</p>` : `<button class="btn small" id="solBtn" ${solOk ? '' : 'disabled'}>Show worked solution</button>${solOk ? '' : '<span style="font-size:13px;color:var(--muted)"> Unlocks after your first attempt.</span>'}`}</div>
     <div class="block row">${idx > 0 ? `<button class="btn small ghost" data-ch="${CHALLENGES[idx - 1].id}">← Previous</button>` : ''}${idx < CHALLENGES.length - 1 ? `<button class="btn small${st.solved ? '' : ' ghost'}" data-ch="${CHALLENGES[idx + 1].id}" style="margin-left:auto">Next mission →</button>` : ''}</div>`;
 }
 
@@ -1708,7 +1708,7 @@ const EQ = [
   { name: 'Peak height', f: 'y_max = y₀ + (v₀ sinθ)² / 2g', s: 'How high above the datum you get at the top of the arc.', a: 'From vᵧ² = (v₀ sinθ)² − 2g(y − y₀) with vᵧ = 0.' },
   { name: 'Path shape y(x)', f: 'y = y₀ + x tanθ − g x² / (2 v₀² cos²θ)', s: 'Eliminate time and the path itself is a parabola in x.', a: 'Substitute t = x / (v₀ cosθ) into y(t). This is the curve drawn on the canvas.', adv: true },
 ];
-const DEFS = [['v₀', 'takeoff speed (along the lip)'], ['θ', 'launch angle above horizontal'], ['g', 'gravity, 32.17 ft/s² or 9.81 m/s²'], ['t', 'time since leaving the lip'], ['y₀', 'lip height above the datum (y = 0)'], ['y_L', 'landing deck height'], ['x_L', 'horizontal distance to touchdown'], ['vₓ, vᵧ', 'horizontal and vertical parts of velocity']];
+const DEFS = [['v₀', 'takeoff speed (along the lip)'], ['θ', 'launch angle above horizontal'], ['g', 'gravity, 32.2 ft/s² or 9.8 m/s²'], ['t', 'time since leaving the lip'], ['y₀', 'lip height above the datum (y = 0)'], ['y_L', 'landing deck height'], ['x_L', 'horizontal distance to touchdown'], ['vₓ, vᵧ', 'horizontal and vertical parts of velocity']];
 
 function renderWorkbench() {
   const host = $('#wbContent');
@@ -1731,7 +1731,7 @@ function substitutionHTML() {
   if (c && c.type === 'calculate' && chState(c.id).answer === null) return '<p class="hidden-note">Locked during this mission. Work it out by hand, lock in your answer, then this tab shows the full calculation.</p>';
   if (S.blind && !S.revealed) return '<p class="hidden-note">Hidden until the tutor reveals the jump.</p>';
   const m = met();
-  const gU = m ? 9.81 : 32.17, vu = U.UNIT_SYSTEMS[S.units].velocity, lu = unitOf('length');
+  const gU = m ? 9.8 : 32.2, vu = U.UNIT_SYSTEMS[S.units].velocity, lu = unitOf('length');
   const g = U.gFromSI(P.G, S.units);
   const v0d = U.speedFromSI(S.vars.speed, S.units), v0 = U.velocityFromSI(S.vars.speed, S.units);
   const th = S.vars.angle, rad = P.degToRad(th);
