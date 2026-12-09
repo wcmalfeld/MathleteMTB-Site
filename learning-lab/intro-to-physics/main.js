@@ -39,7 +39,7 @@ function onComplete(s) {
 function backLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
   if (/^(learning-lab\/[a-z0-9-]+\/|classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: 'Back' };
-  return { href: '../../classes/trail-physics/introduction-to-physics/', label: 'Trail Physics: Module 1' };
+  return { href: '../../classes/physics/introduction-to-physics/', label: 'Physics: Unit 1' };
 }
 
 mount(document.getElementById('intro-to-physics'), { onAttempt, onComplete, onReset, backLink: backLink() });

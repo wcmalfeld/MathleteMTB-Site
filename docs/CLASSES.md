@@ -29,7 +29,7 @@ topic button → the right stage. A topic the lab doesn't teach links to its top
 page. Topic pages stay (objectives, standards, every activity), listed under
 "What you'll learn in this unit". A unit with no lab of this sport is one short
 row ("Lab coming soon", or "Coming to Mathlete Ski" with the other sport's lab).
-The physics pathway's course pages keep the expandable list. Signed-in students
+Physics uses the same unit cards. Signed-in students
 see a ✓ on each topic button they've practised.
 
 **Straight to the right page.** A topic button opens its stage directly (the lab's
@@ -198,40 +198,28 @@ Progress is stored against skill ids, so:
 
 ## Physics
 
-Built from [lesson-specifications/approved/physics/collegePhysics.md](../lesson-specifications/approved/physics/collegePhysics.md), Phase 1
-(the curriculum architecture). It lives inside Classes as two more courses:
+**One full-year course, laid out like the math courses.** It was built 2026-12-08 from the approved blueprint [product-specs/physicsCourseBlueprint.md](../product-specs/physicsCourseBlueprint.md). It replaces the two-course pathway from `collegePhysics.md` (Trail Physics and Trail Technology, with its own dashboard and module statuses).
 
 | Page | Address |
 |---|---|
-| The pathway dashboard: both courses, 9 units, 28 modules, the lab library | `/classes/physics/` |
-| Trail Physics (Mechanics & Energy, units 1–6, 17 modules) | `/classes/trail-physics/` |
-| Trail Technology (Electricity, Magnetism & Optics, units 7–9, 11 modules) | `/classes/trail-technology/` |
-| A module | `/classes/trail-physics/uniform-circular-motion/` |
+| The course: 12 units, 55 topics, one unit card each | `/classes/physics/` |
+| A topic | `/classes/physics/projectile-motion/` |
+| The retired pathway's pages | `/classes/trail-physics/…` and `/classes/trail-technology/…`: redirect pages (noindex), generated from `MOVED` in `physics.mjs`, to the same topic where it still exists, else the course |
 
-- **Content:** `content/classes/physics.mjs`. A module is a Classes topic
-  with extra fields: `hook`, `concepts`, `math`, `experiences` (lab ids),
-  `category`, `status` and an optional `note` on the model's assumptions.
-  Ids are permanent, as for every topic.
-- **Status:** each module has a content status (Planned → … → Published).
-  Until a module is Published its pages say "Lesson coming". All 28 are
-  Planned for now. `docs/PHYSICS-ROADMAP.md` is generated with the status,
-  category and labs of every module, for the content team.
-- **Labs already linked:** Jump Lab (Module 6), Berm Lab (Module 9, plus the
-  skills it touches in Modules 2, 3 and 8) and Gear Ratio Lab (Module 13).
-  They're Lab tools (`tool:` in `activities.mjs`), so their question kinds
-  stay registered in `progress.sql`; `curriculum.sql` only links them to
-  physics skills.
-- **Progress states** (js/classes.js `moduleState`): Not started, In
-  progress (some skills), Practiced (every skill), Mastered (every skill,
-  with at least 2 of its 5 most recent first tries counted and 80% of them
-  right). `curriculum_progress()` now also returns `recent` and `recent_ok`
-  per skill, so newer work replaces older.
-- **Lessons** (type `lesson`, built on the [lesson kit](LESSON-KIT.md), both
-  status `review`): Module 1, [Introduction to Physics](INTRO-TO-PHYSICS-LESSON.md),
-  and Module 7, [Newton's Laws of Motion](NEWTONS-LAWS-LESSON.md).
-- **Not built yet:** lesson content for the other 26 modules, the 21 planned labs, the Explore,
-  Apply and Engineer levels inside lessons, and teacher assignments (these
-  wait for classes and assignments in the multi-org plan).
+**Content:** `content/classes/physics.mjs`. It has the same fields as `curriculum.mjs`, and a unit's `desc` is its central question. The course keeps the id `phys1` and the 17 Trail Physics topic ids that still fit, so saved progress carries over. `phys2` is gone; nothing had linked to it. Skills that were dropped are marked inactive by `curriculum.sql`, not deleted.
+
+**Labs already linked:**
+- Introduction to Physics: Unit 1.
+- Jump Lab: Unit 2.
+- Newton's Laws of Motion: Unit 3.
+- Berm Lab: Unit 6, and the skills it touches in Units 1 and 3.
+- Gear Ratio Lab: Unit 7.
+
+Berm Lab's banking and centripetal-force questions now count toward the new topics Banked Turns and Flat Turns. The Newton lesson's free-body, net-force and incline questions count toward Free-Body Diagrams and Slopes.
+
+**Signature labs:** each unit gets one, on the mission shell, built through the four-gate workflow in the blueprint's build order, Unit 2 first. As each one ships, the older lesson or tool on those topics gets `listed: false`.
+
+**Progress:** the same as every course (topic status and mastery in `js/classes.js`). The old module states in `js/classes.js` are unused now.
 
 After a change: `node scripts/build-classes.mjs`, then
 `node scripts/build-catalog.mjs`, then re-run `supabase/curriculum.sql`

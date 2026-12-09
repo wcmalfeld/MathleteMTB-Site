@@ -1,538 +1,505 @@
 // ============================================================
-// CLASSES: Physics (data only). From lesson-specifications/approved/physics/collegePhysics.md.
+// CLASSES: Physics (data only). From product-specs/physicsCourseBlueprint.md
+// (approved 2026-12-08), which supersedes the two-course pathway of
+// lesson-specifications/approved/physics/collegePhysics.md.
 //
-//   Physics (a pathway)
-//     -> Course (Trail Physics, Trail Technology)
-//       -> Unit (numbered 1–9 across both courses)
-//         -> Module (a Classes topic) -> Skills (measurable objectives)
+//   Physics (one full-year course, like Algebra 1 and Geometry)
+//     -> 12 Units -> Topics (one lesson each) -> Skills
 //
-// The reference curriculum is CMU's Open Learning Initiative College
-// Physics 1 and 2: 28 modules. Every module is listed here even before its
-// lesson exists, with a content status (STATUSES below). Only 'published'
-// modules are shown to students as finished lessons; the rest say plainly
-// that the lesson is still coming.
-//
-// Same rules as curriculum.mjs: IDS ARE PERMANENT (progress is stored
-// against skill ids). Module id = <course id>.<slug>; skill id =
-// <module id>.<skill slug>. After editing, run
+// Same shape and rules as curriculum.mjs (see its header): IDS ARE
+// PERMANENT. The course keeps the id `phys1` and the topic ids of the old
+// Trail Physics course where a topic still fits, so progress carries over.
+// A skill removed from here is marked inactive by curriculum.sql, never
+// deleted. Topic id = phys1.<slug>; skill id = phys1.<slug>.<skill slug>.
+// After editing, run
 //   node scripts/build-classes.mjs
 //
-// Module fields (on top of the usual topic fields slug, title, desc, mtb,
-// skills, prereq):
-//   hook         the riding question the module starts from (PRD 6.1)
-//   concepts     the physics concepts it covers
-//   math         the key equations, as plain text
-//   experiences  ids from LABS: the interactive activities it will use
-//   category     'core' | 'engineering' | 'extension' (PRD 5), for content
-//                developers; shown in docs/PHYSICS-ROADMAP.md, not to students
-//   status       a key of STATUSES (PRD 11.2)
-//   note         optional: what the model assumes, shown on the module page
+// Every unit gets one signature lab on the mission shell (one mission per
+// topic), built through the four-gate lesson workflow (curriculum/workflow.md).
+// The unit's `desc` is its central question.
 // ============================================================
 
-export const STATUSES = {
-  planned: 'Planned',
-  drafting: 'Content drafting',
-  visuals: 'Visual development',
-  interactive: 'Interactive activity development',
-  assessment: 'Assessment development',
-  review: 'Review',
-  published: 'Published'
-};
-
-export const CATEGORIES = {
-  core: 'Core MTB physics',
-  engineering: 'Bike engineering',
-  extension: 'Science extension'
-};
-
-export const PATHWAY = {
-  id: 'physics',
-  slug: 'physics',
-  name: 'Physics',
-  card: 'A complete physics pathway taught through mountain biking: motion, jumps, cornering, energy, suspension and brakes, then the electricity, magnetism and optics inside modern bikes.',
-  description: 'A complete physics curriculum taught through mountain biking, from kinematics and projectile motion to circuits and optics. Two courses, nine units, 28 modules.',
-  intro: 'Why does a bigger jump send you farther? Why does a wider line through a berm carry more speed? Where does your speed go when you brake? Start with the ride, make a prediction, then find the physics that explains it.',
-  reference: 'Modelled on Carnegie Mellon University’s Open Learning Initiative College Physics 1 and 2.'
-};
-
-// The interactive activities the modules use (PRD 4 and 7). `flagship`
-// marks the 23 labs of the PRD's lab library. `activity` names an entry in
-// activities.mjs once a lab exists; the rest are planned.
-export const LABS = [
-  { id: 'bike-anatomy', name: 'The Physics of a Mountain Bike', activity: 'intro-to-physics', desc: 'Select a part of the bike (wheels, tires, suspension, brakes, drivetrain or frame) and see the physics it runs on.' },
-  { id: 'math-toolkit', name: 'MTB Math Toolkit', flagship: true, desc: 'A practice area used across every module: rearranging equations, unit conversions, ratios, right triangles, basic trig and reading graphs.' },
-  { id: 'trail-measurement-lab', name: 'Trail Measurement Lab', desc: 'Pick a measurement task (a jump’s height, a timing-gate speed, a slope’s grade, suspension travel) and work with real-looking data, units and uncertainty.' },
-  { id: 'trail-speed-lab', name: 'Trail Speed Lab', flagship: true, desc: 'Control a rider on a straight trail (start, speed, acceleration, braking) and watch live position-, velocity- and acceleration-time graphs.' },
-  { id: 'vector-lab', name: 'Vector Lab', flagship: true, desc: 'Add, subtract and resolve vectors on a trail map, and find the resultant of a ride in two directions.' },
-  { id: 'jump-lab', name: 'Jump Lab', flagship: true, activity: 'jump-lab', desc: 'Set the speed, angle and heights of a jump, predict the landing, send it, and check the projectile-motion maths.' },
-  { id: 'force-lab', name: 'MTB Force Lab', flagship: true, activity: 'newtons-laws', desc: 'Adjust pedalling force, braking, rolling resistance, gravity and mass, and watch a live free-body diagram, net force and acceleration.' },
-  { id: 'traction-lab', name: 'Traction Lab', flagship: true, desc: 'Explore friction between tire and trail with a simplified model: normal force, coefficient of friction, and where grip runs out.' },
-  { id: 'incline-lab', name: 'Incline Lab', desc: 'Resolve the forces on a rider climbing or descending a slope.' },
-  { id: 'suspension-lab', name: 'Suspension Lab', flagship: true, desc: 'Change spring stiffness, moving mass and initial compression, and watch an ideal spring-mass system oscillate; damping comes as a separate, advanced model.' },
-  { id: 'berm-lab', name: 'Berm Lab', flagship: true, activity: 'berm-lab', desc: 'Pick a tight, middle or wide line, set the speed, bank the berm, and see the forces, lean and grip demand of a corner.' },
-  { id: 'trail-energy-lab', name: 'Trail Energy Lab', flagship: true, desc: 'Shape a trail profile, set the start height, mass and speed, add losses, and watch potential, kinetic and elastic energy trade places.' },
-  { id: 'power-lab', name: 'MTB Power Lab', flagship: true, desc: 'A virtual climb: set the masses, elevation gain, time and speeds, and calculate work, change in kinetic energy, average power and power-to-weight.' },
-  { id: 'impact-lab', name: 'MTB Impact Lab', flagship: true, desc: 'A simplified collision model: the same change in momentum over different times, and what that does to the average force. Hypothetical scenarios only.' },
-  { id: 'wheel-gear-lab', name: 'Wheel & Gear Lab', flagship: true, desc: 'Build a drivetrain (crank length, chainring, cog, wheel size, pedal torque) and see gear ratio, wheel torque, angular velocity and speed.' },
-  { id: 'hydraulic-brake-lab', name: 'Hydraulic Brake Lab', flagship: true, desc: 'A simplified hydraulic brake: lever force, piston areas, fluid pressure and piston travel.' },
-  { id: 'air-pressure-lab', name: 'Air & Pressure Lab', desc: 'Pressure and volume in tires and air springs.' },
-  { id: 'wave-lab', name: 'Vibration & Wave Lab', flagship: true, desc: 'Change frequency, amplitude, wavelength and wave speed, and combine two waves to see interference.' },
-  { id: 'brake-heat-lab', name: 'Brake Heat Lab', flagship: true, desc: 'Estimate how much a hypothetical rotor heats up when a rider brakes, with every assumption stated.' },
-  { id: 'tire-pressure-lab', name: 'Tire Pressure Lab', desc: 'How gas temperature, pressure and volume are related in a tire.' },
-  { id: 'emtb-anatomy', name: 'Anatomy of an Electric Mountain Bike', desc: 'Explore the motor, battery, controller, sensors, lights and computer, and how energy flows between them.' },
-  { id: 'electric-charge-lab', name: 'Electric Charge Lab', desc: 'Place positive and negative charges and see the forces and electric field they make.' },
-  { id: 'ebike-battery-lab', name: 'E-Bike Battery Lab', flagship: true, desc: 'Change a battery’s voltage and charge and see how electric potential and stored energy are related.' },
-  { id: 'circuit-lab', name: 'Circuit Lab', flagship: true, desc: 'Set voltage and resistance and see the current, power and energy use; then build series and parallel bike-light circuits.' },
-  { id: 'magnetic-motor-lab', name: 'Magnetic Motor Lab', flagship: true, desc: 'See how a magnetic field pushes on a current, and how that turns a motor.' },
-  { id: 'generator-lab', name: 'Generator Lab', flagship: true, desc: 'Move a magnet through a coil; change its speed, the number of loops and the field strength, and watch the induced voltage.' },
-  { id: 'wireless-lab', name: 'Wireless Technology Lab', flagship: true, desc: 'Explore the electromagnetic spectrum and the frequencies GPS, Bluetooth and bike sensors use.' },
-  { id: 'light-lens-lab', name: 'Light & Lens Lab', flagship: true, desc: 'Trace rays through mirrors and lenses: reflection, refraction, focal points and images.' },
-  { id: 'vision-lab', name: 'Vision Lab', flagship: true, desc: 'A simplified eye: change the lens shape and focal distance and see how an image forms. Physics only, not a vision test.' },
-  { id: 'light-wave-lab', name: 'Light Wave Lab', flagship: true, desc: 'Interference, diffraction and polarization of light, including how polarized lenses cut glare.' }
-];
-
-const M = (slug, title, f) => ({ slug, title, status: 'planned', mtb: null, prereq: [], ...f });
+const T = (slug, title, desc, hooks, skills, extra) => ({ slug, title, desc, hooks: hooks || null, skills, ...(extra || {}) });
 
 export const PHYSICS_COURSES = [
-  // ===================================================== TRAIL PHYSICS
   {
-    id: 'phys1', slug: 'trail-physics', name: 'Trail Physics', order: 5, art: 'ride', subject: 'Physics', pathway: 'physics',
-    level: 'foundational', firstUnit: 1,
-    subtitle: 'Mechanics & Energy',
-    card: 'The mechanics of riding: motion, jumps, forces and cornering, energy and momentum, then rotation, fluids, suspension, waves and heat.',
-    description: 'Trail Physics: the mechanics of mountain biking. Kinematics, vectors, projectile motion, Newton’s laws, friction, circular motion, energy, momentum, rotation, fluids, oscillations, waves and thermodynamics.',
-    intro: 'The physics of riding itself. How a rider speeds up, flies off a jump, grips through a corner and stops, and how the bike’s wheels, brakes and suspension do their jobs.',
-    concepts: ['Kinematics', 'Vectors', 'Projectile motion', 'Newton’s laws', 'Friction', 'Circular motion', 'Energy', 'Momentum', 'Rotation', 'Fluids', 'Oscillations', 'Waves', 'Heat'],
+    id: 'phys1', slug: 'physics', name: 'Physics', order: 5, art: 'ride', subject: 'Physics',
+    card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
+    description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
+    intro: 'Why does a little more speed send you so much farther off a jump? How does a two-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
+    concepts: ['Kinematics', 'Forces', 'Energy', 'Momentum', 'Circular motion', 'Rotation', 'Fluids', 'Heat', 'Waves', 'Electricity', 'Engineering'],
     units: [
-      { slug: 'physics-foundations', title: 'Physics Foundations', desc: 'What physics is, the maths it runs on, and how to measure the world honestly.', topics: [
-        M('introduction-to-physics', 'Introduction to Physics', {
-          desc: 'What physics studies, how scientists build models and laws, and why a mountain bike is a physical system.',
-          hook: 'What’s actually happening, physically, when you ride a bike down a trail?',
-          mtb: 'A mountain bike is a system of interacting parts: wheels that rotate, tires that grip, springs that compress, brakes that turn motion into heat. Each part is a way into physics.',
-          concepts: ['What physics studies', 'Scientific models', 'Laws and theories', 'Physical systems', 'Observation and evidence'],
-          math: [],
-          experiences: ['bike-anatomy'], category: 'core',
-          status: 'review',
-          skills: ['what-physics-studies: Describe what physics studies, with examples from riding',
-            'phenomena: Identify the physical phenomena happening during a ride',
-            'matter-energy: Tell matter, energy, motion and interactions apart in a riding situation',
-            'models-and-laws: Tell an observation, a model, a law and a theory apart',
-            'systems: Describe a mountain bike as a physical system of interacting parts',
-            'physics-of-the-bike: Name the physics each part of a bike depends on',
-            'observation-explanation: Tell observations, explanations and predictions apart',
-            'investigation: Plan an investigation and name its independent, dependent and controlled variables',
-            'branches: Name the main branches of physics and connect each to riding']
-        }),
-        M('mathematics-review', 'Mathematics Review', {
-          desc: 'The algebra, ratios, geometry and trigonometry that every later module uses, practiced on riding problems.',
-          hook: 'How steep is that climb, really?',
-          mtb: 'Trail grade is rise over run; speed is distance over time; a jump’s height is a side of a right triangle. Riding is full of the maths physics needs.',
-          concepts: ['Rearranging equations', 'Ratios and proportions', 'Right-triangle geometry', 'Sine, cosine and tangent', 'Reading graphs'],
-          math: ['grade = rise ÷ run × 100%', 'speed = distance ÷ time', 'a² + b² = c²', 'sin θ = opp/hyp, cos θ = adj/hyp, tan θ = opp/adj'],
-          experiences: ['math-toolkit'], category: 'core',
-          skills: ['rearrange-equations: Rearrange an equation to solve for any of its variables',
-            'ratios-proportions: Use ratios and proportions in riding problems',
-            'right-triangles: Find a missing side of a right triangle',
-            'trig-ratios: Use sine, cosine and tangent to find sides and angles',
-            'trail-grade: Calculate a trail’s grade from elevation change and horizontal distance',
-            'read-graphs: Read and interpret a graph of a riding quantity']
-        }),
-        M('scientific-measurement', 'Scientific Measurement', {
-          desc: 'SI units, conversions, scientific notation, significant figures and uncertainty: how to collect data and say how sure you are.',
-          hook: 'Your GPS says 38 km/h. A timing gate says 35. Which one do you trust?',
-          mtb: 'Riders measure everything: jump heights, split times, slope grade, suspension sag. Every measurement has an uncertainty, and different tools have different precision.',
-          concepts: ['SI and derived units', 'Unit conversion', 'Scientific notation', 'Significant figures', 'Uncertainty', 'Estimation', 'Models and assumptions'],
-          math: ['1 m/s = 3.6 km/h', 'percent uncertainty = (uncertainty ÷ measured value) × 100%'],
-          experiences: ['trail-measurement-lab', 'math-toolkit'], category: 'core',
-          skills: ['si-units: Use SI base and derived units',
-            'unit-conversions: Convert between units, such as km/h, m/s and mph',
-            'scientific-notation: Write and calculate with scientific notation',
-            'significant-figures: Report a result with sensible significant figures',
-            'uncertainty: Estimate a measurement’s uncertainty and percent uncertainty',
-            'models-assumptions: Name a model’s assumptions and when they stop holding']
-        })
+      // ---------------------------------------------------------- 1
+      { slug: 'measuring-the-mountain', title: 'Measuring the Mountain', desc: 'How can we measure a ride well enough to reason about it?', topics: [
+        T('introduction-to-physics', 'What Physics Is',
+          'What physics studies, how scientists build models and laws, and why a bike and rider make a physical system.',
+          'A mountain bike is a system of interacting parts: wheels that rotate, tires that grip, springs that compress, brakes that turn motion into heat. Each part is a way into physics.',
+          ['what-physics-studies: Describe what physics studies, with examples from riding',
+           'phenomena: Identify the physical phenomena happening during a ride',
+           'matter-energy: Tell matter, energy, motion and interactions apart in a riding situation',
+           'models-and-laws: Tell an observation, a model, a law and a theory apart',
+           'systems: Describe a mountain bike as a physical system of interacting parts',
+           'physics-of-the-bike: Name the physics each part of a bike depends on',
+           'observation-explanation: Tell observations, explanations and predictions apart',
+           'investigation: Plan an investigation and name its independent, dependent and controlled variables',
+           'branches: Name the main branches of physics and connect each to riding']),
+        T('scientific-measurement', 'Measurement and Uncertainty',
+          'SI units, conversions, scientific notation, significant figures, accuracy and precision, and how sure a measurement is.',
+          'Your phone’s GPS and a race’s timing gate rarely agree. Every instrument has an uncertainty, and knowing it tells you which number to trust.',
+          ['si-units: Use SI base and derived units',
+           'unit-conversions: Convert between units, such as km/h, m/s and mph',
+           'scientific-notation: Write and calculate with scientific notation',
+           'significant-figures: Report a result with sensible significant figures',
+           'accuracy-precision: Tell accuracy from precision in a set of measurements',
+           'uncertainty: Estimate a measurement’s uncertainty and percent uncertainty']),
+        T('mathematics-review', 'The Physicist’s Toolkit',
+          'The algebra, ratios, dimensional analysis and right-triangle trigonometry every later unit uses.',
+          'Trail grade is rise over run, speed is distance over time, and a jump’s lip is a right triangle. Riding is full of the math physics runs on.',
+          ['rearrange-equations: Rearrange an equation to solve for any of its variables',
+           'dimensional-analysis: Check an equation and convert units with dimensional analysis',
+           'ratios-proportions: Use ratios and proportional reasoning, including how one quantity scales with another',
+           'right-triangles: Find a missing side of a right triangle',
+           'trig-ratios: Use sine, cosine and tangent to find sides and angles',
+           'trail-grade: Convert between a slope’s grade and its angle']),
+        T('investigations-and-data', 'Investigations and Data',
+          'Planning a fair test, repeating trials, graphing results and reading what a best-fit line’s slope means.',
+          'Does a lower tire pressure really roll slower? A fair test changes one thing, measures another, keeps the rest the same, and repeats.',
+          ['variables: Name the independent, dependent and controlled variables of an investigation',
+           'repeated-trials: Use repeated trials and the mean to reduce random error',
+           'graph-data: Graph data with labelled axes, units and a sensible scale',
+           'best-fit: Draw a best-fit line and interpret its slope and intercept with units',
+           'conclusions: Write a claim supported by evidence and reasoning'],
+          { prereq: ['phys1.scientific-measurement'] })
       ] },
-      { slug: 'understanding-motion', title: 'Understanding Motion', desc: 'Describe motion in one and two dimensions, from a rider on a straight trail to a rider in the air.', topics: [
-        M('kinematics', 'Motion in One Dimension', {
-          desc: 'Position, displacement, velocity and acceleration, and the graphs and equations that describe a rider on a straight trail.',
-          hook: 'How far do you travel while you brake to a stop at the bottom of a descent?',
-          mtb: 'Follow a rider along a straight trail: steady speed, speeding up, braking, stopping. Each one is a different shape on a position-time or velocity-time graph.',
-          concepts: ['Position and displacement', 'Speed and velocity', 'Acceleration and deceleration', 'Free fall', 'Motion graphs', 'Average vs. instantaneous velocity'],
-          math: ['v = Δx / Δt', 'a = Δv / Δt', 'x = x₀ + v₀t + ½at²'],
-          experiences: ['trail-speed-lab'], category: 'core', prereq: ['phys1.mathematics-review'],
-          skills: ['distance-displacement: Tell distance from displacement, and speed from velocity',
-            'average-velocity: Calculate average velocity from a change in position',
-            'acceleration: Calculate acceleration, including braking',
-            'motion-equations: Use the constant-acceleration equations to predict position and speed',
-            'motion-graphs: Read and sketch position-, velocity- and acceleration-time graphs',
-            'free-fall: Describe free fall, with g ≈ 9.8 m/s²']
-        }),
-        M('vectors', 'Vectors', {
-          desc: 'Quantities with a size and a direction: how to add them, split them into components and find a resultant.',
-          hook: 'Ride 30 m east and then 40 m north. How far are you from where you started?',
-          mtb: 'A rider can hold the same speed while changing direction, so speed alone isn’t enough. Velocity, acceleration, gravity and the forces on a bike all have directions.',
-          concepts: ['Scalars and vectors', 'Magnitude and direction', 'Vector addition and subtraction', 'Components', 'Resultants'],
-          math: ['R = √(Rx² + Ry²)', 'θ = arctan(Ry / Rx)', 'Ax = A cos θ, Ay = A sin θ'],
-          experiences: ['vector-lab'], category: 'core', prereq: ['phys1.mathematics-review'],
-          skills: ['scalars-vectors: Tell scalar and vector quantities apart',
-            'add-vectors: Add and subtract vectors, by drawing and by components',
-            'components: Resolve a vector into horizontal and vertical components',
-            'resultant: Find a resultant’s magnitude and direction']
-        }),
-        M('projectile-motion', 'Projectile Motion', {
-          desc: 'Motion in two dimensions: why horizontal and vertical motion are independent, and how to predict flight time, height and range.',
-          hook: 'Why does a little more speed send you so much farther off a jump?',
-          mtb: 'Once a rider leaves the lip of a jump, only gravity acts on them (in the ideal model). Horizontal speed stays the same, vertical speed changes steadily, and the path is a parabola.',
-          concepts: ['Two-dimensional motion', 'Horizontal and vertical velocity', 'Independence of motion', 'Maximum height', 'Flight time', 'Range', 'Trajectory'],
-          math: ['vx = v₀ cos θ', 'vy = v₀ sin θ', 'x(t) = x₀ + vx·t', 'y(t) = y₀ + vy·t − ½gt²'],
-          experiences: ['jump-lab'], category: 'core', prereq: ['phys1.kinematics', 'phys1.vectors'],
-          note: 'Jump Lab uses an idealized projectile model: no air resistance and no rider movement in the air.',
-          skills: ['components: Split a takeoff velocity into horizontal and vertical components',
-            'independence: Explain why horizontal and vertical motion are independent',
-            'flight: Calculate flight time, maximum height and horizontal range',
-            'predict-landing: Predict where a rider lands, using the trajectory equations',
-            'launch-variables: Explain how takeoff speed and angle change a trajectory']
-        })
+      // ---------------------------------------------------------- 2
+      { slug: 'kinematics', title: 'Kinematics: The Science of Motion', desc: 'What exactly happens to a rider’s position and speed, on the ground and in the air?', topics: [
+        T('kinematics', 'Motion in One Dimension',
+          'Position, distance and displacement, speed and velocity, and average and instantaneous velocity on a straight trail.',
+          'Follow a rider along a straight trail: rolling in, holding speed, braking, stopping. Describing that motion precisely is where physics starts.',
+          ['distance-displacement: Tell distance from displacement, and speed from velocity',
+           'average-velocity: Calculate average speed and average velocity',
+           'instantaneous-velocity: Tell instantaneous velocity from average velocity',
+           'acceleration: Calculate acceleration, including braking',
+           'reference-frames: Choose a coordinate system and sign convention for motion'],
+          { prereq: ['phys1.mathematics-review'] }),
+        T('motion-graphs', 'Motion Graphs',
+          'Position-time, velocity-time and acceleration-time graphs: their slopes, their areas, and how to move between them.',
+          'A timing log of one run tells a story: the roll-in, the steady middle, the braking zone. Graphs show it at a glance.',
+          ['read-xt: Read position and velocity from a position-time graph',
+           'read-vt: Read velocity and acceleration from a velocity-time graph',
+           'area-displacement: Find displacement from the area under a velocity-time graph',
+           'sketch-graphs: Sketch matching x-t, v-t and a-t graphs for a described motion']),
+        T('accelerated-motion', 'Constant Acceleration and Free Fall',
+          'The constant-acceleration equations, stopping distances, and free fall with g = 9.8 m/s².',
+          'Double your speed and your braking distance doesn’t double: it quadruples. The constant-acceleration equations show why.',
+          ['kinematic-equations: Choose and use the constant-acceleration equations',
+           'stopping-distance: Calculate a stopping distance and explain why it grows with v²',
+           'free-fall: Solve free-fall problems with g = 9.8 m/s²',
+           'multi-stage: Solve a two-stage motion problem, such as rolling in and then braking'],
+          { prereq: ['phys1.kinematics'] }),
+        T('vectors', 'Vectors',
+          'Quantities with a size and a direction: components, adding vectors, and finding a resultant.',
+          'A rider can hold the same speed while changing direction, so speed alone isn’t enough. Velocity, acceleration and every force on a bike have a direction.',
+          ['scalars-vectors: Tell scalar and vector quantities apart',
+           'components: Resolve a vector into horizontal and vertical components',
+           'add-vectors: Add and subtract vectors, by drawing and by components',
+           'resultant: Find a resultant’s magnitude and direction'],
+          { prereq: ['phys1.mathematics-review'] }),
+        T('projectile-motion', 'Projectile Motion',
+          'Motion in two dimensions: why horizontal and vertical motion are independent, and how to predict airtime, peak height, range and landing.',
+          'Once a rider leaves the lip, only gravity acts on them in the ideal model. Horizontal speed stays the same, vertical speed changes steadily, and the path is a parabola.',
+          ['components: Split a takeoff velocity into horizontal and vertical components',
+           'independence: Explain why horizontal and vertical motion are independent',
+           'flight: Calculate flight time, maximum height and horizontal range',
+           'predict-landing: Predict where a rider lands, including on a downslope',
+           'launch-variables: Explain how takeoff speed and angle change a trajectory'],
+          { prereq: ['phys1.accelerated-motion', 'phys1.vectors'] })
       ] },
-      { slug: 'forces-and-cornering', title: 'Forces & Cornering', desc: 'Newton’s laws, friction and springs, and the physics of turning.', topics: [
-        M('newtons-laws', 'Newton’s Laws of Motion', {
-          desc: 'Force, mass and inertia; Newton’s three laws; net force and free-body diagrams.',
-          hook: 'Why does a heavier bike and rider take more force to get up to speed?',
-          mtb: 'Pedalling pushes the bike forward, braking slows it, and the trail pushes back on the tires. Every change in a rider’s motion comes from an unbalanced force.',
-          concepts: ['Force and mass', 'Inertia', 'Newton’s first, second and third laws', 'Net force', 'Balanced and unbalanced forces', 'Action and reaction'],
-          math: ['F_net = ma'],
-          experiences: ['force-lab'], category: 'core', prereq: ['phys1.kinematics', 'phys1.vectors'],
-          status: 'review',
-          skills: ['force-and-weight: Define force and its unit, and tell mass from weight (W = mg)',
-            'balanced-forces: Tell balanced from unbalanced forces and predict the motion each gives',
-            'inertia: Explain inertia and Newton’s first law',
-            'net-force: Combine forces to find the net force',
-            'second-law: Use F_net = ma to find a force, mass or acceleration',
-            'third-law: Identify action-reaction pairs, such as tire and trail',
-            'free-body: Draw a free-body diagram for a rider and bike']
-        }),
-        M('applications-of-newtons-laws', 'Friction, Slopes and Springs', {
-          desc: 'Newton’s laws at work: the normal force, static and kinetic friction, inclined planes, Hooke’s law and how materials deform.',
-          hook: 'Why does a tire grip, and why does it suddenly let go?',
-          mtb: 'Traction, braking, climbing and suspension are all applications of Newton’s laws: friction between rubber and dirt, gravity pulling along a slope, and springs pushing back when they compress.',
-          concepts: ['Normal force', 'Gravity on an incline', 'Static and kinetic friction', 'Coefficient of friction', 'Hooke’s law', 'Stress and strain'],
-          math: ['F_f ≤ μ_s N (static), F_f = μ_k N (kinetic)', 'F_s = −kx', 'on a slope: N = mg cos θ, along the slope: mg sin θ'],
-          experiences: ['traction-lab', 'incline-lab', 'suspension-lab'], category: 'core', prereq: ['phys1.newtons-laws'],
-          note: 'Friction coefficients in these labs are illustrative, not measured tire data.',
-          skills: ['normal-force: Find the normal force, on flat ground and on a slope',
-            'friction: Use the friction model F_f = μN for static and kinetic friction',
-            'inclines: Split gravity into parts along and across a slope',
-            'hookes-law: Use Hooke’s law for a spring',
-            'stress-strain: Describe elastic deformation, stress and strain']
-        }),
-        M('uniform-circular-motion', 'Uniform Circular Motion', {
-          desc: 'Turning: arc length, angular velocity, centripetal acceleration and force, and how a banked turn helps.',
-          hook: 'Why does a wider line through a berm let you carry more speed?',
-          mtb: 'Every corner is a piece of a circle. To turn, a rider needs an inward force, from tire friction and from the tilt of a berm, and how much depends on speed squared over the radius of the line.',
-          concepts: ['Circular motion', 'Arc length and angular displacement', 'Angular velocity', 'Radius of curvature', 'Centripetal acceleration and force', 'Banking angles'],
-          math: ['a_c = v² / r', 'F_c = mv² / r', 'ω = v / r', 'matched bank angle: tan β = v² / (rg)'],
-          experiences: ['berm-lab'], category: 'core', prereq: ['phys1.applications-of-newtons-laws'],
-          note: 'Berm Lab uses an idealized steady banked-turn model. Its grip numbers are illustrative, not riding advice.',
-          skills: ['arc-length: Relate arc length, angle and radius',
-            'angular-velocity: Relate angular velocity, speed and radius with ω = v/r',
-            'centripetal-acceleration: Calculate centripetal acceleration with a = v²/r',
-            'centripetal-force: Calculate the inward force a turn needs and identify what supplies it',
-            'speed-and-radius: Explain how speed and radius change the demands of a corner',
-            'banking: Explain how a banked turn supplies inward force, and find the matched bank angle']
-        })
+      // ---------------------------------------------------------- 3
+      { slug: 'forces-and-newtons-laws', title: 'Forces and Newton’s Laws', desc: 'Why does a rider speed up, slow down, slide, or stay in control?', topics: [
+        T('newtons-laws', 'Forces and Newton’s Laws',
+          'Force and the newton, mass and weight, inertia, and Newton’s three laws.',
+          'Pedaling pushes the bike forward, braking slows it, and the trail pushes back on the tires. Every change in a rider’s motion comes from an unbalanced force.',
+          ['force-and-weight: Define force and its unit, and tell mass from weight (W = mg)',
+           'inertia: Explain inertia and Newton’s first law',
+           'second-law: Use F_net = ma to find a force, mass or acceleration',
+           'third-law: Identify action-reaction pairs, such as tire and trail',
+           'balanced-forces: Tell balanced from unbalanced forces and predict the motion each gives'],
+          { prereq: ['phys1.accelerated-motion'] }),
+        T('free-body-diagrams', 'Free-Body Diagrams and Net Force',
+          'Drawing every force on one object, adding them as vectors, and using the net force to predict motion.',
+          'Gravity, the ground, the tires, the air: a free-body diagram puts every push and pull on a rider in one picture.',
+          ['free-body: Draw a free-body diagram for a rider and bike',
+           'net-force: Combine forces, including by components, to find the net force',
+           'equilibrium: Use equilibrium (no net force) to find an unknown force',
+           'pairs-vs-balance: Tell a third-law pair from two balanced forces on one object'],
+          { prereq: ['phys1.newtons-laws', 'phys1.vectors'] }),
+        T('applications-of-newtons-laws', 'Friction and Traction',
+          'The normal force, static and kinetic friction, the coefficient of friction, and why a skidding tire stops worse and can’t steer.',
+          'Every brake, turn and climb depends on a few square centimeters of rubber gripping dirt. Friction is why it works, and why it suddenly stops working.',
+          ['normal-force: Find the normal force on flat ground',
+           'friction: Use F_f ≤ μ_s·N for static friction and F_f = μ_k·N for kinetic friction',
+           'skidding: Explain why a locked, skidding wheel stops in a longer distance and can’t steer',
+           'braking-distance: Calculate the shortest stopping distance friction allows on flat ground'],
+          { prereq: ['phys1.free-body-diagrams'] }),
+        T('inclines', 'Slopes and Inclined Planes',
+          'Gravity’s components along and across a slope, the normal force on a hill, and climbing and descending with friction.',
+          'Point the bike downhill and gravity helps; point it uphill and it fights you. On a slope, gravity splits into a part along the trail and a part into it.',
+          ['incline-components: Split gravity into parts along and across a slope',
+           'incline-normal: Find the normal force on a slope',
+           'incline-motion: Find a rider’s acceleration on a slope, with and without friction',
+           'grip-limit: Find the steepest slope a tire can hold, and the stopping distance on a downslope'],
+          { prereq: ['phys1.applications-of-newtons-laws'] }),
+        T('air-resistance', 'Air Resistance and Drag',
+          'The drag force, how it grows with speed, terminal speed, and drag versus rolling resistance.',
+          'At walking pace the air hardly matters; on a fast descent it’s the biggest force holding you back. Tucking changes the area the air hits.',
+          ['drag-force: Use F_d = ½ρC_dAv² and explain how drag grows with speed',
+           'terminal-speed: Explain and calculate terminal speed',
+           'drag-vs-rolling: Compare drag and rolling resistance at different speeds',
+           'model-limits: Say when a model can ignore air resistance and when it can’t'],
+          { prereq: ['phys1.inclines'] })
       ] },
-      { slug: 'energy-and-momentum', title: 'Energy & Momentum', desc: 'Energy, work, power and momentum: the bookkeeping of a ride.', topics: [
-        M('energy-and-gravitation', 'Energy and Gravitation', {
-          desc: 'Kinetic, gravitational and elastic potential energy, conservation of mechanical energy, and Newton’s law of gravitation.',
-          hook: 'Where does your speed come from when you drop into a descent?',
-          mtb: 'At the top of a trail a rider has height; at the bottom, speed. Gravitational potential energy turns into kinetic energy, and some of it into heat and sound along the way.',
-          concepts: ['Work', 'Kinetic energy', 'Gravitational potential energy', 'Elastic potential energy', 'Conservation of mechanical energy', 'Conservative forces', 'Gravitation'],
-          math: ['KE = ½mv²', 'PE = mgh', 'PE_spring = ½kx²', 'KE₁ + PE₁ = KE₂ + PE₂ (no losses)', 'F = Gm₁m₂ / r²'],
-          experiences: ['trail-energy-lab'], category: 'core', prereq: ['phys1.newtons-laws'],
-          skills: ['kinetic-energy: Calculate kinetic energy',
-            'potential-energy: Calculate gravitational potential energy',
-            'conservation: Use conservation of mechanical energy to predict speed after a descent',
-            'elastic-energy: Calculate the energy stored in a compressed spring',
-            'energy-losses: Account for energy lost to friction and other non-conservative forces',
-            'gravitation: Describe Newton’s law of gravitation and gravitational fields']
-        }),
-        M('work-and-power', 'Work and Power', {
-          desc: 'Work, the work-energy theorem, power and efficiency: what it costs to ride a trail.',
-          hook: 'How many watts does it take to get up the climb?',
-          mtb: 'Climbing, accelerating out of a corner and pushing through rolling and air resistance all take work. Power is how fast you do it, and power-to-weight is why light riders climb well.',
-          concepts: ['Mechanical work', 'Work-energy theorem', 'Power', 'Conservative and non-conservative forces', 'Energy efficiency'],
-          math: ['W = Fd cos θ', 'W_net = ΔKE', 'P = W / t', 'P = mg·v_vertical (steady climb, no losses)'],
-          experiences: ['power-lab'], category: 'core', prereq: ['phys1.energy-and-gravitation'],
-          note: 'P = mg·v_vertical gives the power against gravity alone, for a steady climb; real climbing also fights rolling and air resistance.',
-          skills: ['work: Calculate the work done by a force',
-            'work-energy: Use the work-energy theorem',
-            'power: Calculate average power, including climbing power',
-            'power-to-weight: Compare riders using power-to-weight ratio',
-            'efficiency: Calculate and interpret energy efficiency']
-        }),
-        M('momentum-and-collisions', 'Momentum and Collisions', {
-          desc: 'Momentum, impulse and conservation of momentum, and why stretching out a collision lowers the average force.',
-          hook: 'Why does bending your knees on a landing reduce the force you feel?',
-          mtb: 'Landing a jump or hitting a root changes a rider’s momentum. The same change spread over a longer time needs a smaller average force: impulse = force × time.',
-          concepts: ['Momentum', 'Impulse', 'Impulse-momentum theorem', 'Conservation of momentum', 'Elastic and inelastic collisions'],
-          math: ['p = mv', 'J = Δp = F_avg Δt'],
-          experiences: ['impact-lab'], category: 'core', prereq: ['phys1.newtons-laws'],
-          note: 'The Impact Lab uses hypothetical scenarios to teach impulse. It isn’t a way to judge protective gear or predict injury.',
-          skills: ['momentum: Calculate momentum',
-            'impulse: Use the impulse-momentum theorem',
-            'interaction-time: Explain why a longer interaction time means a smaller average force',
-            'conservation: Use conservation of momentum in a collision',
-            'collision-types: Tell elastic and inelastic collisions apart']
-        })
+      // ---------------------------------------------------------- 4
+      { slug: 'work-energy-and-power', title: 'Work, Energy, and Power', desc: 'Where does a rider’s energy come from, and where does it go?', topics: [
+        T('work-energy-theorem', 'Work and the Work–Energy Theorem',
+          'Work done by a force, positive, negative and zero work, and how net work changes kinetic energy.',
+          'Pushing a pedal, braking, and gravity on a descent all do work on a rider. The work-energy theorem tracks what each one does to their speed.',
+          ['work: Calculate work with W = Fd cos θ',
+           'sign-of-work: Tell positive, negative and zero work apart',
+           'work-energy: Use W_net = ΔKE to find a speed or a force'],
+          { prereq: ['phys1.free-body-diagrams'] }),
+        T('energy-and-gravitation', 'Forms of Energy',
+          'Kinetic energy, gravitational potential energy and elastic potential energy, and choosing where height is zero.',
+          'At the top of a trail a rider has height; at the bottom, speed; in a compressed fork, stored spring energy. They’re all the same energy in different forms.',
+          ['kinetic-energy: Calculate kinetic energy',
+           'potential-energy: Calculate gravitational potential energy, choosing a zero level',
+           'elastic-energy: Calculate the energy stored in a compressed spring']),
+        T('conservation-of-energy', 'Conservation of Energy',
+          'Energy bar charts, systems, conservation of mechanical energy, and accounting for energy lost to friction and drag.',
+          'A rider drops into a pump track and keeps rolling without pedaling. Energy is never made or lost, only moved and changed, and some leaks away as heat and sound.',
+          ['bar-charts: Draw and read energy bar charts for a system',
+           'conservation: Use conservation of mechanical energy to predict a speed or height',
+           'energy-losses: Account for energy lost to friction and drag',
+           'pumping: Explain how a rider’s legs add energy on a pump track without pedaling'],
+          { prereq: ['phys1.energy-and-gravitation', 'phys1.work-energy-theorem'] }),
+        T('work-and-power', 'Power and Efficiency',
+          'Power as the rate of doing work, watts and watts per kilogram, climbing power, and efficiency.',
+          'Two riders do the same work getting up a climb, but the faster one needs more power. Power-to-weight is why light riders climb well.',
+          ['power: Calculate average power, including P = Fv',
+           'climbing-power: Calculate the power needed to climb at a steady speed',
+           'power-to-weight: Compare riders using power-to-weight ratio',
+           'efficiency: Calculate and interpret efficiency'],
+          { prereq: ['phys1.conservation-of-energy'] })
       ] },
-      { slug: 'bike-mechanics', title: 'Bike Mechanics', desc: 'The engineering of the bike: drivetrains and wheels, hydraulic brakes, and suspension.', topics: [
-        M('rotational-dynamics', 'Rotational Dynamics', {
-          desc: 'Angular velocity and acceleration, torque, moment of inertia, gear ratios and rotational energy.',
-          hook: 'Why does the easiest gear make climbing feel lighter, but slower?',
-          mtb: 'Cranks, chainrings, cassettes, wheels and brake rotors all rotate. Torque at the pedals becomes torque at the wheel, multiplied or divided by the gear ratio.',
-          concepts: ['Angular displacement, velocity and acceleration', 'Torque', 'Moment of inertia', 'Rotational equilibrium', 'Rotational kinetic energy', 'Mechanical advantage'],
-          math: ['τ = rF sin θ', 'ω = v / r', 'gear ratio = chainring teeth ÷ cog teeth', 'KE_rot = ½Iω²'],
-          experiences: ['wheel-gear-lab'], category: 'engineering', prereq: ['phys1.uniform-circular-motion', 'phys1.work-and-power'],
-          skills: ['angular-velocity: Relate angular velocity, linear speed and radius',
-            'gear-ratio: Calculate a gear ratio and explain mechanical advantage',
-            'drivetrain: Follow rotation from crank to wheel to find distance and speed',
-            'torque: Calculate torque from a force and a lever arm',
-            'moment-of-inertia: Explain moment of inertia and why wheel mass matters',
-            'rotational-energy: Calculate rotational kinetic energy']
-        }),
-        M('fluids', 'Fluids', {
-          desc: 'Density, pressure, Pascal’s principle and hydraulics, buoyancy, flow and air resistance.',
-          hook: 'How does a light squeeze on a brake lever stop a whole bike and rider?',
-          mtb: 'Hydraulic brakes pass pressure through fluid from a small lever piston to bigger caliper pistons. Suspension forks push oil through valves, and tires and air springs are pressurized gas.',
-          concepts: ['Density', 'Pressure', 'Pascal’s principle', 'Hydraulic systems', 'Buoyancy', 'Continuity', 'Bernoulli’s principle', 'Fluid resistance'],
-          math: ['P = F / A', 'ρ = m / V', 'F₂ = F₁ × (A₂ / A₁)', 'A₁v₁ = A₂v₂ (steady, incompressible flow)'],
-          experiences: ['hydraulic-brake-lab', 'air-pressure-lab'], category: 'engineering', prereq: ['phys1.newtons-laws'],
-          skills: ['density: Calculate density from mass and volume',
-            'pressure: Calculate pressure from force and area',
-            'pascal: Use Pascal’s principle to explain a hydraulic brake',
-            'hydraulic-advantage: Calculate the force multiplication between pistons of different areas',
-            'continuity: Use the continuity equation for steady flow',
-            'bernoulli-drag: Describe Bernoulli’s principle and air resistance']
-        }),
-        M('oscillations', 'Oscillations', {
-          desc: 'Restoring forces, simple harmonic motion, period and frequency, energy in a spring, and damping.',
-          hook: 'Why does your fork bounce back after a hit, and how fast?',
-          mtb: 'Suspension is a spring and a mass. Compress it and it pushes back; let go and it oscillates. Damping is what stops it bouncing forever.',
-          concepts: ['Restoring force', 'Simple harmonic motion', 'Period and frequency', 'Spring energy', 'Damping', 'Pendulums'],
-          math: ['F = −kx', 'T = 2π√(m / k)', 'f = 1 / T'],
-          experiences: ['suspension-lab'], category: 'engineering', prereq: ['phys1.applications-of-newtons-laws', 'phys1.energy-and-gravitation'],
-          note: 'The Suspension Lab starts with an ideal spring-mass model. Damping is a separate, advanced model with extra assumptions. Neither is a suspension setup guide.',
-          skills: ['restoring-force: Describe a restoring force with Hooke’s law',
-            'period-frequency: Calculate the period and frequency of a spring-mass system',
-            'shm-graphs: Read displacement, velocity and acceleration graphs of simple harmonic motion',
-            'energy-in-shm: Track spring and kinetic energy through an oscillation',
-            'damping: Describe how damping changes an oscillation']
-        })
+      // ---------------------------------------------------------- 5
+      { slug: 'momentum-and-collisions', title: 'Momentum, Impulse, and Collisions', desc: 'Why are some impacts so much harder than others, and how does safety engineering soften them?', topics: [
+        T('momentum-and-collisions', 'Momentum and Impulse',
+          'Momentum, impulse and the impulse-momentum theorem, and how momentum differs from kinetic energy.',
+          'Landing a jump or hitting a root changes a rider’s momentum. The question is how hard, and for how long, something has to push to make that change.',
+          ['momentum: Calculate momentum, with its direction',
+           'impulse: Use the impulse-momentum theorem, J = FΔt = Δp',
+           'momentum-vs-energy: Tell momentum and kinetic energy apart']),
+        T('impulse-and-force', 'Impact Time and Force',
+          'Average force from a change in momentum, force-time graphs, and why a longer stopping time or distance lowers the force.',
+          'Land stiff-legged and the stop is short and hard; bend your knees and let the suspension work and the same stop is longer and softer.',
+          ['interaction-time: Explain why a longer interaction time means a smaller average force',
+           'average-force: Calculate an average impact force from Δp and Δt',
+           'force-time-graphs: Find impulse as the area under a force-time graph',
+           'landing-slope: Explain why landing on a downslope is softer than landing to flat'],
+          { prereq: ['phys1.momentum-and-collisions'] }),
+        T('conservation-of-momentum', 'Conservation of Momentum',
+          'Isolated systems, conservation of momentum, elastic and inelastic collisions, and collisions in two dimensions.',
+          'When two things collide, the momentum one loses the other gains, as long as nothing outside the system pushes. It works for bikes, balls and planets.',
+          ['conservation: Use conservation of momentum in a collision',
+           'collision-types: Tell elastic and inelastic collisions apart, and find the kinetic energy lost',
+           'two-d: Solve a simple two-dimensional collision by components'],
+          { prereq: ['phys1.momentum-and-collisions'] }),
+        T('center-of-mass', 'Center of Mass',
+          'The center of mass of a rider and bike, and why the system’s center of mass follows a parabola in the air.',
+          'Riders talk about moving their weight around. Physics calls it the center of mass, and in the air it follows a parabola, whatever the rider does with their body.',
+          ['find-com: Find the center of mass of a two-part system',
+           'com-motion: Explain that a system’s center of mass moves as if all the external force acted there',
+           'com-in-air: Explain why moving your body in the air can’t change the path of the center of mass'],
+          { prereq: ['phys1.projectile-motion'] })
       ] },
-      { slug: 'waves-and-temperature', title: 'Waves & Temperature', desc: 'Vibrations, sound and waves, then heat, temperature and the laws of thermodynamics.', topics: [
-        M('waves', 'Waves', {
-          desc: 'Wave motion, wavelength, frequency and speed, superposition and interference, sound and resonance.',
-          hook: 'What makes a bike buzz, rattle and hum on a rough trail?',
-          mtb: 'Tires, frames and suspension vibrate, the ground passes vibrations into the bike, and a freehub or a passing rider makes sound: all waves carrying energy.',
-          concepts: ['Transverse and longitudinal waves', 'Wavelength, frequency, amplitude, period', 'Wave speed', 'Superposition and interference', 'Sound', 'Resonance', 'Doppler effect'],
-          math: ['v = fλ', 'T = 1 / f'],
-          experiences: ['wave-lab'], category: 'extension', prereq: ['phys1.oscillations'],
-          skills: ['wave-properties: Identify wavelength, frequency, amplitude and period',
-            'wave-speed: Use v = fλ and T = 1/f',
-            'wave-types: Tell transverse and longitudinal waves apart',
-            'interference: Predict constructive and destructive interference',
-            'sound: Describe sound as a wave, and resonance']
-        }),
-        M('thermodynamics', 'Thermodynamics', {
-          desc: 'Temperature, heat and thermal energy, heat transfer, the ideal gas law and the first and second laws.',
-          hook: 'Where does all your speed go when you brake down a long descent?',
-          mtb: 'Braking turns kinetic energy into heat in the rotors and pads. Temperature also changes the pressure in tires and air shocks.',
-          concepts: ['Temperature and temperature scales', 'Heat and thermal energy', 'Specific heat', 'Heat transfer', 'Ideal gas law', 'Internal energy', 'First and second laws'],
-          math: ['Q = mcΔT', 'PV = nRT', 'ΔU = Q − W (Q = heat added to the system, W = work done by the system)'],
-          experiences: ['brake-heat-lab', 'tire-pressure-lab'], category: 'engineering', prereq: ['phys1.energy-and-gravitation'],
-          note: 'The Brake Heat Lab uses simplified energy-transfer assumptions (a hypothetical rotor and a chosen fraction of energy becoming heat) and states them.',
-          skills: ['temperature-heat: Tell temperature, heat and thermal energy apart, and convert temperature scales',
-            'specific-heat: Use Q = mcΔT',
-            'braking-heat: Estimate a brake’s temperature rise from kinetic energy, stating the assumptions',
-            'gas-law: Use the ideal gas law for a tire',
-            'first-law: Apply the first law of thermodynamics with a stated sign convention',
-            'second-law: Explain the second law and why no engine is 100% efficient']
-        })
-      ] }
-    ]
-  },
-
-  // ================================================== TRAIL TECHNOLOGY
-  {
-    id: 'phys2', slug: 'trail-technology', name: 'Trail Technology', order: 6, art: 'spark', subject: 'Physics', pathway: 'physics',
-    level: 'advanced', firstUnit: 7,
-    subtitle: 'Electricity, Magnetism & Optics',
-    card: 'The physics inside modern bike technology: e-bike motors and batteries, circuits and lights, sensors and wireless, lenses and light.',
-    description: 'Trail Technology: electricity, magnetism and optics through e-bike motors and batteries, circuits, sensors, wireless bike computers, lights and eyewear.',
-    intro: 'An advanced enrichment course. The riding connection is the technology on and around the bike: motors, batteries, lights, sensors, GPS and lenses.',
-    concepts: ['Charge', 'Voltage', 'Current', 'Circuits', 'Magnetism', 'Induction', 'Electromagnetic waves', 'Optics'],
-    units: [
-      { slug: 'electricity', title: 'Electricity', desc: 'Charge, voltage, current, resistance and circuits, through e-bike batteries and bike lights.', topics: [
-        M('electric-mountain-bike', 'Introduction: The Electric Bike', {
-          desc: 'How mechanics connects to the electrical systems on a modern bike.',
-          hook: 'What turns a battery’s charge into a push up the climb?',
-          mtb: 'An e-bike’s battery stores energy, its controller and motor turn it into torque at the wheel, and lights, sensors and computers run on the same electricity.',
-          concepts: ['Electrical systems on a bike', 'Energy conversion', 'Mechanics and electricity'],
-          math: [],
-          experiences: ['emtb-anatomy'], category: 'engineering', prereq: ['phys1.work-and-power'],
-          skills: ['systems: Identify the electrical systems on a modern bike',
-            'energy-chain: Trace energy from battery to motor to wheel',
-            'mechanics-to-electricity: Connect force, energy and power to their electrical versions']
-        }),
-        M('electric-charge-and-field', 'Electric Charge and Electric Field', {
-          desc: 'Charge, conductors and insulators, Coulomb’s law and electric fields.',
-          hook: 'Why does a jacket crackle when you pull it off after a cold, dry ride?',
-          mtb: 'Static charge builds up when materials rub. Bikes use conductors for wiring and insulators to protect it.',
-          concepts: ['Electric charge', 'Conservation of charge', 'Conductors and insulators', 'Electrostatic force', 'Electric fields', 'Charge distribution'],
-          math: ['F = kq₁q₂ / r²', 'E = F / q'],
-          experiences: ['electric-charge-lab'], category: 'engineering',
-          skills: ['charge: Describe positive and negative charge, and conservation of charge',
-            'conductors-insulators: Tell conductors and insulators apart',
-            'coulombs-law: Use Coulomb’s law',
-            'fields: Draw and interpret electric field lines']
-        }),
-        M('electric-potential', 'Electric Potential and Capacitors', {
-          desc: 'Voltage as energy per charge, potential energy, equipotentials and capacitors.',
-          hook: 'What does the 36 V on an e-bike battery actually mean?',
-          mtb: 'A battery’s voltage tells you the energy each coulomb of charge carries. Its charge rating and voltage together set how much energy it stores.',
-          concepts: ['Electric potential and potential energy', 'Voltage', 'Electric field strength', 'Equipotential surfaces', 'Capacitors', 'Energy in capacitors'],
-          math: ['V = ΔPE / q', 'E = QV (energy, battery approximation)', 'C = Q / V', 'U = ½CV²'],
-          experiences: ['ebike-battery-lab'], category: 'engineering', prereq: ['phys2.electric-charge-and-field'],
-          skills: ['potential-difference: Explain voltage as energy per unit charge',
-            'battery-energy: Calculate the energy a battery stores, in joules and watt-hours',
-            'capacitors: Calculate capacitance and the energy a capacitor stores',
-            'equipotentials: Interpret equipotential lines and field strength']
-        }),
-        M('current-resistance-ohms-law', 'Current, Resistance and Ohm’s Law', {
-          desc: 'Current, resistance and resistivity, Ohm’s law, electrical power and heating, AC and DC.',
-          hook: 'Why does a brighter bike light drain its battery faster?',
-          mtb: 'Motor power, battery current, wiring thickness and light brightness all come down to voltage, current and resistance.',
-          concepts: ['Electric current', 'Resistance and resistivity', 'Ohm’s law', 'Electrical power', 'Resistive heating', 'AC and DC'],
-          math: ['I = Q / t', 'V = IR', 'P = VI', 'R = ρL / A'],
-          experiences: ['circuit-lab'], category: 'engineering', prereq: ['phys2.electric-potential'],
-          skills: ['current: Calculate current as charge per unit time',
-            'ohms-law: Use Ohm’s law',
-            'electric-power: Calculate electrical power and energy use',
-            'resistivity: Explain how material, length and thickness set resistance',
-            'ac-dc: Tell alternating and direct current apart']
-        }),
-        M('circuits-and-dc-instruments', 'Circuits and DC Instruments', {
-          desc: 'Series and parallel circuits, voltage drops, internal resistance, meters and capacitors in circuits.',
-          hook: 'If you wire two lights to one battery, does it matter how?',
-          mtb: 'Lighting circuits, battery management systems, sensors and electronic shifting are all circuits. Series and parallel wiring behave very differently.',
-          concepts: ['Series circuits', 'Parallel circuits', 'Voltage drop', 'Ammeters and voltmeters', 'Internal resistance', 'Circuit analysis', 'Capacitors in circuits'],
-          math: ['series: R = R₁ + R₂ + …', 'parallel: 1/R = 1/R₁ + 1/R₂ + …', 'terminal voltage = emf − Ir'],
-          experiences: ['circuit-lab'], category: 'engineering', prereq: ['phys2.current-resistance-ohms-law'],
-          skills: ['series: Analyze a series circuit',
-            'parallel: Analyze a parallel circuit',
-            'internal-resistance: Explain a battery’s internal resistance and terminal voltage',
-            'meters: Describe how to measure current and voltage',
-            'rc-circuits: Describe how a capacitor charges and discharges in a circuit']
-        })
+      // ---------------------------------------------------------- 6
+      { slug: 'circular-motion-and-gravitation', title: 'Circular Motion and Gravitation', desc: 'What keeps a rider on the line through a berm, and why do you get light over a crest?', topics: [
+        T('uniform-circular-motion', 'Uniform Circular Motion',
+          'Period, frequency, angular speed, and centripetal acceleration pointing to the center of the turn.',
+          'Every corner is a piece of a circle. Even at a steady speed, turning means accelerating, toward the middle of the turn.',
+          ['period-frequency: Relate period, frequency and angular speed',
+           'angular-velocity: Relate angular velocity, speed and radius with v = ωr',
+           'centripetal-acceleration: Calculate centripetal acceleration with a = v²/r',
+           'speed-and-radius: Explain how speed and radius change the demands of a corner'],
+          { prereq: ['phys1.newtons-laws', 'phys1.vectors'] }),
+        T('flat-turns', 'Flat Turns and Friction',
+          'Where the inward force comes from on a flat corner, the fastest speed friction allows, and the lean angle.',
+          'On a flat corner, only tire friction pushes the rider inward. Go too fast for the radius and there isn’t enough grip.',
+          ['centripetal-force: Calculate the inward force a turn needs and identify what supplies it',
+           'max-speed: Find the fastest speed friction allows in a flat turn, v = √(μgr)',
+           'lean-angle: Find the lean angle a turn needs, tan θ = v²/(rg)'],
+          { prereq: ['phys1.uniform-circular-motion', 'phys1.applications-of-newtons-laws'] }),
+        T('banked-turns', 'Banked Turns and Berms',
+          'How a berm’s tilt lets the normal force push inward, the design speed of a berm, and riding faster or slower than it.',
+          'A berm tilts the ground so the trail itself pushes the rider around the corner. At its design speed, a berm needs no friction at all.',
+          ['banking: Explain how a banked turn supplies inward force, and find the matched bank angle',
+           'design-speed: Find the design speed of a berm from its bank angle and radius',
+           'off-design: Explain what friction must do above and below the design speed'],
+          { prereq: ['phys1.flat-turns'] }),
+        T('vertical-circles', 'Crests and Compressions',
+          'Curved paths up and down: the normal force at the top of a crest and the bottom of a compression, and leaving the ground.',
+          'Roll over a crest fast and you feel light; drop into a compression and you feel heavy. The ground’s push changes because your path curves.',
+          ['crest-normal: Find the normal force at the top of a crest',
+           'compression-normal: Find the normal force at the bottom of a compression',
+           'leave-ground: Find the speed at which a rider leaves the ground over a crest'],
+          { prereq: ['phys1.uniform-circular-motion', 'phys1.free-body-diagrams'] }),
+        T('gravitation', 'Universal Gravitation',
+          'Newton’s law of universal gravitation, where g comes from, and gravity on other worlds.',
+          'Every jump comes back down because the Earth pulls the rider. The same law explains why the same jump on the Moon would go much farther.',
+          ['law-of-gravitation: Use F = Gm₁m₂/r²',
+           'surface-gravity: Explain where g comes from and how it differs on other planets and moons',
+           'inverse-square: Explain the inverse-square relationship'],
+          { prereq: ['phys1.uniform-circular-motion'] })
       ] },
-      { slug: 'magnetism-and-wireless', title: 'Magnetism & Wireless Technology', desc: 'Magnetic fields, motors and generators, and the electromagnetic waves behind GPS and wireless sensors.', topics: [
-        M('magnetism', 'Magnetism', {
-          desc: 'Magnetic poles and fields, the force on a moving charge and on a current, and how motors and sensors use it.',
-          hook: 'How does a magnet on a spoke tell your bike computer how fast you’re going?',
-          mtb: 'E-bike motors turn magnetic forces into torque. Wheel and speed sensors detect a passing magnet, some with Hall-effect chips.',
-          concepts: ['Magnetic poles and domains', 'Magnetic fields', 'Force on a moving charge', 'Force on a current-carrying wire', 'Motors', 'Hall-effect sensors'],
-          math: ['F = qvB sin θ', 'F = BIL sin θ'],
-          experiences: ['magnetic-motor-lab'], category: 'engineering', prereq: ['phys2.current-resistance-ohms-law'],
-          skills: ['magnetic-fields: Describe magnetic poles and field lines',
-            'force-on-charge: Find the force on a moving charge in a magnetic field',
-            'force-on-wire: Find the force on a current-carrying wire',
-            'motors: Explain how an electric motor turns current into rotation',
-            'sensors: Explain how a magnet and sensor measure wheel speed']
-        }),
-        M('electromagnetic-induction', 'Electromagnetic Induction', {
-          desc: 'Magnetic flux, Faraday’s and Lenz’s laws, generators, eddy currents, transformers and AC.',
-          hook: 'How does a dynamo hub make light just from riding?',
-          mtb: 'A dynamo hub spins magnets past coils to light a bike. The same physics lets a motor work as a generator, and is behind magnetic braking.',
-          concepts: ['Magnetic flux', 'Faraday’s law', 'Lenz’s law', 'Generators', 'Eddy currents', 'Transformers', 'AC circuits', 'Inductors'],
-          math: ['Φ = BA cos θ', 'emf = −N ΔΦ / Δt'],
-          experiences: ['generator-lab'], category: 'engineering', prereq: ['phys2.magnetism'],
-          skills: ['flux: Calculate magnetic flux',
-            'faradays-law: Use Faraday’s law to find an induced emf',
-            'lenz: Use Lenz’s law to find the direction of an induced current',
-            'generators: Explain how a generator or dynamo makes electricity',
-            'transformers-ac: Describe transformers and AC']
-        }),
-        M('electromagnetic-waves', 'Electromagnetic Waves', {
-          desc: 'Electromagnetic waves, the spectrum, frequency, wavelength and energy, and how they carry information.',
-          hook: 'How does your bike computer know where you are on the mountain?',
-          mtb: 'GPS, Bluetooth and wireless sensors all use radio waves: electromagnetic waves at frequencies chosen to carry information.',
-          concepts: ['Electromagnetic waves', 'The electromagnetic spectrum', 'Frequency and wavelength', 'Energy', 'Radio waves', 'Colour'],
-          math: ['c = fλ', 'c ≈ 3.0 × 10⁸ m/s'],
-          experiences: ['wireless-lab'], category: 'extension', prereq: ['phys1.waves', 'phys2.electromagnetic-induction'],
-          skills: ['spectrum: Place types of radiation on the electromagnetic spectrum',
-            'speed-of-light: Use c = fλ',
-            'wireless: Explain how radio waves carry signals for GPS and Bluetooth',
-            'energy: Relate a wave’s frequency to the energy it carries']
-        })
+      // ---------------------------------------------------------- 7
+      { slug: 'rotation-and-torque', title: 'Rotation, Torque, and Mechanical Advantage', desc: 'How do the bike’s spinning parts turn a pedal stroke into speed, and why do riders go over the bars?', topics: [
+        T('rotational-kinematics', 'Rotational Motion',
+          'Angle, angular velocity and angular acceleration, rpm and cadence, and the link between turning and rolling.',
+          'Cranks, chainrings, wheels and rotors all spin. Cadence is an angular speed, and a wheel’s rpm sets how fast the bike rolls.',
+          ['angle-units: Use radians, degrees and revolutions',
+           'angular-speed: Convert between rpm, rev/s and rad/s',
+           'linear-angular: Relate linear and angular speed with v = ωr',
+           'angular-acceleration: Calculate angular acceleration'],
+          { prereq: ['phys1.uniform-circular-motion'] }),
+        T('torque-and-levers', 'Torque and Levers',
+          'Torque from a force and a lever arm, levers and mechanical advantage, from cranks to brake levers.',
+          'A longer crank or a wrench with a longer handle turns things more easily. Torque is force times how far from the pivot it pushes.',
+          ['torque: Calculate torque, τ = rF sin θ',
+           'crank-torque: Explain how crank torque changes through a pedal stroke',
+           'mechanical-advantage: Calculate a lever’s mechanical advantage']),
+        T('rotational-dynamics', 'Gears and Drivetrains',
+          'Gear ratios, how torque and speed trade through a drivetrain, and finding speed from cadence and gearing.',
+          'An easy gear makes a climb feel lighter, but slower. The drivetrain trades torque for speed, while the power stays the same.',
+          ['gear-ratio: Calculate a gear ratio and explain mechanical advantage',
+           'drivetrain: Follow rotation from crank to wheel to find distance and speed',
+           'wheel-torque: Find the torque at the wheel and the forward force at the tire',
+           'gear-choice: Choose a gear for a climb or a sprint and explain the trade-off',
+           'angular-velocity: Relate angular velocity, linear speed and radius'],
+          { prereq: ['phys1.torque-and-levers', 'phys1.rotational-kinematics'] }),
+        T('static-equilibrium', 'Static Equilibrium',
+          'Balancing forces and torques, how weight shares between the wheels, and the over-the-bars braking limit.',
+          'Brake too hard with the front and the bike pitches forward. Torques about the front tire decide when the rear wheel lifts.',
+          ['equilibrium-conditions: Use ΣF = 0 and Στ = 0',
+           'weight-distribution: Find how weight is shared between the two wheels',
+           'pitch-over: Find the hardest deceleration before pitching over, and explain how slope changes it'],
+          { prereq: ['phys1.torque-and-levers', 'phys1.free-body-diagrams'] }),
+        T('rotational-inertia', 'Rotational Inertia and Angular Momentum',
+          'Moment of inertia, rotational kinetic energy and rolling, and conservation of angular momentum in the air.',
+          'Tuck in during a 360 and you spin faster. Light wheels feel quicker to spin up. Both come from where the mass sits around the axis.',
+          ['moment-of-inertia: Explain moment of inertia and why wheel mass at the rim matters',
+           'rotational-energy: Calculate rotational kinetic energy, including a rolling wheel',
+           'angular-momentum: Use conservation of angular momentum to explain spinning faster in a tuck',
+           'bike-stability: Evaluate claims about why a moving bike stays upright'],
+          { prereq: ['phys1.rotational-dynamics'] })
       ] },
-      { slug: 'light-and-optics', title: 'Light & Optics', desc: 'Reflection, refraction and lenses, the eye, and light as a wave.', topics: [
-        M('geometric-optics', 'Geometric Optics', {
-          desc: 'Reflection, refraction and total internal reflection, mirrors and lenses, focal length, images and magnification.',
-          hook: 'How does a bike light throw a beam far down the trail?',
-          mtb: 'Bike lights shape their beams with reflectors and lenses, reflectors bounce light back to drivers, and action cameras focus the trail onto a sensor.',
-          concepts: ['Reflection', 'Refraction and refractive index', 'Total internal reflection', 'Mirrors and lenses', 'Focal length', 'Images and magnification'],
-          math: ['n₁ sin θ₁ = n₂ sin θ₂', '1/f = 1/d_o + 1/d_i', 'm = −d_i / d_o'],
-          experiences: ['light-lens-lab'], category: 'extension', prereq: ['phys1.mathematics-review'],
-          skills: ['reflection: Use the law of reflection',
-            'refraction: Use Snell’s law',
-            'total-internal-reflection: Explain total internal reflection',
-            'thin-lens: Use the thin-lens equation to locate an image',
-            'magnification: Calculate magnification']
-        }),
-        M('vision-and-optical-instruments', 'Vision and Optical Instruments', {
-          desc: 'The eye as an optical system, accommodation, peripheral vision, corrective lenses and optical instruments.',
-          hook: 'How do your eyes switch focus from a root right in front of you to the trail far ahead?',
-          mtb: 'Riders read the trail with their eyes: focusing near and far, using peripheral vision, looking through eyewear and filming with cameras.',
-          concepts: ['The eye as an optical system', 'Accommodation', 'Peripheral vision', 'Lens correction', 'Telescopes and microscopes', 'Optical aberrations'],
-          math: ['P = 1 / f (lens power in dioptres)'],
-          experiences: ['vision-lab'], category: 'extension', prereq: ['phys2.geometric-optics'],
-          note: 'The Vision Lab teaches optics. It isn’t a vision test or a riding-safety assessment.',
-          skills: ['eye-optics: Describe the eye as a lens system',
-            'accommodation: Explain how the eye focuses near and far',
-            'correction: Explain how corrective lenses work',
-            'instruments: Describe how lenses combine in cameras and other instruments']
-        }),
-        M('wave-optics', 'Wave Optics', {
-          desc: 'Light as a wave: interference, diffraction, polarization and thin films.',
-          hook: 'Why do polarized lenses cut the glare off a wet trail?',
-          mtb: 'Polarized and anti-reflective eyewear, the glare from wet rock, and the colours in a lens coating are all wave optics.',
-          concepts: ['Wave nature of light', 'Huygens’s principle', 'Interference', 'Diffraction', 'Polarization', 'Thin-film interference'],
-          math: ['double slit: d sin θ = mλ', 'I = I₀ cos² θ'],
-          experiences: ['light-wave-lab'], category: 'extension', prereq: ['phys1.waves', 'phys2.geometric-optics'],
-          skills: ['interference: Explain constructive and destructive interference of light',
-            'diffraction: Describe diffraction patterns',
-            'polarization: Explain polarization and how polarized lenses cut glare',
-            'thin-film: Explain thin-film interference in lens coatings']
-        })
+      // ---------------------------------------------------------- 8
+      { slug: 'fluids-and-hydraulics', title: 'Fluids, Pressure, and Hydraulics', desc: 'How does a two-finger squeeze stop a bike and rider?', topics: [
+        T('pressure-and-density', 'Density and Pressure',
+          'Density, pressure as force over area, units of pressure, and gauge versus absolute pressure.',
+          'A tire pumped to a few bar carries a rider on a patch of rubber smaller than a hand. Pressure is force spread over area.',
+          ['density: Calculate density from mass and volume',
+           'pressure: Calculate pressure from force and area',
+           'pressure-units: Convert between pascals, kilopascals, bar and psi',
+           'gauge-absolute: Tell gauge pressure from absolute pressure'],
+          { prereq: ['phys1.newtons-laws'] }),
+        T('fluids', 'Pascal’s Principle and Hydraulic Brakes',
+          'How a fluid passes pressure along, hydraulic force multiplication and its cost in travel, and a hydraulic brake from lever to tire.',
+          'Hydraulic brakes pass pressure through fluid from a small piston at the lever to bigger pistons at the caliper, multiplying a finger’s force.',
+          ['pascal: Use Pascal’s principle to explain a hydraulic brake',
+           'hydraulic-advantage: Calculate the force multiplication between pistons of different areas',
+           'piston-travel: Explain the trade-off between force and piston travel',
+           'brake-chain: Follow the force from lever to pads to tire through a whole brake'],
+          { prereq: ['phys1.pressure-and-density', 'phys1.torque-and-levers'] }),
+        T('fluid-statics', 'Fluid Statics, Altitude, and Buoyancy',
+          'Pressure with depth and height, the atmosphere’s pressure at altitude, and buoyancy.',
+          'Pump a tire at the bottom of the lift and check it at the top: the gauge reads higher, because the air around it has less pressure up there.',
+          ['pressure-depth: Use P = P₀ + ρgh',
+           'altitude: Explain how air pressure falls with altitude and what that does to a gauge reading',
+           'buoyancy: Use Archimedes’ principle to find a buoyant force'],
+          { prereq: ['phys1.pressure-and-density'] }),
+        T('fluid-flow', 'Fluid Flow and Damping',
+          'Continuity, viscosity, and why oil forced through a small port resists motion; an introduction to Bernoulli’s principle.',
+          'Inside a suspension damper, oil is squeezed through tiny ports. The smaller the port, the faster the oil must flow and the harder it resists.',
+          ['continuity: Use the continuity equation for steady flow',
+           'viscosity: Describe viscosity and how it resists flow',
+           'damper-flow: Explain how a damper uses oil flow to resist motion',
+           'bernoulli: Describe Bernoulli’s principle qualitatively'],
+          { prereq: ['phys1.fluids'] })
+      ] },
+      // ---------------------------------------------------------- 9
+      { slug: 'thermal-physics', title: 'Thermal Physics', desc: 'Where does all that speed go on a long descent?', topics: [
+        T('temperature-and-heat', 'Temperature, Heat, and Thermal Energy',
+          'Temperature, heat and internal energy, temperature scales, and thermal equilibrium.',
+          'After a long descent, touching a rotor is a bad idea. The bike’s lost speed didn’t vanish: it’s in the rotor as thermal energy.',
+          ['temperature-heat: Tell temperature, heat and thermal energy apart',
+           'temperature-scales: Convert between Celsius, kelvin and Fahrenheit',
+           'thermal-equilibrium: Explain thermal equilibrium'],
+          { prereq: ['phys1.conservation-of-energy'] }),
+        T('specific-heat', 'Specific Heat',
+          'Heating with Q = mcΔT, why small, light parts heat fast, and estimating a brake rotor’s temperature rise.',
+          'Brake from speed and the energy lands in a rotor weighing about as much as an apple. That’s why rotors get so hot so fast.',
+          ['specific-heat: Use Q = mcΔT',
+           'braking-heat: Estimate a brake’s temperature rise from the energy braking removes, stating the assumptions',
+           'heat-capacity: Compare how materials and masses heat up'],
+          { prereq: ['phys1.temperature-and-heat'] }),
+        T('heat-transfer', 'Heat Transfer',
+          'Conduction, convection and radiation, and how fins, surface area and airflow cool a part.',
+          'Some rotors have aluminum fins. More surface and moving air carry heat away faster, which is the whole idea behind cooling.',
+          ['transfer-modes: Identify conduction, convection and radiation',
+           'cooling-factors: Explain how area, temperature difference and airflow change the rate of cooling',
+           'cooling-design: Evaluate a cooling design using heat-transfer ideas'],
+          { prereq: ['phys1.specific-heat'] }),
+        T('thermodynamics', 'Gas Laws and the First Law',
+          'The ideal gas law for tires and air springs, internal energy, and the first law of thermodynamics.',
+          'A tire’s pressure changes on a cold morning and after a hot descent. The gas inside follows the ideal gas law.',
+          ['gas-law: Use the ideal gas law for a tire or air spring',
+           'pressure-temperature: Predict a pressure change from a temperature change at fixed volume',
+           'first-law: Apply the first law of thermodynamics with a stated sign convention'],
+          { prereq: ['phys1.temperature-and-heat', 'phys1.pressure-and-density'] }),
+        T('entropy', 'Efficiency and Entropy',
+          'Why heat flows from hot to cold, why no engine or body is 100% efficient, and an introduction to entropy.',
+          'A hot rotor never spontaneously cools down and spins the wheel back up. The second law says which way energy flows.',
+          ['second-law: Explain the second law and why heat flows from hot to cold',
+           'efficiency-limit: Explain why no engine, motor or body is 100% efficient',
+           'entropy: Describe entropy as energy spreading out'],
+          { prereq: ['phys1.thermodynamics'] })
+      ] },
+      // ---------------------------------------------------------- 10
+      { slug: 'oscillations-waves-and-sound', title: 'Oscillations, Waves, and Sound', desc: 'Why does a fork bounce, a trail buzz, and a hub sing?', topics: [
+        T('oscillations', 'Springs and Simple Harmonic Motion',
+          'Hooke’s law, sag and spring rate, the period of a spring-mass system, and energy in an oscillation.',
+          'Suspension is a spring and a mass. Compress it and it pushes back; let go and it oscillates at its own natural rhythm.',
+          ['restoring-force: Describe a restoring force with Hooke’s law',
+           'spring-rate: Find a spring rate and a sag from force and compression',
+           'period-frequency: Calculate the period and frequency of a spring-mass system',
+           'shm-graphs: Read displacement, velocity and acceleration graphs of simple harmonic motion',
+           'energy-in-shm: Track spring and kinetic energy through an oscillation'],
+          { prereq: ['phys1.energy-and-gravitation'] }),
+        T('damping-and-resonance', 'Damping and Resonance',
+          'How damping ends an oscillation, under-, critical and over-damping, driving frequency, and resonance.',
+          'Without damping a fork would bounce forever. Ride a run of evenly spaced bumps at the wrong speed, and the bumps drive the suspension at its natural frequency.',
+          ['damping: Describe how damping changes an oscillation',
+           'damping-types: Tell under-, critically and over-damped motion apart from graphs',
+           'driving-frequency: Find a driving frequency from speed and bump spacing',
+           'resonance: Explain resonance and predict when it happens'],
+          { prereq: ['phys1.oscillations'] }),
+        T('waves', 'Wave Properties',
+          'Transverse and longitudinal waves, wavelength, frequency and speed, superposition and interference, and standing waves.',
+          'Tires, frames and the ground all carry vibrations. A wave carries energy from place to place without carrying the material with it.',
+          ['wave-properties: Identify wavelength, frequency, amplitude and period',
+           'wave-speed: Use v = fλ and T = 1/f',
+           'wave-types: Tell transverse and longitudinal waves apart',
+           'interference: Predict constructive and destructive interference',
+           'standing-waves: Describe standing waves and their nodes and antinodes'],
+          { prereq: ['phys1.oscillations'] }),
+        T('sound', 'Sound',
+          'Sound as a pressure wave, pitch and frequency, the decibel scale, and the Doppler effect.',
+          'A freehub’s buzz rises in pitch as the wheel spins faster: more clicks every second. Pitch is frequency.',
+          ['sound-waves: Describe sound as a longitudinal pressure wave',
+           'pitch-frequency: Find a sound’s frequency from a repeating event, such as hub clicks',
+           'decibels: Use the decibel scale to compare sound intensities',
+           'doppler: Explain the Doppler effect for a passing rider'],
+          { prereq: ['phys1.waves'] })
+      ] },
+      // ---------------------------------------------------------- 11
+      { slug: 'electricity-and-magnetism', title: 'Electricity, Magnetism, and the E-MTB', desc: 'How do a battery and a motor carry a rider up a climb, and how do bike sensors talk?', topics: [
+        T('electric-charge-and-field', 'Charge and Electric Fields',
+          'Electric charge, Coulomb’s law, electric fields, and potential difference as energy per charge.',
+          'An e-MTB battery is a store of separated charge. Voltage measures how much energy each bit of charge carries out to the motor.',
+          ['charge: Describe electric charge and how objects become charged',
+           'coulombs-law: Use Coulomb’s law',
+           'electric-field: Describe an electric field with field lines',
+           'potential-difference: Describe voltage as energy per unit charge'],
+          { prereq: ['phys1.gravitation'] }),
+        T('ohms-law', 'Current, Resistance, and Ohm’s Law',
+          'Current, resistance, Ohm’s law, and why wires heat up.',
+          'Current is the flow of charge from battery to motor. Resistance is what the flow pushes against, and it turns some energy into heat.',
+          ['current: Define current and calculate it from charge and time',
+           'ohms-law: Use V = IR',
+           'resistance: Explain what makes resistance larger or smaller'],
+          { prereq: ['phys1.electric-charge-and-field'] }),
+        T('circuits', 'Series and Parallel Circuits',
+          'Series and parallel rules, equivalent resistance, and how a battery pack combines cells.',
+          'An e-MTB battery is dozens of small cells: some in series to raise the voltage, some in parallel to raise the capacity.',
+          ['series: Find current and voltages in a series circuit',
+           'parallel: Find currents and voltages in a parallel circuit',
+           'equivalent-resistance: Calculate equivalent resistance',
+           'battery-pack: Find a battery pack’s voltage and capacity from its cells'],
+          { prereq: ['phys1.ohms-law'] }),
+        T('electrical-power', 'Electrical Power and Energy',
+          'Electrical power, energy in watt-hours, range estimates, and a motor’s power on a climb.',
+          'A battery’s watt-hours and a motor’s watts decide how far and how fast an e-MTB can climb. They follow the same power physics as the rider.',
+          ['electric-power: Use P = IV and P = I²R',
+           'watt-hours: Convert between watt-hours, amp-hours and joules',
+           'range: Estimate range from battery energy and energy use',
+           'motor-climb: Find the electrical power a motor needs for a climb, given an efficiency'],
+          { prereq: ['phys1.circuits', 'phys1.work-and-power'] }),
+        T('magnetism-and-induction', 'Magnetism, Motors, and Generators',
+          'Magnetic fields, the force on a current, how motors turn, electromagnetic induction, and generators.',
+          'An e-MTB motor turns electric current into torque with magnets; a dynamo hub does the reverse, and a wheel magnet tells a bike computer your speed.',
+          ['magnetic-field: Describe magnetic fields and the field around a current',
+           'motor-principle: Explain how a magnetic force on a current turns a motor',
+           'induction: Explain electromagnetic induction',
+           'generators: Explain how a generator or dynamo makes electricity'],
+          { prereq: ['phys1.ohms-law'] }),
+        T('electromagnetic-waves', 'Electromagnetic Waves and Light',
+          'The electromagnetic spectrum, wavelength and frequency of light and radio, and wave and particle models of light.',
+          'GPS satellites, Bluetooth sensors and a bike light all send electromagnetic waves. They differ only in frequency.',
+          ['spectrum: Order the electromagnetic spectrum',
+           'em-wave-speed: Use c = fλ for electromagnetic waves',
+           'wave-particle: Describe when light acts as a wave and when as a particle',
+           'em-devices: Explain how a device uses electromagnetic waves to carry information or energy'],
+          { prereq: ['phys1.waves', 'phys1.magnetism-and-induction'] })
+      ] },
+      // ---------------------------------------------------------- 12
+      { slug: 'engineering-and-design', title: 'Engineering, Experimental Physics, and the Future of MTB', desc: 'Can you use physics to make a real riding problem better, and prove it?', topics: [
+        T('experimental-design', 'Experiments and Uncertainty',
+          'Controlled experiments, uncertainty in a calculated result, linearizing data, and evidence-based claims.',
+          'Product claims say a part is faster, lighter or cooler. A well-designed experiment, with its uncertainty, is how you check.',
+          ['controlled-experiment: Design a controlled experiment with a clear test and repeats',
+           'propagate-uncertainty: Estimate the uncertainty in a calculated result',
+           'linearize: Linearize data to find a relationship',
+           'evaluate-claims: Evaluate a claim using its evidence and uncertainty'],
+          { prereq: ['phys1.investigations-and-data'] }),
+        T('models-and-limits', 'Models and Their Limits',
+          'What every model in the course leaves out, and how to judge when a simple model is good enough.',
+          'Every lab in this course ignores something: air, flex, the rider moving. Knowing what a model leaves out is part of using it well.',
+          ['assumptions: Name a model’s assumptions',
+           'model-fit: Judge whether a model is good enough for a question',
+           'improve-model: Propose an improvement to a model and predict its effect']),
+        T('engineering-design', 'The Engineering Design Process',
+          'Criteria and constraints, trade-offs, iteration, and testing designs with a simulation.',
+          'Every bike part is a compromise: lighter or stronger, grippier or faster. Engineers decide with criteria, constraints and tests.',
+          ['criteria-constraints: Define criteria and constraints for a design problem',
+           'trade-offs: Evaluate trade-offs between competing designs',
+           'simulate: Use a simulation to test and refine a design',
+           'iterate: Improve a design through test and revision']),
+        T('capstone', 'Capstone: Build a Better Mountain Bike',
+          'An engineering challenge that uses physics from three or more units, with analysis and an evidence-based recommendation.',
+          'Pick a real riding problem, such as a beginner jump line, brakes for a long descent or gearing for a climb, and use the course’s physics to make it better.',
+          ['integrate: Apply concepts from three or more units to one problem',
+           'analyze: Analyze data and model results to compare options',
+           'recommend: Present a recommendation supported by evidence, reasoning and stated limits'],
+          { prereq: ['phys1.engineering-design'] })
       ] }
     ]
   }
 ];
 
-// How every module is taught (PRD 6), shown on the Physics page.
-export const LESSON_STEPS = [
-  ['Hook', 'Start with a riding question, not an equation.'],
-  ['Predict', 'Say what you think will happen before you find out.'],
-  ['Learn', 'The physics, its vocabulary and equations, in short sections.'],
-  ['Experiment', 'Change the variables in a lab and watch what happens.'],
-  ['Calculate', 'Worked riding problems: knowns, unknown, equation, units, meaning.'],
-  ['Challenge', 'A concept question, a maths problem and a simulation challenge.'],
-  ['Explain', 'Claim, evidence, reasoning: say what you found and why.']
-];
-
-// The three levels students can work at (PRD 9).
-export const LEVELS_OF_WORK = [
-  ['Explore', 'Visual explanations, demonstrations and guided predictions, with minimal equations.'],
-  ['Apply', 'Algebra, unit conversions, graphs and multi-step problems: standard high school physics.'],
-  ['Engineer', 'Multi-variable models, trigonometry, uncertainty, model assumptions and independent investigations.']
+// The old pathway's addresses (Trail Physics and Trail Technology, retired
+// 2026-12-08). build-classes.mjs writes a redirect page at each one, to the
+// same topic in Physics where it still exists and to the course otherwise.
+export const MOVED = [
+  { from: 'trail-physics', topics: ['introduction-to-physics', 'mathematics-review', 'scientific-measurement', 'kinematics', 'vectors', 'projectile-motion', 'newtons-laws', 'applications-of-newtons-laws', 'uniform-circular-motion', 'energy-and-gravitation', 'work-and-power', 'momentum-and-collisions', 'rotational-dynamics', 'fluids', 'oscillations', 'waves', 'thermodynamics'] },
+  { from: 'trail-technology', topics: ['electric-mountain-bike', 'electric-charge-and-field', 'electric-potential', 'current-resistance-ohms-law', 'circuits-and-dc-instruments', 'magnetism', 'electromagnetic-induction', 'electromagnetic-waves', 'geometric-optics', 'vision-and-optical-instruments', 'wave-optics'] }
 ];

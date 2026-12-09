@@ -39,7 +39,7 @@ function onComplete(s) {
 function backLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
   if (/^(learning-lab\/[a-z0-9-]+\/|classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: 'Back' };
-  return { href: '../../classes/trail-physics/newtons-laws/', label: 'Trail Physics: Module 7' };
+  return { href: '../../classes/physics/newtons-laws/', label: 'Physics: Unit 3' };
 }
 
 mount(document.getElementById('newtons-laws'), { onAttempt, onComplete, onReset, backLink: backLink() });

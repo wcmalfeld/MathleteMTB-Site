@@ -2,15 +2,15 @@
 // with stable ids, used by scripts/build-classes.mjs and check-site.mjs.
 import { COURSES as MATH_COURSES } from './curriculum.mjs';
 import { ACTIVITIES } from './activities.mjs';
-import { PHYSICS_COURSES, PATHWAY, LABS, STATUSES, CATEGORIES } from './physics.mjs';
+import { PHYSICS_COURSES } from './physics.mjs';
 import { SPORTS, SPORT_IDS, DEFAULT_SPORT, SPORT_COPY_FIELDS } from '../sports.mjs';
 import { SPORT_HOOKS } from './sport-hooks.mjs';
 
-export { STATUSES, CATEGORIES, PATHWAY, SPORTS, DEFAULT_SPORT };
+export { SPORTS, DEFAULT_SPORT };
 
 // A topic's hooks, one per sport (content/sports.mjs). Curriculum topics
-// give `hooks` (a plain string is the default sport's); Physics modules give
-// `mtb`. Returns { <sport>: text } with only the sports that have one.
+// give `hooks` (a plain string is the default sport's); a topic may give
+// `mtb` instead. Returns { <sport>: text } with only the sports that have one.
 export function topicHooks(t, id, errors) {
   if (t.hooks != null && t.mtb != null) errors.push(`${id} gives both hooks and mtb`);
   const raw = t.hooks != null ? t.hooks : t.mtb;
@@ -55,10 +55,9 @@ export function loadClasses() {
     // sport's copy (what the existing pages show); course.base is the
     // sport-neutral copy and course.copy[sport] each sport's.
     const { base, copy } = courseCopy(c, errors);
-    const course = { ...c, ...copy[DEFAULT_SPORT], base, copy, subject: c.subject || 'Mathematics', pathway: c.pathway || null, units: [], href: `classes/${c.slug}/` };
+    const course = { ...c, ...copy[DEFAULT_SPORT], base, copy, subject: c.subject || 'Mathematics', units: [], href: `classes/${c.slug}/` };
     delete course.sports;
     const slugs = new Set();
-    let moduleN = 0;
     c.units.forEach((u, ui) => {
       const unit = { id: `${c.id}.u.${u.slug}`, slug: u.slug, title: u.title, desc: u.desc || null, number: (c.firstUnit || 1) + ui, course, topics: [] };
       claim(unit.id, 'unit');
@@ -72,15 +71,6 @@ export function loadClasses() {
         const hooks = topicHooks(t, id, errors);
         const topic = { id, slug: t.slug, title: t.title, desc: t.desc, hooks, mtb: hooks[DEFAULT_SPORT] || null, prereq: t.prereq || [], number: ti + 1,
           unit, course, href: `classes/${c.slug}/${t.slug}/`, skills: [] };
-        if (course.pathway) {
-          // A Physics module: numbered through its course, with a content status.
-          Object.assign(topic, { module: ++moduleN, hook: t.hook, concepts: t.concepts || [], math: t.math || [], note: t.note || null,
-            category: t.category, status: t.status, experiences: t.experiences || [] });
-          if (!t.hook) errors.push(`${id} has no hook question`);
-          if (!STATUSES[t.status]) errors.push(`${id}: unknown status ${t.status}`);
-          if (!CATEGORIES[t.category]) errors.push(`${id}: unknown category ${t.category}`);
-          topic.experiences.forEach(x => { if (!LABS.some(l => l.id === x)) errors.push(`${id}: unknown lab ${x}`); });
-        }
         if (!t.skills || !t.skills.length) errors.push(`${id} has no skills`);
         (t.skills || []).forEach(s => {
           const m = s.match(/^([a-z0-9-]+):\s*(.+)$/);
@@ -112,7 +102,7 @@ export function loadClasses() {
       else t.hooks[sport] = text;
     }
   }
-  SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id && !c.pathway)) errors.push(`sport ${s.id} offers unknown math course ${id}`); }));
+  SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id && c.subject === 'Mathematics')) errors.push(`sport ${s.id} offers unknown math course ${id}`); }));
   const skillById = new Map(skills.map(s => [s.id, s]));
   const topicById = new Map(topics.map(t => [t.id, t]));
   topics.forEach(t => t.prereq.forEach(p => { if (!topicById.has(p)) errors.push(`${t.id}: unknown prerequisite ${p}`); }));
@@ -137,16 +127,5 @@ export function loadClasses() {
   });
   courses.forEach(c => { c.activityIds = new Set(c.units.flatMap(u => u.topics.flatMap(t => t.activities.map(a => a.id)))); });
 
-  // Physics: its courses, and its lab library with what's live.
-  const activityById = new Map(activities.map(a => [a.id, a]));
-  const labs = LABS.map(l => {
-    if (l.activity && !ACTIVITIES.some(a => a.id === l.activity)) errors.push(`lab ${l.id}: unknown activity ${l.activity}`);
-    return { ...l, live: activityById.get(l.activity) || null, modules: topics.filter(t => (t.experiences || []).includes(l.id)) };
-  });
-  labs.filter(l => !l.modules.length).forEach(l => errors.push(`lab ${l.id} isn't used by any module`));
-  topics.filter(t => t.course.pathway).forEach(t => { t.labs = t.experiences.map(x => labs.find(l => l.id === x)); });
-  const pathway = { ...PATHWAY, href: `classes/${PATHWAY.slug}/`, courses: courses.filter(c => c.pathway === PATHWAY.id), labs };
-  if (courses.some(c => c.slug === PATHWAY.slug)) errors.push(`course slug ${PATHWAY.slug} clashes with the pathway page`);
-
-  return { courses, units, topics, skills, activities, skillById, topicById, pathway, errors };
+  return { courses, units, topics, skills, activities, skillById, topicById, errors };
 }

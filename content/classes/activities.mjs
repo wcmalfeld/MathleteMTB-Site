@@ -109,6 +109,7 @@ const jumpQuestionSkills = Object.fromEntries(Object.entries(jumpKinds()).map(([
 // Physics: Lab tools' question kinds (from supabase/progress.sql)
 // -> physics skills. Kinds that don't practice physics are left out.
 const PM = 'phys1.projectile-motion.', CM = 'phys1.uniform-circular-motion.', RD = 'phys1.rotational-dynamics.';
+const FT = 'phys1.flat-turns.', BT = 'phys1.banked-turns.';
 const FR = 'phys1.applications-of-newtons-laws.friction', UNITS = 'phys1.scientific-measurement.unit-conversions', TRIG = 'phys1.mathematics-review.trig-ratios';
 const JUMP_LAB = {
   'clear-the-gap':         [PM + 'launch-variables', PM + 'predict-landing'],
@@ -129,19 +130,19 @@ const BERM_LAB = {
   'c2-predict': [CM + 'speed-and-radius'],
   'c2-convert': [UNITS],
   'c2-accel':   [CM + 'centripetal-acceleration', CM + 'speed-and-radius'],
-  'c3-predict': [CM + 'banking'],
-  'c3-angle':   [CM + 'banking', TRIG],
-  'c3-sim':     [CM + 'banking'],
-  'c4-predict': [CM + 'banking', FR],
+  'c3-predict': [BT + 'banking'],
+  'c3-angle':   [BT + 'banking', TRIG],
+  'c3-sim':     [BT + 'banking'],
+  'c4-predict': [BT + 'banking', FR],
   'c4-flat':    [CM + 'centripetal-acceleration', FR],
-  'c4-source':  [CM + 'centripetal-force'],
-  'c5-predict': [CM + 'centripetal-force'],
-  'c5-force':   [CM + 'centripetal-force'],
-  'c5-grip':    [CM + 'centripetal-force', FR],
-  'c6-predict': [CM + 'banking'],
-  'c6-design':  [CM + 'banking'],
-  'c6-math':    [CM + 'banking', FR],
-  'c6-min':     [CM + 'banking', TRIG]
+  'c4-source':  [FT + 'centripetal-force'],
+  'c5-predict': [FT + 'centripetal-force'],
+  'c5-force':   [FT + 'centripetal-force'],
+  'c5-grip':    [FT + 'centripetal-force', FR],
+  'c6-predict': [BT + 'banking'],
+  'c6-design':  [BT + 'banking'],
+  'c6-math':    [BT + 'banking', FR],
+  'c6-min':     [BT + 'banking', TRIG]
 };
 const GEAR_LAB = {
   'sheet-ratio':           [RD + 'gear-ratio'],
@@ -157,11 +158,11 @@ const GEAR_LAB = {
 // practices (learning-lab/newtons-laws/logic/lesson.js); here those ideas
 // become curriculum skills.
 import { questionKinds as newtonKinds } from '../../learning-lab/newtons-laws/logic/lesson.js';
-const N7 = 'phys1.newtons-laws.';
+const N7 = 'phys1.newtons-laws.', FB = 'phys1.free-body-diagrams.';
 const NEWTON_IDEAS = {
-  'force-types': [N7 + 'free-body'], vector: ['phys1.vectors.scalars-vectors'], weight: [N7 + 'force-and-weight'], net: [N7 + 'net-force'],
+  'force-types': [FB + 'free-body'], vector: ['phys1.vectors.scalars-vectors'], weight: [N7 + 'force-and-weight'], net: [FB + 'net-force'],
   balanced: [N7 + 'balanced-forces'], inertia: [N7 + 'inertia'], 'first-law': [N7 + 'inertia', N7 + 'balanced-forces'], 'second-law': [N7 + 'second-law'],
-  'third-law': [N7 + 'third-law'], pairs: [N7 + 'third-law'], fbd: [N7 + 'free-body'], incline: ['phys1.applications-of-newtons-laws.inclines'], reasoning: [N7 + 'second-law']
+  'third-law': [N7 + 'third-law'], pairs: [N7 + 'third-law'], fbd: [FB + 'free-body'], incline: ['phys1.inclines.incline-components'], reasoning: [N7 + 'second-law']
 };
 const newtonQuestionSkills = Object.fromEntries(Object.entries(newtonKinds()).map(([q, ideas]) => [q, [...new Set(ideas.flatMap(i => NEWTON_IDEAS[i] || []))]]));
 

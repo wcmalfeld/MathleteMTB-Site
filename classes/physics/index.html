@@ -12,12 +12,12 @@
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
 <base href="../../">
 <title>Physics — Courses — Mathlete MTB</title>
-<meta name="description" content="A complete physics curriculum taught through mountain biking, from kinematics and projectile motion to circuits and optics. Two courses, nine units, 28 modules.">
+<meta name="description" content="An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.">
 <link rel="canonical" href="https://www.mathletemtb.com/classes/physics/">
 <meta property="og:site_name" content="Mathlete MTB">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Physics — Courses — Mathlete MTB">
-<meta property="og:description" content="A complete physics curriculum taught through mountain biking, from kinematics and projectile motion to circuits and optics. Two courses, nine units, 28 modules.">
+<meta property="og:description" content="An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.">
 <meta property="og:url" content="https://www.mathletemtb.com/classes/physics/">
 <meta property="og:image" content="https://www.mathletemtb.com/assets/og-mathlete-mtb.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,344 +51,192 @@
 
 <main id="main">
 
-<header class="page-head lab-head cls-head pr-head">
+<header class="page-head lab-head cls-head">
   <div class="wrap">
     <nav class="cls-crumbs" aria-label="Breadcrumb"><ol><li><a href="classes/">Courses</a></li><li><span aria-current="page">Physics</span></li></ol></nav>
-    <p class="eyebrow">Courses</p>
+    <p class="eyebrow">Class</p>
     <h1 class="page-title">Physics</h1>
-    <p class="hero-lede">Why does a bigger jump send you farther? Why does a wider line through a berm carry more speed? Where does your speed go when you brake? Start with the ride, make a prediction, then find the physics that explains it.</p>
-    <p class="cls-course-count">2 courses &middot; 9 units &middot; 28 modules &middot; 4 flagship labs live, 20 on the way</p>
-    <p class="pr-reference">Modelled on Carnegie Mellon University’s Open Learning Initiative College Physics 1 and 2.</p>
+    <p class="hero-lede">Why does a little more speed send you so much farther off a jump? How does a two-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.</p>
+    <p class="cls-course-count">12 units &middot; 55 topics &middot; 5 learning activities</p>
+    <p class="cls-course-progress" data-course-progress="phys1" data-topics="55" hidden></p>
+    <div class="mc-pick" data-my-course-pick data-course="phys1" data-name="Physics" data-href="classes/physics/" data-sport="mtb" data-sport-name="Mathlete MTB" hidden></div>
+    <div class="ts" data-topic-search data-index="classes/topic-index.json" data-course="phys1" data-course-name="Physics" data-from="classes/physics/" hidden>
+      <label class="ts-label" for="ts-q">Find your topic</label>
+      <input class="ts-input" id="ts-q" type="search" autocomplete="off" spellcheck="false" placeholder="What’s class on today? Try “point slope” or “factoring”" aria-describedby="ts-status" aria-controls="ts-results">
+      <p class="ts-status" id="ts-status" role="status" aria-live="polite"></p>
+      <ul class="ts-results" id="ts-results"></ul>
+    </div>
+    <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
 
-<section class="section" aria-labelledby="route-title">
+<section class="section" aria-labelledby="units-title">
   <div class="wrap">
-    <div class="lab-section-head"><h2 class="label" id="route-title">The route</h2></div>
-    <p class="pr-intro">Two courses, ride them in order. Every module starts from a riding question. Modules with a <span class="pr-chip pr-chip--live">&#9656; lab</span> have an interactive lab you can use today; their full lessons are being written. <span data-auth-show="guest">Log in and your progress shows on every module.</span></p>
-    <section class="pr-course" aria-labelledby="pr-trail-physics">
-      <div class="pr-course-head">
-        <div class="pr-course-art" aria-hidden="true"><svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><path class="cls-art-ground" d="M0,112 L46,112 L84,84 L90,112 L240,112 L240,120 L0,120 Z"/><path class="cls-art-line" d="M0,112 L46,112 L84,84"/><path class="cls-art-dash" d="M84,84 Q140,0 196,112"/><path class="cls-art-line" d="M120,40 L160,40 M120,40 L120,14"/><circle class="cls-art-dot" cx="120" cy="40" r="4"/><text x="164" y="44">vx</text><text x="104" y="14">vy</text><path class="cls-art-line" d="M196,112 L240,104"/></svg></div>
-        <div>
-          <p class="kicker">Course 1 &middot; Start here</p>
-          <h2 class="pr-course-name" id="pr-trail-physics"><a href="classes/trail-physics/">Trail Physics</a></h2>
-          <p class="pr-course-sub">Mechanics &amp; Energy</p>
-          <p class="cls-course-desc">The mechanics of riding: motion, jumps, forces and cornering, energy and momentum, then rotation, fluids, suspension, waves and heat.</p>
-          <p class="cls-course-count">6 units &middot; 17 modules &middot; 5 labs ready</p>
-          <p class="cls-course-progress" data-course-progress="phys1" data-topics="17" data-word="modules" hidden></p>
+    <div class="lab-section-head cls-units-head">
+      <h2 class="label" id="units-title">Units</h2>
+    </div>
+    <ol class="cls-ucards">
+      <li class="cls-ucard" id="measuring-the-mountain" data-activity="intro-to-physics">
+        <div class="cls-ucard-media"><span class="cls-ucard-art" aria-hidden="true">Introduction to Physics</span></div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 1</span> Measuring the Mountain</p>
+          <h3 class="cls-ucard-lab"><a href="learning-lab/intro-to-physics/?from=classes%2Fphysics%2F">Introduction to Physics</a></h3>
+          <p class="cls-ucard-tag">Find the physics hiding on the trail, ride one run through seven physics lessons, then learn how physicists choose systems, build models and design experiments, and become a physics detective</p>
+          <p class="cls-ucard-meta">35-45 min</p>
+          <p class="cls-ucard-jump" id="measuring-the-mountain-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="measuring-the-mountain-jump">
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.introduction-to-physics" data-skills="phys1.introduction-to-physics.what-physics-studies phys1.introduction-to-physics.phenomena phys1.introduction-to-physics.matter-energy phys1.introduction-to-physics.models-and-laws phys1.introduction-to-physics.systems phys1.introduction-to-physics.physics-of-the-bike phys1.introduction-to-physics.observation-explanation phys1.introduction-to-physics.investigation phys1.introduction-to-physics.branches"><a class="cls-chip" href="learning-lab/intro-to-physics/?from=classes%2Fphysics%2F"><span class="cls-topic-title">What Physics Is</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.scientific-measurement" data-skills="phys1.scientific-measurement.si-units phys1.scientific-measurement.unit-conversions phys1.scientific-measurement.scientific-notation phys1.scientific-measurement.significant-figures phys1.scientific-measurement.accuracy-precision phys1.scientific-measurement.uncertainty"><a class="cls-chip" href="classes/physics/scientific-measurement/"><span class="cls-topic-title">Measurement and Uncertainty</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.mathematics-review" data-skills="phys1.mathematics-review.rearrange-equations phys1.mathematics-review.dimensional-analysis phys1.mathematics-review.ratios-proportions phys1.mathematics-review.right-triangles phys1.mathematics-review.trig-ratios phys1.mathematics-review.trail-grade"><a class="cls-chip" href="classes/physics/mathematics-review/"><span class="cls-topic-title">The Physicist’s Toolkit</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.investigations-and-data" data-skills="phys1.investigations-and-data.variables phys1.investigations-and-data.repeated-trials phys1.investigations-and-data.graph-data phys1.investigations-and-data.best-fit phys1.investigations-and-data.conclusions"><a class="cls-chip" href="classes/physics/investigations-and-data/"><span class="cls-topic-title">Investigations and Data</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+          </ul>
+          <p class="cls-activity-status" data-activity-status="intro-to-physics" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="learning-lab/intro-to-physics/?from=classes%2Fphysics%2F">Start the lesson <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> Introduction to Physics</span></a>
+            <p class="cls-ucard-also">Also practise with <a href="learning-lab/berm-lab/?from=classes%2Fphysics%2F">Berm Lab</a></p>
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary><ul class="cls-ucard-topics"><li><a href="classes/physics/introduction-to-physics/"><b>What Physics Is</b></a> What physics studies, how scientists build models and laws, and why a bike and rider make a physical system.</li><li><a href="classes/physics/scientific-measurement/"><b>Measurement and Uncertainty</b></a> SI units, conversions, scientific notation, significant figures, accuracy and precision, and how sure a measurement is.</li><li><a href="classes/physics/mathematics-review/"><b>The Physicist’s Toolkit</b></a> The algebra, ratios, dimensional analysis and right-triangle trigonometry every later unit uses.</li><li><a href="classes/physics/investigations-and-data/"><b>Investigations and Data</b></a> Planning a fair test, repeating trials, graphing results and reading what a best-fit line’s slope means.</li></ul></details>
         </div>
-      </div>
-      <ol class="pr-units">
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 1</span> <a href="classes/trail-physics/#physics-foundations">Physics Foundations</a></h3>
-          <p class="pr-unit-desc">What physics is, the maths it runs on, and how to measure the world honestly.</p>
-          <ol class="pr-modules">
-            <li class="pr-module pr-module--lab" data-topic="phys1.introduction-to-physics" data-skills="phys1.introduction-to-physics.what-physics-studies phys1.introduction-to-physics.phenomena phys1.introduction-to-physics.matter-energy phys1.introduction-to-physics.models-and-laws phys1.introduction-to-physics.systems phys1.introduction-to-physics.physics-of-the-bike phys1.introduction-to-physics.observation-explanation phys1.introduction-to-physics.investigation phys1.introduction-to-physics.branches" data-module>
-              <p class="pr-module-n">Module 1</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/introduction-to-physics/">Introduction to Physics</a></h4>
-              <p class="pr-module-hook">What’s actually happening, physically, when you ride a bike down a trail?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/intro-to-physics/?from=classes%2Ftrail-physics%2Fintroduction-to-physics%2F">&#9656; Introduction to Physics</a><span class="pr-lesson pr-lesson--review">Lesson in review</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.mathematics-review" data-skills="phys1.mathematics-review.rearrange-equations phys1.mathematics-review.ratios-proportions phys1.mathematics-review.right-triangles phys1.mathematics-review.trig-ratios phys1.mathematics-review.trail-grade phys1.mathematics-review.read-graphs" data-module>
-              <p class="pr-module-n">Module 2</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/mathematics-review/">Mathematics Review</a></h4>
-              <p class="pr-module-hook">How steep is that climb, really?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/berm-lab/?from=classes%2Ftrail-physics%2Fmathematics-review%2F">&#9656; Berm Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.scientific-measurement" data-skills="phys1.scientific-measurement.si-units phys1.scientific-measurement.unit-conversions phys1.scientific-measurement.scientific-notation phys1.scientific-measurement.significant-figures phys1.scientific-measurement.uncertainty phys1.scientific-measurement.models-assumptions" data-module>
-              <p class="pr-module-n">Module 3</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/scientific-measurement/">Scientific Measurement</a></h4>
-              <p class="pr-module-hook">Your GPS says 38 km/h. A timing gate says 35. Which one do you trust?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/berm-lab/?from=classes%2Ftrail-physics%2Fscientific-measurement%2F">&#9656; Berm Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 2</span> <a href="classes/trail-physics/#understanding-motion">Understanding Motion</a></h3>
-          <p class="pr-unit-desc">Describe motion in one and two dimensions, from a rider on a straight trail to a rider in the air.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys1.kinematics" data-skills="phys1.kinematics.distance-displacement phys1.kinematics.average-velocity phys1.kinematics.acceleration phys1.kinematics.motion-equations phys1.kinematics.motion-graphs phys1.kinematics.free-fall" data-module>
-              <p class="pr-module-n">Module 4</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/kinematics/">Motion in One Dimension</a></h4>
-              <p class="pr-module-hook">How far do you travel while you brake to a stop at the bottom of a descent?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.vectors" data-skills="phys1.vectors.scalars-vectors phys1.vectors.add-vectors phys1.vectors.components phys1.vectors.resultant" data-module>
-              <p class="pr-module-n">Module 5</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/vectors/">Vectors</a></h4>
-              <p class="pr-module-hook">Ride 30 m east and then 40 m north. How far are you from where you started?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/newtons-laws/?from=classes%2Ftrail-physics%2Fvectors%2F">&#9656; Newton’s Laws of Motion</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.projectile-motion" data-skills="phys1.projectile-motion.components phys1.projectile-motion.independence phys1.projectile-motion.flight phys1.projectile-motion.predict-landing phys1.projectile-motion.launch-variables" data-module>
-              <p class="pr-module-n">Module 6</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/projectile-motion/">Projectile Motion</a></h4>
-              <p class="pr-module-hook">Why does a little more speed send you so much farther off a jump?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/jump-lab/?from=classes%2Ftrail-physics%2Fprojectile-motion%2F">&#9656; Jump Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 3</span> <a href="classes/trail-physics/#forces-and-cornering">Forces &amp; Cornering</a></h3>
-          <p class="pr-unit-desc">Newton’s laws, friction and springs, and the physics of turning.</p>
-          <ol class="pr-modules">
-            <li class="pr-module pr-module--lab" data-topic="phys1.newtons-laws" data-skills="phys1.newtons-laws.force-and-weight phys1.newtons-laws.balanced-forces phys1.newtons-laws.inertia phys1.newtons-laws.net-force phys1.newtons-laws.second-law phys1.newtons-laws.third-law phys1.newtons-laws.free-body" data-module>
-              <p class="pr-module-n">Module 7</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/newtons-laws/">Newton’s Laws of Motion</a></h4>
-              <p class="pr-module-hook">Why does a heavier bike and rider take more force to get up to speed?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/newtons-laws/?from=classes%2Ftrail-physics%2Fnewtons-laws%2F">&#9656; Newton’s Laws of Motion</a><span class="pr-lesson pr-lesson--review">Lesson in review</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.applications-of-newtons-laws" data-skills="phys1.applications-of-newtons-laws.normal-force phys1.applications-of-newtons-laws.friction phys1.applications-of-newtons-laws.inclines phys1.applications-of-newtons-laws.hookes-law phys1.applications-of-newtons-laws.stress-strain" data-module>
-              <p class="pr-module-n">Module 8</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/applications-of-newtons-laws/">Friction, Slopes and Springs</a></h4>
-              <p class="pr-module-hook">Why does a tire grip, and why does it suddenly let go?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/newtons-laws/?from=classes%2Ftrail-physics%2Fapplications-of-newtons-laws%2F">&#9656; Newton’s Laws of Motion</a> <a class="pr-chip pr-chip--live" href="learning-lab/berm-lab/?from=classes%2Ftrail-physics%2Fapplications-of-newtons-laws%2F">&#9656; Berm Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module pr-module--lab" data-topic="phys1.uniform-circular-motion" data-skills="phys1.uniform-circular-motion.arc-length phys1.uniform-circular-motion.angular-velocity phys1.uniform-circular-motion.centripetal-acceleration phys1.uniform-circular-motion.centripetal-force phys1.uniform-circular-motion.speed-and-radius phys1.uniform-circular-motion.banking" data-module>
-              <p class="pr-module-n">Module 9</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/uniform-circular-motion/">Uniform Circular Motion</a></h4>
-              <p class="pr-module-hook">Why does a wider line through a berm let you carry more speed?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/berm-lab/?from=classes%2Ftrail-physics%2Funiform-circular-motion%2F">&#9656; Berm Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 4</span> <a href="classes/trail-physics/#energy-and-momentum">Energy &amp; Momentum</a></h3>
-          <p class="pr-unit-desc">Energy, work, power and momentum: the bookkeeping of a ride.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys1.energy-and-gravitation" data-skills="phys1.energy-and-gravitation.kinetic-energy phys1.energy-and-gravitation.potential-energy phys1.energy-and-gravitation.conservation phys1.energy-and-gravitation.elastic-energy phys1.energy-and-gravitation.energy-losses phys1.energy-and-gravitation.gravitation" data-module>
-              <p class="pr-module-n">Module 10</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/energy-and-gravitation/">Energy and Gravitation</a></h4>
-              <p class="pr-module-hook">Where does your speed come from when you drop into a descent?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys1.work-and-power" data-skills="phys1.work-and-power.work phys1.work-and-power.work-energy phys1.work-and-power.power phys1.work-and-power.power-to-weight phys1.work-and-power.efficiency" data-module>
-              <p class="pr-module-n">Module 11</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/work-and-power/">Work and Power</a></h4>
-              <p class="pr-module-hook">How many watts does it take to get up the climb?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys1.momentum-and-collisions" data-skills="phys1.momentum-and-collisions.momentum phys1.momentum-and-collisions.impulse phys1.momentum-and-collisions.interaction-time phys1.momentum-and-collisions.conservation phys1.momentum-and-collisions.collision-types" data-module>
-              <p class="pr-module-n">Module 12</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/momentum-and-collisions/">Momentum and Collisions</a></h4>
-              <p class="pr-module-hook">Why does bending your knees on a landing reduce the force you feel?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 5</span> <a href="classes/trail-physics/#bike-mechanics">Bike Mechanics</a></h3>
-          <p class="pr-unit-desc">The engineering of the bike: drivetrains and wheels, hydraulic brakes, and suspension.</p>
-          <ol class="pr-modules">
-            <li class="pr-module pr-module--lab" data-topic="phys1.rotational-dynamics" data-skills="phys1.rotational-dynamics.angular-velocity phys1.rotational-dynamics.gear-ratio phys1.rotational-dynamics.drivetrain phys1.rotational-dynamics.torque phys1.rotational-dynamics.moment-of-inertia phys1.rotational-dynamics.rotational-energy" data-module>
-              <p class="pr-module-n">Module 13</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/rotational-dynamics/">Rotational Dynamics</a></h4>
-              <p class="pr-module-hook">Why does the easiest gear make climbing feel lighter, but slower?</p>
-              <p class="pr-module-meta"><a class="pr-chip pr-chip--live" href="learning-lab/gear-ratio-lab/?from=classes%2Ftrail-physics%2Frotational-dynamics%2F">&#9656; Gear Ratio Lab</a><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys1.fluids" data-skills="phys1.fluids.density phys1.fluids.pressure phys1.fluids.pascal phys1.fluids.hydraulic-advantage phys1.fluids.continuity phys1.fluids.bernoulli-drag" data-module>
-              <p class="pr-module-n">Module 14</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/fluids/">Fluids</a></h4>
-              <p class="pr-module-hook">How does a light squeeze on a brake lever stop a whole bike and rider?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys1.oscillations" data-skills="phys1.oscillations.restoring-force phys1.oscillations.period-frequency phys1.oscillations.shm-graphs phys1.oscillations.energy-in-shm phys1.oscillations.damping" data-module>
-              <p class="pr-module-n">Module 15</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/oscillations/">Oscillations</a></h4>
-              <p class="pr-module-hook">Why does your fork bounce back after a hit, and how fast?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 6</span> <a href="classes/trail-physics/#waves-and-temperature">Waves &amp; Temperature</a></h3>
-          <p class="pr-unit-desc">Vibrations, sound and waves, then heat, temperature and the laws of thermodynamics.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys1.waves" data-skills="phys1.waves.wave-properties phys1.waves.wave-speed phys1.waves.wave-types phys1.waves.interference phys1.waves.sound" data-module>
-              <p class="pr-module-n">Module 16</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/waves/">Waves</a></h4>
-              <p class="pr-module-hook">What makes a bike buzz, rattle and hum on a rough trail?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys1.thermodynamics" data-skills="phys1.thermodynamics.temperature-heat phys1.thermodynamics.specific-heat phys1.thermodynamics.braking-heat phys1.thermodynamics.gas-law phys1.thermodynamics.first-law phys1.thermodynamics.second-law" data-module>
-              <p class="pr-module-n">Module 17</p>
-              <h4 class="pr-module-title"><a href="classes/trail-physics/thermodynamics/">Thermodynamics</a></h4>
-              <p class="pr-module-hook">Where does all your speed go when you brake down a long descent?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-      </ol>
-    </section>
-    <section class="pr-course" aria-labelledby="pr-trail-technology">
-      <div class="pr-course-head">
-        <div class="pr-course-art" aria-hidden="true"><svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><path class="cls-art-line" d="M28,34 H112 V88 H28 V66 M28,54 V34"/><path class="cls-art-line" d="M18,54 H38 M22,66 H34"/><circle class="cls-art-dot" cx="112" cy="61" r="7"/><path class="cls-art-dash" d="M124,61 H140"/><path class="cls-art-wave" d="M140,61 C148,31 156,31 164,61 S180,91 188,61 S204,31 212,61 S228,91 236,61"/><text x="46" y="104">V = IR</text><text x="170" y="104">c = fλ</text></svg></div>
-        <div>
-          <p class="kicker">Course 2 &middot; Advanced enrichment</p>
-          <h2 class="pr-course-name" id="pr-trail-technology"><a href="classes/trail-technology/">Trail Technology</a></h2>
-          <p class="pr-course-sub">Electricity, Magnetism &amp; Optics</p>
-          <p class="cls-course-desc">The physics inside modern bike technology: e-bike motors and batteries, circuits and lights, sensors and wireless, lenses and light.</p>
-          <p class="cls-course-count">3 units &middot; 11 modules &middot; labs in development</p>
-          <p class="cls-course-progress" data-course-progress="phys2" data-topics="11" data-word="modules" hidden></p>
+      </li>
+      <li class="cls-ucard" id="kinematics" data-activity="jump-lab">
+        <div class="cls-ucard-media"><span class="cls-ucard-art" aria-hidden="true">Jump Lab</span></div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 2</span> Kinematics: The Science of Motion</p>
+          <h3 class="cls-ucard-lab"><a href="learning-lab/jump-lab/?from=classes%2Fphysics%2F">Jump Lab</a></h3>
+          <p class="cls-ucard-tag">Set the speed, angle and heights of a jump, predict where the rider lands, then send it and check the projectile-motion maths</p>
+          <p class="cls-ucard-meta">15-30 min</p>
+          <p class="cls-ucard-jump" id="kinematics-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="kinematics-jump">
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.kinematics" data-skills="phys1.kinematics.distance-displacement phys1.kinematics.average-velocity phys1.kinematics.instantaneous-velocity phys1.kinematics.acceleration phys1.kinematics.reference-frames"><a class="cls-chip" href="classes/physics/kinematics/"><span class="cls-topic-title">Motion in One Dimension</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.motion-graphs" data-skills="phys1.motion-graphs.read-xt phys1.motion-graphs.read-vt phys1.motion-graphs.area-displacement phys1.motion-graphs.sketch-graphs"><a class="cls-chip" href="classes/physics/motion-graphs/"><span class="cls-topic-title">Motion Graphs</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.accelerated-motion" data-skills="phys1.accelerated-motion.kinematic-equations phys1.accelerated-motion.stopping-distance phys1.accelerated-motion.free-fall phys1.accelerated-motion.multi-stage"><a class="cls-chip" href="classes/physics/accelerated-motion/"><span class="cls-topic-title">Constant Acceleration and Free Fall</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.vectors" data-skills="phys1.vectors.scalars-vectors phys1.vectors.components phys1.vectors.add-vectors phys1.vectors.resultant"><a class="cls-chip" href="classes/physics/vectors/"><span class="cls-topic-title">Vectors</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.projectile-motion" data-skills="phys1.projectile-motion.components phys1.projectile-motion.independence phys1.projectile-motion.flight phys1.projectile-motion.predict-landing phys1.projectile-motion.launch-variables"><a class="cls-chip" href="learning-lab/jump-lab/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Projectile Motion</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+          </ul>
+          <p class="cls-activity-status" data-activity-status="jump-lab" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="learning-lab/jump-lab/?from=classes%2Fphysics%2F">Launch lab <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> Jump Lab</span></a>
+            <p class="cls-ucard-also">Also practise with <a href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F">Newton’s Laws of Motion</a></p>
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary><ul class="cls-ucard-topics"><li><a href="classes/physics/kinematics/"><b>Motion in One Dimension</b></a> Position, distance and displacement, speed and velocity, and average and instantaneous velocity on a straight trail.</li><li><a href="classes/physics/motion-graphs/"><b>Motion Graphs</b></a> Position-time, velocity-time and acceleration-time graphs: their slopes, their areas, and how to move between them.</li><li><a href="classes/physics/accelerated-motion/"><b>Constant Acceleration and Free Fall</b></a> The constant-acceleration equations, stopping distances, and free fall with g = 9.8 m/s².</li><li><a href="classes/physics/vectors/"><b>Vectors</b></a> Quantities with a size and a direction: components, adding vectors, and finding a resultant.</li><li><a href="classes/physics/projectile-motion/"><b>Projectile Motion</b></a> Motion in two dimensions: why horizontal and vertical motion are independent, and how to predict airtime, peak height, range and landing.</li></ul></details>
         </div>
-      </div>
-      <ol class="pr-units">
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 7</span> <a href="classes/trail-technology/#electricity">Electricity</a></h3>
-          <p class="pr-unit-desc">Charge, voltage, current, resistance and circuits, through e-bike batteries and bike lights.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys2.electric-mountain-bike" data-skills="phys2.electric-mountain-bike.systems phys2.electric-mountain-bike.energy-chain phys2.electric-mountain-bike.mechanics-to-electricity" data-module>
-              <p class="pr-module-n">Module 1</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/electric-mountain-bike/">Introduction: The Electric Bike</a></h4>
-              <p class="pr-module-hook">What turns a battery’s charge into a push up the climb?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.electric-charge-and-field" data-skills="phys2.electric-charge-and-field.charge phys2.electric-charge-and-field.conductors-insulators phys2.electric-charge-and-field.coulombs-law phys2.electric-charge-and-field.fields" data-module>
-              <p class="pr-module-n">Module 2</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/electric-charge-and-field/">Electric Charge and Electric Field</a></h4>
-              <p class="pr-module-hook">Why does a jacket crackle when you pull it off after a cold, dry ride?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.electric-potential" data-skills="phys2.electric-potential.potential-difference phys2.electric-potential.battery-energy phys2.electric-potential.capacitors phys2.electric-potential.equipotentials" data-module>
-              <p class="pr-module-n">Module 3</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/electric-potential/">Electric Potential and Capacitors</a></h4>
-              <p class="pr-module-hook">What does the 36 V on an e-bike battery actually mean?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.current-resistance-ohms-law" data-skills="phys2.current-resistance-ohms-law.current phys2.current-resistance-ohms-law.ohms-law phys2.current-resistance-ohms-law.electric-power phys2.current-resistance-ohms-law.resistivity phys2.current-resistance-ohms-law.ac-dc" data-module>
-              <p class="pr-module-n">Module 4</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/current-resistance-ohms-law/">Current, Resistance and Ohm’s Law</a></h4>
-              <p class="pr-module-hook">Why does a brighter bike light drain its battery faster?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.circuits-and-dc-instruments" data-skills="phys2.circuits-and-dc-instruments.series phys2.circuits-and-dc-instruments.parallel phys2.circuits-and-dc-instruments.internal-resistance phys2.circuits-and-dc-instruments.meters phys2.circuits-and-dc-instruments.rc-circuits" data-module>
-              <p class="pr-module-n">Module 5</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/circuits-and-dc-instruments/">Circuits and DC Instruments</a></h4>
-              <p class="pr-module-hook">If you wire two lights to one battery, does it matter how?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 8</span> <a href="classes/trail-technology/#magnetism-and-wireless">Magnetism &amp; Wireless Technology</a></h3>
-          <p class="pr-unit-desc">Magnetic fields, motors and generators, and the electromagnetic waves behind GPS and wireless sensors.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys2.magnetism" data-skills="phys2.magnetism.magnetic-fields phys2.magnetism.force-on-charge phys2.magnetism.force-on-wire phys2.magnetism.motors phys2.magnetism.sensors" data-module>
-              <p class="pr-module-n">Module 6</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/magnetism/">Magnetism</a></h4>
-              <p class="pr-module-hook">How does a magnet on a spoke tell your bike computer how fast you’re going?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.electromagnetic-induction" data-skills="phys2.electromagnetic-induction.flux phys2.electromagnetic-induction.faradays-law phys2.electromagnetic-induction.lenz phys2.electromagnetic-induction.generators phys2.electromagnetic-induction.transformers-ac" data-module>
-              <p class="pr-module-n">Module 7</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/electromagnetic-induction/">Electromagnetic Induction</a></h4>
-              <p class="pr-module-hook">How does a dynamo hub make light just from riding?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.electromagnetic-waves" data-skills="phys2.electromagnetic-waves.spectrum phys2.electromagnetic-waves.speed-of-light phys2.electromagnetic-waves.wireless phys2.electromagnetic-waves.energy" data-module>
-              <p class="pr-module-n">Module 8</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/electromagnetic-waves/">Electromagnetic Waves</a></h4>
-              <p class="pr-module-hook">How does your bike computer know where you are on the mountain?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-        <li class="pr-unit">
-          <h3 class="pr-unit-title"><span class="pr-unit-n">Unit 9</span> <a href="classes/trail-technology/#light-and-optics">Light &amp; Optics</a></h3>
-          <p class="pr-unit-desc">Reflection, refraction and lenses, the eye, and light as a wave.</p>
-          <ol class="pr-modules">
-            <li class="pr-module" data-topic="phys2.geometric-optics" data-skills="phys2.geometric-optics.reflection phys2.geometric-optics.refraction phys2.geometric-optics.total-internal-reflection phys2.geometric-optics.thin-lens phys2.geometric-optics.magnification" data-module>
-              <p class="pr-module-n">Module 9</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/geometric-optics/">Geometric Optics</a></h4>
-              <p class="pr-module-hook">How does a bike light throw a beam far down the trail?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.vision-and-optical-instruments" data-skills="phys2.vision-and-optical-instruments.eye-optics phys2.vision-and-optical-instruments.accommodation phys2.vision-and-optical-instruments.correction phys2.vision-and-optical-instruments.instruments" data-module>
-              <p class="pr-module-n">Module 10</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/vision-and-optical-instruments/">Vision and Optical Instruments</a></h4>
-              <p class="pr-module-hook">How do your eyes switch focus from a root right in front of you to the trail far ahead?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-            <li class="pr-module" data-topic="phys2.wave-optics" data-skills="phys2.wave-optics.interference phys2.wave-optics.diffraction phys2.wave-optics.polarization phys2.wave-optics.thin-film" data-module>
-              <p class="pr-module-n">Module 11</p>
-              <h4 class="pr-module-title"><a href="classes/trail-technology/wave-optics/">Wave Optics</a></h4>
-              <p class="pr-module-hook">Why do polarized lenses cut the glare off a wet trail?</p>
-              <p class="pr-module-meta"><span class="pr-lesson pr-lesson--planned">Lesson coming</span><span class="pr-state" data-module-state hidden></span></p>
-            </li>
-          </ol>
-        </li>
-      </ol>
-    </section>
-  </div>
-</section>
-
-<section class="section section--panel" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="lab-section-head"><h2 class="label" id="how-title">How every module works</h2></div>
-    <ol class="pr-steps">
-      <li><span class="pr-step-n">1</span><b>Hook</b><span>Start with a riding question, not an equation.</span></li>
-      <li><span class="pr-step-n">2</span><b>Predict</b><span>Say what you think will happen before you find out.</span></li>
-      <li><span class="pr-step-n">3</span><b>Learn</b><span>The physics, its vocabulary and equations, in short sections.</span></li>
-      <li><span class="pr-step-n">4</span><b>Experiment</b><span>Change the variables in a lab and watch what happens.</span></li>
-      <li><span class="pr-step-n">5</span><b>Calculate</b><span>Worked riding problems: knowns, unknown, equation, units, meaning.</span></li>
-      <li><span class="pr-step-n">6</span><b>Challenge</b><span>A concept question, a maths problem and a simulation challenge.</span></li>
-      <li><span class="pr-step-n">7</span><b>Explain</b><span>Claim, evidence, reasoning: say what you found and why.</span></li>
+      </li>
+      <li class="cls-ucard" id="forces-and-newtons-laws" data-activity="newtons-laws">
+        <div class="cls-ucard-media"><span class="cls-ucard-art" aria-hidden="true">Newton’s Laws of Motion</span></div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 3</span> Forces and Newton’s Laws</p>
+          <h3 class="cls-ucard-lab"><a href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F">Newton’s Laws of Motion</a></h3>
+          <p class="cls-ucard-tag">Seven short sections on forces, inertia, F = ma and action-reaction, with free-body diagrams you build yourself, the MTB Force Lab, a knowledge check and a climbing challenge</p>
+          <p class="cls-ucard-meta">45-60 min</p>
+          <p class="cls-ucard-jump" id="forces-and-newtons-laws-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="forces-and-newtons-laws-jump">
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.newtons-laws" data-skills="phys1.newtons-laws.force-and-weight phys1.newtons-laws.inertia phys1.newtons-laws.second-law phys1.newtons-laws.third-law phys1.newtons-laws.balanced-forces"><a class="cls-chip" href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Forces and Newton’s Laws</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.free-body-diagrams" data-skills="phys1.free-body-diagrams.free-body phys1.free-body-diagrams.net-force phys1.free-body-diagrams.equilibrium phys1.free-body-diagrams.pairs-vs-balance"><a class="cls-chip" href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Free-Body Diagrams and Net Force</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.applications-of-newtons-laws" data-skills="phys1.applications-of-newtons-laws.normal-force phys1.applications-of-newtons-laws.friction phys1.applications-of-newtons-laws.skidding phys1.applications-of-newtons-laws.braking-distance"><a class="cls-chip" href="classes/physics/applications-of-newtons-laws/"><span class="cls-topic-title">Friction and Traction</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.inclines" data-skills="phys1.inclines.incline-components phys1.inclines.incline-normal phys1.inclines.incline-motion phys1.inclines.grip-limit"><a class="cls-chip" href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Slopes and Inclined Planes</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.air-resistance" data-skills="phys1.air-resistance.drag-force phys1.air-resistance.terminal-speed phys1.air-resistance.drag-vs-rolling phys1.air-resistance.model-limits"><a class="cls-chip" href="classes/physics/air-resistance/"><span class="cls-topic-title">Air Resistance and Drag</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+          </ul>
+          <p class="cls-activity-status" data-activity-status="newtons-laws" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="learning-lab/newtons-laws/?from=classes%2Fphysics%2F">Start the lesson <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> Newton’s Laws of Motion</span></a>
+            <p class="cls-ucard-also">Also practise with <a href="learning-lab/berm-lab/?from=classes%2Fphysics%2F">Berm Lab</a></p>
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary><ul class="cls-ucard-topics"><li><a href="classes/physics/newtons-laws/"><b>Forces and Newton’s Laws</b></a> Force and the newton, mass and weight, inertia, and Newton’s three laws.</li><li><a href="classes/physics/free-body-diagrams/"><b>Free-Body Diagrams and Net Force</b></a> Drawing every force on one object, adding them as vectors, and using the net force to predict motion.</li><li><a href="classes/physics/applications-of-newtons-laws/"><b>Friction and Traction</b></a> The normal force, static and kinetic friction, the coefficient of friction, and why a skidding tire stops worse and can’t steer.</li><li><a href="classes/physics/inclines/"><b>Slopes and Inclined Planes</b></a> Gravity’s components along and across a slope, the normal force on a hill, and climbing and descending with friction.</li><li><a href="classes/physics/air-resistance/"><b>Air Resistance and Drag</b></a> The drag force, how it grows with speed, terminal speed, and drag versus rolling resistance.</li></ul></details>
+        </div>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="work-energy-and-power">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 4</span> Work, Energy, and Power</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">4 topics: <a href="classes/physics/work-energy-theorem/">Work and the Work–Energy Theorem</a>, <a href="classes/physics/energy-and-gravitation/">Forms of Energy</a>, <a href="classes/physics/conservation-of-energy/">Conservation of Energy</a>, <a href="classes/physics/work-and-power/">Power and Efficiency</a></p>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="momentum-and-collisions">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 5</span> Momentum, Impulse, and Collisions</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">4 topics: <a href="classes/physics/momentum-and-collisions/">Momentum and Impulse</a>, <a href="classes/physics/impulse-and-force/">Impact Time and Force</a>, <a href="classes/physics/conservation-of-momentum/">Conservation of Momentum</a>, <a href="classes/physics/center-of-mass/">Center of Mass</a></p>
+      </li>
+      <li class="cls-ucard" id="circular-motion-and-gravitation" data-activity="berm-lab">
+        <div class="cls-ucard-media"><span class="cls-ucard-art" aria-hidden="true">Berm Lab</span></div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 6</span> Circular Motion and Gravitation</p>
+          <h3 class="cls-ucard-lab"><a href="learning-lab/berm-lab/?from=classes%2Fphysics%2F">Berm Lab</a></h3>
+          <p class="cls-ucard-tag">Pick a tight, middle or wide line, set your speed and bank the berm, then watch the forces, lean and grip demand of a corner change</p>
+          <p class="cls-ucard-meta">15-30 min</p>
+          <p class="cls-ucard-jump" id="circular-motion-and-gravitation-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="circular-motion-and-gravitation-jump">
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.uniform-circular-motion" data-skills="phys1.uniform-circular-motion.period-frequency phys1.uniform-circular-motion.angular-velocity phys1.uniform-circular-motion.centripetal-acceleration phys1.uniform-circular-motion.speed-and-radius"><a class="cls-chip" href="learning-lab/berm-lab/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Uniform Circular Motion</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.flat-turns" data-skills="phys1.flat-turns.centripetal-force phys1.flat-turns.max-speed phys1.flat-turns.lean-angle"><a class="cls-chip" href="learning-lab/berm-lab/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Flat Turns and Friction</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.banked-turns" data-skills="phys1.banked-turns.banking phys1.banked-turns.design-speed phys1.banked-turns.off-design"><a class="cls-chip" href="learning-lab/berm-lab/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Banked Turns and Berms</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.vertical-circles" data-skills="phys1.vertical-circles.crest-normal phys1.vertical-circles.compression-normal phys1.vertical-circles.leave-ground"><a class="cls-chip" href="classes/physics/vertical-circles/"><span class="cls-topic-title">Crests and Compressions</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.gravitation" data-skills="phys1.gravitation.law-of-gravitation phys1.gravitation.surface-gravity phys1.gravitation.inverse-square"><a class="cls-chip" href="classes/physics/gravitation/"><span class="cls-topic-title">Universal Gravitation</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+          </ul>
+          <p class="cls-activity-status" data-activity-status="berm-lab" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="learning-lab/berm-lab/?from=classes%2Fphysics%2F">Launch lab <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> Berm Lab</span></a>
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary><ul class="cls-ucard-topics"><li><a href="classes/physics/uniform-circular-motion/"><b>Uniform Circular Motion</b></a> Period, frequency, angular speed, and centripetal acceleration pointing to the center of the turn.</li><li><a href="classes/physics/flat-turns/"><b>Flat Turns and Friction</b></a> Where the inward force comes from on a flat corner, the fastest speed friction allows, and the lean angle.</li><li><a href="classes/physics/banked-turns/"><b>Banked Turns and Berms</b></a> How a berm’s tilt lets the normal force push inward, the design speed of a berm, and riding faster or slower than it.</li><li><a href="classes/physics/vertical-circles/"><b>Crests and Compressions</b></a> Curved paths up and down: the normal force at the top of a crest and the bottom of a compression, and leaving the ground.</li><li><a href="classes/physics/gravitation/"><b>Universal Gravitation</b></a> Newton’s law of universal gravitation, where g comes from, and gravity on other worlds.</li></ul></details>
+        </div>
+      </li>
+      <li class="cls-ucard" id="rotation-and-torque" data-activity="gear-ratio-lab">
+        <div class="cls-ucard-media"><span class="cls-ucard-art" aria-hidden="true">Gear Ratio Lab</span></div>
+        <div class="cls-ucard-body">
+          <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 7</span> Rotation, Torque, and Mechanical Advantage</p>
+          <h3 class="cls-ucard-lab"><a href="learning-lab/gear-ratio-lab/?from=classes%2Fphysics%2F">Gear Ratio Lab</a></h3>
+          <p class="cls-ucard-tag">Gear a race bike for a course, then work out ratios, speeds and times to beat a rival</p>
+          <p class="cls-ucard-meta">30-45 min</p>
+          <p class="cls-ucard-jump" id="rotation-and-torque-jump">Jump to a topic</p>
+          <ul class="cls-chips" aria-labelledby="rotation-and-torque-jump">
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.rotational-kinematics" data-skills="phys1.rotational-kinematics.angle-units phys1.rotational-kinematics.angular-speed phys1.rotational-kinematics.linear-angular phys1.rotational-kinematics.angular-acceleration"><a class="cls-chip" href="classes/physics/rotational-kinematics/"><span class="cls-topic-title">Rotational Motion</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.torque-and-levers" data-skills="phys1.torque-and-levers.torque phys1.torque-and-levers.crank-torque phys1.torque-and-levers.mechanical-advantage"><a class="cls-chip" href="classes/physics/torque-and-levers/"><span class="cls-topic-title">Torque and Levers</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.rotational-dynamics" data-skills="phys1.rotational-dynamics.gear-ratio phys1.rotational-dynamics.drivetrain phys1.rotational-dynamics.wheel-torque phys1.rotational-dynamics.gear-choice phys1.rotational-dynamics.angular-velocity"><a class="cls-chip" href="learning-lab/gear-ratio-lab/?from=classes%2Fphysics%2F"><span class="cls-topic-title">Gears and Drivetrains</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.static-equilibrium" data-skills="phys1.static-equilibrium.equilibrium-conditions phys1.static-equilibrium.weight-distribution phys1.static-equilibrium.pitch-over"><a class="cls-chip" href="classes/physics/static-equilibrium/"><span class="cls-topic-title">Static Equilibrium</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+            <li class="cls-topic cls-chip-topic" data-topic="phys1.rotational-inertia" data-skills="phys1.rotational-inertia.moment-of-inertia phys1.rotational-inertia.rotational-energy phys1.rotational-inertia.angular-momentum phys1.rotational-inertia.bike-stability"><a class="cls-chip" href="classes/physics/rotational-inertia/"><span class="cls-topic-title">Rotational Inertia and Angular Momentum</span><span class="cls-status cls-chip-status" data-topic-status hidden></span></a></li>
+          </ul>
+          <p class="cls-activity-status" data-activity-status="gear-ratio-lab" hidden></p>
+          <div class="cls-ucard-actions">
+            <a class="button" href="learning-lab/gear-ratio-lab/?from=classes%2Fphysics%2F">Launch lab <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> Gear Ratio Lab</span></a>
+          </div>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary><ul class="cls-ucard-topics"><li><a href="classes/physics/rotational-kinematics/"><b>Rotational Motion</b></a> Angle, angular velocity and angular acceleration, rpm and cadence, and the link between turning and rolling.</li><li><a href="classes/physics/torque-and-levers/"><b>Torque and Levers</b></a> Torque from a force and a lever arm, levers and mechanical advantage, from cranks to brake levers.</li><li><a href="classes/physics/rotational-dynamics/"><b>Gears and Drivetrains</b></a> Gear ratios, how torque and speed trade through a drivetrain, and finding speed from cadence and gearing.</li><li><a href="classes/physics/static-equilibrium/"><b>Static Equilibrium</b></a> Balancing forces and torques, how weight shares between the wheels, and the over-the-bars braking limit.</li><li><a href="classes/physics/rotational-inertia/"><b>Rotational Inertia and Angular Momentum</b></a> Moment of inertia, rotational kinetic energy and rolling, and conservation of angular momentum in the air.</li></ul></details>
+        </div>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="fluids-and-hydraulics">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 8</span> Fluids, Pressure, and Hydraulics</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">4 topics: <a href="classes/physics/pressure-and-density/">Density and Pressure</a>, <a href="classes/physics/fluids/">Pascal’s Principle and Hydraulic Brakes</a>, <a href="classes/physics/fluid-statics/">Fluid Statics, Altitude, and Buoyancy</a>, <a href="classes/physics/fluid-flow/">Fluid Flow and Damping</a></p>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="thermal-physics">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 9</span> Thermal Physics</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">5 topics: <a href="classes/physics/temperature-and-heat/">Temperature, Heat, and Thermal Energy</a>, <a href="classes/physics/specific-heat/">Specific Heat</a>, <a href="classes/physics/heat-transfer/">Heat Transfer</a>, <a href="classes/physics/thermodynamics/">Gas Laws and the First Law</a>, <a href="classes/physics/entropy/">Efficiency and Entropy</a></p>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="oscillations-waves-and-sound">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 10</span> Oscillations, Waves, and Sound</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">4 topics: <a href="classes/physics/oscillations/">Springs and Simple Harmonic Motion</a>, <a href="classes/physics/damping-and-resonance/">Damping and Resonance</a>, <a href="classes/physics/waves/">Wave Properties</a>, <a href="classes/physics/sound/">Sound</a></p>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="electricity-and-magnetism">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 11</span> Electricity, Magnetism, and the E-MTB</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">6 topics: <a href="classes/physics/electric-charge-and-field/">Charge and Electric Fields</a>, <a href="classes/physics/ohms-law/">Current, Resistance, and Ohm’s Law</a>, <a href="classes/physics/circuits/">Series and Parallel Circuits</a>, <a href="classes/physics/electrical-power/">Electrical Power and Energy</a>, <a href="classes/physics/magnetism-and-induction/">Magnetism, Motors, and Generators</a>, <a href="classes/physics/electromagnetic-waves/">Electromagnetic Waves and Light</a></p>
+      </li>
+      <li class="cls-ucard cls-ucard--soon" id="engineering-and-design">
+        <p class="cls-ucard-kicker"><span class="cls-ucard-n">Unit 12</span> Engineering, Experimental Physics, and the Future of MTB</p>
+        <p class="cls-ucard-soon">Lab coming soon</p>
+        <p class="cls-ucard-soon-topics">4 topics: <a href="classes/physics/experimental-design/">Experiments and Uncertainty</a>, <a href="classes/physics/models-and-limits/">Models and Their Limits</a>, <a href="classes/physics/engineering-design/">The Engineering Design Process</a>, <a href="classes/physics/capstone/">Capstone: Build a Better Mountain Bike</a></p>
+      </li>
     </ol>
-    <div class="pr-levels">
-      <h3 class="pr-coming-title">Three ways in</h3>
-      <ul>
-        <li><b>Explore</b> Visual explanations, demonstrations and guided predictions, with minimal equations.</li>
-        <li><b>Apply</b> Algebra, unit conversions, graphs and multi-step problems: standard high school physics.</li>
-        <li><b>Engineer</b> Multi-variable models, trigonometry, uncertainty, model assumptions and independent investigations.</li>
-      </ul>
-      <p class="pr-small">Students can work at different levels within the same module, so a strong rider who’s still building their math can take on the same physics as an advanced student.</p>
-    </div>
-    <div class="pr-levels">
-      <h3 class="pr-coming-title">Progress</h3>
-      <ul>
-        <li><b>Not started</b> No questions answered on this module’s skills yet.</li>
-        <li><b>In progress</b> Some of the module’s skills practiced.</li>
-        <li><b>Practiced</b> Every skill in the module practiced.</li>
-        <li><b>Mastered</b> Every skill practiced, and at least 80% of your most recent first tries on each one right. Opening a page or watching an animation never counts. Come back any time: newer work replaces older.</li>
-      </ul>
-    </div>
   </div>
 </section>
 
-<section class="section" aria-labelledby="labs-title">
+<section class="section section--panel" aria-labelledby="other-title">
   <div class="wrap">
-    <div class="lab-section-head"><h2 class="label" id="labs-title">Lab library</h2></div>
-    <p class="pr-intro">The flagship labs share one set of physics, so what you learn about acceleration in one shows up again in the next.</p>
-    <div class="pr-table-wrap">
-      <table class="pr-table">
-        <thead><tr><th scope="col">Lab</th><th scope="col">Module</th><th scope="col">Status</th></tr></thead>
-        <tbody>
-        <tr><th scope="row">MTB Math Toolkit</th><td><a href="classes/trail-physics/mathematics-review/">Trail Physics 2: Mathematics Review</a><br><a href="classes/trail-physics/scientific-measurement/">Trail Physics 3: Scientific Measurement</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Trail Speed Lab</th><td><a href="classes/trail-physics/kinematics/">Trail Physics 4: Motion in One Dimension</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Vector Lab</th><td><a href="classes/trail-physics/vectors/">Trail Physics 5: Vectors</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row"><a href="learning-lab/jump-lab/">Jump Lab</a></th><td><a href="classes/trail-physics/projectile-motion/">Trail Physics 6: Projectile Motion</a></td><td><span class="pr-chip pr-chip--live">Live</span></td></tr>
-        <tr><th scope="row"><a href="learning-lab/newtons-laws/">MTB Force Lab</a></th><td><a href="classes/trail-physics/newtons-laws/">Trail Physics 7: Newton’s Laws of Motion</a></td><td><span class="pr-chip pr-chip--live">Live</span></td></tr>
-        <tr><th scope="row">Traction Lab</th><td><a href="classes/trail-physics/applications-of-newtons-laws/">Trail Physics 8: Friction, Slopes and Springs</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Suspension Lab</th><td><a href="classes/trail-physics/applications-of-newtons-laws/">Trail Physics 8: Friction, Slopes and Springs</a><br><a href="classes/trail-physics/oscillations/">Trail Physics 15: Oscillations</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row"><a href="learning-lab/berm-lab/">Berm Lab</a></th><td><a href="classes/trail-physics/uniform-circular-motion/">Trail Physics 9: Uniform Circular Motion</a></td><td><span class="pr-chip pr-chip--live">Live</span></td></tr>
-        <tr><th scope="row">Trail Energy Lab</th><td><a href="classes/trail-physics/energy-and-gravitation/">Trail Physics 10: Energy and Gravitation</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">MTB Power Lab</th><td><a href="classes/trail-physics/work-and-power/">Trail Physics 11: Work and Power</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">MTB Impact Lab</th><td><a href="classes/trail-physics/momentum-and-collisions/">Trail Physics 12: Momentum and Collisions</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Wheel &amp; Gear Lab</th><td><a href="classes/trail-physics/rotational-dynamics/">Trail Physics 13: Rotational Dynamics</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Hydraulic Brake Lab</th><td><a href="classes/trail-physics/fluids/">Trail Physics 14: Fluids</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Vibration &amp; Wave Lab</th><td><a href="classes/trail-physics/waves/">Trail Physics 16: Waves</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Brake Heat Lab</th><td><a href="classes/trail-physics/thermodynamics/">Trail Physics 17: Thermodynamics</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">E-Bike Battery Lab</th><td><a href="classes/trail-technology/electric-potential/">Trail Technology 3: Electric Potential and Capacitors</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Circuit Lab</th><td><a href="classes/trail-technology/current-resistance-ohms-law/">Trail Technology 4: Current, Resistance and Ohm’s Law</a><br><a href="classes/trail-technology/circuits-and-dc-instruments/">Trail Technology 5: Circuits and DC Instruments</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Magnetic Motor Lab</th><td><a href="classes/trail-technology/magnetism/">Trail Technology 6: Magnetism</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Generator Lab</th><td><a href="classes/trail-technology/electromagnetic-induction/">Trail Technology 7: Electromagnetic Induction</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Wireless Technology Lab</th><td><a href="classes/trail-technology/electromagnetic-waves/">Trail Technology 8: Electromagnetic Waves</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Light &amp; Lens Lab</th><td><a href="classes/trail-technology/geometric-optics/">Trail Technology 9: Geometric Optics</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Vision Lab</th><td><a href="classes/trail-technology/vision-and-optical-instruments/">Trail Technology 10: Vision and Optical Instruments</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        <tr><th scope="row">Light Wave Lab</th><td><a href="classes/trail-technology/wave-optics/">Trail Technology 11: Wave Optics</a></td><td><span class="pr-chip">Planned</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="cls-note">Every lab is a simplified model: Jump Lab ignores air resistance, Berm Lab is a steady banked turn, Suspension Lab starts with an ideal spring. Each lab says what it assumes. None of them is riding, equipment or safety advice.</p>
+    <div class="lab-section-head"><h2 class="label" id="other-title">Other classes</h2></div>
+    <ul class="lab-also">
+      <li><a href="classes/algebra-1/">Algebra 1</a></li>
+      <li><a href="classes/algebra-2/">Algebra 2</a></li>
+      <li><a href="classes/geometry/">Geometry</a></li>
+      <li><a href="classes/precalculus/">Precalculus</a></li>
+      <li><a href="classes/">All classes</a></li>
+    </ul>
   </div>
 </section>
 

@@ -130,7 +130,7 @@ export const DESIGN = {
 };
 
 // The branches of physics (PRD 9). labs: ids from Physics’ lab library
-// (content/classes/physics.mjs); LIVE says where the live ones are.
+// (the course map in content/classes/physics.mjs); LIVE says where the live ones are.
 export const BRANCHES = [
   { id: 'mechanics', name: 'Mechanics', studies: 'Motion, forces and how objects behave.', mtb: ['Accelerating down a trail', 'Newton’s laws', 'Jump trajectories', 'Cornering', 'Momentum', 'Suspension'],
     q: 'Why does a heavier rider need more force to speed up?', labs: [['trail-speed-lab', 'Trail Speed Lab'], ['jump-lab', 'Jump Lab'], ['berm-lab', 'Berm Lab'], ['force-lab', 'MTB Force Lab'], ['impact-lab', 'MTB Impact Lab']] },

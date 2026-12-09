@@ -579,8 +579,8 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Lesson kit doesn’t depend on the site or on any one lesson', kitCoupled.length === 0, kitCoupled.join(', '));
   const curriculumSql = read('supabase/curriculum.sql');
   const LESSONS = [
-    { id: 'newtons-laws', name: 'Newton’s Laws lesson', css: 'newtons-laws.css', mod: 'classes/trail-physics/newtons-laws/index.html', broad: 'forces-motion' },
-    { id: 'intro-to-physics', name: 'Intro to Physics lesson', css: 'intro-to-physics.css', mod: 'classes/trail-physics/introduction-to-physics/index.html', broad: 'physics' }
+    { id: 'newtons-laws', name: 'Newton’s Laws lesson', css: 'newtons-laws.css', mod: 'classes/physics/newtons-laws/index.html', broad: 'forces-motion' },
+    { id: 'intro-to-physics', name: 'Intro to Physics lesson', css: 'intro-to-physics.css', mod: 'classes/physics/introduction-to-physics/index.html', broad: 'physics' }
   ];
   for (const Ls of LESSONS) {
     const dir = 'learning-lab/' + Ls.id + '/', html = read(dir + 'index.html');
@@ -598,13 +598,12 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check(`${Ls.name} question kinds are registered in supabase/curriculum.sql (${kinds.length})`, kinds.length > 0 && kinds.join() === sqlKinds.join(), `lesson: ${kinds.length} | sql: ${sqlKinds.length}`);
     check(`${Ls.name} kinds are filed under ${Ls.broad}, not algebra`, new RegExp(`\\('${Ls.id}:kc-1', '${Ls.broad}'\\)`).test(curriculumSql) && !new RegExp(`\\('${Ls.id}:[a-z0-9-]+', 'algebra'\\)`).test(curriculumSql));
     const mod = read(Ls.mod);
-    check(`${Ls.name}: its module page links the lesson and says it’s in review (not yet published)`, mod.includes(`href="learning-lab/${Ls.id}/?from=`) && mod.includes('Lesson in review') && !mod.includes('Lesson available'));
+    check(`${Ls.name}: its topic page in Physics links the lesson`, mod.includes(`href="learning-lab/${Ls.id}/?from=`));
   }
-  // The intro lesson's branch map links the labs that are live; keep it in step with the lab library.
+  // The intro lesson's branch map links the labs that are live: every link must open a real lab.
   const { LIVE } = await import('../learning-lab/intro-to-physics/logic/lesson.js');
-  const { LABS } = await import('../content/classes/physics.mjs');
-  const liveLabs = LABS.filter(l => l.activity && l.flagship).map(l => l.id).sort();
-  check('Intro to Physics branch map links exactly the live flagship labs', Object.keys(LIVE).sort().join() === liveLabs.join(), `lesson: ${Object.keys(LIVE).sort().join()} | library: ${liveLabs.join()}`);
+  const deadLive = Object.entries(LIVE).filter(([, href]) => !existsSync(root + 'learning-lab/' + href.replace(/^\.\.\//, '').replace(/#.*$/, '') + 'index.html')).map(([id]) => id);
+  check('Intro to Physics branch map links only labs that exist', Object.keys(LIVE).length > 0 && deadLive.length === 0, deadLive.join(', '));
 }
 
 // ---- Classes (generated from content/classes/ by scripts/build-classes.mjs) ----
@@ -637,13 +636,14 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     !cat.relations.some(([r, to, rel]) => r === a.id && to === 'sport.' + a.sport && rel === 'requires') ||
     cat.relations.some(([r, to, rel]) => r === a.id && rel === 'requires' && to !== 'sport.' + a.sport)).map(a => a.id);
   check('Catalog: each Classes activity has its own sport and requires only that sport’s context', badActSport.length === 0, badActSport.join(', '));
-  const sportyCourse = model.courses.filter(c => !c.pathway).filter(c => { const r = catById.get('course.' + c.id); return !r || r.sport !== null || r.description !== c.base.description || /mountain bik|\bMTB\b/i.test(r.description); }).map(c => c.id);
+  const sportyCourse = model.courses.filter(c => c.subject === 'Mathematics').filter(c => { const r = catById.get('course.' + c.id); return !r || r.sport !== null || r.description !== c.base.description || /mountain bik|\bMTB\b/i.test(r.description); }).map(c => c.id);
   check('Catalog: math courses are sport-neutral (no sport, their shared description)', sportyCourse.length === 0, sportyCourse.join(', '));
   const pageSport = Object.entries(want).filter(([p]) => p.endsWith('.html')).filter(([p, h]) => {
     const m = h.match(/<body class="[^"]*" data-sport="([a-z]+)" data-sport-name="([^"]+)">/);
     const sp = SPORT_LIST_FOR_PAGES.find(s => p.startsWith(s.home + 'classes/')) || SPORT_LIST_FOR_PAGES[0];
     // Sport home pages (index.html, ski/index.html) are Lab pages; the builder only fills their course cards.
-    return p !== 'index.html' && !SPORT_LIST_FOR_PAGES.some(s => s.home && p === s.home + 'index.html') && (!m || m[1] !== sp.id || m[2] !== sp.brand);
+    // Redirect pages (the retired physics pathway) only forward.
+    return p !== 'index.html' && !h.includes('http-equiv="refresh"') && !SPORT_LIST_FOR_PAGES.some(s => s.home && p === s.home + 'index.html') && (!m || m[1] !== sp.id || m[2] !== sp.brand);
   }).map(([p]) => p);
   check('Every Classes page names its sport for the school-plan note (<body data-sport>)', pageSport.length === 0, pageSport.slice(0, 5).join(', '));
   const alsoNoSport = Object.entries(want).filter(([, h]) => /<h3 class="label">Also in /.test(h) && /<div class="lab-section-head"><h3 class="label">Also in /.test(h)).map(([p]) => p);
@@ -687,25 +687,23 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   }
   const staleC = Object.entries(want).filter(([p, h]) => !existsSync(root + p) || read(p) !== h).map(([p]) => p);
   check('Classes pages and supabase/curriculum.sql are up to date (node scripts/build-classes.mjs)', staleC.length === 0, staleC.slice(0, 5).join(', '));
-  const mathCourses = model.courses.filter(c => !c.pathway);
+  const mathCourses = model.courses.filter(c => c.subject === 'Mathematics');
   check('Classes: Algebra 1, Algebra 2, Geometry and Precalculus, 9 units each, every topic with skills',
     mathCourses.map(c => c.name).join() === 'Algebra 1,Algebra 2,Geometry,Precalculus' && mathCourses.every(c => c.units.length === 9) && model.topics.every(t => t.skills.length >= 2));
 
-  // Physics (content/classes/physics.mjs, lesson-specifications/approved/physics/collegePhysics.md)
-  const P = model.pathway, pMods = P.courses.flatMap(c => c.units.flatMap(u => u.topics));
-  check('Physics: Trail Physics (6 units, 17 modules) and Trail Technology (3 units, 11 modules), units numbered 1–9',
-    P.courses.map(c => `${c.name}:${c.units.length}:${c.units.reduce((n, u) => n + u.topics.length, 0)}`).join() === 'Trail Physics:6:17,Trail Technology:3:11' &&
-    P.courses.flatMap(c => c.units.map(u => u.number)).join() === '1,2,3,4,5,6,7,8,9');
-  check('Physics: every module has a hook, concepts, a status, a category, a lab and at least 3 objectives',
-    pMods.every(t => t.hook && t.concepts.length && t.status && t.category && t.labs.length && t.skills.length >= 3));
-  check('Physics: the PRD’s 23 flagship labs are in the lab library, each used by a module', P.labs.filter(l => l.flagship).length === 23 && P.labs.every(l => l.modules.length));
-  const pathPage = read(P.href + 'index.html');
-  check('Physics page links to every module', pMods.every(t => pathPage.includes(`href="${t.href}"`)));
-  const overclaim = pMods.filter(t => t.status !== 'published' && /Lesson available/.test(read(t.href + 'index.html'))).map(t => t.id);
-  check('Physics modules only say “Lesson available” once published', overclaim.length === 0 && pMods.every(t => t.status === 'published' || pathPage.includes(`data-topic="${t.id}"`)), overclaim.join(', '));
-  const unnoted = pMods.filter(t => t.note && !read(t.href + 'index.html').includes('About the model:')).map(t => t.id);
-  check('Physics modules state their model’s assumptions where they have them', unnoted.length === 0, unnoted.join(', '));
-  check('Physics content roadmap is generated (docs/PHYSICS-ROADMAP.md)', read('docs/PHYSICS-ROADMAP.md').includes('| ' + pMods[0].course.name + ' 1 |'));
+  // Physics (content/classes/physics.mjs, product-specs/physicsCourseBlueprint.md): one 12-unit course,
+  // laid out like the math courses; the retired pathway's addresses redirect into it.
+  const phys = model.courses.find(c => c.id === 'phys1'), pTopics = phys ? phys.units.flatMap(u => u.topics) : [];
+  check('Physics: one course at classes/physics/ with 12 units, every topic with at least 3 skills and a hook',
+    !!phys && phys.slug === 'physics' && phys.units.length === 12 && !model.courses.some(c => c.id === 'phys2') && pTopics.every(t => t.skills.length >= 3 && t.hooks.mtb));
+  { const { MOVED } = await import('../content/classes/physics.mjs');
+    const badMove = MOVED.flatMap(m => [`classes/${m.from}/index.html`, ...m.topics.map(t => `classes/${m.from}/${t}/index.html`)]).filter(f => {
+      const h = existsSync(root + f) ? read(f) : '';
+      const slug = f.split('/')[2], to = pTopics.some(t => t.slug === slug) ? `classes/physics/${slug}/` : 'classes/physics/';
+      return !(h.includes('http-equiv="refresh"') && h.includes(`url=${'../'.repeat(f.split('/').length - 1)}${to}"`) && h.includes('noindex'));
+    });
+    check('Physics: every page of the retired pathway redirects to its topic (or the course), noindex', badMove.length === 0, badMove.slice(0, 4).join(', '));
+  }
   // Lab tools used in courses: every linked kind must be registered in progress.sql for that game.
   const progressSql = read('supabase/progress.sql');
   const toolActs = ACTIVITIES.filter(a => a.tool && a.status === 'live');
@@ -713,7 +711,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Physics labs: every question kind linked to a skill is registered in supabase/progress.sql', toolActs.length >= 3 && badKinds.length === 0, badKinds.join(', '));
   const bermAll = [...progressSql.matchAll(/\('berm-lab:([a-z0-9-]+)', 'berm-lab'/g)].map(m => m[1]);
   const bermMap = toolActs.find(a => a.id === 'berm-lab').tracking.questions;
-  check('Berm Lab: all its question kinds count toward Trail Physics skills', bermAll.length === 19 && bermAll.every(k => bermMap[k]));
+  check('Berm Lab: all its question kinds count toward Physics skills', bermAll.length === 19 && bermAll.every(k => bermMap[k]));
   check('Lab tools in courses don’t re-register their question kinds in curriculum.sql', !/\('(jump-lab|berm-lab|gear-ratio-lab):[a-z0-9-]+', '(jump-lab|berm-lab|gear-ratio-lab)', /.test(read('supabase/curriculum.sql')));
   check('Classes progress returns recent first tries (module mastery can improve)', /'recent_ok', x\.recent_ok/.test(read('supabase/curriculum.sql')) && read('js/classes.js').includes('recent_ok'));
   const lab = ACTIVITIES.find(a => a.id === 'slope-lab');
@@ -725,7 +723,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Classes progress function exists in supabase/curriculum.sql', read('js/classes.js').includes("rpc('curriculum_progress'") && read('supabase/curriculum.sql').includes('function public.curriculum_progress('));
   check('Classes pages never build HTML from strings', !/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read('js/classes.js')));
   { // Course pages: one card per unit; its topic buttons open the unit's lab at the topic's stage, and every topic page is still linked.
-    const math = model.courses.filter(c => !c.pathway), bad = [];
+    const math = model.courses, bad = [];
     for (const c of math) {
       const h = read(c.href + 'index.html'), from = encodeURIComponent(c.href);
       if ((h.match(/<li class="cls-ucard[ "]/g) || []).length !== c.units.length) bad.push(c.id + ': card count');
@@ -744,7 +742,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   { // "Continue where you left off": the kit announces the place, every mission-shell lab page remembers it (before its module runs), and the home, Courses and course pages show it.
     const labDirs = readdirSync(root + 'learning-lab').filter(d => d !== 'lesson-kit' && existsSync(root + 'learning-lab/' + d + '/index.html') && readdirSync(root + 'learning-lab/' + d).some(f => f.endsWith('.js') && read('learning-lab/' + d + '/' + f).includes('mountMissions')));
     const noTag = labDirs.filter(d => { const h = read('learning-lab/' + d + '/index.html'), c = h.indexOf('js/continue.js'), m = h.indexOf('type="module"'); return c < 0 || m < 0 || c > m; });
-    const slots = ['index.html', 'ski/index.html', 'classes/index.html', ...model.courses.filter(c => !c.pathway).map(c => c.href + 'index.html')].filter(p => !(read(p).includes('data-continue') && read(p).includes('js/continue.js')));
+    const slots = ['index.html', 'ski/index.html', 'classes/index.html', ...model.courses.map(c => c.href + 'index.html')].filter(p => !(read(p).includes('data-continue') && read(p).includes('js/continue.js')));
     const cj = read('js/continue.js');
     check('Continue where you left off: the kit announces each page, every mission lab remembers it, and the home, Courses and course pages offer it (text only, only for whoever is using the browser)',
       /dispatchEvent\(new CustomEvent\('mathlete:place'/.test(read('learning-lab/lesson-kit/missions.js')) && labDirs.length >= 25 && noTag.length === 0 && slots.length === 0 &&
@@ -754,12 +752,12 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     const pages = execSync(`grep -rl --include='*.html' 'js/auth.js' ${root} || true`, { encoding: 'utf8' }).split('\n').filter(f => f && !f.includes('node_modules'));
     const noMc = pages.filter(f => { const h = readFileSync(f, 'utf8'), a = h.indexOf('js/auth.js'), m = h.indexOf('js/my-course.js'); return m < a; }).map(f => f.replace(root, ''));
     const { sportView: mcView } = await import('./build-classes.mjs'), { SPORTS: mcSports, DEFAULT_SPORT: mcMain } = await import('../content/sports.mjs');
-    const coursePages = mcSports.filter(s => s.status === 'available').flatMap(s => { const v = mcView(s.id, model); return model.courses.filter(c => v.offers(c) || (s.id === mcMain && c.pathway)).map(c => v.courseHref(c)); });
+    const coursePages = mcSports.filter(s => s.status === 'available').flatMap(s => { const v = mcView(s.id, model); return model.courses.filter(c => v.offers(c)).map(c => v.courseHref(c)); });
     const noPick = coursePages.filter(h => !new RegExp(`data-my-course-pick data-course="[a-z0-9]+" data-name="[^"]+" data-href="${h.replace(/\//g, '\\/')}"`).test(read(h + 'index.html')));
     const noCard = ['index.html', 'ski/index.html', 'classes/index.html', 'ski/classes/index.html'].filter(p => !read(p).includes('data-my-course hidden'));
     const mj = read('js/my-course.js');
     check(`My course: every page with sign-in loads it (${pages.length}), all ${coursePages.length} course pages offer the pick, the home and Courses pages show it (text only, only for whoever is using the browser, only course pages on this site)`,
-      pages.length > 400 && noMc.length === 0 && coursePages.length >= 10 && noPick.length === 0 && noCard.length === 0 &&
+      pages.length > 400 && noMc.length === 0 && coursePages.length >= 9 && noPick.length === 0 && noCard.length === 0 &&
       !/innerHTML/.test(mj) && /\(p\.who \|\| null\) === who\(\)/.test(mj) && mj.includes("/^(ski\\/)?classes\\/[a-z0-9-]+\\/$/"), [...noMc, ...noPick, ...noCard].slice(0, 5).join(', '));
     // "Find your topic": both Courses pages and every course page have the box; each sport's index lists every topic of its
     // courses, and each result goes where that topic's unit-card button goes.
@@ -769,7 +767,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
       const v = mcView(s.id, model), dir = v.main ? 'classes/' : s.home + 'classes/';
       if (!existsSync(root + dir + 'topic-index.json')) { tsBad.push(dir + 'topic-index.json missing'); continue; }
       const rows = JSON.parse(read(dir + 'topic-index.json')).topics, byId = new Map(rows.map(r => [r.id, r]));
-      const courses = model.courses.filter(c => v.offers(c) || (s.id === tsMain && c.pathway));
+      const courses = model.courses.filter(c => v.offers(c));
       const want = courses.flatMap(c => c.units.flatMap(u => u.topics.map(t => t.id)));
       if (rows.length !== want.length || want.some(id => !byId.has(id))) tsBad.push(dir + 'topic-index.json: not every topic');
       for (const p of [dir, ...courses.map(c => v.courseHref(c))]) {

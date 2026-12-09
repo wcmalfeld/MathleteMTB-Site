@@ -43,7 +43,7 @@ ok('An unknown field in a block is an error', copy({ id: 'c', sports: { ski: { t
 // ---- 4. The real curriculum ----
 const model = M.loadClasses();
 ok('The curriculum loads with no errors', model.errors.length === 0, model.errors.slice(0, 3).join('; '));
-const math = model.courses.filter(c => !c.pathway);
+const math = model.courses.filter(c => c.subject === 'Mathematics');
 ok('Each math course shows its MTB copy on the existing pages (cover, art, card, description, intro)',
   math.every(c => same({ card: c.card, description: c.description, intro: c.intro, cover: c.cover, art: c.art },
     { card: c.copy.mtb.card, description: c.copy.mtb.description, intro: c.copy.mtb.intro, cover: c.copy.mtb.cover, art: c.copy.mtb.art })));
@@ -63,10 +63,10 @@ const { sportView, render } = await import('./build-classes.mjs');
 const mtbV = sportView('mtb', model), skiV = sportView('ski', model);
 const alg1 = model.courses.find(c => c.id === 'alg1'), geo = model.courses.find(c => c.id === 'geo');
 const slope = model.topics.find(t => t.id === 'alg1.slope-and-rate-of-change');
-ok('MTB offers every course at classes/…; Ski offers all four math courses (not the bike-built physics pathway)', mtbV.courses.length === 4 && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc']));
+ok('MTB offers every course at classes/… (the four math courses and Physics); Ski offers all four math courses (not the bike-built Physics course)', mtbV.courses.length === 5 && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc']));
 ok('MTB hrefs are unchanged', mtbV.courseHref(alg1) === 'classes/algebra-1/' && mtbV.topicHref(slope) === 'classes/algebra-1/slope-and-rate-of-change/' && mtbV.classes === 'classes/');
 ok('Ski hrefs are under ski/classes/', skiV.classes === 'ski/classes/' && skiV.courseHref(alg1) === 'ski/classes/algebra-1/' && skiV.topicHref(slope) === 'ski/classes/algebra-1/slope-and-rate-of-change/');
-ok('A course Ski doesn’t offer (Trail Physics) links to the shared page', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'classes/trail-physics/');
+ok('A course Ski doesn’t offer (Physics) links to the shared page', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'classes/physics/');
 const UNIT3 = ['coordinate-plane', 'graphing-ordered-pairs', 'slope-and-rate-of-change', 'positive-and-negative-slope', 'linear-relationships', 'proportional-relationships'].map(t => 'alg1.' + t);
 ok('Ski’s only activity is the pilot, Lift Line, on the six Unit 3 topics; MTB’s show under “Also in Mountain Biking”', model.topics.every(t => skiV.own(t).map(a => a.id).join() === (UNIT3.includes(t.id) ? 'lift-line' : '')) && skiV.others(slope).length === 1 && skiV.others(slope)[0].sport.id === 'mtb' && skiV.others(slope)[0].acts.length === slope.activities.length - 1);
 ok('On MTB pages every activity is MTB’s own except Lift Line, which is under “Also in Skiing” on the Unit 3 topics', model.topics.every(t => mtbV.own(t).length === t.activities.filter(a => a.sport !== 'ski').length && (UNIT3.includes(t.id) ? mtbV.others(t).length === 1 && mtbV.others(t)[0].sport.id === 'ski' && mtbV.others(t)[0].acts.map(a => a.id).join() === 'lift-line' : mtbV.others(t).length === 0)));

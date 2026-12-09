@@ -25,7 +25,7 @@ A skill **must not start** until the previous stage's gate is passed. On startin
 
 Every lesson is for one sport (`content/sports.mjs`: `mtb`, `ski`, …). All sports share the same courses, units, topics and skill ids (`product-specs/multiSportPlatform.md`); a sport adds its own labs, hooks and research. When a request doesn't name a sport, it's Mathlete MTB, the default; say so.
 
-- A sport can only have lessons for the courses it offers (`courses` in `content/sports.mjs`). Ski offers the four math courses (Algebra 1, Algebra 2, Geometry, Precalculus), not the physics pathway.
+- A sport can only have lessons for the courses it offers (`courses` in `content/sports.mjs`). Ski offers the four math courses (Algebra 1, Algebra 2, Geometry, Precalculus), not Physics.
 - Each sport has its own research folder, `curriculum/<sport>-research/`, with its areas of the sport, its source examples and limits (`README.md`) and its own `used-concepts.md`. The source rules for every sport are in `curriculum/source-guidelines.md`.
 - Coverage is per sport. A unit another sport already covers is still open for this one; that sport's labs are context, not repetition.
 
