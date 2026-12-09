@@ -5,7 +5,7 @@
 
 import { svg, el } from '../../lesson-kit/dom.js';
 import { riderSide, arrow } from '../../lesson-kit/draw.js';
-import { STAGES } from '../logic/lesson.js';
+import { STAGES } from '../logic/lesson.js?v=2';
 
 // ---------- Find the Physics: the trail photo (1600 × 900) ----------
 // A rider on a forest trail. The hotspot positions in logic/lesson.js (HOTSPOTS, as % of the photo)
