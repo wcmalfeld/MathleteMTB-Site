@@ -2,9 +2,9 @@
 // Each takes the lesson kit's ctx = { progress, refresh(), ask(id), cleanup(fn) }.
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
-import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=5';
-import { HOTSPOTS, STAGES, CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=5';
-import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=5';
+import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=7';
+import { HOTSPOTS, STAGES, PUMP, CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=7';
+import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=7';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
 
@@ -90,40 +90,44 @@ function findPhysics(ctx) {
 
 // ---- Section 2: One Ride, Seven Physics Lessons (PRD 5.3)
 function rideJourney(ctx) {
-  const T = exploreTask(ctx, 'ride-stages', 'stages', STAGES.length, 'One Ride');
+  const T = exploreTask(ctx, 'ride-stages', 'stages', STAGES.length, 'One Clip');
   const byId = Object.fromEntries(STAGES.map(st => [st.id, st]));
-  const inClip = new Set(CLIP.cues.map(c => c.stage));
+  const inClip = new Set(CLIP.cues.map(c => c.stage).filter(Boolean));
+  const itemOf = c => (c.pump ? PUMP : byId[c.stage]);
   const video = el('video', { class: 'ip-video', src: CLIP.src, width: CLIP.width, height: CLIP.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': CLIP.alt });
   video.muted = true;
   const fill = el('span', { class: 'ip-time-fill' });
-  const status = el('p', { class: 'ip-clip-status', 'aria-live': 'polite' }, 'Press Play. The clip stops by itself at each stage it shows.');
-  const panel = el('div', { class: 'ip-info ip-stage-info', 'aria-live': 'polite' }, el('p', { class: 'ls-small' }, 'Play the clip, or tap any numbered stage.'));
+  const status = el('p', { class: 'ip-clip-status', 'aria-live': 'polite' }, 'Press Play. The clip stops by itself at each stage, and wherever the rider pumps.');
+  const panel = el('div', { class: 'ip-info ip-stage-info', 'aria-live': 'polite' }, el('p', { class: 'ls-small' }, 'Play the clip, or tap any numbered pause.'));
   // `at` is the last pause reached (−1 before the first): the next pause comes from it, not from the
   // video's clock, so a browser that can't seek still steps through every pause in order.
   let raf = 0, playing = false, at = -1, done = false;   // done: played to the end of the clip
+  let pumpSeen = false;                                    // pumping is a bonus: not saved, not one of the seven
   const stop = () => { playing = false; cancelAnimationFrame(raf); video.pause(); };
   ctx.cleanup(stop);
-  // A marker on the timeline for each pause in the clip.
+  // A button for each pause, in time order, with a tick on the progress bar where it falls.
+  const label = c => (c.pump ? `Pumping (${c.mark})` : `Stage ${byId[c.stage].n}: ${byId[c.stage].title}`) + `, at ${c.t} seconds`;
   const cueButtons = CLIP.cues.map(c => {
-    const st = byId[c.stage];
-    const b = el('button', { type: 'button', class: 'ip-hot ip-hot--cue', style: { left: (c.t / CLIP.end * 100) + '%' }, 'aria-label': `Stage ${st.n}: ${st.title}, at ${c.t} seconds` }, c.mark);
-    b.addEventListener('click', () => { stop(); done = false; at = CLIP.cues.indexOf(c); seek(c.t); open(st, b, c); setPlay(); }); return b;
+    const b = el('button', { type: 'button', class: 'ip-hot ip-hot--cue' + (c.pump ? ' ip-hot--pump' : ''), 'aria-label': label(c) }, c.mark);
+    b.addEventListener('click', () => { stop(); done = false; at = CLIP.cues.indexOf(c); seek(c.t); open(itemOf(c), b, c); setPlay(); }); return b;
   });
-  // The stages the clip doesn't show, beside it.
+  const ticks = CLIP.cues.map(c => el('span', { class: 'ip-tick' + (c.pump ? ' ip-tick--pump' : ''), style: { left: (c.t / CLIP.end * 100) + '%' } }));
+  // Any stage the clip doesn't show goes beside it.
   const sideButtons = {};
-  const side = el('div', { class: 'ip-side' }, el('p', { class: 'ip-side-t' }, 'Not in this clip, but part of the ride'),
-    STAGES.filter(st => !inClip.has(st.id)).map(st => {
+  const offClip = STAGES.filter(st => !inClip.has(st.id));
+  const side = offClip.length ? el('div', { class: 'ip-side' }, el('p', { class: 'ip-side-t' }, 'Not in this clip, but part of the ride'),
+    offClip.map(st => {
       const b = el('button', { type: 'button', class: 'ip-hot ip-hot--side', 'aria-label': `Stage ${st.n}: ${st.title} (not in the clip)` }, String(st.n));
       b.addEventListener('click', () => open(st, b)); sideButtons[st.id] = b;
       return el('div', { class: 'ip-side-item' }, b, el('span', { 'aria-hidden': 'true' }, st.title));
-    }));
+    })) : null;
   const playBtn = button('Play', () => play());
   const nextCue = () => CLIP.cues[at + 1] || null;
   function setPlay() { playBtn.textContent = done ? 'Replay' : at >= 0 ? 'Continue' : 'Play'; }
   // Jump only when needed (a pause reached by playing is already in place).
   function seek(t) { if (Math.abs(video.currentTime - t) > 0.08) video.currentTime = t; fill.style.width = (t / CLIP.end * 100) + '%'; }
-  function arrive(c) { stop(); at = CLIP.cues.indexOf(c); seek(c.t); open(byId[c.stage], cueButtons[at], c); setPlay(); }
-  function finish() { stop(); done = true; seek(CLIP.end); status.textContent = 'End of the clip. Replay, or pick any stage.'; setPlay(); }
+  function arrive(c) { stop(); at = CLIP.cues.indexOf(c); seek(c.t); open(itemOf(c), cueButtons[at], c); setPlay(); }
+  function finish() { stop(); done = true; seek(CLIP.end); status.textContent = 'End of the clip. Replay, or pick any pause.'; setPlay(); }
   function play() {
     if (done) { done = false; at = -1; seek(0); }
     const c = nextCue();
@@ -142,19 +146,21 @@ function rideJourney(ctx) {
   }
   const all = el('div', { class: 'ip-all' });
   const count = el('p', { class: 'ip-count' });
-  function open(st, b, cue) {
+  function open(item, b, cue) {
     [...cueButtons, ...Object.values(sideButtons)].forEach(x => x.classList.toggle('is-open', x === b));
-    if (cue) status.textContent = `Paused at ${cue.t} s: stage ${st.n}, ${st.title.toLowerCase()}.`;
-    put(panel, el('p', { class: 'ls-kicker' }, `Stage ${st.n} of 7`), el('h4', { class: 'ip-info-h' }, st.title),
-      cue ? el('p', { class: 'ip-cue' }, el('b', null, `In the clip at ${cue.t} s: `), cue.caption) : null,
-      el('p', null, el('b', null, 'What’s happening: '), st.happening),
-      el('ul', { class: 'ip-concepts', 'aria-label': 'Physics concepts' }, st.concepts.map(c => el('li', null, c))),
-      el('p', null, el('b', null, 'On the bike: '), st.mtb), el('p', { class: 'ip-info-q' }, el('b', null, 'Investigate: '), st.investigate));
-    T.mark(st.id); sync();
+    const pump = item === PUMP;
+    if (cue) status.textContent = pump ? `Paused at ${cue.t} s: pumping (${cue.mark}).` : `Paused at ${cue.t} s: stage ${item.n}, ${item.title.toLowerCase()}.`;
+    put(panel, el('p', { class: 'ls-kicker' }, pump ? `Bonus: pumping, part ${cue ? cue.mark.slice(1) : ''} of 3` : `Stage ${item.n} of 7`), el('h4', { class: 'ip-info-h' }, item.title),
+      cue ? el('p', { class: 'ip-cue' + (pump ? ' ip-cue--pump' : '') }, el('b', null, `In the clip at ${cue.t} s: `), cue.caption) : null,
+      el('p', null, el('b', null, 'What’s happening: '), item.happening),
+      el('ul', { class: 'ip-concepts', 'aria-label': 'Physics concepts' }, item.concepts.map(c => el('li', null, c))),
+      el('p', null, el('b', null, 'On the bike: '), item.mtb), el('p', { class: 'ip-info-q' }, el('b', null, 'Investigate: '), item.investigate));
+    if (pump) pumpSeen = true; else T.mark(item.id);
+    sync();
   }
   function sync() {
     const seen = T.seen();
-    CLIP.cues.forEach((c, i) => cueButtons[i].classList.toggle('is-seen', seen.includes(c.stage)));
+    CLIP.cues.forEach((c, i) => cueButtons[i].classList.toggle('is-seen', c.pump ? pumpSeen : seen.includes(c.stage)));
     Object.entries(sideButtons).forEach(([id, b]) => b.classList.toggle('is-seen', seen.includes(id)));
     count.textContent = `${seen.length} of 7 stages explored`;
     if (seen.length >= STAGES.length) put(all, el('h4', { class: 'ip-info-h' }, 'All seven, together'),
@@ -163,9 +169,10 @@ function rideJourney(ctx) {
   }
   sync();
   const clip = el('div', { class: 'ip-clip' }, el('div', { class: 'ip-scene ip-scene--video' }, video),
-    el('div', { class: 'ip-timeline' }, el('span', { class: 'ip-time-track', 'aria-hidden': 'true' }, fill), cueButtons),
+    el('div', { class: 'ip-timeline' }, el('span', { class: 'ip-time-track', 'aria-hidden': 'true' }, fill, ticks), el('div', { class: 'ip-cues' }, cueButtons)),
+    el('p', { class: 'ip-clip-key' }, 'Numbers 1–7 are the seven stages, in the order the clip shows them. P1–P3 are where the rider pumps.'),
     el('div', { class: 'ip-clip-controls' }, playBtn, status));
-  return card('One ride, seven physics lessons', el('div', { class: 'ip-photo-row' }, clip, side), count, panel, all);
+  return card('One clip, seven physics lessons', side ? el('div', { class: 'ip-photo-row' }, clip, side) : clip, count, panel, all);
 }
 
 // ---- Section 3: Classify the Physics (PRD 6.5)

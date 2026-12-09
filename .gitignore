@@ -17,3 +17,6 @@ private-tools/
 # `node scripts/admin.mjs lessons-upload` puts them in Supabase, where only
 # teachers can read them. Back this folder up somewhere private.
 private-content/
+
+# Original video footage: large source files, kept local only (web copies live in each lab's assets/)
+assets/videos/BenLaBassa.MP4

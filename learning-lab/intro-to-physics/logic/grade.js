@@ -2,7 +2,7 @@
 // no AI. Each returns { correct, code, message } with feedback that names
 // what to look at again; written answers get encouraging tips, never a mark.
 
-import { CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, DETECTIVE_STAGES, DETECTIVE_PARTS, CONCEPT_WORDS } from './lesson.js?v=5';
+import { CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, DETECTIVE_STAGES, DETECTIVE_PARTS, CONCEPT_WORDS } from './lesson.js?v=7';
 
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 

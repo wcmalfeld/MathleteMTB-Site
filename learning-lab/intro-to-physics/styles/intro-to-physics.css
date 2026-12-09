@@ -161,19 +161,22 @@
 @media (min-width: 980px) { .lsn .ip-explorer--photo { grid-template-columns: none; } }
 @media (min-width: 640px) { .lsn .ip-photo-row { grid-template-columns: minmax(0, 1fr) 150px; } }
 
-/* ---------- One Ride: the video that pauses at each stage it shows ---------- */
+/* ---------- One Clip: the video that pauses at each stage ---------- */
 .lsn .ip-clip { display: grid; gap: 10px; min-width: 0; }
 .lsn .ip-video { display: block; width: 100%; height: auto; background: var(--deep); }
-.lsn .ip-timeline { position: relative; height: 48px; margin: 0 20px; }
-.lsn .ip-time-track { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--rule); border-radius: 2px; overflow: hidden; }
-.lsn .ip-time-fill { display: block; width: 0; height: 100%; background: var(--gold); }
-.lsn .ip-hot--cue { top: 50%; width: 40px; height: 40px; font-size: 13px; }
+/* A progress bar with a tick at each pause, and the pauses as an even row of buttons under it
+   (six pauses fall in the first four seconds, too close to place by time). */
+.lsn .ip-timeline { display: grid; gap: 10px; }
+.lsn .ip-time-track { position: relative; display: block; height: 6px; background: var(--rule); border-radius: 3px; }
+.lsn .ip-time-fill { display: block; width: 0; height: 100%; background: var(--gold); border-radius: 3px; }
+.lsn .ip-tick { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; background: var(--ink); opacity: 0.7; }
+.lsn .ip-tick--pump { background: var(--info); }
+.lsn .ip-cues { display: flex; flex-wrap: wrap; gap: 8px; }
+.lsn .ip-hot--cue { position: relative; transform: none; flex-shrink: 0; width: 44px; height: 44px; font-size: 13px; }
+.lsn .ip-hot--pump { border-radius: 10px; background: var(--info); }
+.lsn .ip-hot--pump.is-seen { background: var(--ink); }
+.lsn .ip-clip-key { margin: 0; font-size: 13px; color: var(--soft); }
 .lsn .ip-clip-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .lsn .ip-clip-status { margin: 0; font-size: 14px; color: var(--soft); }
 .lsn .ip-cue { padding: 8px 12px; background: rgba(232, 188, 78, 0.08); border-left: 3px solid var(--gold); }
-/* Phones: the pauses are too close to place by time, so they become an even row of full-size buttons under a plain progress bar. */
-@media (max-width: 640px) {
-  .lsn .ip-timeline { height: auto; margin: 0; padding: 12px 8px 0; display: flex; justify-content: space-between; gap: 8px; }
-  .lsn .ip-time-track { top: 0; margin-top: 0; }
-  .lsn .ip-hot--cue { position: relative; left: auto !important; top: auto; transform: none; width: 44px; height: 44px; font-size: 13px; }
-}
+.lsn .ip-cue--pump { background: rgba(142, 197, 224, 0.08); border-left-color: var(--info); }

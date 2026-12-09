@@ -35,8 +35,7 @@ export const HOTSPOTS = [
     q: 'Why does a rider follow a curve through the air?', text: 'Once you leave the lip, gravity pulls you down while you keep moving forward: the path is a curve called a parabola.', module: 'Module 6: Projectile Motion' }
 ];
 
-// One Ride, Seven Physics Lessons (PRD 5.2). The berm and the jump are in the video clip (CLIP);
-// the other five stages aren't, and are listed beside it.
+// One Clip, Seven Physics Lessons (PRD 5.2). Every stage appears in the video clip (CLIP).
 export const STAGES = [
   { id: 'top', n: 1, title: 'Starting at the top', happening: 'You and your bike are stopped at the top of the mountain.',
     concepts: ['Gravitational potential energy', 'Mass', 'Gravity', 'Equilibrium'],
@@ -68,17 +67,31 @@ export const STAGES = [
     investigate: 'Where does all that speed actually go when you brake?' }
 ];
 
-// The video for One Ride (assets/one-jump.mp4: a rider carves a banked turn, climbs a takeoff and
-// leaves the lip into the air, filmed from behind; 1280 × 720, 3.2 s, no sound). It pauses itself
-// at each cue (seconds into the clip) and opens that stage, with a line on what's in the frame.
+// Pumping: shown in the clip as well, but not one of the seven stages. Its pauses open this card.
+export const PUMP = { id: 'pump', title: 'Pumping', happening: 'Over rollers, you let the bike rise up the front of each bump and push it down the back, and you speed up without pedalling.',
+  concepts: ['Normal force', 'Force components', 'Work', 'Kinetic energy'],
+  mtb: 'The ground can only push straight out of its surface. On the back of a bump that surface tilts forward, so its push has a forward part. Pushing the bike down harder there makes that push bigger: the work your arms and legs do becomes kinetic energy. On the front of the bump the push points backward, so you go light there to waste as little speed as possible.',
+  investigate: 'Why does pushing down on the back of a roller speed you up, but pushing down on the front slows you down?' };
+
+// The video for One Clip (assets/one-clip.mp4: a rider drops in at a dirt jump park, jumps, rides a
+// line of rollers, carves a turn and hits a last jump; 960 × 540, 21.5 s, no sound). It pauses itself
+// at each cue (seconds into the clip) and opens that stage (or the pumping card), with a line on
+// what's in the frame. Cues run in time order, so the stage numbers don't.
 export const CLIP = {
-  src: 'assets/one-jump.mp4', width: 1280, height: 720, end: 3.2,
-  alt: 'Video: a mountain biker carves a banked dirt turn, rides up a big dirt takeoff, leaves the lip and flies through the air, twisting the bike sideways, against a forested hillside.',
+  src: 'assets/one-clip.mp4', width: 960, height: 540, end: 21.5,
+  alt: 'Video: at a dirt jump park, a mountain biker drops in down a steep roll-in, jumps a big takeoff, lands, rides through a line of dirt rollers and a tabletop pumping the bike, leans through a turn and flies a last jump past a wooden post.',
   cues: [
-    { id: 'berm', t: 0.2, stage: 'berm', mark: '4', caption: 'The rider leans into the banked turn. The bank and the tires push them toward the centre of the curve.' },
-    { id: 'climb', t: 0.9, stage: 'jump', mark: '5a', caption: 'Climbing the takeoff: as the ramp lifts the rider, some of their speed becomes height.' },
-    { id: 'lip', t: 1.3, stage: 'jump', mark: '5b', caption: 'The front wheel leaves the lip. From here, in the simple model, only gravity acts on rider and bike.' },
-    { id: 'air', t: 2.02, stage: 'jump', mark: '5c', caption: 'In the air: still moving forward while gravity pulls down, so the path curves. The sideways twist of the bike is the rider’s own move; the path through the air is gravity’s.' }
+    { id: 'top', t: 1.0, stage: 'top', mark: '1', caption: 'The view down the line from the start. Up here, before they move, the rider’s energy is stored as height.' },
+    { id: 'start', t: 1.7, stage: 'start', mark: '2', caption: 'The rider pushes off and rolls in. The forces on them no longer balance, so they speed up.' },
+    { id: 'descend', t: 2.3, stage: 'descend', mark: '3', caption: 'Down the roll-in: height is turning into speed.' },
+    { id: 'lip', t: 2.8, stage: 'jump', mark: '5a', caption: 'Up the takeoff and off the lip. The ramp pushes the rider up as well as forward.' },
+    { id: 'air', t: 3.4, stage: 'jump', mark: '5b', caption: 'In the air: still moving forward while gravity pulls down, so the path curves. In the simple model, gravity is the only force acting.' },
+    { id: 'land', t: 4.0, stage: 'land', mark: '6', caption: 'Back on the ground: the landing pushes on the tires, and the suspension and the rider’s legs bend to soak it up.' },
+    { id: 'pump-1', t: 15.0, pump: true, mark: 'P1', caption: 'Pumping: down the back of a roller, the rider straightens their arms and pushes the bike into the ground. The slope turns that push into forward speed.' },
+    { id: 'pump-2', t: 16.3, pump: true, mark: 'P2', caption: 'Pumping: up the front of the tabletop, the rider bends their arms and legs and lets the bike rise into them, so the uphill face takes as little speed as possible.' },
+    { id: 'pump-3', t: 17.4, pump: true, mark: 'P3', caption: 'Pumping: over the top and down the back, the rider pushes the bike down again, and leaves faster than if they had just rolled it.' },
+    { id: 'berm', t: 18.5, stage: 'berm', mark: '4', caption: 'The rider leans into the turn. The ground and the tires push them toward the centre of the curve.' },
+    { id: 'brake', t: 21.3, stage: 'brake', mark: '7', caption: 'After the last jump the rider rolls out of shot. To stop, they squeeze the brakes: friction at the brakes turns their kinetic energy into heat.' }
   ]
 };
 
@@ -195,7 +208,7 @@ export const QUESTIONS = {
       ch('c', 'What colour helmet looks best?', false, 'A question of taste: physics studies how the physical world behaves.', 'opinion')],
     solution: 'Physics answers questions about matter, energy, motion and interactions that we can observe, measure and test. Opinions and preferences aren’t physics.' },
   // Section 2
-  'ride-stages': { type: 'task', ideas: ['physics-of-the-bike', 'phenomena'], prompt: 'One Ride, Seven Physics Lessons: open all seven stages.' },
+  'ride-stages': { type: 'task', ideas: ['physics-of-the-bike', 'phenomena'], prompt: 'One Clip, Seven Physics Lessons: open all seven stages.' },
   'ride-projectile': { type: 'choice', ideas: ['phenomena'], prompt: 'At which stage of the ride does projectile motion matter most?',
     options: [ch('a', 'Starting at the top', false, 'Stopped at the top, nothing is flying yet.'), ch('b', 'Approaching a jump and flying off it', true, 'Off the lip, gravity curves your path through the air: projectile motion.'),
       ch('c', 'Braking', false, 'Braking is about friction and slowing down, with both wheels on the ground.')],

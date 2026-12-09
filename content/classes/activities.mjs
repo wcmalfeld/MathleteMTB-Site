@@ -1515,7 +1515,7 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate'],
     minutes: '35-45 min',
-    parts: ['7 sections', 'Find the Physics', 'One ride, seven lessons', 'Experiment designer', 'Knowledge check (8)', 'Physics Detective'],
+    parts: ['7 sections', 'Find the Physics', 'One clip, seven lessons', 'Experiment designer', 'Knowledge check (8)', 'Physics Detective'],
     skills: [...new Set(Object.values(introQuestionSkills).flat())],
     broadSkill: 'physics',
     tracking: { gameId: 'intro-to-physics', questions: introQuestionSkills }
