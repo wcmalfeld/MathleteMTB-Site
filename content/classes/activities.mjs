@@ -585,6 +585,10 @@ const wheelBenchQuestionSkills = Object.fromEntries(Object.entries(wheelBenchKin
 import { questionKinds as cycleKinds, skillOf as cycleSkill } from '../../learning-lab/cycle-count/logic/questions.js';
 const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(cycleSkill))]]));
 
+// Runoff (Geometry Unit 8): tracked ideas are the unit's skill ids themselves (learning-lab/runoff/logic/questions.js).
+import { questionKinds as runoffKinds, skillOf as runoffSkill } from '../../learning-lab/runoff/logic/questions.js';
+const runoffQuestionSkills = Object.fromEntries(Object.entries(runoffKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(runoffSkill))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -1394,6 +1398,36 @@ export const ACTIVITIES = [
       'geo.tangents-and-secants': { route: 'tangents', label: 'Lesson 5: Ground, Wall and Ledge' }
     },
     tracking: { gameId: 'wheel-bench', questions: wheelBenchQuestionSkills }
+  },
+  {
+    id: 'runoff',
+    title: 'Runoff',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/runoff/',
+    image: null,
+    home: 'geo.area-of-two-dimensional-figures',
+    summary: 'Drainage Day: plan a fictional volunteer trail crew’s work day. Find the bench cut’s area on a survey grid, wrap a culvert pipe in fabric, plan the dirt and gravel haul in cubic yards, work out the backfill as the trench minus the pipe, and read the Forest Service’s standard drawings as slices, nets and spins. Ends with a printable Work-Day Sheet.',
+    objectives: [
+      'Find areas of triangles, quadrilaterals and semicircles, including from survey stakes on a grid',
+      'Find surface areas of prisms, cylinders, pyramids, cones and spheres, leaving out faces that aren’t there',
+      'Find volumes of prisms, cylinders, pyramids, cones and spheres, and convert to cubic yards',
+      'Add and subtract simpler shapes and solids to find composite areas and volumes',
+      'Describe cross-sections, match nets to solids and identify solids of revolution'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (5 lessons)',
+    parts: ['5 lessons', 'Survey grid', 'Unroller', 'Fill bench', 'Trench builder', 'Slicer and spinner', 'Drainage Planner (15)', 'Work-Day Sheet'],
+    skills: [...new Set(Object.values(runoffQuestionSkills).flat())],
+    stages: {
+      'geo.area-of-two-dimensional-figures': { route: 'cut', label: 'Lesson 1: The Cut' },
+      'geo.surface-area': { route: 'wrap', label: 'Lesson 2: The Wrap' },
+      'geo.volume': { route: 'haul', label: 'Lesson 3: The Haul' },
+      'geo.composite-figures': { route: 'backfill', label: 'Lesson 4: The Backfill' },
+      'geo.three-dimensional-geometry': { route: 'drawings', label: 'Lesson 5: The Drawings' }
+    },
+    tracking: { gameId: 'runoff', questions: runoffQuestionSkills }
   },
   {
     id: 'center-line',

@@ -1,0 +1,161 @@
+/* ============================================================
+   Runoff: Drainage Day (Mathlete MTB, Geometry, Area and Volume): a
+   fictional volunteer trail crew's work day. Dark Mathlete Lab ground with
+   the MTB orange accent; the drawings sit on a light plan sheet. Loaded after
+   the lesson kit, its mission-shell styles, the Dream Line styles
+   (workbench, badges, tutor panel) and Map the Line's (tables). Everything
+   is scoped under .ro.
+   Shapes differ by fill pattern, dash and label, never by colour alone: the
+   removed pipe is hatched and labelled "removed", the corners are dashed,
+   the height is a dashed line with a square right-angle mark.
+   ============================================================ */
+/* Public Sans has no π, √, ≈, ⅓, ² or ³ in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Runoff Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+03C0, U+221A, U+2248, U+2153, U+00B2, U+00B3, U+2192, U+2260, U+2212;
+}
+.ro {
+  --f-body: 'Runoff Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Runoff Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --dirt: #9A6B3F; --water: #1D5C8C;
+  background: var(--bg);
+}
+.ro .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.ro .ro-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.ro .ro-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.ro .ro-tile p { margin: 0; overflow-wrap: anywhere; }
+.ro .ro-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.ro .ro-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; }
+.ro .ro-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.ro .ro-note { margin: 4px 0; }
+.ro .ro-notes p { overflow-wrap: anywhere; }
+.ro .ro-facts { margin: 10px 0 0; }
+.ro .ro-recap { margin: 6px 0 0; }
+.ro .ro-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: center; justify-items: center; }
+.ro .ro-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.ro .ro-pad { display: block; max-width: 760px; margin: 8px 0; overflow-x: auto; }
+.ro .ro-pad.ro-pair { display: grid; }   /* a drawing beside its partner (solid and net, shape and solid, solid and slice) */
+.ro .ro-desc { margin-top: 8px; }
+.ro .ro-live { min-width: 0; }
+.ro .ro-tool { min-width: 0; }
+.ro .ro-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.ro .ro-pickers { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.ro .ro-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.ro .ro-select, .ro .ro-input { min-height: 44px; min-width: 120px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.ro .ro-input { width: 100%; font-family: var(--f-mono); }
+.ro .ro-input--n { width: 7em; min-width: 0; }
+.ro .ro-select:focus-visible, .ro .ro-input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.ro .ro-segbox { margin: 6px 0; }
+.ro .ro-check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.ro .ro-check input { width: 20px; height: 20px; }
+.ro .ls-seg { min-height: 44px; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.ro .ls-top .ls-back, .ro .ls-skip, .ro .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.ro .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.ro .ls-range { min-height: 44px; }
+
+/* ---------- the drawings (a light plan sheet) ---------- */
+.ro .ro-draw { display: block; max-width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.ro .ro-draw--grid { width: 100%; max-width: 360px; }
+.ro .ro-draw--solid, .ro .ro-draw--net, .ro .ro-draw--fill { width: 100%; max-width: 340px; }
+.ro .ro-draw--trench { width: 100%; max-width: 320px; }
+.ro .ro-draw--dip { width: 100%; max-width: 560px; }
+.ro .ro-bg { fill: var(--paper); }
+.ro .ro-gridline { stroke: rgba(35, 49, 58, 0.22); stroke-width: 1; }
+.ro .ro-axis-t { fill: #101A20; font-family: var(--f-mono); font-size: 12px; text-anchor: middle; }
+.ro .ro-shape { fill: rgba(154, 107, 63, 0.35); stroke: #101A20; stroke-width: 2.5; stroke-linejoin: round; }
+.ro .ro-box { fill: none; stroke: var(--water); stroke-width: 2; stroke-dasharray: 8 5; }
+.ro .ro-corner { fill: rgba(29, 92, 140, 0.16); stroke: var(--water); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ro .ro-height { stroke: var(--hi); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.ro .ro-ext { stroke: var(--hi); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.ro .ro-base { stroke: #101A20; stroke-width: 3.5; stroke-linecap: round; }
+.ro .ro-right { fill: none; stroke: #101A20; stroke-width: 1.5; }
+.ro .ro-stake { fill: var(--paper); stroke: #101A20; stroke-width: 2.5; }
+.ro .ro-stake-t { fill: #101A20; font-family: var(--f-mono); font-size: 13px; font-weight: 700; }
+.ro .ro-hatch { stroke: #101A20; stroke-width: 1.5; }
+.ro .ro-removed { stroke: #101A20; stroke-width: 2; stroke-dasharray: 5 3; }
+.ro .ro-removed-t { font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.ro .ro-solid { fill: rgba(154, 107, 63, 0.22); stroke: #101A20; stroke-width: 2; stroke-linejoin: round; }
+.ro .ro-end { fill: rgba(154, 107, 63, 0.42); }
+.ro .ro-edge { fill: none; stroke: #101A20; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.ro .ro-plane { fill: rgba(194, 65, 12, 0.28); stroke: var(--hi); stroke-width: 2.5; stroke-dasharray: 8 4; }
+.ro .ro-face { fill: rgba(232, 188, 78, 0.4); stroke: #101A20; stroke-width: 2; }
+/* Review fixes: holes, axes, slant lines, slices and label anchors. The axis is dashed and the slant solid-and-thick, so neither relies on colour. */
+.ro .ro-hole { fill: var(--paper); stroke: #101A20; stroke-width: 2; }
+.ro .ro-hidden { stroke-dasharray: 3 4; }
+.ro .ro-axis { stroke: #101A20; stroke-width: 1.5; stroke-dasharray: 10 4 2 4; }
+.ro .ro-slant { stroke: var(--hi); stroke-width: 3; }
+.ro .ro-slice { fill: rgba(194, 65, 12, 0.3); stroke: var(--hi); stroke-width: 2.5; }
+.ro .ro-t-start { text-anchor: start; }
+.ro .ro-t-end { text-anchor: end; }
+.ro .ro-net-t { font-size: 11px; }
+.ro .ro-draw--flat, .ro .ro-draw--slice { width: 100%; max-width: 200px; }
+.ro .ro-cube { fill: rgba(232, 188, 78, 0.25); stroke: #101A20; stroke-width: 1; }
+.ro .ro-fillband { fill: rgba(29, 92, 140, 0.3); stroke: var(--water); stroke-width: 1.5; }
+.ro .ro-piece { stroke: #101A20; stroke-width: 2; }
+.ro .ro-piece--a { fill: rgba(154, 107, 63, 0.4); }
+.ro .ro-piece--b { fill: rgba(232, 188, 78, 0.45); stroke-dasharray: 6 3; }
+
+/* ---------- opening art ---------- */
+.ro .ro-open-fig { margin: 0; }
+.ro .ro-open-fig figcaption { margin-top: 6px; }
+.ro .ro-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.ro .ro-open-notes { margin-top: 12px; }
+
+/* ---------- the Work-Day Sheet ---------- */
+.ro .ro-wds, .ro .ro-wds * { min-width: 0; }
+.ro .ro-wds section { margin: 14px 0; }
+.ro .ro-wds > .ro-noprint { margin-bottom: 18px; }
+.ro .ro-wds td, .ro .ro-wds th { overflow-wrap: anywhere; }
+.ro .ro-wds-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ro .ro-wds-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.ro .ro-wds-block .ro-draw { margin: 6px auto 10px; max-width: 240px; }
+.ro .ro-wds-note { margin: 8px 0; }
+.ro .ro-wds-note-h { margin: 0; font-weight: 600; }
+.ro .ro-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .ro .ro-axis-t { font-size: 14px; }
+  .ro .ro-stake-t { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ro .ro-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): four blocks in two columns, then the written answers, the sources and the disclaimers. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .ro .ls-top, .ro .ms-crumbs, .ro .ls-section-foot, .ro .ro-noprint, .ro .ms-mission > .ls-section-head, .ro .ls-skip { display: none; }
+  .ro, .ro .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .ro, .ro .ls-wrap, .ro .ls-main, .ro .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .ro .ro-wds, .ro .ro-wds h2, .ro .ro-wds h3, .ro .ro-wds p, .ro .ro-wds b, .ro .ro-wds span, .ro .ro-wds th, .ro .ro-wds td, .ro .ro-wds a, .ro .ro-wds li, .ro .ro-wds .ls-kicker, .ro .ro-wds .ls-small { color: #000 !important; }
+  .ro .ro-wds h2 { font-size: 14pt; margin: 0 0 2px; }
+  .ro .ro-wds h3 { font-size: 10pt; margin: 2px 0 2px; }
+  .ro .ro-wds p, .ro .ro-wds th, .ro .ro-wds td, .ro .ro-wds li { font-size: 8pt; line-height: 1.15; }
+  .ro .ro-wds section { margin: 4px 0 0; break-inside: avoid; }
+  .ro .ro-wds-grid { grid-template-columns: 1fr 1fr; gap: 0.1in 0.2in; }
+  .ro .ro-wds-block { background: none; border: 1px solid #000; padding: 4px 6px; break-inside: avoid; display: grid; grid-template-columns: 1.1in 1fr; gap: 0 6px; align-items: start; }
+  .ro .ro-wds-block h3 { grid-column: 1 / -1; }
+  .ro .ro-wds-block h3 + .ls-table-wrap { grid-column: 1 / -1; }   /* a block with no drawing: the table takes the full width */
+  .ro .ro-wds .ls-small, .ro .ro-wds .ls-kicker { font-size: 7.5pt; }
+  .ro .ro-wds-block .ro-draw { max-width: 1.1in; margin: 0; background: #fff; }
+  .ro .ro-wds .ro-bg { fill: #fff; }
+  .ro .ro-wds .ro-shape, .ro .ro-wds .ro-piece--a, .ro .ro-wds .ro-piece--b { fill: #ddd; stroke: #000; }
+  .ro .ro-wds .ls-table-wrap { overflow: visible; }
+  .ro .ro-wds .ls-table th, .ro .ro-wds .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .ro .ro-wds .ls-table td *, .ro .ro-wds .ls-table th * { font-size: inherit; }
+  .ro .ro-wds-notes { columns: 2; column-gap: 0.2in; }
+  .ro .ro-wds-notes h3 { column-span: all; }
+  .ro .ro-wds-note { margin: 0 0 3px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to six whole lines, ending in … if longer (the full text stays on screen and in the report). */
+  .ro .ro-wds .ro-written { font-size: 7.5pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+  .ro .ro-wds .ro-sources li { margin: 0; font-size: 7pt; }
+  .ro .ro-wds .ro-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 4px; }
+  .ro .ro-wds .ro-notes p { font-size: 7pt; line-height: 1.12; margin: 0 0 2px; }
+}

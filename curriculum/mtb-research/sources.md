@@ -138,6 +138,21 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
 - [O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
 
+## Runoff
+
+- [US Forest Service, Trail Construction and Maintenance Notebook: Surface Water Control (F1–F5)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page06.htm)
+- [US Forest Service, Trail Construction and Maintenance Notebook: Trail Foundation (F6–F8)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page08.htm)
+- [US Forest Service, Trail Construction and Maintenance Notebook: Culverts (F9, F10)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page11.htm)
+- [US Forest Service, Standard Trail Plan STD_911-01, Typical Cross Section & Slope Finish (F11)](https://www.fs.usda.gov/recreation/programs/trail-management/documents/plans/trail_pdfs/STD_911-01_Typical_X_Section_Finish.pdf)
+- [US Forest Service, Standard Trail Plan STD_921-10-01, Standard Culvert (F12)](https://www.fs.usda.gov/recreation/programs/trail-management/documents/plans/trail_pdfs/STD_921-10-01_Standard_Culverts.pdf)
+- [US Forest Service, Standard Trail Plan STD_927-10-01, Drain Dip (F13)](https://www.fs.usda.gov/recreation/programs/trail-management/documents/plans/trail_pdfs/STD_927-01_Drain_Dip.pdf)
+- [US Forest Service, Plans for Trail and Trail Bridge Structures (F14)](https://fs.usda.gov/managing-land/trails/trail-management-tools/trailplans)
+- [US Forest Service, Trail Construction and Maintenance Notebook: Trail Specifications (F15)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page04.htm)
+- [O*NET 17-3022.00, Civil Engineering Technologists and Technicians](https://www.onetonline.org/link/summary/17-3022.00)
+- [O*NET 47-2061.00, Construction Laborers](https://www.onetonline.org/link/summary/47-2061.00)
+- [O*NET 19-4071.00, Forest and Conservation Technicians](https://www.onetonline.org/link/summary/19-4071.00)
+- [O*NET 45-4011.00, Forest and Conservation Workers](https://www.onetonline.org/link/summary/45-4011.00)
+
 ## Center Line
 
 - [FAI-2 Frame Alignment Indicator instructions, Park Tool (F1–F6)](https://www.parktool.com/assets/doc/product/FAI-2_instructions.pdf)

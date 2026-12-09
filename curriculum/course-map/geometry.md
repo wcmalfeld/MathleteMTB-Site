@@ -5,7 +5,7 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 34 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 39 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 5 | Transformations | 5 | Halfturn | — |
 | 6 | Similarity and Scale | 4 | Quad Sheet | — |
 | 7 | Circles | 5 | Wheel Bench | — |
-| 8 | Area and Volume | 5 | — | — |
+| 8 | Area and Volume | 5 | Runoff | — |
 | 9 | Coordinate Geometry | 5 | Map the Line | — |
 
 ## Unit 1: Foundations of Geometry
@@ -626,7 +626,7 @@ Properties of tangent lines and angles and segments formed by secants.
 
 Areas of triangles, quadrilaterals and other polygons.
 
-**MTB hook:** How much dirt covers the face of a jump? Start with the area of its side profile.
+**MTB hook:** Slice a hillside trail straight across and the dirt a crew digs out is a triangle. Its area starts every drainage plan.
 
 **Ski hook:** Planning how much snow to groom means finding the area of each slope section.
 
@@ -635,7 +635,8 @@ Areas of triangles, quadrilaterals and other polygons.
 - `area-formulas`: Choose and apply area formulas
 - `area-on-grid`: Find areas on a coordinate grid
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Runoff (`learning-lab/runoff/`) (home topic) → Lesson 1: The Cut (`#cut`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Surface Area
@@ -644,6 +645,8 @@ Areas of triangles, quadrilaterals and other polygons.
 
 Surface areas of prisms, cylinders, pyramids, cones and spheres.
 
+**MTB hook:** How much fabric wraps a culvert pipe? Unroll the pipe: it’s a rectangle as wide as the pipe is round.
+
 **Ski hook:** The outside of a terrain-park box that needs covering is its surface area.
 
 **Skills:**
@@ -651,7 +654,8 @@ Surface areas of prisms, cylinders, pyramids, cones and spheres.
 - `pyramids-cones`: Find surface areas of pyramids and cones
 - `spheres`: Find surface areas of spheres
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Runoff (`learning-lab/runoff/`) → Lesson 2: The Wrap (`#wrap`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Volume
@@ -660,7 +664,7 @@ Surface areas of prisms, cylinders, pyramids, cones and spheres.
 
 Volumes of prisms, cylinders, pyramids, cones and spheres.
 
-**MTB hook:** Volume tells a trail crew how many cubic yards of dirt a jump needs.
+**MTB hook:** A culvert, a gravel pile and a rock in a spillway: a cylinder, a cone and a sphere, and each volume tells a trail crew how much to haul.
 
 **Ski hook:** The snow in a rectangular base for a feature, or the water in a snowmaking pond, is a volume.
 
@@ -669,7 +673,8 @@ Volumes of prisms, cylinders, pyramids, cones and spheres.
 - `pyramid-cone-volume`: Find volumes of pyramids and cones
 - `sphere-volume`: Find volumes of spheres
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Runoff (`learning-lab/runoff/`) → Lesson 3: The Haul (`#haul`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Composite Figures
@@ -678,7 +683,7 @@ Volumes of prisms, cylinders, pyramids, cones and spheres.
 
 Break complicated shapes and solids into simpler ones.
 
-**MTB hook:** A tabletop jump is a ramp, a flat deck and a landing: three solids added together.
+**MTB hook:** The dirt that goes back around a culvert is the trench minus the pipe: a composite you find by subtracting.
 
 **Ski hook:** A terrain-park jump built from a ramp, a deck and a landing is a composite figure.
 
@@ -687,7 +692,8 @@ Break complicated shapes and solids into simpler ones.
 - `decompose-3d`: Find volumes of composite solids
 - `subtract-regions`: Subtract regions to find areas and volumes
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Runoff (`learning-lab/runoff/`) → Lesson 4: The Backfill (`#backfill`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Three-Dimensional Geometry
@@ -696,6 +702,8 @@ Break complicated shapes and solids into simpler ones.
 
 Cross-sections, nets and solids of revolution.
 
+**MTB hook:** The Forest Service’s standard trail drawings are cross-sections: slice a trail, or a culvert, and read its shape.
+
 **Ski hook:** A mountain’s shape, seen as a contour map, is a 3D surface drawn in two dimensions.
 
 **Skills:**
@@ -703,7 +711,8 @@ Cross-sections, nets and solids of revolution.
 - `nets`: Match nets to solids
 - `solids-of-revolution`: Identify solids of revolution
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Runoff (`learning-lab/runoff/`) → Lesson 5: The Drawings (`#drawings`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Coordinate Geometry
