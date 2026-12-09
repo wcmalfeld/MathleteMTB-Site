@@ -227,11 +227,20 @@ ${searchBox(v)}
   </div>
 </header>
 
+<section class="section section--panel" aria-labelledby="physics-title">
+  <div class="wrap">
+    <div class="lab-section-head"><h2 class="label" id="physics-title">Physics</h2></div>
+    <ul class="cls-courses">${science}
+    </ul>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="courses-title">
   <div class="wrap">
     <div class="lab-section-head"><h2 class="label" id="courses-title">Math courses</h2></div>
     <ul class="cls-courses">${cards}
     </ul>
+    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. Looking for standalone games and simulations? They’re in <a href="index.html#tools">the Lab</a>.</p>
   </div>
 </section>
 
@@ -248,14 +257,6 @@ ${searchBox(v)}
   </div>
 </section>
 
-<section class="section section--panel" aria-labelledby="physics-title">
-  <div class="wrap">
-    <div class="lab-section-head"><h2 class="label" id="physics-title">Physics</h2></div>
-    <ul class="cls-courses">${science}
-    </ul>
-    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. Looking for standalone games and simulations? They’re in <a href="index.html#tools">the Lab</a>.</p>
-  </div>
-</section>
 `
   });
 }

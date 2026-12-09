@@ -24,6 +24,9 @@ const T = (slug, title, desc, hooks, skills, extra) => ({ slug, title, desc, hoo
 export const PHYSICS_COURSES = [
   {
     id: 'phys1', slug: 'physics', name: 'Physics', order: 5, art: 'ride', subject: 'Physics',
+    // The owner's Utah desert freeride photo (also Frame the Line's Utah concept photo).
+    cover: { src: 'assets/classes/physics-cover.jpg', width: 1180, height: 787,
+      alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, with pale sandstone peaks and a stormy sky behind' },
     card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
     description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
     intro: 'Why does a little more speed send you so much farther off a jump? How does a two-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
