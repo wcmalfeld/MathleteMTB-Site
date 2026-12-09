@@ -5,7 +5,6 @@
 
 import { svg, el } from '../../lesson-kit/dom.js';
 import { riderSide, arrow } from '../../lesson-kit/draw.js';
-import { STAGES } from '../logic/lesson.js?v=3';
 
 // ---------- Find the Physics: the trail photo (1600 × 900) ----------
 // A rider on a forest trail. The hotspot positions in logic/lesson.js (HOTSPOTS, as % of the photo)
@@ -14,37 +13,6 @@ export function findPhoto() {
   return el('img', { class: 'ip-photo', src: 'assets/find-the-physics.jpg', width: 1600, height: 900, decoding: 'async',
     alt: 'A mountain biker rides a dirt trail through a pine forest, hands on the bars and eyes ahead, on a full-suspension bike with a front suspension fork and disc brakes; a raised bank of dirt runs beside the trail.' });
 }
-
-// ---------- One ride: the trail profile (1000 × 300) ----------
-// Height of the trail at x (0–1000), with a berm dip and a jump.
-export function profileY(x) {
-  const base = 50 + x * 0.2;                                  // a steady descent
-  const berm = 38 * Math.exp(-(((x - 520) / 45) ** 2));          // the berm dips
-  const kick = x > 620 && x < 680 ? -(x - 620) * 0.9 : 0;      // the takeoff ramps up
-  return Math.min(260, base + berm + kick);
-}
-export function rideProfile(stages = STAGES) {
-  const n = svg('svg', { viewBox: '0 0 1000 300', class: 'ls-scene-svg ip-profile', role: 'img' });
-  n.append(svg('title', null, 'The trail from the top of the mountain to the bottom: a start, a descent, a berm, a jump and its landing, then a braking zone.'));
-  let d = '';
-  for (let x = 0; x <= 1000; x += 5) {
-    if (x > 680 && x < 760) continue;                          // the gap of the jump
-    d += (d && !(x === 760) ? ' L ' : (d ? ' M ' : 'M ')) + x + ' ' + profileY(x).toFixed(1);
-  }
-  let g = 'M 0 300';
-  for (let x = 0; x <= 1000; x += 5) g += ` L ${x} ${(x > 680 && x < 760 ? 268 : profileY(x)).toFixed(1)}`;
-  n.append(svg('rect', { x: 0, y: 0, width: 1000, height: 300, class: 'ip-profile-sky' }),
-    svg('path', { class: 'ip-profile-ground', d: g + ' L 1000 300 Z' }),
-    svg('path', { class: 'ip-trail', d }),
-    svg('path', { class: 'ip-arc', d: `M 680 ${profileY(680).toFixed(1)} Q 720 ${profileY(680) - 60} 760 ${profileY(760).toFixed(1)}` }),
-    svg('path', { class: 'ip-flag', d: `M 60 ${profileY(60) - 2} V ${profileY(60) - 34} L 82 ${profileY(60) - 26} L 60 ${profileY(60) - 18}` }));
-  stages.forEach(st => { const x = st.x * 10; n.append(svg('line', { class: 'ip-stage-tick', x1: x, x2: x, y1: profileY(x) + 6, y2: 296 })); });
-  const marker = svg('g', { class: 'ip-marker' }, riderSide(34));
-  n.append(marker);
-  return { node: n, marker };
-}
-// Where the rider marker sits for a stage (in the profile's coordinates).
-export function stagePoint(st) { const x = st.x * 10; return { x, y: profileY(x) }; }
 
 // ---------- the rider-bike system ----------
 export function systemDiagram() {

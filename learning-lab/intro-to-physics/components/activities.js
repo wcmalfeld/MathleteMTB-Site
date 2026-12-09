@@ -2,9 +2,9 @@
 // Each takes the lesson kit's ctx = { progress, refresh(), ask(id), cleanup(fn) }.
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
-import { findPhoto, rideProfile, stagePoint, realJump, modelJump, branchMap, branchPos } from './scene.js?v=3';
-import { HOTSPOTS, STAGES, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=3';
-import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=3';
+import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=5';
+import { HOTSPOTS, STAGES, CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=5';
+import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=5';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
 
@@ -91,45 +91,81 @@ function findPhysics(ctx) {
 // ---- Section 2: One Ride, Seven Physics Lessons (PRD 5.3)
 function rideJourney(ctx) {
   const T = exploreTask(ctx, 'ride-stages', 'stages', STAGES.length, 'One Ride');
-  const { node: profile, marker } = rideProfile();
-  let pos = stagePoint(STAGES[0]), raf = 0;
-  ctx.cleanup(() => cancelAnimationFrame(raf));
-  const place = p => marker.setAttribute('transform', `translate(${p.x} ${p.y})`);
-  place(pos);
-  const panel = el('div', { class: 'ip-info ip-stage-info', 'aria-live': 'polite' }, el('p', { class: 'ls-small' }, 'Start at the top: tap stage 1.'));
-  const buttons = STAGES.map(st => {
-    // A timeline row along the bottom, on each stage's tick line, so the rider stays visible.
-    const b = el('button', { type: 'button', class: 'ip-hot ip-hot--stage', style: { left: st.x + '%', top: '90%' }, 'aria-label': `Stage ${st.n}: ${st.title}` }, String(st.n));
-    b.addEventListener('click', () => open(st, b)); return b;
+  const byId = Object.fromEntries(STAGES.map(st => [st.id, st]));
+  const inClip = new Set(CLIP.cues.map(c => c.stage));
+  const video = el('video', { class: 'ip-video', src: CLIP.src, width: CLIP.width, height: CLIP.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': CLIP.alt });
+  video.muted = true;
+  const fill = el('span', { class: 'ip-time-fill' });
+  const status = el('p', { class: 'ip-clip-status', 'aria-live': 'polite' }, 'Press Play. The clip stops by itself at each stage it shows.');
+  const panel = el('div', { class: 'ip-info ip-stage-info', 'aria-live': 'polite' }, el('p', { class: 'ls-small' }, 'Play the clip, or tap any numbered stage.'));
+  // `at` is the last pause reached (−1 before the first): the next pause comes from it, not from the
+  // video's clock, so a browser that can't seek still steps through every pause in order.
+  let raf = 0, playing = false, at = -1, done = false;   // done: played to the end of the clip
+  const stop = () => { playing = false; cancelAnimationFrame(raf); video.pause(); };
+  ctx.cleanup(stop);
+  // A marker on the timeline for each pause in the clip.
+  const cueButtons = CLIP.cues.map(c => {
+    const st = byId[c.stage];
+    const b = el('button', { type: 'button', class: 'ip-hot ip-hot--cue', style: { left: (c.t / CLIP.end * 100) + '%' }, 'aria-label': `Stage ${st.n}: ${st.title}, at ${c.t} seconds` }, c.mark);
+    b.addEventListener('click', () => { stop(); done = false; at = CLIP.cues.indexOf(c); seek(c.t); open(st, b, c); setPlay(); }); return b;
   });
+  // The stages the clip doesn't show, beside it.
+  const sideButtons = {};
+  const side = el('div', { class: 'ip-side' }, el('p', { class: 'ip-side-t' }, 'Not in this clip, but part of the ride'),
+    STAGES.filter(st => !inClip.has(st.id)).map(st => {
+      const b = el('button', { type: 'button', class: 'ip-hot ip-hot--side', 'aria-label': `Stage ${st.n}: ${st.title} (not in the clip)` }, String(st.n));
+      b.addEventListener('click', () => open(st, b)); sideButtons[st.id] = b;
+      return el('div', { class: 'ip-side-item' }, b, el('span', { 'aria-hidden': 'true' }, st.title));
+    }));
+  const playBtn = button('Play', () => play());
+  const nextCue = () => CLIP.cues[at + 1] || null;
+  function setPlay() { playBtn.textContent = done ? 'Replay' : at >= 0 ? 'Continue' : 'Play'; }
+  // Jump only when needed (a pause reached by playing is already in place).
+  function seek(t) { if (Math.abs(video.currentTime - t) > 0.08) video.currentTime = t; fill.style.width = (t / CLIP.end * 100) + '%'; }
+  function arrive(c) { stop(); at = CLIP.cues.indexOf(c); seek(c.t); open(byId[c.stage], cueButtons[at], c); setPlay(); }
+  function finish() { stop(); done = true; seek(CLIP.end); status.textContent = 'End of the clip. Replay, or pick any stage.'; setPlay(); }
+  function play() {
+    if (done) { done = false; at = -1; seek(0); }
+    const c = nextCue();
+    // Reduced motion: no playing; Continue steps straight to the next pause.
+    if (reducedMotion()) { if (c) arrive(c); else finish(); return; }
+    playing = true; playBtn.textContent = 'Playing…'; status.textContent = c ? 'Playing…' : 'Playing to the end of the clip…';
+    video.play().catch(() => { playing = false; setPlay(); });
+    const tick = () => {
+      if (!playing) return;
+      const t = video.currentTime; fill.style.width = Math.min(100, t / CLIP.end * 100) + '%';
+      if (c && t >= c.t - 0.03) { arrive(c); return; }
+      if (video.ended || t >= CLIP.end - 0.02) { finish(); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
   const all = el('div', { class: 'ip-all' });
   const count = el('p', { class: 'ip-count' });
-  function moveTo(p) {
-    cancelAnimationFrame(raf);
-    if (reducedMotion()) { pos = p; place(p); return; }
-    const from = { ...pos }, t0 = performance.now(), dur = 700;
-    const frame = now => { const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      pos = { x: from.x + (p.x - from.x) * e, y: from.y + (p.y - from.y) * e }; place(pos); if (k < 1) raf = requestAnimationFrame(frame); };
-    raf = requestAnimationFrame(frame);
-  }
-  function open(st, b) {
-    buttons.forEach(x => x.classList.toggle('is-open', x === b));
-    moveTo(stagePoint(st));
-    put(panel, el('p', { class: 'ls-kicker' }, `Stage ${st.n} of 7`), el('h4', { class: 'ip-info-h' }, st.title), el('p', null, el('b', null, 'What’s happening: '), st.happening),
+  function open(st, b, cue) {
+    [...cueButtons, ...Object.values(sideButtons)].forEach(x => x.classList.toggle('is-open', x === b));
+    if (cue) status.textContent = `Paused at ${cue.t} s: stage ${st.n}, ${st.title.toLowerCase()}.`;
+    put(panel, el('p', { class: 'ls-kicker' }, `Stage ${st.n} of 7`), el('h4', { class: 'ip-info-h' }, st.title),
+      cue ? el('p', { class: 'ip-cue' }, el('b', null, `In the clip at ${cue.t} s: `), cue.caption) : null,
+      el('p', null, el('b', null, 'What’s happening: '), st.happening),
       el('ul', { class: 'ip-concepts', 'aria-label': 'Physics concepts' }, st.concepts.map(c => el('li', null, c))),
       el('p', null, el('b', null, 'On the bike: '), st.mtb), el('p', { class: 'ip-info-q' }, el('b', null, 'Investigate: '), st.investigate));
     T.mark(st.id); sync();
   }
   function sync() {
     const seen = T.seen();
-    buttons.forEach((b, i) => b.classList.toggle('is-seen', seen.includes(STAGES[i].id)));
+    CLIP.cues.forEach((c, i) => cueButtons[i].classList.toggle('is-seen', seen.includes(c.stage)));
+    Object.entries(sideButtons).forEach(([id, b]) => b.classList.toggle('is-seen', seen.includes(id)));
     count.textContent = `${seen.length} of 7 stages explored`;
     if (seen.length >= STAGES.length) put(all, el('h4', { class: 'ip-info-h' }, 'All seven, together'),
       el('p', { class: 'ls-small' }, 'One ride, and the same few ideas keep coming back. Future lessons return to this trail to show where you met each one.'),
       el('ol', { class: 'ip-all-list' }, STAGES.map(st => el('li', null, el('b', null, st.title), el('span', null, st.concepts.join(' · '))))));
   }
   sync();
-  return card('One ride, seven physics lessons', el('div', { class: 'ip-scene ip-scene--profile' }, profile, buttons), count, panel, all);
+  const clip = el('div', { class: 'ip-clip' }, el('div', { class: 'ip-scene ip-scene--video' }, video),
+    el('div', { class: 'ip-timeline' }, el('span', { class: 'ip-time-track', 'aria-hidden': 'true' }, fill), cueButtons),
+    el('div', { class: 'ip-clip-controls' }, playBtn, status));
+  return card('One ride, seven physics lessons', el('div', { class: 'ip-photo-row' }, clip, side), count, panel, all);
 }
 
 // ---- Section 3: Classify the Physics (PRD 6.5)

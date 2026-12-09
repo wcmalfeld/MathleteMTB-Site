@@ -160,3 +160,20 @@
 /* The photo gets the card's full width (the info panel goes below it), so the spots on the bike stay apart. */
 @media (min-width: 980px) { .lsn .ip-explorer--photo { grid-template-columns: none; } }
 @media (min-width: 640px) { .lsn .ip-photo-row { grid-template-columns: minmax(0, 1fr) 150px; } }
+
+/* ---------- One Ride: the video that pauses at each stage it shows ---------- */
+.lsn .ip-clip { display: grid; gap: 10px; min-width: 0; }
+.lsn .ip-video { display: block; width: 100%; height: auto; background: var(--deep); }
+.lsn .ip-timeline { position: relative; height: 48px; margin: 0 20px; }
+.lsn .ip-time-track { position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; background: var(--rule); border-radius: 2px; overflow: hidden; }
+.lsn .ip-time-fill { display: block; width: 0; height: 100%; background: var(--gold); }
+.lsn .ip-hot--cue { top: 50%; width: 40px; height: 40px; font-size: 13px; }
+.lsn .ip-clip-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.lsn .ip-clip-status { margin: 0; font-size: 14px; color: var(--soft); }
+.lsn .ip-cue { padding: 8px 12px; background: rgba(232, 188, 78, 0.08); border-left: 3px solid var(--gold); }
+/* Phones: the pauses are too close to place by time, so they become an even row of full-size buttons under a plain progress bar. */
+@media (max-width: 640px) {
+  .lsn .ip-timeline { height: auto; margin: 0; padding: 12px 8px 0; display: flex; justify-content: space-between; gap: 8px; }
+  .lsn .ip-time-track { top: 0; margin-top: 0; }
+  .lsn .ip-hot--cue { position: relative; left: auto !important; top: auto; transform: none; width: 44px; height: 44px; font-size: 13px; }
+}

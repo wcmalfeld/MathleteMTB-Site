@@ -6,6 +6,7 @@
 //   node scripts/test-intro-to-physics.mjs   (add -v to list every check)
 
 const base = new URL('../learning-lab/intro-to-physics/', import.meta.url);
+const { existsSync } = await import('node:fs');
 const L = await import(new URL('logic/lesson.js', base));
 const G = await import(new URL('logic/grade.js', base));
 const { createProgress: kitProgress } = await import(new URL('../lesson-kit/progress.js', base));
@@ -22,7 +23,9 @@ ok('PRD 4.3: eight hotspots, the PRD’s eight', L.HOTSPOTS.map(h => h.id).join(
 ok('Every hotspot has a question, an explanation, a concept and where it’s studied; each one in the photo sits on it', L.HOTSPOTS.every(h => h.q && h.text && h.concept && h.module && (h.off || (h.x > 0 && h.x < 100 && h.y > 0 && h.y < 100))));
 ok('The photo shows no mountain top and no jump: exactly those two sit beside it (off), with no position', L.HOTSPOTS.filter(h => h.off).map(h => h.id).join() === 'mountain,jump' && L.HOTSPOTS.filter(h => h.off).every(h => h.x === undefined && h.y === undefined));
 { const on = L.HOTSPOTS.filter(h => !h.off); ok('Hotspots on the photo don’t overlap (at least 6% apart; the photo is 1600 × 900)', on.every((a, i) => on.every((b, j) => i === j || Math.hypot(a.x - b.x, (a.y - b.y) * 0.5625) >= 6))); }
-ok('PRD 5.2: seven ride stages in order, each with what’s happening, 2+ concepts, an MTB link and a question', L.STAGES.length === 7 && L.STAGES.every((s, i) => s.n === i + 1 && s.happening && s.concepts.length >= 2 && s.mtb && s.investigate) && L.STAGES.every((s, i) => i === 0 || s.x > L.STAGES[i - 1].x));
+ok('PRD 5.2: seven ride stages in order, each with what’s happening, 2+ concepts, an MTB link and a question', L.STAGES.length === 7 && L.STAGES.every((s, i) => s.n === i + 1 && s.happening && s.concepts.length >= 2 && s.mtb && s.investigate));
+ok('One Ride video: the clip exists, its pauses are inside it and in order, each opens a real stage with a caption and a unique mark', existsSync(new URL('../learning-lab/intro-to-physics/' + L.CLIP.src, import.meta.url)) && L.CLIP.cues.every((c, i) => c.t > 0 && c.t < L.CLIP.end && (i === 0 || c.t > L.CLIP.cues[i - 1].t) && L.STAGES.some(st => st.id === c.stage) && c.caption) && new Set(L.CLIP.cues.map(c => c.mark)).size === L.CLIP.cues.length && L.CLIP.alt);
+ok('The clip shows the berm and the jump; the other five stages (top, start, descend, land, brake) sit beside it', [...new Set(L.CLIP.cues.map(c => c.stage))].join() === 'berm,jump' && L.STAGES.filter(st => !L.CLIP.cues.some(c => c.stage === st.id)).map(st => st.id).join() === 'top,start,descend,land,brake');
 ok('PRD 6.5: scenarios A–C match the PRD’s categories', ['matter', 'motion', 'interaction', 'energy'].every(k => L.CLASSIFY['classify-fork'].fits.includes(k)) &&
   L.CLASSIFY['classify-descent'].fits.sort().join() === 'energy,interaction,motion' && L.CLASSIFY['classify-tire'].fits.sort().join() === 'interaction,matter');
 ok('Every category a scenario lists has an explanation', Object.values(L.CLASSIFY).every(c => [...c.fits, ...c.also].every(k => c.why[k])));
@@ -88,8 +91,6 @@ ok('Write-up: gaps are listed, and tips coach rather than mark down', !wf2.compl
 
 // ---- 3. The pictures' trail profile (components/scene.js loads in Node) ----
 const S = await import(new URL('components/scene.js', base));
-ok('Trail profile: a steady descent with a berm dip, a takeoff ramp and the ground in view', S.profileY(0) < S.profileY(400) && S.profileY(520) > S.profileY(400) + 20 && S.profileY(675) < S.profileY(620) && [0, 250, 500, 750, 1000].every(x => S.profileY(x) > 0 && S.profileY(x) <= 260));
-ok('Every ride stage sits on the trail inside the picture', L.STAGES.every(st => { const p = S.stagePoint(st); return p.x > 0 && p.x < 1000 && p.y > 20 && p.y < 280; }));
 
 // ---- 3. Completion (PRD 14) and progress ----
 const pr = createProgress();

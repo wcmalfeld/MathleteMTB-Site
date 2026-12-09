@@ -35,37 +35,52 @@ export const HOTSPOTS = [
     q: 'Why does a rider follow a curve through the air?', text: 'Once you leave the lip, gravity pulls you down while you keep moving forward: the path is a curve called a parabola.', module: 'Module 6: Projectile Motion' }
 ];
 
-// One Ride, Seven Physics Lessons (PRD 5.2). x is a percentage along the trail picture.
+// One Ride, Seven Physics Lessons (PRD 5.2). The berm and the jump are in the video clip (CLIP);
+// the other five stages aren't, and are listed beside it.
 export const STAGES = [
-  { id: 'top', n: 1, title: 'Starting at the top', x: 7, happening: 'You and your bike are stopped at the top of the mountain.',
+  { id: 'top', n: 1, title: 'Starting at the top', happening: 'You and your bike are stopped at the top of the mountain.',
     concepts: ['Gravitational potential energy', 'Mass', 'Gravity', 'Equilibrium'],
     mtb: 'Being high up gives the rider-bike system gravitational potential energy compared with anywhere lower down. Stopped, the forces on you balance.',
     investigate: 'How much higher would you need to start to reach twice the speed at the bottom?' },
-  { id: 'start', n: 2, title: 'Starting to move', x: 20, happening: 'You start pedalling and roll forward.',
+  { id: 'start', n: 2, title: 'Starting to move', happening: 'You start pedalling and roll forward.',
     concepts: ['Applied force', 'Newton’s laws', 'Acceleration', 'Friction'],
     mtb: 'Your push on the pedals turns the rear wheel, and the ground’s push on the tire gives the forward force that speeds you up.',
     investigate: 'Does a heavier rider need a harder push to get going at the same rate?' },
-  { id: 'descend', n: 3, title: 'Descending the trail', x: 36, happening: 'You gain speed as you head downhill.',
+  { id: 'descend', n: 3, title: 'Descending the trail', happening: 'You gain speed as you head downhill.',
     concepts: ['Potential energy', 'Kinetic energy', 'Energy transformation', 'Air resistance'],
     mtb: 'Height turns into speed: gravitational potential energy becomes kinetic energy, and some is lost to heat, sound and air resistance.',
     investigate: 'Why doesn’t all of your height turn into speed?' },
-  { id: 'berm', n: 4, title: 'Entering a berm', x: 52, happening: 'You lean into the turn and follow a curved path.',
+  { id: 'berm', n: 4, title: 'Entering a berm', happening: 'You lean into the turn and follow a curved path.',
     concepts: ['Circular motion', 'Centripetal acceleration', 'Friction', 'Geometry'],
     mtb: 'Following a curve needs an acceleration toward the centre of the turn. The tire-ground push and the banked berm supply it.',
     investigate: 'Why does a wider line through the berm let you carry more speed?' },
-  { id: 'jump', n: 5, title: 'Approaching a jump', x: 67, happening: 'You compress into the takeoff and launch into the air.',
+  { id: 'jump', n: 5, title: 'Approaching a jump', happening: 'You compress into the takeoff and launch into the air.',
     concepts: ['Force', 'Elastic energy', 'Projectile motion', 'Gravity'],
     mtb: 'The bike pushes on the lip, the lip pushes back, then in the simple model you fly as a projectile with only gravity acting.',
     investigate: 'What happens to your distance if you hit the lip a little faster?' },
-  { id: 'land', n: 6, title: 'Landing', x: 80, happening: 'Your tires hit the landing and your suspension compresses.',
+  { id: 'land', n: 6, title: 'Landing', happening: 'Your tires hit the landing and your suspension compresses.',
     concepts: ['Momentum', 'Impulse', 'Spring forces', 'Energy transfer'],
     mtb: 'The ground pushes on the tires and changes your motion; the suspension stores some of the energy and gives it back.',
     investigate: 'Why does a longer, smoother landing feel softer?' },
-  { id: 'brake', n: 7, title: 'Braking', x: 93, happening: 'You squeeze the brakes before the next corner.',
+  { id: 'brake', n: 7, title: 'Braking', happening: 'You squeeze the brakes before the next corner.',
     concepts: ['Friction', 'Deceleration', 'Energy transformation', 'Thermal energy'],
     mtb: 'Braking forces slow the bike, and its kinetic energy becomes heat in the rotors and pads.',
     investigate: 'Where does all that speed actually go when you brake?' }
 ];
+
+// The video for One Ride (assets/one-jump.mp4: a rider carves a banked turn, climbs a takeoff and
+// leaves the lip into the air, filmed from behind; 1280 × 720, 3.2 s, no sound). It pauses itself
+// at each cue (seconds into the clip) and opens that stage, with a line on what's in the frame.
+export const CLIP = {
+  src: 'assets/one-jump.mp4', width: 1280, height: 720, end: 3.2,
+  alt: 'Video: a mountain biker carves a banked dirt turn, rides up a big dirt takeoff, leaves the lip and flies through the air, twisting the bike sideways, against a forested hillside.',
+  cues: [
+    { id: 'berm', t: 0.2, stage: 'berm', mark: '4', caption: 'The rider leans into the banked turn. The bank and the tires push them toward the centre of the curve.' },
+    { id: 'climb', t: 0.9, stage: 'jump', mark: '5a', caption: 'Climbing the takeoff: as the ramp lifts the rider, some of their speed becomes height.' },
+    { id: 'lip', t: 1.3, stage: 'jump', mark: '5b', caption: 'The front wheel leaves the lip. From here, in the simple model, only gravity acts on rider and bike.' },
+    { id: 'air', t: 2.02, stage: 'jump', mark: '5c', caption: 'In the air: still moving forward while gravity pulls down, so the path curves. The sideways twist of the bike is the rider’s own move; the path through the air is gravity’s.' }
+  ]
+};
 
 // Classify the Physics (PRD 6.5). fits = categories that clearly apply;
 // also = defensible extras (accepted, with a note).
