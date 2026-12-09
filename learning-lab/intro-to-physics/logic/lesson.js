@@ -29,7 +29,7 @@ export const HOTSPOTS = [
     q: 'How does a spring soak up a hit?', text: 'Compressing a spring stores energy. Let go and it pushes back, and can bounce.', module: 'Module 15: Oscillations' },
   { id: 'brakes', label: 'Brakes', x: 54, y: 76, concept: 'Friction and heat',
     q: 'How does braking change your motion?', text: 'Brake pads grip the rotor. Your motion slows, and its energy becomes heat.', module: 'Module 17: Thermodynamics' },
-  { id: 'berm', label: 'The berm', x: 68, y: 50, concept: 'Circular motion',
+  { id: 'berm', label: 'The berm', x: 31, y: 62, concept: 'Circular motion',
     q: 'Why do you lean into a corner?', text: 'Turning needs a push toward the centre of the turn. Leaning and a banked berm help supply it.', module: 'Module 9: Uniform Circular Motion' },
   { id: 'jump', label: 'The jump', off: true, concept: 'Projectile motion',
     q: 'Why does a rider follow a curve through the air?', text: 'Once you leave the lip, gravity pulls you down while you keep moving forward: the path is a curve called a parabola.', module: 'Module 6: Projectile Motion' }
