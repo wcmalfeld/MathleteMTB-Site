@@ -197,3 +197,15 @@ The only console error is a 404 for `js/supabase-config.js`, the local config fi
 - the grid: after taps
 
 **Status:** the build findings F1–F3 and N1–N9 (except N7) are fixed. Still open: N7 and N11 (spec) and N10 (site-wide). Gate C is the owner's.
+
+## Gate C
+
+**Signed off 2026-12-08** by the owner, in chat: "Gate C: sign off Runoff". That covers what was put to the owner for this gate:
+- Runoff itself, with the approved fixes above (F1–F3, N1–N6, N8, N9)
+- the kit change from the build: `lesson-kit/solids.js`, and check-site's whole-word `\bevolve\b` match
+
+Left open, outside this sign-off:
+- N7 (practice stakes on thirds) and N11 (the `d-xs-sump` "rectangle" distractor): spec items, for `author-mathlete-lesson` if wanted
+- N10: the site-wide whiteboard print rule, the owner's decision
+- the SQL re-runs: `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabase/rewards.sql`
+- the commit

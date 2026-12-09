@@ -86,7 +86,7 @@ Reviewed 2026-12-08: NEEDS REVISION (`lesson-specifications/reports/geometry-u8-
 - the tool features listed above
 - text and order nits
 
-All checks were re-run and pass.
+All checks were re-run and pass. **Gate C signed off by the owner 2026-12-08.** Still open: N7 and N11 (spec) and N10 (the site-wide whiteboard print rule).
 
 ## Setup SQL
 
