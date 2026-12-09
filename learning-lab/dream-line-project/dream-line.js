@@ -13,7 +13,7 @@
 // account, and without any AI service.
 
 import { el, button, put } from '../lesson-kit/dom.js';
-import { mountMissions } from '../lesson-kit/missions.js';
+import { mountMissions, photoFigure } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS,
   BUILD_PRACTICE, BUILD_PRACTICE_IDS, buildPractice, ORDER_PRACTICE, ORDER_PRACTICE_IDS, orderPractice, PROP_PRACTICE, PROP_PRACTICE_IDS, propPractice,
   CHALLENGES, BOARD, MISTAKES, CREW_SHEETS, CREW_IDS, crewPractice, KNOWLEDGE_CHECKS, LEGACY_STAGES, STAGE_OBJECTIVES, KC_SHEET } from './logic/questions.js';
@@ -23,7 +23,6 @@ import { parkStudio, parkMini, finishedPark, getPark, earnedBadges, badgeRow } f
 import { workbench, predict, predictionStats, writtenResponse, WRITTEN, contributionBars, termParts, anatomyExplorer, calcBoard, fractionDisplay, crewSheet,
   elevationViz, fractionMapper, decimalStrip, challengeCard, markerGroups, numberSetDiagram, commutativeDemo, associativeDemo, identityDemo, inverseDemo,
   distributiveDemo, likeTermsDemo, tutorOf, TUTOR_DEFAULTS, jump, afterRender } from './components/labs.js';
-import { openingArt } from './components/visuals.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from './components/shared.js';
 
 export const VERSION = '1.0.0';
@@ -273,7 +272,9 @@ export const LAB = {
     body: 'You’ve been given a piece of land, a construction crew and a blank canvas. Your mission is to create the ultimate mountain bike playground. You’ll need to design the features, organize the materials and use mathematics to bring your vision to life. Let’s get shaping.',
     enter: 'Start building →', back: 'Back to your park →',
     meta: '35–50 minutes · four stages and a final certification · progress saves on this device',
-    art: () => openingArt()
+    // The owner's photo of a real dirt jump park (a web copy with no location data), in place of the drawn park.
+    art: () => photoFigure({ src: '../../assets/photos/Alg1_Foundations/park-valley.jpg', width: 768, height: 1024, hero: true, cls: 'dlp-opening',
+      alt: 'A dirt jump park full of earth jumps and landings in a mountain valley, with a rider in mid-air above the jumps and a Colorado flag beyond them' })
   },
   board: {
     title: 'Your park and the build stages', hook: 'Design your park here, then work through the four build stages. Each stage earns a badge and lights up a landmark on your map; all four unlock the Final Algebra Certification.',

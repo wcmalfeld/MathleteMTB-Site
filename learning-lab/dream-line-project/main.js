@@ -8,7 +8,7 @@
 //    completed. Signed out, nothing is sent and the lab works the same.
 //  - "← Algebra 1" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/...), or to Algebra 1 → Variables and Expressions.
-import { mount } from './dream-line.js';
+import { mount } from './dream-line.js?v=2';
 
 const GAME = 'dream-line-project';
 const MP = window.MathleteProgress || null;
