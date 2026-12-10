@@ -23,7 +23,7 @@ export const LESSON = {
     kicker: 'Trail Physics · Unit 1: Physics Foundations · Module 1',
     lede: 'Every jump, berm, descent, landing and squeeze of the brakes is physics happening right in front of you. Start with the ride, and find out what physicists study, how they simplify the world, and how they test their ideas.',
     questions: ['What can we learn about physics by studying a mountain bike and the way it moves?', 'Why do you lean into a corner?', 'Why does your fork compress when you land?', 'How would you test whether a steeper trail makes you faster?'],
-    start: 'Start riding →',
+    start: 'Start →',
     duration: '35–45 minutes in seven sections. No maths needed yet. Your progress is saved, so you can stop and come back.',
     note: 'This lesson teaches physics with simplified models. Nothing in it is riding, equipment or safety advice.'
   },
