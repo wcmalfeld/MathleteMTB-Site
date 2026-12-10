@@ -762,14 +762,15 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     const noCover = ALL.filter(a => a.cover && !existsSync(root + a.cover)).map(a => a.id);
     check('Course pages: a card per unit, its topic buttons opening the unit’s lab at each topic’s stage, every topic page still linked, every cover photo present', bad.length === 0 && noCover.length === 0, [...bad, ...noCover].slice(0, 6).join('; '));
   }
-  { // "Continue where you left off": the kit announces the place, every mission-shell lab page remembers it (before its module runs), and the home, Courses and course pages show it.
+  { // "Continue where you left off": the kit announces the place, every mission-shell lab page remembers it (before its module runs), and only the home pages show it (owner, 2026-12-09).
     const labDirs = readdirSync(root + 'learning-lab').filter(d => d !== 'lesson-kit' && existsSync(root + 'learning-lab/' + d + '/index.html') && readdirSync(root + 'learning-lab/' + d).some(f => f.endsWith('.js') && read('learning-lab/' + d + '/' + f).includes('mountMissions')));
     const noTag = labDirs.filter(d => { const h = read('learning-lab/' + d + '/index.html'), c = h.indexOf('js/continue.js'), m = h.indexOf('type="module"'); return c < 0 || m < 0 || c > m; });
-    const slots = ['index.html', 'ski/index.html', 'classes/index.html', ...model.courses.map(c => c.href + 'index.html')].filter(p => !(read(p).includes('data-continue') && read(p).includes('js/continue.js')));
+    const slots = ['index.html', 'ski/index.html'].filter(p => !(read(p).includes('data-continue') && read(p).includes('js/continue.js')));
+    const extraSlots = ['classes/index.html', 'ski/classes/index.html', ...model.courses.map(c => c.href + 'index.html')].filter(p => read(p).includes('data-continue'));
     const cj = read('js/continue.js');
-    check('Continue where you left off: the kit announces each page, every mission lab remembers it, and the home, Courses and course pages offer it (text only, only for whoever is using the browser)',
-      /dispatchEvent\(new CustomEvent\('mathlete:place'/.test(read('learning-lab/lesson-kit/missions.js')) && labDirs.length >= 25 && noTag.length === 0 && slots.length === 0 &&
-      !/innerHTML/.test(cj) && /\(p\.who \|\| null\) !== who\(\)/.test(cj) && /\^\\\/learning-lab\\\//.test(cj), [...noTag, ...slots].slice(0, 5).join(', '));
+    check('Continue where you left off: the kit announces each page, every mission lab remembers it, and only the home pages offer it, not the Courses or course pages (text only, only for whoever is using the browser)',
+      /dispatchEvent\(new CustomEvent\('mathlete:place'/.test(read('learning-lab/lesson-kit/missions.js')) && labDirs.length >= 25 && noTag.length === 0 && slots.length === 0 && extraSlots.length === 0 &&
+      !/innerHTML/.test(cj) && /\(p\.who \|\| null\) !== who\(\)/.test(cj) && /\^\\\/learning-lab\\\//.test(cj), [...noTag, ...slots, ...extraSlots].slice(0, 5).join(', '));
   }
   { // "My course": every page that loads auth.js loads my-course.js right after it (so the nav's Courses link follows the student's course), every course page offers the pick, and the home and Courses pages show it.
     const pages = execSync(`grep -rl --include='*.html' 'js/auth.js' ${root} || true`, { encoding: 'utf8' }).split('\n').filter(f => f && !f.includes('node_modules'));
@@ -782,8 +783,8 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check(`My course: every page with sign-in loads it (${pages.length}), all ${coursePages.length} course pages offer the pick, the home and Courses pages show it (text only, only for whoever is using the browser, only course pages on this site)`,
       pages.length > 400 && noMc.length === 0 && coursePages.length >= 9 && noPick.length === 0 && noCard.length === 0 &&
       !/innerHTML/.test(mj) && /\(p\.who \|\| null\) === who\(\)/.test(mj) && mj.includes("/^(ski\\/)?classes\\/[a-z0-9-]+\\/$/"), [...noMc, ...noPick, ...noCard].slice(0, 5).join(', '));
-    // "Find your topic": both Courses pages and every course page have the box; each sport's index lists every topic of its
-    // courses, and each result goes where that topic's unit-card button goes.
+    // "Find your topic": only each sport's home page has the box (owner, 2026-12-09); each sport's index lists every topic
+    // of its courses, and each result goes where that topic's unit-card button goes on the course page.
     const { SPORTS: tsSports, DEFAULT_SPORT: tsMain } = await import('../content/sports.mjs');
     const tsBad = [];
     for (const s of tsSports.filter(x => x.status === 'available')) {
@@ -793,16 +794,18 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
       const courses = model.courses.filter(c => v.offers(c));
       const want = courses.flatMap(c => c.units.flatMap(u => u.topics.map(t => t.id)));
       if (rows.length !== want.length || want.some(id => !byId.has(id))) tsBad.push(dir + 'topic-index.json: not every topic');
+      { const home = v.main ? '' : s.home, h = read(home + 'index.html');
+        if (!h.includes(`data-topic-search data-index="${dir}topic-index.json"`) || !/js\/topic-search\.js/.test(h)) tsBad.push((home || 'home') + ': no search box'); }
       for (const p of [dir, ...courses.map(c => v.courseHref(c))]) {
         const h = read(p + 'index.html');
-        if (!h.includes(`data-topic-search data-index="${dir}topic-index.json"`) || !/js\/topic-search\.js/.test(h)) tsBad.push(p + ': no search box');
+        if (h.includes('data-topic-search')) tsBad.push(p + ': search box should only be on the home page');
         for (const m of h.matchAll(/data-topic="([a-z0-9.-]+)"[^>]*><a class="cls-chip" href="([^"]+)"/g)) {
           const r = byId.get(m[1]); if (!r || r.h !== m[2].replace(/&amp;/g, '&')) tsBad.push(p + ': ' + m[1] + ' search ≠ unit card');
         }
       }
     }
     const tj = read('js/topic-search.js');
-    check('Find your topic: a search box on both Courses pages and every course page; each index has every topic, and each result goes where its unit card goes (text only, only links on this site)',
+    check('Find your topic: a search box on each sport’s home page only; each index has every topic, and each result goes where its unit card goes (text only, only links on this site)',
       tsBad.length === 0 && !/innerHTML/.test(tj) && /SAFE = \/\^\(learning-lab/.test(tj), tsBad.slice(0, 5).join(', '));
   }
   const emptyWithCard = model.topics.filter(t => !t.activities.length && read(t.href + 'index.html').includes('class="cls-activity"')).map(t => t.id);

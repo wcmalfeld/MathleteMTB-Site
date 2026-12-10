@@ -1,7 +1,7 @@
 // "Find your topic": type what class is on today and go straight to the lab stage
 // that practises it (or the topic page when no lab teaches it yet).
-//  - The box ([data-topic-search]) is on the Courses pages and every course page; on a
-//    course page that course's topics come first.
+//  - The box ([data-topic-search]) is on each sport's home page (index.html, ski/index.html).
+//    (A box given data-course still puts that course's topics first.)
 //  - The index (<classes>/topic-index.json) is written by scripts/build-classes.mjs from
 //    content/classes: each topic's title, unit, description and skills, and where its
 //    unit card's button goes. It is fetched the first time the box is used.

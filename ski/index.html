@@ -77,6 +77,12 @@
 
 <section class="section" id="courses" aria-labelledby="courses-title">
   <div class="wrap">
+    <div class="ts" data-topic-search data-index="ski/classes/topic-index.json" hidden>
+      <label class="ts-label" for="ts-q">Find your topic</label>
+      <input class="ts-input" id="ts-q" type="search" autocomplete="off" spellcheck="false" placeholder="What’s class on today? Try “point slope” or “factoring”" aria-describedby="ts-status" aria-controls="ts-results">
+      <p class="ts-status" id="ts-status" role="status" aria-live="polite"></p>
+      <ul class="ts-results" id="ts-results"></ul>
+    </div>
     <div class="cont-slot" data-my-course hidden></div>
     <div class="cont-slot" data-continue hidden></div>
     <div class="lab-section-head">
@@ -382,6 +388,7 @@
 <script src="js/auth.js?v=8" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
 <script src="js/continue.js?v=1" defer></script>
+<script src="js/topic-search.js?v=1" defer></script>
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
 <script src="js/lab.js?v=1" defer></script>

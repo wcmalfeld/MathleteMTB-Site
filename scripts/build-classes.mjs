@@ -225,9 +225,7 @@ function landing(model, v) {
     <p class="eyebrow">Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with mountain biking labs built for exactly that idea.</p>
-${searchBox(v)}
     <div class="cont-slot" data-my-course hidden></div>
-    <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
 
@@ -341,8 +339,7 @@ function coursePage(c, model, v) {
     <p class="hero-lede">${esc(k.intro)}</p>
     <p class="cls-course-count">${plural(c.units.length, 'unit')} &middot; ${plural(topicCount, 'topic')} &middot; ${acts ? plural(acts, 'learning activity', 'learning activities') : v.main ? 'activities in development' : 'coming to ' + brand}</p>
     <p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topicCount}" hidden></p>
-    <div class="mc-pick" data-my-course-pick data-course="${esc(c.id)}" data-name="${esc(c.name)}" data-href="${esc(v.courseHref(c))}" data-sport="${esc(v.sport)}" data-sport-name="${esc(v.s.brand)}" hidden></div>${searchBox(v, c)}
-    <div class="cont-slot" data-continue hidden></div>
+    <div class="mc-pick" data-my-course-pick data-course="${esc(c.id)}" data-name="${esc(c.name)}" data-href="${esc(v.courseHref(c))}" data-sport="${esc(v.sport)}" data-sport-name="${esc(v.s.brand)}" hidden></div>
   </div>
 </header>
 
@@ -625,9 +622,7 @@ function sportLanding(model, v) {
     <p class="eyebrow">${brand} &middot; Courses</p>
     <h1 class="page-title">Math Curriculum</h1>
     <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with ${esc(v.s.name.toLowerCase())} labs as they’re built. Until a topic has its own ${brand} lab, it links to the ${mainName} labs for the same skills, and your progress counts either way.</p>
-${searchBox(v)}
     <div class="cont-slot" data-my-course hidden></div>
-    <div class="cont-slot" data-continue hidden></div>
   </div>
 </header>
 
@@ -665,13 +660,6 @@ function topicIndex(courses, v) {
   }
   return JSON.stringify({ topics: rows }) + '\n';
 }
-const searchBox = (v, c) => `
-    <div class="ts" data-topic-search data-index="${v.main ? '' : esc(v.s.home)}classes/topic-index.json"${c ? ` data-course="${esc(c.id)}" data-course-name="${esc(c.name)}" data-from="${esc(v.courseHref(c))}"` : ''} hidden>
-      <label class="ts-label" for="ts-q">Find your topic</label>
-      <input class="ts-input" id="ts-q" type="search" autocomplete="off" spellcheck="false" placeholder="What’s class on today? Try “point slope” or “factoring”" aria-describedby="ts-status" aria-controls="ts-results">
-      <p class="ts-status" id="ts-status" role="status" aria-live="polite"></p>
-      <ul class="ts-results" id="ts-results"></ul>
-    </div>`;
 
 export function render() {
   const model = loadClasses();
