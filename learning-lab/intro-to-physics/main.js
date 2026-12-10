@@ -8,7 +8,7 @@
 //    nothing is sent and the lesson works the same.
 //  - The back link goes to the page it came from (?from=classes/...), or to
 //    Trail Physics, Module 1.
-import { mount } from './intro-to-physics.js?v=12';
+import { mount } from './intro-to-physics.js?v=13';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;

@@ -3,9 +3,9 @@
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
 import { arrow } from '../../lesson-kit/draw.js';
-import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=12';
-import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=12';
-import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=12';
+import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=13';
+import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=13';
+import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=13';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
 

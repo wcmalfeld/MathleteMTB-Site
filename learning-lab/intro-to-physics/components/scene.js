@@ -62,13 +62,13 @@ export function modelJump() {
 // ---------- the branches of physics ----------
 export function branchMap(count) {
   const n = svg('svg', { viewBox: '0 0 600 600', class: 'ls-scene-svg ip-branch-svg', role: 'img' });
-  n.append(svg('title', null, 'Physics of the Ride at the centre, with seven branches of physics around it.'));
+  n.append(svg('title', null, 'MTB Physics at the centre, with seven branches of physics around it.'));
   for (let i = 0; i < count; i++) {
     const a = -Math.PI / 2 + i * 2 * Math.PI / count, x = 300 + Math.cos(a) * 186, y = 300 + Math.sin(a) * 228;
     n.append(svg('line', { class: 'ip-branch-line', x1: 300, y1: 300, x2: x, y2: y }));
   }
   n.append(svg('circle', { class: 'ip-hub', cx: 300, cy: 300, r: 92 }),
-    svg('text', { class: 'ip-hub-t', x: 300, y: 292, 'text-anchor': 'middle' }, 'PHYSICS'), svg('text', { class: 'ip-hub-t', x: 300, y: 322, 'text-anchor': 'middle' }, 'OF THE RIDE'));
+    svg('text', { class: 'ip-hub-t', x: 300, y: 292, 'text-anchor': 'middle' }, 'MTB'), svg('text', { class: 'ip-hub-t', x: 300, y: 322, 'text-anchor': 'middle' }, 'PHYSICS'));
   return n;
 }
 // Button centres (% of the map): an ellipse, narrower across so side labels stay inside.
