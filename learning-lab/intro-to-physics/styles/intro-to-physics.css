@@ -193,3 +193,10 @@
 .lsn .ip-sys-overlay .ls-arrow path, .lsn .ip-sys-overlay .ls-arrow line { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
 @media (prefers-reduced-motion: reduce) { .lsn .ip-sys-overlay { transition: none; } }
 @media (max-width: 640px) { .lsn .ip-sys-overlay text { font-size: 15px; } }
+
+/* ---------- Real world vs. model: the photo, with what the model leaves out labelled over it ---------- */
+.lsn .ip-real { position: relative; aspect-ratio: 3 / 2; }
+.lsn .ip-real-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lsn .ip-real-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lsn .ip-real-t { fill: var(--ink); font-family: var(--f-mono); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--deep); stroke-width: 3.5px; }
+.lsn .ip-real-overlay .ip-wind, .lsn .ip-real-overlay .ip-spin { stroke-width: 2.2; filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.95)); }

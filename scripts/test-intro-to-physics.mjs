@@ -6,7 +6,7 @@
 //   node scripts/test-intro-to-physics.mjs   (add -v to list every check)
 
 const base = new URL('../learning-lab/intro-to-physics/', import.meta.url);
-const { existsSync } = await import('node:fs');
+const { existsSync, readFileSync } = await import('node:fs');
 const L = await import(new URL('logic/lesson.js', base));
 const G = await import(new URL('logic/grade.js', base));
 const { createProgress: kitProgress } = await import(new URL('../lesson-kit/progress.js', base));
@@ -33,6 +33,9 @@ ok('Pumping explains the forward part of the ground’s push on the back of a bu
     L.SECTIONS.find(x => x.id === 'systems-models').blocks.some(b => b.t === 'activity' && b.id === 'system-video') && !L.SECTIONS.some(x => x.blocks.some(b => b.t === 'visual' && b.id === 'system')));
   ok('Section 4 overlay: the diagram’s labels (gravity, trail push, air push), each inside the 480 × 270 frame', S.forces.map(f => f.cls).join() === 'g,n,r' && S.forces.every(f => f.label && [f.from, f.at, [f.from[0] + f.d[0] * f.len, f.from[1] + f.d[1] * f.len]].every(([x, y]) => x >= 0 && x <= 480 && y >= 0 && y <= 270)) &&
     B.x >= 0 && B.y >= 0 && B.x + B.w <= 480 && B.y + B.h <= 270 && /gravity/.test(S.overlay) && /trail pushes up/.test(S.overlay) && /air pushes back/.test(S.overlay)); }
+{ const sc = readFileSync(new URL('../learning-lab/intro-to-physics/components/scene.js', import.meta.url), 'utf8'), real = sc.slice(sc.indexOf('export function realJump'), sc.indexOf('export function modelJump'));
+  ok('Real world vs. model: the real side is the photo (it exists, 3:2 like the model), labelled with drag, body moves, wheels spin, suspension and the bike changing angle', existsSync(new URL('../learning-lab/intro-to-physics/assets/real-jump.jpg', import.meta.url)) &&
+    /width: 1200, height: 800/.test(real) && /viewBox: '0 0 360 240'/.test(real) && ['drag', 'body moves', 'wheels spin', 'suspension', 'bike changes angle'].every(w => real.includes(`'${w}'`)) && /alt: '[^']{60,}'/.test(real)); }
 ok('PRD 6.5: scenarios A–C match the PRD’s categories', ['matter', 'motion', 'interaction', 'energy'].every(k => L.CLASSIFY['classify-fork'].fits.includes(k)) &&
   L.CLASSIFY['classify-descent'].fits.sort().join() === 'energy,interaction,motion' && L.CLASSIFY['classify-tire'].fits.sort().join() === 'interaction,matter');
 ok('Every category a scenario lists has an explanation', Object.values(L.CLASSIFY).every(c => [...c.fits, ...c.also].every(k => c.why[k])));
