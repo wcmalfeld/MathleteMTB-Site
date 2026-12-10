@@ -24,9 +24,9 @@ const T = (slug, title, desc, hooks, skills, extra) => ({ slug, title, desc, hoo
 export const PHYSICS_COURSES = [
   {
     id: 'phys1', slug: 'physics', name: 'Physics', order: 5, art: 'ride', subject: 'Physics',
-    // The owner’s Utah desert freeride photo (also Frame the Line’s Utah concept photo), with the logo, topics, title and a trajectory sketch over it like the other covers (2026-12-09).
+    // The owner’s Utah desert freeride photo (also Frame the Line’s Utah concept photo), with only the Mathlete MTB logo over it (owner 2026-12-09: logo only, no topics, title or sketch).
     cover: { src: 'assets/classes/physics-cover.jpg', width: 1200, height: 800,
-      alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, at the top of a dashed jump trajectory with velocity and gravity arrows, beside the topics kinematics and jumps, forces and Newton’s laws, energy and momentum, and hydraulics and e-MTBs' },
+      alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, with snow-capped sandstone peaks behind and the Mathlete MTB logo in the corner' },
     card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
     description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
     intro: 'Why does a little more speed send you so much farther off a jump? How does a one-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
