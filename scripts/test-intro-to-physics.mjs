@@ -32,7 +32,9 @@ ok('Pumping explains the forward part of the ground’s push on the back of a bu
   ok('Section 4 video: the clip exists, pauses inside it, has a description, and replaces the drawn diagram', existsSync(new URL('../learning-lab/intro-to-physics/' + S.src, import.meta.url)) && S.pause > 0 && S.pause < S.end && S.alt.length > 40 && S.overlay.length > 40 &&
     L.SECTIONS.find(x => x.id === 'systems-models').blocks.some(b => b.t === 'activity' && b.id === 'system-video') && !L.SECTIONS.some(x => x.blocks.some(b => b.t === 'visual' && b.id === 'system')));
   ok('Section 4 overlay: the diagram’s labels (gravity, trail push, air push), each inside the 480 × 270 frame', S.forces.map(f => f.cls).join() === 'g,n,r' && S.forces.every(f => f.label && [f.from, f.at, [f.from[0] + f.d[0] * f.len, f.from[1] + f.d[1] * f.len]].every(([x, y]) => x >= 0 && x <= 480 && y >= 0 && y <= 270)) &&
-    B.x >= 0 && B.y >= 0 && B.x + B.w <= 480 && B.y + B.h <= 270 && /gravity/.test(S.overlay) && /trail pushes up/.test(S.overlay) && /air pushes back/.test(S.overlay)); }
+    B.x >= 0 && B.y >= 0 && B.x + B.w <= 480 && B.y + B.h <= 270 && /gravity/.test(S.overlay) && /trail pushes up/.test(S.overlay) && /air pushes back/.test(S.overlay));
+  ok('Section 4 video: before it plays it shows its first frame (a poster image that exists), not a blank box', /\.jpg$/.test(S.poster || '') && existsSync(new URL('../learning-lab/intro-to-physics/' + S.poster, import.meta.url)) &&
+    /poster: S\.poster/.test(readFileSync(new URL('../learning-lab/intro-to-physics/components/activities.js', import.meta.url), 'utf8'))); }
 { const sc = readFileSync(new URL('../learning-lab/intro-to-physics/components/scene.js', import.meta.url), 'utf8'), real = sc.slice(sc.indexOf('export function realJump'), sc.indexOf('export function modelJump'));
   ok('Real world vs. model: the real side is the photo (it exists, 3:2 like the model), described, with no labels over it', existsSync(new URL('../learning-lab/intro-to-physics/assets/real-jump.jpg', import.meta.url)) &&
     /width: 1200, height: 800/.test(real) && !/svg\(/.test(real) && /alt: '[^']{60,}'/.test(real)); }

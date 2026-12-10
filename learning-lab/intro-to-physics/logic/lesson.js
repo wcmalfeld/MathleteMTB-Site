@@ -73,7 +73,7 @@ export const STAGES = [
 // 480 × 270 box (half the video's size) and the positions below fit that frame: the rider faces left, so the air
 // pushes back toward the right.
 export const SYSTEM_CLIP = {
-  src: 'assets/system-clip.mp4', width: 960, height: 540, end: 5.5, pause: 4.5,
+  src: 'assets/system-clip.mp4', poster: 'assets/system-clip-poster.jpg', width: 960, height: 540, end: 5.5, pause: 4.5,
   alt: 'Video: a mountain biker in a full-face helmet rides a purple full-suspension bike down a dusty, rocky trail between low shrubs, coming toward the camera and then passing it side-on.',
   overlay: 'The paused frame: a dashed line around the rider and bike marks the system. Outside it, Earth pulls down (gravity), the trail pushes up on the tires, and the air pushes back against the rider’s motion.',
   boundary: { x: 165, y: 36, w: 235, h: 230 },

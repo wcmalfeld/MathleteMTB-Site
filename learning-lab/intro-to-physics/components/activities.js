@@ -3,9 +3,9 @@
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
 import { arrow } from '../../lesson-kit/draw.js';
-import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=13';
-import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=13';
-import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=13';
+import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=14';
+import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=14';
+import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=14';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
 
@@ -182,7 +182,7 @@ function rideJourney(ctx) {
 // straight to the labelled frame.
 function systemVideo(ctx) {
   const S = SYSTEM_CLIP;
-  const video = el('video', { class: 'ip-video', src: S.src, width: S.width, height: S.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': S.alt });
+  const video = el('video', { class: 'ip-video', src: S.src, poster: S.poster, width: S.width, height: S.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': S.alt });
   video.muted = true;
   const b = S.boundary;
   const overlay = svg('svg', { class: 'ip-sys-overlay', viewBox: '0 0 480 270', role: 'img', 'aria-hidden': 'true' },
