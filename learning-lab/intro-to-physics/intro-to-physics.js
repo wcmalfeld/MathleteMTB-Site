@@ -10,9 +10,9 @@
 // Works with no options and no account, and without any AI service.
 
 import { mountLesson } from '../lesson-kit/lesson.js';
-import { visual } from './components/scene.js?v=7';
-import { ACTIVITIES } from './components/activities.js?v=7';
-import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js?v=7';
+import { visual } from './components/scene.js?v=8';
+import { ACTIVITIES } from './components/activities.js?v=8';
+import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js?v=8';
 
 export const VERSION = '1.0.0';
 

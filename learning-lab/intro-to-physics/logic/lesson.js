@@ -73,8 +73,8 @@ export const PUMP = { id: 'pump', title: 'Pumping', happening: 'Over rollers, yo
   mtb: 'The ground can only push straight out of its surface. On the back of a bump that surface tilts forward, so its push has a forward part. Pushing the bike down harder there makes that push bigger: the work your arms and legs do becomes kinetic energy. On the front of the bump the push points backward, so you go light there to waste as little speed as possible.',
   investigate: 'Why does pushing down on the back of a roller speed you up, but pushing down on the front slows you down?' };
 
-// The video for One Clip (assets/one-clip.mp4: a rider drops in at a dirt jump park, jumps, rides a
-// line of rollers, carves a turn and hits a last jump; 960 × 540, 21.5 s, no sound). It pauses itself
+// The video for One Clip (assets/one-clip.mp4: a rider drops in at a dirt jump park, jumps, carves a
+// banked turn, rides a line of rollers and hits a last jump; 960 × 540, 21.5 s, no sound). It pauses itself
 // at each cue (seconds into the clip) and opens that stage (or the pumping card), with a line on
 // what's in the frame. Cues run in time order, so the stage numbers don't.
 export const CLIP = {
@@ -87,10 +87,10 @@ export const CLIP = {
     { id: 'lip', t: 2.8, stage: 'jump', mark: '5a', caption: 'Up the takeoff and off the lip. The ramp pushes the rider up as well as forward.' },
     { id: 'air', t: 3.4, stage: 'jump', mark: '5b', caption: 'In the air: still moving forward while gravity pulls down, so the path curves. In the simple model, gravity is the only force acting.' },
     { id: 'land', t: 4.0, stage: 'land', mark: '6', caption: 'Back on the ground: the landing pushes on the tires, and the suspension and the rider’s legs bend to soak it up.' },
+    { id: 'berm', t: 14.0, stage: 'berm', mark: '4', caption: 'The rider leans hard through a banked turn between the jumps. The ground and the tires push them toward the centre of the curve.' },
     { id: 'pump-1', t: 15.0, pump: true, mark: 'P1', caption: 'Pumping: down the back of a roller, the rider straightens their arms and pushes the bike into the ground. The slope turns that push into forward speed.' },
     { id: 'pump-2', t: 16.3, pump: true, mark: 'P2', caption: 'Pumping: up the front of the tabletop, the rider bends their arms and legs and lets the bike rise into them, so the uphill face takes as little speed as possible.' },
     { id: 'pump-3', t: 17.4, pump: true, mark: 'P3', caption: 'Pumping: over the top and down the back, the rider pushes the bike down again, and leaves faster than if they had just rolled it.' },
-    { id: 'berm', t: 18.5, stage: 'berm', mark: '4', caption: 'The rider leans into the turn. The ground and the tires push them toward the centre of the curve.' },
     { id: 'brake', t: 21.3, stage: 'brake', mark: '7', caption: 'After the last jump the rider rolls out of shot. To stop, they squeeze the brakes: friction at the brakes turns their kinetic energy into heat.' }
   ]
 };
