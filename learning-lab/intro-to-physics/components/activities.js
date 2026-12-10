@@ -2,9 +2,10 @@
 // Each takes the lesson kit's ctx = { progress, refresh(), ask(id), cleanup(fn) }.
 
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
-import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=9';
-import { HOTSPOTS, STAGES, PUMP, CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=9';
-import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=9';
+import { arrow } from '../../lesson-kit/draw.js';
+import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=10';
+import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=10';
+import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=10';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
 
@@ -175,6 +176,54 @@ function rideJourney(ctx) {
   return card('One clip, seven physics lessons', side ? el('div', { class: 'ip-photo-row' }, clip, side) : clip, count, panel, all);
 }
 
+// ---- Section 4: the rider-bike system, on video
+// Play runs the clip and it stops itself when the rider is closest (SYSTEM_CLIP.pause); the system diagram's labels
+// then appear over that frame. Continue hides them and plays to the end. Reduced motion: no playing, Play goes
+// straight to the labelled frame.
+function systemVideo(ctx) {
+  const S = SYSTEM_CLIP;
+  const video = el('video', { class: 'ip-video', src: S.src, width: S.width, height: S.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': S.alt });
+  video.muted = true;
+  const b = S.boundary;
+  const overlay = svg('svg', { class: 'ip-sys-overlay', viewBox: '0 0 480 270', role: 'img', 'aria-hidden': 'true' },
+    svg('title', null, S.overlay),
+    svg('rect', { class: 'ip-boundary', x: b.x, y: b.y, width: b.w, height: b.h, rx: 12 }),
+    svg('text', { class: 'ip-boundary-t', x: b.x + 4, y: b.y - 7 }, 'SYSTEM: rider + bike'),
+    S.forces.map(f => svg('g', null, arrow(f.from[0], f.from[1], f.d, f.len, f.cls, null, { width: 4 }),
+      svg('text', { class: 'ls-arrow-label ip-sys-label ls-arrow--' + f.cls, x: f.at[0], y: f.at[1], 'text-anchor': f.anchor }, f.label))),
+    svg('text', { class: 'ip-sys-surr', x: 8, y: 196 }, svg('tspan', { x: 8 }, 'SURROUNDINGS:'), svg('tspan', { x: 8, dy: 16 }, 'trail, air, Earth')));
+  const status = el('p', { class: 'ip-clip-status', 'aria-live': 'polite' }, 'Press Play. The clip stops when the rider is closest to the camera.');
+  let raf = 0, playing = false, stage = 0;   // 0: before the pause, 1: paused and labelled, 2: played to the end
+  const stop = () => { playing = false; cancelAnimationFrame(raf); video.pause(); };
+  ctx.cleanup(stop);
+  const show = on => { overlay.classList.toggle('is-shown', on); overlay.setAttribute('aria-hidden', String(!on)); };
+  const btn = button('Play', () => go());
+  const setBtn = () => { btn.textContent = stage === 0 ? 'Play' : stage === 1 ? 'Continue' : 'Replay'; };
+  function seek(t) { if (Math.abs(video.currentTime - t) > 0.08) video.currentTime = t; }
+  function pauseHere() { stop(); seek(S.pause); stage = 1; show(true); status.textContent = 'Paused with the rider closest to the camera: the dashed line is the system, and the arrows are pushes and pulls from the surroundings.'; setBtn(); }
+  function end() { stop(); stage = 2; status.textContent = 'End of the clip. Replay to see the system again.'; setBtn(); }
+  function go() {
+    if (stage === 2) { stage = 0; seek(0); }
+    if (stage === 1) show(false);
+    const target = stage === 0 ? S.pause : S.end;
+    if (reducedMotion()) { if (stage === 0) pauseHere(); else { seek(S.end - 0.05); end(); } return; }
+    playing = true; btn.textContent = 'Playing…'; status.textContent = 'Playing…';
+    video.play().catch(() => { playing = false; setBtn(); });
+    const tick = () => {
+      if (!playing) return;
+      const t = video.currentTime;
+      if (target === S.pause && t >= S.pause - 0.03) { pauseHere(); return; }
+      if (video.ended || t >= S.end - 0.02) { end(); return; }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+  }
+  return el('figure', { class: 'ls-figure ip-sysvid' },
+    el('div', { class: 'ip-sys-frame' }, video, overlay),
+    el('div', { class: 'ip-clip-controls' }, btn, status),
+    el('figcaption', { class: 'ls-small' }, S.overlay.replace('The paused frame: ', 'At the pause, ')));
+}
+
 // ---- Section 3: Classify the Physics (PRD 6.5)
 function classify(ctx) {
   return card('Classify the physics', el('p', null, 'For each scenario, pick every idea that’s at work. Most involve more than one.'),
@@ -339,6 +388,6 @@ function physicsDetective(ctx) {
 }
 
 export const ACTIVITIES = {
-  'find-physics': findPhysics, 'ride-journey': rideJourney, classify, 'choose-system': chooseSystem, 'model-compare': modelCompare,
+  'find-physics': findPhysics, 'ride-journey': rideJourney, 'system-video': systemVideo, classify, 'choose-system': chooseSystem, 'model-compare': modelCompare,
   'obs-sort': obsSort, 'design-experiment': designExperiment, 'branch-map': branchMapActivity, 'physics-detective': physicsDetective
 };

@@ -28,6 +28,11 @@ ok('One Clip video: the clip exists, its pauses are inside it and in order, each
 ok('The clip shows all seven stages; each stage’s mark starts with its number', L.STAGES.every(st => L.CLIP.cues.some(c => c.stage === st.id)) && L.CLIP.cues.filter(c => c.stage).every(c => c.mark.startsWith(String(L.STAGES.find(st => st.id === c.stage).n))));
 { const P = L.CLIP.cues.filter(c => c.pump); ok('Pumping: three pauses marked P1–P3, and a card with what’s happening, 2+ concepts, the physics and a question', P.map(c => c.mark).join() === 'P1,P2,P3' && L.PUMP.happening && L.PUMP.concepts.length >= 2 && L.PUMP.mtb && L.PUMP.investigate); }
 ok('Pumping explains the forward part of the ground’s push on the back of a bump', /back/.test(L.PUMP.mtb) && /forward/.test(L.PUMP.mtb) && /kinetic energy/.test(L.PUMP.mtb));
+{ const S = L.SYSTEM_CLIP, B = S.boundary;
+  ok('Section 4 video: the clip exists, pauses inside it, has a description, and replaces the drawn diagram', existsSync(new URL('../learning-lab/intro-to-physics/' + S.src, import.meta.url)) && S.pause > 0 && S.pause < S.end && S.alt.length > 40 && S.overlay.length > 40 &&
+    L.SECTIONS.find(x => x.id === 'systems-models').blocks.some(b => b.t === 'activity' && b.id === 'system-video') && !L.SECTIONS.some(x => x.blocks.some(b => b.t === 'visual' && b.id === 'system')));
+  ok('Section 4 overlay: the diagram’s labels (gravity, trail push, air push), each inside the 480 × 270 frame', S.forces.map(f => f.cls).join() === 'g,n,r' && S.forces.every(f => f.label && [f.from, f.at, [f.from[0] + f.d[0] * f.len, f.from[1] + f.d[1] * f.len]].every(([x, y]) => x >= 0 && x <= 480 && y >= 0 && y <= 270)) &&
+    B.x >= 0 && B.y >= 0 && B.x + B.w <= 480 && B.y + B.h <= 270 && /gravity/.test(S.overlay) && /trail pushes up/.test(S.overlay) && /air pushes back/.test(S.overlay)); }
 ok('PRD 6.5: scenarios A–C match the PRD’s categories', ['matter', 'motion', 'interaction', 'energy'].every(k => L.CLASSIFY['classify-fork'].fits.includes(k)) &&
   L.CLASSIFY['classify-descent'].fits.sort().join() === 'energy,interaction,motion' && L.CLASSIFY['classify-tire'].fits.sort().join() === 'interaction,matter');
 ok('Every category a scenario lists has an explanation', Object.values(L.CLASSIFY).every(c => [...c.fits, ...c.also].every(k => c.why[k])));

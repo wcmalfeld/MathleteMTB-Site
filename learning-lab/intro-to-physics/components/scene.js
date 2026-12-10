@@ -14,21 +14,6 @@ export function findPhoto() {
     alt: 'A mountain biker rides a dirt trail through a pine forest, hands on the bars and eyes ahead, on a full-suspension bike with a front suspension fork and disc brakes; a raised bank of dirt runs beside the trail.' });
 }
 
-// ---------- the rider-bike system ----------
-export function systemDiagram() {
-  const n = svg('svg', { viewBox: '0 0 560 300', class: 'ls-pic', role: 'img' });
-  n.append(svg('title', null, 'The rider and bike inside a dashed system boundary. Outside it: Earth pulls down (gravity), the trail pushes up, and the air pushes back.'),
-    svg('rect', { class: 'ls-ground', x: 0, y: 232, width: 560, height: 68 }), svg('line', { class: 'ls-ground-line', x1: 0, y1: 232, x2: 560, y2: 232 }),
-    svg('g', { transform: 'translate(280 232)' }, riderSide(120)),
-    svg('rect', { class: 'ip-boundary', x: 190, y: 70, width: 180, height: 170, rx: 18 }),
-    svg('text', { class: 'ip-boundary-t', x: 200, y: 62 }, 'SYSTEM: rider + bike'),
-    arrow(280, 150, [0, 1], 70, 'g', 'Earth: gravity'),
-    arrow(318, 250, [0, -1], 44, 'n', 'trail pushes up'),
-    arrow(400, 130, [-1, 0], 40, 'r', 'air pushes back'),
-    svg('text', { class: 'ls-small ip-surr', x: 14, y: 22 }, 'SURROUNDINGS: trail, air, Earth'));
-  return n;
-}
-
 // ---------- the investigation loop ----------
 export function workflow() {
   const steps = ['Ask a question', 'Form a hypothesis', 'Make a prediction', 'Design an experiment', 'Collect evidence', 'Analyze results', 'Draw a conclusion'];
@@ -96,7 +81,6 @@ export function branchMap(count) {
 export const branchPos = (i, count) => { const a = -Math.PI / 2 + i * 2 * Math.PI / count; return { x: 50 + Math.cos(a) * 31, y: 50 + Math.sin(a) * 38 }; };
 
 export function visual(id) {
-  if (id === 'system') return systemDiagram();
   if (id === 'workflow') return workflow();
   return svg('svg', { viewBox: '0 0 10 10' });
 }

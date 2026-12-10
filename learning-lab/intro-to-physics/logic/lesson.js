@@ -67,6 +67,23 @@ export const STAGES = [
     investigate: 'Where does all that speed actually go when you brake?' }
 ];
 
+// Section 4: the rider-bike system on video (assets/system-clip.mp4: a rider comes down a dusty trail toward the
+// camera and passes it side-on; 960 × 540, 5.5 s, no sound). It pauses at `pause`, when the rider is closest and the
+// whole body and bike are in view, and lays the system diagram's labels over that frame. The overlay is drawn in a
+// 480 × 270 box (half the video's size) and the positions below fit that frame: the rider faces left, so the air
+// pushes back toward the right.
+export const SYSTEM_CLIP = {
+  src: 'assets/system-clip.mp4', width: 960, height: 540, end: 5.5, pause: 4.5,
+  alt: 'Video: a mountain biker in a full-face helmet rides a purple full-suspension bike down a dusty, rocky trail between low shrubs, coming toward the camera and then passing it side-on.',
+  overlay: 'The paused frame: a dashed line around the rider and bike marks the system. Outside it, Earth pulls down (gravity), the trail pushes up on the tires, and the air pushes back against the rider’s motion.',
+  boundary: { x: 165, y: 36, w: 235, h: 230 },
+  forces: [
+    { cls: 'g', from: [300, 150], d: [0, 1], len: 52, label: 'Earth: gravity', at: [308, 198], anchor: 'start' },
+    { cls: 'n', from: [356, 269], d: [0, -1], len: 30, label: 'trail pushes up', at: [349, 262], anchor: 'end' },
+    { cls: 'r', from: [108, 98], d: [1, 0], len: 48, label: 'air pushes back', at: [104, 88], anchor: 'start' }
+  ]
+};
+
 // Pumping: shown in the clip as well, but not one of the seven stages. Its pauses open this card.
 export const PUMP = { id: 'pump', title: 'Pumping', happening: 'Over rollers, you let the bike rise up the front of each bump and push it down the back, and you speed up without pedalling.',
   concepts: ['Normal force', 'Force components', 'Work', 'Kinetic energy'],
@@ -318,7 +335,7 @@ export const SECTIONS = [
     graded: [...Object.keys(SYSTEMS), 'model-simplify', 'model-why'],
     blocks: [
       { t: 'law', name: 'Physical system', text: 'A physical system is the object or collection of objects we choose to study. The surroundings are everything outside it that can interact with it.' },
-      { t: 'visual', id: 'system' },
+      { t: 'activity', id: 'system-video' },
       { t: 'p', text: 'Where you draw the line around the system depends on the question you’re asking. Study the rider and bike together, and the trail, air and Earth are the surroundings. Study only the fork, and even the rider becomes part of the surroundings.' },
       { t: 'activity', id: 'choose-system' },
       { t: 'law', name: 'Scientific model', text: 'A model is a simplified representation of a real system that helps explain or predict how it behaves.' },
