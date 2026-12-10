@@ -38,20 +38,12 @@ export function workflow() {
 }
 
 // ---------- real world vs. physics model ----------
-// The owner's photo of a real jump (assets/real-jump.jpg, 1200 × 800: a rider mid-air at a dirt jump contest, the bike
-// thrown sideways), with what the model leaves out labelled over it. The overlay uses the same 360 × 240 box as the
-// model picture beside it. The upper wheel is the back one; the fork is on the lower, front wheel.
+// The owner's photo of a real jump (assets/real-jump.jpg, 1200 × 800, 3:2 like the model picture beside it):
+// a rider mid-air at a dirt jump contest, the bike thrown sideways. No labels (owner, 2026-12-09).
 export function realJump() {
-  const t = (x, y, s, a = 'start') => svg('text', { class: 'ip-real-t', x, y, 'text-anchor': a }, s);
   return el('div', { class: 'ip-real' },
     el('img', { class: 'ip-real-img', src: 'assets/real-jump.jpg', width: 1200, height: 800, loading: 'lazy', decoding: 'async',
-      alt: 'The real jump: a mountain biker high in the air over a dirt jump, twisting the bike sideways with one wheel above the other, in front of a dark pine forest, with spectators below.' }),
-    svg('svg', { viewBox: '0 0 360 240', class: 'ip-real-overlay', 'aria-hidden': 'true' },
-      svg('path', { class: 'ip-wind', d: 'M58 62 h32 M48 74 h38 M60 86 h26' }), t(52, 54, 'drag'),
-      t(40, 22, 'body moves'), svg('path', { class: 'ip-spin', d: 'M100 26 q 22 -10 44 0' }),
-      svg('path', { class: 'ip-spin', d: 'M249 30 a 27 27 0 0 1 -2 28' }), t(254, 47, 'wheels spin'),
-      svg('path', { class: 'ip-spin', d: 'M216 116 q 14 -10 12 -30' }), t(214, 130, 'bike changes angle'),
-      svg('path', { class: 'ip-spin', d: 'M150 126 L 180 96' }), t(146, 136, 'suspension', 'end')));
+      alt: 'The real jump: a mountain biker high in the air over a dirt jump, twisting the bike sideways with one wheel above the other, in front of a dark pine forest, with spectators below.' }));
 }
 export function modelJump() {
   const n = svg('svg', { viewBox: '0 0 360 240', class: 'ls-pic ip-model-pic', role: 'img' });

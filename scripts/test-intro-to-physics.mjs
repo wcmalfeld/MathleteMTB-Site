@@ -34,8 +34,8 @@ ok('Pumping explains the forward part of the ground’s push on the back of a bu
   ok('Section 4 overlay: the diagram’s labels (gravity, trail push, air push), each inside the 480 × 270 frame', S.forces.map(f => f.cls).join() === 'g,n,r' && S.forces.every(f => f.label && [f.from, f.at, [f.from[0] + f.d[0] * f.len, f.from[1] + f.d[1] * f.len]].every(([x, y]) => x >= 0 && x <= 480 && y >= 0 && y <= 270)) &&
     B.x >= 0 && B.y >= 0 && B.x + B.w <= 480 && B.y + B.h <= 270 && /gravity/.test(S.overlay) && /trail pushes up/.test(S.overlay) && /air pushes back/.test(S.overlay)); }
 { const sc = readFileSync(new URL('../learning-lab/intro-to-physics/components/scene.js', import.meta.url), 'utf8'), real = sc.slice(sc.indexOf('export function realJump'), sc.indexOf('export function modelJump'));
-  ok('Real world vs. model: the real side is the photo (it exists, 3:2 like the model), labelled with drag, body moves, wheels spin, suspension and the bike changing angle', existsSync(new URL('../learning-lab/intro-to-physics/assets/real-jump.jpg', import.meta.url)) &&
-    /width: 1200, height: 800/.test(real) && /viewBox: '0 0 360 240'/.test(real) && ['drag', 'body moves', 'wheels spin', 'suspension', 'bike changes angle'].every(w => real.includes(`'${w}'`)) && /alt: '[^']{60,}'/.test(real)); }
+  ok('Real world vs. model: the real side is the photo (it exists, 3:2 like the model), described, with no labels over it', existsSync(new URL('../learning-lab/intro-to-physics/assets/real-jump.jpg', import.meta.url)) &&
+    /width: 1200, height: 800/.test(real) && !/svg\(/.test(real) && /alt: '[^']{60,}'/.test(real)); }
 ok('PRD 6.5: scenarios A–C match the PRD’s categories', ['matter', 'motion', 'interaction', 'energy'].every(k => L.CLASSIFY['classify-fork'].fits.includes(k)) &&
   L.CLASSIFY['classify-descent'].fits.sort().join() === 'energy,interaction,motion' && L.CLASSIFY['classify-tire'].fits.sort().join() === 'interaction,matter');
 ok('Every category a scenario lists has an explanation', Object.values(L.CLASSIFY).every(c => [...c.fits, ...c.also].every(k => c.why[k])));
