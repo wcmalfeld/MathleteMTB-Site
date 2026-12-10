@@ -87,7 +87,7 @@ export const CLIP = {
     { id: 'lip', t: 2.8, stage: 'jump', mark: '5a', caption: 'Up the takeoff and off the lip. The ramp pushes the rider up as well as forward.' },
     { id: 'air', t: 3.4, stage: 'jump', mark: '5b', caption: 'In the air: still moving forward while gravity pulls down, so the path curves. In the simple model, gravity is the only force acting.' },
     { id: 'land', t: 4.0, stage: 'land', mark: '6', caption: 'Back on the ground: the landing pushes on the tires, and the suspension and the rider’s legs bend to soak it up.' },
-    { id: 'berm', t: 14.0, stage: 'berm', mark: '4', caption: 'The rider leans hard through a banked turn between the jumps. The ground and the tires push them toward the centre of the curve.' },
+    { id: 'berm', t: 13.0, stage: 'berm', mark: '4', caption: 'The rider leans into a turn between the jumps. The ground and the tires push them toward the centre of the curve.' },
     { id: 'pump-1', t: 15.0, pump: true, mark: 'P1', caption: 'Pumping: down the back of a roller, the rider straightens their arms and pushes the bike into the ground. The slope turns that push into forward speed.' },
     { id: 'pump-2', t: 16.3, pump: true, mark: 'P2', caption: 'Pumping: up the front of the tabletop, the rider bends their arms and legs and lets the bike rise into them, so the uphill face takes as little speed as possible.' },
     { id: 'pump-3', t: 17.4, pump: true, mark: 'P3', caption: 'Pumping: over the top and down the back, the rider pushes the bike down again, and leaves faster than if they had just rolled it.' },
