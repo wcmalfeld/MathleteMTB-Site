@@ -206,7 +206,7 @@ ${noScript}
     </div>
   </div>
 </section>`;
-  return page({ path: 'resources/', depth: 1, styles: ['css/lab.css?v=20'], title: 'Resources | Study Skills, Problem Solving & Math Tools | Mathlete',
+  return page({ path: 'resources/', depth: 1, styles: ['css/lab.css?v=21'], title: 'Resources | Study Skills, Problem Solving & Math Tools | Mathlete',
     description: 'Explore tools, ideas, and resources to help you become a better student, a stronger problem solver, and a more confident learner.',
     body, scripts: ['js/library.js?v=2', 'js/lab.js?v=2'] });
 }

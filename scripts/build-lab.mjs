@@ -150,7 +150,7 @@ function page({ path, depth, title, description, body, sport = 'mtb' }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=18">
-<link rel="stylesheet" href="css/lab.css?v=13">
+<link rel="stylesheet" href="css/lab.css?v=14">
 </head>
 <body class="${SPORTS[sport].bodyClass}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
