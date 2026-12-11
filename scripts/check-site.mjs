@@ -576,14 +576,14 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   // The carousel is hidden for now (owner, 2026-11-30): its markup and scripts sit in
   // "CAROUSEL HIDDEN" comments in index.html. Restoring it brings these checks back.
   const liveHome = home.replace(/<!--[\s\S]*?-->/g, '');
-  { // The hero video (owner 2026-12-10): decorative, silent, web copies only, with a pause button.
+  { // The hero video (owner 2026-12-10): decorative, silent, web copies only; always plays, no pause button (owner 2026-12-11).
     const vid = (liveHome.match(/<video class="hero-video"[^>]*>/) || [''])[0];
     const files = [...vid.matchAll(/(?:data-src|data-src-small|poster)="([^"]+)"/g)].map(m => m[1]);
     check('Home page: the hero video is muted, looping, inline and hidden from screen readers, with a poster and web copies that exist (never the assets/videos/ originals)',
       /\bmuted\b/.test(vid) && /\bloop\b/.test(vid) && /\bplaysinline\b/.test(vid) && /preload="none"/.test(vid) && files.length === 3 && files.every(f => !f.startsWith('assets/videos/') && existsSync(root + f)) &&
-      /<div class="hero-media" aria-hidden="true">/.test(liveHome) && /<button class="hero-video-toggle" type="button"/.test(liveHome) && liveHome.includes('src="js/home-hero.js'));
+      /<div class="hero-media" aria-hidden="true">/.test(liveHome) && !/hero-video-toggle/.test(liveHome) && liveHome.includes('src="js/home-hero.js'));
     const hh = readFileSync(root + 'js/home-hero.js', 'utf8');
-    check('Home page: the hero video script respects reduced motion and data saver, and the pause is remembered', /prefers-reduced-motion: reduce/.test(hh) && /saveData/.test(hh) && /localStorage/.test(hh));
+    check('Home page: the hero video always plays (no pause button, restarts if stopped) but respects reduced motion and data saver', /prefers-reduced-motion: reduce/.test(hh) && /saveData/.test(hh) && !/localStorage/.test(hh) && /visibilitychange/.test(hh));
   }
   if (home.includes('CAROUSEL HIDDEN')) {
     check('Home page: the carousel is hidden (no live carousel or carousel scripts), and its markup is kept for later', !/data-carousel|js\/carousel\.js|js\/gallery-config\.js/.test(liveHome) && /CAROUSEL HIDDEN[\s\S]*data-carousel[\s\S]*CAROUSEL HIDDEN -->/.test(home) && /class="hero-brand">\s*(<div class="hero-id">\s*)?<h1 class="lab-home-title">/.test(home));

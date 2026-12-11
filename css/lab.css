@@ -273,7 +273,7 @@
 }
 /* The hero video behind the centred home hero: full width, filling the first screen below the nav.
    A dark scrim (darkest behind the logo and words, fading into the page at the bottom) keeps the
-   white logo and the text readable on any frame. js/home-hero.js runs the video and the button. */
+   white logo and the text readable on any frame. js/home-hero.js keeps the video playing. */
 .lab-home-head--video {
   display: flex;
   align-items: center;
@@ -305,38 +305,9 @@
 .lab-home-head--video .eyebrow { color: var(--blaze-dim); }
 .lab-home-head--video .hero-link { color: var(--ink); }
 .lab-home-head--video .hero-actions .button { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45); }
-.hero-video-toggle {
-  position: absolute;
-  right: clamp(14px, 3vw, 28px);
-  bottom: clamp(14px, 3vw, 24px);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid rgba(236, 239, 231, 0.45);
-  background: rgba(13, 17, 15, 0.55);
-  color: var(--ink);
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-}
-.hero-video-toggle:hover { background: rgba(13, 17, 15, 0.8); border-color: var(--ink); }
-.hero-video-toggle:focus-visible { outline: 2px solid var(--blaze); outline-offset: 3px; }
-.hero-video-toggle[hidden] { display: none; }
-/* Pause icon (two bars); paused shows a play triangle */
-.hero-video-icon { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; box-sizing: border-box; }
-.hero-video-toggle.is-paused .hero-video-icon { width: 0; height: 0; border-left: 10px solid currentColor; border-right: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
 @media (max-width: 560px) {
   .lab-home-head--video { min-height: clamp(520px, calc(100svh - 60px), 760px); }
   .lab-home-head--video .hero-sub { font-size: 15.5px; }
-  .hero-video-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .hero-video-toggle { padding: 8px 15px; }
 }
 .lab-extras { margin-top: 24px; }
 
