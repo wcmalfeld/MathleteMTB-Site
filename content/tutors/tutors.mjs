@@ -9,9 +9,10 @@
 // Fields (all required unless marked optional):
 //   id, slug        lowercase-with-hyphens; the profile lives at tutors/<slug>/
 //   name, title
-//   image           photo path from the site root (put it in assets/tutors/);
-//                   portrait, ideally 4:5 and at least 600px wide
-//   imageAlt        what the photo shows, for people who can't see it
+//   image           optional: photo path from the site root (put it in assets/tutors/);
+//                   portrait, ideally 4:5 and at least 600px wide. Without one, the card
+//                   and the profile are text only.
+//   imageAlt        what the photo shows, for people who can't see it (needed with an image)
 //   shortBio        2-3 sentences for the card and the top of the profile
 //   biography       paragraphs (an array of strings)
 //   teachingPhilosophy  paragraphs (an array of strings)
@@ -37,8 +38,6 @@ export const TUTORS = [
     slug: 'will-malfeld',
     name: 'Will Malfeld',
     title: 'Founder & Mathematics and Physics Coach',
-    image: 'assets/tutors/will-malfeld.jpg',
-    imageAlt: 'Will Malfeld laughing outdoors, in a white cap and a dark quilted jacket',
     shortBio: 'Will is a computer science graduate, educator, and lifelong mountain biker who believes the best learning happens when students can connect new ideas to things they already understand and care about.',
     biography: [
       'Will’s background combines software engineering, mathematics and physics education, mountain biking, and a passion for helping students approach problems from new perspectives.',

@@ -2,26 +2,25 @@
 
 # Physics
 
-An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
+An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
-- **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 16 of 55
-- **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
+- **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 16 of 55 · Ski 4 of 55
 
-| # | Unit | Topics | MTB activities |
-|---|---|---|---|
-| 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab |
-| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab |
-| 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab |
-| 4 | Work, Energy, and Power | 4 | — |
-| 5 | Momentum, Impulse, and Collisions | 4 | — |
-| 6 | Circular Motion and Gravitation | 5 | Berm Lab |
-| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab |
-| 8 | Fluids, Pressure, and Hydraulics | 4 | — |
-| 9 | Thermal Physics | 5 | — |
-| 10 | Oscillations, Waves, and Sound | 4 | — |
-| 11 | Electricity, Magnetism, and the E-MTB | 6 | — |
-| 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — |
+| # | Unit | Topics | MTB activities | Ski activities |
+|---|---|---|---|---|
+| 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab | — |
+| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | — |
+| 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
+| 4 | Work, Energy, and Power | 4 | — | — |
+| 5 | Momentum, Impulse, and Collisions | 4 | — | Soft Landings |
+| 6 | Circular Motion and Gravitation | 5 | Berm Lab | — |
+| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab | — |
+| 8 | Fluids, Pressure, and Hydraulics | 4 | — | — |
+| 9 | Thermal Physics | 5 | — | — |
+| 10 | Oscillations, Waves, and Sound | 4 | — | — |
+| 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
+| 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — | — |
 
 ## Unit 1: Measuring the Mountain
 
@@ -32,6 +31,8 @@ An algebra-based high school physics course taught through mountain biking: kine
 What physics studies, how scientists build models and laws, and why a bike and rider make a physical system.
 
 **MTB hook:** A mountain bike is a system of interacting parts: wheels that rotate, tires that grip, springs that compress, brakes that turn motion into heat. Each part is a way into physics.
+
+**Ski hook:** A skier and their skis are a system of interacting parts: edges that grip, bases that glide, boots that pass force from legs to skis, and a body that leans, flexes and spins. Each one is a way into physics.
 
 **Skills:**
 - `what-physics-studies`: Describe what physics studies, with examples from riding
@@ -44,8 +45,9 @@ What physics studies, how scientists build models and laws, and why a bike and r
 - `investigation`: Plan an investigation and name its independent, dependent and controlled variables
 - `branches`: Name the main branches of physics and connect each to riding
 
-**Covered by:**
+**Covered by (MTB):**
 - Introduction to Physics (`learning-lab/intro-to-physics/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Measurement and Uncertainty
 
@@ -55,6 +57,8 @@ SI units, conversions, scientific notation, significant figures, accuracy and pr
 
 **MTB hook:** Your phone’s GPS and a race’s timing gate rarely agree. Every instrument has an uncertainty, and knowing it tells you which number to trust.
 
+**Ski hook:** A phone app and a timing gate rarely agree on a skier’s top speed. Every instrument has an uncertainty, and knowing it tells you which number to trust.
+
 **Skills:**
 - `si-units`: Use SI base and derived units
 - `unit-conversions`: Convert between units, such as km/h, m/s and mph
@@ -63,8 +67,9 @@ SI units, conversions, scientific notation, significant figures, accuracy and pr
 - `accuracy-precision`: Tell accuracy from precision in a set of measurements
 - `uncertainty`: Estimate a measurement’s uncertainty and percent uncertainty
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### The Physicist’s Toolkit
 
@@ -74,6 +79,8 @@ The algebra, ratios, dimensional analysis and right-triangle trigonometry every 
 
 **MTB hook:** Trail grade is rise over run, speed is distance over time, and a jump’s lip is a right triangle. Riding is full of the math physics runs on.
 
+**Ski hook:** A slope’s steepness is a rise over a run, a lift ride is a distance over a speed, and a jump’s takeoff is a right triangle. Skiing is full of the math physics runs on.
+
 **Skills:**
 - `rearrange-equations`: Rearrange an equation to solve for any of its variables
 - `dimensional-analysis`: Check an equation and convert units with dimensional analysis
@@ -82,8 +89,9 @@ The algebra, ratios, dimensional analysis and right-triangle trigonometry every 
 - `trig-ratios`: Use sine, cosine and tangent to find sides and angles
 - `trail-grade`: Convert between a slope’s grade and its angle
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Investigations and Data
 
@@ -93,6 +101,8 @@ Planning a fair test, repeating trials, graphing results and reading what a best
 
 **MTB hook:** Does a lower tire pressure really roll slower? A fair test changes one thing, measures another, keeps the rest the same, and repeats.
 
+**Ski hook:** Does a freshly waxed ski really glide farther? A fair test changes one thing, measures another, keeps everything else the same, and repeats the run.
+
 **Skills:**
 - `variables`: Name the independent, dependent and controlled variables of an investigation
 - `repeated-trials`: Use repeated trials and the mean to reduce random error
@@ -100,7 +110,8 @@ Planning a fair test, repeating trials, graphing results and reading what a best
 - `best-fit`: Draw a best-fit line and interpret its slope and intercept with units
 - `conclusions`: Write a claim supported by evidence and reasoning
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Kinematics: The Science of Motion
 
@@ -112,6 +123,8 @@ Position, distance and displacement, speed and velocity, and average and instant
 
 **MTB hook:** Follow a rider along a straight trail: rolling in, holding speed, braking, stopping. Describing that motion precisely is where physics starts.
 
+**Ski hook:** A skier straight-lines a runout: where they are, how far they’ve gone and how fast they’re going are three different questions with three different answers.
+
 **Skills:**
 - `distance-displacement`: Tell distance from displacement, and speed from velocity
 - `average-velocity`: Calculate average speed and average velocity
@@ -119,8 +132,9 @@ Position, distance and displacement, speed and velocity, and average and instant
 - `acceleration`: Calculate acceleration, including braking
 - `reference-frames`: Choose a coordinate system and sign convention for motion
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Frame Count (`#frames`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Motion Graphs
 
@@ -130,14 +144,17 @@ Position-time, velocity-time and acceleration-time graphs: their slopes, their a
 
 **MTB hook:** A timing log of one run tells a story: the roll-in, the steady middle, the braking zone. Graphs show it at a glance.
 
+**Ski hook:** A speed trace from one run down a park lap: the steep parts of the graph are where the skier speeds up, the flat parts where they hold a speed, and the area underneath is how far they went.
+
 **Skills:**
 - `read-xt`: Read position and velocity from a position-time graph
 - `read-vt`: Read velocity and acceleration from a velocity-time graph
 - `area-displacement`: Find displacement from the area under a velocity-time graph
 - `sketch-graphs`: Sketch matching x-t, v-t and a-t graphs for a described motion
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 2: The Graphs (`#graphs`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Constant Acceleration and Free Fall
 
@@ -147,14 +164,17 @@ The constant-acceleration equations, stopping distances, and free fall with g = 
 
 **MTB hook:** Double your speed and your braking distance doesn’t double: it quadruples. The constant-acceleration equations show why.
 
+**Ski hook:** Drop off a small ledge and you’re in free fall: how long you’re in the air and how fast you’re falling at the bottom both follow from g = 9.8 m/s².
+
 **Skills:**
 - `kinematic-equations`: Choose and use the constant-acceleration equations
 - `stopping-distance`: Calculate a stopping distance and explain why it grows with v²
 - `free-fall`: Solve free-fall problems with g = 9.8 m/s²
 - `multi-stage`: Solve a two-stage motion problem, such as rolling in and then braking
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 3: Speed Up, Slow Down (`#brakes`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Vectors
 
@@ -164,15 +184,18 @@ Quantities with a size and a direction: components, adding vectors, and finding 
 
 **MTB hook:** A rider can hold the same speed while changing direction, so speed alone isn’t enough. Velocity, acceleration and every force on a bike have a direction.
 
+**Ski hook:** Off a kicker, a skier’s speed points up and forward at once. Splitting it into a horizontal and a vertical part is the first step to predicting the whole flight.
+
 **Skills:**
 - `scalars-vectors`: Tell scalar and vector quantities apart
 - `components`: Resolve a vector into horizontal and vertical components
 - `add-vectors`: Add and subtract vectors, by drawing and by components
 - `resultant`: Find a resultant’s magnitude and direction
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 4: Arrows (`#vectors`)
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Projectile Motion
 
@@ -182,6 +205,8 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 
 **MTB hook:** Once a rider leaves the lip, only gravity acts on them in the ideal model. Horizontal speed stays the same, vertical speed changes steadily, and the path is a parabola.
 
+**Ski hook:** Leave a park jump and your sideways speed stays the same while gravity changes your vertical speed. Those two facts predict your airtime, how high you go and where you land.
+
 **Skills:**
 - `components`: Split a takeoff velocity into horizontal and vertical components
 - `independence`: Explain why horizontal and vertical motion are independent
@@ -189,9 +214,10 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 - `predict-landing`: Predict where a rider lands, including on a downslope
 - `launch-variables`: Explain how takeoff speed and angle change a trajectory
 
-**Covered by:**
+**Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 5: Air Time (`#air`)
 - Jump Lab (`learning-lab/jump-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Forces and Newton’s Laws
 
@@ -203,6 +229,8 @@ Force and the newton, mass and weight, inertia, and Newton’s three laws.
 
 **MTB hook:** Pedaling pushes the bike forward, braking slows it, and the trail pushes back on the tires. Every change in a rider’s motion comes from an unbalanced force.
 
+**Ski hook:** A skier gliding on flat snow keeps going until something pushes back: snow friction, air or a pole plant. Newton’s laws say exactly how those pushes change the motion.
+
 **Skills:**
 - `force-and-weight`: Define force and its unit, and tell mass from weight (W = mg)
 - `inertia`: Explain inertia and Newton’s first law
@@ -210,8 +238,9 @@ Force and the newton, mass and weight, inertia, and Newton’s three laws.
 - `third-law`: Identify action-reaction pairs, such as tire and trail
 - `balanced-forces`: Tell balanced from unbalanced forces and predict the motion each gives
 
-**Covered by:**
+**Covered by (MTB):**
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Free-Body Diagrams and Net Force
 
@@ -221,14 +250,17 @@ Drawing every force on one object, adding them as vectors, and using the net for
 
 **MTB hook:** Gravity, the ground, the tires, the air: a free-body diagram puts every push and pull on a rider in one picture.
 
+**Ski hook:** Draw every force on a skier on a slope: gravity down, the snow pushing up and out of the slope, friction and air pushing back. Add them and you know which way the skier speeds up.
+
 **Skills:**
 - `free-body`: Draw a free-body diagram for a rider and bike
 - `net-force`: Combine forces, including by components, to find the net force
 - `equilibrium`: Use equilibrium (no net force) to find an unknown force
 - `pairs-vs-balance`: Tell a third-law pair from two balanced forces on one object
 
-**Covered by:**
+**Covered by (MTB):**
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Friction and Traction
 
@@ -238,14 +270,17 @@ The normal force, static and kinetic friction, the coefficient of friction, and 
 
 **MTB hook:** Every brake, turn and climb depends on a few square centimeters of rubber gripping dirt. Friction is why it works, and why it suddenly stops working.
 
+**Ski hook:** Stand on a slope in your boots and you stay put; click into skis and you slide. The coefficient of friction tells the two situations apart.
+
 **Skills:**
 - `normal-force`: Find the normal force on flat ground
 - `friction`: Use F_f ≤ μ_s·N for static friction and F_f = μ_k·N for kinetic friction
 - `skidding`: Explain why a locked, skidding wheel stops in a longer distance and can’t steer
 - `braking-distance`: Calculate the shortest stopping distance friction allows on flat ground
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slopes and Inclined Planes
 
@@ -255,14 +290,17 @@ Gravity’s components along and across a slope, the normal force on a hill, and
 
 **MTB hook:** Point the bike downhill and gravity helps; point it uphill and it fights you. On a slope, gravity splits into a part along the trail and a part into it.
 
+**Ski hook:** On a slope, gravity splits into a part that pulls you down the hill and a part that presses you into the snow. The steeper the slope, the bigger the first part.
+
 **Skills:**
 - `incline-components`: Split gravity into parts along and across a slope
 - `incline-normal`: Find the normal force on a slope
 - `incline-motion`: Find a rider’s acceleration on a slope, with and without friction
 - `grip-limit`: Find the steepest slope a tire can hold, and the stopping distance on a downslope
 
-**Covered by:**
+**Covered by (MTB):**
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Air Resistance and Drag
 
@@ -272,13 +310,16 @@ The drag force, how it grows with speed, terminal speed, and drag versus rolling
 
 **MTB hook:** At walking pace the air hardly matters; on a fast descent it’s the biggest force holding you back. Tucking changes the area the air hits.
 
+**Ski hook:** Tuck low and a skier goes faster than standing tall on the same slope. Air drag grows quickly with speed, and a smaller frontal area means less of it.
+
 **Skills:**
 - `drag-force`: Use F_d = ½ρC_dAv² and explain how drag grows with speed
 - `terminal-speed`: Explain and calculate terminal speed
 - `drag-vs-rolling`: Compare drag and rolling resistance at different speeds
 - `model-limits`: Say when a model can ignore air resistance and when it can’t
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Work, Energy, and Power
 
@@ -290,12 +331,15 @@ Work done by a force, positive, negative and zero work, and how net work changes
 
 **MTB hook:** Pushing a pedal, braking, and gravity on a descent all do work on a rider. The work-energy theorem tracks what each one does to their speed.
 
+**Ski hook:** Snow friction and air do negative work on a skier all the way down a run. The net work is exactly the change in the skier’s kinetic energy.
+
 **Skills:**
 - `work`: Calculate work with W = Fd cos θ
 - `sign-of-work`: Tell positive, negative and zero work apart
 - `work-energy`: Use W_net = ΔKE to find a speed or a force
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Forms of Energy
 
@@ -305,12 +349,15 @@ Kinetic energy, gravitational potential energy and elastic potential energy, and
 
 **MTB hook:** At the top of a trail a rider has height; at the bottom, speed; in a compressed fork, stored spring energy. They’re all the same energy in different forms.
 
+**Ski hook:** Ride a lift to the top and you’ve stored gravitational potential energy. Ski back down and it turns into kinetic energy, with some lost along the way.
+
 **Skills:**
 - `kinetic-energy`: Calculate kinetic energy
 - `potential-energy`: Calculate gravitational potential energy, choosing a zero level
 - `elastic-energy`: Calculate the energy stored in a compressed spring
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conservation of Energy
 
@@ -320,13 +367,16 @@ Energy bar charts, systems, conservation of mechanical energy, and accounting fo
 
 **MTB hook:** A rider drops into a pump track and keeps rolling without pedaling. Energy is never made or lost, only moved and changed, and some leaks away as heat and sound.
 
+**Ski hook:** Drop in on a halfpipe wall and your speed at the bottom comes from the height you dropped. Energy bar charts show where every joule goes, including the share snow friction takes.
+
 **Skills:**
 - `bar-charts`: Draw and read energy bar charts for a system
 - `conservation`: Use conservation of mechanical energy to predict a speed or height
 - `energy-losses`: Account for energy lost to friction and drag
 - `pumping`: Explain how a rider’s legs add energy on a pump track without pedaling
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Power and Efficiency
 
@@ -336,13 +386,16 @@ Power as the rate of doing work, watts and watts per kilogram, climbing power, a
 
 **MTB hook:** Two riders do the same work getting up a climb, but the faster one needs more power. Power-to-weight is why light riders climb well.
 
+**Ski hook:** Two skiers skin up the same climb, one in less time. The faster one did the same work at a higher power, measured in watts.
+
 **Skills:**
 - `power`: Calculate average power, including P = Fv
 - `climbing-power`: Calculate the power needed to climb at a steady speed
 - `power-to-weight`: Compare riders using power-to-weight ratio
 - `efficiency`: Calculate and interpret efficiency
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Momentum, Impulse, and Collisions
 
@@ -354,12 +407,16 @@ Momentum, impulse and the impulse-momentum theorem, and how momentum differs fro
 
 **MTB hook:** Landing a jump or hitting a root changes a rider’s momentum. The question is how hard, and for how long, something has to push to make that change.
 
+**Ski hook:** A heavier skier and a lighter one at the same speed carry different momentum. Momentum is what has to be stopped in a fall or a collision.
+
 **Skills:**
 - `momentum`: Calculate momentum, with its direction
 - `impulse`: Use the impulse-momentum theorem, J = FΔt = Δp
 - `momentum-vs-energy`: Tell momentum and kinetic energy apart
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):**
+- Soft Landings (`learning-lab/soft-landings/`) (home topic) → Lesson 1: Moving Mass (`#momentum`)
 
 ### Impact Time and Force
 
@@ -369,13 +426,17 @@ Average force from a change in momentum, force-time graphs, and why a longer sto
 
 **MTB hook:** Land stiff-legged and the stop is short and hard; bend your knees and let the suspension work and the same stop is longer and softer.
 
+**Ski hook:** Land a drop on a steep landing and you ride away smoothly; land the same height on flat snow and it hurts. Spreading the stop over more time lowers the force.
+
 **Skills:**
 - `interaction-time`: Explain why a longer interaction time means a smaller average force
 - `average-force`: Calculate an average impact force from Δp and Δt
 - `force-time-graphs`: Find impulse as the area under a force-time graph
 - `landing-slope`: Explain why landing on a downslope is softer than landing to flat
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):**
+- Soft Landings (`learning-lab/soft-landings/`) → Lesson 2: The Landing (`#landing`)
 
 ### Conservation of Momentum
 
@@ -385,12 +446,16 @@ Isolated systems, conservation of momentum, elastic and inelastic collisions, an
 
 **MTB hook:** When two things collide, the momentum one loses the other gains, as long as nothing outside the system pushes. It works for bikes, balls and planets.
 
+**Ski hook:** Two skiers bump on a cat track: the total momentum before the bump is the total after, whoever ends up moving where.
+
 **Skills:**
 - `conservation`: Use conservation of momentum in a collision
 - `collision-types`: Tell elastic and inelastic collisions apart, and find the kinetic energy lost
 - `two-d`: Solve a simple two-dimensional collision by components
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):**
+- Soft Landings (`learning-lab/soft-landings/`) → Lesson 3: Run-out Bump (`#bump`)
 
 ### Center of Mass
 
@@ -400,12 +465,16 @@ The center of mass of a rider and bike, and why the system’s center of mass fo
 
 **MTB hook:** Riders talk about moving their weight around. Physics calls it the center of mass, and in the air it follows a parabola, whatever the rider does with their body.
 
+**Ski hook:** In the air, a skier can twist, tuck and grab, but their center of mass still follows one smooth parabola from takeoff to landing.
+
 **Skills:**
 - `find-com`: Find the center of mass of a two-part system
 - `com-motion`: Explain that a system’s center of mass moves as if all the external force acted there
 - `com-in-air`: Explain why moving your body in the air can’t change the path of the center of mass
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):**
+- Soft Landings (`learning-lab/soft-landings/`) → Lesson 4: Spin Check (`#spin`)
 
 ## Unit 6: Circular Motion and Gravitation
 
@@ -417,14 +486,17 @@ Period, frequency, angular speed, and centripetal acceleration pointing to the c
 
 **MTB hook:** Every corner is a piece of a circle. Even at a steady speed, turning means accelerating, toward the middle of the turn.
 
+**Ski hook:** Carve a clean arc and your direction keeps changing even if your speed doesn’t. That change of direction is an acceleration pointing to the center of the turn.
+
 **Skills:**
 - `period-frequency`: Relate period, frequency and angular speed
 - `angular-velocity`: Relate angular velocity, speed and radius with v = ωr
 - `centripetal-acceleration`: Calculate centripetal acceleration with a = v²/r
 - `speed-and-radius`: Explain how speed and radius change the demands of a corner
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Flat Turns and Friction
 
@@ -434,13 +506,16 @@ Where the inward force comes from on a flat corner, the fastest speed friction a
 
 **MTB hook:** On a flat corner, only tire friction pushes the rider inward. Go too fast for the radius and there isn’t enough grip.
 
+**Ski hook:** On flat snow, the edges’ grip is the only thing turning a skier. How tight a turn the edges can hold depends on speed and the turn’s radius.
+
 **Skills:**
 - `centripetal-force`: Calculate the inward force a turn needs and identify what supplies it
 - `max-speed`: Find the fastest speed friction allows in a flat turn, v = √(μgr)
 - `lean-angle`: Find the lean angle a turn needs, tan θ = v²/(rg)
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Banked Turns and Berms
 
@@ -450,13 +525,16 @@ How a berm’s tilt lets the normal force push inward, the design speed of a ber
 
 **MTB hook:** A berm tilts the ground so the trail itself pushes the rider around the corner. At its design speed, a berm needs no friction at all.
 
+**Ski hook:** A banked turn tilts the snow, so the snow’s push helps turn the skier. A bank has a design speed where the turn works with almost no help from friction.
+
 **Skills:**
 - `banking`: Explain how a banked turn supplies inward force, and find the matched bank angle
 - `design-speed`: Find the design speed of a berm from its bank angle and radius
 - `off-design`: Explain what friction must do above and below the design speed
 
-**Covered by:**
+**Covered by (MTB):**
 - Berm Lab (`learning-lab/berm-lab/`)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Crests and Compressions
 
@@ -466,12 +544,15 @@ Curved paths up and down: the normal force at the top of a crest and the bottom 
 
 **MTB hook:** Roll over a crest fast and you feel light; drop into a compression and you feel heavy. The ground’s push changes because your path curves.
 
+**Ski hook:** Ski over a roller and you feel light at the top; ski through a dip and you feel heavy at the bottom. The normal force changes because the path is curved.
+
 **Skills:**
 - `crest-normal`: Find the normal force at the top of a crest
 - `compression-normal`: Find the normal force at the bottom of a compression
 - `leave-ground`: Find the speed at which a rider leaves the ground over a crest
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Universal Gravitation
 
@@ -481,12 +562,15 @@ Newton’s law of universal gravitation, where g comes from, and gravity on othe
 
 **MTB hook:** Every jump comes back down because the Earth pulls the rider. The same law explains why the same jump on the Moon would go much farther.
 
+**Ski hook:** The same g that brings a skier down from a jump comes from Newton’s law of universal gravitation. On a smaller planet, the same jump would hang in the air longer.
+
 **Skills:**
 - `law-of-gravitation`: Use F = Gm₁m₂/r²
 - `surface-gravity`: Explain where g comes from and how it differs on other planets and moons
 - `inverse-square`: Explain the inverse-square relationship
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Rotation, Torque, and Mechanical Advantage
 
@@ -498,13 +582,16 @@ Angle, angular velocity and angular acceleration, rpm and cadence, and the link 
 
 **MTB hook:** Cranks, chainrings, wheels and rotors all spin. Cadence is an angular speed, and a wheel’s rpm sets how fast the bike rolls.
 
+**Ski hook:** A 360 is one full turn in the air. How long the skier is airborne and how fast they spin decide whether the rotation finishes before the landing.
+
 **Skills:**
 - `angle-units`: Use radians, degrees and revolutions
 - `angular-speed`: Convert between rpm, rev/s and rad/s
 - `linear-angular`: Relate linear and angular speed with v = ωr
 - `angular-acceleration`: Calculate angular acceleration
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Torque and Levers
 
@@ -514,12 +601,15 @@ Torque from a force and a lever arm, levers and mechanical advantage, from crank
 
 **MTB hook:** A longer crank or a wrench with a longer handle turns things more easily. Torque is force times how far from the pivot it pushes.
 
+**Ski hook:** Push on a ski pole and the farther your hand is from the tip, the bigger the turning effect. Torque is force times lever arm.
+
 **Skills:**
 - `torque`: Calculate torque, τ = rF sin θ
 - `crank-torque`: Explain how crank torque changes through a pedal stroke
 - `mechanical-advantage`: Calculate a lever’s mechanical advantage
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Gears and Drivetrains
 
@@ -529,6 +619,8 @@ Gear ratios, how torque and speed trade through a drivetrain, and finding speed 
 
 **MTB hook:** An easy gear makes a climb feel lighter, but slower. The drivetrain trades torque for speed, while the power stays the same.
 
+**Ski hook:** A chairlift’s motor turns fast with little torque; a gearbox trades that speed for the big torque that turns the bullwheel and pulls the cable.
+
 **Skills:**
 - `gear-ratio`: Calculate a gear ratio and explain mechanical advantage
 - `drivetrain`: Follow rotation from crank to wheel to find distance and speed
@@ -536,8 +628,9 @@ Gear ratios, how torque and speed trade through a drivetrain, and finding speed 
 - `gear-choice`: Choose a gear for a climb or a sprint and explain the trade-off
 - `angular-velocity`: Relate angular velocity, linear speed and radius
 
-**Covered by:**
+**Covered by (MTB):**
 - Gear Ratio Lab (`learning-lab/gear-ratio-lab/`) (home topic)
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Static Equilibrium
 
@@ -547,12 +640,15 @@ Balancing forces and torques, how weight shares between the wheels, and the over
 
 **MTB hook:** Brake too hard with the front and the bike pitches forward. Torques about the front tire decide when the rear wheel lifts.
 
+**Ski hook:** Standing still on skis, every force and every torque on the skier balances. Lean too far back and the torques stop balancing.
+
 **Skills:**
 - `equilibrium-conditions`: Use ΣF = 0 and Στ = 0
 - `weight-distribution`: Find how weight is shared between the two wheels
 - `pitch-over`: Find the hardest deceleration before pitching over, and explain how slope changes it
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rotational Inertia and Angular Momentum
 
@@ -562,13 +658,16 @@ Moment of inertia, rotational kinetic energy and rolling, and conservation of an
 
 **MTB hook:** Tuck in during a 360 and you spin faster. Light wheels feel quicker to spin up. Both come from where the mass sits around the axis.
 
+**Ski hook:** A spinning skier who pulls their arms in spins faster; spreading them out slows the spin. Angular momentum stays the same while the moment of inertia changes.
+
 **Skills:**
 - `moment-of-inertia`: Explain moment of inertia and why wheel mass at the rim matters
 - `rotational-energy`: Calculate rotational kinetic energy, including a rolling wheel
 - `angular-momentum`: Use conservation of angular momentum to explain spinning faster in a tuck
 - `bike-stability`: Evaluate claims about why a moving bike stays upright
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Fluids, Pressure, and Hydraulics
 
@@ -580,13 +679,16 @@ Density, pressure as force over area, units of pressure, and gauge versus absolu
 
 **MTB hook:** A tire pumped to a few bar carries a rider on a patch of rubber smaller than a hand. Pressure is force spread over area.
 
+**Ski hook:** The same skier presses on the snow with the same weight on wide skis or narrow ones, but the pressure on the snow is very different. Pressure is force over area.
+
 **Skills:**
 - `density`: Calculate density from mass and volume
 - `pressure`: Calculate pressure from force and area
 - `pressure-units`: Convert between pascals, kilopascals, bar and psi
 - `gauge-absolute`: Tell gauge pressure from absolute pressure
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pascal’s Principle and Hydraulic Brakes
 
@@ -596,13 +698,16 @@ How a fluid passes pressure along, hydraulic force multiplication and its cost i
 
 **MTB hook:** Hydraulic brakes pass pressure through fluid from a small piston at the lever to bigger pistons at the caliper, multiplying a finger’s force.
 
+**Ski hook:** A snowcat lifts a heavy blade with a small pump: pressure in the hydraulic fluid is passed along and multiplied by a bigger piston.
+
 **Skills:**
 - `pascal`: Use Pascal’s principle to explain a hydraulic brake
 - `hydraulic-advantage`: Calculate the force multiplication between pistons of different areas
 - `piston-travel`: Explain the trade-off between force and piston travel
 - `brake-chain`: Follow the force from lever to pads to tire through a whole brake
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Fluid Statics, Altitude, and Buoyancy
 
@@ -612,12 +717,15 @@ Pressure with depth and height, the atmosphere’s pressure at altitude, and buo
 
 **MTB hook:** Pump a tire at the bottom of the lift and check it at the top: the gauge reads higher, because the air around it has less pressure up there.
 
+**Ski hook:** Carry a sealed bottle up a lift and it puffs up: the air outside is at a lower pressure at the top of the mountain than at the base.
+
 **Skills:**
 - `pressure-depth`: Use P = P₀ + ρgh
 - `altitude`: Explain how air pressure falls with altitude and what that does to a gauge reading
 - `buoyancy`: Use Archimedes’ principle to find a buoyant force
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Fluid Flow and Damping
 
@@ -627,13 +735,16 @@ Continuity, viscosity, and why oil forced through a small port resists motion; a
 
 **MTB hook:** Inside a suspension damper, oil is squeezed through tiny ports. The smaller the port, the faster the oil must flow and the harder it resists.
 
+**Ski hook:** Oil squeezed through a small hole resists fast motion, which is how dampers calm vibrations in machines from lifts to snowcats.
+
 **Skills:**
 - `continuity`: Use the continuity equation for steady flow
 - `viscosity`: Describe viscosity and how it resists flow
 - `damper-flow`: Explain how a damper uses oil flow to resist motion
 - `bernoulli`: Describe Bernoulli’s principle qualitatively
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Thermal Physics
 
@@ -645,12 +756,15 @@ Temperature, heat and internal energy, temperature scales, and thermal equilibri
 
 **MTB hook:** After a long descent, touching a rotor is a bad idea. The bike’s lost speed didn’t vanish: it’s in the rotor as thermal energy.
 
+**Ski hook:** A ski left in the sun and one in the shade start at different temperatures. Heat flows between them and the snow until they reach thermal equilibrium.
+
 **Skills:**
 - `temperature-heat`: Tell temperature, heat and thermal energy apart
 - `temperature-scales`: Convert between Celsius, kelvin and Fahrenheit
 - `thermal-equilibrium`: Explain thermal equilibrium
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Specific Heat
 
@@ -660,12 +774,15 @@ Heating with Q = mcΔT, why small, light parts heat fast, and estimating a brake
 
 **MTB hook:** Brake from speed and the energy lands in a rotor weighing about as much as an apple. That’s why rotors get so hot so fast.
 
+**Ski hook:** Friction warms the thin layer of snow and ski base where they rub. Q = mcΔT estimates how much energy a temperature rise takes.
+
 **Skills:**
 - `specific-heat`: Use Q = mcΔT
 - `braking-heat`: Estimate a brake’s temperature rise from the energy braking removes, stating the assumptions
 - `heat-capacity`: Compare how materials and masses heat up
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Heat Transfer
 
@@ -675,12 +792,15 @@ Conduction, convection and radiation, and how fins, surface area and airflow coo
 
 **MTB hook:** Some rotors have aluminum fins. More surface and moving air carry heat away faster, which is the whole idea behind cooling.
 
+**Ski hook:** Layers of clothing slow conduction, wind speeds up convection, and a sunny slope gains energy by radiation. A skier’s comfort is a heat-transfer problem.
+
 **Skills:**
 - `transfer-modes`: Identify conduction, convection and radiation
 - `cooling-factors`: Explain how area, temperature difference and airflow change the rate of cooling
 - `cooling-design`: Evaluate a cooling design using heat-transfer ideas
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Gas Laws and the First Law
 
@@ -690,12 +810,15 @@ The ideal gas law for tires and air springs, internal energy, and the first law 
 
 **MTB hook:** A tire’s pressure changes on a cold morning and after a hot descent. The gas inside follows the ideal gas law.
 
+**Ski hook:** Air in a snowmaking line is squeezed, cooled and released. The ideal gas law connects its pressure, volume and temperature.
+
 **Skills:**
 - `gas-law`: Use the ideal gas law for a tire or air spring
 - `pressure-temperature`: Predict a pressure change from a temperature change at fixed volume
 - `first-law`: Apply the first law of thermodynamics with a stated sign convention
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Efficiency and Entropy
 
@@ -705,12 +828,15 @@ Why heat flows from hot to cold, why no engine or body is 100% efficient, and an
 
 **MTB hook:** A hot rotor never spontaneously cools down and spins the wheel back up. The second law says which way energy flows.
 
+**Ski hook:** Heat always flows from a warm ski base into colder snow, never the other way on its own. That one-way flow is the start of entropy.
+
 **Skills:**
 - `second-law`: Explain the second law and why heat flows from hot to cold
 - `efficiency-limit`: Explain why no engine, motor or body is 100% efficient
 - `entropy`: Describe entropy as energy spreading out
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 10: Oscillations, Waves, and Sound
 
@@ -722,6 +848,8 @@ Hooke’s law, sag and spring rate, the period of a spring-mass system, and ener
 
 **MTB hook:** Suspension is a spring and a mass. Compress it and it pushes back; let go and it oscillates at its own natural rhythm.
 
+**Ski hook:** Flex a ski and let go: it springs back and vibrates. A spring-mass model predicts how quickly it swings back and forth.
+
 **Skills:**
 - `restoring-force`: Describe a restoring force with Hooke’s law
 - `spring-rate`: Find a spring rate and a sag from force and compression
@@ -729,7 +857,8 @@ Hooke’s law, sag and spring rate, the period of a spring-mass system, and ener
 - `shm-graphs`: Read displacement, velocity and acceleration graphs of simple harmonic motion
 - `energy-in-shm`: Track spring and kinetic energy through an oscillation
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Damping and Resonance
 
@@ -739,13 +868,16 @@ How damping ends an oscillation, under-, critical and over-damping, driving freq
 
 **MTB hook:** Without damping a fork would bounce forever. Ride a run of evenly spaced bumps at the wrong speed, and the bumps drive the suspension at its natural frequency.
 
+**Ski hook:** Skis can chatter on hard snow when the bumps match the ski’s natural frequency. Damping is what makes a vibration die away.
+
 **Skills:**
 - `damping`: Describe how damping changes an oscillation
 - `damping-types`: Tell under-, critically and over-damped motion apart from graphs
 - `driving-frequency`: Find a driving frequency from speed and bump spacing
 - `resonance`: Explain resonance and predict when it happens
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Wave Properties
 
@@ -755,6 +887,8 @@ Transverse and longitudinal waves, wavelength, frequency and speed, superpositio
 
 **MTB hook:** Tires, frames and the ground all carry vibrations. A wave carries energy from place to place without carrying the material with it.
 
+**Ski hook:** Pluck a lift cable and a wave travels along it. Its speed, wavelength and frequency are linked by one equation.
+
 **Skills:**
 - `wave-properties`: Identify wavelength, frequency, amplitude and period
 - `wave-speed`: Use v = fλ and T = 1/f
@@ -762,7 +896,8 @@ Transverse and longitudinal waves, wavelength, frequency and speed, superpositio
 - `interference`: Predict constructive and destructive interference
 - `standing-waves`: Describe standing waves and their nodes and antinodes
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Sound
 
@@ -772,13 +907,16 @@ Sound as a pressure wave, pitch and frequency, the decibel scale, and the Dopple
 
 **MTB hook:** A freehub’s buzz rises in pitch as the wheel spins faster: more clicks every second. Pitch is frequency.
 
+**Ski hook:** A snowmobile’s engine sounds higher as it comes toward you and lower as it goes away: the Doppler effect.
+
 **Skills:**
 - `sound-waves`: Describe sound as a longitudinal pressure wave
 - `pitch-frequency`: Find a sound’s frequency from a repeating event, such as hub clicks
 - `decibels`: Use the decibel scale to compare sound intensities
 - `doppler`: Explain the Doppler effect for a passing rider
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 11: Electricity, Magnetism, and the E-MTB
 
@@ -790,13 +928,16 @@ Electric charge, Coulomb’s law, electric fields, and potential difference as e
 
 **MTB hook:** An e-MTB battery is a store of separated charge. Voltage measures how much energy each bit of charge carries out to the motor.
 
+**Ski hook:** Shuffle across a lodge carpet in ski socks and touch a metal door handle: the spark is electric charge moving across a potential difference.
+
 **Skills:**
 - `charge`: Describe electric charge and how objects become charged
 - `coulombs-law`: Use Coulomb’s law
 - `electric-field`: Describe an electric field with field lines
 - `potential-difference`: Describe voltage as energy per unit charge
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Current, Resistance, and Ohm’s Law
 
@@ -806,12 +947,15 @@ Current, resistance, Ohm’s law, and why wires heat up.
 
 **MTB hook:** Current is the flow of charge from battery to motor. Resistance is what the flow pushes against, and it turns some energy into heat.
 
+**Ski hook:** A heated glove’s battery pushes current through a thin heating wire. Ohm’s law connects the voltage, the current and the wire’s resistance.
+
 **Skills:**
 - `current`: Define current and calculate it from charge and time
 - `ohms-law`: Use V = IR
 - `resistance`: Explain what makes resistance larger or smaller
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Series and Parallel Circuits
 
@@ -821,13 +965,16 @@ Series and parallel rules, equivalent resistance, and how a battery pack combine
 
 **MTB hook:** An e-MTB battery is dozens of small cells: some in series to raise the voltage, some in parallel to raise the capacity.
 
+**Ski hook:** A battery pack for heated gear combines cells in series for voltage and in parallel for capacity.
+
 **Skills:**
 - `series`: Find current and voltages in a series circuit
 - `parallel`: Find currents and voltages in a parallel circuit
 - `equivalent-resistance`: Calculate equivalent resistance
 - `battery-pack`: Find a battery pack’s voltage and capacity from its cells
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Electrical Power and Energy
 
@@ -837,13 +984,16 @@ Electrical power, energy in watt-hours, range estimates, and a motor’s power o
 
 **MTB hook:** A battery’s watt-hours and a motor’s watts decide how far and how fast an e-MTB can climb. They follow the same power physics as the rider.
 
+**Ski hook:** A chairlift’s electric motor works hardest on a full uphill load. Power in watts and energy in kilowatt-hours describe what it uses.
+
 **Skills:**
 - `electric-power`: Use P = IV and P = I²R
 - `watt-hours`: Convert between watt-hours, amp-hours and joules
 - `range`: Estimate range from battery energy and energy use
 - `motor-climb`: Find the electrical power a motor needs for a climb, given an efficiency
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Magnetism, Motors, and Generators
 
@@ -853,13 +1003,16 @@ Magnetic fields, the force on a current, how motors turn, electromagnetic induct
 
 **MTB hook:** An e-MTB motor turns electric current into torque with magnets; a dynamo hub does the reverse, and a wheel magnet tells a bike computer your speed.
 
+**Ski hook:** An electric motor turns because a current in a magnetic field feels a force; a generator works the same way backwards.
+
 **Skills:**
 - `magnetic-field`: Describe magnetic fields and the field around a current
 - `motor-principle`: Explain how a magnetic force on a current turns a motor
 - `induction`: Explain electromagnetic induction
 - `generators`: Explain how a generator or dynamo makes electricity
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Electromagnetic Waves and Light
 
@@ -869,13 +1022,16 @@ The electromagnetic spectrum, wavelength and frequency of light and radio, and w
 
 **MTB hook:** GPS satellites, Bluetooth sensors and a bike light all send electromagnetic waves. They differ only in frequency.
 
+**Ski hook:** An avalanche beacon sends and receives a radio signal. Radio is an electromagnetic wave, the same family as light, with a much longer wavelength.
+
 **Skills:**
 - `spectrum`: Order the electromagnetic spectrum
 - `em-wave-speed`: Use c = fλ for electromagnetic waves
 - `wave-particle`: Describe when light acts as a wave and when as a particle
 - `em-devices`: Explain how a device uses electromagnetic waves to carry information or energy
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 12: Engineering, Experimental Physics, and the Future of MTB
 
@@ -887,13 +1043,16 @@ Controlled experiments, uncertainty in a calculated result, linearizing data, an
 
 **MTB hook:** Product claims say a part is faster, lighter or cooler. A well-designed experiment, with its uncertainty, is how you check.
 
+**Ski hook:** Testing whether a wax makes skis faster means controlling the run, the snow and the skier, and saying how sure the result is.
+
 **Skills:**
 - `controlled-experiment`: Design a controlled experiment with a clear test and repeats
 - `propagate-uncertainty`: Estimate the uncertainty in a calculated result
 - `linearize`: Linearize data to find a relationship
 - `evaluate-claims`: Evaluate a claim using its evidence and uncertainty
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Models and Their Limits
 
@@ -903,12 +1062,15 @@ What every model in the course leaves out, and how to judge when a simple model 
 
 **MTB hook:** Every lab in this course ignores something: air, flex, the rider moving. Knowing what a model leaves out is part of using it well.
 
+**Ski hook:** A frictionless-slope model predicts a skier’s speed well on a short steep pitch and badly on a long flat runout. Knowing what a model leaves out tells you when to trust it.
+
 **Skills:**
 - `assumptions`: Name a model’s assumptions
 - `model-fit`: Judge whether a model is good enough for a question
 - `improve-model`: Propose an improvement to a model and predict its effect
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### The Engineering Design Process
 
@@ -918,13 +1080,16 @@ Criteria and constraints, trade-offs, iteration, and testing designs with a simu
 
 **MTB hook:** Every bike part is a compromise: lighter or stronger, grippier or faster. Engineers decide with criteria, constraints and tests.
 
+**Ski hook:** Designing a terrain-park jump means balancing criteria and constraints: enough air to be fun, a landing that keeps the impact soft, and the snow and space available.
+
 **Skills:**
 - `criteria-constraints`: Define criteria and constraints for a design problem
 - `trade-offs`: Evaluate trade-offs between competing designs
 - `simulate`: Use a simulation to test and refine a design
 - `iterate`: Improve a design through test and revision
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Capstone: Build a Better Mountain Bike
 
@@ -934,10 +1099,13 @@ An engineering challenge that uses physics from three or more units, with analys
 
 **MTB hook:** Pick a real riding problem, such as a beginner jump line, brakes for a long descent or gearing for a climb, and use the course’s physics to make it better.
 
+**Ski hook:** Pick a real skiing problem, use physics from three or more units to design a better solution, and back your recommendation with evidence.
+
 **Skills:**
 - `integrate`: Apply concepts from three or more units to one problem
 - `analyze`: Analyze data and model results to compare options
 - `recommend`: Present a recommendation supported by evidence, reasoning and stated limits
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

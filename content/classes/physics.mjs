@@ -23,13 +23,31 @@ const T = (slug, title, desc, hooks, skills, extra) => ({ slug, title, desc, hoo
 
 export const PHYSICS_COURSES = [
   {
-    id: 'phys1', slug: 'physics', name: 'Physics', order: 5, art: 'ride', subject: 'Physics',
-    // The owner’s Utah desert freeride photo (also Frame the Line’s Utah concept photo), with only the Mathlete MTB logo over it (owner 2026-12-09: logo only, no topics, title or sketch).
-    cover: { src: 'assets/classes/physics-cover.jpg', width: 1200, height: 800,
-      alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, with snow-capped sandstone peaks behind and the Mathlete MTB logo in the corner' },
-    card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
-    description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
-    intro: 'Why does a little more speed send you so much farther off a jump? How does a one-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.',
+    id: 'phys1', slug: 'physics', name: 'Physics', order: 5, subject: 'Physics',
+    // Sport-neutral copy (the catalog); each sport's own copy is in `sports`.
+    // Mathlete Ski joined the course on 2026-12-10 (owner: "Mathlete Ski's physics
+    // course … like the physics course we have for the MTB side but unique to the
+    // world of skiing"): same units, topics and skill ids, Ski hooks in sport-hooks.mjs.
+    card: 'A full year of high school physics taught through the sports students love: motion, forces, energy, momentum, rotation, fluids, heat, waves, electricity and engineering design.',
+    description: 'An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
+    intro: 'Start with the sport, make a prediction, then learn the physics that explains it, one unit at a time.',
+    sports: {
+      mtb: {
+        art: 'ride',
+        // The owner’s Utah desert freeride photo (also Frame the Line’s Utah concept photo), with only the Mathlete MTB logo over it (owner 2026-12-09: logo only, no topics, title or sketch).
+        cover: { src: 'assets/classes/physics-cover.jpg', width: 1200, height: 800,
+          alt: 'Physics cover: a rider flips upside down high above a red dirt ridge in the desert, with snow-capped sandstone peaks behind and the Mathlete MTB logo in the corner' },
+        card: 'A full year of high school physics taught through mountain biking: motion and jumps, forces and braking, energy and pump tracks, impacts, berms, drivetrains, hydraulic brakes, brake heat, suspension, and the e-MTB.',
+        description: 'An algebra-based high school physics course taught through mountain biking: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
+        intro: 'Why does a little more speed send you so much farther off a jump? How does a one-finger squeeze stop a bike? Where does your speed go on a long descent? Start with the ride, make a prediction, then learn the physics that explains it, one unit at a time.'
+      },
+      ski: {
+        art: 'jump',
+        card: 'A full year of high school physics taught through skiing: air and spins in the terrain park, cliff drops and deep powder, carved turns, snow friction, wax and heat, chairlifts, snowmaking and the radio waves of an avalanche beacon.',
+        description: 'An algebra-based high school physics course taught through skiing, starting in the terrain park and the freeride world: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
+        intro: 'Why does a skier spin faster when they pull their arms in? Why do fat skis float in powder? Where does the energy go when you land a drop? Start on the snow, make a prediction, then learn the physics that explains it, one unit at a time.'
+      }
+    },
     concepts: ['Kinematics', 'Forces', 'Energy', 'Momentum', 'Circular motion', 'Rotation', 'Fluids', 'Heat', 'Waves', 'Electricity', 'Engineering'],
     units: [
       // ---------------------------------------------------------- 1

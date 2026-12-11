@@ -4,6 +4,7 @@ import { COURSES as MATH_COURSES } from './curriculum.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { PHYSICS_COURSES } from './physics.mjs';
 import { SPORTS, SPORT_IDS, DEFAULT_SPORT, SPORT_COPY_FIELDS } from '../sports.mjs';
+import { SPORT_TEXT } from './sport-text.mjs';
 import { SPORT_HOOKS } from './sport-hooks.mjs';
 
 export { SPORTS, DEFAULT_SPORT };
@@ -102,7 +103,30 @@ export function loadClasses() {
       else t.hooks[sport] = text;
     }
   }
-  SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id && c.subject === 'Mathematics')) errors.push(`sport ${s.id} offers unknown math course ${id}`); }));
+  SPORTS.forEach(s => (s.courses || []).forEach(id => { if (!courses.some(c => c.id === id)) errors.push(`sport ${s.id} offers unknown course ${id}`); }));
+
+  // Each other sport's own wording (sport-text.mjs), into unit/topic/skill .text[sport].
+  const unitById = new Map(units.map(u => [u.id, u]));
+  const skillIndex = new Map(skills.map(s => [s.id, s]));
+  [...units, ...topics, ...skills].forEach(x => { x.text = {}; });
+  for (const [sport, map] of Object.entries(SPORT_TEXT)) {
+    const sp = SPORTS.find(x => x.id === sport);
+    if (!sp || sport === DEFAULT_SPORT) { errors.push(`sport-text.mjs: unknown or default sport ${sport}`); continue; }
+    for (const [id, val] of Object.entries(map)) {
+      const target = unitById.get(id) || topicIndex.get(id) || skillIndex.get(id);
+      if (!target) { errors.push(`sport-text.mjs: ${sport} text for unknown id ${id}`); continue; }
+      const course = target.course || target.topic.course;
+      if (!(sp.courses || []).includes(course.id)) errors.push(`sport-text.mjs: ${sport} doesn't offer ${course.id} (${id})`);
+      if (skillIndex.has(id)) {
+        if (typeof val !== 'string' || !val.trim()) errors.push(`sport-text.mjs: empty ${sport} skill text for ${id}`);
+        else target.text[sport] = { title: val };
+      } else {
+        const bad = Object.keys(val || {}).filter(k => !['title', 'desc'].includes(k));
+        if (bad.length || !Object.keys(val || {}).length) errors.push(`sport-text.mjs: ${id} may only give title and desc`);
+        else target.text[sport] = { ...val };
+      }
+    }
+  }
   const skillById = new Map(skills.map(s => [s.id, s]));
   const topicById = new Map(topics.map(t => [t.id, t]));
   topics.forEach(t => t.prereq.forEach(p => { if (!topicById.has(p)) errors.push(`${t.id}: unknown prerequisite ${p}`); }));

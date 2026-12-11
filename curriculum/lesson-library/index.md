@@ -34,6 +34,18 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Suspension & Systems Lab | mtb | lab | Exponential Functions, Exponential Growth and Decay, Logarithms, Logarithmic Properties, Applications, Geometric Sequences, Series | `learning-lab/suspension-systems-lab/` | [spec](../../lesson-specifications/approved/algebra-2/exp_logFunctions.md) | [docs/SUSPENSION-SYSTEMS-LAB.md](../../docs/SUSPENSION-SYSTEMS-LAB.md) |
 | Enduro Race Intelligence Lab | mtb | lab | Probability, Conditional Probability, Combinations and Permutations, Statistical Analysis | `learning-lab/race-intelligence-lab/` | [spec](../../lesson-specifications/approved/algebra-2/probAndStats.md) | [docs/RACE-INTELLIGENCE-LAB.md](../../docs/RACE-INTELLIGENCE-LAB.md) |
 
+## Physics
+
+| Activity | Sport | Type | Topics | Route | Spec | Write-up |
+|---|---|---|---|---|---|---|
+| Soft Landings | ski | lab | Momentum and Impulse, Impact Time and Force, Conservation of Momentum, Center of Mass | `learning-lab/soft-landings/` | [spec](../../lesson-specifications/approved/physics/ski-physics-u5-momentum-and-collisions.md) | [docs/SOFT-LANDINGS.md](../../docs/SOFT-LANDINGS.md) |
+| Frame by Frame | mtb | lab | Motion in One Dimension, Motion Graphs, Constant Acceleration and Free Fall, Vectors, Projectile Motion | `learning-lab/frame-by-frame/` | [spec](../../lesson-specifications/approved/physics/physics-u2-kinematics.md) | [docs/FRAME-BY-FRAME.md](../../docs/FRAME-BY-FRAME.md) |
+| Introduction to Physics | mtb | lesson | What Physics Is | `learning-lab/intro-to-physics/` | [spec](../../lesson-specifications/approved/physics/introToPhysicsLesson.md) | [docs/INTRO-TO-PHYSICS-LESSON.md](../../docs/INTRO-TO-PHYSICS-LESSON.md) |
+| Newton’s Laws of Motion | mtb | lesson | Vectors, Forces and Newton’s Laws, Free-Body Diagrams and Net Force, Slopes and Inclined Planes | `learning-lab/newtons-laws/` | [spec](../../lesson-specifications/approved/physics/NewtonPhysicsLesson.md) | [docs/NEWTONS-LAWS-LESSON.md](../../docs/NEWTONS-LAWS-LESSON.md) |
+| Jump Lab | mtb | lab | Projectile Motion | `learning-lab/jump-lab/` | — | — |
+| Berm Lab | mtb | lab | Measurement and Uncertainty, The Physicist’s Toolkit, Friction and Traction, Uniform Circular Motion, Flat Turns and Friction, Banked Turns and Berms | `learning-lab/berm-lab/` | [spec](../../lesson-specifications/approved/learning-lab/bermLab.md) | [docs/BERM-LAB.md](../../docs/BERM-LAB.md) |
+| Gear Ratio Lab | mtb | lab | Gears and Drivetrains | `learning-lab/gear-ratio-lab/` | — | — |
+
 ## Geometry
 
 | Activity | Sport | Type | Topics | Route | Spec | Write-up |
@@ -46,14 +58,3 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Wheel Bench | mtb | lab | Circumference, Area of Circles, Arc Length, Central and Inscribed Angles, Tangents and Secants | `learning-lab/wheel-bench/` | [spec](../../lesson-specifications/approved/geometry/geometry-u7-circles.md) | [docs/WHEEL-BENCH.md](../../docs/WHEEL-BENCH.md) |
 | Runoff | mtb | lab | Area of Two-Dimensional Figures, Surface Area, Volume, Composite Figures, Three-Dimensional Geometry | `learning-lab/runoff/` | [spec](../../lesson-specifications/approved/geometry/geometry-u8-area-and-volume.md) | [docs/RUNOFF.md](../../docs/RUNOFF.md) |
 | Center Line | mtb | lab | Logical Reasoning, Conditional Statements, Geometric Proofs, Congruence Statements | `learning-lab/center-line/` | [spec](../../lesson-specifications/approved/geometry/geometry-u2-reasoning-and-proof.md) | [docs/CENTER-LINE.md](../../docs/CENTER-LINE.md) |
-
-## Physics
-
-| Activity | Sport | Type | Topics | Route | Spec | Write-up |
-|---|---|---|---|---|---|---|
-| Frame by Frame | mtb | lab | Motion in One Dimension, Motion Graphs, Constant Acceleration and Free Fall, Vectors, Projectile Motion | `learning-lab/frame-by-frame/` | [spec](../../lesson-specifications/approved/physics/physics-u2-kinematics.md) | [docs/FRAME-BY-FRAME.md](../../docs/FRAME-BY-FRAME.md) |
-| Introduction to Physics | mtb | lesson | What Physics Is | `learning-lab/intro-to-physics/` | [spec](../../lesson-specifications/approved/physics/introToPhysicsLesson.md) | [docs/INTRO-TO-PHYSICS-LESSON.md](../../docs/INTRO-TO-PHYSICS-LESSON.md) |
-| Newton’s Laws of Motion | mtb | lesson | Vectors, Forces and Newton’s Laws, Free-Body Diagrams and Net Force, Slopes and Inclined Planes | `learning-lab/newtons-laws/` | [spec](../../lesson-specifications/approved/physics/NewtonPhysicsLesson.md) | [docs/NEWTONS-LAWS-LESSON.md](../../docs/NEWTONS-LAWS-LESSON.md) |
-| Jump Lab | mtb | lab | Projectile Motion | `learning-lab/jump-lab/` | — | — |
-| Berm Lab | mtb | lab | Measurement and Uncertainty, The Physicist’s Toolkit, Friction and Traction, Uniform Circular Motion, Flat Turns and Friction, Banked Turns and Berms | `learning-lab/berm-lab/` | [spec](../../lesson-specifications/approved/learning-lab/bermLab.md) | [docs/BERM-LAB.md](../../docs/BERM-LAB.md) |
-| Gear Ratio Lab | mtb | lab | Gears and Drivetrains | `learning-lab/gear-ratio-lab/` | — | — |

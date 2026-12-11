@@ -1,0 +1,191 @@
+/* ============================================================
+   Soft Landings (Mathlete Ski, Physics, Momentum and Collisions): the
+   crew hut at a fictional terrain park, with Tabletop 3 drawn side on.
+   Dark Mathlete Lab ground with the Ski ice-blue accent (as Lift Line,
+   Carve Lab and body.lab--ski); the drawings sit on a bright snow sheet.
+   Loaded after the lesson kit, its mission-shell styles, the Dream Line
+   styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .sfl.
+   Nothing relies on colour alone: the positive direction is a labelled "+"
+   arrow, negative values carry "−", the along-the-snow arrow is dashed and
+   the into-the-snow arrow solid (each labelled), the two EFH reference
+   lines are dashed and dotted with labels, and the strobe's three traces
+   are solid, dashed and dotted.
+   ============================================================ */
+/* The text font may not have −, ², Δ, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Soft Landings Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+221A, U+2248, U+2192, U+2260, U+2080-2089;
+}
+.sfl {
+  --f-body: 'Soft Landings Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Soft Landings Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1519; --panel: #141C21; --card: #19232A; --deep: #0A0F12;
+  --ink: #EAF0F2; --soft: #A3B3BA; --text: #CFD9DD;
+  --rule: rgba(234, 240, 242, 0.14); --rule-soft: rgba(234, 240, 242, 0.07);
+  --ice: #8EC5E0; --ice-deep: #5FA8CC; --gold: #E8BC4E; --paper: #EEF3F6; --snow: #DCE8EF; --line: #101A20; --hi: #B4410C; --sky: #1D5C8C; --rock: #6E7F8A;
+  background: var(--bg);
+}
+.sfl .ls-logo span { color: var(--ice); }
+
+/* ---------- shared bits ---------- */
+.sfl .sfl-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--ice); background: rgba(142, 197, 224, 0.07); }
+.sfl .sfl-notes p, .sfl .sfl-note { margin: 4px 0; overflow-wrap: anywhere; }
+.sfl .sfl-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.sfl .sfl-facts, .sfl .sfl-recap { margin: 10px 0 0; }
+.sfl .sfl-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.sfl .sfl-desc { margin-top: 8px; }
+.sfl .sfl-fig { margin: 8px 0; max-width: 760px; }
+.sfl .sfl-tool, .sfl .sfl-live, .sfl .sfl-view, .sfl .sfl-stack { min-width: 0; }
+.sfl .sfl-tool { display: grid; gap: 10px; }
+.sfl .sfl-view { display: grid; gap: 10px; overflow-x: auto; }
+.sfl .sfl-stack { display: grid; gap: 8px; }
+.sfl .sfl-stack svg { max-width: 100%; height: auto; }
+.sfl .sfl-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.sfl .sfl-table td, .sfl .sfl-table th { overflow-wrap: anywhere; }
+
+/* readouts and controls */
+.sfl .sfl-readout { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0; }
+.sfl .sfl-readout > div { padding: 8px 10px; background: var(--deep); border: 1px solid rgba(142, 197, 224, 0.3); border-radius: 8px; min-width: 0; }
+.sfl .sfl-readout dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--ice); }
+.sfl .sfl-readout dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.sfl .sfl-steps, .sfl .sfl-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.sfl .sfl-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.sfl .sfl-ctl-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.sfl .sfl-toggle[aria-pressed="true"] { background: rgba(142, 197, 224, 0.18); border-color: var(--ice); color: var(--ink); }
+.sfl .sfl-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.sfl .sfl-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.sfl .sfl-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sfl .sfl-box { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.sfl .sfl-box { width: 100%; font-family: var(--f-mono); }
+.sfl .sfl-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* the kit's quantity boxes, in this lab */
+.sfl .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.sfl .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.sfl .ls-top .ls-back, .sfl .ls-skip, .sfl .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.sfl .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.sfl .ls-range { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.sfl .sfl-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.sfl .sfl-draw--strip, .sfl .sfl-draw--bars { max-width: 640px; }
+.sfl .sfl-draw--vec { max-width: 460px; }
+.sfl .sfl-bg { fill: var(--paper); }
+.sfl .sfl-draw text { fill: var(--line); font-family: var(--f-mono); }
+.sfl .sfl-svg-small { font-size: 11px; }
+.sfl .sfl-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.sfl .sfl-mid { text-anchor: middle; }
+.sfl .sfl-end { text-anchor: end; }
+.sfl .sfl-ground { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sfl .sfl-deck { fill: rgba(154, 107, 63, 0.35); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-path { fill: none; stroke: var(--sky); stroke-width: 2; stroke-dasharray: 6 5; }
+.sfl .sfl-track { stroke: var(--line); stroke-width: 2; }
+.sfl .sfl-tick { stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-axis { stroke: rgba(16, 26, 32, 0.45); stroke-width: 1; }
+.sfl .sfl-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.sfl .sfl-arrow polygon { fill: var(--line); }
+.sfl .sfl-arrow--plus line { stroke: var(--sky); stroke-width: 2; }
+.sfl .sfl-arrow--plus polygon { fill: var(--sky); }
+.sfl .sfl-arrow--v line { stroke: var(--hi); stroke-width: 3; }
+.sfl .sfl-arrow--v polygon { fill: var(--hi); }
+.sfl .sfl-arrow--sum line { stroke: var(--line); stroke-width: 3.5; stroke-dasharray: 9 4; }
+.sfl .sfl-leg { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sfl .sfl-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+/* the graphs (plot.js on the dark ground) */
+
+/* ---------- opening art ---------- */
+.sfl .sfl-open-fig { margin: 0; }
+.sfl .sfl-open-fig figcaption { margin-top: 6px; }
+.sfl .sfl-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(142, 197, 224, 0.35); border-radius: 6px; }
+.sfl .sfl-open-notes { margin-top: 12px; }
+
+/* ---------- the Run Report ---------- */
+.sfl .sfl-lr, .sfl .sfl-lr * { min-width: 0; }
+.sfl .sfl-lr section { margin: 14px 0; }
+.sfl .sfl-lr > .sfl-noprint { margin-bottom: 18px; }
+.sfl .sfl-lr-jump { margin: 10px 0; }
+.sfl .sfl-lr-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.sfl .sfl-lr-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.sfl .sfl-lr-note { margin: 8px 0; }
+.sfl .sfl-lr-note-h { margin: 0; font-weight: 600; }
+.sfl .sfl-sources a { overflow-wrap: anywhere; }
+
+
+/* ---------- this lab's drawings ---------- */
+.sfl .sfl-toggle, .sfl .sfl-preset { min-height: 44px; min-width: 44px; }
+.sfl .sfl-live { min-height: 0; }
+.sfl .sfl-draw--park { max-width: 760px; }
+.sfl .sfl-snow { fill: var(--snow); }
+.sfl .sfl-sled { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-path--hi { stroke-width: 3; stroke-dasharray: none; }
+.sfl .sfl-touch { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-arrow--p line { stroke: var(--sky); stroke-width: 3.5; }
+.sfl .sfl-arrow--p polygon { fill: var(--sky); }
+.sfl .sfl-arrow--along line { stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.sfl .sfl-arrow--into line { stroke: var(--hi); stroke-width: 4; }
+.sfl .sfl-arrow--into polygon { fill: var(--hi); }
+.sfl .sfl-ref { stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 4; }
+.sfl .sfl-ref--dot { stroke-dasharray: 2 4; stroke-linecap: round; }
+.sfl .sfl-bar--alt { fill: rgba(29, 92, 140, 0.45); }
+.sfl .sfl-com { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-nose { fill: var(--line); stroke: none; }
+.sfl .sfl-skier circle { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.sfl .sfl-skier line { stroke: var(--line); stroke-width: 2; stroke-linecap: round; }
+.sfl .sfl-skier .sfl-ski { stroke: var(--sky); stroke-width: 3; }
+.sfl .sfl-trace { fill: none; stroke: var(--sky); stroke-width: 2.5; }
+.sfl .sfl-trace--dash { stroke: var(--hi); stroke-dasharray: 9 6; }
+.sfl .sfl-trace--dot { stroke: var(--line); stroke-dasharray: 2 5; stroke-linecap: round; }
+.sfl .sfl-beam { stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.sfl .sfl-mass { fill: rgba(29, 92, 140, 0.5); stroke: var(--line); stroke-width: 1.5; }
+.sfl .sfl-mass--b { fill: var(--gold); }
+.sfl .sfl-fulcrum { fill: var(--line); }
+/* the force–time graphs (plot.js on the dark ground) */
+.sfl .ms-line.sfl-l-f { stroke: var(--ice); stroke-width: 2.5; }
+.sfl .ms-poly.sfl-p-area { fill: rgba(142, 197, 224, 0.28); stroke: var(--ice); stroke-width: 1; }
+.sfl .ms-hline.sfl-avg { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 8 5; }
+/* the Landing Report */
+.sfl .sfl-lr-top-notes { margin: 6px 0 10px; }
+.sfl .sfl-lr-efh { margin: 6px 0 0; }
+.sfl .sfl-open-notes { margin-top: 12px; }
+
+@media (max-width: 640px) {
+  .sfl .sfl-svg-small { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfl .sfl-draw *, .sfl .sfl-stack * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the jump across the top with disclaimers 1 and 3, four blocks in two columns, then the written answers and the sources. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .sfl .ls-top, .sfl .ms-crumbs, .sfl .ls-section-foot, .sfl .sfl-noprint, .sfl .ms-mission > .ls-section-head, .sfl .ls-skip { display: none; }
+  .sfl, .sfl .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .sfl, .sfl .ls-wrap, .sfl .ls-main, .sfl .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .sfl .sfl-lr, .sfl .sfl-lr h2, .sfl .sfl-lr h3, .sfl .sfl-lr p, .sfl .sfl-lr b, .sfl .sfl-lr span, .sfl .sfl-lr th, .sfl .sfl-lr td, .sfl .sfl-lr a, .sfl .sfl-lr li, .sfl .sfl-lr .ls-kicker, .sfl .sfl-lr .ls-small { color: #000 !important; }
+  .sfl .sfl-lr h2 { font-size: 13pt; margin: 0 0 2px; }
+  .sfl .sfl-lr h3 { font-size: 9.5pt; margin: 2px 0; }
+  .sfl .sfl-lr p, .sfl .sfl-lr th, .sfl .sfl-lr td, .sfl .sfl-lr li { font-size: 7.5pt; line-height: 1.15; }
+  .sfl .sfl-lr section { margin: 3px 0 0; break-inside: avoid; }
+  .sfl .sfl-lr-jump { margin: 2px 0; }
+  .sfl .sfl-lr-jump .sfl-draw { max-height: 1.3in; width: auto; margin: 0 auto; background: #fff; }
+  .sfl .sfl-lr .sfl-bg { fill: #fff; }
+  .sfl .sfl-lr .sfl-snow { fill: #eee; }
+  .sfl .sfl-lr-grid { grid-template-columns: 1fr 1fr; gap: 0.06in 0.18in; }
+  .sfl .sfl-lr-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .sfl .sfl-lr .ms-line { stroke: #000 !important; }
+  .sfl .sfl-lr .ls-small, .sfl .sfl-lr .ls-kicker { font-size: 7pt; }
+  .sfl .sfl-lr .ls-table-wrap { overflow: visible; }
+  .sfl .sfl-lr .ls-table th, .sfl .sfl-lr .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .sfl .sfl-lr .ls-table td *, .sfl .sfl-lr .ls-table th * { font-size: inherit; }
+  .sfl .sfl-lr-notes { columns: 2; column-gap: 0.18in; }
+  .sfl .sfl-lr-notes h3 { column-span: all; }
+  .sfl .sfl-lr-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Four answers share the page: each prints up to six whole lines, ending in … if longer (the full text stays on screen). */
+  .sfl .sfl-lr .sfl-written { font-size: 7pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+  .sfl .sfl-lr .sfl-sources li { margin: 0; font-size: 6.5pt; }
+  .sfl .sfl-lr .sfl-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
+  .sfl .sfl-lr .sfl-notes p { font-size: 6.5pt; line-height: 1.12; margin: 0 0 2px; }
+}

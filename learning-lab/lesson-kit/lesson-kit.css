@@ -158,7 +158,7 @@
 .lsn .ls-h1--big { font-size: clamp(48px, 7.5vw, 96px); }
 .lsn .ls-hero .ls-btn { margin: 6px 0 10px; }
 .lsn .ls-questions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.lsn .ls-questions li { padding: 14px 16px; background: var(--card); border-left: 3px solid var(--c-t); font-family: var(--f-serif); font-size: 19px; line-height: 1.35; color: var(--ink); }
+.lsn .ls-questions li { padding: 14px 16px; background: var(--card); border-left: 3px solid var(--ice); font-family: var(--f-serif); font-size: 19px; line-height: 1.35; color: var(--ink); }
 .lsn .ls-card { background: var(--panel); border: 1px solid var(--rule); padding: 20px 22px; margin: 0 0 18px; }
 .lsn .ls-sec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .lsn .ls-sec-list a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule); text-decoration: none; }
@@ -284,7 +284,7 @@
 .lsn .ls-check-list { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
 .lsn .ls-check-list > li { padding: 14px 16px; background: var(--panel); border: 1px solid var(--rule); }
 .lsn .ls-final { padding-top: 20px; border-top: 1px solid var(--rule); }
-.lsn .ls-given { padding: 14px 18px; background: var(--card); border-left: 4px solid var(--c-t); }
+.lsn .ls-given { padding: 14px 18px; background: var(--card); border-left: 4px solid var(--ice); }
 .lsn .ls-given ul { margin: 6px 0 0; padding-left: 20px; font-family: var(--f-mono); font-size: 14.5px; color: var(--ink); }
 .lsn .ls-verify p { margin: 4px 0; color: var(--info); }
 .lsn .ls-cer { display: grid; gap: 4px; }

@@ -1,0 +1,56 @@
+// Soft Landings' own page on mathletemtb.com: mounts the module and connects
+// it to the site without the module knowing about the site.
+//  - Signed in, every answer is also sent to the student's account as
+//    question "soft-landings:<id>" (registered by the generated curriculum
+//    SQL from content/classes/activities.mjs). Practice sheets and final
+//    rounds send a question key, so new numbers count as new questions.
+//    Passing Park Impact Analyst ends the session as completed. Signed out,
+//    nothing is sent and the lab works the same.
+//  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
+//    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
+//    or to Mathlete Ski → Physics → Momentum and Impulse.
+import { mount } from './soft-landings.js';
+
+const GAME = 'soft-landings';
+const MP = window.MathleteProgress || null;
+let sessionId = null;
+// Fresh start (the lab's top bar): end this session, whose answers stay in the
+// account's history, so the next answers start a new one.
+const onReset = () => { if (MP && sessionId) MP.endSession(sessionId, { completed: false }); sessionId = null; };
+const session = () => { if (!sessionId) sessionId = MP.startSession(GAME); return sessionId; };
+
+function onAttempt(r) {
+  if (!MP) return;
+  MP.recordQuestionAttempt({
+    gameId: GAME,
+    questionId: GAME + ':' + r.questionId,
+    questionKey: r.key || undefined,
+    questionSnapshot: { title: 'Soft Landings', prompt: r.prompt, answer: r.correctAnswer },
+    studentAnswer: r.answer,
+    correctAnswer: r.correctAnswer,
+    isCorrect: !!r.correct,
+    hintsUsed: r.hintsUsed || 0,
+    gameSessionId: session()
+  });
+}
+function onComplete(s) {
+  if (!MP) return;
+  const c = s.certification || {};
+  MP.endSession(session(), { completed: true, metrics: {
+    missions: s.missionsDone, finalRight: c.right, finalTotal: c.total, finalRound: c.round,
+    questions: s.questionsAnswered, attempts: s.attempts, firstTryRight: s.firstTryRight, hints: s.hintsUsed,
+    minutes: s.activeMinutes, practice: s.practice, badges: s.badges, modes: s.modes, slips: s.slips
+  } });
+}
+
+function exitLink() {
+  const from = new URLSearchParams(location.search).get('from') || '';
+  if (/^(classes|ski\/classes|teacher-curriculum)\/[a-z0-9-]+\/([a-z0-9-]+\/)?$/.test(from)) return { href: '../../' + from, label: 'Exit' };
+  return { href: '../../ski/classes/physics/momentum-and-collisions/', label: 'Exit' };
+}
+
+mount(document.getElementById('soft-landings'), {
+  onAttempt, onComplete, onReset, backLink: exitLink(),
+  courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
+  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Momentum and Impulse', href: '../../ski/classes/physics/momentum-and-collisions/' }, { label: 'Soft Landings' }]
+});

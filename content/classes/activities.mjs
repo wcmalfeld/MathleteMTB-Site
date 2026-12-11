@@ -594,6 +594,10 @@ const runoffQuestionSkills = Object.fromEntries(Object.entries(runoffKinds()).ma
 import { questionKinds as fbfKinds, skillOf as fbfSkill } from '../../learning-lab/frame-by-frame/logic/questions.js';
 const FRAME_BY_FRAME = Object.fromEntries(Object.entries(fbfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(fbfSkill))]]));
 
+// Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
+import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
+const SOFT_LANDINGS = Object.fromEntries(Object.entries(sflKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sflSkill))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -1221,6 +1225,35 @@ export const ACTIVITIES = [
       'alg1.proportional-relationships': { route: 'capacity', label: 'Lesson 6: Riders per Minute' }
     },
     tracking: { gameId: 'lift-line', questions: liftQuestionSkills }
+  },
+  {
+    id: 'soft-landings',
+    title: 'Soft Landings',
+    type: 'lab',
+    status: 'live',
+    sport: 'ski',
+    access: 'public',
+    route: 'learning-lab/soft-landings/',
+    image: null,
+    home: 'phys1.momentum-and-collisions',
+    summary: 'Tabletop 3: as the analyst for a fictional terrain-park crew, follow a skier’s momentum off the kicker, measure how hard three test landings are with equivalent fall height, impulse and average force, rebuild a slow bump between a skier and the crew’s gear sled, and check whether a 360 changes the center of mass’s path. Ends with a printable Landing Report.',
+    objectives: [
+      'Calculate momentum and its components, use impulse as a change in momentum, and tell momentum from kinetic energy',
+      'Find the velocity into the snow, the equivalent fall height, the average force and the impulse from a force–time graph',
+      'Use conservation of momentum in one and two dimensions, and tell elastic from inelastic bumps',
+      'Find a center of mass, its velocity, and its path through the air'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2½ hours (4 lessons)',
+    parts: ['4 lessons', 'Momentum bench', 'Landing bench', 'Bump table', 'Balance beam', 'Spin strobe', 'Park Impact Analyst (12)', 'Landing Report'],
+    skills: [...new Set(Object.values(SOFT_LANDINGS).flat())],
+    stages: {
+      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Moving Mass' },
+      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: The Landing' },
+      'phys1.conservation-of-momentum': { route: 'bump', label: 'Lesson 3: Run-out Bump' },
+      'phys1.center-of-mass': { route: 'spin', label: 'Lesson 4: Spin Check' }
+    },
+    tracking: { gameId: 'soft-landings', questions: SOFT_LANDINGS }
   },
 
   // ---------- Geometry ----------

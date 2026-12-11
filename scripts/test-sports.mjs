@@ -63,17 +63,33 @@ const { sportView, render } = await import('./build-classes.mjs');
 const mtbV = sportView('mtb', model), skiV = sportView('ski', model);
 const alg1 = model.courses.find(c => c.id === 'alg1'), geo = model.courses.find(c => c.id === 'geo');
 const slope = model.topics.find(t => t.id === 'alg1.slope-and-rate-of-change');
-ok('MTB offers every course at classes/… (the four math courses and Physics); Ski offers all four math courses (not the bike-built Physics course)', mtbV.courses.length === 5 && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc']));
+ok('MTB offers every course at classes/… (the four math courses and Physics); Ski offers them all too (Physics joined 2026-12-10)', mtbV.courses.length === 5 && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc', 'phys1']));
 ok('MTB hrefs are unchanged', mtbV.courseHref(alg1) === 'classes/algebra-1/' && mtbV.topicHref(slope) === 'classes/algebra-1/slope-and-rate-of-change/' && mtbV.classes === 'classes/');
 ok('Ski hrefs are under ski/classes/', skiV.classes === 'ski/classes/' && skiV.courseHref(alg1) === 'ski/classes/algebra-1/' && skiV.topicHref(slope) === 'ski/classes/algebra-1/slope-and-rate-of-change/');
-ok('A course Ski doesn’t offer (Physics) links to the shared page', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'classes/physics/');
+ok('Ski’s Physics is under ski/classes/', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'ski/classes/physics/');
+// Ski's own wording for shared physics units, topics and skills (content/classes/sport-text.mjs)
+{
+  const sp = skiV.courses.find(c => c.id === 'phys1'), mp = model.courses.find(c => c.id === 'phys1');
+  const st = sp.units.flatMap(u => u.topics).find(t => t.id === 'phys1.rotational-dynamics');
+  const mt = model.topicById.get('phys1.rotational-dynamics');
+  ok('Ski wording: a Ski topic has its own title and skill text, with the shared ids', st.title === 'Gearboxes and Lift Drives' && mt.title === 'Gears and Drivetrains' && st.id === mt.id && st.skills.map(k => k.id).join() === mt.skills.map(k => k.id).join() && st.skills[0].title !== mt.skills[0].title);
+  ok('Ski wording: the shared model (MTB pages, curriculum.sql) keeps the MTB wording', mp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity, Magnetism, and the E-MTB' && sp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity, Magnetism, and the Mountain');
+  ok('Ski wording: inside a Ski course, units and topics point at the Ski copies', st.unit.course === sp && st.course === sp && st.skills[0].topic === st);
+  const bikey = /\b(bike|biking|rider|riding|trail|tire|pedal|MTB|berm|drivetrain|crank)\b/i;
+  const left = sp.units.flatMap(u => [u.title + ' ' + (u.desc || ''), ...u.topics.flatMap(t => [t.title + ' ' + t.desc, ...t.skills.map(k => k.title)])]).filter(x => bikey.test(x));
+  ok('Ski wording: no bike wording left in Ski’s Physics units, topics and skills', left.length === 0, left.join(' | '));
+}
 const UNIT3 = ['coordinate-plane', 'graphing-ordered-pairs', 'slope-and-rate-of-change', 'positive-and-negative-slope', 'linear-relationships', 'proportional-relationships'].map(t => 'alg1.' + t);
-ok('Ski’s only activity is the pilot, Lift Line, on the six Unit 3 topics; MTB’s show under “Also in Mountain Biking”', model.topics.every(t => skiV.own(t).map(a => a.id).join() === (UNIT3.includes(t.id) ? 'lift-line' : '')) && skiV.others(slope).length === 1 && skiV.others(slope)[0].sport.id === 'mtb' && skiV.others(slope)[0].acts.length === slope.activities.length - 1);
-ok('On MTB pages every activity is MTB’s own except Lift Line, which is under “Also in Skiing” on the Unit 3 topics', model.topics.every(t => mtbV.own(t).length === t.activities.filter(a => a.sport !== 'ski').length && (UNIT3.includes(t.id) ? mtbV.others(t).length === 1 && mtbV.others(t)[0].sport.id === 'ski' && mtbV.others(t)[0].acts.map(a => a.id).join() === 'lift-line' : mtbV.others(t).length === 0)));
-ok('MTB counts the same activities per course as before (its own: everything but the Ski lab)', model.courses.every(c => same([...mtbV.courseActs(c)].sort(), [...c.activityIds].filter(id => id !== 'lift-line').sort())));
+// Ski's own labs and the topics they sit on: Lift Line (the pilot, Algebra 1 Unit 3) and Soft Landings (Physics Unit 5, 2026-12-11).
+const PHYS5 = ['momentum-and-collisions', 'impulse-and-force', 'conservation-of-momentum', 'center-of-mass'].map(t => 'phys1.' + t);
+const SKI_LABS = { 'lift-line': UNIT3, 'soft-landings': PHYS5 };
+const skiOn = t => Object.entries(SKI_LABS).filter(([, ts]) => ts.includes(t.id)).map(([id]) => id).join();
+ok('Ski’s own activities are its labs on their topics (Lift Line on the six Unit 3 topics, Soft Landings on the four Physics Unit 5 topics), and nothing else; MTB’s show under “Also in Mountain Biking”', model.topics.every(t => skiV.own(t).map(a => a.id).join() === skiOn(t)) && ACTIVITIES.filter(a => a.sport === 'ski').map(a => a.id).sort().join() === Object.keys(SKI_LABS).sort().join() && skiV.others(slope).length === 1 && skiV.others(slope)[0].sport.id === 'mtb' && skiV.others(slope)[0].acts.length === slope.activities.length - 1);
+ok('On MTB pages every activity is MTB’s own except the Ski labs, each under “Also in Skiing” on its own topics', model.topics.every(t => mtbV.own(t).length === t.activities.filter(a => a.sport !== 'ski').length && (skiOn(t) ? mtbV.others(t).length === 1 && mtbV.others(t)[0].sport.id === 'ski' && mtbV.others(t)[0].acts.map(a => a.id).join() === skiOn(t) : mtbV.others(t).length === 0)));
+ok('MTB counts the same activities per course as before (its own: everything but the Ski labs)', model.courses.every(c => same([...mtbV.courseActs(c)].sort(), [...c.activityIds].filter(id => !SKI_LABS[id]).sort())));
 const pages = render();
 const skiPages = Object.keys(pages).filter(p => p.startsWith('ski/'));
-ok('render() writes 174 Ski Classes pages (a Classes home, four courses and their 169 topics), the Ski topic search index and the Ski home’s course cards', skiPages.filter(p => p.startsWith('ski/classes/') && p.endsWith('.html')).length === 174 && pages['ski/classes/topic-index.json'] && pages['ski/classes/index.html'] && pages['ski/classes/algebra-1/index.html'] && pages['ski/classes/precalculus/index.html'] && (pages['ski/index.html'].match(/class="cls-course"/g) || []).length === 4);
+ok('render() writes 230 Ski Classes pages (a Classes home, five courses and their 224 topics), the Ski topic search index and the Ski home’s course cards', skiPages.filter(p => p.startsWith('ski/classes/') && p.endsWith('.html')).length === 230 && pages['ski/classes/topic-index.json'] && pages['ski/classes/index.html'] && pages['ski/classes/algebra-1/index.html'] && pages['ski/classes/physics/index.html'] && (pages['ski/index.html'].match(/class="cls-course(?: cls-course--feature)?"/g) || []).length === 5);
 const skiSlope = pages['ski/classes/algebra-1/slope-and-rate-of-change/index.html'];
 ok('A Ski topic page: Ski brand in the title, ski body class, base four levels up', skiSlope.includes('<title>Slope and Rate of Change — Algebra 1 — Mathlete Ski</title>') && skiSlope.includes('<body class="lab lab--ski cls" data-sport="ski"') && skiSlope.includes('<base href="../../../../">'));
 ok('…shows no MTB hook, and lists Map the Line under “Also in Mountain Biking”', !skiSlope.includes('The mountain biking connection') && !skiSlope.includes(slope.hooks.mtb) && /Also in Mountain Biking[\s\S]*Map the Line/.test(skiSlope));
@@ -103,8 +119,8 @@ ok('Lab Rat’s wording names no sport', /'Complete five interactive labs\.'/.te
 // ---- Ski hooks for every offered course (content/classes/sport-hooks.mjs) ----
 const SH = (await import('../content/classes/sport-hooks.mjs')).SPORT_HOOKS;
 const skiTopics = model.courses.filter(c => !c.pathway).flatMap(c => c.units.flatMap(u => u.topics));
-ok('Every Ski hook names a real topic in a course Ski offers, and the model carries it', Object.entries(SH.ski).every(([id, h]) => { const t = model.topics.find(x => x.id === id); return t && ['alg1', 'alg2', 'geo', 'precalc'].includes(t.course.id) && t.hooks.ski === h; }));
-ok('Most topics have a Ski hook (150 or more of 169), and none states a real statistic as fact', skiTopics.filter(t => t.hooks.ski).length >= 150 && Object.values(SH.ski).every(h => !/\b(world record|according to|%\s+of skiers|studies show)\b/i.test(h)));
+ok('Every Ski hook names a real topic in a course Ski offers, and the model carries it', Object.entries(SH.ski).every(([id, h]) => { const t = model.topics.find(x => x.id === id); return t && ['alg1', 'alg2', 'geo', 'precalc', 'phys1'].includes(t.course.id) && t.hooks.ski === h; }));
+ok('Most topics have a Ski hook (205 or more of 224, every Physics topic), and none states a real statistic as fact', skiTopics.filter(t => t.hooks.ski).length >= 205 && skiTopics.filter(t => t.course.id === 'phys1').every(t => t.hooks.ski) && Object.values(SH.ski).every(h => !/\b(world record|according to|%\s+of skiers|studies show)\b/i.test(h)));
 ok('Ski hooks give no terrain, snow-safety or equipment-setting advice', Object.values(SH.ski).every(h => !/\b(safe to ski|avalanche risk|DIN setting|you should ski|binding setting)\b/i.test(h)));
 const skiTopicPage = pages['ski/classes/geometry/pythagorean-theorem/index.html'];
 ok('A Ski topic page shows its Ski hook under “The skiing connection”', skiTopicPage.includes('The skiing connection') && skiTopicPage.includes(SH.ski['geo.pythagorean-theorem'].replace(/’/g, '’')));

@@ -1,5 +1,6 @@
 // Lesson kit: quantities, a number with its unit ("7.5 m/s", "−3.75 m/s^2",
-// "27 km/h", "18.4°", "6.10m", "0.4 s"). Physics answers carry their units:
+// "27 km/h", "18.4°", "6.10m", "0.4 s", "75 kg", "750 kg·m/s", "209 N·s",
+// "837 N", "216 J"). Physics answers carry their units:
 // a bare number is explained and not counted, a unit of the wrong kind (a
 // length for a speed) is marked wrong, and any unit of the right kind is
 // converted before the value is checked (27 km/h is 7.5 m/s; 750 cm is 7.5 m).
@@ -23,12 +24,17 @@ const UNITS = [
   ['s', 'time', 1], ['ms', 'time', 0.001], ['sec', 'time', 1], ['secs', 'time', 1], ['second', 'time', 1], ['seconds', 'time', 1],
   ['m/s', 'velocity', 1], ['km/h', 'velocity', 1 / 3.6], ['km/hr', 'velocity', 1 / 3.6],
   ['m/s^2', 'acceleration', 1], ['m/s/s', 'acceleration', 1],
-  ['deg', 'angle', 1], ['degree', 'angle', 1], ['degrees', 'angle', 1]
+  ['deg', 'angle', 1], ['degree', 'angle', 1], ['degrees', 'angle', 1],
+  // mass, momentum (an impulse in N·s is the same kind), force, energy
+  ['kg', 'mass', 1], ['g', 'mass', 0.001],
+  ['kg*m/s', 'momentum', 1], ['kg m/s', 'momentum', 1], ['kgm/s', 'momentum', 1], ['n*s', 'momentum', 1], ['n s', 'momentum', 1], ['ns', 'momentum', 1],
+  ['n', 'force', 1], ['kn', 'force', 1000],
+  ['j', 'energy', 1], ['kj', 'energy', 1000]
 ];
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
-export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle'];
-export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle' };
-export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°' };
+export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy'];
+export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy' };
+export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J' };
 const SUP = { '⁻': '-', '¹': '1', '²': '2', '³': '3', '⁰': '0' };
 
 // A unit as typed → its canonical spelling: lower case, one space, ^ for powers, * for a product.
@@ -76,7 +82,7 @@ export function checkQuantity(spec, raw) {
 }
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
-const SHOW = { 'm/s^2': 'm/s²', deg: '°' };
+const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   const t = (exact2 ? String(Math.round(v * 100) / 100) : v.toPrecision(3)).replace('-', '−');

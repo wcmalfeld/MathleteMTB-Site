@@ -32,7 +32,7 @@ export function loadTutors() {
   const errors = [];
   const slugRe = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
   const seen = new Set();
-  const need = ['id', 'slug', 'name', 'title', 'image', 'imageAlt', 'shortBio'];
+  const need = ['id', 'slug', 'name', 'title', 'shortBio'];   // image is optional: a coach without one gets a text-only card and profile
   const lists = ['biography', 'teachingPhilosophy', 'subjects', 'academicLevels', 'specialties', 'interests', 'formats'];
   for (const t of TUTORS) {
     const who = t.name || t.id || '(a tutor)';
@@ -43,6 +43,7 @@ export function loadTutors() {
     if (RESERVED.has(t.slug)) errors.push(`${who}: slug "${t.slug}" is reserved`);
     for (const [k, v] of [['id', t.id], ['slug', t.slug]]) { if (v && seen.has(k + ':' + v)) errors.push(`${who}: ${k} "${v}" is used by another tutor`); seen.add(k + ':' + v); }
     if (t.image && !existsSync(root + t.image)) errors.push(`${who}: photo ${t.image} doesn't exist`);
+    if (t.image && !(typeof t.imageAlt === 'string' && t.imageAlt.trim())) errors.push(`${who}: "imageAlt" is missing (it describes the photo)`);
     for (const s of t.subjects || []) if (!SUBJ[s]) errors.push(`${who}: unknown subject "${s}" (see content/tutors/taxonomy.mjs)`);
     for (const l of t.academicLevels || []) if (!LEV[l]) errors.push(`${who}: unknown level "${l}"`);
     for (const f of t.formats || []) if (!FMT[f]) errors.push(`${who}: unknown format "${f}"`);
@@ -115,7 +116,7 @@ function page({ path, depth, title, description, image, body, scripts = [], noin
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=18">
-<link rel="stylesheet" href="css/tutors.css?v=3">
+<link rel="stylesheet" href="css/tutors.css?v=4">
 </head>
 <body class="tutors">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -179,9 +180,9 @@ export function tutorCard(t, heading = 'h3') {
   const groups = [...new Set(t.subjects.map(s => SUBJ[s].filter))];
   const fn = esc(firstName(t));
   return `
-    <article class="tutor-card" data-tutor="${esc(t.slug)}" data-subjects="${esc(groups.join(' '))}" data-levels="${esc(t.academicLevels.join(' '))}" data-formats="${esc(t.formats.join(' '))}">
-      <a class="tutor-card-photo" href="${profileHref(t)}" tabindex="-1" aria-hidden="true"><img src="${esc(t.image)}" alt="" width="600" height="750" loading="lazy" decoding="async"></a>
-      <div class="tutor-card-body">
+    <article class="tutor-card${t.image ? '' : ' tutor-card--no-photo'}" data-tutor="${esc(t.slug)}" data-subjects="${esc(groups.join(' '))}" data-levels="${esc(t.academicLevels.join(' '))}" data-formats="${esc(t.formats.join(' '))}">
+${t.image ? `      <a class="tutor-card-photo" href="${profileHref(t)}" tabindex="-1" aria-hidden="true"><img src="${esc(t.image)}" alt="" width="600" height="750" loading="lazy" decoding="async"></a>
+` : ''}      <div class="tutor-card-body">
         <${heading} class="tutor-card-name"><a href="${profileHref(t)}">${esc(t.name)}</a></${heading}>
         <p class="tutor-card-title">${esc(t.title)}</p>
         <p class="tutor-card-intro">${esc(t.shortBio)}</p>
@@ -281,11 +282,11 @@ function profile(t, model) {
   const body = `
 <header class="page-head tutor-profile-head">
   ${contour}
-  <div class="wrap tutor-profile-top">
-    <figure class="tutor-portrait">
+  <div class="wrap tutor-profile-top${t.image ? '' : ' tutor-profile-top--no-photo'}">
+${t.image ? `    <figure class="tutor-portrait">
       <img src="${esc(t.image)}" alt="${esc(t.imageAlt)}" width="600" height="750" fetchpriority="high" decoding="async">
     </figure>
-    <div class="tutor-profile-intro">
+` : ''}    <div class="tutor-profile-intro">
       ${crumbs([{ href: 'tutoring.html', label: 'Math Coaching' }, { href: 'tutors/', label: 'Math Coaches' }, { label: t.name }])}
       <p class="eyebrow">Mathlete Math Coach</p>
       <h1 class="page-title tutor-name">${esc(t.name)}</h1>

@@ -35,6 +35,28 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
 // pages are classes/…; another sport's are <home>classes/… for the courses
 // it offers (content/sports.mjs `courses`), with its own copy and hooks, its
 // own activities first and the other sports' activities under "Also in …".
+// A sport's copy of a course tree, with that sport's own wording for units,
+// topics and skills (content/classes/sport-text.mjs) where it gives one. Ids,
+// hrefs, hooks and activities are the shared ones; only titles and descs change.
+function localize(courses, sport) {
+  const topicById = new Map();
+  const out = courses.map(c => {
+    const cc = { ...c, units: [] };
+    cc.units = c.units.map(u => {
+      const uc = { ...u, ...(u.text && u.text[sport]), course: cc, topics: [] };
+      uc.topics = u.topics.map(t => {
+        const tc = { ...t, ...(t.text && t.text[sport]), unit: uc, course: cc, skills: [] };
+        tc.skills = t.skills.map(k => ({ ...k, ...(k.text && k.text[sport]), topic: tc }));
+        topicById.set(tc.id, tc);
+        return tc;
+      });
+      return uc;
+    });
+    return cc;
+  });
+  return { courses: out, topicById };
+}
+
 export function sportView(sport, model) {
   const s = sportById(sport), main = sport === DEFAULT_SPORT;
   const offers = c => main || (s.courses || []).includes(c.id);
@@ -52,7 +74,7 @@ export function sportView(sport, model) {
     crumbRoot: main ? [{ label: 'Courses', href: 'classes/' }] : [{ label: s.brand, href: s.home }, { label: 'Courses', href: pre + 'classes/' }],
     labHome: main ? 'resources/#tools' : s.home + '#labs',
     depth: main ? 0 : s.home.split('/').filter(Boolean).length,
-    courses: model.courses.filter(offers)
+    ...(() => { const l = main ? { courses: model.courses.filter(offers), topicById: model.topicById } : localize(model.courses.filter(offers), sport); return { courses: l.courses, topicById: l.topicById }; })()
   };
 }
 // The sports with their own Classes pages (besides the default).
@@ -378,7 +400,7 @@ function topicPage(t, model, v) {
   const all = c.units.flatMap(x => x.topics), i = all.indexOf(t), prev = all[i - 1], next = all[i + 1];
   const acts = v.own(t), also = v.others(t), hook = t.hooks[v.sport];
   const card = a => activityCard(a, t, model, v);
-  const prereq = t.prereq.map(id => model.topicById.get(id));
+  const prereq = t.prereq.map(id => v.topicById.get(id) || model.topicById.get(id));
   const siblings = u.topics.filter(x => x !== t);
   const word = 'topic';
   return page({
@@ -611,23 +633,24 @@ grant execute on function public.curriculum_progress(text, uuid) to authenticate
 // A sport's own Classes home (<home>classes/): the courses it offers.
 function sportLanding(model, v) {
   const brand = esc(v.s.brand), mainName = esc(sportById(DEFAULT_SPORT).name);
+  const physics = v.courses.some(c => c.subject !== 'Mathematics');
   return page({
     path: v.classes, depth: 1 + v.depth, sport: v.sport, title: `Courses — ${v.s.brand}`,
-    description: `Curriculum-aligned high school math through ${v.s.name.toLowerCase()}: ${v.courses.map(c => c.name).join(', ')}, organized by unit, topic and skill.`,
+    description: `Curriculum-aligned high school ${physics ? 'math and physics' : 'math'} through ${v.s.name.toLowerCase()}: ${v.courses.map(c => c.name).join(', ')}, organized by unit, topic and skill.`,
     body: `
 <header class="page-head lab-head cls-head">
   <div class="wrap">
     ${crumbs([{ label: v.s.brand, href: v.s.home }, { label: 'Courses' }])}
     <p class="eyebrow">${brand} &middot; Courses</p>
-    <h1 class="page-title">Math Curriculum</h1>
-    <p class="hero-lede">Pick the math class you’re taking, find the unit and topic you’re on in school, and practice it with ${esc(v.s.name.toLowerCase())} labs as they’re built. Until a topic has its own ${brand} lab, it links to the ${mainName} labs for the same skills, and your progress counts either way.</p>
+    <h1 class="page-title">${physics ? 'Math and Physics Curriculum' : 'Math Curriculum'}</h1>
+    <p class="hero-lede">Pick the ${physics ? 'math or physics' : 'math'} class you’re taking, find the unit and topic you’re on in school, and practice it with ${esc(v.s.name.toLowerCase())} labs as they’re built. Until a topic has its own ${brand} lab, it links to the ${mainName} labs for the same skills, and your progress counts either way.</p>
     <div class="cont-slot" data-my-course hidden></div>
   </div>
 </header>
 
 <section class="section" aria-labelledby="courses-title">
   <div class="wrap">
-    <div class="lab-section-head"><h2 class="label" id="courses-title">Math courses</h2></div>
+    <div class="lab-section-head"><h2 class="label" id="courses-title">${physics ? 'Courses' : 'Math courses'}</h2></div>
     <ul class="cls-courses">${courseCards(v.courses, 'h2', v)}
     </ul>
     <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. More courses are on <a href="classes/">Mathlete MTB</a>, and the standalone ${brand} tools are in <a href="${v.s.home}#labs">the labs</a>.</p>

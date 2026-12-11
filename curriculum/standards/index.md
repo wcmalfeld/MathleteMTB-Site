@@ -150,6 +150,10 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Understand Slope of a Line](https://openstax.org/books/elementary-algebra-2e/pages/4-4-understand-slope-of-a-line)
 - [Common Core State Standards: Grade 6 Number System, Grade 7 Ratios, Grade 8 Expressions and Functions, High School Functions](https://www.thecorestandards.org/Math/Content/8/EE/)
 
+## Soft Landings
+
+- [OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions](https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions)
+
 ## Panel Point
 
 - [Common Core: High School Geometry, Congruence (HSG-CO)](https://www.thecorestandards.org/Math/Content/HSG/CO/)

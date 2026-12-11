@@ -10,7 +10,7 @@ The research folder for skiing (sport id `ski`, `content/sports.mjs`). `research
 
 The source rules for every sport are in `../source-guidelines.md`. The honesty rules come from `../mathlete-philosophy.md` → Honesty about the real world.
 
-**Which courses Ski offers:** only those listed in `content/sports.mjs` (`courses`): Algebra 1, Algebra 2, Geometry and Precalculus, every unit laid out at `ski/classes/`. The physics pathway (Trail Physics, Trail Technology) is built around the bike and isn't offered for Ski. Each topic's Ski connection is in `content/classes/sport-hooks.mjs`: a classroom scenario only, never a sourced fact. A lab's real-world facts come from its research brief.
+**Which courses Ski offers:** only those listed in `content/sports.mjs` (`courses`): Algebra 1, Algebra 2, Geometry, Precalculus and, since 2026-12-10, Physics (the same 12 units and skill ids as MTB's; plan in `../../product-specs/skiPhysicsCourse.md`, park and freeride first). Every unit is laid out at `ski/classes/`. Each topic's Ski connection is in `content/classes/sport-hooks.mjs`: a classroom scenario only, never a sourced fact. Where the shared wording is about the bike, Ski's own unit, topic and skill wording is in `content/classes/sport-text.mjs`. A lab's real-world facts come from its research brief. Physics slugs: `ski-physics-u<n>-<unit-slug>`.
 
 **Coverage:** a unit counts as covered for Ski only when a *Ski* activity teaches it (`sport: 'ski'` in `content/classes/activities.mjs`). The course map lists coverage per sport. Mountain biking labs for the same unit are context for a Ski brief, not a reason to stop.
 

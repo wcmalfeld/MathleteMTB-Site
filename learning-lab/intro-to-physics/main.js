@@ -38,7 +38,7 @@ function onComplete(s) {
 
 function backLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
-  if (/^(learning-lab\/[a-z0-9-]+\/|classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: 'Back' };
+  if (/^(learning-lab\/[a-z0-9-]+\/|(ski\/)?classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: 'Back' };
   return { href: '../../classes/physics/introduction-to-physics/', label: 'Physics: Unit 1' };
 }
 

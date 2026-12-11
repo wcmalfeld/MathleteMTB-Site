@@ -12,6 +12,7 @@ Mountain biking labs for the same math are context, not repetition: a Ski brief 
 |---|---|
 | Ski carving: sidecut, turn radius, edge angle and the forces of a carved turn | Carve Lab (Ski → Tuning Bench, a standalone Lab tool, not yet linked to a course) |
 | Chairlift planning: lift profile, tower survey, slope and percent grade, cable speed and hourly capacity | Lift Line (Algebra 1, Unit 3: Linear Relationships) |
+| Terrain-park landing impact: a tabletop's three test landings (equivalent fall height, impulse, average force), a slow run-out bump with the crew's gear sled (conservation of momentum, elastic and inelastic), and the center of mass in a spin | Soft Landings (Physics, Unit 5: Momentum and Collisions) |
 
 **Planned as Ski Lab tools (named in `js/lab-categories.js`, not built):** a course lab may use one of these, but say so in the brief, since the owner may want them kept distinct.
 
@@ -34,6 +35,6 @@ Mountain biking labs for the same math are context, not repetition: a Ski brief 
 - lift-ticket and season-pass pricing
 - ski jumping and halfpipe geometry
 - alpine race scoring and FIS points
-- terrain-park feature design
+- terrain-park feature design (landing impact on a tabletop is used by Soft Landings; jump shaping, sizing and kicker air time aren't)
 - snowmaking water and energy use
 - ski patrol and resort staffing

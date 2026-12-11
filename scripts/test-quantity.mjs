@@ -24,7 +24,13 @@ const forms = [
 ];
 for (const [u, kind, f] of forms) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
 ok('Unit case and spacing don’t matter: "M/S", " m / s ", "KM/H"', ['M/S', ' m / s ', 'KM/H'].every(u => Q.unitOf(u) && Q.unitOf(u).kind === 'velocity'));
-ok('Unknown units are null: "ft", "mph", "kg", "m/s^3", ""', ['ft', 'mph', 'kg', 'm/s^3', ''].every(u => Q.unitOf(u) === null));
+ok('Unknown units are null: "ft", "mph", "lb", "m/s^3", ""', ['ft', 'mph', 'lb', 'm/s^3', ''].every(u => Q.unitOf(u) === null));
+// ---- mass, momentum, force and energy (added for momentum and collisions) ----
+for (const [u, kind, f] of [['kg', 'mass', 1], ['g', 'mass', 0.001], ['kg·m/s', 'momentum', 1], ['kg m/s', 'momentum', 1], ['kg*m/s', 'momentum', 1], ['kgm/s', 'momentum', 1], ['N·s', 'momentum', 1], ['N s', 'momentum', 1], ['Ns', 'momentum', 1], ['N', 'force', 1], ['kN', 'force', 1000], ['J', 'energy', 1], ['kJ', 'energy', 1000]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
+ok('"1.2 kN" is 1200 N; "750 N·s" is 750 kg·m/s; "216 J" is 0.216 kJ', near(Q.parseQuantity('1.2 kN').si, 1200) && Q.checkQuantity({ answer: 750, unit: 'kg·m/s' }, '750 N·s').correct && Q.checkQuantity({ answer: 0.216, unit: 'kJ' }, '216 J').correct);
+ok('A force answered in joules is wrong-unit (837 J for 837 N)', Q.checkQuantity({ answer: 837, unit: 'N' }, '837 J').code === 'wrong-unit');
+ok('The new units don’t take over old ones: "m", "s", "ms", "m/s", "km/h", "deg" keep their kinds', [['m', 'length'], ['s', 'time'], ['ms', 'time'], ['m/s', 'velocity'], ['km/h', 'velocity'], ['deg', 'angle']].every(([u, k]) => Q.unitOf(u).kind === k));
+ok('quantityText shows the new units in their usual spelling', Q.quantityText(750, 'kg·m/s') === '750 kg·m/s' && Q.quantityText(208.927, 'N·s') === '209 N·s' && Q.quantityText(837, 'N') === '837 N' && Q.quantityText(216, 'J') === '216 J');
 
 // ---- parsing ----
 const P = Q.parseQuantity;

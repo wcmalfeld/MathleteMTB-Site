@@ -34,7 +34,7 @@ export const SPORTS = [
     catalog: 'Math and physics through trails, jumps, bikes and racing.', courses: null },
   { id: 'ski', name: 'Skiing', brand: 'Mathlete Ski', status: 'available', home: 'ski/',
     hookHeading: 'The skiing connection', hookLabel: 'Ski hook',
-    catalog: 'Math and physics on the mountain: slopes, snow, speed and air.', courses: ['alg1', 'alg2', 'geo', 'precalc'] },
+    catalog: 'Math and physics on the mountain: slopes, snow, speed and air.', courses: ['alg1', 'alg2', 'geo', 'precalc', 'phys1'] },
   { id: 'surf', name: 'Surfing', brand: 'Mathlete Surf', status: 'coming_soon', home: null,
     hookHeading: 'The surfing connection', hookLabel: 'Surf hook',
     catalog: 'Waves, tides and boards.', courses: [] },

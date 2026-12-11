@@ -10,3 +10,8 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [USDA Forest Service: a ski area’s Master Development Plan appendix (what planners record: slope length, vertical rise, percent grade)](https://www.fs.usda.gov/media/233337)
 - [O*NET OnLine 39-3091.00: Amusement and Recreation Attendants (sample title: Ski Lift Operator)](https://www.onetonline.org/link/summary/39-3091.00)
 - [Lutsen Mountains: Lift Technician job listing](https://www.lutsen.com/employment/lift-technician-1)
+
+## Soft Landings
+
+- [F1–F10: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://arxiv.org/abs/1611.04448)
+- [F11–F15: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
