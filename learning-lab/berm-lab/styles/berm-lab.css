@@ -15,7 +15,7 @@
   --bg: #111613; --panel: #171E1A; --card: #1C2420; --deep: #0C100E;
   --ink: #ECEFE7; --soft: #A8B4AA; --text: #D3DACF;
   --rule: rgba(236, 239, 231, 0.14); --rule-soft: rgba(236, 239, 231, 0.07); --tint: rgba(236, 239, 231, 0.05);
-  --ice: #E36A40; --ice-deep: #C9552E; --gold: #E8BC4E; --right: #6CC37A; --wrong: #F28A62; --info: #8EC5E0;
+  --ice: #39FF14; --ice-deep: #2BC40F; --gold: #E8BC4E; --right: #6CC37A; --wrong: #F28A62; --info: #8EC5E0;
   --v-ui: #7DB8F0; --a-ui: #E8BC4E; --f-ui: #F27D52; --n-ui: #5FD0C0; --fr-ui: #C59BEB; --g-ui: #D3DACF;
   --snow: #EEF3F6;
   --grass: #26402D; --grass-dot: #305238; --dirt: #8A6A47; --dirt-2: #6E5236; --lip: #5A4129; --line: rgba(255, 240, 220, 0.55);
@@ -394,7 +394,7 @@
 .blab .bl-centre line { stroke: #FFF3DF; stroke-width: 1.5; }
 .blab .bl-shadow { fill: rgba(0, 0, 0, 0.3); }
 .blab .bl-tire { fill: #111; }
-.blab .bl-frame { stroke: #E36A40; stroke-width: 3; stroke-linecap: round; }
+.blab .bl-frame { stroke: #39FF14; stroke-width: 3; stroke-linecap: round; }
 .blab .bl-bars { stroke: #222; stroke-width: 2.4; stroke-linecap: round; }
 .blab .bl-arm { stroke: #2E6FB8; stroke-width: 3; stroke-linecap: round; }
 .blab .bl-jersey { fill: #2E6FB8; stroke: #173B63; stroke-width: 1; }

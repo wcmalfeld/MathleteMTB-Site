@@ -31,7 +31,7 @@ function mount() {
   const persist = () => { try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), state: state.snapshot() })); } catch (e) { /* private mode */ } };
 
   // ---------------------------------------------------------------- styles
-  const href = new URL('../css/calculator.css?v=1', import.meta.url).href;
+  const href = new URL('../css/calculator.css?v=2', import.meta.url).href;
   if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(l => l.href === href)) {
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.appendChild(link);
   }

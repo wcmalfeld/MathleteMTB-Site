@@ -7,7 +7,7 @@
    Colours: exponential / CAD blue (--in); linear gold (--unk); targets and
    warnings orange (--warn); done and "best" green (--ok); the launch accent.
    ============================================================ */
-.pev { --cad: #6FB7E8; --accent: #E0632F; }
+.pev { --cad: #6FB7E8; --accent: #39FF14; }
 
 /* ---------- tiles, legend, lists ---------- */
 .pev .pev-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 8px 0 10px; }

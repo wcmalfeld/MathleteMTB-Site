@@ -22,14 +22,14 @@
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
   --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
-  --orange: #E36A40; --gold: #E8BC4E; --teal: #5FB8B0; --red: #E0675F;
+  --orange: #39FF14; --gold: #E8BC4E; --teal: #5FB8B0; --red: #E0675F;
   background: var(--bg);
 }
 .cyc .ls-logo span { color: var(--orange); }
 
 /* ---------- shared bits ---------- */
 .cyc .cc-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 10px 0; }
-.cyc .cc-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.cyc .cc-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(57, 255, 20, 0.3); border-radius: 8px; min-width: 0; }
 .cyc .cc-tile.is-on { border-color: var(--gold); }
 .cyc .cc-tile.is-warn { border-color: var(--red); border-style: dashed; }
 .cyc .cc-tile p { margin: 0; overflow-wrap: anywhere; }
@@ -45,7 +45,7 @@
 .cyc .cc-step-btn { min-width: 44px; min-height: 44px; font-size: 20px; line-height: 1; padding: 0 10px; }
 .cyc .cc-step-out { min-width: 7ch; text-align: center; font-family: var(--f-mono); font-size: 16px; color: var(--ink); }
 .cyc .cc-numfield .ls-input { min-height: 44px; max-width: 12ch; }
-.cyc .cc-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.cyc .cc-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
 .cyc .cc-note { margin: 4px 0; }
 .cyc .cc-notes p { overflow-wrap: anywhere; }
 .cyc .cc-facts { margin: 10px 0 0; }
@@ -99,7 +99,7 @@
 
 /* ---------- opening art ---------- */
 .cyc .cc-open-fig { margin: 0; }
-.cyc .cc-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.cyc .cc-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
 .cyc .cc-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: center; }
 .cyc .cc-bike-art, .cyc .cc-loop-art { display: block; width: 100%; height: auto; max-width: 340px; }
 .cyc .cc-art-wheel { fill: none; stroke: var(--soft); stroke-width: 4; }

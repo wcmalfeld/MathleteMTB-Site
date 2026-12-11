@@ -35,19 +35,19 @@
   transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
 }
 .lockin-btn:hover { opacity: 1; background: rgba(127, 127, 127, 0.14); }
-.lockin-btn:focus-visible { outline: 3px solid #E36A40; outline-offset: 2px; opacity: 1; }
+.lockin-btn:focus-visible { outline: 3px solid #39FF14; outline-offset: 2px; opacity: 1; }
 
 .lockin-ico { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; }
 .lockin-note { font-size: 15px; line-height: 1; }
 .lockin-bars { display: none; align-items: flex-end; gap: 2px; height: 14px; }
-.lockin-bars i { display: block; width: 3px; height: 100%; border-radius: 1px; background: #E36A40; transform-origin: bottom; }
+.lockin-bars i { display: block; width: 3px; height: 100%; border-radius: 1px; background: #39FF14; transform-origin: bottom; }
 
 /* Playing: an accent outline, the equaliser instead of the note, and the label "Stop Music". */
 .lockin[data-state="playing"] .lockin-btn,
 .lockin[data-state="starting"] .lockin-btn {
-  border-color: #E36A40;
-  box-shadow: inset 0 0 0 1px #E36A40;
-  background: rgba(227, 106, 64, 0.12);
+  border-color: #39FF14;
+  box-shadow: inset 0 0 0 1px #39FF14;
+  background: rgba(57, 255, 20, 0.12);
   opacity: 1;
 }
 .lockin[data-state="playing"] .lockin-note,
@@ -66,7 +66,7 @@
   50% { transform: scaleY(1); }
 }
 /* Resume (the browser wants a tap): a dashed outline as well as the words. */
-.lockin[data-state="resume"] .lockin-btn { border-style: dashed; border-color: #E36A40; opacity: 1; }
+.lockin[data-state="resume"] .lockin-btn { border-style: dashed; border-color: #39FF14; opacity: 1; }
 
 /* "Now playing" beside the button, only where the bar has room; screen readers get it
    as the button's description at any width. */

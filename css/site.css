@@ -2,7 +2,7 @@
    MATHLETE MTB
    Field-notes / trail-map design language. One palette for the
    whole site: a light paper nav bar over a dark charcoal-and-pine
-   page (the "Lab" look), with trail-blaze rust as the accent.
+   page (the "Lab" look), with neon green as the accent (owner 2026-12-10; was trail-blaze rust).
    The page tokens are dark; .site-nav redefines them light.
    Every photo slot is a fixed-shape frame that crops to fit,
    so any photo (landscape or portrait) can drop in.
@@ -19,8 +19,8 @@
   --rule:         rgba(236, 239, 231, 0.14);
   --rule-soft:    rgba(236, 239, 231, 0.08);
   --tint:         rgba(236, 239, 231, 0.05);   /* photo frame ground */
-  --blaze:        #E36A40;   /* trail-blaze rust, brightened for dark */
-  --blaze-dim:    #E8825E;
+  --blaze:        #39FF14;   /* neon green: the brand accent (was rust #E36A40) */
+  --blaze-dim:    #8CFF6E;
   --chalk:        #86B6D4;   /* chalkboard blue, teaching accent */
   --contour:      #C9A764;   /* elevation-line gold */
   --moss:         #8DBA74;   /* terrain green */
@@ -193,8 +193,8 @@ button:focus-visible {
   --ink-soft:  #48584B;
   --cream:     #F7F5EE;
   --rule:      rgba(31, 43, 36, 0.16);
-  --blaze:     #C1502E;
-  --blaze-dim: #A8431F;
+  --blaze:     #157A23;
+  --blaze-dim: #0F5E1A;
   color-scheme: light;
   color: var(--ink);
 }
@@ -267,8 +267,8 @@ button:focus-visible {
 .site-nav .nav-links { margin-left: auto; }
 .nav-book {
   flex-shrink: 0;
-  background: var(--blaze);
-  color: #fff;
+  background: #0D110F;        /* black and green: neon text on black reads on the paper bar */
+  color: #39FF14;
   font-family: var(--f-mono);
   font-size: 12.5px;
   letter-spacing: 0.08em;
@@ -278,7 +278,7 @@ button:focus-visible {
   padding: 9px 16px;
   transition: background-color .15s ease;
 }
-.nav-book:hover { background: var(--blaze-dim); }
+.nav-book:hover { background: #39FF14; color: #0D110F; }
 .nav-book.active { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
 /* In-between widths (with the signed-in links showing): tighten the row and
    shorten "Private Tutoring" before switching to the two-row layout. */
@@ -1142,7 +1142,7 @@ button.button:disabled { opacity: 0.6; cursor: progress; }
   background: rgba(134, 182, 212, 0.1);
   color: var(--ink);
 }
-.notice--error { border-color: var(--blaze); background: rgba(227, 106, 64, 0.1); }
+.notice--error { border-color: var(--blaze); background: rgba(57, 255, 20, 0.1); }
 .notice--success { border-color: var(--moss); background: rgba(141, 186, 116, 0.1); }
 
 /* ============================================================
@@ -1537,7 +1537,7 @@ textarea.input { resize: vertical; min-height: 120px; line-height: 1.5; }
 .offer--lab .kicker { color: #8DBA74; }
 .offer--lab p:not(.kicker) { color: #C3CCC0; }
 .offer--lab .button { background: #ECEFE7; color: #131815; }
-.offer--lab .button:hover { background: #E36A40; color: #131815; }
+.offer--lab .button:hover { background: #39FF14; color: #131815; }
 .offer--lab .read-link { border-color: #8DBA74; }
 .offer--lab .read-link:hover { color: #8DBA74; }
 

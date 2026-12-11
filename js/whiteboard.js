@@ -21,7 +21,7 @@ const ROOT_ID = 'mwb-root';
 function mount() {
   if (window.MathleteWhiteboard || document.getElementById(ROOT_ID)) return;   // one per page
 
-  const href = new URL('../css/whiteboard.css?v=7', import.meta.url).href;
+  const href = new URL('../css/whiteboard.css?v=8', import.meta.url).href;
   if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(l => l.href === href)) {
     const link = document.createElement('link'); link.rel = 'stylesheet'; link.href = href; document.head.appendChild(link);
   }

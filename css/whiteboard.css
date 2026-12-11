@@ -2,13 +2,13 @@
    The button sits bottom right, beside the floating calculator; the board is a full-screen
    layer above the lesson. Every rule is scoped under .mwb (or body.mwb-on / body.mwb-open),
    so no lab's styles change. Colours follow the site's dark palette and the calculator:
-   ink #ECEFE7 on #1E2622, accent #E36A40. The drawing engine's own styles are its
+   ink #ECEFE7 on #1E2622, accent #39FF14. The drawing engine's own styles are its
    excalidraw.css, loaded only when the board opens. */
 .mwb, .mwb * { box-sizing: border-box; }
 .mwb [hidden] { display: none !important; }
 .mwb {
   --wb-bg: #1E2622; --wb-bg2: #161C19; --wb-ink: #ECEFE7; --wb-muted: #A8B4AA; --wb-line: rgba(236, 239, 231, 0.18);
-  --wb-key: rgba(236, 239, 231, 0.07); --wb-key-hover: rgba(236, 239, 231, 0.14); --wb-accent: #E36A40; --wb-warn: #F2C185;
+  --wb-key: rgba(236, 239, 231, 0.07); --wb-key-hover: rgba(236, 239, 231, 0.14); --wb-accent: #39FF14; --wb-warn: #F2C185;
   --wb-gap: 16px;
   font-family: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--wb-ink);
@@ -40,7 +40,7 @@ body.mcalc-on .mwb-fab { right: calc(var(--wb-gap) + 62px + env(safe-area-inset-
 .mwb-fab-btn + .mwb-fab-btn { border-left: 1px solid rgba(236, 239, 231, 0.22); }
 .mwb-fab-btn:hover { background: var(--wb-key-hover); }
 .mwb-fab-btn:focus-visible { outline: 3px solid var(--wb-accent); outline-offset: -3px; border-radius: 14px; }
-.mwb-fab-btn[aria-expanded="true"] { background: rgba(227, 106, 64, 0.22); }
+.mwb-fab-btn[aria-expanded="true"] { background: rgba(57, 255, 20, 0.22); }
 .mwb-fab svg { width: 22px; height: 22px; display: block; flex: none; }
 .mwb-fab.is-loading { cursor: progress; border-color: var(--wb-accent); }
 .mwb-fab.is-error { border-color: var(--wb-warn); }
@@ -74,7 +74,7 @@ body.mwb-open .mwb-fab { display: none; }
 }
 .mwb-mini-move { cursor: move; touch-action: none; }
 .mwb-mini-btn:hover, .mwb-mini-move:hover { background: var(--wb-key-hover); }
-.mwb-mini-btn[aria-pressed="true"] { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.18); }
+.mwb-mini-btn[aria-pressed="true"] { border-color: var(--wb-accent); background: rgba(57, 255, 20, 0.18); }
 .mwb-mini svg { width: 18px; height: 18px; display: block; }
 .mwb-mini-body { position: relative; flex: 1; min-height: 0; display: flex; }
 .mwb-mini-body .mwb-board { flex: 1; }
@@ -119,7 +119,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
 .mwb-lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
 .mwb-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
 .mwb-tool { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; }
-.mwb-tool[aria-pressed="true"], .mwb-tool[aria-expanded="true"] { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.18); }
+.mwb-tool[aria-pressed="true"], .mwb-tool[aria-expanded="true"] { border-color: var(--wb-accent); background: rgba(57, 255, 20, 0.18); }
 .mwb-count { font-variant-numeric: tabular-nums; color: var(--wb-muted); }
 .mwb-paper { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; }
 .mwb-select { padding: 0 10px; max-width: 150px; }
@@ -162,7 +162,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
   background: transparent; border: 1px solid transparent; border-radius: 10px; cursor: pointer;
 }
 .mwb-page:hover { background: var(--wb-key); }
-.mwb-page.is-current { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.12); }
+.mwb-page.is-current { border-color: var(--wb-accent); background: rgba(57, 255, 20, 0.12); }
 .mwb-page-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mwb-thumb {
   flex: none; width: 72px; height: 50px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -226,7 +226,7 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; opacity: 0.45; box-shadow: 0 0 0 2px var(--wb-bg); }
 .mwb-people li.is-online .mwb-dot { opacity: 1; box-shadow: 0 0 0 2px var(--wb-bg), 0 0 0 4px rgba(236, 239, 231, 0.35); }
 .mwb-btn[aria-pressed="false"] { border-color: var(--wb-warn); }
-.mwb-btn[aria-pressed="true"] { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.18); }
+.mwb-btn[aria-pressed="true"] { border-color: var(--wb-accent); background: rgba(57, 255, 20, 0.18); }
 .mwb-btn[disabled] { opacity: 0.45; cursor: default; }
 .mwb-live-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--wb-line); border-radius: 10px; }
 .mwb-live-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 600; cursor: pointer; }
@@ -258,7 +258,7 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-boards h3 { margin-top: 10px; }
 .mwb-board-lab { font-weight: 700; font-size: 13px; }
 .mwb-board-list li { padding: 8px 10px; border: 1px solid var(--wb-line); border-radius: 10px; }
-.mwb-board-list li.is-here { border-color: var(--wb-accent); background: rgba(227, 106, 64, 0.1); }
+.mwb-board-list li.is-here { border-color: var(--wb-accent); background: rgba(57, 255, 20, 0.1); }
 .mwb-board-name { flex: 1 1 100%; min-width: 0; font-weight: 600; overflow-wrap: anywhere; }
 .mwb-board-name small { display: block; margin-top: 2px; }
 .mwb-board-here { align-self: center; font-size: 12px; font-weight: 700; color: var(--wb-accent); }
@@ -346,25 +346,25 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-inst { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; overflow: hidden; pointer-events: none; }
 .mwb-inst:not(.has-any) { display: none; }
 .mwb-inst g[tabindex]:focus { outline: none; }
-.mwb-inst g[tabindex]:focus-visible .mwb-inst-body { stroke: #E36A40; stroke-width: 3; }
+.mwb-inst g[tabindex]:focus-visible .mwb-inst-body { stroke: #39FF14; stroke-width: 3; }
 .mwb-inst-body { fill: rgba(250, 252, 255, 0.72); stroke: #4a5866; stroke-width: 1.5; pointer-events: auto; cursor: move; touch-action: none; }
-.mwb-inst-strip { fill: rgba(227, 106, 64, 0.22); pointer-events: auto; cursor: crosshair; touch-action: none; }
-.mwb-inst-strip:hover { fill: rgba(227, 106, 64, 0.38); }
+.mwb-inst-strip { fill: rgba(57, 255, 20, 0.22); pointer-events: auto; cursor: crosshair; touch-action: none; }
+.mwb-inst-strip:hover { fill: rgba(57, 255, 20, 0.38); }
 .mwb-inst-tick { stroke: #2b3540; stroke-width: 1; pointer-events: none; }
 .mwb-inst-num { font: 600 10px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #2b3540; pointer-events: none; }
 .mwb-inst-num2 { fill: #b8432a; font-size: 9px; }
 .mwb-inst-unit { font: 500 9px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #5c6670; pointer-events: none; }
 .mwb-inst-read { font: 700 14px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1e2622; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
-.mwb-inst-preview { stroke: #E36A40; stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
+.mwb-inst-preview { stroke: #39FF14; stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
 .mwb-inst-knob circle, .mwb-inst-btn circle { fill: #1E2622; stroke: #ECEFE7; stroke-width: 1.5; }
 .mwb-inst-knob, .mwb-inst-btn { pointer-events: auto; cursor: grab; touch-action: none; }
 .mwb-inst-btn { cursor: pointer; }
 .mwb-inst-x { stroke: #ECEFE7; stroke-width: 1.8; fill: none; stroke-linecap: round; pointer-events: none; }
-.mwb-inst-pill rect { fill: #1E2622; stroke: #E36A40; stroke-width: 1.5; }
+.mwb-inst-pill rect { fill: #1E2622; stroke: #39FF14; stroke-width: 1.5; }
 .mwb-inst-pill text { font: 700 12px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #ECEFE7; pointer-events: none; }
-.mwb-inst-hole { fill: #E36A40; stroke: #1e2622; stroke-width: 1.5; pointer-events: none; }
-.mwb-inst-arm { stroke: #E36A40; stroke-width: 2; pointer-events: none; }
-.mwb-inst-pencil { fill: #E36A40; stroke: #1e2622; stroke-width: 1.5; pointer-events: auto; cursor: grab; touch-action: none; }
+.mwb-inst-hole { fill: #39FF14; stroke: #1e2622; stroke-width: 1.5; pointer-events: none; }
+.mwb-inst-arm { stroke: #39FF14; stroke-width: 2; pointer-events: none; }
+.mwb-inst-pencil { fill: #39FF14; stroke: #1e2622; stroke-width: 1.5; pointer-events: auto; cursor: grab; touch-action: none; }
 .mwb-inst-pinhit { fill: rgba(30, 38, 34, 0.12); stroke: #1e2622; stroke-width: 1; pointer-events: auto; cursor: move; touch-action: none; }
 .mwb-inst-ring { stroke: #4a5866; stroke-width: 1; stroke-dasharray: 3 5; pointer-events: none; }
 .mwb-inst-legs { stroke: #4a5866; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; pointer-events: none; }

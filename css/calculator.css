@@ -1,12 +1,12 @@
 /* Mathlete floating calculator (js/calculator.js; spec product-specs/floatingCalculator.md).
    Fixed to the viewport, bottom right, above lesson content. Every rule is scoped under .mcalc,
    so no lab's styles change. Colours follow the site's dark palette and Lock In:
-   ink #ECEFE7 on #1E2622, accent #E36A40. */
+   ink #ECEFE7 on #1E2622, accent #39FF14. */
 .mcalc, .mcalc * { box-sizing: border-box; }
 .mcalc [hidden] { display: none !important; }
 .mcalc {
   --mc-bg: #1E2622; --mc-bg2: #161C19; --mc-ink: #ECEFE7; --mc-muted: #A8B4AA; --mc-line: rgba(236, 239, 231, 0.18);
-  --mc-key: rgba(236, 239, 231, 0.07); --mc-key-hover: rgba(236, 239, 231, 0.14); --mc-accent: #E36A40; --mc-err: #F2A285;
+  --mc-key: rgba(236, 239, 231, 0.07); --mc-key-hover: rgba(236, 239, 231, 0.14); --mc-accent: #39FF14; --mc-err: #F2A285;
   --mc-gap: 16px;
   font-family: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--mc-ink);
@@ -113,8 +113,8 @@
 .mcalc-key:active, .mcalc-key.is-pressed { transform: scale(0.96); }
 .mcalc-key sup { font-size: 0.62em; line-height: 0; }
 .mcalc-key--fn { font-size: 14px; color: #D3DACF; background: rgba(236, 239, 231, 0.04); border-color: rgba(236, 239, 231, 0.08); }
-.mcalc-key--op { color: var(--mc-accent); font-size: 20px; background: rgba(227, 106, 64, 0.1); }
-.mcalc-key--op:hover { background: rgba(227, 106, 64, 0.18); }
+.mcalc-key--op { color: var(--mc-accent); font-size: 20px; background: rgba(57, 255, 20, 0.1); }
+.mcalc-key--op:hover { background: rgba(57, 255, 20, 0.18); }
 .mcalc-key--ctl { color: var(--mc-ink); font-size: 14px; font-weight: 700; background: rgba(236, 239, 231, 0.12); }
 .mcalc-key--eq { grid-column: span 2; background: var(--mc-accent); color: #131815; font-size: 22px; font-weight: 700; }
 .mcalc-key--eq:hover { background: #EC8462; }

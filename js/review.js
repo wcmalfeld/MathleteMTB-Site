@@ -148,7 +148,7 @@
     for (var j = 0; j <= g.yMax; j += 2) { line(x(0), y(j), x(g.xMax), y(j), j ? 0.1 : 0.4); text(L - 6, y(j) + 4, String(j), 'end'); }
     var p = document.createElementNS(NS, 'polyline');
     p.setAttribute('points', g.feet.map(function (pt) { return x(pt[0]).toFixed(1) + ',' + y(pt[1]).toFixed(1); }).join(' '));
-    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#E36A40'); p.setAttribute('stroke-width', '2');
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#39FF14'); p.setAttribute('stroke-width', '2');
     svg.appendChild(p);
     return svg;
   }

@@ -25,7 +25,7 @@
 .rw-rider { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 24px; background: var(--cream); border: 1px solid var(--rule); border-radius: 10px; }
 .rw-rider--basic { box-shadow: inset 0 0 0 2px rgba(141, 186, 116, 0.55); }
 .rw-rider--pro { box-shadow: inset 0 0 0 2px var(--contour), 0 0 0 4px rgba(201, 167, 100, 0.15); }
-.rw-rider--legend { background: radial-gradient(120% 120% at 0% 0%, rgba(201, 167, 100, 0.22), transparent 55%), radial-gradient(100% 100% at 100% 100%, rgba(227, 106, 64, 0.2), transparent 60%), var(--cream); }
+.rw-rider--legend { background: radial-gradient(120% 120% at 0% 0%, rgba(201, 167, 100, 0.22), transparent 55%), radial-gradient(100% 100% at 100% 100%, rgba(57, 255, 20, 0.2), transparent 60%), var(--cream); }
 .rw-rider-art { position: relative; }
 .rw-rider-plate { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; color: var(--lab-deep); background: var(--contour); border-radius: 4px; }
 .rw-rider-title { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(23.5px, 3.12vw, 33px); line-height: 1; text-transform: uppercase; color: var(--ink); }
@@ -36,7 +36,7 @@
 .rw-avatar { display: block; border-radius: 14px; }
 .rw-av-bg { fill: #26302b; }
 .rw-av-contour { fill: none; stroke: rgba(201, 167, 100, 0.35); stroke-width: 1.4; }
-.rw-av-ridge { fill: rgba(227, 106, 64, 0.35); }
+.rw-av-ridge { fill: rgba(57, 255, 20, 0.35); }
 .rw-av-face { fill: #E9C9A8; }
 .rw-av-collar { fill: none; stroke: rgba(13, 17, 15, 0.45); stroke-width: 2; }
 .rw-av-helmet { stroke: rgba(13, 17, 15, 0.35); stroke-width: 1.5; }

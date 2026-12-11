@@ -23,7 +23,7 @@
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
   --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
-  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --steel: #7C8A91;
+  --orange: #39FF14; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --steel: #7C8A91;
   background: var(--bg);
 }
 .cl .ls-logo span { color: var(--orange); }
@@ -31,7 +31,7 @@
 /* ---------- shared bits ---------- */
 .cl .cl-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .cl .cl-presets .ls-btn { min-height: 44px; }
-.cl .cl-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.cl .cl-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
 .cl .cl-note { margin: 4px 0; }
 .cl .cl-notes p { overflow-wrap: anywhere; }
 .cl .cl-facts { margin: 10px 0 0; }
@@ -72,7 +72,7 @@
 .cl .cl-mark { font-family: var(--f-mono); font-size: 13px; white-space: nowrap; }
 .cl .cl-verdict { margin: 8px 0; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--deep); }
 .cl .cl-sentence, .cl .cl-reading { margin: 8px 0; padding: 10px 12px; font-size: 17px; color: var(--ink); background: var(--deep); border-left: 3px solid var(--gold); border-radius: 4px; overflow-wrap: anywhere; }
-.cl .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.45); border-radius: 10px; }
+.cl .cl-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.45); border-radius: 10px; }
 .cl .cl-proof td, .cl .cl-proof th { vertical-align: top; }
 .cl .cl-paragraph { margin: 8px 0; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 6px; overflow-wrap: anywhere; }
 
@@ -101,7 +101,7 @@
 /* ---------- opening art ---------- */
 .cl .cl-open-fig { margin: 0; }
 .cl .cl-open-fig figcaption { margin-top: 6px; }
-.cl .cl-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.cl .cl-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
 .cl .cl-open-notes { margin-top: 12px; }
 
 /* ---------- the Inspection Report ---------- */

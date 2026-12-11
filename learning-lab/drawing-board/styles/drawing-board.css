@@ -23,14 +23,14 @@
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
   --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
-  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #D2491B;
+  --orange: #39FF14; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --blue: #1D5C8C; --hi: #D2491B;
   background: var(--bg);
 }
 .board .ls-logo span { color: var(--orange); }
 
 /* ---------- shared bits ---------- */
 .board .db-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
-.board .db-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.board .db-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(57, 255, 20, 0.3); border-radius: 8px; min-width: 0; }
 .board .db-tile.is-on { border-color: var(--gold); }
 .board .db-tile p { margin: 0; overflow-wrap: anywhere; }
 .board .db-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
@@ -38,7 +38,7 @@
 .board .db-presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .board .db-presets .ls-btn { min-height: 44px; }
 .board .db-presets .db-preset { border-color: var(--gold); }
-.board .db-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.board .db-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
 .board .db-note { margin: 4px 0; }
 .board .db-fig { margin: 10px 0; }
 .board .db-what { margin: 6px 0; }
@@ -98,7 +98,7 @@
 
 /* ---------- opening art ---------- */
 .board .db-open-fig { margin: 0; }
-.board .db-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.board .db-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 6px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
 .board .db-open-notes { margin-top: 12px; }
 
 /* ---------- the chart sheet ---------- */

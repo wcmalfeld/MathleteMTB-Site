@@ -22,18 +22,18 @@
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
   --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
-  --orange: #E36A40; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --dirt: #9A6B3F; --water: #1D5C8C;
+  --orange: #39FF14; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --dirt: #9A6B3F; --water: #1D5C8C;
   background: var(--bg);
 }
 .ro .ls-logo span { color: var(--orange); }
 
 /* ---------- shared bits ---------- */
 .ro .ro-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
-.ro .ro-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(227, 106, 64, 0.3); border-radius: 8px; min-width: 0; }
+.ro .ro-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(57, 255, 20, 0.3); border-radius: 8px; min-width: 0; }
 .ro .ro-tile p { margin: 0; overflow-wrap: anywhere; }
 .ro .ro-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
 .ro .ro-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; }
-.ro .ro-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(227, 106, 64, 0.07); }
+.ro .ro-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
 .ro .ro-note { margin: 4px 0; }
 .ro .ro-notes p { overflow-wrap: anywhere; }
 .ro .ro-facts { margin: 10px 0 0; }
@@ -106,7 +106,7 @@
 /* ---------- opening art ---------- */
 .ro .ro-open-fig { margin: 0; }
 .ro .ro-open-fig figcaption { margin-top: 6px; }
-.ro .ro-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(227, 106, 64, 0.35); border-radius: 6px; }
+.ro .ro-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
 .ro .ro-open-notes { margin-top: 12px; }
 
 /* ---------- the Work-Day Sheet ---------- */

@@ -110,7 +110,8 @@
   .tutor-portrait { max-width: 360px; }
   .tutor-detail-grid { grid-template-columns: 1fr; gap: 36px; }
   .tutor-grid--home:has(> .tutor-card:only-of-type) .tutor-card { grid-template-columns: 1fr; }
-  .tutor-grid--home:has(> .tutor-card:only-of-type) .tutor-card-photo { border-right: 0; border-bottom: 1px solid var(--rule); aspect-ratio: 4 / 3; }
+  /* min-height off: with the 4:3 shape, the desktop 340px minimum forced a 453px-wide photo on phones */
+  .tutor-grid--home:has(> .tutor-card:only-of-type) .tutor-card-photo { border-right: 0; border-bottom: 1px solid var(--rule); aspect-ratio: 4 / 3; min-height: 0; }
 }
 @media (max-width: 560px) {
   .tutor-quick { grid-template-columns: 1fr; gap: 12px; }

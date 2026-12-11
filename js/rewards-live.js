@@ -33,14 +33,14 @@
       '.mtx-host{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;font-family:"Arimo", "Helvetica Neue", Helvetica, Arial,-apple-system,BlinkMacSystemFont,sans-serif}',
       '.mtx-card{pointer-events:auto;min-width:220px;max-width:320px;padding:12px 14px 12px 12px;display:grid;grid-template-columns:36px 1fr auto;gap:2px 10px;align-items:center;background:#1E2622;color:#ECEFE7;border:1px solid rgba(236,239,231,.18);border-left:3px solid #8DBA74;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}',
       '.mtx-card.mtx-in{opacity:0;transform:translateY(10px)}',
-      '.mtx-card--goal{border-left-color:#E36A40}.mtx-card--level{border-left-color:#C9A764}.mtx-card--badge{border-left-color:#86B6D4}',
+      '.mtx-card--goal{border-left-color:#39FF14}.mtx-card--level{border-left-color:#C9A764}.mtx-card--badge{border-left-color:#86B6D4}',
       '.mtx-icon{grid-row:span 2;width:36px;height:36px}',
       '.mtx-title{margin:0;font:800 14px/1.1 "Arimo", "Helvetica Neue", Helvetica, Arial,"Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase}',
       '.mtx-text{margin:0;font-size:13px;line-height:1.35;color:#D3DACF}',
       '.mtx-bar{grid-column:2/4;height:6px;margin-top:6px;background:rgba(236,239,231,.12);border-radius:3px;overflow:hidden}',
       '.mtx-bar span{display:block;height:100%;background:#8DBA74;border-radius:3px}',
       '.mtx-x{grid-row:1;grid-column:3;align-self:start;background:none;border:0;color:#A8B4AA;font-size:18px;line-height:1;cursor:pointer;padding:0 0 0 6px}',
-      '.mtx-x:focus-visible{outline:2px solid #E36A40;outline-offset:2px}',
+      '.mtx-x:focus-visible{outline:2px solid #39FF14;outline-offset:2px}',
       '.mtx-card a{color:#ECEFE7}',
       '@media (prefers-reduced-motion:reduce){.mtx-card{transition:none}}',
       '@media (max-width:480px){.mtx-host{left:12px;right:12px;bottom:12px;align-items:stretch}.mtx-card{max-width:none}}'
@@ -51,7 +51,7 @@
   var NS = 'http://www.w3.org/2000/svg';
   var ICONS = {
     xp: [['path', 'M18 4 L22 14 L33 14 L24 21 L27 32 L18 25 L9 32 L12 21 L3 14 L14 14 Z', '#8DBA74']],
-    goal: [['path', 'M18 3 C24 11 28 14 28 21 A10 10 0 0 1 8 21 C8 16 11 13 13 9 C14 14 16 15 18 15 C17 10 17 6 18 3 Z', '#E36A40'], ['path', 'M18 18 C21 22 22 24 22 26 A4 4 0 0 1 14 26 C14 24 16 21 18 18 Z', '#F3C26B']],
+    goal: [['path', 'M18 3 C24 11 28 14 28 21 A10 10 0 0 1 8 21 C8 16 11 13 13 9 C14 14 16 15 18 15 C17 10 17 6 18 3 Z', '#39FF14'], ['path', 'M18 18 C21 22 22 24 22 26 A4 4 0 0 1 14 26 C14 24 16 21 18 18 Z', '#F3C26B']],
     level: [['path', 'M3 30 L13 14 L19 22 L24 15 L33 30 Z', '#C9A764'], ['path', 'M24 15 L24 5 L31 8 L24 10', '#ECEFE7']],
     badge: [['circle', '18,14,10', '#86B6D4'], ['path', 'M12 22 L9 33 L18 28 L27 33 L24 22', '#86B6D4']],
     shield: [['path', 'M18 3 L31 8 C31 20 26 28 18 33 C10 28 5 20 5 8 Z', '#86B6D4']]

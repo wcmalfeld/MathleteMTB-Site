@@ -37,7 +37,7 @@
 .lsn .ms-missions { display: grid; gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); }
 .lsn .ms-mcard { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--in); }
 .lsn .ms-mcard.is-done { border-top-color: var(--ok); }
-.lsn .ms-mcard--final { border-top-color: var(--ice); background: linear-gradient(180deg, rgba(227, 106, 64, 0.08), transparent 60%), var(--panel); }
+.lsn .ms-mcard--final { border-top-color: var(--ice); background: linear-gradient(180deg, rgba(57, 255, 20, 0.08), transparent 60%), var(--panel); }
 .lsn .ms-mcard--final.is-locked { border-top-color: var(--rule); }
 .lsn .ms-mcard--final.is-done { border-top-color: var(--ok); }
 .lsn .ms-mcard-n { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }

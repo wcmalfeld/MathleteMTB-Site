@@ -234,7 +234,7 @@
 
   // ---------------------------------------------------------------- the button
   var css = document.createElement('link');
-  css.rel = 'stylesheet'; css.href = new URL('css/lock-in.css?v=1', ROOT).href;
+  css.rel = 'stylesheet'; css.href = new URL('css/lock-in.css?v=2', ROOT).href;
   document.head.appendChild(css);
 
   function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
