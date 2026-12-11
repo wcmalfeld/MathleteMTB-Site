@@ -57,4 +57,22 @@
 
   form.hidden = false;
   apply();
+
+  // Arriving at #tools (or a #tool-… card) on a page that fills in other sections
+  // after loading (the Resources library): content appearing above would push the
+  // tools out of view, so keep them in place for a few seconds, until the visitor
+  // scrolls, taps or types.
+  var target = location.hash && document.getElementById(location.hash.slice(1));
+  if (target && 'ResizeObserver' in window) {
+    var held = true;
+    var release = function () { held = false; ro.disconnect(); };
+    var ro = new ResizeObserver(function () {
+      if (held && Math.abs(target.getBoundingClientRect().top - 90) > 40) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    ro.observe(document.body);
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) {
+      window.addEventListener(ev, release, { once: true, passive: true });
+    });
+    setTimeout(release, 6000);
+  }
 })();

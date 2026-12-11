@@ -85,7 +85,6 @@ ${body}
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
       <a href="login.html" data-auth-show="guest">Member login</a>
-      <a href="https://www.willmalfeld.com" target="_blank" rel="noopener">willmalfeld.com</a>
     </span>
   </div>
 </footer>
@@ -208,7 +207,7 @@ ${noScript}
 </section>`;
   return page({ path: 'resources/', depth: 1, styles: ['css/lab.css?v=21'], title: 'Resources | Study Skills, Problem Solving & Math Tools | Mathlete',
     description: 'Explore tools, ideas, and resources to help you become a better student, a stronger problem solver, and a more confident learner.',
-    body, scripts: ['js/library.js?v=2', 'js/lab.js?v=2'] });
+    body, scripts: ['js/library.js?v=2', 'js/lab.js?v=3'] });
 }
 
 // The tool cards build-lab.mjs last wrote into resources/index.html (kept as they are).
