@@ -21,3 +21,7 @@ private-content/
 # Original video footage: large source files, kept local only (web copies live in each lab's assets/)
 assets/videos/BenLaBassa.MP4
 assets/videos/Joe_chile.MP4
+# All source footage (any new file dropped in assets/videos/), and camera raw photos
+assets/videos/
+*.RW2
+*.rw2
