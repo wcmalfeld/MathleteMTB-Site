@@ -57,7 +57,7 @@ const MANIFEST = 'content/teacher-curriculum/lessons.json';
 const BUNDLE = 'private-content/build/teacher-lessons.json';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-const V = { site: 18, lab: 12, classes: 7, tc: 4 };
+const V = { site: 18, lab: 13, classes: 7, tc: 4 };
 
 // ---------- rich text to HTML (same markup as js/teacher-curriculum/math.js) ----------
 const SPECIAL = { frac: 1, sqrt: 1, sup: 1, sub: 1, over: 1, arrow: 1, grp: 1 };

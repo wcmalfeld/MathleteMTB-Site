@@ -78,7 +78,7 @@
       kicker = 'Get rolling';
       title = game ? 'Play a round of ' + game : 'Pick a game';
       why = 'Nothing logged yet this week. Every answer you give while logged in is saved here.';
-      href = game ? S.gameUrl(r.game_id) : 'index.html#tools'; link = game ? 'Play ' + game : 'See the games'; time = game ? S.gameMinutes(r.game_id) : null;
+      href = game ? S.gameUrl(r.game_id) : 'resources/#tools'; link = game ? 'Play ' + game : 'See the games'; time = game ? S.gameMinutes(r.game_id) : null;
     }
     return el('li', null, el('div', { class: 'rec' },
       el('p', { class: 'rec-kicker' }, kicker + (time ? ' · ' + time : '')),
@@ -141,7 +141,7 @@
     } else {
       skills.body.appendChild(el('div', { class: 'student-empty' },
         el('p', null, 'No skills to show yet. They appear here as you answer questions in the games.'),
-        el('p', null, el('a', { class: 'button', href: 'index.html#tools' }, 'Pick a game'))));
+        el('p', null, el('a', { class: 'button', href: 'resources/#tools' }, 'Pick a game'))));
     }
     main.appendChild(skills);
 

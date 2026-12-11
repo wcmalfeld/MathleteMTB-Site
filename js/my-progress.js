@@ -74,7 +74,7 @@
     }
     var empty = el('div', { class: 'student-empty', hidden: true },
       el('p', null, 'No answers saved yet. Play a game while you’re logged in and they’ll show up here.'),
-      el('p', null, el('a', { class: 'button', href: 'index.html#tools' }, 'Pick a game')));
+      el('p', null, el('a', { class: 'button', href: 'resources/#tools' }, 'Pick a game')));
     select.addEventListener('change', function () { load(true); });
     more.addEventListener('click', function () { load(false); });
     sec.body.appendChild(el('div', { class: 'student-filters' }, el('label', { for: 'history-game' }, 'Game', select)));

@@ -62,7 +62,7 @@
   // Where to play it: public games at their address, members-only ones through the player.
   function gameUrl(id) {
     var t = tool(id);
-    if (!t || t.status !== 'live') return 'index.html#tools';
+    if (!t || t.status !== 'live') return 'resources/#tools';
     return t.access === 'public' ? t.url : 'tool.html?id=' + encodeURIComponent(t.id);
   }
   function gameMinutes(id) { var t = tool(id); return t && t.minutes ? t.minutes : null; }
@@ -149,7 +149,7 @@
     learning: [
       { id: 'dashboard', href: 'dashboard.html', label: 'Dashboard' },
       { id: 'rewards', href: 'rewards.html', label: 'Rewards' },
-      { id: 'play', href: 'index.html#tools', label: 'Play' },
+      { id: 'play', href: 'resources/#tools', label: 'Play' },
       { id: 'progress', href: 'my-progress.html', label: 'My Progress' },
       { id: 'review', href: 'review.html', label: 'Review My Mistakes' },
       { id: 'goals', href: 'goals.html', label: 'My Goals' }
@@ -251,7 +251,7 @@
       told ? err.message : missing ? 'This page isn’t switched on yet (the database is missing the latest update).' : 'Check your connection and try again.',
       tabSet === 'riding'
         ? [{ href: location.href, label: 'Try again', primary: true }, { href: 'index.html', label: 'Back to the Lab' }]
-        : [{ href: location.href, label: 'Try again', primary: true }, { href: 'index.html#tools', label: 'Go and play' }]);
+        : [{ href: location.href, label: 'Try again', primary: true }, { href: 'resources/#tools', label: 'Go and play' }]);
   }
 
   window.MathleteStudent = {

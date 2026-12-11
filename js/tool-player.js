@@ -41,7 +41,7 @@
     location.replace('login.html?reason=' + reason + '&next=' + encodeURIComponent(here));
   }
 
-  var BACK = { href: 'index.html#tools', label: 'Back to learning tools' };
+  var BACK = { href: 'resources/#tools', label: 'Back to learning tools' };
 
   if (!tool) {
     return showState('Tool not found', 'That learning tool doesn’t exist. It may have moved.', [BACK]);

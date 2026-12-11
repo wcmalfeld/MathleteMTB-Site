@@ -1,7 +1,9 @@
 // Learning Lab dashboard: filter the tool cards by activity, math subject,
 // level and length. Without JavaScript the filters stay hidden and every
 // card shows. Filters are kept in the address (?subjects=physics) so a
-// filtered view can be linked to.
+// filtered view can be linked to. On a page that has other filters too (the
+// Resources library), the form's data-param-prefix (e.g. "tool-") keeps the
+// two sets of address settings apart, and each leaves the other's alone.
 (function () {
   'use strict';
 
@@ -12,6 +14,7 @@
   var empty = document.querySelector('[data-lab-empty]');
   var clear = document.querySelector('[data-lab-clear]');
   var selects = Array.prototype.slice.call(form.querySelectorAll('select'));
+  var prefix = form.getAttribute('data-param-prefix') || '';
 
   function matches(card, name, value) {
     if (!value) return true;
@@ -33,8 +36,8 @@
   }
 
   function syncAddress() {
-    var params = new URLSearchParams();
-    selects.forEach(function (s) { if (s.value) params.set(s.name, s.value); });
+    var params = new URLSearchParams(location.search);
+    selects.forEach(function (s) { params.delete(prefix + s.name); if (s.value) params.set(prefix + s.name, s.value); });
     var q = params.toString();
     try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
   }
@@ -42,7 +45,7 @@
   // Start from the address, ignoring values that aren't options.
   var initial = new URLSearchParams(location.search);
   selects.forEach(function (s) {
-    var v = initial.get(s.name);
+    var v = initial.get(prefix + s.name);
     if (v && s.querySelector('option[value="' + CSS.escape(v) + '"]')) s.value = v;
   });
 

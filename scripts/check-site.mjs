@@ -529,7 +529,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check(`Berm Lab question kinds match supabase/progress.sql (${kinds.length})`, kinds.length > 0 && kinds.join() === sqlKinds.join(), `lab: ${kinds.join(' ')} | sql: ${sqlKinds.join(' ')}`);
   const t = tools.find(x => x.id === 'berm-lab');
   check('Berm Lab is a live public tool in The Lab → Engineering Lab, with its card image', !!t && t.status === 'live' && t.access === 'public' && t.category === 'engineering' && existsSync(root + t.image) && t.url.endsWith('/learning-lab/berm-lab/'));
-  check('Berm Lab is listed on the Lab home and the Engineering Lab page, and its placeholder is gone', read('index.html').includes('learning-lab/berm-lab/') && read('learning-lab/engineering/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
+  check('Berm Lab is listed in All tools (Resources) and on the Engineering Lab page, and its placeholder is gone', read('resources/index.html').includes('learning-lab/berm-lab/') && read('learning-lab/engineering/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
 }
 
 // ---- The knowledge base (CLAUDE.md, .claude/skills, curriculum/, lesson-specifications/) ----
@@ -869,15 +869,21 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
 }
 
 // ---- home pages (the Lab, and Mathlete Ski) ----
+function siteFilesForTools() {
+  return execSync('git ls-files "*.html" "js/*.js" "scripts/build-*.mjs"', { cwd: root, encoding: 'utf8' }).split('\n').filter(f => f && !f.startsWith('private-content/') && existsSync(root + f));
+}
 const index = read('index.html');
-// Each sport's tools are on its own home page (MTB: index.html, Ski: ski/index.html).
-const cards = ['index.html', 'ski/index.html'].flatMap(f => [...read(f).matchAll(/<article\b[^>]*\bdata-lab-tool="([^"]+)"/g)].map(m => m[1]));
+// Each sport's tools are on its own tools page (MTB: resources/index.html, Ski: ski/index.html).
+const toolPages = Object.values(SPORTS).map(x => x.tools || x.home);
+const cards = toolPages.flatMap(f => [...read(f).matchAll(/<article\b[^>]*\bdata-lab-tool="([^"]+)"/g)].map(m => m[1]));
 const liveIds = tools.filter(t => t.status === 'live').map(t => t.id);
-check('Every live tool has a card on its sport’s home page', liveIds.every(id => cards.includes(id)), liveIds.filter(id => !cards.includes(id)).join(', '));
-check('Every card on the home pages is a live tool in the config', cards.every(id => liveIds.includes(id)), cards.filter(id => !liveIds.includes(id)).join(', '));
+check('Every live tool has a card on its sport’s tools page (MTB: Resources → All tools)', liveIds.every(id => cards.includes(id)), liveIds.filter(id => !cards.includes(id)).join(', '));
+check('Every tool card is a live tool in the config', cards.every(id => liveIds.includes(id)), cards.filter(id => !liveIds.includes(id)).join(', '));
 const noDetails = tools.filter(t => t.status === 'live' && !existsSync(root + detailsPath(t))).map(t => t.id);
 check('Every live tool has a description in content/tool-details/', noDetails.length === 0, noDetails.join(', '));
-check('No private tool file is linked from the home page', priv.every(t => !index.includes(t.file)));
+check('No private tool file is linked from the home page or the tools page', priv.every(t => toolPages.concat('index.html').every(f => !read(f).includes(t.file))));
+check('The MTB home page links to All tools on the Resources page, and no longer lists the tools', index.includes('href="resources/#tools"') && !/data-lab-tool=/.test(index) && !/BUILD:lab-tools/.test(index));
+check('Nothing links to the old home-page tool list (index.html#tools)', !siteFilesForTools().some(f => read(f).includes('index.html#tools')), siteFilesForTools().filter(f => read(f).includes('index.html#tools')).join(', '));
 
 // ---- script order on pages ----
 const labPages = renderLab();
@@ -916,7 +922,7 @@ const skiAnchors = [...ski.matchAll(/href="(?:ski\/)?#([^"]*)"/g)];
 check('ski/index.html in-page links say ski/#..., and every one has a target',
   skiAnchors.every(m => m[1] === '' || m[0].startsWith('href="ski/#')) && skiAnchors.filter(m => m[1]).every(m => ski.includes(`id="${m[1]}"`)),
   skiAnchors.filter(m => m[1] && (!m[0].startsWith('href="ski/#') || !ski.includes(`id="${m[1]}"`))).map(m => m[0]).join(', '));
-check('learning-lab/ redirects to the home page', /http-equiv="refresh" content="0; url=\.\.\/"/.test(labPages[REDIRECT]));
+check('learning-lab/ redirects to All tools on the Resources page', /http-equiv="refresh" content="0; url=\.\.\/resources\/#tools"/.test(labPages[REDIRECT]));
 
 if (process.argv.includes('--online')) {
   // node:https rather than fetch, so this runs on older Node too.

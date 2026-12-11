@@ -468,3 +468,6 @@ body.lab--ski { --moss: #8EC5E0; }
   .field-notes-grid, .field-notes-grid--four { grid-template-columns: 1fr; gap: 24px; }
   .field-notes--single { grid-template-columns: 1fr; gap: 24px; }
 }
+
+/* Home: the link to the full tool list, which now lives on the Resources page */
+.lab-all-tools { margin: 28px 0 0; }

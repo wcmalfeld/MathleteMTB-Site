@@ -20,6 +20,9 @@
 .lib-search { display: flex; gap: 10px; max-width: 640px; margin-top: 30px; }
 .lib-search-input { flex: 1; min-width: 0; font-size: 17px; }
 .lib-manage-link { margin: 18px 0 0; }
+.lib-tools-link { margin: 18px 0 0; }
+/* The Mathlete Lab's "All tools" list (moved here from the home page, 2026-12-10) */
+.library #tools { border-top: 1px solid var(--rule); }
 .lib-crumbs ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 22px; padding: 0;
   font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; }
 .lib-crumbs li { display: flex; align-items: center; color: var(--ink-soft); }

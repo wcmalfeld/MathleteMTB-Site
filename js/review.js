@@ -370,7 +370,7 @@
     if (!items.length) {
       wrap.appendChild(el('div', { class: 'student-empty' },
         el('p', null, 'No mistakes saved. Play a game while you’re logged in; anything you miss shows up here.'),
-        el('p', null, el('a', { class: 'button', href: 'index.html#tools' }, 'Pick a game'))));
+        el('p', null, el('a', { class: 'button', href: 'resources/#tools' }, 'Pick a game'))));
       return;
     }
 

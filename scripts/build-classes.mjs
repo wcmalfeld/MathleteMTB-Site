@@ -50,7 +50,7 @@ export function sportView(sport, model) {
     others: t => SPORTS.filter(o => o.id !== sport).map(o => ({ sport: o, acts: t.activities.filter(a => a.sport === o.id) })).filter(g => g.acts.length),
     courseActs: c => new Set(c.units.flatMap(u => u.topics.flatMap(t => own(t).map(a => a.id)))),
     crumbRoot: main ? [{ label: 'Courses', href: 'classes/' }] : [{ label: s.brand, href: s.home }, { label: 'Courses', href: pre + 'classes/' }],
-    labHome: main ? 'index.html#tools' : s.home + '#labs',
+    labHome: main ? 'resources/#tools' : s.home + '#labs',
     depth: main ? 0 : s.home.split('/').filter(Boolean).length,
     courses: model.courses.filter(offers)
   };
@@ -103,7 +103,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=18">
-<link rel="stylesheet" href="css/lab.css?v=15">
+<link rel="stylesheet" href="css/lab.css?v=16">
 <link rel="stylesheet" href="css/classes.css?v=12">
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
@@ -242,7 +242,7 @@ function landing(model, v) {
     <div class="lab-section-head"><h2 class="label" id="courses-title">Math courses</h2></div>
     <ul class="cls-courses">${cards}
     </ul>
-    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. Looking for standalone games and simulations? They’re in <a href="index.html#tools">the Lab</a>.</p>
+    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. Looking for standalone games and simulations? They’re in <a href="resources/#tools">Resources, under All tools</a>.</p>
   </div>
 </section>
 

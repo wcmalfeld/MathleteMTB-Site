@@ -61,8 +61,9 @@
     }
     function filtering(s) { return !!(s.q || s.category || s.type || s.subject || s.tag || s.grade || s.difficulty); }
     function syncUrl(s) {
-      var u = new URLSearchParams();
-      Object.keys(s).forEach(function (k) { if (s[k] && !(k === 'sort' && s[k] === 'recent')) u.set(k, s[k]); });
+      // Keep other settings in the address (the All tools filters on this page).
+      var u = new URLSearchParams(location.search);
+      Object.keys(s).forEach(function (k) { u.delete(k); if (s[k] && !(k === 'sort' && s[k] === 'recent')) u.set(k, s[k]); });
       var qs = u.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     }
