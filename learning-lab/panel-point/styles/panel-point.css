@@ -10,15 +10,15 @@
    marks, right angles a square and parallel lines arrow marks, always
    with words in the caption, never colour alone.
    ============================================================ */
-/* Public Sans has no ∠, ≅, ∼, √ or △: these few symbols come from a system math font (spec B2). */
+/* The text font may not have ∠, ≅, ∼, √ or △: these few symbols come from a system math font (spec B2). */
 @font-face {
   font-family: 'Panel Symbols';
   src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
   unicode-range: U+2220, U+2245, U+223C, U+221A, U+25B3, U+2248, U+2032;
 }
 .panel {
-  --f-body: 'Panel Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'Panel Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-body: 'Panel Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Panel Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   font-family: var(--f-body);
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;

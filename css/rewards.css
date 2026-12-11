@@ -28,9 +28,9 @@
 .rw-rider--legend { background: radial-gradient(120% 120% at 0% 0%, rgba(201, 167, 100, 0.22), transparent 55%), radial-gradient(100% 100% at 100% 100%, rgba(227, 106, 64, 0.2), transparent 60%), var(--cream); }
 .rw-rider-art { position: relative; }
 .rw-rider-plate { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 7px; color: var(--lab-deep); background: var(--contour); border-radius: 4px; }
-.rw-rider-title { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(30px, 4vw, 42px); line-height: 1; text-transform: uppercase; color: var(--ink); }
+.rw-rider-title { margin: 0; font-family: var(--f-display); font-weight: 900; font-size: clamp(23.5px, 3.12vw, 33px); line-height: 1; text-transform: uppercase; color: var(--ink); }
 .rw-xp { margin: 10px 0 0; font-size: 16px; color: var(--text); }
-.rw-xp strong { font-family: var(--f-display); font-size: 28px; font-weight: 800; color: var(--ink); }
+.rw-xp strong { font-family: var(--f-display); font-size: 22px; font-weight: 800; color: var(--ink); }
 
 /* avatar */
 .rw-avatar { display: block; border-radius: 14px; }
@@ -49,7 +49,7 @@
 @media (max-width: 560px) { .rw-streak { grid-template-columns: 1fr; } .rw-rider { grid-template-columns: 1fr; justify-items: start; } }
 .rw-streak-main { display: grid; justify-items: start; align-content: start; gap: 6px; }
 .rw-streak-count { margin: 0; display: flex; align-items: baseline; gap: 8px; }
-.rw-streak-count strong { font-family: var(--f-display); font-weight: 900; font-size: 64px; line-height: 0.9; color: var(--ink); }
+.rw-streak-count strong { font-family: var(--f-display); font-weight: 900; font-size: 50px; line-height: 0.9; color: var(--ink); }
 .rw-streak-count span { font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
 .rw-streak-msg { margin: 0; font-size: 15px; line-height: 1.5; color: var(--text); }
 .rw-flame-outer { fill: #3A4440; }
@@ -61,7 +61,7 @@
 @keyframes rw-flicker { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.04, 0.97) rotate(-1.5deg); } }
 @keyframes rw-pop { 0% { transform: scale(.6); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
 .rw-goal-num { margin: 4px 0 0; font-size: 16px; color: var(--text); }
-.rw-goal-num strong { font-family: var(--f-display); font-size: 30px; font-weight: 800; color: var(--ink); }
+.rw-goal-num strong { font-family: var(--f-display); font-size: 23.5px; font-weight: 800; color: var(--ink); }
 
 /* week calendar */
 .rw-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; list-style: none; margin: 16px 0 0; padding: 0; }
@@ -87,7 +87,7 @@
 .rw-goal-option[aria-checked="true"] .rw-goal-name::after { content: ' ✓'; color: var(--blaze); }
 .rw-goal-option[disabled] { opacity: .5; cursor: not-allowed; }
 .rw-goal-option:focus-visible { outline: 2px solid var(--blaze); outline-offset: 2px; }
-.rw-goal-name { font-family: var(--f-display); font-weight: 800; font-size: 22px; text-transform: uppercase; }
+.rw-goal-name { font-family: var(--f-display); font-weight: 800; font-size: 17px; text-transform: uppercase; }
 .rw-goal-xp { font-family: var(--f-mono); font-size: 13px; color: var(--moss); }
 .rw-goal-desc { font-size: 14px; color: var(--ink-soft); }
 
@@ -95,7 +95,7 @@
 .rw-trail { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; position: relative; }
 .rw-trail::before { content: ''; position: absolute; left: 5%; right: 5%; top: 18px; height: 2px; background: repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 12px); }
 .rw-trail-stop { position: relative; display: grid; justify-items: center; text-align: center; gap: 6px; padding: 0 2px; }
-.rw-trail-dot { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: var(--f-display); font-weight: 800; font-size: 18px; background: var(--lab-deep); border: 2px solid var(--rule); color: var(--ink-soft); }
+.rw-trail-dot { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: var(--f-display); font-weight: 800; font-size: 14px; background: var(--lab-deep); border: 2px solid var(--rule); color: var(--ink-soft); }
 .rw-trail-stop--past .rw-trail-dot { background: var(--moss); border-color: var(--moss); color: var(--lab-deep); }
 .rw-trail-stop--now .rw-trail-dot { background: var(--contour); border-color: var(--contour); color: var(--lab-deep); box-shadow: 0 0 0 5px rgba(201, 167, 100, 0.2); }
 .rw-trail-name { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.25; }
@@ -111,7 +111,7 @@
 .rw-xp-panel .stat-row { margin-bottom: 18px; }
 .rw-ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .rw-ledger li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--rule-soft); }
-.rw-ledger-xp { font-family: var(--f-display); font-weight: 800; font-size: 20px; color: var(--moss); }
+.rw-ledger-xp { font-family: var(--f-display); font-weight: 800; font-size: 15.5px; color: var(--moss); }
 .rw-ledger-xp--zero { color: var(--ink-soft); }
 .rw-ledger-what { color: var(--ink); }
 .rw-ledger-what small { display: block; font-size: 13px; color: var(--ink-soft); }
@@ -171,7 +171,7 @@
 .rw-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 20px; align-items: center; padding: 16px 20px; text-decoration: none; color: var(--ink); background: var(--cream); border: 1px solid var(--rule); border-left: 3px solid var(--blaze); border-radius: 10px; }
 .rw-strip:hover { border-color: var(--ink); border-left-color: var(--blaze); }
 .rw-strip-streak { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-soft); }
-.rw-strip-streak strong { font-family: var(--f-display); font-size: 32px; font-weight: 900; color: var(--ink); }
+.rw-strip-streak strong { font-family: var(--f-display); font-size: 25px; font-weight: 900; color: var(--ink); }
 .rw-strip-goal .rw-meta { margin: 0; }
 .rw-strip-goal .rw-bar { margin-top: 6px; }
 .rw-strip-level { display: grid; font-weight: 700; text-align: right; }

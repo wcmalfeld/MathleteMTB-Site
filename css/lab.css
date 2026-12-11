@@ -55,7 +55,7 @@
 .lab-cat-name {
   font-family: var(--f-display);
   font-weight: 800;
-  font-size: 28px;
+  font-size: 22px;
   line-height: 0.95;
   text-transform: uppercase;
   margin: 0;
@@ -176,7 +176,7 @@
 /* in-development placeholders */
 .lab-soon .tool-card-body { padding: 22px; }
 .lab-soon .tool-card-title { font-size: 24px; }
-.lab-soon-head { margin: 48px 0 16px; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2.4vw, 28px); text-transform: uppercase; color: var(--ink); }
+.lab-soon-head { margin: 48px 0 16px; font-family: var(--f-display); font-weight: 800; font-size: clamp(17px, 1.872vw, 22px); text-transform: uppercase; color: var(--ink); }
 
 /* ---------- section heads on dark ---------- */
 .lab .section + .section { border-top-color: var(--rule); }
@@ -217,7 +217,7 @@
 .lab-cta-title {
   font-family: var(--f-display);
   font-weight: 900;
-  font-size: clamp(36px, 5vw, 60px);
+  font-size: clamp(28px, 3.9vw, 47px);
   line-height: 0.92;
   text-transform: uppercase;
   margin: 0 0 18px;
@@ -238,11 +238,11 @@
   gap: 14px;
   font-family: var(--f-serif);
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(18px, 1.9vw, 22px);
   line-height: 1.3;
-  letter-spacing: 0.01em;
-  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+  color: var(--ink);
   margin: 20px 0 0;
 }
 .hero-slogan::before, .hero-slogan::after { content: ''; width: 36px; height: 1px; background: var(--contour); opacity: 0.7; flex-shrink: 0; }
@@ -421,7 +421,7 @@ body.lab--ski { --moss: #8EC5E0; }
 
 .ride-section { padding: 48px 0; }
 .ride-body p, .ride-body li, .ride-body dd { font-size: 17px; line-height: 1.6; }
-.ride-h { margin: 22px 0 6px; font-family: var(--f-display); font-size: 22px; text-transform: uppercase; color: var(--ink); }
+.ride-h { margin: 22px 0 6px; font-family: var(--f-display); font-size: 17px; text-transform: uppercase; color: var(--ink); }
 .ride-h:first-child { margin-top: 0; }
 .ride-flag {
   padding: 10px 14px;
@@ -449,7 +449,7 @@ body.lab--ski { --moss: #8EC5E0; }
 .field-notes { grid-column: 1 / -1; padding-top: 30px; border-top: 1px solid var(--rule); }
 .field-notes-head { max-width: 560px; margin-bottom: 22px; }
 .field-notes-head .kicker { margin-bottom: 8px; }
-.field-notes-title { margin: 0 0 8px; font-family: var(--f-display); font-size: clamp(22px, 2.4vw, 28px); line-height: 1.1; color: var(--ink); }
+.field-notes-title { margin: 0 0 8px; font-family: var(--f-display); font-size: clamp(17px, 1.872vw, 22px); line-height: 1.1; color: var(--ink); }
 .field-notes-lede { margin: 0; color: var(--ink-soft); }
 /* Portrait 3:4, portrait 3:4, landscape ~1.53:1: these column widths
    make all three photos the same height. */

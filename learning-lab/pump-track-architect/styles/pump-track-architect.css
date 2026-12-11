@@ -67,7 +67,7 @@
 
 /* ---------- design studio ---------- */
 .pta .pta-studio { margin: 0 0 18px; padding: 16px; background: var(--bp); border: 1px solid rgba(142, 197, 224, 0.25); border-radius: 14px; }
-.pta .pta-brand { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.05em; color: var(--gold); }
+.pta .pta-brand { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(17px, 3.12vw, 26.5px); letter-spacing: 0.05em; color: var(--gold); }
 .pta .pta-sub { margin: 2px 0 10px; color: var(--sky); }
 .pta .pta-track { display: block; width: 100%; height: auto; margin: 6px 0 12px; }
 .pta .pta-track-dirt { fill: var(--dirt); fill-opacity: 0.7; }
@@ -78,7 +78,7 @@
 .pta .pta-career { margin: 12px 0; padding: 12px 14px; background: #0B100D; border: 1px dashed rgba(232, 188, 78, 0.45); border-radius: 10px; }
 .pta .pta-career p { margin: 0 0 6px; }
 .pta .pta-career-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
-.pta .pta-career-n { font-family: var(--f-display); font-size: 20px; color: var(--ink); }
+.pta .pta-career-n { font-family: var(--f-display); font-size: 15.5px; color: var(--ink); }
 
 /* ---------- spec sheet ---------- */
 .pta .pta-spec { display: grid; gap: 6px; margin: 10px 0; }
@@ -92,7 +92,7 @@
 .pta .pta-cert { padding: 16px; border: 2px dashed rgba(236, 239, 231, 0.25); border-radius: 12px; }
 .pta .pta-cert.is-on { border: 2px solid var(--gold); background: rgba(232, 188, 78, 0.06); }
 .pta .pta-cert p { margin: 0 0 6px; }
-.pta .pta-cert-h { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.08em; font-size: 20px; color: var(--gold); }
+.pta .pta-cert-h { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.08em; font-size: 15.5px; color: var(--gold); }
 
 @media (max-width: 720px) {
   .pta .pta-spec div { grid-template-columns: minmax(0, 1fr); gap: 2px; }

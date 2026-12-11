@@ -18,7 +18,7 @@
 .mtl .mt-axlabel, .mtl .mt-axname { fill: var(--text); font-family: var(--f-mono); font-size: 12px; }
 .mtl .mt-axname { font-style: italic; font-size: 14px; }
 .mtl .mt-scale { fill: var(--unk); font-family: var(--f-mono); font-size: 11px; }
-.mtl .mt-quad-label { fill: rgba(232, 188, 78, 0.35); font-family: var(--f-display); font-weight: 800; font-size: 30px; }
+.mtl .mt-quad-label { fill: rgba(232, 188, 78, 0.35); font-family: var(--f-display); font-weight: 800; font-size: 23.5px; }
 .mtl .mt-path { fill: none; stroke: var(--unk); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 7 6; }
 .mtl .mt-line { stroke: var(--in); stroke-width: 3; }
 .mtl .mt-pt circle { fill: var(--ink); stroke: var(--deep); stroke-width: 2; }

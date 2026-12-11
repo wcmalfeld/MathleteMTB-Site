@@ -11,7 +11,7 @@
 <meta name="description" content="Be the team's race analyst: crunch ride data, graph the field and decide who gets picked to race.">
 <link rel="canonical" href="https://www.mathletemtb.com/learning-lab/strava-showdown/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* Layout: race-day analyst desk — a pinned race bib as the masthead, ride summary cards like app screens, an analyst sheet and a live distance–time plot. */
 :root{
@@ -20,8 +20,8 @@
   --bib:#FFFFFF; --bib-ink:#141B24; --bib-band:#1F5FD1;
   --good:#22844A; --bad:#B42A21; --good-soft:#DDF0E3; --bad-soft:#F8E0DD;
   --r1:#1F5FD1; --r2:#C2410C; --r3:#15803D; --r4:#7C3AED; --r5:#B45309; --r6:#0E7490;
-  --display:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Overpass Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Arimo", "Helvetica Neue", Helvetica, Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Arimo", "Helvetica Neue", Helvetica, Arial,ui-monospace,"SF Mono",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#0E131A; --surface:#161D27; --sunk:#111821; --ink:#E4E9F0; --muted:#98A5B6; --line:#2A3544; --grid:#1E2733;
@@ -482,11 +482,11 @@ function plotSVG(){
   const {xMax,yMax} = plotBounds(), W=760, H=430, pl=58, pr=20, pt=16, pb=50;
   const sx = t => pl + t/xMax*(W-pl-pr), sy = d => pt + (1-d/yMax)*(H-pt-pb);
   let g = '';
-  for (let t=0; t<=xMax; t+=5){ const major = t%10===0; g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--grid)" stroke-width="${major?1.2:.6}"/>`; if (major) g += `<text x="${sx(t)}" y="${H-pb+18}" text-anchor="middle" font-size="12" font-family="Overpass Mono, monospace" fill="var(--muted)">${t}</text>`; }
-  for (let d=0; d<=yMax; d+=1){ const major = d%2===0; g += `<line x1="${pl}" x2="${W-pr}" y1="${sy(d)}" y2="${sy(d)}" stroke="var(--grid)" stroke-width="${major?1.2:.6}"/>`; if (major) g += `<text x="${pl-8}" y="${sy(d)+4}" text-anchor="end" font-size="12" font-family="Overpass Mono, monospace" fill="var(--muted)">${d}</text>`; }
+  for (let t=0; t<=xMax; t+=5){ const major = t%10===0; g += `<line x1="${sx(t)}" x2="${sx(t)}" y1="${pt}" y2="${H-pb}" stroke="var(--grid)" stroke-width="${major?1.2:.6}"/>`; if (major) g += `<text x="${sx(t)}" y="${H-pb+18}" text-anchor="middle" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${t}</text>`; }
+  for (let d=0; d<=yMax; d+=1){ const major = d%2===0; g += `<line x1="${pl}" x2="${W-pr}" y1="${sy(d)}" y2="${sy(d)}" stroke="var(--grid)" stroke-width="${major?1.2:.6}"/>`; if (major) g += `<text x="${pl-8}" y="${sy(d)+4}" text-anchor="end" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${d}</text>`; }
   g += `<line x1="${pl}" x2="${W-pr}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--ink)"/><line x1="${pl}" x2="${pl}" y1="${pt}" y2="${H-pb}" stroke="var(--ink)"/>`;
-  g += `<text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="13" font-weight="700" font-family="Overpass, sans-serif" fill="var(--ink)">Time (minutes)</text>`;
-  g += `<text transform="translate(16 ${(pt+H-pb)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" font-family="Overpass, sans-serif" fill="var(--ink)">Distance (miles)</text>`;
+  g += `<text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="13" font-weight="700" font-family="Arimo, Helvetica, Arial, sans-serif" fill="var(--ink)">Time (minutes)</text>`;
+  g += `<text transform="translate(16 ${(pt+H-pb)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" font-family="Arimo, Helvetica, Arial, sans-serif" fill="var(--ink)">Distance (miles)</text>`;
   let marks = '';
   riders().forEach(r=>{
     const c = colorOf(r.id);
@@ -498,7 +498,7 @@ function plotSVG(){
   });
   return `<svg class="plot" id="plot" viewBox="0 0 ${W} ${H}" role="img" aria-label="Distance–time graph. Click to plot points for the selected rider." data-pl="${pl}" data-pr="${pr}" data-pt="${pt}" data-pb="${pb}">
     <rect x="0" y="0" width="${W}" height="${H}" fill="var(--surface)"/>${g}${marks}
-    <g id="cursor" visibility="hidden"><circle r="6" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text id="cursorTxt" x="10" y="-10" font-size="12" font-family="Overpass Mono, monospace" fill="var(--ink)"></text></g>
+    <g id="cursor" visibility="hidden"><circle r="6" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text id="cursorTxt" x="10" y="-10" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--ink)"></text></g>
   </svg>`;
 }
 function renderPlot(){

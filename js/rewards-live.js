@@ -30,12 +30,12 @@
     var st = document.createElement('style');
     st.id = 'mtx-style';
     st.textContent = [
-      '.mtx-host{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;font-family:"Public Sans",-apple-system,BlinkMacSystemFont,sans-serif}',
+      '.mtx-host{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none;font-family:"Arimo", "Helvetica Neue", Helvetica, Arial,-apple-system,BlinkMacSystemFont,sans-serif}',
       '.mtx-card{pointer-events:auto;min-width:220px;max-width:320px;padding:12px 14px 12px 12px;display:grid;grid-template-columns:36px 1fr auto;gap:2px 10px;align-items:center;background:#1E2622;color:#ECEFE7;border:1px solid rgba(236,239,231,.18);border-left:3px solid #8DBA74;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:opacity .25s ease,transform .25s ease}',
       '.mtx-card.mtx-in{opacity:0;transform:translateY(10px)}',
       '.mtx-card--goal{border-left-color:#E36A40}.mtx-card--level{border-left-color:#C9A764}.mtx-card--badge{border-left-color:#86B6D4}',
       '.mtx-icon{grid-row:span 2;width:36px;height:36px}',
-      '.mtx-title{margin:0;font:800 18px/1.1 "Big Shoulders Display","Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase}',
+      '.mtx-title{margin:0;font:800 14px/1.1 "Arimo", "Helvetica Neue", Helvetica, Arial,"Arial Narrow",sans-serif;letter-spacing:.02em;text-transform:uppercase}',
       '.mtx-text{margin:0;font-size:13px;line-height:1.35;color:#D3DACF}',
       '.mtx-bar{grid-column:2/4;height:6px;margin-top:6px;background:rgba(236,239,231,.12);border-radius:3px;overflow:hidden}',
       '.mtx-bar span{display:block;height:100%;background:#8DBA74;border-radius:3px}',

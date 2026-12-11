@@ -27,7 +27,7 @@
 .tdl .td-speedo { display: block; width: 100%; height: auto; }
 .tdl .td-speedo-track { fill: none; stroke: var(--rule); stroke-width: 10; stroke-linecap: round; }
 .tdl .td-speedo-fill { fill: none; stroke: var(--unk); stroke-width: 10; stroke-linecap: round; }
-.tdl .td-speedo-num { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 30px; }
+.tdl .td-speedo-num { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 23.5px; }
 .tdl .td-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-family: var(--f-mono); font-size: 13px; color: var(--text); }
 .tdl .td-legend li::before { content: ''; display: inline-block; width: 18px; height: 4px; margin-right: 6px; vertical-align: middle; }
 .tdl .td-legend .is-react::before { background: var(--in); }

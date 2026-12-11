@@ -41,7 +41,7 @@
 .lsn .ms-mcard--final.is-locked { border-top-color: var(--rule); }
 .lsn .ms-mcard--final.is-done { border-top-color: var(--ok); }
 .lsn .ms-mcard-n { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--soft); }
-.lsn .ms-mcard-h { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1; text-transform: uppercase; color: var(--ink); }
+.lsn .ms-mcard-h { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 25px; line-height: 1; text-transform: uppercase; color: var(--ink); }
 .lsn .ms-mcard-t { margin: 0; }
 .lsn .ms-mcard-status { margin: auto 0 4px; padding-top: 6px; font-family: var(--f-mono); font-size: 13px; color: var(--ink); }
 .lsn .ms-mcard.is-done .ms-mcard-status { color: var(--ok); }
@@ -94,7 +94,7 @@
 .lsn .ms-strong { fill: var(--ink); font-weight: 500; }
 .lsn .ms-dark { fill: var(--deep); }
 .lsn .ms-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 14px; }
-.lsn .ms-score-n { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 46px; line-height: 1; color: var(--unk); }
+.lsn .ms-score-n { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 36px; line-height: 1; color: var(--unk); }
 .lsn .ms-score .ls-small { margin: 0; }
 .lsn .ms-left { margin: 0 0 22px; padding: 0; list-style: none; display: grid; gap: 8px; }
 .lsn .ms-left li { padding: 10px 14px; border: 1px solid var(--rule); }

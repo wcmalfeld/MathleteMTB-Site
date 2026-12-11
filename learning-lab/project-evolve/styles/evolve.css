@@ -82,12 +82,12 @@
 .pev .pev-report { margin: 0; }
 .pev .pev-dash-head { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 .pev .pev-dash-head .pev-bike { max-width: 340px; justify-self: end; }
-.pev .pev-dash-name, .pev .pev-report-h { margin: 4px 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 4vw, 34px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
+.pev .pev-dash-name, .pev .pev-report-h { margin: 4px 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(17px, 3.12vw, 26.5px); line-height: 1.05; color: var(--ink); overflow-wrap: anywhere; }
 .pev .pev-phases { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .pev .pev-phases li { padding: 10px 12px; background: #0A0F0C; border: 1px solid rgba(236, 239, 231, 0.12); border-radius: 12px; }
 .pev .pev-phases li.is-done { border-color: rgba(108, 195, 122, 0.6); }
 .pev .pev-phases li.is-now { border-color: var(--accent); }
-.pev .pev-phase-h { margin: 0 0 6px; font-family: var(--f-display); font-weight: 800; font-size: 17px; text-transform: uppercase; color: var(--ink); }
+.pev .pev-phase-h { margin: 0 0 6px; font-family: var(--f-display); font-weight: 800; font-size: 13.5px; text-transform: uppercase; color: var(--ink); }
 .pev .pev-phase-dl { margin: 0; display: grid; gap: 4px; font-size: 13px; }
 .pev .pev-phase-dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px; }
 .pev .pev-phase-dl dt { color: var(--soft); }
@@ -119,7 +119,7 @@
 .pev .pev-rig-base, .pev .pev-rig-post { fill: #3A4148; } .pev .pev-rig-arm { fill: none; stroke: #5A646D; stroke-width: 6; } .pev .pev-rig-led { fill: var(--ok); }
 .pev .pev-spot { fill: rgba(224, 99, 47, 0.25); }
 .pev .pev-tag { fill: var(--unk); } .pev .pev-tag-t { fill: #0A0F0C; font-family: var(--f-mono); font-size: 14px; font-weight: 700; }
-.pev .pev-launch-t { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: 0.06em; }
+.pev .pev-launch-t { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 17px; letter-spacing: 0.06em; }
 
 /* ---------- opening art ---------- */
 .pev .pev-art { display: block; width: 100%; height: auto; }

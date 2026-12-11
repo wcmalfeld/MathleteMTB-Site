@@ -41,7 +41,7 @@
 .lsn .ip-dot { fill: var(--ink); stroke: var(--deep); stroke-width: 2; }
 .lsn .ip-branch-line { stroke: var(--rule); stroke-width: 2; }
 .lsn .ip-hub { fill: var(--card); stroke: var(--ice); stroke-width: 3; }
-.lsn .ip-hub-t { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 28px; letter-spacing: 0.02em; }
+.lsn .ip-hub-t { fill: var(--ink); font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: 0.02em; }
 
 /* ---------- pictures with clickable spots ---------- */
 .lsn .ip-scene { position: relative; border: 1px solid var(--rule); background: var(--deep); overflow: hidden; }

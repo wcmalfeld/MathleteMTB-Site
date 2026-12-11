@@ -10,15 +10,15 @@
    counterexamples carry the word in their mark column as well as a dashed
    border.
    ============================================================ */
-/* Public Sans has no ≅, △, ∠, ↔, → or ≡: these few symbols come from a system math font. */
+/* The text font may not have ≅, △, ∠, ↔, → or ≡: these few symbols come from a system math font. */
 @font-face {
   font-family: 'Center Line Symbols';
   src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
   unicode-range: U+2245, U+25B3, U+2206, U+2220, U+2194, U+2192, U+2261, U+21D4, U+2260, U+232B, U+00AC;
 }
 .cl {
-  --f-body: 'Center Line Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'Center Line Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-body: 'Center Line Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Center Line Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   font-family: var(--f-body);
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;

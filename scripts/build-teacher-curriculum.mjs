@@ -57,7 +57,7 @@ const MANIFEST = 'content/teacher-curriculum/lessons.json';
 const BUNDLE = 'private-content/build/teacher-lessons.json';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-const V = { site: 16, lab: 10, classes: 7, tc: 3 };
+const V = { site: 17, lab: 11, classes: 7, tc: 3 };
 
 // ---------- rich text to HTML (same markup as js/teacher-curriculum/math.js) ----------
 const SPECIAL = { frac: 1, sqrt: 1, sup: 1, sub: 1, over: 1, arrow: 1, grp: 1 };
@@ -194,7 +194,7 @@ function page({ path, depth, title, description, body, scripts = [] }) {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=${V.site}">
 <link rel="stylesheet" href="css/lab.css?v=${V.lab}">
 <link rel="stylesheet" href="css/classes.css?v=${V.classes}">

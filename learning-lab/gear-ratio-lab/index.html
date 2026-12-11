@@ -11,7 +11,7 @@
 <meta name="description" content="Gear a race bike for a course, then work out ratios, speeds and times to beat a rival.">
 <link rel="canonical" href="https://www.mathletemtb.com/learning-lab/gear-ratio-lab/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* Layout: an engineer's drafting bench — a navy sidebar rail holds the brand, the phase stepper and the live work order; drawing sheets with crop marks hold the work on blueprint grid paper. */
 :root{
@@ -22,9 +22,9 @@
   --rival:#8592A3; --ghost:#B3BECB;
   --good:#1F7F48; --bad:#B42A21; --good-soft:#DDF0E3; --bad-soft:#F8E0DD; --warn:#A35F00;
   --ground:#D7DFE8; --metal:#97A3B2; --chain:#33435A;
-  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Arimo", "Helvetica Neue", Helvetica, Arial,"Arial Narrow",system-ui,sans-serif;
+  --body:"Arimo", "Helvetica Neue", Helvetica, Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Arimo", "Helvetica Neue", Helvetica, Arial,ui-monospace,"SF Mono",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#0A1828; --surface:#0F2236; --sunk:#0C1D2F; --ink:#E3ECF5; --muted:#8EA4BB; --line:#25405E; --grid:#16304D; --gridline:rgba(150,190,235,.07);
@@ -79,7 +79,7 @@ button{font:inherit;cursor:pointer}
 .steps li::before{content:"";position:absolute;left:14px;top:30px;bottom:-6px;width:2px;background:color-mix(in srgb,var(--plate-dim) 35%,transparent)}
 .steps li:last-child::before{display:none}
 .steps .n{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-family:var(--mono);font-weight:600;font-size:13px;background:var(--plate)}
-.steps b{display:block;font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1;color:inherit}
+.steps b{display:block;font-family:var(--display);font-size:17px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1;color:inherit}
 .steps span{font-size:12.5px}
 .steps li.done{color:var(--plate-ink)} .steps li.done .n{background:var(--plate-ink);color:var(--plate);border-color:var(--plate-ink)}
 .steps li.on{color:var(--mark)} .steps li.on .n{background:var(--mark);color:var(--mark-ink);border-color:var(--mark)}
@@ -88,7 +88,7 @@ button{font:inherit;cursor:pointer}
 .wo dt{color:var(--plate-dim);font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;padding-top:2px}
 .wo dd{margin:0;font-family:var(--mono);font-weight:600}
 .crew{border-top:1px dashed color-mix(in srgb,var(--plate-dim) 50%,transparent);padding-top:16px;font-size:13px;color:var(--plate-dim)}
-.crew b{display:block;color:var(--plate-ink);font-family:var(--display);font-size:22px;text-transform:uppercase;letter-spacing:.03em}
+.crew b{display:block;color:var(--plate-ink);font-family:var(--display);font-size:19px;text-transform:uppercase;letter-spacing:.03em}
 .meter{height:6px;background:color-mix(in srgb,var(--plate-dim) 30%,transparent);overflow:hidden;margin-top:6px}
 .meter i{display:block;height:100%;background:var(--mark)}
 @media (max-width:900px){
@@ -105,7 +105,7 @@ button{font:inherit;cursor:pointer}
 .panel::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
 .panel::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
 
-.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;font-family:var(--display);font-weight:700;font-size:17px;letter-spacing:.06em;text-transform:uppercase;border-radius:0}
+.btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:8px 16px;font-family:var(--display);font-weight:700;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:0}
 .btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .btn.go{background:var(--mark);border-color:var(--mark);color:var(--mark-ink);box-shadow:3px 3px 0 var(--ink)}
 .btn.go:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
@@ -115,7 +115,7 @@ button{font:inherit;cursor:pointer}
 
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 12px;text-align:left;display:flex;flex-direction:column;min-width:0;border-radius:0}
-.chip b{font-family:var(--display);font-size:20px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+.chip b{font-family:var(--display);font-size:17px;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
 .chip span{font-size:12.5px;color:var(--muted)}
 .chip[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent);background:var(--accent-soft)}
 .seg{display:inline-flex;border:1.5px solid var(--ink)}
@@ -171,31 +171,31 @@ label{font-weight:600;font-size:13.5px}
 .tile{padding:10px 14px;border-right:1px solid var(--line)}
 .tile:last-child{border-right:0}
 .tile .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tile .v{font-family:var(--display);font-size:38px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.tile .v{font-family:var(--display);font-size:32.5px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
 .tile.you{box-shadow:inset 0 4px 0 var(--accent)} .tile.rival{box-shadow:inset 0 4px 0 var(--rival)} .tile.ghost{box-shadow:inset 0 4px 0 var(--ghost)}
-.banner{padding:12px 16px;font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.02em}
+.banner{padding:12px 16px;font-family:var(--display);font-weight:700;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
 .banner.win{background:var(--good-soft);color:var(--good)} .banner.lose{background:var(--bad-soft);color:var(--bad)} .banner.close{background:var(--accent-soft);color:var(--accent)}
 .walk{color:var(--bad);font-weight:700;font-size:11px;letter-spacing:.06em}
 
 .results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:1000px){.results{grid-template-columns:minmax(0,1fr)}}
 .medal{display:flex;gap:16px;align-items:center}
-.disc{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase;border:3px solid var(--ink);flex:none}
+.disc{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14.5px;letter-spacing:.06em;text-transform:uppercase;border:3px solid var(--ink);flex:none}
 .disc.gold{background:#E8B931;color:#2A1F00;border-color:#9C7A10}
 .disc.silver{background:#C9D0D4;color:#1C2226;border-color:#7E888E}
 .disc.bronze{background:#C98446;color:#2A1404;border-color:#86511F}
 .disc.none{background:transparent;color:var(--muted);border-style:dashed;border-color:var(--muted)}
-.score{font-family:var(--display);font-size:64px;font-weight:800;line-height:.9}
+.score{font-family:var(--display);font-size:55px;font-weight:800;line-height:.9}
 .rubric{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:6px 12px;align-items:center;font-size:14px}
 .coach{background:var(--plate);color:var(--plate-ink);padding:18px 20px;display:flex;flex-direction:column;gap:6px;border-left:6px solid var(--mark)}
 .coach .eyebrow{color:var(--plate-dim)}
-.coach p{font-family:var(--display);font-size:28px;font-weight:600;line-height:1.15;max-width:44ch}
+.coach p{font-family:var(--display);font-size:24px;font-weight:600;line-height:1.15;max-width:44ch}
 .hist{display:flex;flex-direction:column;gap:0;border-top:1.5px solid var(--ink)}
 .hrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 4px;border-bottom:1px dotted var(--line);font-size:13.5px}
 .empty{border:1.5px dashed var(--line);padding:20px;text-align:center;color:var(--muted);background:var(--surface)}
 .note{font-size:14px;padding:8px 12px;background:var(--bad-soft);border-left:3px solid var(--bad)}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:600;z-index:20;max-width:calc(100% - 32px);border-left:5px solid var(--mark)}
-details summary{cursor:pointer;font-family:var(--display);font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+details summary{cursor:pointer;font-family:var(--display);font-size:16.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -455,8 +455,8 @@ function drivetrainSVG(ring, cog, wheel, cad){
       <rect x="${cx1-16}" y="${cy1+rR+30}" width="32" height="8" rx="3" fill="var(--ink)"/>
     </g>
     <circle cx="${cx1}" cy="${cy1}" r="7" fill="var(--ink)"/><circle cx="${cx2}" cy="${cy2}" r="6" fill="var(--ink)"/>
-    <text x="${cx1}" y="${330}" text-anchor="middle" font-size="13" font-family="IBM Plex Mono, monospace" fill="var(--muted)">${ring}T chainring</text>
-    <text x="${cx2}" y="${330}" text-anchor="middle" font-size="13" font-family="IBM Plex Mono, monospace" fill="var(--muted)">${cog}T cog · ${wheel} in wheel</text>
+    <text x="${cx1}" y="${330}" text-anchor="middle" font-size="13" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${ring}T chainring</text>
+    <text x="${cx2}" y="${330}" text-anchor="middle" font-size="13" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${cog}T cog · ${wheel} in wheel</text>
   </svg>`;
 }
 
@@ -530,7 +530,7 @@ function profileSVG(){
   const lo = Math.min(...pts.map(p=>p.e)), hi = Math.max(...pts.map(p=>p.e)), span = Math.max(hi-lo, 200);
   const sx = v => pl + v/d*(W-pl-pr), sy = v => pt + (1-(v-lo)/span)*(H-pt-pb);
   const line = pts.map(p=>`${sx(p.d).toFixed(1)},${sy(p.e).toFixed(1)}`).join(' ');
-  const labels = C.sections.map((s,i)=>{ const x = (sx(pts[i].d)+sx(pts[i+1].d))/2; return `<text x="${x}" y="${H-12}" text-anchor="middle" font-size="11.5" font-family="IBM Plex Sans, sans-serif" fill="var(--muted)">${i+1}. ${esc(s.name.split(' ')[0])}</text>`; }).join('');
+  const labels = C.sections.map((s,i)=>{ const x = (sx(pts[i].d)+sx(pts[i+1].d))/2; return `<text x="${x}" y="${H-12}" text-anchor="middle" font-size="11.5" font-family="Arimo, Helvetica, Arial, sans-serif" fill="var(--muted)">${i+1}. ${esc(s.name.split(' ')[0])}</text>`; }).join('');
   const ticks = pts.map(p=>`<line x1="${sx(p.d)}" x2="${sx(p.d)}" y1="${pt}" y2="${H-pb}" stroke="var(--grid)"/>`).join('');
   S._prof = {sx, sy, pts};
   return `<svg class="profile" viewBox="0 0 ${W} ${H}" role="img" aria-label="Course profile with both riders racing">
@@ -540,7 +540,7 @@ function profileSVG(){
     <g id="dotGhost" visibility="hidden"><circle r="7" fill="none" stroke="var(--ghost)" stroke-width="2.5" stroke-dasharray="3 2"/></g>
     <g id="dotRival"><circle r="8" fill="var(--rival)" stroke="var(--surface)" stroke-width="2"/></g>
     <g id="dotYou"><circle r="8" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/></g>
-    <text id="clock" x="${W-pr}" y="20" text-anchor="end" font-size="14" font-weight="700" font-family="IBM Plex Mono, monospace" fill="var(--ink)">0:00</text>
+    <text id="clock" x="${W-pr}" y="20" text-anchor="end" font-size="14" font-weight="700" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--ink)">0:00</text>
   </svg>`;
 }
 let anim = null;

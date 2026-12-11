@@ -16,9 +16,9 @@
   --v-ui: #7DB8F0; --a-ui: #E8BC4E; --f-ui: #F27D52; --a-col: #E8BC4E; --b-col: #C59BEB;
   --snow: #EEF3F6; --snow-line: rgba(96, 128, 150, 0.16); --track: #2B475B; --plan: #7F98AA;
   --v-snow: #1A5FA8; --a-snow: #8A5A00; --f-snow: #C3361C;
-  --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --f-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-display: 'Arimo', 'Helvetica Neue', Helvetica, Arial, 'Arial Narrow', sans-serif;
+  --f-body: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
   -webkit-font-smoothing: antialiased; min-height: 100vh; color-scheme: dark;
 }
@@ -38,7 +38,7 @@
 .clab .cl-top { background: var(--deep); border-bottom: 1px solid var(--rule); }
 .clab .cl-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
 .clab .cl-top-left, .clab .cl-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.clab .cl-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 20px; text-transform: uppercase; color: var(--ink); }
+.clab .cl-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 15.5px; text-transform: uppercase; color: var(--ink); }
 .clab .cl-logo span { color: var(--ice); }
 .clab .cl-back { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 .clab .cl-back:hover { color: var(--ice); border-color: var(--ice); }
@@ -56,8 +56,8 @@
 
 /* ---------- type ---------- */
 .clab .cl-kicker { margin: 0 0 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice); }
-.clab .cl-h1 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 6.4vw, 78px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
-.clab .cl-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); line-height: 1; text-transform: uppercase; color: var(--ink); }
+.clab .cl-h1 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(34.5px, 4.992vw, 61px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
+.clab .cl-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(23.5px, 3.432vw, 36px); line-height: 1; text-transform: uppercase; color: var(--ink); }
 .clab .cl-h2--small { font-size: clamp(24px, 3vw, 30px); margin: 0; }
 .clab .cl-h3 { margin: 0 0 10px; font-size: 19px; font-weight: 700; color: var(--ink); }
 .clab .cl-lede { margin: 0 0 14px; font-size: 18px; color: var(--text); }
@@ -228,7 +228,7 @@
 .clab .cl-tile--turn { border-top-color: var(--v-ui); }
 .clab .cl-tile-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .clab .cl-tile-label { margin: 0; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
-.clab .cl-tile-value { margin: 6px 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1; color: var(--ink); }
+.clab .cl-tile-value { margin: 6px 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 26.5px; line-height: 1; color: var(--ink); }
 .clab .cl-tile-value span { font-family: var(--f-mono); font-weight: 400; font-size: 14px; color: var(--soft); }
 .clab .cl-tile-eq { margin: 0; font-family: var(--f-mono); font-size: 12px; color: var(--text); overflow-wrap: anywhere; }
 .clab .cl-model-note { margin: 12px 0 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -286,7 +286,7 @@
 .clab .cl-help::backdrop { background: rgba(5, 8, 10, 0.7); }
 .clab .cl-help-inner { position: relative; padding: 20px 20px 16px; max-height: 85vh; overflow: auto; }
 .clab .cl-help-close { position: absolute; right: 12px; top: 12px; }
-.clab .cl-explain-title { margin: 0 70px 10px 0; font-family: var(--f-display); font-weight: 800; font-size: 28px; text-transform: uppercase; color: var(--ink); line-height: 1; }
+.clab .cl-explain-title { margin: 0 70px 10px 0; font-family: var(--f-display); font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--ink); line-height: 1; }
 .clab .cl-explain p { margin: 0 0 10px; font-size: 15px; }
 .clab .cl-explain-eq { font-family: var(--f-mono); color: var(--ice); background: var(--deep); padding: 8px 10px; display: inline-block; }
 .clab .cl-explain-visual { margin: 6px 0 12px; background: var(--deep); border: 1px solid var(--rule-soft); }
@@ -318,13 +318,13 @@
 .clab .cl-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 12px; }
 .clab .cl-stats div { background: var(--panel); border: 1px solid var(--rule); padding: 10px 12px; }
 .clab .cl-stats dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
-.clab .cl-stats dd { margin: 4px 0 0; font-family: var(--f-display); font-weight: 800; font-size: 26px; color: var(--ink); line-height: 1; }
+.clab .cl-stats dd { margin: 4px 0 0; font-family: var(--f-display); font-weight: 800; font-size: 20.5px; color: var(--ink); line-height: 1; }
 .clab .cl-concepts { font-size: 14.5px; margin: 0 0 22px; }
 .clab .cl-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
 .clab .cl-card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--rule); padding: 16px; border-top: 3px solid var(--rule); }
 .clab .cl-card.is-done { border-top-color: var(--right); }
 .clab .cl-card-num { margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); }
-.clab .cl-card-title { margin: 4px 0 6px; font-family: var(--f-display); font-weight: 800; font-size: 26px; line-height: 1; text-transform: uppercase; color: var(--ink); }
+.clab .cl-card-title { margin: 4px 0 6px; font-family: var(--f-display); font-weight: 800; font-size: 20.5px; line-height: 1; text-transform: uppercase; color: var(--ink); }
 .clab .cl-card-meta { margin: 0 0 8px; font-size: 13px; color: var(--soft); }
 .clab .cl-card-desc { margin: 0 0 10px; font-size: 14.5px; flex: 1; }
 .clab .cl-card-status { margin: 0 0 12px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
@@ -338,7 +338,7 @@
 .clab .cl-objective { font-size: 15px !important; color: var(--soft); }
 .clab .cl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .clab .cl-step { border: 1px solid var(--rule); background: var(--bg); padding: 16px; }
-.clab .cl-step-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-family: var(--f-display); font-weight: 800; font-size: 24px; text-transform: uppercase; color: var(--ink); }
+.clab .cl-step-h { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-family: var(--f-display); font-weight: 800; font-size: 18.5px; text-transform: uppercase; color: var(--ink); }
 .clab .cl-step-n { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ice); color: var(--deep); font-family: var(--f-mono); font-size: 14px; font-weight: 500; }
 .clab .cl-step--locked { border-style: dashed; color: var(--soft); font-family: var(--f-mono); font-size: 13px; text-align: center; }
 .clab .cl-step .cl-sim { margin-top: 10px; }

@@ -16,9 +16,9 @@
   --snow: #EEF3F6;
   --grass: #26402D; --grass-dot: #305238; --dirt: #8A6A47; --dirt-2: #6E5236; --lip: #5A4129; --line: rgba(255, 240, 220, 0.55);
   --v-s: #9FD0FF; --a-s: #FFD66B; --f-s: #FF7A4D; --n-s: #6FE3D2; --fr-s: #D6B0FF; --g-s: #F2F4EF;
-  --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --f-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-display: 'Arimo', 'Helvetica Neue', Helvetica, Arial, 'Arial Narrow', sans-serif;
+  --f-body: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
   -webkit-font-smoothing: antialiased; min-height: 100vh; color-scheme: dark;
 }
@@ -36,7 +36,7 @@
 .lsn .ls-top { background: var(--deep); border-bottom: 1px solid var(--rule); }
 .lsn .ls-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
 .lsn .ls-top-left, .lsn .ls-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.lsn .ls-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 20px; text-transform: uppercase; color: var(--ink); }
+.lsn .ls-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 15.5px; text-transform: uppercase; color: var(--ink); }
 .lsn .ls-logo span { color: var(--ice); }
 .lsn .ls-back { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 .lsn .ls-back:hover { color: var(--ice); border-color: var(--ice); }
@@ -52,8 +52,8 @@
 .lsn .ls-nav-mark { font-size: 11px; letter-spacing: 0; padding: 1px 6px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); }
 .lsn .ls-main { padding: 26px 0 80px; outline: none; }
 .lsn .ls-kicker { margin: 0 0 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ice); }
-.lsn .ls-h1 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 6.4vw, 78px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
-.lsn .ls-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); line-height: 1; text-transform: uppercase; color: var(--ink); }
+.lsn .ls-h1 { margin: 0 0 8px; font-family: var(--f-display); font-weight: 800; font-size: clamp(34.5px, 4.992vw, 61px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
+.lsn .ls-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(23.5px, 3.432vw, 36px); line-height: 1; text-transform: uppercase; color: var(--ink); }
 .lsn .ls-lede { margin: 0 0 14px; font-size: 18px; color: var(--text); }
 .lsn .ls-note { font-size: 14px; color: var(--soft); }
 .lsn .ls-mini, .lsn .ls-mini-label { margin: 0; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
@@ -144,7 +144,7 @@
 .lsn .ls-g-hlabel { fill: var(--wrong); font-family: var(--f-mono); font-size: 11px; }
 
 /* ---------- lesson tokens ---------- */
-.lsn { --f-serif: 'Newsreader', Georgia, serif; --c-g: #D3DACF; --c-n: #5FD0C0; --c-t: #F2955E; --c-b: #C59BEB; --c-r: #7DB8F0; --c-net: #FF5A3C; --c-pair: #E8BC4E; --c-x: #8A958C;
+.lsn { --f-serif: 'Arimo', 'Helvetica Neue', Helvetica, Arial, Georgia, serif; --c-g: #D3DACF; --c-n: #5FD0C0; --c-t: #F2955E; --c-b: #C59BEB; --c-r: #7DB8F0; --c-net: #FF5A3C; --c-pair: #E8BC4E; --c-x: #8A958C;
   --c-sky: #142019; --c-ground: #3A2E22; --c-ground-line: #9C7B56; }
 .lsn .ls-h3 { margin: 0 0 10px; font-size: 19px; color: var(--ink); }
 .lsn .ls-small { font-size: 13.5px; color: var(--soft); }
@@ -164,7 +164,7 @@
 .lsn .ls-sec-list a { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--card); border: 1px solid var(--rule); text-decoration: none; }
 .lsn .ls-sec-list a:hover { border-color: var(--ink); }
 .lsn .ls-sec-list .is-done a { border-left: 3px solid var(--right); }
-.lsn .ls-sec-n { font-family: var(--f-display); font-weight: 800; font-size: 26px; color: var(--ice); }
+.lsn .ls-sec-n { font-family: var(--f-display); font-weight: 800; font-size: 20.5px; color: var(--ice); }
 .lsn .ls-sec-t { font-weight: 600; color: var(--ink); }
 .lsn .ls-sec-m { font-family: var(--f-mono); font-size: 12px; color: var(--soft); white-space: nowrap; }
 .lsn .ls-levels { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }

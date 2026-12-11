@@ -145,7 +145,7 @@ export function drawPaper(ctx, type, { x0, y0, scale, width, height }) {
     ctx.beginPath(); ctx.arc((d.x - x0) * scale, (d.y - y0) * scale, d.r * scale, 0, Math.PI * 2); ctx.fill();
   }
   ctx.fillStyle = COLORS.label;
-  ctx.font = `600 ${11 * scale}px 'Public Sans', -apple-system, 'Segoe UI', sans-serif`;
+  ctx.font = `600 ${11 * scale}px 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, 'Segoe UI', sans-serif`;
   for (const l of labels) {
     const p = labelOffset(l);
     ctx.textAlign = p.align; ctx.textBaseline = p.base;

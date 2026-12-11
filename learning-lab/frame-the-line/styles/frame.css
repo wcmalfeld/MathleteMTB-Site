@@ -58,7 +58,7 @@
 .ftl .ftl-concept:hover { border-color: rgba(142, 197, 224, 0.5); }
 .ftl .ftl-concept:focus-visible { outline: 3px solid var(--in); outline-offset: 2px; }
 .ftl .ftl-concept.is-on { border-color: var(--unk); }
-.ftl .ftl-concept-n { font-family: var(--f-display); font-weight: 800; font-size: 18px; color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; }
+.ftl .ftl-concept-n { font-family: var(--f-display); font-weight: 800; font-size: 14px; color: var(--ink); text-transform: uppercase; letter-spacing: 0.02em; }
 .ftl .ftl-concept-b { font-size: 13px; color: var(--soft); }
 .ftl .ftl-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 .ftl .ftl-timeline { list-style: none; margin: 6px 0 14px; padding: 0; display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
@@ -98,7 +98,7 @@
 /* ---------- production board ---------- */
 .ftl .ftl-board-head { position: relative; margin-bottom: 12px; }
 .ftl .ftl-scene.is-big { max-height: 260px; object-fit: cover; }
-.ftl .ftl-film-title { margin: 10px 0 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(24px, 5vw, 40px); line-height: 1.05; color: var(--ink); letter-spacing: 0.02em; overflow-wrap: anywhere; }
+.ftl .ftl-film-title { margin: 10px 0 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(18.5px, 3.9vw, 31px); line-height: 1.05; color: var(--ink); letter-spacing: 0.02em; overflow-wrap: anywhere; }
 .ftl .ftl-checks li.is-off { color: var(--soft); opacity: 0.75; }
 .ftl .ftl-fig svg { width: 100%; height: auto; }
 

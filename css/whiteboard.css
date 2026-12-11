@@ -10,7 +10,7 @@
   --wb-bg: #1E2622; --wb-bg2: #161C19; --wb-ink: #ECEFE7; --wb-muted: #A8B4AA; --wb-line: rgba(236, 239, 231, 0.18);
   --wb-key: rgba(236, 239, 231, 0.07); --wb-key-hover: rgba(236, 239, 231, 0.14); --wb-accent: #E36A40; --wb-warn: #F2C185;
   --wb-gap: 16px;
-  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--wb-ink);
   line-height: 1.3;
 }
@@ -34,7 +34,7 @@ body.mcalc-on .mwb-fab { right: calc(var(--wb-gap) + 62px + env(safe-area-inset-
   height: 100%; margin: 0; padding: 0 14px 0 12px; gap: 7px;
   display: inline-flex; align-items: center; justify-content: center;
   border: 0; border-radius: 0; background: transparent; color: var(--wb-ink);
-  font: 600 15px/1 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font: 600 15px/1 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   cursor: pointer;
 }
 .mwb-fab-btn + .mwb-fab-btn { border-left: 1px solid rgba(236, 239, 231, 0.22); }
@@ -107,7 +107,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
   background: var(--wb-bg); border-bottom: 1px solid var(--wb-line);
 }
 .mwb-back, .mwb-tool, .mwb-select, .mwb-btn, .mwb-act {
-  font: 600 14px/1.1 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font: 600 14px/1.1 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   color: var(--wb-ink); background: var(--wb-key); border: 1px solid var(--wb-line); border-radius: 10px;
   min-height: 40px; cursor: pointer;
 }
@@ -158,7 +158,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
 .mwb-page-list { list-style: none; margin: 0; padding: 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 8px; }
 .mwb-page {
   width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px; text-align: left;
-  font: 600 13.5px/1.2 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--wb-ink);
+  font: 600 13.5px/1.2 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--wb-ink);
   background: transparent; border: 1px solid transparent; border-radius: 10px; cursor: pointer;
 }
 .mwb-page:hover { background: var(--wb-key); }
@@ -179,7 +179,7 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
 .mwb-form { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
 .mwb-form p { margin: 0; }
 .mwb-form label { font-weight: 600; }
-.mwb-form input { font: 500 15px/1.2 'Public Sans', sans-serif; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--wb-line); background: var(--wb-bg2); color: var(--wb-ink); min-height: 40px; }
+.mwb-form input { font: 500 15px/1.2 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--wb-line); background: var(--wb-bg2); color: var(--wb-ink); min-height: 40px; }
 .mwb-form-row { display: flex; gap: 6px; }
 .mwb-btn { flex: 1; padding: 0 10px; }
 .mwb-btn--go { background: var(--wb-accent); border-color: var(--wb-accent); color: #1a110c; }
@@ -282,7 +282,7 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-menu-head { margin: 4px 8px 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wb-muted); }
 .mwb-menu-item {
   display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 6px 10px; text-align: left;
-  font: 600 14px/1.2 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--wb-ink);
+  font: 600 14px/1.2 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--wb-ink);
   background: transparent; border: 0; border-radius: 8px; cursor: pointer;
 }
 .mwb-menu-item:hover, .mwb-menu-item:focus-visible { background: var(--wb-key-hover); outline: none; }
@@ -322,7 +322,7 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-eq-group { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .mwb-eq-group-name { flex-basis: 100%; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wb-muted); }
 .mwb-eq-key {
-  min-width: 36px; height: 34px; padding: 0 8px; font: 600 15px/1 'Public Sans', 'Cambria Math', 'STIX Two Math', serif;
+  min-width: 36px; height: 34px; padding: 0 8px; font: 600 15px/1 'Arimo', 'Helvetica Neue', Helvetica, Arial, 'Cambria Math', 'STIX Two Math', serif;
   color: var(--wb-ink); background: var(--wb-key); border: 1px solid var(--wb-line); border-radius: 8px; cursor: pointer;
 }
 .mwb-eq-key:hover { background: var(--wb-key-hover); }
@@ -335,7 +335,7 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 
 .mwb-axis-labels { position: absolute; inset: 0; overflow: hidden; }
 .mwb-axis-num {
-  position: absolute; font: 600 11px/1 'Public Sans', -apple-system, 'Segoe UI', sans-serif; color: #4a5866; white-space: nowrap;
+  position: absolute; font: 600 11px/1 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, 'Segoe UI', sans-serif; color: #4a5866; white-space: nowrap;
   font-variant-numeric: tabular-nums; text-shadow: 0 0 3px #fff, 0 0 3px #fff;
 }
 .mwb-axis-num.is-x { transform: translateX(-50%); }
@@ -351,17 +351,17 @@ body.mcalc-on .mwb-live { padding-bottom: calc(84px + env(safe-area-inset-bottom
 .mwb-inst-strip { fill: rgba(227, 106, 64, 0.22); pointer-events: auto; cursor: crosshair; touch-action: none; }
 .mwb-inst-strip:hover { fill: rgba(227, 106, 64, 0.38); }
 .mwb-inst-tick { stroke: #2b3540; stroke-width: 1; pointer-events: none; }
-.mwb-inst-num { font: 600 10px 'Public Sans', sans-serif; fill: #2b3540; pointer-events: none; }
+.mwb-inst-num { font: 600 10px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #2b3540; pointer-events: none; }
 .mwb-inst-num2 { fill: #b8432a; font-size: 9px; }
-.mwb-inst-unit { font: 500 9px 'Public Sans', sans-serif; fill: #5c6670; pointer-events: none; }
-.mwb-inst-read { font: 700 14px 'Public Sans', sans-serif; fill: #1e2622; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.mwb-inst-unit { font: 500 9px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #5c6670; pointer-events: none; }
+.mwb-inst-read { font: 700 14px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #1e2622; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
 .mwb-inst-preview { stroke: #E36A40; stroke-width: 2; stroke-dasharray: 6 4; pointer-events: none; }
 .mwb-inst-knob circle, .mwb-inst-btn circle { fill: #1E2622; stroke: #ECEFE7; stroke-width: 1.5; }
 .mwb-inst-knob, .mwb-inst-btn { pointer-events: auto; cursor: grab; touch-action: none; }
 .mwb-inst-btn { cursor: pointer; }
 .mwb-inst-x { stroke: #ECEFE7; stroke-width: 1.8; fill: none; stroke-linecap: round; pointer-events: none; }
 .mwb-inst-pill rect { fill: #1E2622; stroke: #E36A40; stroke-width: 1.5; }
-.mwb-inst-pill text { font: 700 12px 'Public Sans', sans-serif; fill: #ECEFE7; pointer-events: none; }
+.mwb-inst-pill text { font: 700 12px 'Arimo', 'Helvetica Neue', Helvetica, Arial, sans-serif; fill: #ECEFE7; pointer-events: none; }
 .mwb-inst-hole { fill: #E36A40; stroke: #1e2622; stroke-width: 1.5; pointer-events: none; }
 .mwb-inst-arm { stroke: #E36A40; stroke-width: 2; pointer-events: none; }
 .mwb-inst-pencil { fill: #E36A40; stroke: #1e2622; stroke-width: 1.5; pointer-events: auto; cursor: grab; touch-action: none; }

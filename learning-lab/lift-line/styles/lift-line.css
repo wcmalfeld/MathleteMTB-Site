@@ -43,7 +43,7 @@
 .lift .lift-map-axis { stroke: #33505F; stroke-width: 2; }
 .lift .lift-map-tick { fill: #33505F; font-family: var(--f-mono); font-size: 11px; }
 .lift .lift-map-lab { fill: #33505F; font-family: var(--f-mono); font-size: 11px; }
-.lift .lift-map-quad { fill: rgba(51, 80, 95, 0.45); font-family: var(--f-display); font-size: 22px; font-weight: 800; }
+.lift .lift-map-quad { fill: rgba(51, 80, 95, 0.45); font-family: var(--f-display); font-size: 17px; font-weight: 800; }
 .lift .lift-map-lift { stroke: #1A5FA8; stroke-width: 4; }
 .lift .lift-map-pt { fill: #C3361C; stroke: #fff; stroke-width: 2; }
 .lift .lift-map-name { fill: #102633; font-family: var(--f-body); font-size: 12px; font-weight: 600; }

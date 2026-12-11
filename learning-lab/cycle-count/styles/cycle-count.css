@@ -9,15 +9,15 @@
    (B8). Model lines differ by dash as well as colour, and every line is
    named in words in its legend or label, never colour alone (B5).
    ============================================================ */
-/* Public Sans lacks some of Σ, ∞ and the sub/superscript digits and letters: they come from a system math font (spec B2). */
+/* The text font may lack some of Σ, ∞ and the sub/superscript digits and letters: they come from a system math font (spec B2). */
 @font-face {
   font-family: 'Cycle Count Symbols';
   src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
   unicode-range: U+03A3, U+2211, U+221E, U+2248, U+2212, U+00B2, U+00B3, U+00B9, U+2070-209C, U+1D4F, U+1D57, U+1D50, U+207F;
 }
 .cyc {
-  --f-body: 'Cycle Count Symbols', 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'Cycle Count Symbols', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-body: 'Cycle Count Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Cycle Count Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   font-family: var(--f-body);
   --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
   --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;

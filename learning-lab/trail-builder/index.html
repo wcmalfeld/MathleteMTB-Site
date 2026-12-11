@@ -11,7 +11,7 @@
 <meta name="description" content="Design a mountain bike trail for a client, solving a math problem for every segment you build.">
 <link rel="canonical" href="https://www.mathletemtb.com/learning-lab/trail-builder/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
 /* Layout: a trail-crew field kit — routed wooden header sign, topo-paper ground, work-order cards and a crew logbook beside a live elevation profile. */
 :root{
@@ -21,8 +21,8 @@
   --green:#2E8A4D; --blue:#2357A6; --diamond:#141A16; --diamond-line:#141A16; --sign-edge:#FFFFFF;
   --good:#2E7D46; --bad:#B02A1F; --good-soft:#DCEEDF; --bad-soft:#F6DEDA;
   --ground:#C3D3BF; --ground-edge:#8FA78A;
-  --display:"Overpass",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Overpass Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --display:"Arimo", "Helvetica Neue", Helvetica, Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Arimo", "Helvetica Neue", Helvetica, Arial,ui-monospace,"SF Mono",Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --paper:#101612; --surface:#18211B; --ink:#E2EAE4; --muted:#9BAAA0; --line:#2D3A31; --contour:#18201A;
@@ -905,11 +905,11 @@ function profileSVG(trail, rideAt){
   return `<svg class="profile" viewBox="0 0 ${W} ${H}" role="img" aria-label="Elevation profile: trailhead ${ft(c.start)} ft, current end ${ft(end.y)} ft, finish ${ft(fin)} ft">
     <path d="${ground}" fill="var(--ground)" stroke="none"/>
     <line x1="${pl}" x2="${W-pr}" y1="${sy(fin)}" y2="${sy(fin)}" stroke="var(--blaze)" stroke-width="1.5" stroke-dasharray="6 5"/>
-    <text x="${W-pr}" y="${sy(fin)-6}" text-anchor="end" font-size="12" font-family="Overpass, sans-serif" font-weight="700" fill="var(--blaze)">FINISH ${ft(fin)} FT</text>
+    <text x="${W-pr}" y="${sy(fin)-6}" text-anchor="end" font-size="12" font-family="Arimo, Helvetica, Arial, sans-serif" font-weight="700" fill="var(--blaze)">FINISH ${ft(fin)} FT</text>
     <line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="var(--ground-edge)" stroke-width="1"/>
-    ${ticks.map((v,i)=>`<text x="${pl-8}" y="${sy(v)+4}" text-anchor="end" font-size="12" font-family="Overpass Mono, monospace" fill="var(--muted)">${ft(v)}</text>`).join('')}
-    <text x="${pl}" y="${H-12}" font-size="12" font-family="Overpass Mono, monospace" fill="var(--muted)">0 ft</text>
-    <text x="${W-pr}" y="${H-12}" text-anchor="end" font-size="12" font-family="Overpass Mono, monospace" fill="var(--muted)">${ft(x)} ft built</text>
+    ${ticks.map((v,i)=>`<text x="${pl-8}" y="${sy(v)+4}" text-anchor="end" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${ft(v)}</text>`).join('')}
+    <text x="${pl}" y="${H-12}" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">0 ft</text>
+    <text x="${W-pr}" y="${H-12}" text-anchor="end" font-size="12" font-family="Arimo, Helvetica, Arial, monospace" fill="var(--muted)">${ft(x)} ft built</text>
     ${segs}
     <rect x="${sx(0)-4}" y="${sy(c.start)-26}" width="3" height="26" fill="var(--ink)"/>
     <path d="M${sx(0)-1} ${sy(c.start)-26} l16 5 l-16 5 z" fill="var(--blaze)"/>

@@ -13,9 +13,9 @@
   --blaze: #E36A40; --traj: #F07A4C; --vertex: #E8BC4E; --zero: #74B9E8; --axis: #C9D2CB; --ghost: rgba(236, 239, 231, 0.32);
   --right: #6CC37A; --wrong: #F07A4C; --info: #74B9E8; --pick: #8DBA74;
   --dirt: #5A4634; --dirt-dark: #3E3024; --sky: #18211D; --ridge: #1F2B25;
-  --f-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-  --f-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --f-display: 'Arimo', 'Helvetica Neue', Helvetica, Arial, 'Arial Narrow', sans-serif;
+  --f-body: 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
   background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 16px; line-height: 1.55;
   -webkit-font-smoothing: antialiased; min-height: 100vh; color-scheme: dark;
 }
@@ -34,7 +34,7 @@
 .jlab .jl-top { background: var(--deep); border-bottom: 1px solid var(--rule); }
 .jlab .jl-top-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; min-height: 58px; padding-top: 8px; padding-bottom: 8px; }
 .jlab .jl-top-left, .jlab .jl-top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; }
-.jlab .jl-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 20px; text-transform: uppercase; color: var(--ink); }
+.jlab .jl-logo { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 15.5px; text-transform: uppercase; color: var(--ink); }
 .jlab .jl-logo span { color: var(--blaze); }
 .jlab .jl-back { font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--rule); white-space: nowrap; }
 .jlab .jl-back:hover { color: var(--blaze); border-color: var(--blaze); }
@@ -52,8 +52,8 @@
 
 /* ---------- type ---------- */
 .jlab .jl-kicker { margin: 0 0 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blaze); }
-.jlab .jl-h1 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(46px, 7.5vw, 92px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
-.jlab .jl-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); line-height: 1; text-transform: uppercase; color: var(--ink); }
+.jlab .jl-h1 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(36px, 5.85vw, 72px); line-height: 0.92; text-transform: uppercase; color: var(--ink); }
+.jlab .jl-h2 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(23.5px, 3.432vw, 36px); line-height: 1; text-transform: uppercase; color: var(--ink); }
 .jlab .jl-h3 { margin: 30px 0 12px; font-size: 20px; font-weight: 700; color: var(--ink); }
 .jlab .jl-lede { margin: 0 0 16px; font-size: 18.5px; color: var(--text); }
 .jlab .jl-note { font-size: 14px; color: var(--soft); }

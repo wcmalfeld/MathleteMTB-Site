@@ -84,7 +84,7 @@
 .rsl .rs-hub { fill: var(--metal); stroke: var(--deep); stroke-width: 2; }
 .rsl .rs-ground { stroke: var(--dirt); stroke-width: 3; }
 .rsl .rs-speedrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 6px 0 10px; }
-.rsl .rs-speed { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--unk); font-variant-numeric: tabular-nums; }
+.rsl .rs-speed { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 34.5px; line-height: 1; color: var(--unk); font-variant-numeric: tabular-nums; }
 .rsl .rs-pipe { display: grid; gap: 8px; }
 .rsl .rs-pipe-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; }
 .rsl .rs-pipe-box { display: grid; gap: 2px; padding: 8px 12px; border: 1px solid var(--rule); background: var(--deep); min-width: 110px; }

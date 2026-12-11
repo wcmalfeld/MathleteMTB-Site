@@ -36,7 +36,7 @@
 .spr .spr-art-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; fill: var(--lime); }
 .spr .spr-art-row { fill: #0F1316; } .spr .spr-art-row.is-lead { fill: rgba(245, 230, 66, 0.16); }
 .spr .spr-art-pos, .spr .spr-art-bib { font-family: var(--f-mono); font-size: 13px; fill: #9AA39E; }
-.spr .spr-art-name { font-family: var(--f-display); font-size: 15px; letter-spacing: 0.04em; fill: #ECEFE7; }
+.spr .spr-art-name { font-family: var(--f-display); font-size: 11.5px; letter-spacing: 0.04em; fill: #ECEFE7; }
 .spr .spr-art-time { font-family: var(--f-mono); font-size: 15px; fill: var(--volt); }
 .spr .spr-art-grid { stroke: rgba(236, 239, 231, 0.08); }
 .spr .spr-art-fit { stroke: var(--volt); stroke-width: 3; }
@@ -47,7 +47,7 @@
 /* ---------- race room ---------- */
 .spr .spr-room { margin: 0 0 18px; padding: 16px; background: var(--graphite); border: 1px solid rgba(198, 244, 50, 0.22); border-radius: 14px; }
 .spr .spr-room-top { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-.spr .spr-team { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 4vw, 34px); letter-spacing: 0.04em; color: var(--lime); }
+.spr .spr-team { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(17px, 3.12vw, 26.5px); letter-spacing: 0.04em; color: var(--lime); }
 .spr .spr-brief { padding: 12px 14px; background: var(--panel2); border-left: 3px solid var(--volt); border-radius: 8px; }
 .spr .spr-brief p { margin: 0 0 6px; }
 .spr .spr-brief-h { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; color: var(--volt); }
@@ -63,7 +63,7 @@
 .spr .spr-career { margin: 12px 0; padding: 12px 14px; background: var(--panel2); border: 1px dashed rgba(56, 217, 240, 0.45); border-radius: 10px; }
 .spr .spr-career p { margin: 0 0 6px; }
 .spr .spr-career-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
-.spr .spr-career-n { font-family: var(--f-display); font-size: 20px; color: var(--ink); }
+.spr .spr-career-n { font-family: var(--f-display); font-size: 15.5px; color: var(--ink); }
 .spr .spr-refs { margin: 4px 0 0; padding-left: 1.2em; font-size: 13px; }
 
 /* ---------- rider cards ---------- */
@@ -72,7 +72,7 @@
 .spr .spr-rcard.is-b { border-top-style: dashed; border-top-color: var(--rB); }
 .spr .spr-rcard-h { display: flex; gap: 10px; align-items: baseline; margin-bottom: 8px; }
 .spr .spr-bib { font-family: var(--f-mono); padding: 2px 8px; background: var(--volt); color: #0B0E10; border-radius: 4px; font-weight: 700; }
-.spr .spr-rname { font-family: var(--f-display); letter-spacing: 0.05em; font-size: 18px; }
+.spr .spr-rname { font-family: var(--f-display); letter-spacing: 0.05em; font-size: 14px; }
 .spr .spr-runs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
 .spr .spr-runs li { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; border-bottom: 1px solid rgba(236, 239, 231, 0.06); }
 .spr .spr-run { font-family: var(--f-mono); font-size: 11px; color: var(--soft); min-width: 4.5em; }
@@ -130,7 +130,7 @@
 .spr .spr-report { display: grid; gap: 12px; }
 .spr .spr-rep-head { padding: 14px 16px; background: var(--graphite); border-left: 4px solid var(--lime); border-radius: 10px; }
 .spr .spr-rep-head p { margin: 0; }
-.spr .spr-rep-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 3.5vw, 28px); letter-spacing: 0.06em; color: var(--volt); }
+.spr .spr-rep-h { font-family: var(--f-display); font-weight: 800; font-size: clamp(15.5px, 2.73vw, 22px); letter-spacing: 0.06em; color: var(--volt); }
 .spr .spr-rep-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .spr .spr-rep-sec { padding: 12px 14px; background: var(--panel2); border-radius: 10px; min-width: 0; }
 .spr .spr-rep-sec.is-locked { opacity: 0.6; }
@@ -139,7 +139,7 @@
 .spr .spr-cert { padding: 16px; border: 2px dashed rgba(236, 239, 231, 0.25); border-radius: 12px; }
 .spr .spr-cert.is-on { border: 2px solid var(--volt); background: rgba(245, 230, 66, 0.06); }
 .spr .spr-cert p { margin: 0 0 6px; }
-.spr .spr-cert-h { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.08em; font-size: 20px; color: var(--volt); }
+.spr .spr-cert-h { font-family: var(--f-display); font-weight: 800; letter-spacing: 0.08em; font-size: 15.5px; color: var(--volt); }
 
 @media (max-width: 720px) {
   .spr .spr-room-top, .spr .spr-sb-grid { grid-template-columns: minmax(0, 1fr); }
