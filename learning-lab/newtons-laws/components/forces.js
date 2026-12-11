@@ -10,7 +10,7 @@
 import { el, clear, button, id as uid } from '../../lesson-kit/dom.js';
 import { fbd } from './visuals.js';
 import { ask } from '../../lesson-kit/ask.js';
-import { QUESTIONS, SCENARIOS, FORCES, DIR_TEXT, NET_TEXT } from '../logic/lesson.js';
+import { QUESTIONS, SCENARIOS, FORCES, DIR_TEXT, NET_TEXT } from '../logic/lesson.js?v=2';
 
 const HINTS = [
   'Start with two forces that act on almost anything sitting on the ground: Earth’s pull and the surface’s push.',

@@ -226,6 +226,33 @@ export function questionKinds() {
 export const CHECK_IDS = Object.keys(QUESTIONS).filter(id => QUESTIONS[id].check);
 
 // ------------------------------------------------------------ sections
+// Section 2: the first law on video (assets/rock-garden.mp4: the first 14.15 s of the owner's Fort William clip,
+// assets/videos/FortWilliam_RockG_ASMR_sq1.mov, which must never be committed; 540 × 960 portrait, with the trail's sound).
+// Racer after racer rides head-on through a rock garden: the wheels follow every rock, the riders' heads and chests
+// stay much steadier. Not graded and not saved: a watch-and-predict, then the explanation.
+export const ROCK_GARDEN = {
+  src: 'assets/rock-garden.mp4', poster: 'assets/rock-garden-poster.jpg', width: 540, height: 960, end: 14.15,
+  speeds: [[1, 'Normal'], [0.5, 'Half speed'], [0.25, 'Quarter speed']], speed: 0.5,
+  alt: 'Video, 14 seconds, filmed from the trail ahead: one downhill racer after another rides straight toward the camera through a steep rock garden in a pine forest, between lines of race tape. Each front wheel rises and drops over the rocks, while the rider, with bent knees and elbows, keeps their head and chest much steadier.',
+  credit: 'Racers in a rock garden on the downhill track at Fort William, Scotland, during an iXS Downhill Cup race. These are expert racers on a closed race course: watch the physics, don’t copy the riding.',
+  watch: ['Pick one rider and watch their helmet.', 'Play it again and watch the same rider’s front wheel.', 'Slow it down if the riders go by too fast.'],
+  predict: {
+    prompt: 'Over the rocks, which moves up and down more?',
+    options: [
+      { id: 'wheel', text: 'The front wheel', right: true, feedback: 'Yes. The wheel follows every rock; the helmet barely bobs.' },
+      { id: 'helmet', text: 'The helmet', feedback: 'Watch again at quarter speed: the wheel jumps over each rock, the helmet moves much less.' },
+      { id: 'same', text: 'About the same', feedback: 'Watch again at quarter speed and compare: the wheel moves a lot more than the helmet.' }
+    ]
+  },
+  explain: [
+    'The rocks push the wheels up and down, hard and many times a second, but each push lasts only an instant.',
+    'The fork and the rear shock compress, and the rider’s bent arms and legs flex like more springs. Only a small part of each push gets through to the rider’s body.',
+    'With only small forces on it, the body’s velocity hardly changes. That’s the first law: the rider keeps travelling smoothly down the hill while the bike moves up and down underneath. Coaches describe it as letting the bike move beneath a steady upper body.'
+  ],
+  engineer: ['The wheels, tires and lower fork legs follow the rocks: that’s the unsprung mass. Everything the springs hold up (the frame and, above all, the rider) is the sprung mass.',
+    'The sprung mass is far bigger, so it has far more inertia, and the springs pass it only a small force. Small force on a big mass means a tiny acceleration: Section 3 puts that into an equation, a = F ÷ m. How springs and dampers soak up a hit is Unit 10, Oscillations.']
+};
+
 export const SECTIONS = [
   { id: 'forces', n: 1, title: 'What are forces?', minutes: 5, hook: 'What makes your mountain bike move?',
     graded: ['forces-flat', 'weight-calc', 'net-calc', 'balanced'],
@@ -270,6 +297,7 @@ export const SECTIONS = [
       { t: 'activity', id: 'inertia' },
       { t: 'note', kind: 'myth', title: 'Why does the bike slow down when I stop pedalling?', text: 'Many people think a moving object needs a forward force to keep moving. It doesn’t: with no net force it would roll on forever. A real bike slows because rolling resistance and air drag push back, and once you stop pedalling nothing balances them. You pedal to balance resistance or to speed up, not to “keep moving”.' },
       { t: 'ask', q: 'coasting' },
+      { t: 'activity', id: 'rock-garden' },
       { t: 'level', level: 'engineer', title: 'Reference frames', paras: ['The first law holds in an inertial frame: one that isn’t itself accelerating. The trail is a good enough inertial frame for riding.', 'In a car that brakes hard you feel “thrown forward”. Nothing pushes you forward: your body keeps its velocity while the car slows. Same on a bike when the front brake bites.'] },
       { t: 'ask', q: 'first-law-q1' },
       { t: 'ask', q: 'first-law-q2' }

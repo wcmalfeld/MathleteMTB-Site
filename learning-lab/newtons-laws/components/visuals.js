@@ -7,7 +7,7 @@
 
 import { svg } from '../../lesson-kit/dom.js';
 import { fmt, G } from '../logic/physics.js';
-import { FORCES } from '../logic/lesson.js';
+import { FORCES } from '../logic/lesson.js?v=2';
 
 const rad = d => d * Math.PI / 180;
 

@@ -142,5 +142,14 @@ ok('Activity data comes back as a copy (changing it doesn’t change the saved s
 ok('Progress is kept per lesson (separate storage keys)', (() => { const st = { data: {}, load(k) { return this.data[k] ? JSON.parse(this.data[k]) : null; }, save(k, v) { this.data[k] = JSON.stringify(v); } }; createProgress({ storage: st }).write('x', 'y'); return Object.keys(st.data).every(k => k.startsWith('mathlete-newtons-laws:v1:')); })());
 ok('Kinds for the account: every question id is a valid kind slug', Object.keys(L.questionKinds()).every(k => /^[a-z0-9-]+$/.test(k)));
 
+// Section 2's rock-garden video (owner's Fort William clip)
+{ const { existsSync, readFileSync } = await import('node:fs');
+  const R = L.ROCK_GARDEN, sec = L.SECTIONS.find(x => x.id === 'first-law');
+  ok('Rock-garden video: the clip and its first-frame poster exist, portrait, with a description', existsSync(new URL(R.src, base)) && /\.jpg$/.test(R.poster) && existsSync(new URL(R.poster, base)) && R.height > R.width && R.alt.length > 80);
+  ok('Rock-garden video: it sits in Section 2 (the first law) and is not graded or tracked', sec.blocks.some(b => b.t === 'activity' && b.id === 'rock-garden') && !Object.keys(L.QUESTIONS).some(k => /rock/.test(k)) && !Object.keys(L.questionKinds()).some(k => /rock/.test(k)));
+  ok('Rock-garden video: names the race as context and says not to copy the riding', /Fort William/.test(R.credit) && /don’t copy/.test(R.credit));
+  ok('Rock-garden video: exactly one right answer to the prediction, and every option has feedback', R.predict.options.filter(o => o.right).length === 1 && R.predict.options.every(o => o.feedback));
+  ok('Rock-garden video: it starts at a speed it offers, muted, with its poster', R.speeds.some(s => s[0] === R.speed) && /poster: R\.poster/.test(readFileSync(new URL('components/activities.js', base), 'utf8')) && /video\.muted = true/.test(readFileSync(new URL('components/activities.js', base), 'utf8'))); }
+
 console.log(`${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

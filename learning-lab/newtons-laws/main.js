@@ -7,7 +7,7 @@
 //    Signed out, nothing is sent and the lesson works the same.
 //  - The back link goes to the page it came from (?from=classes/...), or to
 //    Trail Physics, Module 7.
-import { mount } from './newtons-laws.js';
+import { mount } from './newtons-laws.js?v=2';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;

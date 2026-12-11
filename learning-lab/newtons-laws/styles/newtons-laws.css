@@ -65,3 +65,19 @@
 .lsn .ls-exp-card > * { margin: 0; }
 .lsn .ls-exp-card .ls-kicker { color: var(--gold); }
 
+/* ---------- Section 2: the rock-garden video (portrait clip beside its prompts) ---------- */
+.lsn .nl-rg { display: grid; gap: 16px; }
+@media (min-width: 720px) { .lsn .nl-rg { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; } }
+.lsn .nl-rg-media { margin: 0; display: grid; gap: 6px; justify-items: center; }
+.lsn .nl-rg-video { display: block; width: 100%; max-width: 300px; height: auto; max-height: 70vh; aspect-ratio: 9 / 16; object-fit: contain; background: var(--deep); }
+.lsn .nl-rg-side { display: grid; gap: 12px; min-width: 0; }
+.lsn .nl-rg-watch { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.lsn .nl-rg-controls, .lsn .nl-rg-choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.lsn .nl-rg-speed { justify-self: start; max-width: 100%; }
+.lsn .nl-rg-speed .ls-seg { min-height: 44px; }
+.lsn .nl-rg-status { margin: 0; font-size: 14px; color: var(--soft); }
+.lsn .nl-rg-predict { border: 1px solid var(--rule); margin: 0; padding: 10px 12px 12px; display: grid; gap: 10px; }
+.lsn .nl-rg-predict legend { padding: 0 4px; font-weight: 600; }
+.lsn .nl-rg-choice[aria-pressed="true"] { background: var(--ice); border-color: var(--ice); color: var(--deep); }
+.lsn .nl-rg-explain { margin-top: 14px; display: grid; gap: 10px; }
+.lsn .nl-rg-explain .ls-note p + p { margin-top: 8px; }

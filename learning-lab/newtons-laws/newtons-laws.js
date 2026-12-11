@@ -14,8 +14,8 @@
 
 import { mountLesson } from '../lesson-kit/lesson.js';
 import { visual } from './components/visuals.js';
-import { ACTIVITIES } from './components/activities.js';
-import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js';
+import { ACTIVITIES } from './components/activities.js?v=2';
+import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js?v=2';
 
 export const VERSION = '1.1.0';
 

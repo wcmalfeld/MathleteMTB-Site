@@ -20,7 +20,7 @@ touch the site. Styles are scoped under `.lsn`.
 |---|---|
 | Overview | The opening questions, the 7 sections with time and progress, the level picker, the 14 objectives, the mastery criteria. |
 | 1. What are forces? | Force and its unit, the force types on a bike, mass vs. weight (W = mg), net force, balanced vs. unbalanced. **Identify the forces:** tick forces and give directions, and the free-body diagram draws itself. |
-| 2. First law | Inertia, the five MTB cases, "why does the bike slow down when I stop pedalling?". **Inertia experiment:** predict, then race a 60 kg and a 100 kg rider under the same push. |
+| 2. First law | Inertia, the five MTB cases, "why does the bike slow down when I stop pedalling?". **Inertia experiment:** predict, then race a 60 kg and a 100 kg rider under the same push. **Rock garden (video):** racers ride head-on through a Fort William rock garden; students watch a helmet, then a front wheel, at normal, half or quarter speed, predict which moves more, and unlock the first-law explanation (plus sprung vs. unsprung mass at Engineer level). |
 | 3. Second law | F_net = ma, the three relationships, worked corner-exit and braking examples, climbing. **What makes you accelerate?** Mass and force sliders, a live graph, experiments A, B and C. |
 | 4. Third law | Action-reaction pairs on different objects, five MTB cases, the "do they cancel?" misconception. **Who pushes who?** An animated tire with the pair, pedalling or landing. |
 | 5. Free-body diagrams | The force table, internal vs. external forces, flat and climb diagrams, mg sin θ and mg cos θ. **Diagram builder:** flat, climb, braking and downhill, each followed by "which way is the net force?". |
@@ -68,9 +68,30 @@ Re-run `supabase/curriculum.sql`, then `supabase/catalog.sql`, in the
 Supabase SQL Editor. Until then the lesson works, but signed-in answers
 aren't saved.
 
+## The rock-garden video (added 2026-12-10)
+
+- **Clip:** `learning-lab/newtons-laws/assets/rock-garden.mp4` is the first 14.15 s of the owner's
+  `assets/videos/FortWilliam_RockG_ASMR_sq1.mov`, made with `avconvert -p Preset960x540 --duration 14.15`.
+  It is 540 × 960 portrait, 11.5 MB, with sound.
+- **Source file:** the 68 MB original must never be committed.
+- **Poster:** `rock-garden-poster.jpg` is its first frame.
+- **Data and component:** the data is `ROCK_GARDEN` in `logic/lesson.js`, and the component is `rockGarden` in `components/activities.js`.
+- **Behaviour:** it's ungraded and not saved, so there are no new question kinds and no SQL. It starts muted at half speed and only plays when the student presses Play.
+- **Why Section 2:** the head-on shots show the wheels following every rock while the riders' heads stay steady, which is inertia.
+  The curriculum's other natural home is Unit 10 (Springs; Damping and Resonance), but nothing is built there yet, so reuse the clip there later.
+  Pumping isn't clearly visible in the head-on shots, so the clip isn't used for it.
+- **Sources (accessed 2026-12-10):**
+  - Canyon's MTB riding-position guide, for "let the bike move beneath a steady upper body" in rock gardens:
+    https://www.canyon.com/en-us/blog-content/mountain-bike-news/mtb-riding-position/b08012025.html
+  - bike-components' suspension explainer, for sprung and unsprung mass:
+    https://www.bike-components.de/blog/en/2022/05/how-does-suspension-on-a-mountain-bike-work-springs-and-shocks-explained
+  - iXS Downhill Cup's Fort William preview, for the race as context:
+    https://www.ixsdownhillcup.com/en/preview-fort-william
+- **Rights, still open:** the racers are identifiable, and brands are visible (iXS, Commencal, Fox, team kits).
+
 ## Tests
 
-- `node scripts/test-newtons-laws.mjs` runs 92 checks: the PRD's worked
+- `node scripts/test-newtons-laws.mjs` runs 97 checks (5 for the rock-garden video): the PRD's worked
   examples, the model, the ride, every answer, traps, free-body grading,
   progress, retakes and mastery.
 - `node scripts/check-site.mjs` covers scoping, independence, that the kinds

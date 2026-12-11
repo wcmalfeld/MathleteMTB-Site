@@ -8,7 +8,7 @@ import { pickForces } from './forces.js';
 import { riderSide, arrow } from './visuals.js';
 import { createGraph } from '../../lesson-kit/graph.js';
 import { createForceLab } from './forcelab.js';
-import { QUESTIONS, SCENARIOS } from '../logic/lesson.js';
+import { QUESTIONS, SCENARIOS, ROCK_GARDEN } from '../logic/lesson.js?v=2';
 import { acceleration, forceLab, fmt, signed } from '../logic/physics.js';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
@@ -215,7 +215,53 @@ function finalChallenge(ctx) {
     el('div', { class: 'ls-cer' }, el('h3', { class: 'ls-h3' }, 'Step 6: explain what it means'), el('p', { class: 'ls-small' }, 'Claim, evidence, reasoning. Saved as you go; your tutor can read it.'), cer));
 }
 
+// ---- Section 2: the first law on video (ROCK_GARDEN). Not graded or saved: watch, predict, then the explanation.
+// The student starts it (nothing plays by itself), so it plays under reduced motion too; it starts at half speed, muted.
+function rockGarden(ctx) {
+  const R = ROCK_GARDEN;
+  const video = el('video', { class: 'nl-rg-video', src: R.src, poster: R.poster, width: R.width, height: R.height, preload: 'metadata', playsinline: '', muted: '', 'aria-label': R.alt });
+  video.muted = true;
+  const status = el('p', { class: 'nl-rg-status', 'aria-live': 'polite' }, 'Press Play.');
+  const playBtn = button('▶ Play', () => { if (video.paused) play(); else video.pause(); }, 'ls-btn--primary');
+  const soundBtn = button('Sound: off', () => { video.muted = !video.muted; soundBtn.textContent = 'Sound: ' + (video.muted ? 'off' : 'on'); soundBtn.setAttribute('aria-pressed', String(!video.muted)); }, 'ls-btn--quiet', { 'aria-pressed': 'false' });
+  const segs = R.speeds.map(([rate, label]) => el('button', { type: 'button', class: 'ls-seg', role: 'radio', 'aria-checked': String(rate === R.speed), onclick: () => setSpeed(rate) }, label));
+  let rate = R.speed;
+  function setSpeed(r) { rate = r; video.playbackRate = video.defaultPlaybackRate = r; segs.forEach((s, i) => s.setAttribute('aria-checked', String(R.speeds[i][0] === r))); if (!video.paused) status.textContent = playing(); }
+  const playing = () => 'Playing at ' + (rate === 1 ? 'normal speed' : R.speeds.find(s => s[0] === rate)[1].toLowerCase()) + '.';
+  function play() { if (video.ended || video.currentTime >= R.end - 0.05) video.currentTime = 0; video.play().catch(() => { status.textContent = 'The video couldn’t start. Try Play again.'; }); }
+  video.addEventListener('loadedmetadata', () => setSpeed(rate));   // loading resets the rate
+  setSpeed(R.speed);
+  video.addEventListener('play', () => { playBtn.textContent = '❚❚ Pause'; status.textContent = playing(); });
+  video.addEventListener('pause', () => { if (!video.ended) { playBtn.textContent = '▶ Play'; status.textContent = 'Paused.'; } });
+  video.addEventListener('ended', () => { playBtn.textContent = '↺ Replay'; status.textContent = 'End of the clip. Replay it and watch a different rider.'; });
+  ctx.cleanup(() => video.pause());
+
+  const explain = el('div', { class: 'nl-rg-explain', hidden: true },
+    el('aside', { class: 'ls-note ls-note--key' }, el('p', { class: 'ls-note-h' }, 'Key idea: the bike moves, the rider keeps going'), ...R.explain.map(t => el('p', null, t))),
+    el('details', { class: 'ls-level-block ls-level-block--engineer', open: ctx.progress.level === 'engineer' ? true : null },
+      el('summary', null, 'Sprung and unsprung mass'), ...R.engineer.map(t => el('p', null, t))));
+  const fb = el('p', { class: 'ls-result', 'aria-live': 'polite' });
+  const choices = R.predict.options.map(o => el('button', { type: 'button', class: 'ls-btn nl-rg-choice', 'aria-pressed': 'false', onclick: () => {
+    choices.forEach(c => c.setAttribute('aria-pressed', String(c === choicesById[o.id])));
+    fb.textContent = (o.right ? '✓ ' : 'Not quite. ') + o.feedback;
+    fb.classList.toggle('is-right', !!o.right);
+    if (o.right) explain.hidden = false;
+  } }, o.text));
+  const choicesById = Object.fromEntries(R.predict.options.map((o, i) => [o.id, choices[i]]));
+
+  return card('Rock garden: watch the rider, not the bike',
+    el('div', { class: 'nl-rg' },
+      el('figure', { class: 'nl-rg-media' }, video, el('figcaption', { class: 'ls-small' }, R.credit)),
+      el('div', { class: 'nl-rg-side' },
+        el('ol', { class: 'nl-rg-watch' }, R.watch.map(t => el('li', null, t))),
+        el('div', { class: 'nl-rg-controls' }, playBtn, soundBtn),
+        el('div', { class: 'ls-segs nl-rg-speed', role: 'radiogroup', 'aria-label': 'Playback speed' }, segs),
+        status,
+        el('fieldset', { class: 'nl-rg-predict' }, el('legend', null, R.predict.prompt), el('div', { class: 'nl-rg-choices' }, choices), fb))),
+    explain);
+}
+
 export const ACTIVITIES = {
-  'identify-forces': identifyForces, inertia, 'accel-sliders': accelSliders, 'who-pushes': whoPushes, 'fbd-builder': fbdBuilder,
+  'identify-forces': identifyForces, inertia, 'rock-garden': rockGarden, 'accel-sliders': accelSliders, 'who-pushes': whoPushes, 'fbd-builder': fbdBuilder,
   'force-lab': forceLabActivity, 'final-challenge': finalChallenge
 };
