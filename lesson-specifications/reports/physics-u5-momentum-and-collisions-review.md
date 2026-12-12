@@ -201,5 +201,18 @@ The owner approved: "approve fixes B1, I1, N1, N2, N3, N4, N5, N6, N7". Each cha
 ### Still open
 
 - **N8** (the site-wide Whiteboard dock printing) was not taken.
-- **The two deviations** (the lab's own energy bars instead of the kit's `energybars.js`, and strobe figures every 0.08 s instead of 0.04 s) were not approved or rejected. They need the owner's decision: accept them as recorded deviations, or send them back to be built as specified.
+- **The two deviations** (the lab's own energy bars instead of the kit's `energybars.js`, and strobe figures every 0.08 s instead of 0.04 s): **approved by the owner 2026-12-12** ("approve both deviations") and recorded in the spec after Addendum 1. No code change was needed.
 - **Gate C** is the owner's: not given.
+
+## Gate C
+
+**Signed off 2026-12-12** by the owner, in chat: "sign off two bodies". That covers:
+- Two Bodies itself, with the approved fixes above (B1, I1, N1, N2, N3, N4, N5, N6, N7), recorded in the spec as Addendum 1
+- the two deviations, approved 2026-12-12: the lab's own unnumbered kinetic-energy bars, and strobe figures every 0.08 s (the dot every 0.04 s)
+- no kit change (the lab added none)
+
+Left open, outside this sign-off:
+- N8: the site-wide Whiteboard dock printing over the Hop Report, not taken
+- not verified: the BLS and Common Core pages (they block automated requests), a real screen reader, signed-in progress, physical printing
+- the SQL re-runs: `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabase/rewards.sql`
+- the commit
