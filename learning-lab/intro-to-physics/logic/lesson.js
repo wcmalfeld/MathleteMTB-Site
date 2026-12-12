@@ -75,12 +75,15 @@ export const STAGES = [
 export const SYSTEM_CLIP = {
   src: 'assets/system-clip.mp4', poster: 'assets/system-clip-poster.jpg', width: 960, height: 540, end: 5.5, pause: 4.5,
   alt: 'Video: a mountain biker in a full-face helmet rides a purple full-suspension bike down a dusty, rocky trail between low shrubs, coming toward the camera and then passing it side-on.',
-  overlay: 'The paused frame: a dashed line around the rider and bike marks the system. Outside it, Earth pulls down (gravity), the trail pushes up on the tires, and the air pushes back against the rider’s motion.',
-  boundary: { x: 165, y: 36, w: 235, h: 230 },
+  overlay: 'The paused frame: a dashed line around the rider and bike marks the system, and a dot marks its center of mass. Beside it, a free-body diagram shrinks the system to that dot and draws each force from the surroundings as an arrow: Earth pulls down (gravity, Fg), the trail pushes up on the tires (the normal force, FN), and the air pushes back against the rider’s motion, along with the tires’ rolling resistance (Fr).',
+  boundary: { x: 206, y: 36, w: 146, h: 198 },
+  // The free-body diagram: a panel on the left, its dot standing for the system's center of mass (com, on the rider).
+  // Arrow lengths are a sketch: on a downhill the trail's push is a little less than gravity.
+  com: [281, 134], panel: { x: 6, y: 6, w: 188, h: 204 },
   forces: [
-    { cls: 'g', from: [300, 150], d: [0, 1], len: 52, label: 'Earth: gravity', at: [308, 198], anchor: 'start' },
-    { cls: 'n', from: [356, 269], d: [0, -1], len: 30, label: 'trail pushes up', at: [349, 262], anchor: 'end' },
-    { cls: 'r', from: [108, 98], d: [1, 0], len: 48, label: 'air pushes back', at: [104, 88], anchor: 'start' }
+    { cls: 'g', sym: 'g', from: [70, 112], d: [0, 1], len: 64, label: 'Earth: gravity', at: [80, 168], anchor: 'start' },
+    { cls: 'n', sym: 'N', from: [70, 112], d: [0, -1], len: 56, label: 'trail pushes up', at: [80, 66], anchor: 'start' },
+    { cls: 'r', sym: 'r', from: [70, 112], d: [1, 0], len: 42, label: 'air pushes back', at: [80, 134], anchor: 'start' }
   ]
 };
 

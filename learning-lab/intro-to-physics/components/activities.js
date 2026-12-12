@@ -4,7 +4,7 @@
 import { el, svg, clear, button, put, id as uid, reducedMotion } from '../../lesson-kit/dom.js';
 import { arrow } from '../../lesson-kit/draw.js';
 import { findPhoto, realJump, modelJump, branchMap, branchPos } from './scene.js?v=14';
-import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=14';
+import { HOTSPOTS, STAGES, PUMP, CLIP, SYSTEM_CLIP, CLASSIFY, CATEGORIES, SYSTEMS, MODEL_FACTORS, STATEMENTS, STATEMENT_KINDS, DESIGN, BRANCHES, LIVE, DETECTIVE_STAGES, DETECTIVE_PARTS, QUESTIONS } from '../logic/lesson.js?v=15';
 import { gradeClassify, gradeSystem, gradeModel, gradeSort, gradeDesign, gradeDetective, writeupFeedback } from '../logic/grade.js?v=14';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
@@ -184,14 +184,24 @@ function systemVideo(ctx) {
   const S = SYSTEM_CLIP;
   const video = el('video', { class: 'ip-video', src: S.src, poster: S.poster, width: S.width, height: S.height, preload: 'auto', playsinline: '', muted: '', 'aria-label': S.alt });
   video.muted = true;
-  const b = S.boundary;
+  const b = S.boundary, P = S.panel, o = S.forces[0].from;
+  // A force label: F with its subscript, then the plain words.
+  const fLabel = f => svg('g', { class: 'ls-arrow--' + f.cls },
+    svg('text', { class: 'ls-arrow-label ip-fbd-sym', x: f.at[0], y: f.at[1], 'text-anchor': f.anchor }, 'F', svg('tspan', { 'baseline-shift': 'sub', 'font-size': '72%' }, f.sym),
+      svg('tspan', { class: 'ip-fbd-words', dx: 5, 'baseline-shift': 'baseline' }, f.label)));
   const overlay = svg('svg', { class: 'ip-sys-overlay', viewBox: '0 0 480 270', role: 'img', 'aria-hidden': 'true' },
     svg('title', null, S.overlay),
     svg('rect', { class: 'ip-boundary', x: b.x, y: b.y, width: b.w, height: b.h, rx: 12 }),
     svg('text', { class: 'ip-boundary-t', x: b.x + 4, y: b.y - 7 }, 'SYSTEM: rider + bike'),
-    S.forces.map(f => svg('g', null, arrow(f.from[0], f.from[1], f.d, f.len, f.cls, null, { width: 4 }),
-      svg('text', { class: 'ls-arrow-label ip-sys-label ls-arrow--' + f.cls, x: f.at[0], y: f.at[1], 'text-anchor': f.anchor }, f.label))),
-    svg('text', { class: 'ip-sys-surr', x: 8, y: 196 }, svg('tspan', { x: 8 }, 'SURROUNDINGS:'), svg('tspan', { x: 8, dy: 16 }, 'trail, air, Earth')));
+    svg('line', { class: 'ip-fbd-link', x1: P.x + P.w, y1: o[1], x2: S.com[0] - 7, y2: S.com[1] }),
+    svg('circle', { class: 'ls-cm', cx: S.com[0], cy: S.com[1], r: 5 }),
+    svg('g', { class: 'ip-fbd' },
+      svg('rect', { class: 'ip-fbd-panel', x: P.x, y: P.y, width: P.w, height: P.h, rx: 8 }),
+      svg('text', { class: 'ip-fbd-title', x: P.x + 9, y: P.y + 17 }, 'FREE-BODY DIAGRAM'),
+      S.forces.map(f => svg('g', null, arrow(f.from[0], f.from[1], f.d, f.len, f.cls, null, { width: 3.5 }), fLabel(f))),
+      svg('circle', { class: 'ls-cm', cx: o[0], cy: o[1], r: 5 }),
+      svg('text', { class: 'ip-fbd-words ip-fbd-travel', x: P.x + 9, y: P.y + P.h - 9 }, '← direction of travel')),
+    svg('text', { class: 'ip-sys-surr', x: 8, y: 234 }, svg('tspan', { x: 8 }, 'SURROUNDINGS:'), svg('tspan', { x: 8, dy: 16 }, 'trail, air, Earth')));
   const status = el('p', { class: 'ip-clip-status', 'aria-live': 'polite' }, 'Press Play. The clip stops when the rider is closest to the camera.');
   let raf = 0, playing = false, stage = 0;   // 0: before the pause, 1: paused and labelled, 2: played to the end
   const stop = () => { playing = false; cancelAnimationFrame(raf); video.pause(); };
@@ -200,7 +210,7 @@ function systemVideo(ctx) {
   const btn = button('Play', () => go());
   const setBtn = () => { btn.textContent = stage === 0 ? 'Play' : stage === 1 ? 'Continue' : 'Replay'; };
   function seek(t) { if (Math.abs(video.currentTime - t) > 0.08) video.currentTime = t; }
-  function pauseHere() { stop(); seek(S.pause); stage = 1; show(true); status.textContent = 'Paused with the rider closest to the camera: the dashed line is the system, and the arrows are pushes and pulls from the surroundings.'; setBtn(); }
+  function pauseHere() { stop(); seek(S.pause); stage = 1; show(true); status.textContent = 'Paused with the rider closest to the camera: the dashed line is the system, the dot is its center of mass, and the free-body diagram draws that dot with every push and pull from the surroundings.'; setBtn(); }
   function end() { stop(); stage = 2; status.textContent = 'End of the clip. Replay to see the system again.'; setBtn(); }
   function go() {
     if (stage === 2) { stage = 0; seek(0); }

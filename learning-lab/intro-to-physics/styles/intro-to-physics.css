@@ -193,6 +193,14 @@
 .lsn .ip-sys-overlay .ls-arrow path, .lsn .ip-sys-overlay .ls-arrow line { filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, 0.9)); }
 @media (prefers-reduced-motion: reduce) { .lsn .ip-sys-overlay { transition: none; } }
 @media (max-width: 640px) { .lsn .ip-sys-overlay text { font-size: 15px; } }
+/* The free-body diagram panel over the paused frame */
+.lsn .ip-sys-overlay .ip-fbd-panel { fill: rgba(11, 15, 13, 0.82); stroke: var(--rule); stroke-width: 1; }
+.lsn .ip-sys-overlay .ip-fbd-title { fill: var(--c-pair); font-family: var(--f-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; }
+.lsn .ip-sys-overlay .ip-fbd-sym { fill: currentColor; font-size: 14px; font-weight: 700; stroke-width: 3px; }
+.lsn .ip-sys-overlay .ip-fbd-words { fill: currentColor; font-family: var(--f-serif); font-size: 10.5px; stroke-width: 3px; }
+.lsn .ip-sys-overlay .ip-fbd-travel { fill: var(--soft); paint-order: stroke; stroke: var(--deep); }
+.lsn .ip-sys-overlay .ip-fbd-link { stroke: var(--c-pair); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0.9; }
+@media (max-width: 640px) { .lsn .ip-sys-overlay .ip-fbd-sym { font-size: 15px; } .lsn .ip-sys-overlay .ip-fbd-words, .lsn .ip-sys-overlay .ip-fbd-title { font-size: 11.5px; } }
 
 /* ---------- Real world vs. model: the photo ---------- */
 .lsn .ip-real { position: relative; aspect-ratio: 3 / 2; }
