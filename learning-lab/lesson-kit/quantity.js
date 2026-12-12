@@ -1,6 +1,6 @@
 // Lesson kit: quantities, a number with its unit ("7.5 m/s", "−3.75 m/s^2",
 // "27 km/h", "18.4°", "6.10m", "0.4 s", "75 kg", "750 kg·m/s", "209 N·s",
-// "837 N", "216 J"). Physics answers carry their units:
+// "837 N", "216 J" (or N·m), "157 W" (or J/s), "2.38 W/kg", "70 000 N/m"). Physics answers carry their units:
 // a bare number is explained and not counted, a unit of the wrong kind (a
 // length for a speed) is marked wrong, and any unit of the right kind is
 // converted before the value is checked (27 km/h is 7.5 m/s; 750 cm is 7.5 m).
@@ -22,6 +22,7 @@ const UNITS = [
   ['m', 'length', 1], ['cm', 'length', 0.01], ['km', 'length', 1000], ['mm', 'length', 0.001],
   ['meter', 'length', 1], ['meters', 'length', 1], ['metre', 'length', 1], ['metres', 'length', 1],
   ['s', 'time', 1], ['ms', 'time', 0.001], ['sec', 'time', 1], ['secs', 'time', 1], ['second', 'time', 1], ['seconds', 'time', 1],
+  ['min', 'time', 60], ['mins', 'time', 60], ['minute', 'time', 60], ['minutes', 'time', 60],
   ['m/s', 'velocity', 1], ['km/h', 'velocity', 1 / 3.6], ['km/hr', 'velocity', 1 / 3.6],
   ['m/s^2', 'acceleration', 1], ['m/s/s', 'acceleration', 1],
   ['deg', 'angle', 1], ['degree', 'angle', 1], ['degrees', 'angle', 1],
@@ -29,12 +30,18 @@ const UNITS = [
   ['kg', 'mass', 1], ['g', 'mass', 0.001],
   ['kg*m/s', 'momentum', 1], ['kg m/s', 'momentum', 1], ['kgm/s', 'momentum', 1], ['n*s', 'momentum', 1], ['n s', 'momentum', 1], ['ns', 'momentum', 1],
   ['n', 'force', 1], ['kn', 'force', 1000],
-  ['j', 'energy', 1], ['kj', 'energy', 1000]
+  ['j', 'energy', 1], ['kj', 'energy', 1000], ['mj', 'energy', 1e6],
+  // a joule is a newton-metre ("N·m", "N m", "Nm"; no nanometres here), and a watt a joule per second
+  ['n*m', 'energy', 1], ['n m', 'energy', 1], ['nm', 'energy', 1], ['j/s', 'power', 1],
+  // power, power per (body) mass, and a spring's stiffness ("w" is new, so no clash; "mm" on its own stays a length)
+  ['w', 'power', 1], ['kw', 'power', 1000], ['watt', 'power', 1], ['watts', 'power', 1],
+  ['w/kg', 'power per mass', 1], ['w*kg^-1', 'power per mass', 1], ['w kg^-1', 'power per mass', 1],
+  ['n/m', 'stiffness', 1], ['n/mm', 'stiffness', 1000], ['kn/m', 'stiffness', 1000], ['n*m^-1', 'stiffness', 1], ['n m^-1', 'stiffness', 1]
 ];
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
-export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy'];
-export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy' };
-export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J' };
+export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness'];
+export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness' };
+export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m' };
 const SUP = { '⁻': '-', '¹': '1', '²': '2', '³': '3', '⁰': '0' };
 
 // A unit as typed → its canonical spelling: lower case, one space, ^ for powers, * for a product.
@@ -47,9 +54,11 @@ function normUnit(u) {
 }
 export function unitOf(name) { return name ? TABLE.get(normUnit(String(name))) || null : null; }
 
+// Thousands typed with spaces ("70 000", "39 200", also thin or no-break spaces) join up; the first group has 1–3 digits.
+const GROUPED = /^([+\-−–]?\s*\d{1,3})((?:[ \u00a0\u2009\u202f]\d{3})+)(?=\D|$)/;
 const NUM = /^([+\-−–]?)\s*(\d+(?:\.\d*)?|\.\d+)(?:\s*[eE]\s*([+\-−]?\d+))?/;
 export function parseQuantity(raw) {
-  const s = String(raw == null ? '' : raw).replace(/ /g, ' ').trim();
+  const s = String(raw == null ? '' : raw).replace(/ /g, ' ').trim().replace(GROUPED, (m, a, b) => a + b.replace(/[ \u00a0\u2009\u202f]/g, ''));
   if (!s) return { empty: true, ok: false };
   const m = s.replace(/,(?=\d{3}\b)/g, '').match(NUM);
   if (!m) return { ok: false };
@@ -82,10 +91,11 @@ export function checkQuantity(spec, raw) {
 }
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
-const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ' };
+const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
-  const t = (exact2 ? String(Math.round(v * 100) / 100) : v.toPrecision(3)).replace('-', '−');
+  // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).
+  const t = (exact2 ? String(Math.round(v * 100) / 100) : Math.abs(v) >= 1000 ? String(Number(v.toPrecision(3))) : v.toPrecision(3)).replace('-', '−');
   const u = SHOW[normUnit(unit)] || unit;
   return u === '°' ? t + '°' : t + ' ' + u;
 }

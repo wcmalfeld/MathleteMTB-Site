@@ -31,6 +31,23 @@ ok('"1.2 kN" is 1200 N; "750 N·s" is 750 kg·m/s; "216 J" is 0.216 kJ', near(Q.
 ok('A force answered in joules is wrong-unit (837 J for 837 N)', Q.checkQuantity({ answer: 837, unit: 'N' }, '837 J').code === 'wrong-unit');
 ok('The new units don’t take over old ones: "m", "s", "ms", "m/s", "km/h", "deg" keep their kinds', [['m', 'length'], ['s', 'time'], ['ms', 'time'], ['m/s', 'velocity'], ['km/h', 'velocity'], ['deg', 'angle']].every(([u, k]) => Q.unitOf(u).kind === k));
 ok('quantityText shows the new units in their usual spelling', Q.quantityText(750, 'kg·m/s') === '750 kg·m/s' && Q.quantityText(208.927, 'N·s') === '209 N·s' && Q.quantityText(837, 'N') === '837 N' && Q.quantityText(216, 'J') === '216 J');
+// ---- power, power per mass and stiffness (added for work, energy and power) ----
+for (const [u, kind, f] of [['W', 'power', 1], ['kW', 'power', 1000], ['watt', 'power', 1], ['watts', 'power', 1], ['W/kg', 'power per mass', 1], ['W kg⁻¹', 'power per mass', 1],
+  ['N/m', 'stiffness', 1], ['N/mm', 'stiffness', 1000], ['kN/m', 'stiffness', 1000], ['N m^-1', 'stiffness', 1]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
+ok('"0.157 kW" is 157 W; "70 N/mm" is 70 000 N/m', Q.checkQuantity({ answer: 157, unit: 'W' }, '0.157 kW').correct && Q.checkQuantity({ answer: 70000, unit: 'N/m' }, '70 N/mm').correct);
+ok('A power answered in joules is wrong-unit (157 J for 157 W)', (r => r.code === 'wrong-unit' && /power/.test(r.message))(Q.checkQuantity({ answer: 157, unit: 'W' }, '157 J')));
+ok('W/kg isn’t a power, and N/m isn’t a force', Q.checkQuantity({ answer: 2.38, unit: 'W/kg' }, '2.38 W').code === 'wrong-unit' && Q.checkQuantity({ answer: 70, unit: 'N' }, '70 N/m').code === 'wrong-unit');
+ok('Lower-casing makes no collision: "mm" stays a length, "m" a length, "N" a force, "kN" a force, "ms" a time', [['mm', 'length'], ['m', 'length'], ['N', 'force'], ['kN', 'force'], ['ms', 'time']].every(([u, k]) => Q.unitOf(u).kind === k));
+ok('Thousands typed with spaces: "70 000 N/m", "39 200 J", thin and no-break spaces, "1 434 240 J"', near(Q.parseQuantity('70 000 N/m').si, 70000) && near(Q.parseQuantity('39 200 J').value, 39200) && near(Q.parseQuantity('39 200 J').value, 39200) && near(Q.parseQuantity('39 200 J').value, 39200) && near(Q.parseQuantity('1 434 240 J').value, 1434240));
+ok('Spaced groups only join in threes: "5 m" is 5 m, "12 34 m" is unreadable, "−39 200 J" is −39200', Q.parseQuantity('5 m').value === 5 && Q.parseQuantity('12 34 m').ok === false && Q.parseQuantity('−39 200 J').value === -39200);
+ok('quantityText: from 1000 up, three figures with no exponent (1630 J, −1430 kJ)', Q.quantityText(1631.354, 'J') === '1630 J' && Q.quantityText(-1434.567, 'kJ') === '−1430 kJ' && Q.quantityText(39200, 'J') === '39200 J');
+ok('quantityText: 156.8 W (exact), 2.38 W/kg, 70000 N/m, 1.5 kW', [Q.quantityText(156.8, 'W'), Q.quantityText(2.37576, 'W/kg'), Q.quantityText(70000, 'N/m'), Q.quantityText(1.5, 'kW')].join('|') === '156.8 W|2.38 W/kg|70000 N/m|1.5 kW');
+// ---- a joule is a newton-metre, a watt a joule per second; minutes and megajoules convert ----
+for (const [u, kind, f] of [['N·m', 'energy', 1], ['N m', 'energy', 1], ['Nm', 'energy', 1], ['N*m', 'energy', 1], ['N.m', 'energy', 1], ['MJ', 'energy', 1e6], ['J/s', 'power', 1], ['min', 'time', 60], ['minutes', 'time', 60]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
+ok('"1630 N·m", "1630 N m", "1630 Nm" are 1630 J; "157 J/s" is 157 W', ['1630 N·m', '1630 N m', '1630 Nm'].every(x => Q.checkQuantity({ answer: 1630, unit: 'J' }, x).correct) && Q.checkQuantity({ answer: 157, unit: 'W' }, '157 J/s').correct);
+ok('"3.27 min" is 196 s; "1.43 MJ" is 1 430 000 J', Q.checkQuantity({ answer: 196, unit: 's' }, '3.27 min').correct && Q.checkQuantity({ answer: 1430000, unit: 'J' }, '1.43 MJ').correct);
+ok('N·m stays apart from N, N/m and N·s: each is wrong-unit for the others', Q.checkQuantity({ answer: 70, unit: 'N' }, '70 N·m').code === 'wrong-unit' && Q.checkQuantity({ answer: 70, unit: 'N/m' }, '70 N m').code === 'wrong-unit' && Q.checkQuantity({ answer: 70, unit: 'N·s' }, '70 Nm').code === 'wrong-unit' && Q.checkQuantity({ answer: 70, unit: 'J' }, '70 N m^-1').code === 'wrong-unit');
+ok('J/s isn’t an energy and J isn’t a power', Q.checkQuantity({ answer: 157, unit: 'J' }, '157 J/s').code === 'wrong-unit' && Q.checkQuantity({ answer: 157, unit: 'W' }, '157 J').code === 'wrong-unit');
 
 // ---- parsing ----
 const P = Q.parseQuantity;

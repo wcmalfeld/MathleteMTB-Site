@@ -170,3 +170,9 @@ The standards and open-textbook sections each lab cites in its reference list (a
 
 - [OpenStax College Physics 2e, Ch. 2: One-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/2-introduction-to-one-dimensional-kinematics)
 - [OpenStax College Physics 2e, Ch. 3: Two-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/3-introduction-to-two-dimensional-kinematics)
+
+## Speed Without Pedals
+
+- [F11: OpenStax College Physics 2e, §7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)
+- [F12: OpenStax College Physics 2e, §7.8 Work, Energy, and Power in Humans](https://openstax.org/books/college-physics-2e/pages/7-8-work-energy-and-power-in-humans)
+- [OpenStax College Physics 2e, Ch. 7: Work, Energy, and Energy Resources](https://openstax.org/books/college-physics-2e/pages/7-introduction-to-work-energy-and-energy-resources)

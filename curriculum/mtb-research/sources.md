@@ -172,3 +172,15 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F10: Crankworx](https://www.crankworx.com/)
 - [F11: Red Bull Rampage](https://www.redbull.com/us-en/events/red-bull-rampage)
 - [Careers: O*NET OnLine (27-4031.00, 19-2012.00, 17-2141.00)](https://www.onetonline.org/)
+
+## Speed Without Pedals
+
+- [F1–F4, F15: UCI Pump Track Guide v2.0 (2023)](https://assets.ctfassets.net/761l7gh5x5an/6WXzcUVrAjo9Qhw8bVkWn9/1b766a45c1da9c521d3cec1fe606ee92/2023_UCI_Pump_Track_Guide.pdf)
+- [F5: Golembiewski et al., a two-mass model of pumping on a pump track (arXiv:2311.07251, preprint)](https://arxiv.org/abs/2311.07251)
+- [F6: Luginbühl et al., energy pumping in rollers, Sports 11(2):31](https://www.mdpi.com/2075-4663/11/2/31)
+- [F7: UCI, 2024 UCI Pump Track World Championships results](https://www.uci.org/article/pump-track-gilchrist-and-kosarkova-crowned-2024-uci-world-champions/7qXbqnThjm3UpXewamfmLb)
+- [F9: Næss et al. (2021), cross-country race power, Frontiers in Physiology](https://www.frontiersin.org/articles/10.3389/fphys.2021.702415/full)
+- [F10: Granier et al. (2018), international cross-country race power](https://ro.ecu.edu.au/ecuworkspost2013/5349)
+- [F13: Maier et al. (2018), rolling resistance of cross-country tyres off-road (record)](https://lida.sport-iat.de/bdr/Record/4046812)
+- [F14: Steyn & Warnich (2014), rolling resistance on different terrain](https://repository.up.ac.za/handle/2263/42518)
+- [F16: a coil rear shock’s published stroke sizes (a manufacturer’s product page; the lab names no brand)](https://www.sram.com/en/rockshox/models/rs-dlxc-sel-b1)

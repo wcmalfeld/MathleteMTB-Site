@@ -593,6 +593,9 @@ const runoffQuestionSkills = Object.fromEntries(Object.entries(runoffKinds()).ma
 // Frame by Frame (Physics Unit 2, Kinematics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/frame-by-frame/logic/questions.js).
 import { questionKinds as fbfKinds, skillOf as fbfSkill } from '../../learning-lab/frame-by-frame/logic/questions.js';
 const FRAME_BY_FRAME = Object.fromEntries(Object.entries(fbfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(fbfSkill))]]));
+// Speed Without Pedals (Physics Unit 4, Work, Energy, and Power): tracked ideas map to phys1.<topic>.<skill> (learning-lab/speed-without-pedals/logic/questions.js).
+import { questionKinds as swpKinds, skillOf as swpSkill } from '../../learning-lab/speed-without-pedals/logic/questions.js';
+const SPEED_WITHOUT_PEDALS = Object.fromEntries(Object.entries(swpKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(swpSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1529,6 +1532,35 @@ export const ACTIVITIES = [
       'phys1.projectile-motion': { route: 'air', label: 'Lesson 5: Air Time' }
     },
     tracking: { gameId: 'frame-by-frame', questions: FRAME_BY_FRAME }
+  },
+  // Speed Without Pedals: the MTB lab for all four Work, Energy, and Power topics (spec B1).
+  {
+    id: 'speed-without-pedals',
+    title: 'Speed Without Pedals',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/speed-without-pedals/',
+    image: null,
+    home: 'phys1.conservation-of-energy',
+    summary: 'Line 2: how does a rider go fast on a pump track with no pedaling and no hill? Find the work each force does over one roller and its sign, count the rider’s kinetic, height and spring energy, keep the energy ledger roller by roller to see where speed leaks away and how pumping puts it back, and read the watts on the climb back up. Ends with a printable Energy Ledger.',
+    objectives: [
+      'Calculate work with W = Fd cos θ, give its sign, and use W_net = ΔKE to find a speed or a force',
+      'Calculate kinetic, gravitational potential and spring energy, and show a change in GPE doesn’t depend on the zero level',
+      'Keep an energy ledger with bar charts: conservation, losses to rolling resistance, and work added by pumping',
+      'Calculate power as W ÷ t and F × v, climbing power, watts per kilogram and efficiency'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2¾ hours (4 lessons)',
+    parts: ['4 lessons', 'Work bench', 'Energy bench', 'Line 2 ledger', 'Climb bench', 'Line 2 Energy Analyst (16)', 'Energy Ledger'],
+    skills: [...new Set(Object.values(SPEED_WITHOUT_PEDALS).flat())],
+    stages: {
+      'phys1.work-energy-theorem': { route: 'work', label: 'Lesson 1: Forces on a Roller' },
+      'phys1.energy-and-gravitation': { route: 'energy', label: 'Lesson 2: Energy on the Line' },
+      'phys1.conservation-of-energy': { route: 'ledger', label: 'Lesson 3: The Ledger' },
+      'phys1.work-and-power': { route: 'climb', label: 'Lesson 4: The Climb' }
+    },
+    tracking: { gameId: 'speed-without-pedals', questions: SPEED_WITHOUT_PEDALS }
   },
   {
     id: 'intro-to-physics',

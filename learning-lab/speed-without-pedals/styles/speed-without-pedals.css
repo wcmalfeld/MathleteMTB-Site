@@ -1,0 +1,183 @@
+/* ============================================================
+   Speed Without Pedals (Mathlete MTB, Physics, Work, Energy, and Power):
+   the fictional Line 2 pump track at Kettle Creek Bike Park. Dark Mathlete
+   Lab ground with the MTB accent; the drawings sit on a light sheet.
+   Loaded after the lesson kit (which styles the energy bar charts,
+   .ls-eb-*), its mission-shell styles, the Dream Line styles (workbench,
+   badges, tutor panel) and Map the Line's (tables). Everything is scoped
+   under .swp.
+   Nothing relies on colour alone: the motion arrow is thinner than the
+   labelled force arrow, F cos θ is a dashed "shadow", the highlighted
+   roller is outlined and its number bold, a stall is marked "✕ stalls",
+   and the energy bars' work in / work out differ by line style (the kit).
+   ============================================================ */
+/* The text font may not have −, ², Δ, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Ledger Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+221A, U+2248, U+2192, U+2260, U+2080-2089;
+}
+.swp {
+  --f-body: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --orange: #39FF14; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --dirt: #9A6B3F; --sky: #1D5C8C;
+  background: var(--bg);
+}
+.swp .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.swp .swp-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
+.swp .swp-notes p, .swp .swp-note { margin: 4px 0; overflow-wrap: anywhere; }
+.swp .swp-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.swp .swp-facts, .swp .swp-recap { margin: 10px 0 0; }
+.swp .swp-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.swp .swp-desc { margin-top: 8px; }
+.swp .swp-fig { margin: 8px 0; max-width: 760px; }
+.swp .swp-tool, .swp .swp-live, .swp .swp-view, .swp .swp-stack { min-width: 0; }
+.swp .swp-tool { display: grid; gap: 10px; }
+.swp .swp-view { display: grid; gap: 10px; overflow-x: auto; }
+.swp .swp-stack { display: grid; gap: 8px; }
+.swp .swp-stack svg { max-width: 100%; height: auto; }
+.swp .swp-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.swp .swp-table td, .swp .swp-table th { overflow-wrap: anywhere; }
+
+/* readouts and controls */
+.swp .swp-readout { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0; }
+.swp .swp-readout > div { padding: 8px 10px; background: var(--deep); border: 1px solid rgba(57, 255, 20, 0.3); border-radius: 8px; min-width: 0; }
+.swp .swp-readout dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); }
+.swp .swp-readout dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.swp .swp-steps, .swp .swp-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.swp .swp-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.swp .swp-ctl-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.swp .swp-step, .swp .swp-toggle { min-height: 44px; min-width: 44px; }
+.swp .swp-toggle[aria-pressed="true"] { background: rgba(57, 255, 20, 0.18); border-color: var(--orange); color: var(--ink); }
+.swp .swp-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.swp .swp-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.swp .swp-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.swp .swp-fieldset { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; margin: 0; min-width: 0; }
+.swp .swp-select, .swp .swp-box { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.swp .swp-box { width: 100%; font-family: var(--f-mono); }
+.swp .swp-select:focus-visible, .swp .swp-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.swp .swp-check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.swp .swp-check input { width: 20px; height: 20px; }
+.swp .swp-pick { margin: 8px 0 0; padding: 8px 10px; background: var(--deep); border-radius: 6px; font-family: var(--f-mono); }
+/* the kit's quantity boxes, in this lab */
+.swp .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.swp .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.swp .ls-top .ls-back, .swp .ls-skip, .swp .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.swp .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.swp .ls-range { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.swp .swp-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.swp .swp-draw--line, .swp .swp-draw--air { max-width: 760px; }
+.swp .swp-draw--vec { max-width: 460px; }
+.swp .swp-bg { fill: var(--paper); }
+.swp .swp-draw text { fill: var(--line); font-family: var(--f-mono); }
+.swp .swp-svg-small { font-size: 11px; }
+.swp .swp-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.swp .swp-mid { text-anchor: middle; }
+.swp .swp-end { text-anchor: end; }
+.swp .swp-ground { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.swp .swp-track { stroke: var(--line); stroke-width: 2; }
+.swp .swp-tick { stroke: var(--line); stroke-width: 1.5; }
+.swp .swp-axis { stroke: rgba(16, 26, 32, 0.45); stroke-width: 1; }
+.swp .swp-rider circle { fill: none; stroke: var(--line); stroke-width: 2; }
+.swp .swp-rider line { stroke: var(--line); stroke-width: 2; }
+.swp .swp-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.swp .swp-arrow polygon { fill: var(--line); }
+.swp .swp-arrow--plus line { stroke: var(--sky); stroke-width: 2; }
+.swp .swp-arrow--plus polygon { fill: var(--sky); }
+.swp .swp-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.swp .swp-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+
+/* ---------- opening art ---------- */
+.swp .swp-open-fig { margin: 0; }
+.swp .swp-open-fig figcaption { margin-top: 6px; }
+.swp .swp-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
+.swp .swp-open-notes { margin-top: 12px; }
+
+/* ---------- the Run Report ---------- */
+.swp .swp-lr, .swp .swp-lr * { min-width: 0; }
+.swp .swp-lr section { margin: 14px 0; }
+.swp .swp-lr > .swp-noprint { margin-bottom: 18px; }
+.swp .swp-lr-track { margin: 10px 0; }
+.swp .swp-lr-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.swp .swp-lr-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.swp .swp-lr-note { margin: 8px 0; }
+.swp .swp-lr-note-h { margin: 0; font-weight: 600; }
+.swp .swp-sources a { overflow-wrap: anywhere; }
+
+/* ---------- Speed Without Pedals' own drawing pieces ---------- */
+.swp .swp-dirt { fill: rgba(154, 107, 63, 0.35); stroke: none; }
+.swp .swp-ground--light { stroke: rgba(16, 26, 32, 0.4); stroke-width: 2; }
+.swp .swp-svg-tiny { font-size: 10px; }
+.swp .swp-hi { fill: rgba(232, 188, 78, 0.18); stroke: var(--hi); stroke-width: 2; stroke-dasharray: 6 4; }
+.swp .swp-hi-text { font-weight: 700; text-decoration: underline; }
+.swp .swp-rider .swp-frame { fill: none; stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.swp .swp-rider .swp-body { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; }
+.swp .swp-rider .swp-head { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.swp .swp-arrow--motion line { stroke: var(--sky); stroke-width: 3; }
+.swp .swp-arrow--motion polygon { fill: var(--sky); }
+.swp .swp-arrow--force line { stroke: var(--hi); stroke-width: 4; }
+.swp .swp-arrow--force polygon { fill: var(--hi); }
+.swp .swp-shadow { stroke: var(--line); stroke-width: 3; stroke-dasharray: 6 4; }
+.swp .swp-dot { fill: var(--line); }
+.swp .swp-zero { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.swp .swp-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.swp .swp-ref { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 3; }
+.swp .swp-draw--two, .swp .swp-draw--bars, .swp .ls-eb { max-width: 640px; }
+.swp .swp-preset { min-height: 44px; }
+.swp .swp-stepper { display: grid; gap: 8px; }
+.swp .swp-stepper:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.swp .swp-status { margin: 4px 0 0; font-family: var(--f-mono); color: var(--ink); }
+.swp .swp-careers { margin-top: 14px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.swp .swp-careers a { color: var(--gold); overflow-wrap: anywhere; }
+.swp .swp-careers a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.swp .swp-lr-rule, .swp .swp-lr-pump { margin: 6px 0 0; }
+.swp .swp-lr-top-notes { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .swp .swp-svg-small { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swp .swp-draw *, .swp .swp-stack * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): Line 2 across the top, four blocks in two columns, then the written answers, the sources and the disclaimers. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .swp .ls-top, .swp .ms-crumbs, .swp .ls-section-foot, .swp .swp-noprint, .swp .ms-mission > .ls-section-head, .swp .ls-skip { display: none; }
+  .swp, .swp .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .swp, .swp .ls-wrap, .swp .ls-main, .swp .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .swp .swp-lr, .swp .swp-lr h2, .swp .swp-lr h3, .swp .swp-lr p, .swp .swp-lr b, .swp .swp-lr span, .swp .swp-lr th, .swp .swp-lr td, .swp .swp-lr a, .swp .swp-lr li, .swp .swp-lr .ls-kicker, .swp .swp-lr .ls-small { color: #000 !important; }
+  .swp .swp-lr h2 { font-size: 13pt; margin: 0 0 2px; }
+  .swp .swp-lr h3 { font-size: 9.5pt; margin: 2px 0; }
+  .swp .swp-lr p, .swp .swp-lr th, .swp .swp-lr td, .swp .swp-lr li { font-size: 7.5pt; line-height: 1.15; }
+  .swp .swp-lr section { margin: 3px 0 0; break-inside: avoid; }
+  .swp .swp-lr-track { margin: 2px 0; }
+  .swp .swp-lr-track .swp-draw { max-height: 1.3in; width: auto; margin: 0 auto; background: #fff; }
+  .swp .swp-lr .swp-bg { fill: #fff; }
+  .swp .swp-lr-grid { grid-template-columns: 1fr 1fr; gap: 0.06in 0.18in; }
+  .swp .swp-lr-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .swp .swp-lr .ms-line { stroke: #000 !important; }
+  .swp .swp-lr .ls-small, .swp .swp-lr .ls-kicker { font-size: 7pt; }
+  .swp .swp-lr .ls-table-wrap { overflow: visible; }
+  .swp .swp-lr .ls-table th, .swp .swp-lr .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .swp .swp-lr .ls-table td *, .swp .swp-lr .ls-table th * { font-size: inherit; }
+  .swp .swp-lr-notes { columns: 2; column-gap: 0.18in; }
+  .swp .swp-lr-notes h3 { column-span: all; }
+  .swp .swp-lr-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Four answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen). */
+  .swp .swp-lr .swp-written { font-size: 7pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .swp .swp-lr .swp-sources li { margin: 0; font-size: 6.5pt; }
+  .swp .swp-lr .swp-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
+  .swp .swp-lr .swp-notes p, .swp .swp-lr .swp-lr-rule, .swp .swp-lr .swp-lr-pump { font-size: 6.5pt; line-height: 1.12; margin: 0 0 2px; }
+  .swp .swp-lr .swp-hi, .swp .swp-lr .swp-dirt { fill: none; }
+  .swp .swp-lr .swp-ground { stroke: #000; }
+  .swp .swp-lr .swp-rider .swp-head { fill: #fff; }
+}

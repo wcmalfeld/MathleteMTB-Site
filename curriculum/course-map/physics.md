@@ -5,14 +5,14 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 16 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 20 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab | — |
 | 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | — |
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
-| 4 | Work, Energy, and Power | 4 | — | — |
+| 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | — | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab | — |
@@ -338,7 +338,8 @@ Work done by a force, positive, negative and zero work, and how net work changes
 - `sign-of-work`: Tell positive, negative and zero work apart
 - `work-energy`: Use W_net = ΔKE to find a speed or a force
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 1: Forces on a Roller (`#work`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Forms of Energy
@@ -356,7 +357,8 @@ Kinetic energy, gravitational potential energy and elastic potential energy, and
 - `potential-energy`: Calculate gravitational potential energy, choosing a zero level
 - `elastic-energy`: Calculate the energy stored in a compressed spring
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 2: Energy on the Line (`#energy`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conservation of Energy
@@ -375,7 +377,8 @@ Energy bar charts, systems, conservation of mechanical energy, and accounting fo
 - `energy-losses`: Account for energy lost to friction and drag
 - `pumping`: Explain how a rider’s legs add energy on a pump track without pedaling
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed Without Pedals (`learning-lab/speed-without-pedals/`) (home topic) → Lesson 3: The Ledger (`#ledger`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Power and Efficiency
@@ -394,7 +397,8 @@ Power as the rate of doing work, watts and watts per kilogram, climbing power, a
 - `power-to-weight`: Compare riders using power-to-weight ratio
 - `efficiency`: Calculate and interpret efficiency
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 4: The Climb (`#climb`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Momentum, Impulse, and Collisions
