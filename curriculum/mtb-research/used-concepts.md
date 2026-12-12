@@ -36,6 +36,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Video analysis of a ride: one side-on clip stepped frame by frame (frames to seconds, timing gates, motion graphs, braking, a dropped object's fall, velocity vectors and the jump's flight) | Frame by Frame (Physics, kinematics: a fictional bike park's film and coaching crew, Clip 01) |
 | Pump-track energy: the work each force does on a rider over one roller, kinetic, height and spring energy, an energy ledger roller by roller (rolling resistance → heat), pumping as leg work with no pedals and no drop, and climbing power and watts per kilogram on the ride back up | Speed Without Pedals (Physics, work, energy and power: a fictional bike park's new dirt pump track, Line 2) |
 | Rider and bike as two bodies: a bunny hop's momentum, the pull between rider and bike and their center of mass (a published digitized hop over a 33 cm box), and drop-off landing forces from force platforms (a published three-height drop study) | Two Bodies (Physics, momentum, impulse and collisions: a fictional ride lab analysing two published studies) |
+| Trail design for speed: a designer's turns (switchbacks, a switchberm and an insloped berm), their radius, grip limit and design speed, grade reversals (a crest and a dip) and the normal force, the wheel's spin, and the same trail rebuilt on Mars and the Moon | Speed by Design (Physics, circular motion and gravitation: a fictional state park's new descent, the Corvid Line) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

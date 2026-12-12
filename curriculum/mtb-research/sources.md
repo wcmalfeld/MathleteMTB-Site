@@ -189,3 +189,18 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 
 - [F1–F8: P.J. Madigan & K.M. Barthels, “A two-dimensional kinematic analysis of a ‘bunny hop’ performed by a skilled mountain biker”, ISBS 1995](https://ojs.ub.uni-konstanz.de/cpa/article/view/2920)
 - [F9–F15: K.C. Phillips, M.A. Kilgas & R.L. Jensen, “The influence of drop height on ground reaction forces in mountain biking”, ISBS 2015, pp. 1157–1160](https://ojs.ub.uni-konstanz.de/cpa/article/view/6619)
+
+## Speed by Design
+
+- [F1–F3, F9: California State Parks, Trails Handbook, Chapter 6, “Mountain Bike Trail Design”](https://www.parks.ca.gov/pages/1324/files/Chapter%206%20-%20Mountain%20Bike%20Trail%20Design.FINAL.02.04.19.pdf)
+- [F4, F5: USDA Forest Service, Trail Construction and Maintenance Notebook (0723-2806-MTDC), climbing turns and switchbacks](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page12.htm)
+- [F7, F8: the same notebook, grade reversals and rolling grade dips](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page06.htm)
+- [F6: IMBA Canada, “Advanced trail building: introducing the switchberm”](https://imbacanada.com/advanced-trail-building-introducing-the-switchberm/)
+- [F10, F12: IMBA Canada, “Building Excellent Downhill Trails”](https://imbacanada.com/?p=74696)
+- [F11: IMBA Canada, “Build Twists and Turns”](https://imbacanada.com/build-twists-and-turns/)
+- [F13: Michelin, “Bike Tire Sizes explained”](https://www.michelinman.com/bicycle/bicycle-tips-and-advice/bike-tire-basics/bike-tire-sizes)
+- [F13: Garmin Edge 830 Owner’s Manual, “Wheel Size and Circumference”](https://www8.garmin.com/manuals/webhelp/edge830/EN-US/GUID-DB0BC20A-DADF-41EB-A61C-14BEC158B43C.html)
+- [F14: NIST, CODATA value: Newtonian constant of gravitation](https://physics.nist.gov/cgi-bin/cuu/Value?bg)
+- [F15: NASA NSSDC, Earth Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)
+- [F16: NASA NSSDC, Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)
+- [F17: NASA NSSDC, Mars Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html)

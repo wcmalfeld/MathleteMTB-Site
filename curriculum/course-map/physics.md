@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 24 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 26 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
 | 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
-| 6 | Circular Motion and Gravitation | 5 | Berm Lab | — |
+| 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab | — |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | — | — |
 | 9 | Thermal Physics | 5 | — | — |
@@ -503,6 +503,7 @@ Period, frequency, angular speed, and centripetal acceleration pointing to the c
 - `speed-and-radius`: Explain how speed and radius change the demands of a corner
 
 **Covered by (MTB):**
+- Speed by Design (`learning-lab/speed-by-design/`) (home topic) → Lesson 1: The Turn as a Circle (`#circle`)
 - Berm Lab (`learning-lab/berm-lab/`) (home topic)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -522,6 +523,7 @@ Where the inward force comes from on a flat corner, the fastest speed friction a
 - `lean-angle`: Find the lean angle a turn needs, tan θ = v²/(rg)
 
 **Covered by (MTB):**
+- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 2: Grip Limit (`#grip`)
 - Berm Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -541,6 +543,7 @@ How a berm’s tilt lets the normal force push inward, the design speed of a ber
 - `off-design`: Explain what friction must do above and below the design speed
 
 **Covered by (MTB):**
+- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 3: Inslope and Berm (`#berm`)
 - Berm Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -559,7 +562,8 @@ Curved paths up and down: the normal force at the top of a crest and the bottom 
 - `compression-normal`: Find the normal force at the bottom of a compression
 - `leave-ground`: Find the speed at which a rider leaves the ground over a crest
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 4: Over the Reversal (`#crest`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Universal Gravitation
@@ -577,7 +581,8 @@ Newton’s law of universal gravitation, where g comes from, and gravity on othe
 - `surface-gravity`: Explain where g comes from and how it differs on other planets and moons
 - `inverse-square`: Explain the inverse-square relationship
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 5: The Same Trail on Mars (`#mars`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Rotation, Torque, and Mechanical Advantage

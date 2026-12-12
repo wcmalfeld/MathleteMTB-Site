@@ -90,6 +90,13 @@ ok('An angle accepts °, deg and degrees', ['36.9°', '36.9 deg', '36.9 degrees'
 let threw = false; try { C({ answer: 1, unit: 'furlong' }, '1 m'); } catch (e) { threw = true; }
 ok('An unknown key unit is a programming error (throws)', threw);
 
+// ---- frequency and angular velocity (added for circular motion) ----
+for (const [u, kind, f] of [['Hz', 'frequency', 1], ['hz', 'frequency', 1], ['rev/s', 'frequency', 1], ['rps', 'frequency', 1], ['1/s', 'frequency', 1], ['s^-1', 'frequency', 1], ['s⁻¹', 'frequency', 1], ['rpm', 'frequency', 1 / 60], ['rev/min', 'frequency', 1 / 60], ['rad/s', 'angular velocity', 1], ['rad s^-1', 'angular velocity', 1], ['rad·s⁻¹', 'angular velocity', 1]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
+ok('"1.5 Hz", "1.5 rev/s" and "90 rpm" are the same frequency', ['1.5 Hz', '1.5 rev/s', '90 rpm'].every(t => C({ answer: 1.5, unit: 'Hz' }, t).correct));
+ok('A frequency typed in rad/s is wrong-unit; an angular velocity in Hz or rpm is wrong-unit', C({ answer: 1.5, unit: 'Hz' }, '1.5 rad/s').code === 'wrong-unit' && C({ answer: 9.42, unit: 'rad/s' }, '9.42 Hz').code === 'wrong-unit' && C({ answer: 9.42, unit: 'rad/s' }, '90 rpm').code === 'wrong-unit');
+ok('"s" alone is still a time, not a frequency', Q.unitOf('s').kind === 'time');
+ok('quantityText shows Hz and rad/s', Q.quantityText(1.5, 'hz') === '1.5 Hz' && Q.quantityText(9.4248, 'rad/s') === '9.42 rad/s');
+
 // ---- text ----
 const T = Q.quantityText;
 ok('quantityText: 7.5 m/s, 11.25 m, 0.4 s, −3.75 m/s², 36.9°, 0.639 s, 6.10 m', [T(7.5, 'm/s'), T(11.25, 'm'), T(0.4, 's'), T(-3.75, 'm/s^2'), T(36.8699, 'deg'), T(0.63888, 's'), T(6.0999, 'm')].join('|') === '7.5 m/s|11.25 m|0.4 s|−3.75 m/s²|36.9°|0.639 s|6.10 m',

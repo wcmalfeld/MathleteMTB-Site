@@ -1,6 +1,7 @@
 // Lesson kit: quantities, a number with its unit ("7.5 m/s", "−3.75 m/s^2",
 // "27 km/h", "18.4°", "6.10m", "0.4 s", "75 kg", "750 kg·m/s", "209 N·s",
-// "837 N", "216 J" (or N·m), "157 W" (or J/s), "2.38 W/kg", "70 000 N/m"). Physics answers carry their units:
+// "837 N", "216 J" (or N·m), "157 W" (or J/s), "2.38 W/kg", "70 000 N/m", "1.72 Hz" (or rev/s,
+// 103 rpm), "10.8 rad/s"). Physics answers carry their units:
 // a bare number is explained and not counted, a unit of the wrong kind (a
 // length for a speed) is marked wrong, and any unit of the right kind is
 // converted before the value is checked (27 km/h is 7.5 m/s; 750 cm is 7.5 m).
@@ -36,12 +37,17 @@ const UNITS = [
   // power, power per (body) mass, and a spring's stiffness ("w" is new, so no clash; "mm" on its own stays a length)
   ['w', 'power', 1], ['kw', 'power', 1000], ['watt', 'power', 1], ['watts', 'power', 1],
   ['w/kg', 'power per mass', 1], ['w*kg^-1', 'power per mass', 1], ['w kg^-1', 'power per mass', 1],
-  ['n/m', 'stiffness', 1], ['n/mm', 'stiffness', 1000], ['kn/m', 'stiffness', 1000], ['n*m^-1', 'stiffness', 1], ['n m^-1', 'stiffness', 1]
+  ['n/m', 'stiffness', 1], ['n/mm', 'stiffness', 1000], ['kn/m', 'stiffness', 1000], ['n*m^-1', 'stiffness', 1], ['n m^-1', 'stiffness', 1],
+  // frequency (turns or laps per second: a revolution per second is a hertz; rpm is per minute) and angular velocity
+  // (radians per second; rpm isn't accepted here, so turns per second and radians per second stay apart)
+  ['hz', 'frequency', 1], ['rev/s', 'frequency', 1], ['revs/s', 'frequency', 1], ['rps', 'frequency', 1], ['1/s', 'frequency', 1], ['s^-1', 'frequency', 1], ['/s', 'frequency', 1],
+  ['rpm', 'frequency', 1 / 60], ['rev/min', 'frequency', 1 / 60],
+  ['rad/s', 'angular velocity', 1], ['rad*s^-1', 'angular velocity', 1], ['rad s^-1', 'angular velocity', 1], ['radians/s', 'angular velocity', 1], ['radian/s', 'angular velocity', 1]
 ];
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
-export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness'];
-export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness' };
-export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m' };
+export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity'];
+export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity' };
+export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m', frequency: 'a frequency, e.g. 1.5 Hz (or rev/s)', 'angular velocity': 'an angular velocity, e.g. 2.5 rad/s' };
 const SUP = { '⁻': '-', '¹': '1', '²': '2', '³': '3', '⁰': '0' };
 
 // A unit as typed → its canonical spelling: lower case, one space, ^ for powers, * for a product.
@@ -91,7 +97,7 @@ export function checkQuantity(spec, raw) {
 }
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
-const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m' };
+const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).

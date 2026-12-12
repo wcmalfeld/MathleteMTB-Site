@@ -186,3 +186,11 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §8.4 Elastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)
 - [OpenStax §8.5 Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)
 - [OpenStax §8.6 Collisions of Point Masses in Two Dimensions](https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions)
+
+## Speed by Design
+
+- [OpenStax College Physics 2e, Ch. 6: Uniform Circular Motion and Gravitation](https://openstax.org/books/college-physics-2e/pages/6-introduction-to-uniform-circular-motion-and-gravitation)
+- [OpenStax §6.1 Rotation Angle and Angular Velocity](https://openstax.org/books/college-physics-2e/pages/6-1-rotation-angle-and-angular-velocity)
+- [OpenStax §6.2 Centripetal Acceleration](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)
+- [OpenStax §6.3 Centripetal Force](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)
+- [OpenStax §6.5 Newton’s Universal Law of Gravitation](https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation)

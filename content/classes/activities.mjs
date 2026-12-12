@@ -599,6 +599,9 @@ const SPEED_WITHOUT_PEDALS = Object.fromEntries(Object.entries(swpKinds()).map((
 // Two Bodies (Physics Unit 5, Momentum, Impulse, and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/two-bodies/logic/questions.js).
 import { questionKinds as twbKinds, skillOf as twbSkill } from '../../learning-lab/two-bodies/logic/questions.js';
 const TWO_BODIES = Object.fromEntries(Object.entries(twbKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(twbSkill))]]));
+// Speed by Design (Physics Unit 6, Circular Motion and Gravitation): tracked ideas map to phys1.<topic>.<skill> (learning-lab/speed-by-design/logic/questions.js).
+import { questionKinds as sbdKinds, skillOf as sbdSkill } from '../../learning-lab/speed-by-design/logic/questions.js';
+const SPEED_BY_DESIGN = Object.fromEntries(Object.entries(sbdKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sbdSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1512,6 +1515,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/frame-by-frame/',
+    cover: 'assets/photos/Physics/frame-by-frame-air.jpg',   // the owner's photo: a rider in the air over a dirt jump line, mountains behind
     image: null,
     home: 'phys1.kinematics',
     leadsOn: ['phys1.projectile-motion'],
@@ -1593,6 +1597,37 @@ export const ACTIVITIES = [
       'phys1.center-of-mass': { route: 'box', label: 'Lesson 4: Clear the Box' }
     },
     tracking: { gameId: 'two-bodies', questions: TWO_BODIES }
+  },
+  // Speed by Design: the MTB lab for all five Circular Motion and Gravitation topics (spec B1). Before Berm Lab, so it's the Unit 6 card; Berm Lab stays listed.
+  {
+    id: 'speed-by-design',
+    title: 'Speed by Design',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/speed-by-design/',
+    image: null,
+    home: 'phys1.uniform-circular-motion',
+    summary: 'A fictional state park plans a new descending trail from published guidance: switchbacks, a wide turn, an insloped switchberm, a berm, grade reversals and dips. The handbooks say these features manage riders’ speed. Work out what speed each one actually allows: centripetal acceleration and a 29er wheel’s turns, the grip limit on a flat turn, a berm’s design speed, the ground’s push over a crest and through a dip, and the same trail on Mars. Ends with a printable Line Review.',
+    objectives: [
+      'Find the period, frequency and angular velocity of a turn or a wheel, and a rider’s centripetal acceleration with a = v²/r',
+      'Name what supplies the inward force on a flat turn, find the grip limit v = √(μgr), and the lean angle',
+      'Turn an inslope into a bank angle, find a bank’s design speed, and say which way friction acts above and below it',
+      'Find the normal force over a crest and through a dip, and the speed at which the wheels go light',
+      'Use F = GMm/R² and g = GM/R² on Earth, Mars and the Moon, and the inverse square'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (5 lessons)',
+    parts: ['5 lessons', 'Turn bench', 'Grip bench', 'Bank cross-section', 'Profile bench', 'Planet switch', 'Line Reviewer (15)', 'Line Review'],
+    skills: [...new Set(Object.values(SPEED_BY_DESIGN).flat())],
+    stages: {
+      'phys1.uniform-circular-motion': { route: 'circle', label: 'Lesson 1: The Turn as a Circle' },
+      'phys1.flat-turns': { route: 'grip', label: 'Lesson 2: Grip Limit' },
+      'phys1.banked-turns': { route: 'berm', label: 'Lesson 3: Inslope and Berm' },
+      'phys1.vertical-circles': { route: 'crest', label: 'Lesson 4: Over the Reversal' },
+      'phys1.gravitation': { route: 'mars', label: 'Lesson 5: The Same Trail on Mars' }
+    },
+    tracking: { gameId: 'speed-by-design', questions: SPEED_BY_DESIGN }
   },
   {
     id: 'intro-to-physics',
