@@ -215,8 +215,8 @@ export const COURSES = [
     sports: {
       mtb: {
         art: 'jump',
-        cover: { src: 'assets/classes/algebra-2-cover.jpg', width: 1200, height: 800,
-          alt: 'Algebra 2 cover: an enduro racer rides a narrow rock chute between granite boulders, beside an exponential curve and the topics exponentials and logs, polynomials, rational functions and complex numbers' },
+        cover: { src: 'assets/classes/algebra-2-cover.jpg', width: 768, height: 512,
+          alt: 'Algebra 2 cover: a long row of mountain bikes hangs on a shuttle trailer on a gravel lot under a clear blue sky in Scotland, with the shuttle driver standing beside it, and the Mathlete MTB logo in the corner' },
         card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships, and mathematical modeling through jump trajectories, suspension behavior, speed, and performance data.',
         intro: 'Explore Algebra 2 through jump trajectories, suspension, speed and performance data: the same functions engineers and coaches use to describe how bikes and riders behave.'
       },
