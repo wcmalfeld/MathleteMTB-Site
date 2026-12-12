@@ -97,34 +97,73 @@ function accelSliders(ctx) {
 }
 
 // ---- Section 4: who pushes who? (PRD 7.4)
+// Above the ground: the forces ON the bike and rider (Fg, FN, Ft). Below it:
+// their third-law partners, which act ON the ground (gold). Arrow lengths
+// compare sizes within one picture; it is a sketch, not to scale.
 function whoPushes(ctx) {
   let mode = 'drive', spin = 0, raf = 0, last = null;
-  const pic = svg('svg', { viewBox: '0 0 360 200', class: 'ls-pic ls-pic--tire', role: 'img' });
+  const W = 440, H = 312, cx = 210, gY = 194, S = 110;
+  const xr = cx - S * 0.52, xf = cx + S * 0.52, cm = [cx - S * 0.05, gY - S * 0.75];
+  const pic = svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ls-pic ls-pic--pairs', role: 'img' });
   const seg = el('div', { class: 'ls-segs', role: 'radiogroup', 'aria-label': 'Situation' }, [['drive', 'Pedalling'], ['land', 'Landing a jump']].map(([v, t]) => {
-    const b = el('button', { type: 'button', role: 'radio', class: 'ls-seg', 'data-v': v }, t); b.addEventListener('click', () => { mode = v; draw(); }); return b;
+    const b = el('button', { type: 'button', role: 'radio', class: 'ls-seg', 'data-v': v }, t); b.addEventListener('click', () => { mode = v; draw(); say(); }); return b;
   }));
+  // A force label: F with a subscript, then optional words.
+  const lab = (x, y, cls, sub, words = '', anchor = 'start') => svg('g', { class: 'ls-arrow ls-arrow--' + cls },
+    svg('text', { x, y, 'text-anchor': anchor, class: 'ls-arrow-label' }, 'F',
+      svg('tspan', { 'baseline-shift': 'sub', 'font-size': '75%' }, sub),
+      words ? svg('tspan', { class: 'ls-pairs-words', dx: 4 }, words) : null));
+  const F = (sub, ...rest) => el('span', { class: 'ls-pairs-sym' }, 'F', el('sub', null, sub), ...rest);
+  const caption = el('div', { class: 'ls-pairs-cap', 'aria-live': 'polite' });
   ctx.cleanup(() => cancelAnimationFrame(raf));
   function draw() {
     clear(pic);
-    const gx = 180, gY = 140, R = 62;
-    pic.append(svg('rect', { class: 'ls-ground', x: 0, y: gY, width: 360, height: 60 }), svg('line', { class: 'ls-ground-line', x1: 0, y1: gY, x2: 360, y2: gY }),
-      svg('circle', { class: 'ls-tire ls-tire--big', cx: gx, cy: gY - R, r: R }),
-      svg('path', { class: 'ls-spokes', d: [0, 1, 2].map(i => { const a = spin + i * Math.PI / 3; return `M ${gx - Math.cos(a) * R * 0.85} ${gY - R - Math.sin(a) * R * 0.85} L ${gx + Math.cos(a) * R * 0.85} ${gY - R + Math.sin(a) * R * 0.85}`; }).join(' ') }));
-    if (mode === 'drive') {
-      pic.append(arrow(gx, gY - 8, [1, 0], 90, 't', 'ground on tire →'), arrow(gx, gY + 16, [-1, 0], 90, 'pair', '← tire on ground'));
-      pic.setAttribute('aria-label', 'Pedalling: the tire pushes backward on the ground; the ground pushes forward on the tire with an equal force.');
+    const land = mode === 'land', g = 58, n = land ? g : g / 2;
+    pic.append(svg('rect', { class: 'ls-ground', x: 0, y: gY, width: W, height: H - gY }), svg('line', { class: 'ls-ground-line', x1: 0, y1: gY, x2: W, y2: gY }),
+      svg('text', { x: 10, y: 18, class: 'ls-small' }, 'Above the ground: forces on the bike and rider'),
+      svg('text', { x: 10, y: H - 10, class: 'ls-small ls-pairs-under' }, 'Below: their partners, on the ground (gold)'),
+      svg('g', { class: 'ls-faded', transform: `translate(${cx} ${gY})` }, riderSide(S, spin)),
+      svg('circle', { class: 'ls-cm', cx: cm[0], cy: cm[1], r: 5 }));
+    // Gravity on the whole system, from its center of mass.
+    pic.append(arrow(cm[0], cm[1], [0, 1], g, 'g', ''), lab(cm[0] - 10, cm[1] + 4, 'g', 'g', 'Earth pulls down', 'end'));
+    // The ground's upward push at each tire: shared on the flat, bigger on landing.
+    pic.append(arrow(xr, gY - 1, [0, -1], n, 'n', ''), lab(xr - 8, gY - n + 4, 'n', 'N', '', 'end'),
+      arrow(xf, gY - 1, [0, -1], n, 'n', ''), lab(xf + 8, gY - n + 4, 'n', 'N', 'ground pushes up'));
+    if (land) {
+      pic.append(arrow(xr, gY + 4, [0, 1], n, 'pair', ''), arrow(xf, gY + 4, [0, 1], n, 'pair', ''),
+        lab(xf + 10, gY + 34, 'pair', 'tire on ground'),
+        svg('text', { x: xf + 10, y: gY + 52, class: 'ls-small ls-pairs-under' }, 'push down on the landing'));
     } else {
-      pic.append(arrow(gx + 10, gY - 4, [0, -1], 80, 'n', 'ground on tire ↑'), arrow(gx - 10, gY + 4, [0, 1], 80, 'pair', 'tire on ground ↓'));
-      pic.setAttribute('aria-label', 'Landing: the tire pushes down on the ground; the ground pushes up on the tire with an equal force.');
+      pic.append(arrow(xr, gY - 5, [1, 0], 52, 't', ''), lab(xr + 30, gY - 12, 't', 't', '', 'middle'),
+        arrow(xr, gY + 14, [-1, 0], 52, 'pair', ''), lab(xr - 58, gY + 38, 'pair', 'tire on ground', 'pushes it back'));
     }
-    pic.append(svg('text', { x: 10, y: 20, class: 'ls-small' }, 'Same length, opposite direction, different objects'));
+    pic.setAttribute('aria-label', land
+      ? 'Landing a jump, side on. On the bike and rider: gravity, F g, points down from the center of mass, and the ground pushes up on each tire with a normal force, F N; together the two normal forces are longer than gravity. Below the ground, in gold, the tires push down on the landing with forces of the same size as the normal forces.'
+      : 'Pedalling on flat ground, side on. On the bike and rider: gravity, F g, points down from the center of mass; the ground pushes up on each tire with a normal force, F N, the two together as long as gravity; and the ground pushes the rear tire forward with traction, F t. Below the ground, in gold, the rear tire pushes the ground backward with a force of the same size.');
     seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.getAttribute('data-v') === mode)));
   }
+  function say() {
+    clear(caption);
+    caption.append(mode === 'drive'
+      ? el('div', null,
+          el('p', null, 'The driven rear tire pushes backward on the ground; the ground pushes forward on the tire with a force of the same size, ', F('t'), '. That forward push from outside the bike is what speeds you up.'),
+          el('p', { class: 'ls-pairs-eq' }, 'Vertically: ', F('N,rear'), ' + ', F('N,front'), ' = ', F('g'), ', so there’s no up-or-down acceleration. Horizontally: ', F('t'), ' minus air and rolling resistance (not drawn) = ', el('i', null, 'ma'), '.'))
+      : el('div', null,
+          el('p', null, 'The tires push down on the landing; the landing pushes up on the tires with a force of the same size. That upward normal force, ', F('N'), ', is what stops your fall.'),
+          el('p', { class: 'ls-pairs-eq' }, 'While you’re slowing down: ', F('N,rear'), ' + ', F('N,front'), ' > ', F('g'), ', so the net force points up. ', F('net'), ' = ΣF', el('sub', null, 'N'), ' − ', F('g'), ' = ', el('i', null, 'ma'), ', upward.')));
+  }
   const tick = now => { if (last !== null) spin += (now - last) / 1000 * (mode === 'drive' ? 2.4 : 0.6); last = now; draw(); raf = requestAnimationFrame(tick); };
-  draw();
+  draw(); say();
   if (!reducedMotion()) raf = requestAnimationFrame(tick);
+  const key = (cls, sym, text) => el('li', null, el('span', { class: 'ls-swatch ls-swatch--' + cls, 'aria-hidden': 'true' }), ' ', sym, ' ', text);
   return card('Who pushes who?', seg, pic,
-    el('p', { class: 'ls-small' }, 'The orange arrow acts on the tire. The other acts on the ground. They’re a pair: always equal, never on the same object.'));
+    el('ul', { class: 'ls-pairs-key' },
+      key('g', F('g'), 'gravity: Earth pulls the bike and rider down, acting at the center of mass (the dot)'),
+      key('n', F('N'), 'normal force: the ground pushes up on each tire, at right angles to the ground'),
+      key('t', F('t'), 'traction: the ground pushes forward on the driven tire'),
+      key('pair', F('tire on ground'), 'the partner force: same size, opposite direction, acting on the ground')),
+    caption,
+    el('p', { class: 'ls-small' }, 'Each third-law pair is the same size and points opposite ways, but its two forces act on different objects. ', F('g'), ' and ', F('N'), ' both act on the bike, so they are not a pair, even when they balance: gravity’s partner is the bike and rider pulling the Earth up. Arrow lengths compare sizes; the sketch isn’t to scale.'));
 }
 
 // ---- Section 5: build the free-body diagram (PRD 8.5)

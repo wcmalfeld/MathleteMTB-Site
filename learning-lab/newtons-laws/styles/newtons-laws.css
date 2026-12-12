@@ -81,3 +81,14 @@
 .lsn .nl-rg-choice[aria-pressed="true"] { background: var(--ice); border-color: var(--ice); color: var(--deep); }
 .lsn .nl-rg-explain { margin-top: 14px; display: grid; gap: 10px; }
 .lsn .nl-rg-explain .ls-note p + p { margin-top: 8px; }
+
+/* ---------- Section 4: who pushes who (third-law pairs) ---------- */
+.lsn .ls-pic--pairs { max-width: 520px; width: 100%; }
+.lsn .ls-pic--pairs .ls-pairs-words { font-family: var(--f-serif); font-size: 11.5px; }
+.lsn .ls-pic--pairs text.ls-pairs-under { fill: var(--c-pair); }
+.lsn .ls-swatch--pair { background: var(--c-pair); }
+.lsn .ls-pairs-key { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 6px; font-size: 14.5px; }
+.lsn .ls-pairs-key .ls-swatch { width: 18px; }
+.lsn .ls-pairs-sym { font-family: var(--f-mono); white-space: nowrap; }
+.lsn .ls-pairs-cap p { margin: 8px 0; }
+.lsn .ls-pairs-eq { font-size: 14.5px; color: var(--soft); }
