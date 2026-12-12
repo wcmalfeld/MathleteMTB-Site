@@ -184,3 +184,8 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F13: Maier et al. (2018), rolling resistance of cross-country tyres off-road (record)](https://lida.sport-iat.de/bdr/Record/4046812)
 - [F14: Steyn & Warnich (2014), rolling resistance on different terrain](https://repository.up.ac.za/handle/2263/42518)
 - [F16: a coil rear shock’s published stroke sizes (a manufacturer’s product page; the lab names no brand)](https://www.sram.com/en/rockshox/models/rs-dlxc-sel-b1)
+
+## Two Bodies
+
+- [F1–F8: P.J. Madigan & K.M. Barthels, “A two-dimensional kinematic analysis of a ‘bunny hop’ performed by a skilled mountain biker”, ISBS 1995](https://ojs.ub.uni-konstanz.de/cpa/article/view/2920)
+- [F9–F15: K.C. Phillips, M.A. Kilgas & R.L. Jensen, “The influence of drop height on ground reaction forces in mountain biking”, ISBS 2015, pp. 1157–1160](https://ojs.ub.uni-konstanz.de/cpa/article/view/6619)

@@ -596,6 +596,9 @@ const FRAME_BY_FRAME = Object.fromEntries(Object.entries(fbfKinds()).map(([q, id
 // Speed Without Pedals (Physics Unit 4, Work, Energy, and Power): tracked ideas map to phys1.<topic>.<skill> (learning-lab/speed-without-pedals/logic/questions.js).
 import { questionKinds as swpKinds, skillOf as swpSkill } from '../../learning-lab/speed-without-pedals/logic/questions.js';
 const SPEED_WITHOUT_PEDALS = Object.fromEntries(Object.entries(swpKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(swpSkill))]]));
+// Two Bodies (Physics Unit 5, Momentum, Impulse, and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/two-bodies/logic/questions.js).
+import { questionKinds as twbKinds, skillOf as twbSkill } from '../../learning-lab/two-bodies/logic/questions.js';
+const TWO_BODIES = Object.fromEntries(Object.entries(twbKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(twbSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1561,6 +1564,35 @@ export const ACTIVITIES = [
       'phys1.work-and-power': { route: 'climb', label: 'Lesson 4: The Climb' }
     },
     tracking: { gameId: 'speed-without-pedals', questions: SPEED_WITHOUT_PEDALS }
+  },
+  // Two Bodies: the MTB lab for all four Momentum, Impulse, and Collisions topics (spec B1).
+  {
+    id: 'two-bodies',
+    title: 'Two Bodies',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/two-bodies/',
+    image: null,
+    home: 'phys1.momentum-and-collisions',
+    summary: 'A bunny hop over a 33 cm box, from a published study: the rider and bike’s center of mass rises less than the box, so how does the bike get over it? Treat rider and bike as two bodies: find their momentum, the force a landing takes from eight riders’ force-plate drops, what conserving momentum does when they push and pull on each other, and how the bike rises around a center of mass that can’t. Ends with a printable Hop Report.',
+    objectives: [
+      'Calculate momentum and impulse for a rider, a bike and the pair, and explain why equal momenta can carry very different kinetic energy',
+      'Find the average force of a landing from Δp and Δt, read impulse from a force–time graph, and split a landing on a downslope',
+      'Use conservation of momentum, in one and two dimensions, for pushes and pulls between rider and bike, and tell explosions, elastic and inelastic interactions apart',
+      'Find a center of mass, explain why pushes between rider and bike can’t move it, and use its parabola in the air'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2¾ hours (4 lessons)',
+    parts: ['4 lessons', 'Momentum bench', 'Drop bench', 'Pull table', 'Hop strobe', 'Two-Body Analyst (12)', 'Hop Report'],
+    skills: [...new Set(Object.values(TWO_BODIES).flat())],
+    stages: {
+      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Two Momenta' },
+      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: Drop Test' },
+      'phys1.conservation-of-momentum': { route: 'pull', label: 'Lesson 3: Push and Pull' },
+      'phys1.center-of-mass': { route: 'box', label: 'Lesson 4: Clear the Box' }
+    },
+    tracking: { gameId: 'two-bodies', questions: TWO_BODIES }
   },
   {
     id: 'intro-to-physics',

@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 20 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 24 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | — |
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
 | 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
-| 5 | Momentum, Impulse, and Collisions | 4 | — | Soft Landings |
+| 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab | — |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | — | — |
@@ -418,7 +418,8 @@ Momentum, impulse and the impulse-momentum theorem, and how momentum differs fro
 - `impulse`: Use the impulse-momentum theorem, J = FΔt = Δp
 - `momentum-vs-energy`: Tell momentum and kinetic energy apart
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Two Bodies (`learning-lab/two-bodies/`) (home topic) → Lesson 1: Two Momenta (`#momentum`)
 **Covered by (Ski):**
 - Soft Landings (`learning-lab/soft-landings/`) (home topic) → Lesson 1: Moving Mass (`#momentum`)
 
@@ -438,7 +439,8 @@ Average force from a change in momentum, force-time graphs, and why a longer sto
 - `force-time-graphs`: Find impulse as the area under a force-time graph
 - `landing-slope`: Explain why landing on a downslope is softer than landing to flat
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Two Bodies (`learning-lab/two-bodies/`) → Lesson 2: Drop Test (`#landing`)
 **Covered by (Ski):**
 - Soft Landings (`learning-lab/soft-landings/`) → Lesson 2: The Landing (`#landing`)
 
@@ -457,7 +459,8 @@ Isolated systems, conservation of momentum, elastic and inelastic collisions, an
 - `collision-types`: Tell elastic and inelastic collisions apart, and find the kinetic energy lost
 - `two-d`: Solve a simple two-dimensional collision by components
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Two Bodies (`learning-lab/two-bodies/`) → Lesson 3: Push and Pull (`#pull`)
 **Covered by (Ski):**
 - Soft Landings (`learning-lab/soft-landings/`) → Lesson 3: Run-out Bump (`#bump`)
 
@@ -476,7 +479,8 @@ The center of mass of a rider and bike, and why the system’s center of mass fo
 - `com-motion`: Explain that a system’s center of mass moves as if all the external force acted there
 - `com-in-air`: Explain why moving your body in the air can’t change the path of the center of mass
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Two Bodies (`learning-lab/two-bodies/`) → Lesson 4: Clear the Box (`#box`)
 **Covered by (Ski):**
 - Soft Landings (`learning-lab/soft-landings/`) → Lesson 4: Spin Check (`#spin`)
 

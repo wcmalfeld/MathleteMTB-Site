@@ -176,3 +176,13 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [F11: OpenStax College Physics 2e, §7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)
 - [F12: OpenStax College Physics 2e, §7.8 Work, Energy, and Power in Humans](https://openstax.org/books/college-physics-2e/pages/7-8-work-energy-and-power-in-humans)
 - [OpenStax College Physics 2e, Ch. 7: Work, Energy, and Energy Resources](https://openstax.org/books/college-physics-2e/pages/7-introduction-to-work-energy-and-energy-resources)
+
+## Two Bodies
+
+- [OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions](https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions)
+- [OpenStax §8.1 Linear Momentum and Force](https://openstax.org/books/college-physics-2e/pages/8-1-linear-momentum-and-force)
+- [OpenStax §8.2 Impulse](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)
+- [OpenStax §8.3 Conservation of Momentum](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)
+- [OpenStax §8.4 Elastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)
+- [OpenStax §8.5 Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)
+- [OpenStax §8.6 Collisions of Point Masses in Two Dimensions](https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions)
