@@ -154,8 +154,8 @@ export function ask(q, o) {
     lock = () => { input.readOnly = true; if (tiles) tiles.querySelectorAll('button').forEach(b => { b.disabled = true; }); };
     answerText = v => String(v || '').trim();
   } else if (q.type === 'quantity') {
-    // One box, or several (q.fields: [{ id, label, answer, unit, traps, tolerance, expect, show }]), each a number with its unit.
-    const fields = q.fields || [{ id: 'v', label: q.label || 'Your answer, with its unit', answer: q.answer, unit: q.unit, traps: q.traps, tolerance: q.tolerance, expect: q.expect, show: q.show }];
+    // One box, or several (q.fields: [{ id, label, answer, unit, kind, traps, tolerance, expect, show }]), each a number with its unit (kind: 'torque' for an N·m torque).
+    const fields = q.fields || [{ id: 'v', label: q.label || 'Your answer, with its unit', answer: q.answer, unit: q.unit, kind: q.kind, traps: q.traps, tolerance: q.tolerance, expect: q.expect, show: q.show }];
     const inputs = {}, grid = el('div', { class: 'ls-fields ls-quantities' });
     fields.forEach(f => {
       const iid = uid('q'), hid = uid('qh'), pid = uid('qp'), key = unitOf(f.unit);

@@ -17,13 +17,14 @@ export const getPark = P => tidyPark(P.getData('park', null));
 export const savePark = (P, park) => P.setData('park', park);
 
 // A mission is complete (badge earned) the same way the shell counts it:
-// every fixed question, plus the current practice set if it has one.
+// every fixed question, plus the current practice set if it has one, plus
+// anything else the mission requires (requires(progress), e.g. an activity run to the end).
 export function earnedBadges(P, missions) {
   const out = new Set();
   for (const m of missions) {
     const ids = m.graded.map(id => [id, null]);
     if (m.practice && m.practice.ids) ids.push(...m.practice.ids.map(id => [id, 'v' + P.getData('variant:' + m.id, 0)]));
-    if (ids.every(([id, k]) => P.done(id, k)) || (m.kept && m.kept(P))) out.add(m.id);
+    if ((ids.every(([id, k]) => P.done(id, k)) && (!m.requires || m.requires(P))) || (m.kept && m.kept(P))) out.add(m.id);
   }
   return out;
 }

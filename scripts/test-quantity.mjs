@@ -24,7 +24,7 @@ const forms = [
 ];
 for (const [u, kind, f] of forms) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
 ok('Unit case and spacing don’t matter: "M/S", " m / s ", "KM/H"', ['M/S', ' m / s ', 'KM/H'].every(u => Q.unitOf(u) && Q.unitOf(u).kind === 'velocity'));
-ok('Unknown units are null: "ft", "mph", "lb", "m/s^3", ""', ['ft', 'mph', 'lb', 'm/s^3', ''].every(u => Q.unitOf(u) === null));
+ok('Unknown units are null: "ft", "lb", "m/s^3", ""', ['ft', 'lb', 'm/s^3', ''].every(u => Q.unitOf(u) === null));
 // ---- mass, momentum, force and energy (added for momentum and collisions) ----
 for (const [u, kind, f] of [['kg', 'mass', 1], ['g', 'mass', 0.001], ['kg·m/s', 'momentum', 1], ['kg m/s', 'momentum', 1], ['kg*m/s', 'momentum', 1], ['kgm/s', 'momentum', 1], ['N·s', 'momentum', 1], ['N s', 'momentum', 1], ['Ns', 'momentum', 1], ['N', 'force', 1], ['kN', 'force', 1000], ['J', 'energy', 1], ['kJ', 'energy', 1000]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
 ok('"1.2 kN" is 1200 N; "750 N·s" is 750 kg·m/s; "216 J" is 0.216 kJ', near(Q.parseQuantity('1.2 kN').si, 1200) && Q.checkQuantity({ answer: 750, unit: 'kg·m/s' }, '750 N·s').correct && Q.checkQuantity({ answer: 0.216, unit: 'kJ' }, '216 J').correct);
@@ -108,6 +108,22 @@ const ask = readFileSync(new URL('../learning-lab/lesson-kit/ask.js', import.met
 ok('ask.js grades the quantity type with checkQuantity and doesn’t count no-unit', ask.includes("q.type === 'quantity'") && ask.includes('checkQuantity') && /no-unit/.test(ask));
 const src = readFileSync(new URL('../learning-lab/lesson-kit/quantity.js', import.meta.url), 'utf8');
 ok('quantity.js is pure (no DOM, no eval)', !/document\.|window\.|\beval\(|new Function/.test(src));
+
+// ---- rotation (added for torque and rotation): torque, angular acceleration, moment of inertia, angular momentum, mph ----
+for (const [u, kind, f] of [['mph', 'velocity', 0.44704], ['mi/h', 'velocity', 0.44704], ['rad/s²', 'angular acceleration', 1], ['rad/s^2', 'angular acceleration', 1], ['rad s^-2', 'angular acceleration', 1],
+  ['kg·m²', 'moment of inertia', 1], ['kg m^2', 'moment of inertia', 1], ['kg*m^2', 'moment of inertia', 1], ['kg·m²/s', 'angular momentum', 1], ['kg m^2/s', 'angular momentum', 1], ['kg*m^2/s', 'angular momentum', 1]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f), r); }
+ok('N·m is still filed as an energy by unitOf (torque is a key’s kind, not a unit’s)', ['N·m', 'N m', 'Nm'].every(u => Q.unitOf(u).kind === 'energy'));
+const TQ = { answer: 68, unit: 'N·m', kind: 'torque' };
+ok('A torque key accepts "68 N·m", "68 N m", "68 Nm"', ['68 N·m', '68 N m', '68 Nm', '68 N*m'].every(x => Q.checkQuantity(TQ, x).correct));
+ok('A torque key: "68 J" is wrong-unit with "Torque is in N·m, not joules."', Q.checkQuantity(TQ, '68 J').code === 'wrong-unit' && /Torque is in N·m, not joules/.test(Q.checkQuantity(TQ, '68 J').message));
+ok('A torque key: a force or a power is wrong-unit; a bare number is no-unit', Q.checkQuantity(TQ, '68 N').code === 'wrong-unit' && Q.checkQuantity(TQ, '68 W').code === 'wrong-unit' && Q.checkQuantity(TQ, '68').code === 'no-unit');
+ok('An energy key still accepts N·m (and J), as before', ['216 N·m', '216 N m', '216 Nm', '216 J'].every(x => Q.checkQuantity({ answer: 216, unit: 'J' }, x).correct));
+ok('kind: "torque" on a non-N·m key changes nothing', Q.checkQuantity({ answer: 5, unit: 'N', kind: 'torque' }, '5 N').correct);
+ok('"10.6 mph" and "17.0 km/h" are 4.73 m/s; "4.73 m/s" is 10.6 mph', Q.checkQuantity({ answer: 4.73, unit: 'm/s' }, '10.6 mph').correct && Q.checkQuantity({ answer: 4.73, unit: 'm/s' }, '17.0 km/h').correct && Q.checkQuantity({ answer: 10.58, unit: 'mph' }, '4.73 m/s').correct);
+ok('Angular acceleration, moment of inertia and angular momentum stay apart', Q.checkQuantity({ answer: 3.13, unit: 'rad/s²' }, '3.13 rad/s').code === 'wrong-unit' && Q.checkQuantity({ answer: 0.12, unit: 'kg·m²' }, '0.12 kg·m²/s').code === 'wrong-unit' && Q.checkQuantity({ answer: 2, unit: 'kg·m²/s' }, '2 kg·m/s').code === 'wrong-unit');
+ok('rpm is a frequency, not an angular velocity (unchanged)', Q.checkQuantity({ answer: 2.986, unit: 'Hz' }, '179 rpm').correct && Q.checkQuantity({ answer: 2.986, unit: 'Hz' }, '18.8 rad/s').code === 'wrong-unit');
+ok('quantityText: "0.12 kg·m²", "3.13 rad/s²", "2 kg·m²/s", "68 N·m", "10.6 mph"', Q.quantityText(0.12, 'kg·m²') === '0.12 kg·m²' && Q.quantityText(3.1268, 'rad/s²') === '3.13 rad/s²' && Q.quantityText(2, 'kg·m²/s') === '2 kg·m²/s' && Q.quantityText(68, 'N·m') === '68 N·m' && Q.quantityText(10.583, 'mph') === '10.6 mph');
+ok('ask.js passes a quantity item’s kind to the checker (a torque item)', /kind: q\.kind/.test(readFileSync(new URL('../learning-lab/lesson-kit/ask.js', import.meta.url), 'utf8')));
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

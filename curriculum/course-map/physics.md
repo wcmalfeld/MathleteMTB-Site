@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 26 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 30 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
-| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Gear Ratio Lab | — |
+| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | — |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | — | — |
 | 9 | Thermal Physics | 5 | — | — |
 | 10 | Oscillations, Waves, and Sound | 4 | — | — |
@@ -603,7 +603,8 @@ Angle, angular velocity and angular acceleration, rpm and cadence, and the link 
 - `linear-angular`: Relate linear and angular speed with v = ωr
 - `angular-acceleration`: Calculate angular acceleration
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Assist Mode (`learning-lab/assist-mode/`) → Lesson 1: Spin Rates (`#spin`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Torque and Levers
@@ -621,7 +622,8 @@ Torque from a force and a lever arm, levers and mechanical advantage, from crank
 - `crank-torque`: Explain how crank torque changes through a pedal stroke
 - `mechanical-advantage`: Calculate a lever’s mechanical advantage
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Assist Mode (`learning-lab/assist-mode/`) → Lesson 2: Crank Torque (`#torque`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Gears and Drivetrains
@@ -642,7 +644,7 @@ Gear ratios, how torque and speed trade through a drivetrain, and finding speed 
 - `angular-velocity`: Relate angular velocity, linear speed and radius
 
 **Covered by (MTB):**
-- Gear Ratio Lab (`learning-lab/gear-ratio-lab/`) (home topic)
+- Assist Mode (`learning-lab/assist-mode/`) (home topic) → Lesson 3: Test Loop (`#loop`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Static Equilibrium
@@ -660,7 +662,8 @@ Balancing forces and torques, how weight shares between the wheels, and the over
 - `weight-distribution`: Find how weight is shared between the two wheels
 - `pitch-over`: Find the hardest deceleration before pitching over, and explain how slope changes it
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Assist Mode (`learning-lab/assist-mode/`) → Lesson 4: Tip Point (`#balance`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rotational Inertia and Angular Momentum
@@ -679,7 +682,8 @@ Moment of inertia, rotational kinetic energy and rolling, and conservation of an
 - `angular-momentum`: Use conservation of angular momentum to explain spinning faster in a tuck
 - `bike-stability`: Evaluate claims about why a moving bike stays upright
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Assist Mode (`learning-lab/assist-mode/`) → Lesson 5: Spinning Mass (`#inertia`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Fluids, Pressure, and Hydraulics

@@ -204,3 +204,14 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F15: NASA NSSDC, Earth Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html)
 - [F16: NASA NSSDC, Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)
 - [F17: NASA NSSDC, Mars Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html)
+
+## Assist Mode
+
+- [F1, F2: L. Mordfin, NBSIR 75-786, National Bureau of Standards (now NIST), 1975, §3 and §10.5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-786.pdf)
+- [F3: Meijaard, Papadopoulos, Ruina and Schwab, Proc. R. Soc. A 463 (2007), Table 1 (the benchmark bicycle)](https://doi.org/10.1098/rspa.2007.1857)
+- [F4: Kooijman, Meijaard, Papadopoulos, Ruina and Schwab, “A Bicycle Can Be Self-Stable Without Gyroscopic or Caster Effects”, Science 332 (2011)](https://doi.org/10.1126/science.1201959)
+- [F5: Cornell Chronicle, “Researchers explain why bicycles balance themselves”, 2011](https://news.cornell.edu/index%2Ephp/node/270218)
+- [F6: Jobson et al., Journal of Sports Science & Medicine 8(3) (2009)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3763294/)
+- [F9: USDA Forest Service, Trail Fundamentals, Design Parameters (Bicycle), pp. 53–54](https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/03-TrailDesignParaHandout_Sec508_01-24-17_150dpi.pdf)
+- [R1: Regulation (EU) No 168/2013, Article 2(2)(h)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013R0168)
+- [R3: 15 U.S.C. § 2085(b), “Low-speed electric bicycles”](https://www.law.cornell.edu/uscode/text/15/2085)

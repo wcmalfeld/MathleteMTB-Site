@@ -17,7 +17,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 |---|---|
 | Suspension, sag and damping | Suspension & Systems Lab (Algebra 2, exponentials and logarithms), Race-Day Workshop (sag window) |
 | Enduro route planning | Enduro Route Intelligence Lab (Algebra 2, rational and radical functions) |
-| Gearing and drivetrain | Gear Ratio Lab (physics), Ride Systems Lab (Algebra 2, functions) |
+| Gearing and drivetrain | Gear Ratio Lab (physics), Ride Systems Lab (Algebra 2, functions), Assist Mode (Physics, rotation: its Test Loop is Gear Ratio Lab's round, ported and extended with the motor) |
 | Berms and cornering | Berm Lab (physics) |
 | Race-day equations and constraints | Race-Day Workshop (Algebra 2, equations and inequalities) |
 | Trail profiles, slope and grade | Map the Line (Algebra 1, linear relationships) |
@@ -37,6 +37,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Pump-track energy: the work each force does on a rider over one roller, kinetic, height and spring energy, an energy ledger roller by roller (rolling resistance → heat), pumping as leg work with no pedals and no drop, and climbing power and watts per kilogram on the ride back up | Speed Without Pedals (Physics, work, energy and power: a fictional bike park's new dirt pump track, Line 2) |
 | Rider and bike as two bodies: a bunny hop's momentum, the pull between rider and bike and their center of mass (a published digitized hop over a 33 cm box), and drop-off landing forces from force platforms (a published three-height drop study) | Two Bodies (Physics, momentum, impulse and collisions: a fictional ride lab analysing two published studies) |
 | Trail design for speed: a designer's turns (switchbacks, a switchberm and an insloped berm), their radius, grip limit and design speed, grade reversals (a crest and a dip) and the normal force, the wheel's spin, and the same trail rebuilt on Mars and the Moon | Speed by Design (Physics, circular motion and gravitation: a fictional state park's new descent, the Corvid Line) |
+| An e-MTB's mid-drive motor: cadence and angular speed, pedal and motor torque against the EU and US power and speed limits, the drivetrain as a lever chain, climbing balance and pitch-over on steep grades, and the wheel's moment of inertia and spin-up | Assist Mode (Physics, rotation, torque and mechanical advantage: a fictional e-MTB test bench, the TR-1) |
 
 **Not yet used (candidates, unverified: research must source them):**
 

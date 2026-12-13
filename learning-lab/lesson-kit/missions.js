@@ -24,7 +24,8 @@
 //   goes straight to the board and a first visit gets the opening screen.)
 //   board: { title, hook, refsNote, refs: [[title, url]], credits?: [[what, credit, url|null]] },   // credits: photo credits, listed under References
 //   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements],
-//               kept?(progress) -> bool }],   // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
+//               kept?(progress) -> bool,      // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
+//               requires?(progress) -> bool, requiresNote?: string }],   // requires: one more thing a mission needs besides its questions (e.g. an activity run to the end); requiresNote says what
 //   migrate?(progress)                        // run once per mount, right after saved progress loads and before anything is drawn
 //   practice?: { ids, count, questions(n) -> { brief, [id]: question }, button, note, kicker },   // used by missions with practice: true
 //   extension?: { kicker, title, blurb, hook, page: ctx => [elements] },
@@ -99,7 +100,8 @@ export function mountMissions(target, L, opts = {}) {
     const PR = practiceOf(m);
     const items = m.graded.map(id => [id, null]).concat(PR ? PR.ids.map(id => [id, 'v' + variantOf(PR)]) : []);
     const done = items.filter(([id, k]) => P.done(id, k)).length;
-    return { done, total: items.length, complete: done === items.length || !!(m.kept && m.kept(P)), started: done > 0 || !!P.state.visited[m.id] };
+    const needs = !!(m.requires && !m.requires(P));
+    return { done, total: items.length, needs, complete: (done === items.length && !needs) || !!(m.kept && m.kept(P)), started: done > 0 || !!P.state.visited[m.id] };
   }
   function finalState(roundNo) {
     const r = roundNo || finalRound(), key = 'r' + r;
@@ -226,7 +228,7 @@ export function mountMissions(target, L, opts = {}) {
   }
   function missionFoot(m) {
     const st = el('p', { class: 'ls-section-status', 'aria-live': 'polite' });
-    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ Mission ${m.n} complete.` : `${s.done} of ${s.total} answered in this mission.`; st.classList.toggle('is-done', s.complete); };
+    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ Mission ${m.n} complete.` : s.done === s.total && s.needs && m.requiresNote ? `${s.done} of ${s.total} answered. ${m.requiresNote}` : `${s.done} of ${s.total} answered in this mission.`; st.classList.toggle('is-done', s.complete); };
     refreshers.push(draw); draw();
     const next = MISSIONS[MISSIONS.indexOf(m) + 1];
     return el('footer', { class: 'ls-section-foot' }, st, el('nav', { class: 'ls-pager', 'aria-label': 'Missions' },

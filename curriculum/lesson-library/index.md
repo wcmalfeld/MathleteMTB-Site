@@ -43,11 +43,12 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Speed Without Pedals | mtb | lab | Work and the Work–Energy Theorem, Forms of Energy, Conservation of Energy, Power and Efficiency | `learning-lab/speed-without-pedals/` | [spec](../../lesson-specifications/approved/physics/physics-u4-work-energy-and-power.md) | [docs/SPEED-WITHOUT-PEDALS.md](../../docs/SPEED-WITHOUT-PEDALS.md) |
 | Two Bodies | mtb | lab | Momentum and Impulse, Impact Time and Force, Conservation of Momentum, Center of Mass | `learning-lab/two-bodies/` | [spec](../../lesson-specifications/approved/physics/physics-u5-momentum-and-collisions.md) | [docs/TWO-BODIES.md](../../docs/TWO-BODIES.md) |
 | Speed by Design | mtb | lab | Uniform Circular Motion, Flat Turns and Friction, Banked Turns and Berms, Crests and Compressions, Universal Gravitation | `learning-lab/speed-by-design/` | [spec](../../lesson-specifications/approved/physics/physics-u6-circular-motion-and-gravitation.md) | [docs/SPEED-BY-DESIGN.md](../../docs/SPEED-BY-DESIGN.md) |
+| Assist Mode | mtb | lab | Rotational Motion, Torque and Levers, Gears and Drivetrains, Static Equilibrium, Rotational Inertia and Angular Momentum | `learning-lab/assist-mode/` | [spec](../../lesson-specifications/approved/physics/physics-u7-rotation-torque-and-mechanical-advantage.md) | [docs/ASSIST-MODE.md](../../docs/ASSIST-MODE.md) |
 | Introduction to Physics | mtb | lesson | What Physics Is | `learning-lab/intro-to-physics/` | [spec](../../lesson-specifications/approved/physics/introToPhysicsLesson.md) | [docs/INTRO-TO-PHYSICS-LESSON.md](../../docs/INTRO-TO-PHYSICS-LESSON.md) |
 | Newton’s Laws of Motion | mtb | lesson | Vectors, Forces and Newton’s Laws, Free-Body Diagrams and Net Force, Slopes and Inclined Planes | `learning-lab/newtons-laws/` | [spec](../../lesson-specifications/approved/physics/NewtonPhysicsLesson.md) | [docs/NEWTONS-LAWS-LESSON.md](../../docs/NEWTONS-LAWS-LESSON.md) |
 | Jump Lab | mtb | lab | Projectile Motion | `learning-lab/jump-lab/` | — | — |
 | Berm Lab | mtb | lab | Measurement and Uncertainty, The Physicist’s Toolkit, Friction and Traction, Uniform Circular Motion, Flat Turns and Friction, Banked Turns and Berms | `learning-lab/berm-lab/` | [spec](../../lesson-specifications/approved/learning-lab/bermLab.md) | [docs/BERM-LAB.md](../../docs/BERM-LAB.md) |
-| Gear Ratio Lab | mtb | lab | Gears and Drivetrains | `learning-lab/gear-ratio-lab/` | — | — |
+| Gear Ratio Lab | mtb | lab | — | `learning-lab/gear-ratio-lab/` (not listed on topic pages) | — | — |
 
 ## Geometry
 

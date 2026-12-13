@@ -1,0 +1,244 @@
+/* ============================================================
+   Assist Mode (Mathlete MTB, Physics, Rotation, Torque, and Mechanical
+   Advantage): Torvane Bikes' test bay and the TR-1 (fictional). Dark
+   Mathlete Lab ground with the MTB accent; the drawings sit on a light
+   sheet. Loaded after the lesson kit, its mission-shell styles, the Dream
+   Line styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .asm.
+   Nothing relies on colour alone: "motor on" / "motor off", "turns" /
+   "walk" and "tips here" are words with symbols; past a limit a bar is
+   hatched and a cross says so; the racers are labelled "you", "R" and
+   "best"; the crank's arrows are named "turns it" and "along the crank".
+   ============================================================ */
+/* The text font may not have −, ², Δ, √, ≈, →, τ or ω in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Ledger Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+221A, U+2248, U+2192, U+2260, U+2080-2089, U+03C4, U+03C9, U+03B1, U+03B8, U+2113, U+03A3;
+}
+.asm {
+  --f-body: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --orange: #39FF14; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --dirt: #9A6B3F; --sky: #1D5C8C; --ok: #1F7A3A;
+  background: var(--bg);
+}
+.asm .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.asm .asm-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(57, 255, 20, 0.07); }
+.asm .asm-notes p, .asm .asm-note { margin: 4px 0; overflow-wrap: anywhere; }
+.asm .asm-model { margin: 6px 0 2px; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.asm .asm-leaves { margin: 2px 0 6px; color: var(--soft); }
+.asm .asm-facts { margin: 10px 0 0; }
+.asm .asm-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.asm .asm-desc { margin-top: 8px; }
+.asm .asm-tool, .asm .asm-live, .asm .asm-view, .asm .asm-loop, .asm .asm-loop * { min-width: 0; }
+.asm .asm-tool { display: grid; gap: 10px; }
+.asm .asm-view { display: grid; gap: 10px; overflow-x: auto; }
+.asm .asm-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.asm .asm-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.asm .asm-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.asm .asm-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.asm .asm-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.asm .asm-select, .asm .asm-box, .asm .asm-cell { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.asm .asm-box, .asm .asm-cell { width: 100%; font-family: var(--f-mono); }
+.asm .asm-cell { min-width: 7.5em; }
+.asm .asm-select:focus-visible, .asm .asm-box:focus-visible, .asm .asm-cell:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.asm .asm-toggle, .asm .asm-preset, .asm .asm-check { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.asm .asm-toggle[aria-pressed="true"] { background: rgba(57, 255, 20, 0.18); border-color: var(--orange); color: var(--ink); }
+.asm .asm-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.asm .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.asm .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.asm .ls-top .ls-back, .asm .ls-skip, .asm .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.asm .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.asm .ls-range { min-height: 44px; }
+.asm .ls-seg { min-height: 44px; }
+.asm .asm-claims { display: grid; gap: 6px; }
+.asm .asm-careers { margin-top: 14px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.asm .asm-careers a { color: var(--gold); overflow-wrap: anywhere; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.asm .asm-draw { display: block; width: 100%; max-width: 760px; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.asm .asm-draw--small { max-width: 320px; }
+.asm .asm-draw--bars { max-width: 220px; }
+.asm .asm-draw--spark { max-width: 280px; }
+.asm .asm-draw--open { max-width: 640px; }
+.asm .asm-bg { fill: var(--paper); }
+.asm .asm-draw text { fill: var(--line); font-family: var(--f-mono); }
+.asm .asm-svg-small { font-size: 11px; }
+.asm .asm-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.asm .asm-mid { text-anchor: middle; }
+.asm .asm-end { text-anchor: end; }
+.asm .asm-warn { fill: var(--hi) !important; font-weight: 700; }
+.asm .asm-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.asm .asm-arrow polygon { fill: var(--line); }
+.asm .asm-arrow--turn line { stroke: var(--hi); stroke-width: 3; }
+.asm .asm-arrow--turn polygon { fill: var(--hi); }
+.asm .asm-arrow--along line { stroke: var(--sky); stroke-width: 3; stroke-dasharray: 6 4; }
+.asm .asm-arrow--along polygon { fill: var(--sky); }
+.asm .asm-arrow--thin line { stroke-width: 1.5; }
+.asm .asm-arrow--rate line { stroke: var(--hi); }
+.asm .asm-arrow--rate polygon { fill: var(--hi); }
+.asm .asm-rate-arc { fill: none; stroke: var(--hi); stroke-width: 3; }
+.asm .asm-hatch-bg { fill: rgba(194, 65, 12, 0.25); }
+.asm .asm-hatch-line { stroke: var(--hi); stroke-width: 3; }
+.asm .asm-wheel { fill: none; stroke: var(--line); stroke-width: 7; }
+.asm .asm-rim { fill: none; stroke: rgba(16, 26, 32, 0.5); stroke-width: 1.5; }
+.asm .asm-spoke { stroke: var(--line); stroke-width: 1.2; }
+.asm .asm-mark { stroke: var(--hi); stroke-width: 3; }
+.asm .asm-hub, .asm .asm-contact { fill: var(--line); }
+.asm .asm-sprocket { fill: rgba(16, 26, 32, 0.06); stroke: var(--line); stroke-width: 4; stroke-dasharray: 3 2; }
+.asm .asm-chain { stroke: var(--dirt); stroke-width: 3; }
+.asm .asm-crank { stroke: var(--line); stroke-width: 8; stroke-linecap: round; }
+.asm .asm-pedal { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-badge rect { stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-badge--on rect { fill: rgba(31, 122, 58, 0.18); }
+.asm .asm-badge--off rect { fill: rgba(194, 65, 12, 0.22); stroke-dasharray: 5 3; }
+.asm .asm-gauge { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-gauge-fill { fill: rgba(29, 92, 140, 0.45); }
+.asm .asm-band { fill: var(--hi); }
+.asm .asm-band--us { fill: var(--line); }
+.asm .asm-needle { fill: var(--line); }
+.asm .asm-ring { fill: none; stroke: var(--line); stroke-width: 3; }
+.asm .asm-tick { stroke: var(--line); stroke-width: 2; }
+.asm .asm-gap { fill: rgba(194, 65, 12, 0.35); stroke: var(--hi); stroke-width: 1.5; }
+.asm .asm-vertical { stroke: rgba(16, 26, 32, 0.4); stroke-width: 1; stroke-dasharray: 3 3; }
+.asm .asm-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+.asm .asm-bar--avail { fill: rgba(29, 92, 140, 0.45); }
+.asm .asm-bar--over { stroke-dasharray: 4 3; stroke-width: 2.5; }
+.asm .asm-limit { stroke: var(--line); stroke-width: 2; stroke-dasharray: 3 3; }
+.asm .asm-axis, .asm .asm-grid { stroke: rgba(16, 26, 32, 0.35); stroke-width: 1; }
+.asm .asm-curve { fill: none; stroke: var(--sky); stroke-width: 2.5; }
+.asm .asm-dot { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-node { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.asm .asm-ground { stroke: var(--dirt); stroke-width: 5; stroke-linecap: round; }
+.asm .asm-frame { fill: none; stroke: var(--line); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.asm .asm-motor, .asm .asm-battery { fill: rgba(29, 92, 140, 0.4); stroke: var(--line); stroke-width: 2; }
+.asm .asm-drop { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 8 5; }
+.asm .asm-com { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.asm .asm-mass { fill: var(--hi); stroke: var(--line); stroke-width: 1; }
+.asm .asm-rider circle, .asm .asm-rider line { fill: none; stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.asm .asm-trail { fill: none; stroke: var(--dirt); stroke-width: 3; stroke-linejoin: round; }
+.asm .asm-hill { fill: rgba(154, 107, 63, 0.22); }
+.asm .asm-racer circle { stroke: var(--line); stroke-width: 2; }
+.asm .asm-racer--you circle { fill: var(--gold); }
+.asm .asm-racer--rival circle { fill: var(--sky); }
+.asm .asm-racer--ghost circle { fill: none; stroke-dasharray: 3 2; }
+
+/* ---------- opening art ---------- */
+.asm .asm-open-fig { margin: 0; }
+.asm .asm-open-fig figcaption { margin-top: 6px; }
+.asm .asm-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(57, 255, 20, 0.35); border-radius: 6px; }
+
+/* ---------- the Test Loop ---------- */
+.asm .asm-loop { display: grid; gap: 14px; }
+.asm .asm-loop-head { display: grid; gap: 10px; }
+.asm .asm-rank { font-family: var(--f-mono); }
+.asm .asm-meter { height: 8px; margin-top: 6px; background: var(--deep); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.asm .asm-meter i { display: block; height: 100%; background: var(--orange); }
+.asm .asm-phases { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.asm .asm-phases li { display: flex; gap: 6px; align-items: center; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; color: var(--soft); }
+.asm .asm-phases li.is-on { border-color: var(--orange); color: var(--ink); background: rgba(57, 255, 20, 0.1); }
+.asm .asm-phases li.is-done { color: var(--text); }
+.asm .asm-phase-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor; font-family: var(--f-mono); font-size: 12px; }
+.asm .asm-order, .asm .asm-loopfacts, .asm .asm-board { display: grid; gap: 6px 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); margin: 0; }
+.asm .asm-order > div, .asm .asm-loopfacts > div, .asm .asm-board > div { padding: 6px 10px; background: var(--deep); border: 1px solid rgba(57, 255, 20, 0.25); border-radius: 8px; }
+.asm .asm-order dt, .asm .asm-loopfacts dt, .asm .asm-board dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--orange); }
+.asm .asm-order dd, .asm .asm-loopfacts dd, .asm .asm-board dd { margin: 2px 0 0; font-family: var(--f-mono); color: var(--ink); overflow-wrap: anywhere; }
+.asm .asm-board dd { font-size: 22px; }
+.asm .asm-board p { margin: 2px 0 0; }
+.asm .asm-panel { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+.asm .asm-panel h3:focus { outline: none; }
+.asm .asm-loops { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.asm .asm-loopcard { display: grid; gap: 8px; align-content: start; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); }
+.asm .asm-table td, .asm .asm-table th { overflow-wrap: anywhere; vertical-align: top; }
+.asm .asm-table thead th { text-transform: none; letter-spacing: 0; }
+.asm .asm-scroll { overflow-x: auto; max-width: 100%; }
+.asm .asm-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.asm .asm-sticky { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 9em; }
+.asm .asm-sub { display: block; font-weight: 400; color: var(--soft); }
+.asm .asm-labsheet td { min-width: 9em; }
+.asm .asm-labsheet td.is-ok .asm-cell { border-color: var(--orange); }
+.asm .asm-labsheet td.is-no .asm-cell { border-color: var(--hi); border-style: dashed; }
+.asm .asm-labsheet td.is-shown .asm-cell { opacity: 0.75; }
+.asm .asm-fb { margin: 4px 0 0; min-height: 1.2em; }
+.asm .asm-after { min-width: 14em; }
+.asm .asm-verdict { display: grid; gap: 4px; }
+.asm .asm-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); font-family: var(--f-mono); font-size: 12px; }
+.asm .asm-chip.is-on { border-color: rgba(57, 255, 20, 0.6); }
+.asm .asm-chip.is-off { border-color: var(--hi); border-style: dashed; }
+.asm .asm-formula { padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; }
+.asm .asm-formula p { margin: 2px 0; }
+.asm .asm-banner { margin: 0; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--rule); font-weight: 700; }
+.asm .asm-banner.is-win { border-color: var(--orange); background: rgba(57, 255, 20, 0.1); }
+.asm .asm-banner.is-lose { border-color: var(--hi); border-style: dashed; }
+.asm .asm-key { margin-right: 10px; }
+.asm .asm-predict { display: grid; gap: 6px; max-width: 420px; }
+.asm .asm-warn-text { color: #FF9A6B; font-weight: 700; }
+.asm .asm-coach { display: grid; gap: 6px; padding: 12px; border-left: 3px solid var(--gold); background: rgba(232, 188, 78, 0.07); }
+.asm .asm-rubric { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); }
+.asm .asm-hist { margin: 0; padding-left: 1.2em; }
+.asm .asm-hist li { margin: 2px 0; overflow-wrap: anywhere; }
+
+/* ---------- the Assist Spec ---------- */
+.asm .asm-sp, .asm .asm-sp * { min-width: 0; }
+.asm .asm-sp section { margin: 14px 0; }
+.asm .asm-sp > .asm-noprint { margin-bottom: 18px; }
+.asm .asm-sp-question { display: grid; gap: 8px; }
+.asm .asm-sp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.asm .asm-sp-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.asm .asm-sp-note { margin: 8px 0; }
+.asm .asm-sp-note-h { margin: 0; font-weight: 600; }
+.asm .asm-sources a { overflow-wrap: anywhere; }
+.asm .asm-sp td.ms-mono { white-space: nowrap; }
+.asm .asm-sp-grid .asm-table th[scope=row] { white-space: normal; }
+.asm .asm-sp-grid .asm-table td.ms-mono { width: 1%; }
+.asm .asm-sp .asm-careers { background: none; }
+
+@media (max-width: 640px) {
+  .asm .asm-svg-small { font-size: 13px; }
+  .asm .asm-sliderbox { grid-template-columns: 1fr 5.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asm .asm-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the question across the top, three blocks, the Test Loop, two blocks, the notes, careers and sources. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .asm .ls-top, .asm .ms-crumbs, .asm .ls-section-foot, .asm .asm-noprint, .asm .ms-mission > .ls-section-head, .asm .ls-skip { display: none; }
+  .asm, .asm .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .asm, .asm .ls-wrap, .asm .ls-main, .asm .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .asm .asm-sp, .asm .asm-sp h2, .asm .asm-sp h3, .asm .asm-sp p, .asm .asm-sp b, .asm .asm-sp span, .asm .asm-sp th, .asm .asm-sp td, .asm .asm-sp a, .asm .asm-sp li, .asm .asm-sp caption, .asm .asm-sp .ls-kicker, .asm .asm-sp .ls-small { color: #000 !important; }
+  .asm .asm-sp h2 { font-size: 12.5pt; margin: 0 0 2px; }
+  .asm .asm-sp h3 { font-size: 9pt; margin: 1px 0; }
+  .asm .asm-sp p, .asm .asm-sp th, .asm .asm-sp td, .asm .asm-sp li, .asm .asm-sp caption { font-size: 7pt; line-height: 1.12; }
+  .asm .asm-sp section { margin: 3px 0 0; break-inside: avoid; }
+  .asm .asm-sp-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.05in 0.14in; }
+  .asm .asm-sp-grid:last-of-type { grid-template-columns: 1.4fr 1fr; }
+  .asm .asm-sp-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .asm .asm-sp .ls-small, .asm .asm-sp .ls-kicker { font-size: 6.6pt; }
+  .asm .asm-sp .ls-table-wrap { overflow: visible; }
+  .asm .asm-sp .ls-table th, .asm .asm-sp .ls-table td { padding: 0 5px 0 0; vertical-align: top; }
+  .asm .asm-sp .ls-table td *, .asm .asm-sp .ls-table th * { font-size: inherit; }
+  .asm .asm-sp-notes { columns: 3; column-gap: 0.14in; }
+  .asm .asm-sp-notes h3 { column-span: all; }
+  .asm .asm-sp-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Six answers share the page: each prints up to four whole lines, ending in … if longer (the full text stays on screen). */
+  .asm .asm-sp .asm-written { font-size: 6.6pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .asm .asm-sp .asm-sources ul { columns: 2; column-gap: 0.14in; margin: 0; padding-left: 1em; }
+  .asm .asm-sp .asm-sources li { margin: 0; font-size: 5.8pt; line-height: 1.08; break-inside: avoid; overflow-wrap: anywhere; }
+  .asm .asm-sp p { margin: 0 0 1px; }
+  .asm .asm-sp .asm-careers { padding: 0; border: 0; margin: 2px 0 0; }
+  .asm .asm-sp .asm-careers ul { margin: 0; }
+  .asm .asm-sp .asm-careers li { font-size: 6.4pt; margin: 0; }
+  .asm .asm-sp .asm-notes { background: none; border-left: 2px solid #000; padding: 1px 0 1px 6px; margin-top: 2px; }
+  .asm .asm-sp .asm-notes p { font-size: 6.2pt; line-height: 1.1; margin: 0 0 1px; }
+  .asm .asm-sp .ls-table thead th { font-size: 6.6pt; }
+  .asm .asm-sp-sheet caption { text-align: left; caption-side: top; }
+}

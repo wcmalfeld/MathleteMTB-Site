@@ -194,3 +194,12 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §6.2 Centripetal Acceleration](https://openstax.org/books/college-physics-2e/pages/6-2-centripetal-acceleration)
 - [OpenStax §6.3 Centripetal Force](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)
 - [OpenStax §6.5 Newton’s Universal Law of Gravitation](https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation)
+
+## Assist Mode
+
+- [OpenStax College Physics 2e, Ch. 9: Statics and Torque](https://openstax.org/books/college-physics-2e/pages/9-introduction-to-statics-and-torque)
+- [OpenStax §9.2 The Second Condition for Equilibrium](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium)
+- [OpenStax §9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines)
+- [OpenStax Ch. 10: Rotational Motion and Angular Momentum](https://openstax.org/books/college-physics-2e/pages/10-introduction-to-rotational-motion-and-angular-momentum)
+- [OpenStax §10.4 Rotational Kinetic Energy](https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited)
+- [OpenStax §10.5 Angular Momentum and Its Conservation](https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation)

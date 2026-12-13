@@ -602,6 +602,9 @@ const TWO_BODIES = Object.fromEntries(Object.entries(twbKinds()).map(([q, ideas]
 // Speed by Design (Physics Unit 6, Circular Motion and Gravitation): tracked ideas map to phys1.<topic>.<skill> (learning-lab/speed-by-design/logic/questions.js).
 import { questionKinds as sbdKinds, skillOf as sbdSkill } from '../../learning-lab/speed-by-design/logic/questions.js';
 const SPEED_BY_DESIGN = Object.fromEntries(Object.entries(sbdKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sbdSkill))]]));
+// Assist Mode (Physics Unit 7, Rotation, Torque, and Mechanical Advantage): tracked ideas map to phys1.<topic>.<skill> (learning-lab/assist-mode/logic/questions.js).
+import { questionKinds as asmKinds, skillOf as asmSkill } from '../../learning-lab/assist-mode/logic/questions.js';
+const ASSIST_MODE = Object.fromEntries(Object.entries(asmKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(asmSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1629,6 +1632,38 @@ export const ACTIVITIES = [
     },
     tracking: { gameId: 'speed-by-design', questions: SPEED_BY_DESIGN }
   },
+  // Assist Mode: the MTB lab for all five Rotation, Torque, and Mechanical Advantage topics (spec B1). Before Gear Ratio Lab, so it's the Unit 7 card;
+  // Gear Ratio Lab (whose tools Lesson 3 ports) is listed: false since the owner signed Gate C (2026-12-12).
+  {
+    id: 'assist-mode',
+    title: 'Assist Mode',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/assist-mode/',
+    image: null,
+    home: 'phys1.rotational-dynamics',
+    summary: 'A fictional bike company tests an e-MTB whose mid-drive motor comes from a published data sheet, against EU and US law. What does the motor really add, and where are the limits? Turn cadence and the legal cut-off into spin rates, find a crank’s torque through the pedal stroke, race a Test Loop against rival testers with gears, torque and P = τω, find where the bike tips on a climb or pitches over on a descent, and weigh what spinning wheels add. Ends with a printable Assist Spec.',
+    objectives: [
+      'Switch angles and spin rates between degrees, radians, revolutions, rpm and rad/s, use v = ωr through the gears, and find α = Δω ÷ Δt',
+      'Calculate torque, τ = rF sin θ, through the pedal stroke, and the mechanical advantage of a lever and of the whole bike',
+      'Carry torque through the gears to the tire, turn the motor’s power into torque with P = τω, and choose a gear for a climb and under the cut-off',
+      'Use ΣF = 0 and Στ = 0 to find each wheel’s load, the grade where the front lifts, and the pitch-over limit on the flat and downhill',
+      'Find moments of inertia, a rolling wheel’s spin energy and angular momentum, and say what the research shows about why bikes stay up'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3¾ hours (5 lessons)',
+    parts: ['5 lessons', 'Spin bench', 'Crank bench', 'Test Loop', 'Tip bench', 'Spin-up bench', 'Assist Engineer (15)', 'Assist Spec'],
+    skills: [...new Set(Object.values(ASSIST_MODE).flat())],
+    stages: {
+      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Spin Rates' },
+      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Crank Torque' },
+      'phys1.rotational-dynamics': { route: 'loop', label: 'Lesson 3: Test Loop' },
+      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Tip Point' },
+      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spinning Mass' }
+    },
+    tracking: { gameId: 'assist-mode', questions: ASSIST_MODE }
+  },
   {
     id: 'intro-to-physics',
     title: 'Introduction to Physics',
@@ -1731,6 +1766,9 @@ export const ACTIVITIES = [
     title: 'Gear Ratio Lab',
     type: 'lab',
     status: 'live',
+    // Replaced on the Rotational Dynamics topic page by Assist Mode, whose Test Loop ports its round
+    // (approved/physics/physics-u7-rotation-torque-and-mechanical-advantage.md B1; Gate C signed 2026-12-12). Still live and tracked.
+    listed: false,
     access: 'public',
     route: 'learning-lab/gear-ratio-lab/',
     image: 'assets/gear-ratio-lab.jpg',
