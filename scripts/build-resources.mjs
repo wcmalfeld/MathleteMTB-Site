@@ -52,8 +52,8 @@ function page({ path, depth, title, description, body, scripts, noindex, styles 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=18">
-<link rel="stylesheet" href="css/library.css?v=3">${styles.map(s => `\n<link rel="stylesheet" href="${s}">`).join('')}
+<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/library.css?v=4">${styles.map(s => `\n<link rel="stylesheet" href="${s}">`).join('')}
 </head>
 <body class="library">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -205,7 +205,7 @@ ${noScript}
     </div>
   </div>
 </section>`;
-  return page({ path: 'resources/', depth: 1, styles: ['css/lab.css?v=21'], title: 'Resources | Study Skills, Problem Solving & Math Tools | Mathlete',
+  return page({ path: 'resources/', depth: 1, styles: ['css/lab.css?v=22'], title: 'Resources | Study Skills, Problem Solving & Math Tools | Mathlete',
     description: 'Explore tools, ideas, and resources to help you become a better student, a stronger problem solver, and a more confident learner.',
     body, scripts: ['js/library.js?v=2', 'js/lab.js?v=3'] });
 }

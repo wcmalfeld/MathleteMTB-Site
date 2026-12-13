@@ -19,8 +19,8 @@
   --rule:         rgba(236, 239, 231, 0.14);
   --rule-soft:    rgba(236, 239, 231, 0.08);
   --tint:         rgba(236, 239, 231, 0.05);   /* photo frame ground */
-  --blaze:        #39FF14;   /* neon green: the brand accent (was rust #E36A40) */
-  --blaze-dim:    #8CFF6E;
+  --blaze:        #47DD2C;   /* green: the brand accent (softened from neon #39FF14, owner 2026-12-12; was rust #E36A40) */
+  --blaze-dim:    #97EA7B;
   --chalk:        #86B6D4;   /* chalkboard blue, teaching accent */
   --contour:      #C9A764;   /* elevation-line gold */
   --moss:         #8DBA74;   /* terrain green */
@@ -268,7 +268,7 @@ button:focus-visible {
 .nav-book {
   flex-shrink: 0;
   background: #0D110F;        /* black and green: neon text on black reads on the paper bar */
-  color: #39FF14;
+  color: #47DD2C;
   font-family: var(--f-mono);
   font-size: 12.5px;
   letter-spacing: 0.08em;
@@ -278,7 +278,7 @@ button:focus-visible {
   padding: 9px 16px;
   transition: background-color .15s ease;
 }
-.nav-book:hover { background: #39FF14; color: #0D110F; }
+.nav-book:hover { background: #47DD2C; color: #0D110F; }
 .nav-book.active { box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); }
 /* In-between widths (with the signed-in links showing): tighten the row and
    shorten "Private Tutoring" before switching to the two-row layout. */
@@ -1142,7 +1142,7 @@ button.button:disabled { opacity: 0.6; cursor: progress; }
   background: rgba(134, 182, 212, 0.1);
   color: var(--ink);
 }
-.notice--error { border-color: var(--blaze); background: rgba(57, 255, 20, 0.1); }
+.notice--error { border-color: var(--blaze); background: rgba(71, 221, 44, 0.1); }
 .notice--success { border-color: var(--moss); background: rgba(141, 186, 116, 0.1); }
 
 /* ============================================================
@@ -1537,7 +1537,7 @@ textarea.input { resize: vertical; min-height: 120px; line-height: 1.5; }
 .offer--lab .kicker { color: #8DBA74; }
 .offer--lab p:not(.kicker) { color: #C3CCC0; }
 .offer--lab .button { background: #ECEFE7; color: #131815; }
-.offer--lab .button:hover { background: #39FF14; color: #131815; }
+.offer--lab .button:hover { background: #47DD2C; color: #131815; }
 .offer--lab .read-link { border-color: #8DBA74; }
 .offer--lab .read-link:hover { color: #8DBA74; }
 
