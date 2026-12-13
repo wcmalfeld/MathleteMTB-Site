@@ -6,7 +6,7 @@
 import { el, button } from '../../lesson-kit/dom.js';
 import { tutorOf, jump, predictionStats } from './labs.js';
 
-// cfg: { missions, sections: { missionId: [[elementId, label]] }, written: { key: label }, questions, stageWord }
+// cfg: { missions, sections: { missionId: [[elementId, label]] }, written: { key: label }, questions, stageWord, groupOf?(id) -> { href, label } | null }
 export function tutorPanel(ctx, cfg) {
   const P = ctx.progress, T = tutorOf(P), stage = cfg.stageWord || 'Stage';
   const toggle = (k, label, help) => {
@@ -18,8 +18,8 @@ export function tutorPanel(ctx, cfg) {
   const written = Object.entries(P.state.written).filter(([k, v]) => String(v).trim()).map(([k, v]) => [k, v, k.includes(':working')]);
   const missionOf = id => cfg.missions.find(m => m.graded.includes(id) || (m.practice && m.practice.ids && m.practice.ids.includes(id)));
   const wrong = Object.entries(P.state.questions).filter(([, r]) => r.attempts > 0 && (!r.firstTry || !r.correct)).map(([k, r]) => {
-    const id = k.split('|')[0], q = (cfg.questions || {})[id], m = missionOf(id);
-    return el('li', null, m ? el('a', { href: '#' + m.id }, `${stage} ${m.n}`) : el('span', null, k.includes('|r') ? 'Certification' : 'Practice'), ': ', (q && q.prompt) || id,
+    const id = k.split('|')[0], q = (cfg.questions || {})[id], m = missionOf(id), g = !m && cfg.groupOf ? cfg.groupOf(id) : null;   // groupOf(id) -> { href, label }: a lab's own groups (optional)
+    return el('li', null, m ? el('a', { href: '#' + m.id }, `${stage} ${m.n}`) : g ? el('a', { href: g.href }, g.label) : el('span', null, k.includes('|r') ? 'Certification' : 'Practice'), ': ', (q && q.prompt) || id,
       el('span', { class: 'ls-small' }, ` · ${r.attempts} attempt${r.attempts === 1 ? '' : 's'}${r.correct ? ', right in the end' : r.revealed ? ', solution shown' : ''}${r.answer ? ' · last answer “' + String(r.answer).slice(0, 80) + '”' : ''}`));
   });
   return el('details', { class: 'ls-card dl-tutor' }, el('summary', null, el('span', { class: 'dl-wb-tag' }, 'For tutors'), ' Tutor mode'),

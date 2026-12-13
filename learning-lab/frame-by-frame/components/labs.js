@@ -18,7 +18,8 @@ import { plot } from '../../lesson-kit/plot.js';
 import { say } from '../logic/questions.js';
 import { G, FPS, DROP, RUN, GATES, TAKEOFF, KNUCKLE, LAND_SLOPE, GLOVE, TOWER, AIR_FRAMES, DROPIN, V_TOP, GROUND, RUN_IN, S_TAKE, T_TAKE, GATE_T, GATE_FRAMES, sAt, FRAME_TABLE,
   STOP, RUNOUT, RUNOUT_WALK, RAMP, RUN_VEC, START_TO_LIP, V_OUT, AIR_T, RANGE, LAND, V_LIP, DV, AIR_GAP, JUMP_LAB, MODEL_LINE, MODEL_NOTE, CREW,
-  motion, stoppingDistance, stoppingTime, fallTime, airtime, position, velocity, touchdownOnLine, equationFor, EQUATIONS, vec, add, sub, mag, below, fromPolar, N, Q, R } from '../logic/model.js';
+  motion, stoppingDistance, stoppingTime, fallTime, airtime, position, velocity, touchdownOnLine, equationFor, EQUATIONS, vec, add, sub, mag, below, fromPolar, N, Q, R,
+  BITE, BITE_V, BITE_T, V_LAND, LAND_DEG, SLOPE_DEG, slopeParts, CLIP02, C2_OUT, C2_LAND, CLIP03, C3_S, C3_OUT, C3_LAND, REACT } from '../logic/model.js';
 
 // ---------------------------------------------------------------- shared bits
 export const sym = (t, said) => el('span', null, el('span', { 'aria-hidden': 'true' }, t), el('span', { class: 'ls-sr' }, said));
@@ -139,7 +140,19 @@ export const FIGS = {
   sum: () => vectorSvg([{ v: RAMP, label: 'drop-in', legs: true }, { v: RUN_VEC, label: 'run-in', from: RAMP }, { v: START_TO_LIP, label: 'start to lip', cls: 'fbf-arrow--sum' }], { label: `Tip to tail: the drop-in (${S(RAMP.x)}, ${S(RAMP.y)}) m, then the run-in (${S(RUN_VEC.x)}, 0) m. The sum runs from the start to the lip: (${S(START_TO_LIP.x)}, ${S(START_TO_LIP.y)}) m.` }),
   dv: () => vectorSvg([{ v: vec(V_OUT.vx, V_OUT.vy), label: 'takeoff', legs: true }, { v: V_LIP, label: 'at lip height', legs: true }, { v: DV, label: 'change Δv', cls: 'fbf-arrow--sum', from: vec(V_OUT.vx, V_OUT.vy) }], { label: `The takeoff velocity (${S(V_OUT.vx)}, ${S(V_OUT.vy)}) m/s and the velocity at lip height (${S(V_LIP.x)}, ${S(V_LIP.y)}) m/s, both ${S(mag(V_LIP))} m/s. The change, drawn from the takeoff arrow’s tip to the other’s, is (0, ${S(DV.y)}) m/s: straight down.` }),
   air: () => airTable(clipJump()),
-  landing: () => el('div', null, airSvg(clipJump(), Math.round(LAND.t * FPS), { strobe: true }), airTable(clipJump()))
+  landing: () => el('div', null, airSvg(clipJump(), Math.round(LAND.t * FPS), { strobe: true }), airTable(clipJump())),
+  // Engineer level (spec addendum 1)
+  bite: () => { const T = BITE_T + 0.25; return plotFig({ x: [0, T], y: [-BITE.a - 1, 1], xLabel: 'time t (s)', yLabel: 'acceleration a (m/s²)',
+    series: [{ points: [[0, 0], [BITE.t, -BITE.a], [BITE_T, -BITE.a], [BITE_T, 0], [T, 0]], cls: 'fbf-l-a' }], hlines: [{ y: 0, cls: 'fbf-zero' }], vlines: [], marks: [], polygons: [],
+    label: 'a–t graph of a stop where the brakes take time to bite' },
+    `From ${S(V_TOP)} m/s: the acceleration falls in a straight line from 0 to −${S(BITE.a)} m/s² over the first ${S(BITE.t)} s, then stays at −${S(BITE.a)} m/s² until the rider stops.`); },
+  slope: () => { const P = slopeParts(V_LAND), k = Math.hypot(1, LAND_SLOPE), along = vec(P.along / k, P.along * LAND_SLOPE / k);
+    return vectorSvg([{ v: V_LAND, label: 'touchdown velocity' }, { v: along, label: 'along the slope', cls: 'fbf-arrow--sum' }, { v: sub(V_LAND, along), from: along, label: 'into the slope', cls: 'fbf-arrow--sum' }],
+      { label: `The touchdown velocity, ${S(mag(V_LAND))} m/s at ${S(LAND_DEG)}° below horizontal, drawn with the landing slope’s own axes: one part along the slope (${S(SLOPE_DEG)}° below horizontal) and one part into it, at right angles to the slope.` }); },
+  clip02: () => airSvg(otherJump(`Clip 02’s ${CLIP02.deg}° lip and the same landing`, C2_OUT, C2_LAND), 0),
+  clip03: () => el('div', null, airSvg(otherJump(`Clip 03’s ${CLIP03.deg}° side lip and the same landing`, C3_OUT, C3_LAND), 0),
+    table(['Frame', 't (s)', 's (m)'], [[0, 0], ...CLIP03.frames.map((f, i) => [f, C3_S[i]])].map(([f, x]) => [String(f), S(R(f / FPS, 2)), S(x)]),
+      `Clip 03’s drop-in from rest (fictional, ${FPS} frames per second). The drop-in lasts ${S(CLIP03.t)} s; the lip is ${CLIP03.deg}° above horizontal; knuckle ${S(KNUCKLE)} m out, landing 1 m down for every 2 m across; run-out ${S(CLIP03.roll)} m/s, ${S(REACT)} s reaction (a classroom number for this lab), brakes ${S(CLIP03.brake)} m/s².`))
 };
 
 // ================================================================ Lesson 1: the frame scrubber
@@ -365,6 +378,8 @@ export function vectorBoard(ctx) {
 }
 
 // ================================================================ Lesson 5: the air frames and the Jump Lab card
+// Another rider on the same landing (Clip 02, Clip 03), drawn at the lip only: the shape, not the answer.
+const otherJump = (name, out, land) => ({ name, vx: out.vx, vy: out.vy, land, ground: x => (x <= KNUCKLE ? 0 : LAND_SLOPE * (x - KNUCKLE)), deck: true });
 export const clipJump = () => ({ name: `${CREW.clip}’s jump`, vx: V_OUT.vx, vy: V_OUT.vy, land: LAND, ground: x => (x <= KNUCKLE ? 0 : LAND_SLOPE * (x - KNUCKLE)), deck: true });
 const rollOff = () => { const vx = 3, t = fallTime(GLOVE.h); return { name: `A roll-off drop (${S(GLOVE.h)} m at ${S(vx)} m/s)`, vx, vy: 0, land: { t, x: vx * t, y: -GLOVE.h }, ground: x => (x <= 0 ? 0 : -GLOVE.h), deck: false }; };
 export function airTable(J) {

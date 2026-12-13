@@ -76,11 +76,23 @@ The review (`lesson-specifications/reports/physics-u2-kinematics-review.md`) fou
 
 The tests check both: no rounded drop height in any prompt, hint or solution, and every braking preset on its slider's grid.
 
+## Addendum 1: Explore, Apply and Engineer (2026-12-13)
+
+Built from `lesson-specifications/approved/physics/physics-u2-kinematics-addendum-1.md` (report: `lesson-specifications/reports/physics-u2-kinematics-addendum-1-implementation.md`).
+
+- **Three levels.** A switch in the top bar (Explore, Apply, Engineer; Apply by default) is saved with the student's progress as `level`. Every lesson has an Explore block ("In plain words", open at Explore) before its hook, and an Engineer block ("Go deeper", open at Engineer) before its third act. Nothing is hidden at any level: the blocks are `<details>` that open by default at their level.
+- **Five Engineer benches**, one per lesson (`#fbf-<mission>-e`): 23 graded items, plus the written `e-p-drag` on Lesson 5's bench. Every bench is optional at every level, and it opens by default at Engineer. Its items are in no lesson's graded list, so badges, unlocking and the final are unchanged. A live status counts the items done (right, or solution shown).
+- **Clip 03, the Engineer challenge:** an optional sixth mission (`#engineer`, card marked "optional" on the board) with 8 parts and a written note (`ch-write`).
+- **Lead Analyst:** a lab badge for all five benches, `e-p-drag`, all 8 Clip 03 parts and the note. It isn't a site badge, so `rewards.sql` is unchanged.
+- **Run Report:** a second, Engineer page (`.fbf-rr--engineer`, starting a new printed page) once Clip 03 and its note are done.
+- **Model:** the "Engineer level" section of `logic/model.js` derives every new number (Clip 02 and Clip 03 givens included). The new misconception codes (29) form an eighth slip group, "engineer".
+- **Kit:** `missions.js` gained levels (`LAB.levels`, `ctx.level()`, `ctx.levelBlock()`) and optional missions (`optional: true`); see `LESSON-KIT.md`. The shared tutor panel (`dream-line-project/components/shared.js`) gained an optional `groupOf` for ids outside any mission.
+
 ## Setup SQL
 
-The owner re-runs `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabase/rewards.sql`.
+The owner re-runs `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabase/rewards.sql`. After Addendum 1, only `supabase/curriculum.sql` changed (33 new question kinds).
 
 ## Files and tests
 
 - **The lab:** `index.html`, `main.js`, `frame-by-frame.js`, `logic/model.js`, `logic/questions.js`, `logic/workbench.js`, `components/labs.js`, `components/sheet.js`, `styles/frame-by-frame.css`
-- **Tests:** `scripts/test-frame-by-frame.mjs` (173 checks), `test-quantity.mjs` (54), `test-vec.mjs` (17), `test-kinematics.mjs` (36)
+- **Tests:** `scripts/test-frame-by-frame.mjs` (190 checks, 17 of them for Addendum 1), `test-quantity.mjs` (54), `test-vec.mjs` (17), `test-kinematics.mjs` (36)

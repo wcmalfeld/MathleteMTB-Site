@@ -24,8 +24,12 @@
 //   goes straight to the board and a first visit gets the opening screen.)
 //   board: { title, hook, refsNote, refs: [[title, url]], credits?: [[what, credit, url|null]] },   // credits: photo credits, listed under References
 //   missions: [{ id, n, title, short, minutes, focus, blurb, hook, graded: [ids], practice?: true | { …same shape as LAB.practice }, page: ctx => [elements],
+//               optional?: true, label?: string,   // optional: listed on the board (in order) but never needed to unlock the final or counted
+//                                                  // as a mission (summary.optionalMissions has its state); label replaces "Mission n" (e.g. 'Engineer challenge')
 //               kept?(progress) -> bool,      // kept: the mission also counts as complete (e.g. a badge earned before questions were added)
 //               requires?(progress) -> bool, requiresNote?: string }],   // requires: one more thing a mission needs besides its questions (e.g. an activity run to the end); requiresNote says what
+//   levels?: [{ id: 'explore' | 'apply' | 'engineer', name, text }]   a level switch: a Level control in the top bar and "Pick your
+//            level" on the opening screen. The level (progress.js, default 'apply') only decides which level blocks start open.
 //   migrate?(progress)                        // run once per mount, right after saved progress loads and before anything is drawn
 //   practice?: { ids, count, questions(n) -> { brief, [id]: question }, button, note, kicker },   // used by missions with practice: true
 //   extension?: { kicker, title, blurb, hook, page: ctx => [elements] },
@@ -40,7 +44,9 @@
 //   tutor?(progress) -> { adapt(def, id) -> def, reveal }   a lab's tutor settings, applied to every question
 // ctx (passed to pages): { progress, cleanup, rerender, refresh, q(id, { def, key, kicker }), card, eq, explain, note, sim, para, h3,
 //   practiceBox(missionId?)   the current mission's practice set, with a "new numbers" button
-//   live(draw)                an element redrawn after every answer (e.g. reveal a graph once a question is done) }
+//   live(draw)                an element redrawn after every answer (e.g. reveal a graph once a question is done)
+//   level()                   the student's level id (LAB.levels)
+//   levelBlock(level, title, ...kids)   a <details> panel tagged with that level, open when it's the student's level }
 // Pass mark: a round passes when every question is answered and at least
 // passMark are right without the solution shown (with final.firstTry: right
 // on the first attempt, so a retry doesn't count). Passing once records the
@@ -50,6 +56,7 @@ import { el, clear, put, button } from './dom.js';
 import { ask } from './ask.js';
 import { createProgress } from './progress.js';
 import { FRESH_START, FRESH_ICON, confirmFreshStart } from './fresh-start.js';
+import { segs } from './controls.js';
 
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 const word = n => WORDS[n] || String(n);
@@ -63,7 +70,7 @@ export function photoFigure({ src, alt, width, height, hero, caption, cls }) {
 
 export function mountMissions(target, L, opts = {}) {
   if (!target) throw new Error(L.id + ': mount() needs an element');
-  const MISSIONS = L.missions, QUESTIONS = L.questions, KINDS = L.kinds, FINAL = L.final, NOUN = L.noun || 'lab';
+  const MISSIONS = L.missions, CORE = MISSIONS.filter(m => !m.optional), QUESTIONS = L.questions, KINDS = L.kinds, FINAL = L.final, NOUN = L.noun || 'lab';
   const ROUTES = ['start', 'board', ...MISSIONS.map(m => m.id), 'final', ...(L.extension ? ['extension'] : []), 'report'];
   const routing = opts.routing === 'memory' ? 'memory' : 'hash';
   const fire = (n, d) => { try { target.dispatchEvent(new CustomEvent((L.eventPrefix || L.id) + ':' + n, { detail: d })); } catch (e) { /* old browsers */ } };
@@ -72,7 +79,7 @@ export function mountMissions(target, L, opts = {}) {
   // questions). Keyed questions (practice variants and final rounds) are
   // tracked here, in missionState() and finalState().
   var P = createProgress({
-    lesson: { id: L.id, sections: MISSIONS.map(m => ({ id: m.id, graded: m.graded })), questions: QUESTIONS },
+    lesson: { id: L.id, sections: CORE.map(m => ({ id: m.id, graded: m.graded })), questions: QUESTIONS },
     studentId: opts.studentId, storage: opts.storage,
     onAttempt: r => {
       // Keep every misconception a question produced (the kit stores only the
@@ -113,10 +120,11 @@ export function mountMissions(target, L, opts = {}) {
     const counted = FINAL.firstTry ? firstAttempt : right;
     return { round: r, key, done, total: FINAL.ids.length, right: counted, firstTry, firstAttempt, complete: done === FINAL.ids.length, passed: done === FINAL.ids.length && counted >= FINAL.passMark };
   }
-  const unlocked = () => MISSIONS.every(m => missionState(m).complete);
+  const unlocked = () => CORE.every(m => missionState(m).complete);
 
   function summary() {
-    const missions = MISSIONS.map(m => ({ id: m.id, title: m.short, ...missionState(m) }));
+    const missions = CORE.map(m => ({ id: m.id, title: m.short, ...missionState(m) }));
+    const optionalMissions = MISSIONS.filter(m => m.optional).map(m => ({ id: m.id, title: m.short, ...missionState(m) }));
     const recs = Object.entries(P.state.questions);
     const ideas = {};
     for (const [k, r] of recs) {
@@ -136,7 +144,7 @@ export function mountMissions(target, L, opts = {}) {
     const cert = P.getData('certified', null);
     const answered = recs.filter(([, r]) => r.attempts > 0).map(([, r]) => r);
     return {
-      missions, missionsDone: missions.filter(m => m.complete).length, missionsTotal: missions.length,
+      missions, missionsDone: missions.filter(m => m.complete).length, missionsTotal: missions.length, optionalMissions, level: P.level,
       unlocked: unlocked(), final: finalState(), certified: !!cert, certification: cert, complete: !!cert,
       questionsAnswered: answered.length, attempts: answered.reduce((n, r) => n + r.attempts, 0),
       correct: recs.filter(([, r]) => r.correct && !r.revealed).length, firstTryRight: answered.filter(r => r.firstTry).length,
@@ -157,7 +165,26 @@ export function mountMissions(target, L, opts = {}) {
   }
 
   // ---------- shell ----------
-  const N = MISSIONS.length;
+  const N = CORE.length;
+  const LEVELS = L.levels || null;
+  const levelName = id => ((LEVELS || []).find(l => l.id === id) || { name: id }).name;
+  // The Level switch is the kit's segmented control: one Tab stop, arrow keys to move, and its
+  // buttons are built once, so the one in use keeps keyboard focus when the page redraws.
+  const setLevel = id => {
+    if (P.level === id) return;
+    const a = typeof document !== 'undefined' ? document.activeElement : null;
+    const fromCard = !!(a && a.closest && a.closest('.ms-levels'));
+    P.setLevel(id); rerender();
+    // The start page's "Pick your level" buttons are redrawn: put focus back on the one chosen.
+    if (fromCard) { const b = main.querySelector(`.ms-levels [data-level="${id}"]`); if (b) b.focus({ preventScroll: true }); }
+  };
+  const levelSeg = LEVELS ? segs('Level', LEVELS.map(l => ({ label: l.name, value: l.id })), P.level, setLevel) : null;
+  if (levelSeg) { levelSeg.classList.add('ls-level', 'ms-level'); [...levelSeg.children].forEach((b, i) => { b.title = LEVELS[i].text; }); }
+  function drawLevel() {   // re-mark only (after a Fresh start, say), never rebuild
+    if (!levelSeg) return;
+    const on = Math.max(0, LEVELS.findIndex(l => l.id === P.level));
+    [...levelSeg.children].forEach((b, i) => { b.setAttribute('aria-checked', String(LEVELS[i].id === P.level)); b.tabIndex = i === on ? 0 : -1; });
+  }
   const meter = el('div', { class: 'ms-meter' });
   const main = el('main', { class: 'ls-main ms-main', tabindex: '-1', id: 'ms-main' });
   // Fresh start: in the top bar on every page (and on the report).
@@ -176,7 +203,7 @@ export function mountMissions(target, L, opts = {}) {
     el('header', { class: 'ls-top' }, el('div', { class: 'ls-wrap ls-top-row' },
       el('div', { class: 'ls-top-left' }, el('p', { class: 'ls-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), L.brand || 'MTB'), link(opts.courseLink, 'ls-back', true)),
       el('a', { class: 'ls-titlebar ms-titlebar', href: '#board' }, L.title),
-      el('div', { class: 'ls-top-right' }, meter, freshBtn, link(opts.backLink ? { ...opts.backLink, label: 'Exit' } : null, 'ls-back ms-exit')))),
+      el('div', { class: 'ls-top-right' + (levelSeg ? ' ms-has-level' : '') }, levelSeg ? el('span', { class: 'ls-mini-label ms-level-label' }, 'Level') : null, levelSeg, meter, freshBtn, link(opts.backLink ? { ...opts.backLink, label: 'Exit' } : null, 'ls-back ms-exit')))),
     el('div', { class: 'ls-wrap' }, opts.breadcrumb ? el('nav', { class: 'ms-crumbs', 'aria-label': 'Breadcrumb' }, el('ol', null, opts.breadcrumb.map((c, i, a) => el('li', null,
       c.href && i < a.length - 1 ? el('a', { href: c.href }, c.label) : el('span', { 'aria-current': i === a.length - 1 ? 'page' : null }, c.label))))) : null, main));
   clear(target).appendChild(root);
@@ -218,19 +245,22 @@ export function mountMissions(target, L, opts = {}) {
       el('div', { class: 'ls-actions' }, button(PR.button || 'New numbers', () => { P.setData(PR.store, (n + 1) % PR.count); rerender(); }, 'ls-btn--quiet'),
         PR.note ? el('span', { class: 'ls-small' }, PR.note) : null));
   }
+  const levelBlock = (level, title, ...kids) => el('details', { class: 'ls-level-block ms-level-block ls-level-block--' + level, open: P.level === level ? true : null },
+    el('summary', null, el('span', { class: 'ls-level-tag' }, levelName(level)), ' ', title), ...kids);
   const live = draw => { const box = el('div', { class: 'ms-live' }); const r = () => put(box, draw()); r(); refreshers.push(r); return box; };
-  const ctx = { progress: P, cleanup: fn => cleanups.push(fn), rerender: () => rerender(), refresh: () => refresh(), q, card, eq, explain, note, sim, para, h3, practiceBox, live };
+  const ctx = { progress: P, cleanup: fn => cleanups.push(fn), rerender: () => rerender(), refresh: () => refresh(), q, card, eq, explain, note, sim, para, h3, practiceBox, live, level: () => P.level, levelBlock };
 
+  const missionLabel = m => (m.optional ? m.label || 'Optional' : 'Mission ' + m.n);
   function missionHead(m) {
     return el('header', { class: 'ls-section-head ms-mission-head' },
-      el('p', { class: 'ls-kicker' }, `Mission ${m.n} · ${m.short} · about ${m.minutes} min`),
+      el('p', { class: 'ls-kicker' }, `${missionLabel(m)} · ${m.short} · about ${m.minutes} min`),
       el('h1', { class: 'ls-h1' }, m.title), el('p', { class: 'ms-focus' }, m.focus), el('p', { class: 'ls-hook ms-brief' }, m.hook));
   }
   function missionFoot(m) {
     const st = el('p', { class: 'ls-section-status', 'aria-live': 'polite' });
-    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ Mission ${m.n} complete.` : s.done === s.total && s.needs && m.requiresNote ? `${s.done} of ${s.total} answered. ${m.requiresNote}` : `${s.done} of ${s.total} answered in this mission.`; st.classList.toggle('is-done', s.complete); };
+    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ ${missionLabel(m)} complete.` : s.done === s.total && s.needs && m.requiresNote ? `${s.done} of ${s.total} answered. ${m.requiresNote}` : `${s.done} of ${s.total} answered in this mission.`; st.classList.toggle('is-done', s.complete); };
     refreshers.push(draw); draw();
-    const next = MISSIONS[MISSIONS.indexOf(m) + 1];
+    const next = m.optional ? null : CORE[CORE.indexOf(m) + 1];
     return el('footer', { class: 'ls-section-foot' }, st, el('nav', { class: 'ls-pager', 'aria-label': 'Missions' },
       el('a', { href: '#board' }, el('span', null, 'Back to'), 'Mission board'),
       next ? el('a', { href: '#' + next.id }, el('span', null, 'Next'), `Mission ${next.n}: ${next.short}`) : el('a', { href: '#final' }, el('span', null, 'Then'), FINAL.title)));
@@ -250,19 +280,23 @@ export function mountMissions(target, L, opts = {}) {
           O.body ? el('p', { class: 'ls-p' }, O.body) : null,
           el('a', { class: 'ls-btn ls-btn--primary ms-enter', href: '#board' }, begun ? O.back : O.enter),
           el('p', { class: 'ls-small' }, O.meta, s.certified ? ' · ✓ ' + FINAL.doneShort.toLowerCase() : '')),
-        el('div', { class: 'ms-open-art' }, O.art ? O.art() : null)));
+        el('div', { class: 'ms-open-art' }, O.art ? O.art() : null)),
+      LEVELS ? el('section', { class: 'ls-card ms-levels', 'aria-labelledby': 'ms-lv-h' }, el('h2', { class: 'ls-h2', id: 'ms-lv-h' }, 'Pick your level'),
+        el('p', { class: 'ls-p' }, L.levelsNote || 'The lessons are the same at every level. The level only changes which extra explanations start open. Switch any time with the Level buttons at the top.'),
+        el('ul', { class: 'ls-levels' }, LEVELS.map(l => el('li', { class: P.level === l.id ? 'is-on' : '' },
+          button(l.name + (P.level === l.id ? ' ✓' : ''), () => setLevel(l.id), P.level === l.id ? 'ls-btn--primary' : 'ls-btn--quiet', { 'aria-pressed': String(P.level === l.id), 'data-level': l.id }), el('span', null, l.text))))) : null);
   }
 
   function boardPage() {
     const s = summary(), B = L.board;
     const pct = Math.round(100 * (s.missionsDone + (s.certified ? 1 : 0)) / (N + 1));
     const missionCard = m => {
-      const st = s.missions.find(x => x.id === m.id);
-      return el('li', { class: 'ms-mcard' + (st.complete ? ' is-done' : '') },
-        el('p', { class: 'ms-mcard-n' }, 'Mission ' + m.n), el('h2', { class: 'ms-mcard-h' }, m.short), el('p', { class: 'ms-mcard-t' }, m.blurb),
+      const st = missionState(m);
+      return el('li', { class: 'ms-mcard' + (m.optional ? ' ms-mcard--optional' : '') + (st.complete ? ' is-done' : '') },
+        el('p', { class: 'ms-mcard-n' }, m.optional ? missionLabel(m) + ' · optional' : 'Mission ' + m.n), el('h2', { class: 'ms-mcard-h' }, m.short), el('p', { class: 'ms-mcard-t' }, m.blurb),
         el('p', { class: 'ls-small' }, m.focus + ' · ' + m.minutes + ' min'),
         el('p', { class: 'ms-mcard-status' }, st.complete ? '✓ Complete' : st.done ? `${st.done} of ${st.total} answered` : 'Not started'),
-        el('a', { class: 'ls-btn ' + (st.complete ? 'ls-btn--quiet' : 'ls-btn--primary'), href: '#' + m.id }, st.complete ? 'Revisit' : st.done ? 'Continue' : 'Start', el('span', { class: 'ls-sr' }, ' mission ' + m.n)));
+        el('a', { class: 'ls-btn ' + (st.complete ? 'ls-btn--quiet' : 'ls-btn--primary'), href: '#' + m.id }, st.complete ? 'Revisit' : st.done ? 'Continue' : 'Start', el('span', { class: 'ls-sr' }, ' ' + (m.optional ? missionLabel(m) : 'mission ' + m.n))));
     };
     return el('article', { class: 'ms-board' },
       el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, 'Mission board'), el('h1', { class: 'ls-h1' }, B.title),
@@ -387,7 +421,7 @@ export function mountMissions(target, L, opts = {}) {
     place(r);
     root.classList.toggle('ms-is-open', r === 'start');
     clear(main).appendChild(page(r));
-    drawMeter();
+    drawMeter(); drawLevel();
     if (focus) { const h = main.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } root.scrollIntoView({ block: 'start' }); }
   }
   function rerender() { const y = typeof window !== 'undefined' ? window.scrollY : 0; show(route, false); if (typeof window !== 'undefined') window.scrollTo(0, y); }

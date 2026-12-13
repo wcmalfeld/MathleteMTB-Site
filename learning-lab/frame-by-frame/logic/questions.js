@@ -7,15 +7,20 @@
 // explained and not counted, a unit of the wrong kind is marked wrong. Where a
 // prompt names a positive direction, the sign is part of the answer.
 // Practice sheets and the final's rounds are built from the same model
-// functions with new numbers. Levels: Foundation, Application, Challenge
-// (stored as beginner, intermediate, advanced). The tests
+// functions with new numbers. Levels: Explore, Apply, Engineer (spec
+// addendum 1; stored as beginner, intermediate, advanced). Each lesson also
+// has an optional Engineer bench, and the unit an optional Engineer
+// challenge (Clip 03); neither counts toward a lesson badge or the final. The tests
 // (scripts/test-frame-by-frame.mjs) recompute every value. Pure; no DOM.
 
 import { windowOf } from '../../lesson-kit/quantity.js';
 import { G, FPS, CREW, DROP, RUN, GATES, TAKEOFF, KNUCKLE, LAND_SLOPE, BRAKE, WALK, GLOVE, TOWER, AIR_FRAMES,
   DROPIN, V_TOP, GROUND, RUN_IN, S_TAKE, T_TAKE, GATE_T, GATE_FRAMES, sAt, STOP, DISTANCE, DISPLACEMENT, TRIP_T,
   RAMP, RUN_VEC, START_TO_LIP, RAMP_DEG, V_OUT, T_UP, AIR_T, PEAK, RANGE, LAND, V_LIP, DV, AIR_STEP_T, AIR_GAP,
-  GLOVE_T, G_CLIP, GLOVE_V, TOWER_T, JUMP_LAB, solve, launch, timeToPeak, peakHeight, airtime, range, stoppingDistance, fallTime, frameTime, equationFor, EQUATIONS,
+  GLOVE_T, G_CLIP, GLOVE_V, TOWER_T, JUMP_LAB, V_LAND, LAND_DEG,
+  FPS_SLOW, CABLE_V, BITE, REACT, ZONE, CLIP02, CLIP03, GATE_FAST, GATE_SLOW, SLOW_FRAMES, SLOW_FAST, SLOW_SLOW, SPREAD_240, SPREAD_30, FWD_STEP, FWD_V, V_480, CABLE_REL,
+  V_AVG_RUN, T_AVG, DIFF, DIFF_S, DIFF_A, BITE_LOST, BITE_V, BITE_T, totalStop, REACT_D, REACT_D2, ZONE_A, ZONE_ROOTS, G_HIGH, G_LOW, DRONE_V, AVG_ACC, SLOPE_DEG, slopeParts,
+  C2_TPEAK, C2_VY, C2_V, C2_OUT, C2_LAND, C2_LEVEL, OUT_60, AIR_60, PEAK_60, RANGE_45, C3_STEP, C3_S, C3_A, C3_V, C3_OUT, C3_PEAK, C3_LAND, C3_V_LAND, C3_STOP, solve, launch, timeToPeak, peakHeight, airtime, range, stoppingDistance, fallTime, frameTime, equationFor, EQUATIONS,
   vec, mag, below, fromPolar, N, Q, R, pick, P_GATE, P_ACC, P_AREA, P_STOP, P_FALL, P_COMP, P_SUM, P_FLIGHT, P_DROP, ROUNDS } from './model.js';
 
 // ---------------------------------------------------------------- spoken notation (spec B5)
@@ -26,7 +31,13 @@ const WORDS = [['m/s²', ' metres per second squared'], ['m/s^2', ' metres per s
 export const say = t => WORDS.reduce((s, [a, b]) => s.split(a).join(b), String(t))
   .replace(/(\d)\s?m\b(?![/²])/g, '$1 metres').replace(/(\d)\s?s\b/g, '$1 seconds').replace(/(\d)\s?ft\b/g, '$1 feet').replace(/\s{2,}/g, ' ').trim();
 
-export const LEVEL_NAMES = { beginner: 'Foundation', intermediate: 'Application', advanced: 'Challenge' };
+export const LEVEL_NAMES = { beginner: 'Explore', intermediate: 'Apply', advanced: 'Engineer' };
+// The level switch (spec addendum 1, A1): the student's level only decides which panels start open.
+export const LEVELS = [
+  { id: 'explore', name: 'Explore', text: 'New to physics? “In plain words” and the key words open in every lesson.' },
+  { id: 'apply', name: 'Apply', text: 'The standard lesson. The extra panels stay folded; open any of them.' },
+  { id: 'engineer', name: 'Engineer', text: 'More mathematical depth: “Go deeper” and the Engineer bench open in every lesson, then the Engineer challenge.' }
+];
 const H = (a, b, c) => [a, b, c];
 const tr = (v, code, message) => [v, code, message];
 
@@ -47,8 +58,22 @@ export const MISCONCEPTIONS = {
   'motion-needs-force': 'Thinks the across speed changes in the air', 'horizontal-sets-time': 'Lets the across speed set the fall time', 'heavier-falls-faster': 'Thinks one object falls faster',
   'half-flight': 'Stops at the peak', 'full-flight': 'Gives the whole flight for the time up', 'speed-not-component': 'Uses the takeoff speed for a component', 'no-gravity': 'Ignores gravity slowing the rise',
   'height-for-distance': 'Gives a height for a distance across', 'range-not-margin': 'Gives the range for the margin', 'level-landing': 'Assumes a level landing on a slope', 'knuckle-not-landing': 'Gives the knuckle for the touchdown',
-  'range-linear-in-v': 'Thinks range grows in step with speed', 'higher-is-farther': 'Thinks a steeper takeoff always goes further', 'wrong-unit': 'Types a unit of the wrong kind'
+  'range-linear-in-v': 'Thinks range grows in step with speed', 'higher-is-farther': 'Thinks a steeper takeoff always goes further', 'wrong-unit': 'Types a unit of the wrong kind',
+  // Engineer level (spec addendum 1, A8)
+  'nominal-only': 'Gives the measured value when asked for its range', 'fps-ignored': 'Keeps the old frame rate', 'one-side': 'Gives only one side of a range',
+  'centred-answer': 'Gives the centred estimate when asked for a forward one', 'no-divide-dt': 'Stops before dividing by the time step', 'interval-size': 'Thinks a longer interval explains the centred result',
+  'measurement-not-method': 'Blames measurement for a method’s error', 'always-exact': 'Thinks centred differences are always exact', 'added-velocities': 'Adds velocities when finding a relative velocity',
+  'ground-frame': 'Gives the ground’s view when asked for another frame’s', 'midpoint-time': 'Assumes the average velocity happens at the middle time', 'velocity-for-time': 'Gives a velocity for a time',
+  'dt-not-squared': 'Divides a second difference by Δt, not Δt²', 'velocity-for-acceleration': 'Gives a velocity for an acceleration', 'change-for-velocity': 'Gives a change in velocity for the velocity',
+  'instant-brakes': 'Ignores the time brakes take to bite', 'no-reaction': 'Leaves out the reaction distance', 'all-squared': 'Scales the reaction distance by v² too',
+  'distance-for-acceleration': 'Gives a distance for an acceleration', 'later-root': 'Keeps the root the model doesn’t cover', 'no-accel': 'Ignores the acceleration over a stretch', 'stop-time': 'Gives the stopping time for another time',
+  'change-for-acceleration': 'Gives Δv for an acceleration', 'same-speed': 'Thinks the touchdown speed equals the takeoff speed', 'same-angle': 'Thinks the touchdown angle equals the takeoff angle',
+  'flat-not-slope': 'Uses the vertical part when asked for the part into a slope', 'clip-01-answer': 'Reuses Clip 01’s answer for another clip or angle', 'same-airtime': 'Thinks a steeper lip keeps the same airtime',
+  'same-peak': 'Thinks a steeper lip keeps the same peak'
 };
+export const ENGINEER_CODES = ['nominal-only', 'fps-ignored', 'one-side', 'centred-answer', 'no-divide-dt', 'interval-size', 'measurement-not-method', 'always-exact', 'added-velocities', 'ground-frame',
+  'midpoint-time', 'velocity-for-time', 'dt-not-squared', 'velocity-for-acceleration', 'change-for-velocity', 'instant-brakes', 'no-reaction', 'all-squared', 'distance-for-acceleration', 'later-root',
+  'no-accel', 'stop-time', 'change-for-acceleration', 'same-speed', 'same-angle', 'flat-not-slope', 'clip-01-answer', 'same-airtime', 'same-peak'];
 // The A8 feedback, used where A7 gives a trap only its code.
 export const FEEDBACK = {
   'frames-inverted': 'Time = frames ÷ 240.', 'frames-as-seconds': 'Turn frames into seconds first.', multiplied: 'A rate is one quantity divided by another.', 'inverted-rate': 'Velocity is distance ÷ time; acceleration is velocity ÷ time.',
@@ -66,7 +91,16 @@ export const FEEDBACK = {
   'linear-in-v': 'Speed is squared: double it, × 4.', cubed: 'Squared: × 4.', 'v-not-a': 'Divide by t².', 'average-speed': 'It speeds up the whole way: v = gt.', 'g-is-speed': 'g is how fast the speed changes.',
   'scalar-for-vector': 'Does it need a direction?', 'vector-for-scalar': 'It has a direction, so it’s a vector.', 'added-magnitudes': 'Add components.', 'speed-not-velocity': 'Direction counts: subtract the vectors.',
   'half-change': 'From +3.75 to −3.75 is 7.5.', 'range-not-margin': 'Subtract the deck.', 'level-landing': 'Find where the path meets the slope.', 'knuckle-not-landing': 'That’s where the slope starts.',
-  'range-linear-in-v': 'Airtime grows too: range × 4.', 'higher-is-farther': 'Range depends on sin 2θ.'
+  'range-linear-in-v': 'Airtime grows too: range × 4.', 'higher-is-farther': 'Range depends on sin 2θ.',
+  // Engineer level (spec addendum 1, A8, word for word)
+  'nominal-only': 'Use the counts one frame either side.', 'fps-ignored': 'Redo it with the new frames per second.', 'one-side': 'Subtract the smallest from the largest.',
+  'centred-answer': 'Use only the frames named.', 'no-divide-dt': 'Divide by Δt (or Δt²).', 'interval-size': 'Where the interval sits matters, not its length.', 'measurement-not-method': 'It’s the method.',
+  'always-exact': 'Only for constant acceleration.', 'added-velocities': 'Subtract the watcher’s velocity.', 'ground-frame': 'Subtract the watcher’s velocity.', 'midpoint-time': 'Solve for when v equals the average.',
+  'velocity-for-time': 'When does it happen?', 'dt-not-squared': 'Divide by Δt².', 'velocity-for-acceleration': 'That’s a velocity.', 'change-for-velocity': 'Subtract it from the starting velocity.',
+  'instant-brakes': 'Use the a–t graph’s real shape.', 'no-reaction': 'Add the distance before braking.', 'all-squared': 'Only the braking part goes with v².', 'distance-for-acceleration': 'That’s a distance.',
+  'later-root': 'Take the root that fits the motion.', 'no-accel': 'The speed is changing.', 'stop-time': 'That’s the time to stop.', 'change-for-acceleration': 'Divide by the time.',
+  'same-speed': 'They land lower, so faster.', 'same-angle': 'That’s only true at lip height.', 'flat-not-slope': 'Use the slope’s own axes.', 'clip-01-answer': 'Use this clip’s numbers.',
+  'same-airtime': 'More of the speed goes up.', 'same-peak': 'v_y is bigger at 60°.'
 };
 // Codes the kit's checkers add on their own (shown in the report, never set by a question).
 export const KIT_CODES = { sign: 'A sign error', 'wrong-unit': 'A unit of the wrong kind' };
@@ -78,7 +112,8 @@ export const SLIP_GROUPS = {
   equations: { label: 'Equations', codes: ['wrong-equation', 'distance-for-velocity', 'velocity-for-distance', 'forgot-2a', 'time-for-distance', 'linear-in-v', 'cubed', 'no-two', 'no-sqrt', 'v-not-a', 'average-speed', 'g-is-speed', 'one-stage', 'a-not-v'] },
   vectors: { label: 'Vectors', codes: ['scalar-for-vector', 'vector-for-scalar', 'wrong-quantity', 'sin-cos-swap', 'magnitude-for-component', 'added-magnitudes', 'added-components', 'angle-from-vertical', 'speed-not-velocity', 'half-change', 'one-piece'] },
   projectiles: { label: 'Projectiles', codes: ['motion-needs-force', 'horizontal-sets-time', 'heavier-falls-faster', 'half-flight', 'full-flight', 'speed-not-component', 'no-gravity', 'height-for-distance', 'range-not-margin', 'level-landing', 'knuckle-not-landing', 'range-linear-in-v', 'higher-is-farther'] },
-  units: { label: 'Units', codes: ['wrong-unit'] }
+  units: { label: 'Units', codes: ['wrong-unit'] },
+  engineer: { label: 'Engineer bench', codes: ENGINEER_CODES }
 };
 
 // ---------------------------------------------------------------- question builders
@@ -443,6 +478,153 @@ export function airPractice(n) {
   }, 'v' + n);
 }
 
+// ================================================================ the Engineer level (spec addendum 1, A7)
+// Optional at every level: never part of a lesson's graded list, a badge or the final.
+// Every number comes from the model (logic/model.js); level 'advanced' (Engineer) throughout.
+const E = o => ({ level: 'advanced', ...o });
+const LAND_PARTS = slopeParts(V_LAND), LAND_SPEED = mag(V_LAND), LAND_VY = V_LAND.y, TO_SLOPE = LAND_DEG - SLOPE_DEG;
+const E1 = {
+  'e-m-range': qtys([['fast', `Gate speed from ${GATE_FRAMES - 1} frames`, GATE_FAST, 'm/s', [[V_TOP, 'nominal-only', `That’s the ${GATE_FRAMES}-frame value. Use ${GATE_FRAMES - 1} and ${GATE_FRAMES + 1}.`]]],
+    ['slow', `Gate speed from ${GATE_FRAMES + 1} frames`, GATE_SLOW, 'm/s', [[V_TOP, 'nominal-only', `That’s the ${GATE_FRAMES}-frame value. Use ${GATE_FRAMES - 1} and ${GATE_FRAMES + 1}.`]]]],
+    E({ ideas: ['average-velocity'], prompt: `Each gate crossing is read to the nearest frame, so the ${GATE_FRAMES}-frame count could really be ${GATE_FRAMES - 1} or ${GATE_FRAMES + 1}. What gate speeds do ${GATE_FRAMES - 1} and ${GATE_FRAMES + 1} frames give? (three significant figures)`,
+      hints: H('Turn each count into seconds.', `${GATE_FRAMES - 1} ÷ ${FPS} and ${GATE_FRAMES + 1} ÷ ${FPS}.`, `${N(GATES.d)} m ÷ each time.`),
+      solution: `${N(GATES.d)} ÷ (${GATE_FRAMES - 1}/${FPS}) ≈ ${Q(GATE_FAST, 'm/s')}; ${N(GATES.d)} ÷ (${GATE_FRAMES + 1}/${FPS}) ≈ ${Q(GATE_SLOW, 'm/s')}. The true speed is somewhere in between.` })),
+  'e-m-spread30': qty(SPREAD_30, 'm/s', E({ ideas: ['average-velocity'], prompt: `Suppose the same run were filmed at ${FPS_SLOW} frames per second. The gates would be ${SLOW_FRAMES} frames apart, and the count could be ${SLOW_FRAMES - 1} or ${SLOW_FRAMES + 1}. How far apart are the two speed estimates now (largest − smallest)?`,
+    traps: [tr(SPREAD_240, 'fps-ignored', `That’s the spread at ${FPS} fps. Redo it with ${FPS_SLOW} frames per second.`), tr(SLOW_FAST - V_TOP, 'one-side', `That’s only one side of ${N(V_TOP)}. Subtract the slow estimate from the fast one.`)],
+    hints: H(`${SLOW_FRAMES - 1}/${FPS_SLOW} s and ${SLOW_FRAMES + 1}/${FPS_SLOW} s.`, `${N(GATES.d)} ÷ each: ${N(SLOW_FAST)} and ${N(SLOW_SLOW)}.`, 'Subtract.'),
+    solution: `${N(SLOW_FAST)} − ${N(SLOW_SLOW)} ≈ ${Q(SPREAD_30, 'm/s')}, about ${Math.round(SPREAD_30 / SPREAD_240)} times the ${N(SPREAD_240)} m/s spread at ${FPS} fps. That’s why video analysis films fast.` })),
+  'e-m-fwd': qty(FWD_V, 'm/s', E({ ideas: ['instantaneous-velocity'], fig: 'frames', prompt: `Estimate the velocity at frame 480 using only frame 480 (s = ${N(s2)} m) and frame 504 (s = ${R(s21, 4)} m): a forward difference.`,
+    traps: [tr(V_480, 'centred-answer', 'That’s the centred estimate. Use only frames 480 and 504.'), tr(s21 / 2.1, 'position-over-time', 'Use the change in position over the change in time.'), tr(s21 - s2, 'no-divide-dt', `That’s Δs. Divide by Δt = ${N(FWD_STEP)} s.`)],
+    hints: H('Δs over Δt.', `Δs = ${N(s21 - s2)} m.`, `Δt = 24 frames = ${N(FWD_STEP)} s.`),
+    solution: `${N(s21 - s2)} ÷ ${N(FWD_STEP)} = ${N(FWD_V)} m/s. It overshoots the true ${Q(V_480, 'm/s')} by ½aΔt = ½(${N(DROP.a)})(${N(FWD_STEP)}) = ${N(FWD_V - V_480)} m/s.` })),
+  'e-m-centred': choice(`Why did the centred estimate (frames 456 and 504) give exactly ${N(V_480)} m/s when the forward one didn’t?`, 'With constant acceleration, the speed gained after the instant matches the speed below it before, so a centred average lands on the instant',
+    [['The centred interval is longer', 'interval-size', `Both are ${N(2 * FWD_STEP)} s or less. Where the interval sits matters, not its length.`], ['Frame 456 was measured more carefully', 'measurement-not-method', 'The frames are exact here. It’s the method.'],
+      ['Centred estimates are always exact, for any motion', 'always-exact', 'Only when the acceleration is constant.']],
+    E({ ideas: ['instantaneous-velocity'], hints: H('Is the rider speeding up steadily?', 'Compare the speed just before and just after.', 'They balance around the middle.'),
+      solution: 'With a constant acceleration, v rises in a straight line, so the average over a centred interval is the value in the middle. A forward interval only sees the faster half.' })),
+  'e-m-cable': qty(CABLE_REL, 'm/s', E({ ideas: ['reference-frames'], prompt: `The crew’s cable camera (fictional) runs along a wire beside the run-in at ${N(CABLE_V)} m/s, forward. What’s the rider’s velocity relative to the camera, positive forward?`,
+    traps: [tr(V_TOP + CABLE_V, 'added-velocities', 'They move the same way: subtract.'), tr(-CABLE_REL, 'sign-flip', 'That’s the camera relative to the rider.'), tr(V_TOP, 'ground-frame', 'That’s relative to the ground.')],
+    hints: H('Relative velocity = v_rider − v_camera.', `${N(V_TOP)} − ${N(CABLE_V)}.`, 'Still forward.'),
+    solution: `${N(V_TOP)} − ${N(CABLE_V)} = +${Q(CABLE_REL, 'm/s')}: in the camera’s picture the rider creeps ahead.` }))
+};
+const E2 = {
+  'e-g-mvt': qty(T_AVG, 's', E({ ideas: ['read-xt'], fig: 'xt', prompt: `Over the whole ground run (0 to ${N(T_TAKE)} s, ${N(S_TAKE)} m), at what time is the rider’s instantaneous velocity equal to their average velocity?`,
+    traps: [tr(T_TAKE / 2, 'midpoint-time', `The middle of the time isn’t where the speed is average. Solve ${N(DROP.a)}t = ${N(V_AVG_RUN)}.`), tr(V_AVG_RUN, 'velocity-for-time', 'That’s the average velocity. When is v equal to it?')],
+    hints: H(`Average = ${N(S_TAKE)} ÷ ${N(T_TAKE)}.`, `That’s ${N(V_AVG_RUN)} m/s.`, `On the drop-in, v = ${N(DROP.a)}t.`),
+    solution: `Average ${N(V_AVG_RUN)} m/s; ${N(DROP.a)}t = ${N(V_AVG_RUN)} gives t = ${Q(T_AVG, 's')} (frame ${Math.round(T_AVG * FPS)}). On the x–t graph, the tangent there is parallel to the chord from start to lip.` })),
+  'e-g-second-diff': qty(DIFF_A, 'm/s²', E({ ideas: ['read-xt'], fig: 'frames', prompt: `Using only the frame table: s = ${N(DIFF_S[0])} m at frame ${DIFF.frames[0]}, ${N(DIFF_S[1])} m at frame ${DIFF.frames[1]} and ${N(DIFF_S[2])} m at frame ${DIFF.frames[2]} (each ${N(DIFF.dt)} s apart). Find the acceleration from the positions alone.`,
+    traps: [tr((DIFF_S[2] - 2 * DIFF_S[1] + DIFF_S[0]) / DIFF.dt, 'dt-not-squared', 'Divide by Δt², not Δt.'), tr(DIFF_S[2] - 2 * DIFF_S[1] + DIFF_S[0], 'no-divide-dt', 'That’s in metres. Divide by Δt².'), tr(V_480, 'velocity-for-acceleration', `That’s the velocity at frame ${DIFF.frames[1]}.`)],
+    hints: H(`Changes: ${N(DIFF_S[1] - DIFF_S[0])} m, then ${N(DIFF_S[2] - DIFF_S[1])} m.`, `Change in the changes: ${N(DIFF_S[2] - 2 * DIFF_S[1] + DIFF_S[0])} m.`, `÷ Δt² = ${N(DIFF.dt * DIFF.dt)} s².`),
+    solution: `(${N(DIFF_S[2])} − 2(${N(DIFF_S[1])}) + ${N(DIFF_S[0])}) ÷ ${N(DIFF.dt)}² = ${N(DIFF_S[2] - 2 * DIFF_S[1] + DIFF_S[0])} ÷ ${N(DIFF.dt * DIFF.dt)} = ${Q(DIFF_A, 'm/s²')}, the drop-in’s acceleration, from positions only.` })),
+  'e-g-bite-v': qty(BITE_V, 'm/s', E({ ideas: ['area-displacement'], fig: 'bite', prompt: `On another stop (fictional), the brakes take ${N(BITE.t)} s to bite: the a–t graph falls in a straight line from 0 to −${N(BITE.a)} m/s² over ${N(BITE.t)} s, then stays at −${N(BITE.a)} m/s². Entry speed ${N(V_TOP)} m/s. What’s the speed at ${N(BITE.t)} s?`,
+    traps: [tr(V_TOP - BITE.t * BITE.a, 'no-half', 'It’s a triangle: halve it.'), tr(BITE_LOST, 'change-for-velocity', `That’s the change. Subtract it from ${N(V_TOP)}.`)],
+    hints: H('Area under a–t is Δv.', `A triangle: ½ × ${N(BITE.t)} × ${N(BITE.a)}.`, `${N(V_TOP)} − ${N(BITE_LOST)}.`),
+    solution: `Δv = −½(${N(BITE.t)})(${N(BITE.a)}) = −${N(BITE_LOST)} m/s, so v = ${Q(BITE_V, 'm/s')}.` })),
+  'e-g-bite-t': qty(BITE_T, 's', E({ ideas: ['area-displacement'], fig: 'bite', prompt: 'Same stop. How long from the brakes going on until the rider stops?',
+    traps: [tr(V_TOP / BITE.a, 'instant-brakes', `That’s if the brakes bit at once. Add the first ${N(BITE.t)} s properly.`), tr(BITE_V / BITE.a, 'one-stage', `Add the first ${N(BITE.t)} s.`)],
+    hints: H(`First ${N(BITE.t)} s: down to ${N(BITE_V)} m/s.`, `Then ${N(BITE_V)} ÷ ${N(BITE.a)}.`, 'Add.'),
+    solution: `${N(BITE.t)} + ${N(BITE_V / BITE.a)} = ${Q(BITE_T, 's')}, longer than ${N(V_TOP)} ÷ ${N(BITE.a)} = ${N(V_TOP / BITE.a)} s with instant brakes.` }))
+};
+const E3 = {
+  'e-c-react': qty(REACT_D, 'm', E({ ideas: ['stopping-distance'], fig: 'brake', prompt: `Before braking, the rider rolls on for a reaction time of ${N(REACT)} s (a classroom number for this lab). Then the brakes give ${N(-BRAKE.a)} m/s². Total distance to stop from ${N(V_TOP)} m/s?`,
+    traps: [tr(STOP.dx, 'no-reaction', 'Add the distance rolled before the brakes go on.'), tr(V_TOP * REACT, 'one-stage', 'Add the braking distance.')],
+    hints: H(`Reaction: v × ${N(REACT)}.`, 'Braking: v²/2a.', 'Add.'),
+    solution: `${N(V_TOP * REACT)} + ${N(STOP.dx)} = ${Q(REACT_D, 'm')}.` })),
+  'e-c-react2': qty(REACT_D2, 'm', E({ ideas: ['stopping-distance'], prompt: `Same reaction time (${N(REACT)} s, a classroom number for this lab) and brakes, from ${N(2 * V_TOP)} m/s. Total distance?`,
+    traps: [tr(4 * REACT_D, 'all-squared', 'Only the braking part grows with v². The reaction part doubles.'), tr(D2, 'no-reaction'), tr(2 * REACT_D, 'linear-in-v', 'The braking part is × 4.')],
+    hints: H(`Reaction: ${N(2 * V_TOP)} × ${N(REACT)}.`, `Braking: ${N(4 * V_TOP * V_TOP)} ÷ ${N(-2 * BRAKE.a)}.`, 'Add.'),
+    solution: `${N(2 * V_TOP * REACT)} + ${N(D2)} = ${Q(REACT_D2, 'm')}: about ${(REACT_D2 / REACT_D).toFixed(1)} × ${N(REACT_D)} m, not 4 ×, because the reaction part only doubles.` })),
+  'e-c-zone': qty(ZONE_A, 'm/s²', E({ ideas: ['stopping-distance'], prompt: `What steady deceleration would stop the rider from ${N(V_TOP)} m/s in ${N(ZONE)} m? (three significant figures)`,
+    traps: [tr(V_TOP * V_TOP / ZONE, 'forgot-2a', 'Divide by 2Δx.'), tr(V_TOP / ZONE, 'v-not-a', 'v ÷ Δx isn’t an acceleration.'), tr(STOP.dx, 'distance-for-acceleration')],
+    hints: H('v² = v₀² + 2aΔx with v = 0.', 'a = v₀² ÷ 2Δx.', `${N(V_TOP * V_TOP)} ÷ ${N(2 * ZONE)}.`),
+    solution: `${N(V_TOP * V_TOP)} ÷ ${N(2 * ZONE)} ≈ ${Q(ZONE_A, 'm/s²')} (as a deceleration; −${N(ZONE_A)} m/s² with positive forward).` })),
+  'e-c-quad': qty(ZONE_ROOTS[0], 's', E({ ideas: ['kinematic-equations'], prompt: `Braking from ${N(V_TOP)} m/s at ${N(-BRAKE.a)} m/s² (positive forward). When has the rider covered ${N(ZONE)} m? (three significant figures)`,
+    traps: [tr(ZONE_ROOTS[1], 'later-root', `That’s after the stop at ${N(STOP.t)} s. Take the root that fits the motion.`), tr(ZONE / V_TOP, 'no-accel', `${N(ZONE)} ÷ ${N(V_TOP)} ignores the braking.`), tr(STOP.t, 'stop-time', `That’s when they stop, at ${N(STOP.dx)} m.`)],
+    hints: H(`${N(ZONE)} = ${N(V_TOP)}t − ${N(-BRAKE.a / 2)}t².`, `${N(-BRAKE.a / 2)}t² − ${N(V_TOP)}t + ${N(ZONE)} = 0.`, `Quadratic formula; which root is before the stop at ${N(STOP.t)} s?`),
+    solution: `t ≈ ${Q(ZONE_ROOTS[0], 's')}. The other root, ${N(ZONE_ROOTS[1])} s, is after the rider has stopped, when the equation would run them backwards, so it’s rejected.` })),
+  'e-c-g-unc': qtys([['high', `g from ${GLOVE.frames - 1} frames`, G_HIGH, 'm/s²', [[G, 'nominal-only', `That’s ${GLOVE.frames} frames. Use ${GLOVE.frames - 1} and ${GLOVE.frames + 1}.`]]],
+    ['low', `g from ${GLOVE.frames + 1} frames`, G_LOW, 'm/s²', [[G, 'nominal-only', `That’s ${GLOVE.frames} frames. Use ${GLOVE.frames - 1} and ${GLOVE.frames + 1}.`]]]],
+    E({ ideas: ['free-fall'], fig: 'drop', prompt: `The glove’s ${GLOVE.frames} frames could really be ${GLOVE.frames - 1} or ${GLOVE.frames + 1}. What values of g does each give? (three significant figures)`,
+      hints: H(`t = frames ÷ ${FPS}.`, 'g = 2h/t².', `h = ${N(GLOVE.h)} m.`),
+      solution: `2(${N(GLOVE.h)}) ÷ (${GLOVE.frames - 1}/${FPS})² ≈ ${Q(G_HIGH, 'm/s²')}; 2(${N(GLOVE.h)}) ÷ (${GLOVE.frames + 1}/${FPS})² ≈ ${Q(G_LOW, 'm/s²')}. A ±${(100 / GLOVE.frames).toFixed(1)}% timing error makes about ±${(100 * (G_HIGH - G_LOW) / 2 / G).toFixed(1)}% in g.` }))
+};
+const E4 = {
+  'e-v-drone': choice(`The crew’s camera drone (fictional) flies level at ${N(DRONE_V.x)} m/s, keeping pace with the rider across the jump. In the drone’s picture, what path does the rider follow?`, 'Straight up and back down',
+    [['The same arc the ground camera sees', 'ground-frame', 'That’s the ground’s view. Subtract the drone’s velocity.'], ['A straight diagonal line', 'added-velocities'], ['A level line', 'sin-cos-swap', 'It’s the across part that cancels.']],
+    E({ ideas: ['add-vectors'], fig: 'dv', hints: H('Rider’s velocity minus the drone’s.', `(${N(V_OUT.vx)}, v_y) − (${N(DRONE_V.x)}, 0).`, 'Nothing across.'),
+      solution: 'Relative velocity is (0, v_y): the drone sees only the up-and-down motion, rising and falling like a tossed glove.' })),
+  'e-v-avg-acc': qty(AVG_ACC, 'm/s²', E({ ideas: ['add-vectors'], fig: 'dv', prompt: `From takeoff (${N(V_OUT.vx)}, ${N(V_OUT.vy)}) m/s to lip height (${N(V_LIP.x)}, ${N(V_LIP.y)}) m/s takes ${N(AIR_T)} s. Size of the average acceleration?`,
+    traps: [tr(0, 'speed-not-velocity', 'The speed is the same; the velocity isn’t.'), tr(AVG_ACC / 2, 'half-change', `The change is ${N(mag(DV))}, not ${N(mag(DV) / 2)}.`), tr(mag(DV), 'change-for-acceleration', 'That’s Δv. Divide by the time.')],
+    hints: H('Δv first.', `(0, ${N(DV.y)}) m/s.`, `÷ ${N(AIR_T)} s.`),
+    solution: `${N(mag(DV))} ÷ ${N(AIR_T)} ≈ ${Q(AVG_ACC, 'm/s²')}, straight down: g, from vectors alone.` })),
+  'e-v-touch': qtys([['speed', 'Speed at touchdown', LAND_SPEED, 'm/s', [[V_OUT.vx + Math.abs(LAND_VY), 'added-components'], [TAKEOFF.speed, 'same-speed', `They’re ${N(-LAND.y)} m lower, so faster.`], [Math.abs(LAND_VY), 'magnitude-for-component']]],
+    ['angle', 'Angle below horizontal', LAND_DEG, '°', [[90 - LAND_DEG, 'angle-from-vertical'], [TAKEOFF.deg, 'same-angle']]]],
+    E({ ideas: ['resultant'], fig: 'landing', prompt: `At touchdown (${N(LAND.t)} s after takeoff), vₓ = ${N(V_OUT.vx)} m/s and v_y = ${N(V_OUT.vy)} − ${N(G)}(${N(LAND.t)}) m/s. Find the speed, and the angle below horizontal. (three significant figures)`,
+      hints: H(`v_y ≈ ${N(LAND_VY)} m/s.`, 'Pythagoras.', `tan⁻¹(${N(-LAND_VY)} ÷ ${N(V_OUT.vx)}).`),
+      solution: `√(${N(V_OUT.vx)}² + ${N(-LAND_VY)}²) ≈ ${Q(LAND_SPEED, 'm/s')} at ${Q(LAND_DEG, '°')} below horizontal: faster than takeoff, because the rider fell ${N(-LAND.y)} m.` })),
+  'e-v-perp': qty(LAND_PARTS.into, 'm/s', E({ ideas: ['components'], fig: 'slope', prompt: `The landing slope is ${N(SLOPE_DEG)}° below horizontal (1 m down for every 2 m across). How much of the ${N(LAND_SPEED)} m/s touchdown velocity goes into the slope (the component perpendicular to it)? (three significant figures)`,
+    traps: [tr(Math.abs(LAND_VY), 'flat-not-slope', 'That’s into a flat landing. Use the slope’s own axes.'), tr(LAND_PARTS.along, 'sin-cos-swap', 'That’s along the slope.'), tr(LAND_SPEED, 'magnitude-for-component')],
+    hints: H(`Angle between the velocity and the slope: ${N(LAND_DEG)}° − ${N(SLOPE_DEG)}°.`, `≈ ${N(TO_SLOPE)}°.`, `Into the slope = speed × sin(${N(TO_SLOPE)}°).`),
+    solution: `${N(LAND_SPEED)} × sin ${N(TO_SLOPE)}° ≈ ${Q(LAND_PARTS.into, 'm/s')}. On a flat landing it would be the whole ${N(-LAND_VY)} m/s vertical part. (Along the slope: ${N(LAND_SPEED)} × cos ${N(TO_SLOPE)}° ≈ ${N(LAND_PARTS.along)} m/s.) This is physics, not advice on building landings.` }))
+};
+const E5 = {
+  'e-p-inv-vy': qty(C2_VY, 'm/s', E({ ideas: ['launch-components'], prompt: `Clip 02 (fictional): another rider, the same ${CLIP02.deg}° lip. The frames show the peak ${CLIP02.peakFrames} frames after takeoff. What was v_y at takeoff?`,
+    traps: [tr(C2_VY / 2, 'half-flight', `${N(C2_TPEAK)} s is already the time up.`), tr(C2_TPEAK, 'frames-as-seconds', 'That’s the time. Multiply by g.')],
+    hints: H('At the peak, v_y = 0.', `${CLIP02.peakFrames} frames = ${N(C2_TPEAK)} s.`, 'v_y = g·t.'),
+    solution: `${N(G)} × ${N(C2_TPEAK)} = ${Q(C2_VY, 'm/s')}.` })),
+  'e-p-inv-v': qty(C2_V, 'm/s', E({ ideas: ['launch-components'], prompt: 'So what was Clip 02’s takeoff speed? (three significant figures)',
+    traps: [tr(C2_VY / Math.cos(CLIP02.deg * Math.PI / 180), 'sin-cos-swap', 'v_y goes with sin.'), tr(C2_VY, 'magnitude-for-component')],
+    hints: H(`v_y = v sin ${CLIP02.deg}°.`, `v = v_y ÷ sin ${CLIP02.deg}°.`, `${N(C2_VY)} ÷ ${N(Math.sin(CLIP02.deg * Math.PI / 180))}.`),
+    solution: `${Q(C2_V, 'm/s')}, found with no speed gun.` })),
+  'e-p-inv-land': qty(C2_LAND.x, 'm', E({ ideas: ['predict-landing'], fig: 'clip02', prompt: `Where does the Clip 02 rider touch down on the landing slope (knuckle ${N(KNUCKLE)} m out, 1 m down for every 2 m across), measured across from the lip? (three significant figures)`,
+    traps: [tr(C2_LEVEL, 'level-landing', 'The landing slopes down.'), tr(KNUCKLE, 'knuckle-not-landing'), tr(LAND.x, 'clip-01-answer', 'That’s Clip 01. Use Clip 02’s speed.')],
+    hints: H(`vₓ = ${N(C2_V)} cos ${CLIP02.deg}° ≈ ${N(C2_OUT.vx)}.`, `${N(C2_VY)}t − ${N(G / 2)}t² = −½(${N(C2_OUT.vx)}t − ${N(KNUCKLE)}).`, `Later root: t ≈ ${N(C2_LAND.t)} s.`),
+    solution: `t ≈ ${N(C2_LAND.t)} s, x ≈ ${Q(C2_LAND.x, 'm')}, about ${N(-C2_LAND.y)} m below the lip.` })),
+  'e-p-60': qtys([['air', 'Airtime back to lip height', AIR_60, 's', [[AIR_T, 'same-airtime'], [AIR_60 / 2, 'half-flight']]], ['peak', 'Peak height above the lip', PEAK_60, 'm', [[PEAK, 'same-peak'], [2 * PEAK_60, 'no-two']]]],
+    E({ ideas: ['launch-variables'], prompt: `In the model, the same ${N(TAKEOFF.speed)} m/s at 60° instead of ${TAKEOFF.deg}°. Airtime back to lip height, and peak height? (three significant figures)`,
+      hints: H(`v_y = ${N(TAKEOFF.speed)} sin 60° ≈ ${N(OUT_60.vy)}.`, 'Airtime 2v_y/g.', 'Peak v_y²/2g.'),
+      solution: `${Q(AIR_60, 's')} and ${Q(PEAK_60, 'm')}, against ${N(AIR_T)} s and ${N(PEAK)} m at ${TAKEOFF.deg}°. The range is the same ${N(RANGE)} m.` })),
+  'e-p-max': qty(RANGE_45, 'm', E({ ideas: ['launch-variables'], prompt: `In the model (no air resistance), the range at lip height is largest at 45°. What’s that range at ${N(TAKEOFF.speed)} m/s? (three significant figures)`,
+    traps: [tr(RANGE, 'clip-01-answer', `That’s ${TAKEOFF.deg}°.`), tr(RANGE_45 / 2, 'half-flight')],
+    hints: H('R = v² sin 2θ / g.', 'sin 90° = 1.', `${N(TAKEOFF.speed ** 2)} ÷ ${N(G)}.`),
+    solution: `${Q(RANGE_45, 'm')}. Real jumps are not built or ridden this way; Jump Lab stops at 35°. This is physics, not advice on speed, angle or building jumps.` }))
+};
+const CH = {
+  'ch-acc': qty(C3_A, 'm/s²', E({ ideas: ['read-xt'], prompt: `From the drop-in frames (${CLIP03.frames[0]}: ${Q(C3_S[0], 'm')}; ${CLIP03.frames[1]}: ${Q(C3_S[1], 'm')}; ${CLIP03.frames[2]}: ${Q(C3_S[2], 'm')}), find the acceleration.`,
+    traps: [tr((C3_S[2] - 2 * C3_S[1] + C3_S[0]) / C3_STEP, 'dt-not-squared'), tr(C3_S[1] / frameTime(CLIP03.frames[1], FPS), 'position-over-time')],
+    hints: H(`${CLIP03.frames[1] - CLIP03.frames[0]} frames = ${N(C3_STEP)} s.`, 'Change in the changes.', '÷ Δt².'),
+    solution: `(${N(C3_S[2])} − ${N(2 * C3_S[1])} + ${N(C3_S[0])}) ÷ ${N(C3_STEP * C3_STEP)} = ${Q(C3_A, 'm/s²')}.` })),
+  'ch-takeoff': qty(C3_V, 'm/s', E({ ideas: ['kinematic-equations'], prompt: `The drop-in lasts ${N(CLIP03.t)} s from rest, then the run-in holds the speed to the lip. Takeoff speed?`,
+    traps: [tr(solve({ v0: 0, a: C3_A, t: CLIP03.t }).dx, 'distance-for-velocity')],
+    hints: H('v = v₀ + at.', `0 + ${N(C3_A)} × ${N(CLIP03.t)}.`, 'Held on the run-in.'), solution: `${Q(C3_V, 'm/s')}.` })),
+  'ch-vx': qty(C3_OUT.vx, 'm/s', E({ ideas: ['launch-components'], prompt: `At ${CLIP03.deg}° above horizontal: vₓ? (three significant figures)`,
+    traps: [tr(C3_OUT.vy, 'sin-cos-swap'), tr(C3_V, 'magnitude-for-component')],
+    hints: H('v cos θ.', `cos ${CLIP03.deg}° ≈ ${Math.cos(CLIP03.deg * Math.PI / 180).toFixed(3)}.`, `× ${N(C3_V)}.`), solution: `${Q(C3_OUT.vx, 'm/s')}.` })),
+  'ch-vy': qty(C3_OUT.vy, 'm/s', E({ ideas: ['launch-components'], prompt: 'And v_y? (three significant figures)',
+    traps: [tr(C3_OUT.vx, 'sin-cos-swap'), tr(C3_V, 'magnitude-for-component')],
+    hints: H('v sin θ.', `sin ${CLIP03.deg}° ≈ ${Math.sin(CLIP03.deg * Math.PI / 180).toFixed(3)}.`, `× ${N(C3_V)}.`), solution: `${Q(C3_OUT.vy, 'm/s')}.` })),
+  'ch-peak': qty(C3_PEAK, 'm', E({ ideas: ['flight'], prompt: 'Peak height above the lip? (three significant figures)',
+    traps: [tr(2 * C3_PEAK, 'no-two'), tr(PEAK, 'clip-01-answer')],
+    hints: H('v_y²/2g.', `${N(C3_OUT.vy ** 2)} ÷ ${N(2 * G)}.`, 'm.'), solution: `${Q(C3_PEAK, 'm')}.` })),
+  'ch-land': qty(C3_LAND.x, 'm', E({ ideas: ['predict-landing'], prompt: 'Touchdown on the landing slope, across from the lip? (three significant figures)',
+    traps: [tr(range(C3_OUT.vx, C3_OUT.vy), 'level-landing'), tr(KNUCKLE, 'knuckle-not-landing')],
+    hints: H(`y = ${N(C3_OUT.vy)}t − ${N(G / 2)}t²; x = ${N(C3_OUT.vx)}t.`, `Slope: y = −½(x − ${N(KNUCKLE)}).`, `Later root: t ≈ ${N(C3_LAND.t)} s.`),
+    solution: `t ≈ ${N(C3_LAND.t)} s; x ≈ ${Q(C3_LAND.x, 'm')}, ${N(-C3_LAND.y)} m below the lip.` })),
+  'ch-touch-speed': qty(mag(C3_V_LAND), 'm/s', E({ ideas: ['resultant'], prompt: 'Speed at touchdown? (three significant figures)',
+    traps: [tr(C3_V, 'same-speed'), tr(C3_OUT.vx + Math.abs(C3_V_LAND.y), 'added-components')],
+    hints: H(`v_y = ${N(C3_OUT.vy)} − ${N(G)}(${N(C3_LAND.t)}).`, `≈ ${N(C3_V_LAND.y)} m/s.`, 'Pythagoras with vₓ.'),
+    solution: `√(${N(C3_OUT.vx)}² + ${N(-C3_V_LAND.y)}²) ≈ ${Q(mag(C3_V_LAND), 'm/s')}.` })),
+  'ch-stop': qty(C3_STOP, 'm', E({ ideas: ['stopping-distance'], prompt: `On the flat run-out the frames show ${N(CLIP03.roll)} m/s. After a ${N(REACT)} s reaction (a classroom number for this lab), the rider brakes at ${N(CLIP03.brake)} m/s². Distance from the reaction starting to the stop?`,
+    traps: [tr(stoppingDistance(CLIP03.roll, CLIP03.brake), 'no-reaction'), tr(CLIP03.roll * REACT + CLIP03.roll ** 2 / CLIP03.brake, 'forgot-2a')],
+    hints: H(`Reaction: ${N(CLIP03.roll)} × ${N(REACT)}.`, `Braking: ${N(CLIP03.roll ** 2)} ÷ ${N(2 * CLIP03.brake)}.`, 'Add.'),
+    solution: `${N(CLIP03.roll * REACT)} + ${N(stoppingDistance(CLIP03.roll, CLIP03.brake))} = ${Q(C3_STOP, 'm')}.` }))
+};
+// The benches, by lesson, and the challenge (graded parts in order).
+export const ENGINEER = { frames: Object.keys(E1), graphs: Object.keys(E2), brakes: Object.keys(E3), vectors: Object.keys(E4), air: Object.keys(E5) };
+export const ENGINEER_WRITTEN = { air: ['e-p-drag'] };
+export const CHALLENGE_IDS = Object.keys(CH);
+export const ENGINEER_MINUTES = { frames: 15, graphs: 12, brakes: 15, vectors: 12, air: 18, challenge: 25 };
+
 // ================================================================ written answers (A7), saved for the Run Report
 export const WRITTEN = {
   'm-write': { skills: ['instantaneous-velocity'], label: 'Average or instantaneous? (Lesson 1)', prompt: `${CREW.coach} asks: “Why isn’t the speed at 2.0 s just ${N(s2)} m ÷ 2.0 s?” Explain using the frames. Then reflect: where have you felt the difference between average and instantaneous speed on a ride? (Saved for your tutor and printed on the Run Report.)`,
@@ -456,6 +638,13 @@ export const WRITTEN = {
   'p-write': { skills: ['launch-variables'], label: 'Your Jump Lab readings (Lesson 5)', prompt: `Open Jump Lab with ${CREW.clip}’s settings (${N(JUMP_LAB.kmh)} km/h, ${JUMP_LAB.deg}°, takeoff 0 m, landing 0 m, then ${N(JUMP_LAB.landings[1])} m). Record its landing distances and compare them with yours. Then reflect: why can a takeoff’s speed matter more than its angle? (Saved for your tutor and printed on the Run Report.)`,
     sample: `Jump Lab gave about ${N(RANGE)} m with a level landing and about ${N(LAND.x)} m with the landing at ${N(JUMP_LAB.landings[1])} m, the same as my calculations (${N(RANGE)} m and ${N(LAND.x)} m). The range at lip height is v² sin 2θ / g, so it grows with the square of the speed: a small change in speed changes the range a lot, while 30° and 60° give the same range. (That’s physics, not advice on how fast to ride.)` }
 };
+// The Engineer level's two written answers (spec addendum 1, A7), saved for the Run Report's Engineer page.
+WRITTEN['e-p-drag'] = { skills: ['independence'], engineer: true, label: 'If the air pushed back (Engineer, Lesson 5)',
+  prompt: `${CREW.coach} asks: “If air resistance were in the model, how would ${CREW.clip}’s path change?” Explain for vₓ, the peak, the range and the shape. Then say which of the model’s assumptions (the point rider, constant acceleration on each segment, only g in the air) you’d test first, and how. (Saved for the Run Report.)`,
+  sample: `Air resistance pushes against the velocity, so in the air it has a backward part and, on the way up, a downward part. vₓ would fall during the flight instead of staying at ${N(V_OUT.vx)} m/s, so the air frames’ x-gaps would shrink. The rider would rise less than ${N(PEAK)} m and land short of ${N(LAND.x)} m. The way down would be steeper than the way up, so the path wouldn’t be a symmetric parabola. I’d test “only g in the air” first: compare the x-gaps between the air frames early and late in the flight. If they shrink, something acts across.` };
+WRITTEN['ch-write'] = { skills: ['launch-variables'], engineer: true, label: 'Your note on Clip 03 (Engineer challenge)',
+  prompt: `Write ${CREW.coach} a short note: which single assumption in your Clip 03 chain is most likely to make the prediction wrong, and would the real touchdown be nearer or further than ${N(C3_LAND.x)} m? Then reflect: what did the frames let you find that a stopwatch couldn’t? (Saved for the Run Report.)`,
+  sample: `The assumption I trust least is that the rider leaves the lip at the full ${N(C3_V)} m/s with no air resistance. Drag acts for the whole flight and the lip takes a little speed, and both make the real takeoff and flight slower, so the real touchdown would be nearer than ${N(C3_LAND.x)} m. The frames gave me what a stopwatch can’t: the acceleration from three positions, the speed at one instant and the exact moment of the peak.` };
 export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.skills]));
 
 // ================================================================ missions, bank, kinds
@@ -466,7 +655,7 @@ export const MISSIONS = [
   { id: 'vectors', n: 4, title: 'Arrows', short: 'Arrows', minutes: '35', focus: 'Vectors', badge: 'Vector Ace', blurb: 'Split the ramp and the takeoff into components, add the start-to-lip arrows, and find a change in velocity.', graded: Object.keys(L4) },
   { id: 'air', n: 5, title: 'Air Time', short: 'Air Time', minutes: '35', focus: 'Projectile Motion', badge: 'Airtime', blurb: 'From the takeoff frames, predict the airtime, the peak, the range and the touchdown, then check it in Jump Lab.', graded: Object.keys(L5) }
 ];
-export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
+export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5), ...arrange(E1), ...arrange(E2), ...arrange(E3), ...arrange(E4), ...arrange(E5), ...arrange(CH) };
 export const PRACTICE = {
   frames: { ids: M_IDS, questions: framesPractice, count: Math.max(P_GATE.length, P_ACC.length), button: 'New gate reading and braking zone', note: 'New gates, a new frame count and a new braking zone.' },
   graphs: { ids: G_IDS, questions: graphsPractice, count: P_AREA.length, button: 'New run graph', note: 'A new run: speeding up from rest, then holding speed.' },

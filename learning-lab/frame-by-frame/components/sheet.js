@@ -8,8 +8,8 @@
 
 import { el, button } from '../../lesson-kit/dom.js';
 import { plot } from '../../lesson-kit/plot.js';
-import { CREW, FICTION_NOTE, PHYSICS_NOTE, FILM_NOTE, REFS, F3_SOURCE, FPS, GATES, GATE_FRAMES, V_TOP, STOP, TAKEOFF, KNUCKLE, GROUND, N } from '../logic/model.js';
-import { WRITTEN } from '../logic/questions.js';
+import { CREW, FICTION_NOTE, PHYSICS_NOTE, FILM_NOTE, REFS, F3_SOURCE, FPS, GATES, GATE_FRAMES, V_TOP, STOP, TAKEOFF, KNUCKLE, GROUND, N, REACT, CLIP02, CLIP03, FPS_SLOW } from '../logic/model.js';
+import { WRITTEN, CHALLENGE_IDS } from '../logic/questions.js';
 import { lineArt, motionPlots, voice } from './labs.js';
 
 export function openingArt() {
@@ -24,7 +24,31 @@ const row = (label, value) => el('tr', null, el('th', { scope: 'row' }, voice(la
 const block = (title, rows, art) => el('section', { class: 'fbf-rr-block' }, el('h3', { class: 'ls-h3' }, title), art || null,
   el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table fbf-table' }, el('tbody', null, rows))));
 
-export function runReport(ctx, cert) {
+// The Engineer page (spec addendum 1, A9): a second Letter page, only once Clip 03 is done (its 8 parts and the note).
+const engineerDone = P => CHALLENGE_IDS.every(id => P.done(id)) && !!String(P.written('ch-write') || '').trim();
+function engineerSheet(P, lead) {
+  const A = id => cell(saved(P, id));
+  const note = id => el('div', { class: 'fbf-rr-note' }, el('p', { class: 'ls-small fbf-rr-note-h' }, WRITTEN[id].label), el('p', { class: 'ls-p fbf-written' }, P.written(id) || el('span', { class: 'ls-small' }, 'Not written yet.')));
+  return el('article', { class: 'fbf-rr fbf-rr--engineer' },
+    el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.park} · ride-data analyst · Engineer level`), el('h2', { class: 'ls-h2' }, `${CREW.report}: Engineer page`),
+      el('p', { class: 'ls-small' }, lead ? 'Lead Analyst: all five Engineer benches and Clip 03.' : 'Clip 03 is done; the Lead Analyst badge also needs all five Engineer benches.')),
+    el('div', { class: 'fbf-rr-grid' },
+      block('Measurement', [row('Gate speed, one frame either way', A('e-m-range')), row(`Spread at ${FPS_SLOW} fps`, A('e-m-spread30')), row('Acceleration from three frames', A('e-g-second-diff'))]),
+      block('Stopping with a reaction', [row('Reaction time', given(`${N(REACT)} s, a classroom number for this lab`)), row(`From ${N(V_TOP)} m/s`, A('e-c-react')), row(`From ${N(2 * V_TOP)} m/s`, A('e-c-react2'))]),
+      block('The touchdown', [row('Speed; angle below horizontal', A('e-v-touch')), row('Part into the landing slope', A('e-v-perp'))]),
+      block('Clip 02', [row('Peak', given(`${CLIP02.peakFrames} frames after takeoff, ${CLIP02.deg}° lip`)), row('Takeoff speed', A('e-p-inv-v'))]),
+      block('Clip 03, from the frames to the stop', [row('Lip', given(`${CLIP03.deg}°; frames ${CLIP03.frames.join(', ')}`)), row('Acceleration', A('ch-acc')), row('Takeoff speed', A('ch-takeoff')), row(el('span', null, 'v', el('sub', null, 'x'), ' (across)'), A('ch-vx')), row(el('span', null, 'v', el('sub', null, 'y'), ' (up)'), A('ch-vy')),
+        row('Peak above the lip', A('ch-peak')), row('Touchdown, across', A('ch-land')), row('Touchdown speed', A('ch-touch-speed')), row('Reaction and braking', A('ch-stop'))])),
+    el('section', { class: 'fbf-rr-notes' }, el('h3', { class: 'ls-h3' }, 'Engineer notes (your words)'), note('e-p-drag'), note('ch-write')),
+    el('footer', { class: 'fbf-notes' }, [FICTION_NOTE, PHYSICS_NOTE].map(t => el('p', { class: 'ls-small' }, voice(t)))));
+}
+
+export function runReport(ctx, cert, lead) {
+  const P = ctx.progress, main = runReportMain(ctx, cert);
+  if (!engineerDone(P)) return main;
+  return el('div', { class: 'fbf-rr-pages' }, main, engineerSheet(P, !!lead));
+}
+function runReportMain(ctx, cert) {
   const P = ctx.progress, A = id => cell(saved(P, id)), G = motionPlots(GROUND);
   const small = spec => { const n = plot({ ...spec, label: spec.label }).node; n.classList.add('fbf-rr-plot'); return n; };
   return el('article', { class: 'fbf-rr' },

@@ -101,6 +101,71 @@ export const G_CLIP = gFromDrop(GLOVE.h, GLOVE_T);                     // 9.8
 export const GLOVE_V = G * GLOVE_T;                                    // 4.9 m/s
 export const TOWER_T = fallTime(TOWER);                                // 1.0 s
 
+// ---------------------------------------------------------------- Engineer level (spec addendum 1)
+// Plain hypotheticals in the same fictional park, with classroom numbers:
+// a slower camera, a cable camera, a camera drone, brakes that take time to
+// bite, a reaction time (a classroom number, not a measured one), Clip 02 and
+// Clip 03. Every answer below is computed from these givens.
+export const FPS_SLOW = 30;                                            // "suppose the same run were filmed at 30 fps"
+export const CABLE_V = 5;                                              // the cable camera beside the run-in, forward
+export const BITE = { t: 0.5, a: 5 };                                  // a ramps 0 → −5.0 m/s² over 0.50 s, then holds
+export const REACT = 0.4;                                              // s before the brakes go on
+export const ZONE = 6;                                                 // m: a shorter braking zone
+export const CLIP02 = { peakFrames: 96, deg: TAKEOFF.deg };            // the same 30° lip, a different rider
+export const CLIP03 = { a: 2, t: 4, deg: 25, frames: [480, 600, 720], roll: 8, brake: 5 };   // the 25° side lip, same landing
+
+// Lesson 1: a frame either way, the slower camera, the forward difference, the cable camera
+export const gateSpeed = (frames, fps = FPS) => GATES.d / frameTime(frames, fps);
+export const GATE_FAST = gateSpeed(GATE_FRAMES - 1), GATE_SLOW = gateSpeed(GATE_FRAMES + 1);          // 7.58, 7.42 m/s
+export const SLOW_FRAMES = Math.round(timeFrames(GATE_T, FPS_SLOW));                                 // 12
+export const SLOW_FAST = gateSpeed(SLOW_FRAMES - 1, FPS_SLOW), SLOW_SLOW = gateSpeed(SLOW_FRAMES + 1, FPS_SLOW);
+export const SPREAD_240 = GATE_FAST - GATE_SLOW, SPREAD_30 = SLOW_FAST - SLOW_SLOW;                  // 0.156, 1.26 m/s
+export const FWD_STEP = frameTime(24, FPS);                                                           // 0.10 s
+export const FWD_V = (sAt(2 + FWD_STEP) - sAt(2)) / FWD_STEP;                                         // 5.125 m/s
+export const V_480 = GROUND.at(2).v;                                                                  // 5.0 m/s
+export const CABLE_REL = V_TOP - CABLE_V;                                                             // +2.5 m/s
+// Lesson 2: the instant that equals the average, acceleration from three frames, brakes that bite
+export const V_AVG_RUN = S_TAKE / T_TAKE;                                                             // 5.0 m/s
+export const T_AVG = V_AVG_RUN / DROP.a;                                                              // 2.0 s
+export const DIFF = { frames: [360, 480, 600], dt: frameTime(120, FPS) };
+export const DIFF_S = DIFF.frames.map(f => sAt(frameTime(f, FPS)));                                  // 2.8125, 5, 7.8125 m
+export const DIFF_A = (DIFF_S[2] - 2 * DIFF_S[1] + DIFF_S[0]) / (DIFF.dt * DIFF.dt);                  // 2.5 m/s²
+export const BITE_LOST = 0.5 * BITE.t * BITE.a, BITE_V = V_TOP - BITE_LOST, BITE_T = BITE.t + BITE_V / BITE.a;   // 1.25, 6.25 m/s, 1.75 s
+// Lesson 3: reaction distance, a shorter zone, two roots, how sure g is
+export const totalStop = (v, a = BRAKE.a, react = REACT) => v * react + stoppingDistance(v, a);
+export const REACT_D = totalStop(V_TOP), REACT_D2 = totalStop(2 * V_TOP);                             // 10.5 m, 36 m
+export const ZONE_A = V_TOP * V_TOP / (2 * ZONE);                                                    // 4.69 m/s²
+export const ZONE_ROOTS = (() => { const A = -BRAKE.a / 2, B = -V_TOP, C = ZONE, d = Math.sqrt(B * B - 4 * A * C); return [(-B - d) / (2 * A), (-B + d) / (2 * A)]; })();   // 1.11 s, 2.89 s
+export const G_HIGH = gFromDrop(GLOVE.h, frameTime(GLOVE.frames - 1, FPS)), G_LOW = gFromDrop(GLOVE.h, frameTime(GLOVE.frames + 1, FPS));   // 9.97, 9.64
+// Lesson 4: the drone, average acceleration, the touchdown velocity and its part into the slope
+export const DRONE_V = vec(V_OUT.vx, 0);
+export const REL_DRONE = sub(vec(V_OUT.vx, V_OUT.vy), DRONE_V);                                       // (0, 3.75)
+export const AVG_ACC = mag(sub(velocity(V_OUT.vx, V_OUT.vy, AIR_T), vec(V_OUT.vx, V_OUT.vy))) / AIR_T;   // 9.8 m/s²
+export const SLOPE_DEG = Math.atan(-LAND_SLOPE) * 180 / Math.PI;                                     // 26.6°
+export function slopeParts(v, m = LAND_SLOPE) {
+  // the velocity's parts along the landing slope (downhill) and into it
+  const k = Math.hypot(1, m), u = vec(1 / k, m / k);
+  return { along: v.x * u.x + v.y * u.y, into: Math.abs(v.x * u.y - v.y * u.x) };
+}
+// Lesson 5: Clip 02 backwards from its peak frame; 60° and 45° in the model
+export const C2_TPEAK = frameTime(CLIP02.peakFrames, FPS), C2_VY = G * C2_TPEAK;                     // 0.40 s, 3.92 m/s
+export const C2_V = C2_VY / Math.sin(CLIP02.deg * Math.PI / 180);                                   // 7.84 m/s
+export const C2_OUT = launch(C2_V, CLIP02.deg);
+export const C2_LAND = touchdownOnLine(C2_OUT.vx, C2_OUT.vy, G, LAND_SLOPE, KNUCKLE);                 // x 7.19 m
+export const C2_LEVEL = range(C2_OUT.vx, C2_OUT.vy);
+export const OUT_60 = launch(TAKEOFF.speed, 60), AIR_60 = airtime(OUT_60.vy), PEAK_60 = peakHeight(OUT_60.vy);   // 1.33 s, 2.15 m
+export const OUT_45 = launch(TAKEOFF.speed, 45), RANGE_45 = range(OUT_45.vx, OUT_45.vy);             // 5.74 m
+// The Engineer challenge: Clip 03, from its frames to its stop
+export const C3_STEP = frameTime(CLIP03.frames[1] - CLIP03.frames[0], FPS);                          // 0.50 s
+export const C3_S = CLIP03.frames.map(f => 0.5 * CLIP03.a * frameTime(f, FPS) ** 2);                 // 4.00, 6.25, 9.00 m (the frames show these)
+export const C3_A = (C3_S[2] - 2 * C3_S[1] + C3_S[0]) / (C3_STEP * C3_STEP);                          // 2.0 m/s²
+export const C3_V = solve({ v0: 0, a: C3_A, t: CLIP03.t }).v;                                         // 8.0 m/s
+export const C3_OUT = launch(C3_V, CLIP03.deg);                                                      // 7.25, 3.38 m/s
+export const C3_PEAK = peakHeight(C3_OUT.vy);                                                         // 0.583 m
+export const C3_LAND = touchdownOnLine(C3_OUT.vx, C3_OUT.vy, G, LAND_SLOPE, KNUCKLE);                 // x 6.84 m
+export const C3_V_LAND = velocity(C3_OUT.vx, C3_OUT.vy, C3_LAND.t);
+export const C3_STOP = totalStop(CLIP03.roll, -CLIP03.brake);                                         // 9.6 m
+
 // ---------------------------------------------------------------- Jump Lab's settings for Clip 01 (B1)
 export const JUMP_LAB = {
   href: '../jump-lab/', units: 'metric', kmh: Math.round(TAKEOFF.speed * 3.6 * 2) / 2, deg: TAKEOFF.deg, takeoffElev: 0,

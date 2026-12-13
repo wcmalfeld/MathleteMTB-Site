@@ -1315,8 +1315,8 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Fresh start: it stands out (accent outline and tint, ↺ icon, 40px tall) in the kit and the three own-shell labs',
     [['learning-lab/lesson-kit/lesson-kit.css', 'ls'], ['learning-lab/berm-lab/styles/berm-lab.css', 'bl'], ['learning-lab/carve-lab/styles/carve-lab.css', 'cl'], ['learning-lab/jump-trajectory-lab/styles/jump-lab.css', 'jl']]
       .every(([c, p]) => new RegExp('\\.' + p + '-fresh \\{ min-height: 40px;[^}]*border-color: var\\(--[a-z]+\\);[^}]*background: color-mix').test(read(c)) && read(c).includes('.' + p + '-fresh-ico {')));
-  check('Fresh start: the mission shell shows it in the top bar on every page, beside the progress meter',
-    /el\('div', \{ class: 'ls-top-right' \}, meter, freshBtn,/.test(read('learning-lab/lesson-kit/missions.js')));
+  check('Fresh start: the mission shell shows it in the top bar on every page, beside the progress meter (an optional level switch may come first)',
+    /el\('div', \{ class: 'ls-top-right'( \+ \(levelSeg \? ' ms-has-level' : ''\))? \}, (levelSeg \? [^\n]*?levelSeg, )?meter, freshBtn,/.test(read('learning-lab/lesson-kit/missions.js')));
   const mainNoReset = labDirs.filter(d => existsSync(`${root}learning-lab/${d}/main.js`)).filter(d => { const s = read(`learning-lab/${d}/main.js`); return !/const onReset = \(\) => \{ if \(MP && sessionId\) MP\.endSession\(sessionId, \{ completed: false \}\); sessionId = null; \};/.test(s) || !/onAttempt, onComplete, onReset,/.test(s); });
   check('Fresh start: every lab page (main.js) ends the account session on a fresh start, so the next answers start a new one', mainNoReset.length === 0, mainNoReset.join(', '));
   check('Fresh start: js/fresh-start.js only removes the keys a page names, then reloads (no innerHTML, no other storage)',

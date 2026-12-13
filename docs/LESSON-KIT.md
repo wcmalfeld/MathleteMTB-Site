@@ -53,6 +53,8 @@ Mission-board labs (Algebra 2) use `missions.js` (`mountMissions`) and `missions
 - one practice set for the whole lab, or one per mission
 - `ctx.live()` blocks, which redraw after an answer
 - `summaryExtra` and `stats` hooks, for extra report figures
+- levels (`LAB.levels: [{ id, name, text }]`): a Level switch in the top bar (the `controls.js` segmented control: one Tab stop, arrow keys, focus kept on a redraw; at phone width the meter's pips give way to it) and a "Pick your level" card on the start page; pages read `ctx.level()` and wrap extra material in `ctx.levelBlock(level, title, …)`, a `<details>` open by default at its level. The level is saved in progress (`level`, Apply by default) and appears in the summary
+- optional missions (`optional: true`, `label`): on the board with a dashed card marked "optional", left out of the progress meter, unlocking, the final and `summary.missions` (reported in `summary.optionalMissions`)
 
 The mission-board labs:
 - [Race-Day Workshop](RACE-DAY-WORKSHOP.md)
@@ -64,4 +66,4 @@ The mission-board labs:
 - [Suspension & Systems Lab](SUSPENSION-SYSTEMS-LAB.md)
 - [Enduro Race Intelligence Lab](RACE-INTELLIGENCE-LAB.md)
 
-A change to the kit affects all ten labs and lessons. Run every lab's browser run-through after changing `missions.js` or `missions.css`.
+A change to the kit affects every lab and lesson on it. Run every lab's browser run-through after changing `missions.js` or `missions.css`.

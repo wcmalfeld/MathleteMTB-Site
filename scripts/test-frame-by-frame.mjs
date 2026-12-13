@@ -169,7 +169,7 @@ function checkQuestion(where, q) {
 for (const [id, q] of Object.entries(QQ)) checkQuestion(id, q);
 ok(`Every lesson item is well formed and checks right (${Object.keys(QQ).length} items)`, bad.length === 0, bad.slice(0, 8));
 ok('Lesson ids are lowercase, unique, and every A7 lesson has a knowledge check', Object.keys(QQ).every(i => i === i.toLowerCase() && /^[a-z0-9-]+$/.test(i)) && ['kc-m-', 'kc-g-', 'kc-c-', 'kc-v-', 'kc-p-'].every(p => Object.keys(QQ).some(i => i.startsWith(p))));
-ok('Difficulty rises: every lesson has Foundation, Application and Challenge items', Q.MISSIONS.every(m => ['beginner', 'intermediate', 'advanced'].every(l => m.graded.some(id => QQ[id] && QQ[id].level === l))));
+ok('Difficulty rises: every lesson has Explore, Apply and Engineer items', Q.MISSIONS.every(m => ['beginner', 'intermediate', 'advanced'].every(l => m.graded.some(id => QQ[id] && QQ[id].level === l))));
 
 bad.length = 0;
 const sizes = {};
@@ -226,7 +226,7 @@ Object.values(QQ).forEach(collect);
 for (const P of Object.values(Q.PRACTICE)) for (let n = 0; n < P.count; n++) { const X = P.questions(n); P.ids.forEach(id => collect(X[id])); }
 for (let r = 1; r <= 4; r++) { const X = Q.finalQuestions(r); Q.FINAL_IDS.forEach(id => collect(X[id])); }
 ok('Every code used is a named misconception (A8) in a slip group (B4), and every trap and wrong option says what went wrong', [...used].every(c => codes.has(c) && Object.values(Q.SLIP_GROUPS).some(g => g.codes.includes(c))) && silent.length === 0, { ungrouped: [...used].filter(c => !Object.values(Q.SLIP_GROUPS).some(g => g.codes.includes(c))), silent: [...new Set(silent)] });
-ok('Seven slip groups (rates and frames, signs and directions, graphs, equations, vectors, projectiles, units)', Object.keys(Q.SLIP_GROUPS).length === 7);
+ok('Eight slip groups (rates and frames, signs and directions, graphs, equations, vectors, projectiles, units; Engineer bench since addendum 1)', Object.keys(Q.SLIP_GROUPS).length === 8 && Q.SLIP_GROUPS.engineer.codes.length === 29);
 
 // ---- 7. Curriculum: all 22 skills tracked; activities.mjs maps every kind ----
 const physics = rootRead('content/classes/physics.mjs');
@@ -238,7 +238,7 @@ const A = ACTIVITIES.find(a => a.id === 'frame-by-frame');
 ok('The activity is live, public, home phys1.kinematics, with five lesson stages and its tracking', A && A.status === 'live' && A.access === 'public' && A.home === 'phys1.kinematics' && Object.keys(A.stages).join() === unitTopics.map(t => 'phys1.' + t).join() && Object.values(A.stages).map(s => s.route).join() === 'frames,graphs,brakes,vectors,air' && A.tracking.gameId === 'frame-by-frame');
 ok('activities.mjs maps every question kind to its skills', A && Object.keys(A.tracking.questions).sort().join() === Object.keys(kinds).sort().join() && Object.entries(kinds).every(([k, ideas]) => A.tracking.questions[k].join() === [...new Set(ideas.map(Q.skillOf))].join()));
 ok('All 22 skills of the unit are tracked (22 distinct phys1 skill ids across the five topics)', skills.size === 22 && [...skills].every(s => unitTopics.some(t => s.startsWith('phys1.' + t + '.')) && physics.includes("'" + s.split('.').pop() + ':')), [...skills]);
-ok('102 question kinds, all lowercase', Object.keys(kinds).length === 102 && Object.keys(kinds).every(k => /^[a-z0-9-]+$/.test(k)));
+ok('135 question kinds (102, plus addendum 1’s 31 Engineer items and 2 Engineer written answers), all lowercase', Object.keys(kinds).length === 135 && Object.keys(kinds).every(k => /^[a-z0-9-]+$/.test(k)));
 ok('Practice kinds map to the B4 skills', ['p-m-gate:average-velocity', 'p-m-acc:acceleration', 'p-g-area:area-displacement', 'p-c-stop:stopping-distance', 'p-c-fall:free-fall', 'p-v-comp:components', 'p-v-sum:resultant', 'p-p-flight:flight'].every(s => { const [k, sk] = s.split(':'); return A.tracking.questions[k].some(x => x.endsWith('.' + sk)); })
   && ['independence', 'predict-landing'].every(sk => A.tracking.questions['p-p-drop'].some(x => x.endsWith('.' + sk))) && A.tracking.questions['p-v-comp'][0] === 'phys1.vectors.components');
 const rewards = rootRead('supabase/rewards.sql');
@@ -306,6 +306,88 @@ ok('F1: N shows givens exact to 4 dp in full (1.225, 1.764, 14.0625, 7.056) and 
   const step = label => Number((src.match(new RegExp(`label: '${label}', min: [\\d.]+, max: [\\d.]+, step: ([\\d.]+)`)) || [])[1]);
   const on = (x, s) => Number.isFinite(s) && Math.abs(x / s - Math.round(x / s)) < 1e-9;
   ok('F2: the braking presets are on the slider grids (7.5 and 15 m/s; 3.75 m/s²)', on(M.V_TOP, step('Entry speed')) && on(2 * M.V_TOP, step('Entry speed')) && on(-M.STOP.a, step('Deceleration')), [step('Entry speed'), step('Deceleration'), -M.STOP.a]);
+}
+
+// ---- 10. Spec addendum 1: Explore, Apply and Engineer (2026-12-13) ----
+// Every Engineer value recomputed here with plain formulas (A10 of the addendum), not the model's.
+{
+  const ENG = Object.values(Q.ENGINEER).flat(), CH = Q.CHALLENGE_IDS;
+  const vxL = vx, tL = land.t, vyL = vy - g * tL, sL = Math.hypot(vxL, vyL), dL = deg(Math.atan(-vyL / vxL)), slope = deg(Math.atan(0.5));
+  const into = sL * Math.sin(rad(dL - slope)), along = sL * Math.cos(rad(dL - slope));
+  const roots = (() => { const A = 1.875, B = -7.5, C = 6, d = Math.sqrt(B * B - 4 * A * C); return [(-B - d) / (2 * A), (-B + d) / (2 * A)]; })();
+  const vy2 = g * 96 / FPS, v2 = vy2 / 0.5, vx2 = v2 * Math.cos(rad(30));
+  const land2 = (() => { const A = g / 2, B = -(vy2 + 0.5 * vx2), C = 0.5 * 4.5, t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A); return { t, x: vx2 * t, y: vy2 * t - A * t * t }; })();
+  const s3 = [480, 600, 720].map(f => (f / FPS) ** 2), a3 = (s3[2] - 2 * s3[1] + s3[0]) / 0.25, v3 = a3 * 4, vx3 = v3 * Math.cos(rad(25)), vy3 = v3 * Math.sin(rad(25));
+  const land3 = (() => { const A = g / 2, B = -(vy3 + 0.5 * vx3), C = 0.5 * 4.5, t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A); return { t, x: vx3 * t }; })();
+  const v3L = Math.hypot(vx3, vy3 - g * land3.t), s1 = t => 1.25 * t * t;
+  // [id, field index, answer, [[trap, code]]]: the addendum's A7 rows.
+  const KEYS = [
+    ['e-m-range', 0, 3 / (95 / FPS), [[7.5, 'nominal-only']]], ['e-m-range', 1, 3 / (97 / FPS), [[7.5, 'nominal-only']]],
+    ['e-m-spread30', 0, 3 / (11 / 30) - 3 / (13 / 30), [[3 / (95 / FPS) - 3 / (97 / FPS), 'fps-ignored'], [3 / (11 / 30) - 7.5, 'one-side']]],
+    ['e-m-fwd', 0, (s1(2.1) - s1(2)) / 0.1, [[5, 'centred-answer'], [s1(2.1) / 2.1, 'position-over-time'], [s1(2.1) - s1(2), 'no-divide-dt']]],
+    ['e-m-cable', 0, 2.5, [[12.5, 'added-velocities'], [-2.5, 'sign-flip'], [7.5, 'ground-frame']]],
+    ['e-g-mvt', 0, 2, [[2.25, 'midpoint-time'], [5, 'velocity-for-time']]],
+    ['e-g-second-diff', 0, (s1(2.5) - 2 * s1(2) + s1(1.5)) / 0.25, [[1.25, 'dt-not-squared'], [0.625, 'no-divide-dt'], [5, 'velocity-for-acceleration']]],
+    ['e-g-bite-v', 0, 6.25, [[5, 'no-half'], [1.25, 'change-for-velocity']]], ['e-g-bite-t', 0, 1.75, [[1.5, 'instant-brakes'], [1.25, 'one-stage']]],
+    ['e-c-react', 0, 7.5 * 0.4 + 7.5 ** 2 / 7.5, [[7.5, 'no-reaction'], [3, 'one-stage']]], ['e-c-react2', 0, 15 * 0.4 + 225 / 7.5, [[42, 'all-squared'], [30, 'no-reaction'], [21, 'linear-in-v']]],
+    ['e-c-zone', 0, 56.25 / 12, [[56.25 / 6, 'forgot-2a'], [1.25, 'v-not-a'], [7.5, 'distance-for-acceleration']]],
+    ['e-c-quad', 0, roots[0], [[roots[1], 'later-root'], [0.8, 'no-accel'], [2, 'stop-time']]],
+    ['e-c-g-unc', 0, 2 * 1.225 / (119 / FPS) ** 2, [[9.8, 'nominal-only']]], ['e-c-g-unc', 1, 2 * 1.225 / (121 / FPS) ** 2, [[9.8, 'nominal-only']]],
+    ['e-v-avg-acc', 0, 7.5 / T, [[0, 'speed-not-velocity'], [7.5 / T / 2, 'half-change'], [7.5, 'change-for-acceleration']]],
+    ['e-v-touch', 0, sL, [[vxL - vyL, 'added-components'], [7.5, 'same-speed'], [-vyL, 'magnitude-for-component']]], ['e-v-touch', 1, dL, [[90 - dL, 'angle-from-vertical'], [30, 'same-angle']]],
+    ['e-v-perp', 0, into, [[-vyL, 'flat-not-slope'], [along, 'sin-cos-swap'], [sL, 'magnitude-for-component']]],
+    ['e-p-inv-vy', 0, vy2, [[vy2 / 2, 'half-flight'], [0.4, 'frames-as-seconds']]], ['e-p-inv-v', 0, v2, [[vy2 / Math.cos(rad(30)), 'sin-cos-swap'], [vy2, 'magnitude-for-component']]],
+    ['e-p-inv-land', 0, land2.x, [[vx2 * 2 * vy2 / g, 'level-landing'], [4.5, 'knuckle-not-landing'], [land.x, 'clip-01-answer']]],
+    ['e-p-60', 0, 2 * 7.5 * Math.sin(rad(60)) / g, [[T, 'same-airtime'], [7.5 * Math.sin(rad(60)) / g, 'half-flight']]], ['e-p-60', 1, (7.5 * Math.sin(rad(60))) ** 2 / (2 * g), [[H, 'same-peak'], [(7.5 * Math.sin(rad(60))) ** 2 / g, 'no-two']]],
+    ['e-p-max', 0, 56.25 / g, [[RNG, 'clip-01-answer'], [56.25 / g / 2, 'half-flight']]],
+    ['ch-acc', 0, a3, [[a3 * 0.5, 'dt-not-squared'], [s3[1] / 2.5, 'position-over-time']]], ['ch-takeoff', 0, 8, [[16, 'distance-for-velocity']]],
+    ['ch-vx', 0, vx3, [[vy3, 'sin-cos-swap'], [8, 'magnitude-for-component']]], ['ch-vy', 0, vy3, [[vx3, 'sin-cos-swap'], [8, 'magnitude-for-component']]],
+    ['ch-peak', 0, vy3 * vy3 / (2 * g), [[vy3 * vy3 / g, 'no-two'], [H, 'clip-01-answer']]], ['ch-land', 0, land3.x, [[vx3 * 2 * vy3 / g, 'level-landing'], [4.5, 'knuckle-not-landing']]],
+    ['ch-touch-speed', 0, v3L, [[8, 'same-speed'], [vx3 + g * land3.t - vy3, 'added-components']]], ['ch-stop', 0, 8 * 0.4 + 64 / 10, [[6.4, 'no-reaction'], [3.2 + 64 / 5, 'forgot-2a']]]
+  ];
+  ok('Addendum A10 spot values: 7.58/7.42, 1.26, 5.13, 1.11 (2.89 rejected), 9.97/9.64, 8.48 at 40.0°, 1.97, 7.84, 7.19, 1.33, 2.15, 5.74, 6.84, 9.32, 9.6',
+    [[3 / (95 / FPS), 7.58], [3 / (97 / FPS), 7.42], [3 / (11 / 30) - 3 / (13 / 30), 1.26], [(s1(2.1) - s1(2)) / 0.1, 5.13], [roots[0], 1.11], [roots[1], 2.89], [2 * 1.225 / (119 / FPS) ** 2, 9.97], [2 * 1.225 / (121 / FPS) ** 2, 9.64],
+      [sL, 8.48], [dL, 40.0], [into, 1.97], [v2, 7.84], [land2.x, 7.19], [2 * 7.5 * Math.sin(rad(60)) / g, 1.33], [(7.5 * Math.sin(rad(60))) ** 2 / (2 * g), 2.15], [56.25 / g, 5.74], [land3.x, 6.84], [v3L, 9.32], [8 * 0.4 + 6.4, 9.6]].every(([x, k]) => sig3(x) === k));
+  const missing = [];
+  for (const [id, i, ans, traps] of KEYS) {
+    const q = QQ[id], f = q && (q.fields ? q.fields[i] : q);
+    if (!f || !near(f.answer, ans, 1e-9)) missing.push([id, i, 'answer', f && f.answer, ans]);
+    for (const [v, c] of traps) if (!(f && (f.traps || []).some(t => t.code === c && near(t.value, v, 1e-6)))) missing.push([id, i, 'trap', c, v]);
+  }
+  ok(`Every Engineer answer and trap is the addendum’s A7/A10 (${KEYS.length} answers)`, missing.length === 0, missing.slice(0, 6));
+  ok('The addendum’s physics: forward difference overshoots by ½aΔt; three frames give a = 2.5; the drone sees (0, v_y); along² + into² = speed²; 30° and 60° share the range; 45° beats 30°',
+    near((s1(2.1) - s1(2)) / 0.1 - 5, 0.5 * 2.5 * 0.1) && near(M.DIFF_A, 2.5) && near(M.REL_DRONE.x, 0) && near(M.REL_DRONE.y, 3.75) && near(along ** 2 + into ** 2, sL ** 2, 1e-9)
+    && near(M.range(M.OUT_60.vx, M.OUT_60.vy), M.RANGE) && M.RANGE_45 > M.RANGE);
+  ok('Clip 02 and Clip 03 touch down past the knuckle, on the slope’s line', land2.x > 4.5 && near(land2.y, -0.5 * (land2.x - 4.5)) && M.C2_LAND.x > 4.5 && M.C3_LAND.x > 4.5 && near(M.C3_LAND.y, -0.5 * (M.C3_LAND.x - 4.5)));
+  ok('The braking quadratic: the earlier root comes before the 2.0 s stop, the later one after it', roots[0] < 2 && roots[1] > 2 && near(M.solve({ v0: 7.5, a: -3.75, t: roots[0] }).dx, 6, 1e-9));
+  ok('23 graded bench items (5, 4, 5, 4, 5) and 8 challenge parts, as the addendum lists them',
+    ENG.length === 23 && ['frames', 'graphs', 'brakes', 'vectors', 'air'].map(m => Q.ENGINEER[m].length).join() === '5,4,5,4,5' && CH.join() === 'ch-acc,ch-takeoff,ch-vx,ch-vy,ch-peak,ch-land,ch-touch-speed,ch-stop');
+  ok('Every Engineer item is level Engineer (advanced) and in no lesson’s graded list (optional: never a badge or the final)', [...ENG, ...CH].every(id => QQ[id].level === 'advanced') && Q.MISSIONS.every(m => m.graded.every(id => !ENG.includes(id) && !CH.includes(id))) && Q.FINAL_IDS.every(id => !ENG.includes(id)));
+  const SK = { 'e-m-fwd': 'instantaneous-velocity', 'e-m-centred': 'instantaneous-velocity', 'e-m-range': 'average-velocity', 'e-m-spread30': 'average-velocity', 'e-m-cable': 'reference-frames', 'e-g-mvt': 'read-xt', 'e-g-second-diff': 'read-xt',
+    'e-g-bite-v': 'area-displacement', 'e-g-bite-t': 'area-displacement', 'e-c-react': 'stopping-distance', 'e-c-react2': 'stopping-distance', 'e-c-zone': 'stopping-distance', 'e-c-quad': 'kinematic-equations', 'e-c-g-unc': 'free-fall',
+    'e-v-drone': 'add-vectors', 'e-v-avg-acc': 'add-vectors', 'e-v-touch': 'resultant', 'e-v-perp': 'components', 'e-p-inv-vy': 'launch-components', 'e-p-inv-v': 'launch-components', 'e-p-inv-land': 'predict-landing', 'e-p-60': 'launch-variables', 'e-p-max': 'launch-variables',
+    'ch-acc': 'read-xt', 'ch-takeoff': 'kinematic-equations', 'ch-vx': 'launch-components', 'ch-vy': 'launch-components', 'ch-peak': 'flight', 'ch-land': 'predict-landing', 'ch-touch-speed': 'resultant', 'ch-stop': 'stopping-distance' };
+  ok('Each Engineer item practises the skill A2 of the addendum gives it (no new skills)', Object.entries(SK).every(([id, s]) => QQ[id].ideas.join() === s) && Object.keys(SK).length === ENG.length + CH.length);
+  ok('The two Engineer written answers (e-p-drag, ch-write) have prompts, samples and labels', ['e-p-drag', 'ch-write'].every(k => Q.WRITTEN[k] && Q.WRITTEN[k].sample && Q.WRITTEN[k].label && Q.WRITTEN[k].engineer) && Q.ENGINEER_WRITTEN.air.join() === 'e-p-drag');
+  ok('Every A8 code of the addendum is named with its feedback', Q.ENGINEER_CODES.length === 29 && Q.ENGINEER_CODES.every(c => Q.MISCONCEPTIONS[c] && Q.FEEDBACK[c]));
+  ok('Levels: Explore, Apply, Engineer (stored beginner, intermediate, advanced); the switch offers explore, apply, engineer',
+    Q.LEVEL_NAMES.beginner === 'Explore' && Q.LEVEL_NAMES.intermediate === 'Apply' && Q.LEVEL_NAMES.advanced === 'Engineer' && Q.LEVELS.map(l => l.id).join() === 'explore,apply,engineer' && Q.LEVELS.every(l => l.name && l.text));
+  const src = read('frame-by-frame.js') + read('logic/questions.js') + read('components/labs.js') + read('components/sheet.js');
+  ok('No question, kicker or page says Foundation, Application or Challenge as a level any more', !/'Foundation'|'Application'|'Challenge'/.test(src));
+  const FB = await import(new URL('frame-by-frame.js', base));
+  ok('The lab passes the levels to the shell and lists Clip 03 as an optional sixth mission, after Lesson 5', FB.LAB.levels === Q.LEVELS && FB.LAB.missions.map(m => m.id + (m.optional ? '*' : '')).join() === 'frames,graphs,brakes,vectors,air,engineer*');
+  // Lead Analyst, with a stand-in for the kit's progress.
+  const fake = (done, written) => ({ done: id => done.has(id), written: id => written[id] || '' });
+  const all = new Set([...ENG, ...CH]);
+  ok('Lead Analyst: needs every bench item, e-p-drag, all 8 Clip 03 parts and the note; nothing less',
+    FB.leadAnalyst(fake(all, { 'e-p-drag': 'x', 'ch-write': 'y' })) && !FB.leadAnalyst(fake(all, { 'e-p-drag': 'x' })) && !FB.leadAnalyst(fake(all, { 'ch-write': 'y' }))
+    && !FB.leadAnalyst(fake(new Set([...all].filter(id => id !== 'e-c-quad')), { 'e-p-drag': 'x', 'ch-write': 'y' })) && FB.benchState(fake(new Set(Q.ENGINEER.frames), {}), 'frames').complete && !FB.benchState(fake(new Set(Q.ENGINEER.air), {}), 'air').complete);
+  ok('B6: e-p-max and “Go deeper” in Lessons 4 and 5 say “This is physics, not advice on speed, angle or building jumps”; the reaction time is “a classroom number for this lab” in every item, figure and report',
+    /not advice on speed, angle or building jumps/.test(QQ['e-p-max'].solution) && (read('frame-by-frame.js').match(/This is physics, not advice on speed, angle or building jumps/g) || []).length === 2
+    && ['e-c-react', 'e-c-react2', 'ch-stop'].every(id => /a classroom number for this lab/.test(QQ[id].prompt)) && /a classroom number for this lab/.test(read('components/sheet.js')) && /a classroom number for this lab/.test(read('components/labs.js')));
+  ok('Clip 02 is labelled fictional where it’s introduced; Clip 03’s givens say fictional', /Clip 02 \(fictional\)/.test(QQ['e-p-inv-vy'].prompt) && /Clip 03’s drop-in from rest \(fictional/.test(read('components/labs.js')));
+  const kitM = rootRead('learning-lab/lesson-kit/missions.js');
+  ok('Kit: missions.js offers levels (on the kit’s keyboard segmented control) and optional missions, and names no lab', /segs\('Level'/.test(kitM) && /L\.levels/.test(kitM) && /m\.optional/.test(kitM) && /levelBlock/.test(kitM) && !/frame-by-frame|frame by frame|copperline|engineer bench|clip 0/i.test(kitM));
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);

@@ -151,6 +151,15 @@
 }
 /* One Letter page in black (spec A9): the clip across the top, five blocks in two columns, then the written answers, the sources and the disclaimers. */
 @page { size: letter; margin: 0.35in; }
+/* The three levels (spec addendum 1): the Engineer bench and the level panels. */
+.fbf .fbf-bench > summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: pointer; }
+.fbf .fbf-bench[open] > summary { margin-bottom: 8px; }
+.fbf .fbf-tag-engineer { border-color: var(--gold); color: var(--gold); }
+.fbf .fbf-plain { margin: 10px 16px; padding-left: 18px; }
+.fbf .fbf-plain li + li { margin-top: 4px; }
+.fbf .ms-level-block .ls-small { margin: 6px 16px 12px; }
+.fbf .fbf-rr-pages > .fbf-rr + .fbf-rr { margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--rule); }
+.fbf .fbf-eng-list { margin: 8px 0; padding-left: 18px; }
 @media print {
   .fbf .ls-top, .fbf .ms-crumbs, .fbf .ls-section-foot, .fbf .fbf-noprint, .fbf .ms-mission > .ls-section-head, .fbf .ls-skip { display: none; }
   .fbf, .fbf .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
@@ -181,4 +190,7 @@
   .fbf .fbf-rr .fbf-sources li { margin: 0; font-size: 6.5pt; }
   .fbf .fbf-rr .fbf-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
   .fbf .fbf-rr .fbf-notes p { font-size: 6.5pt; line-height: 1.12; margin: 0 0 2px; }
+  /* The Engineer page (spec addendum 1) starts a second Letter page. */
+  .fbf .fbf-rr--engineer { break-before: page; page-break-before: always; }
+  .fbf .fbf-bench, .fbf .ms-level-block { display: none; }
 }
