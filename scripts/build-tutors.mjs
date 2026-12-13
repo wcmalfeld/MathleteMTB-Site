@@ -253,7 +253,7 @@ ${ctaBand({ title: 'Not sure who to pick?', lede: 'Tell us what the student need
     path: 'tutors/', depth: 1,
     title: 'Meet the Mathlete Math Coaches | Math & Physics Coaching | Mathlete',
     description: 'Meet the Mathlete math coaching team. Find a math or physics coach by subject and level, and learn about each math coach’s background, teaching approach and interests.',
-    body, scripts: ['js/tutors.js?v=1']
+    body, scripts: ['js/tutors.js?v=2']
   });
 }
 
@@ -488,7 +488,7 @@ ${formats.map(f => `            <label class="choice"><input type="radio" name="
     path: 'tutors/inquire/', depth: 2,
     title: 'Inquire About Math Coaching | Mathlete',
     description: 'Tell the Mathlete team about the student and the subject they need help with, and we’ll help find the right math coach.',
-    body, scripts: ['js/tutors.js?v=1']
+    body, scripts: ['js/tutors.js?v=2']
   });
 }
 

@@ -58,7 +58,7 @@ in `supabase/tutoring.sql` as well and re-run that file in the SQL Editor.
 The form saves to the Supabase table `public.tutoring_inquiries`
 (`supabase/tutoring.sql`). Visitors can add a row but can never read,
 change or delete one. If saving isn't possible (not configured, offline,
-busy), the visitor is offered an email to wcmalfeld@gmail.com with their
+busy), the visitor is offered an email to hello@mathletemtb.com with their
 answers already filled in, so nothing they typed is lost.
 
 One-time setup: Supabase dashboard → SQL Editor → paste

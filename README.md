@@ -88,7 +88,7 @@ node scripts/admin.mjs handled <id>     # mark one done
 ```
 
 If the form can't send (for example, Supabase isn't configured), visitors
-are offered an email to wcmalfeld@gmail.com with their answers filled in.
+are offered an email to hello@mathletemtb.com with their answers filled in.
 Supabase doesn't email you about new rows by default; to get alerts, add a
 Database Webhook on `inquiries` (Database → Webhooks) pointing at an email
 or automation service you use.

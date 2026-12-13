@@ -16,7 +16,7 @@
 
   var cfg = window.MATHLETE_SUPABASE || {};
   var configured = !!(cfg.url && cfg.anonKey);
-  var OWNER_EMAIL = 'wcmalfeld@gmail.com';
+  var OWNER_EMAIL = 'hello@mathletemtb.com';
   var notice = document.getElementById('inquiry-notice');
   var button = document.getElementById('inquiry-button');
   var buttonText = button.textContent;

@@ -34,7 +34,7 @@
 
   var subjects = cfg.subjects || [];
   var track = window.mathleteTrack || function () {};
-  var OWNER_EMAIL = 'wcmalfeld@gmail.com';
+  var OWNER_EMAIL = 'hello@mathletemtb.com';
   var WIDGET = 'https://assets.calendly.com/assets/external/widget.js';
 
   var step2 = document.getElementById('book-step-time');
