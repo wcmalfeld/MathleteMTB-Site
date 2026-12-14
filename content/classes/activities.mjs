@@ -605,6 +605,9 @@ const SPEED_BY_DESIGN = Object.fromEntries(Object.entries(sbdKinds()).map(([q, i
 // Assist Mode (Physics Unit 7, Rotation, Torque, and Mechanical Advantage): tracked ideas map to phys1.<topic>.<skill> (learning-lab/assist-mode/logic/questions.js).
 import { questionKinds as asmKinds, skillOf as asmSkill } from '../../learning-lab/assist-mode/logic/questions.js';
 const ASSIST_MODE = Object.fromEntries(Object.entries(asmKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(asmSkill))]]));
+// Glacier to Valley (Physics Unit 8, Fluids, Pressure, and Hydraulics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/glacier-to-valley/logic/questions.js).
+import { questionKinds as gtvKinds, skillOf as gtvSkill } from '../../learning-lab/glacier-to-valley/logic/questions.js';
+const GLACIER_TO_VALLEY = Object.fromEntries(Object.entries(gtvKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(gtvSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1663,6 +1666,35 @@ export const ACTIVITIES = [
       'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spinning Mass' }
     },
     tracking: { gameId: 'assist-mode', questions: ASSIST_MODE }
+  },
+  // Glacier to Valley: the MTB lab for all four Fluids, Pressure, and Hydraulics topics (spec B1); home topic phys1.fluids, so it's the Unit 8 card.
+  {
+    id: 'glacier-to-valley',
+    title: 'Glacier to Valley',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/glacier-to-valley/',
+    image: null,
+    home: 'phys1.fluids',
+    summary: 'A fictional team at a real glacier-to-valley race: a start on a glacier at 3,330 m and a finish in the valley at 700 m. Read the tire gauge in kPa, bar and psi and estimate the contact patch, follow a two-finger squeeze through a hydraulic brake (piston sizes from a published brake) to the tire, find out why the tire gauge climbs on the cable car with NASA’s atmosphere model, weigh bolts in water to name their metal, and track the oil through a fork damper’s ports. Ends with a printable Pressure Sheet.',
+    objectives: [
+      'Calculate pressure and density, convert between kPa, bar and psi, and tell gauge pressure from absolute pressure',
+      'Use Pascal’s principle to find a hydraulic brake’s force multiplication, the force–travel trade-off, and the force at the tire',
+      'Find the air pressure at altitude, a sealed tire’s gauge reading on the lift, pressure with depth, and a part’s density by weighing it in water',
+      'Use continuity to find the oil’s speed in a damper’s ports, and explain viscosity, damping and Bernoulli’s idea'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (4 lessons)',
+    parts: ['4 lessons', 'Patch bench', 'Brake bench', 'Lift ride', 'Parts box', 'Damper bench', 'Glacier Mechanic (12)', 'Pressure Sheet'],
+    skills: [...new Set(Object.values(GLACIER_TO_VALLEY).flat())],
+    stages: {
+      'phys1.pressure-and-density': { route: 'gate', label: 'Lesson 1: Start Gate' },
+      'phys1.fluids': { route: 'squeeze', label: 'Lesson 2: The Squeeze' },
+      'phys1.fluid-statics': { route: 'lift', label: 'Lesson 3: The Lift' },
+      'phys1.fluid-flow': { route: 'fork', label: 'Lesson 4: The Fork' }
+    },
+    tracking: { gameId: 'glacier-to-valley', questions: GLACIER_TO_VALLEY }
   },
   {
     id: 'intro-to-physics',

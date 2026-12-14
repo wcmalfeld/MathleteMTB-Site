@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 30 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 34 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | — |
-| 8 | Fluids, Pressure, and Hydraulics | 4 | — | — |
+| 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | — |
 | 9 | Thermal Physics | 5 | — | — |
 | 10 | Oscillations, Waves, and Sound | 4 | — | — |
 | 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
@@ -704,7 +704,8 @@ Density, pressure as force over area, units of pressure, and gauge versus absolu
 - `pressure-units`: Convert between pascals, kilopascals, bar and psi
 - `gauge-absolute`: Tell gauge pressure from absolute pressure
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 1: Start Gate (`#start`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pascal’s Principle and Hydraulic Brakes
@@ -723,7 +724,8 @@ How a fluid passes pressure along, hydraulic force multiplication and its cost i
 - `piston-travel`: Explain the trade-off between force and piston travel
 - `brake-chain`: Follow the force from lever to pads to tire through a whole brake
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Glacier to Valley (`learning-lab/glacier-to-valley/`) (home topic) → Lesson 2: The Squeeze (`#squeeze`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Fluid Statics, Altitude, and Buoyancy
@@ -741,7 +743,8 @@ Pressure with depth and height, the atmosphere’s pressure at altitude, and buo
 - `altitude`: Explain how air pressure falls with altitude and what that does to a gauge reading
 - `buoyancy`: Use Archimedes’ principle to find a buoyant force
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 3: The Lift (`#lift`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Fluid Flow and Damping
@@ -760,7 +763,8 @@ Continuity, viscosity, and why oil forced through a small port resists motion; a
 - `damper-flow`: Explain how a damper uses oil flow to resist motion
 - `bernoulli`: Describe Bernoulli’s principle qualitatively
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 4: The Fork (`#fork`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Thermal Physics

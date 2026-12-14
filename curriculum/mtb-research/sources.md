@@ -215,3 +215,14 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F9: USDA Forest Service, Trail Fundamentals, Design Parameters (Bicycle), pp. 53–54](https://www.fs.usda.gov/recreation/programs/trail-management/documents/trailfundamentals/03-TrailDesignParaHandout_Sec508_01-24-17_150dpi.pdf)
 - [R1: Regulation (EU) No 168/2013, Article 2(2)(h)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013R0168)
 - [R3: 15 U.S.C. § 2085(b), “Low-speed electric bicycles”](https://www.law.cornell.edu/uscode/text/15/2085)
+
+## Glacier to Valley
+
+- [F1: Megavalanche, Alpe d’Huez tourist office (the race, as context)](https://www.alpedhuez.com/?p=51626)
+- [F2: BIKE magazine, Legendary MTB Tours, Part 12: the Mégavalanche route from Alpe d’Huez](https://www.bike-magazin.de/en/tours/france/legendary-mtb-tours-part-12-the-megavalanche-route-from-alpe-d-huez/)
+- [F3: NASA Glenn Research Center, Earth Atmosphere Model, Metric Units](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html)
+- [F5: NIST Guide to the SI (SP 811), Appendix B.8, conversion factors](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+- [F6: NIST, X-Ray Mass Attenuation Coefficients, Table 1 (densities)](https://physics.nist.gov/PhysRefData/XrayMassCoef/tab1.html)
+- [F7: USGS Water Science School, Water Density](https://www.usgs.gov/special-topics/water-science-school/science/water-density)
+- [F12: K.H. Dijkman, Impact of bicycle tire parameter on the total rolling losses, MSc thesis, TU Delft, 2024 (abstract)](https://repository.tudelft.nl/record/uuid:7d45c36f-5df4-46bf-a526-b3f28a4a9fab)
+- [F14: L. Mordfin, NBSIR 75-786, National Bureau of Standards (now NIST), 1975, §10.5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-786.pdf)

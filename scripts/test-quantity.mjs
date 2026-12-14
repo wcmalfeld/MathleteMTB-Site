@@ -125,5 +125,18 @@ ok('rpm is a frequency, not an angular velocity (unchanged)', Q.checkQuantity({ 
 ok('quantityText: "0.12 kg·m²", "3.13 rad/s²", "2 kg·m²/s", "68 N·m", "10.6 mph"', Q.quantityText(0.12, 'kg·m²') === '0.12 kg·m²' && Q.quantityText(3.1268, 'rad/s²') === '3.13 rad/s²' && Q.quantityText(2, 'kg·m²/s') === '2 kg·m²/s' && Q.quantityText(68, 'N·m') === '68 N·m' && Q.quantityText(10.583, 'mph') === '10.6 mph');
 ok('ask.js passes a quantity item’s kind to the checker (a torque item)', /kind: q\.kind/.test(readFileSync(new URL('../learning-lab/lesson-kit/ask.js', import.meta.url), 'utf8')));
 
+// ---- fluids: pressure, area, volume and density (Physics Unit 8)
+const PK = { answer: 301.3, unit: 'kPa' };
+ok('A pressure key in kPa accepts kPa, bar, psi, MPa, Pa, N/m², N/mm² and atm', ['301 kPa', '3.01 bar', '43.7 psi', '0.301 MPa', '301300 Pa', '301 300 N/m²', '0.3013 N/mm²', '2.974 atm'].every(x => Q.checkQuantity(PK, x).correct), ['301 kPa', '3.01 bar', '43.7 psi', '0.301 MPa', '301300 Pa', '0.3013 N/mm²', '2.974 atm'].map(x => [x, Q.checkQuantity(PK, x).code]));
+ok('A pressure key: a force is wrong-unit; a bare number is no-unit', Q.checkQuantity(PK, '301 N').code === 'wrong-unit' && Q.checkQuantity(PK, '301').code === 'no-unit');
+ok('1 psi = 6.894 757 kPa and 1 bar = 100 kPa exactly (NIST SP 811)', Q.unitOf('psi').factor === 6894.757 && Q.unitOf('bar').factor === 1e5 && Q.unitOf('atm').factor === 101325);
+ok('Areas: 32.7 cm² = 0.003 27 m² = 3270 mm²; "cm2" and "sq cm" read as cm²', ['32.7 cm²', '0.00327 m²', '3270 mm²', '32.7 cm2', '32.7 cm^2', '32.7 sq cm'].every(x => Q.checkQuantity({ answer: 32.67, unit: 'cm²' }, x).correct));
+ok('Volumes: 20 cm³ = 20 mL = 20 cc = 0.02 L = 20 000 mm³', ['20 cm³', '20 mL', '20 ml', '20 cc', '0.02 L', '20 000 mm³', '20 cm3'].every(x => Q.checkQuantity({ answer: 20, unit: 'cm³' }, x).correct));
+ok('Densities: 0.85 g/cm³ = 0.85 g/mL = 850 kg/m³ = 0.85 kg/L; "kg/m3" reads as kg/m³', ['0.85 g/cm³', '0.85 g/mL', '850 kg/m³', '0.85 kg/L', '850 kg/m3', '0.85 g/cc'].every(x => Q.checkQuantity({ answer: 0.85, unit: 'g/cm³' }, x).correct));
+ok('The fluid kinds stay apart from each other and from length, mass and stiffness', Q.checkQuantity({ answer: 509, unit: 'mm³' }, '509 mm²').code === 'wrong-unit' && Q.checkQuantity({ answer: 509, unit: 'mm²' }, '509 mm').code === 'wrong-unit'
+  && Q.checkQuantity({ answer: 4.54, unit: 'g/cm³' }, '4.54 g').code === 'wrong-unit' && Q.checkQuantity({ answer: 6.29, unit: 'MPa' }, '6.29 N/mm').code === 'wrong-unit' && Q.unitOf('mm').kind === 'length' && Q.unitOf('N/mm').kind === 'stiffness');
+ok('A plain digit after a unit reads as a power, and the old spellings still work (m/s2, kg m2, rad/s2)', Q.unitOf('m/s2').kind === 'acceleration' && Q.unitOf('kg m2').kind === 'moment of inertia' && Q.unitOf('rad/s2').kind === 'angular acceleration' && Q.unitOf('kg*m2/s').kind === 'angular momentum');
+ok('quantityText: "206 kPa", "32.7 cm²", "509 mm³", "4.54 g/cm³", "6.29 MPa"', Q.quantityText(206.017, 'kPa') === '206 kPa' && Q.quantityText(32.667, 'cm²') === '32.7 cm²' && Q.quantityText(508.938, 'mm³') === '509 mm³' && Q.quantityText(4.54, 'g/cm³') === '4.54 g/cm³' && Q.quantityText(6.288, 'MPa') === '6.29 MPa');
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

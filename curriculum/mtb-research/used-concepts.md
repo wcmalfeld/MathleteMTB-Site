@@ -38,15 +38,16 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | Rider and bike as two bodies: a bunny hop's momentum, the pull between rider and bike and their center of mass (a published digitized hop over a 33 cm box), and drop-off landing forces from force platforms (a published three-height drop study) | Two Bodies (Physics, momentum, impulse and collisions: a fictional ride lab analysing two published studies) |
 | Trail design for speed: a designer's turns (switchbacks, a switchberm and an insloped berm), their radius, grip limit and design speed, grade reversals (a crest and a dip) and the normal force, the wheel's spin, and the same trail rebuilt on Mars and the Moon | Speed by Design (Physics, circular motion and gravitation: a fictional state park's new descent, the Corvid Line) |
 | An e-MTB's mid-drive motor: cadence and angular speed, pedal and motor torque against the EU and US power and speed limits, the drivetrain as a lever chain, climbing balance and pitch-over on steep grades, and the wheel's moment of inertia and spin-up | Assist Mode (Physics, rotation, torque and mechanical advantage: a fictional e-MTB test bench, the TR-1) |
+| A glacier-to-valley race as the setting (a real race named only as context): tire gauge vs absolute pressure at altitude on the cable car (NASA's atmosphere model), the tire's contact patch as load ÷ pressure, a hydraulic brake's force chain from lever to tire (piston sizes from a published brake), Archimedes on parts-box bolts, and a fork damper's oil flow through its ports | Glacier to Valley (Physics, fluids, pressure and hydraulics: a fictional team, Ardoise Racing) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
 - bike fit (frame geometry is now used: Drawing Board)
-- wheels, rotation and tire contact (wheel size, rollout and spoke holes are now used: Wheel Bench; tire contact patches and rotation speed are not)
+- wheels, rotation and tire contact (wheel size, rollout and spoke holes are now used: Wheel Bench; a first contact-patch estimate: Glacier to Valley; rotation speed is not)
 - trail drainage and water bars (cuts, culverts, drain dips and outlet sumps are now used: Runoff; water bars and rolling grade dips' hydraulics are not)
 - navigation and bearings (trail signs and a loop map are now used: Wayfinder; map scale and topographic sheets: Quad Sheet; bearings are not)
 - lighting for night riding
-- tire pressure and volume
+- tire volume (tire pressure, gauge vs absolute, is now used: Glacier to Valley)
 - trail-count and usage surveys
 - materials and load testing
 - lift and shuttle logistics
