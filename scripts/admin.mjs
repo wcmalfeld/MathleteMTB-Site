@@ -16,6 +16,9 @@
 //   node scripts/admin.mjs handled <inquiry-id>        mark an inquiry as handled
 //   node scripts/admin.mjs disable you@example.com     stop an account saving progress, but let it log in (needs accounts.sql)
 //   node scripts/admin.mjs enable you@example.com      undo "disable"
+//   node scripts/admin.mjs teachers                    self-signed-up teachers, and whether their answer keys are open
+//   node scripts/admin.mjs verify you@example.com      you've checked they teach: open the lesson plans' answer keys
+//   node scripts/admin.mjs unverify you@example.com    close them again
 //
 // Students and tutors (needs supabase/progress.sql; see docs/PROGRESS-TRACKING.md):
 //   node scripts/admin.mjs role you@example.com tutor   make an account a student, teacher, tutor or admin
@@ -175,6 +178,19 @@ async function setDisabled(email, on) {
     : `\n  ${email} can save progress again.\n`);
 }
 
+// profiles.teacher_verified_at (progress.sql): a self-signed-up teacher's
+// lesson plans come without answers until this is set (teacher-curriculum.sql).
+async function setVerified(email, on) {
+  const user = await requireUser(email);
+  const rows = await api('PATCH', `/rest/v1/profiles?user_id=eq.${user.id}`, { teacher_verified_at: on ? new Date().toISOString() : null }, { Prefer: 'return=representation' }).catch(e => {
+    if (/teacher_verified_at|PGRST204|42703/.test(e.message)) die('Run supabase/progress.sql and supabase/teacher-curriculum.sql in the Supabase SQL Editor first.');
+    throw e;
+  });
+  if (!rows.length) die(`${email} has no profile.`);
+  if (on && rows[0].role !== 'teacher') console.log(`\n  Note: ${email} is a ${rows[0].role}, not a teacher; this changes nothing until their role is teacher.`);
+  console.log(on ? `\n  Verified ${email}: the lesson plans' answer keys are open to them now.\n` : `\n  ${email}'s answer keys are closed again.\n`);
+}
+
 async function profileOf(email) {
   const user = await requireUser(email);
   await ensureProfile(user);
@@ -312,6 +328,26 @@ const commands = {
   },
 
   async disable(email) { await setDisabled(email, true); },
+  async verify(email) { await setVerified(email, true); },
+  async unverify(email) { await setVerified(email, false); },
+
+  async teachers() {
+    const rows = await api('GET', '/rest/v1/profiles?role=eq.teacher&account_source=eq.self&select=user_id,display_name,teacher_verified_at,terms_accepted_at&order=terms_accepted_at.desc').catch(e => {
+      if (/teacher_verified_at|account_source|42703|PGRST/.test(e.message)) die('Run supabase/progress.sql and supabase/accounts.sql in the Supabase SQL Editor first.');
+      throw e;
+    });
+    if (!rows.length) { console.log('\n  No self-signed-up teachers yet.\n'); return; }
+    const emails = new Map();
+    for (let page = 1; page < 100; page++) {
+      const users = (await api('GET', `/auth/v1/admin/users?page=${page}&per_page=200`)).users || [];
+      users.forEach(u => emails.set(u.id, u.email));
+      if (users.length < 200) break;
+    }
+    const waiting = rows.filter(r => !r.teacher_verified_at).length;
+    console.log(`\n  ${rows.length} self-signed-up teacher(s), ${waiting} waiting for answer keys:\n`);
+    for (const r of rows) console.log(`  ${r.teacher_verified_at ? 'verified ' + r.teacher_verified_at.slice(0, 10) : 'WAITING          '}  ${(emails.get(r.user_id) || '?').padEnd(36)} ${r.display_name}  (signed up ${String(r.terms_accepted_at || '').slice(0, 10)})`);
+    console.log('\n  Open their answer keys with: node scripts/admin.mjs verify <email>\n');
+  },
   async enable(email) { await setDisabled(email, false); },
 
   async reset(email) {
@@ -683,7 +719,7 @@ async function main() {
   }
   if (!BASE || !KEY) die('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env (see .env.example).');
   const isEmail = v => !!v && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-  if (['invite', 'create', 'grant', 'restore', 'revoke', 'disable', 'enable', 'reset', 'reset-link', 'role', 'name', 'goal', 'goals', 'coach', 'ride-plan', 'superadmin'].includes(cmd)) {
+  if (['invite', 'create', 'grant', 'restore', 'revoke', 'disable', 'enable', 'verify', 'unverify', 'reset', 'reset-link', 'role', 'name', 'goal', 'goals', 'coach', 'ride-plan', 'superadmin'].includes(cmd)) {
     if (!isEmail(args[0])) die(`Usage: ${cmd} <email>${cmd === 'role' ? ' <' + ROLES.join('|') + '>' : cmd === 'name' ? ' <first name>' : cmd === 'coach' ? ' <specialties...|off>' : cmd === 'ride-plan' ? ' <sessions> <what to practice>' : ''}`);
     args[0] = args[0].trim().toLowerCase();
   }

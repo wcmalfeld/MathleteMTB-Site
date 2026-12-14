@@ -103,6 +103,12 @@ async function main() {
   record('A teacher account: learning, role teacher, no private tools', a.ok && a.data.learning && a.data.role === 'teacher' && !a.data.individual, JSON.stringify(a.data));
   const tc = await rpc('teacher_curriculum_access', tTok);
   record('The teacher can read the lesson-plan library', !tc.ok || tc.data.teacher === true, tc.ok ? JSON.stringify(tc.data) : 'teacher-curriculum.sql not run');
+  record('…but answer keys stay closed until Mathlete verifies them', tc.ok && tc.data.answer_keys === false, tc.ok ? JSON.stringify(tc.data) : '');
+  const selfVerify = await call('PATCH', `/rest/v1/profiles?user_id=eq.${t.id}`, { token: tTok, body: { teacher_verified_at: new Date().toISOString() }, headers: { Prefer: 'return=representation' } });
+  record('A teacher can’t verify themselves', !selfVerify.ok || (Array.isArray(selfVerify.data) && selfVerify.data.length === 0), `HTTP ${selfVerify.status}`);
+  await admin('PATCH', `/rest/v1/profiles?user_id=eq.${t.id}`, { body: { teacher_verified_at: new Date().toISOString() }, headers: { Prefer: 'return=minimal' } });
+  const tc2 = await rpc('teacher_curriculum_access', tTok);
+  record('Once verified (admin.mjs verify), answer keys open', tc2.ok && tc2.data.answer_keys === true, tc2.ok ? JSON.stringify(tc2.data) : tc2.text);
 
   // 6. Name, data download, delete.
   const nm = await rpc('update_my_profile', sTok, { p_display_name: 'Tess' });

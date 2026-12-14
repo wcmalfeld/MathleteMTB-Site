@@ -41,14 +41,14 @@ async function load() {
     if (res.error) throw res.error;
     const out = res.data || {};
     if (out.status !== 'ok') return lockedMessage(out.status === 'missing' ? 'missing' : 'not_teacher');
-    show(out.lesson, out.review);
+    show(out.lesson, out.review, out.answer_keys !== false);
   } catch (e) {
     lockedMessage('error');
   }
 }
 
-function show(L, review) {
-  plan.replaceChildren(renderLesson(L));
+function show(L, review, answerKeys) {
+  plan.replaceChildren(renderLesson(L, { answerKeys }));
   if (review) plan.prepend(el('p', { class: 'tc-review-note' }, 'In review: only platform admins see this lesson until it’s published.'));
   document.documentElement.classList.add('tc-has-plan');
   wireTools(L);

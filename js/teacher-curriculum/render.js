@@ -43,6 +43,12 @@ function section(id, n, title, opts, ...kids) {
 function figure(g, caption) {
   return el('figure', { class: 'tc-figure' }, graphSvg(g, caption || 'Diagram'), caption ? el('figcaption', {}, R(caption)) : null);
 }
+// Answer keys are held back from self-signed-up teachers until Mathlete
+// verifies them: the database then sends the lesson without its answers
+// (lesson_without_answers(), supabase/teacher-curriculum.sql). KEYS says
+// which this page got; with it off, no answer toggles are drawn.
+let KEYS = true;
+const keyed = f => (KEYS ? f() : null);
 function reveal(label, ...kids) {
   // An expandable answer (PRD component 10). Teacher-only.
   return el('details', { class: 'tc-reveal', 'data-teacher': true }, el('summary', {}, label), el('div', { class: 'tc-reveal-body' }, kids));
@@ -124,7 +130,7 @@ function activity(L) {
       el('div', { class: 'tc-activity-col tc-activity-col--teacher', 'data-teacher': true }, el('h4', {}, 'Teacher instructions'), steps(A.teacher)),
       el('div', { class: 'tc-activity-col tc-activity-col--student' }, el('h4', {}, 'Student instructions'), steps(A.students))),
     el('div', { class: 'tc-investigate' }, el('h4', {}, 'Questions to investigate'),
-      el('ol', {}, A.investigate.map((q, i) => el('li', {}, R(q), reveal('Expected answer', P(A.answers[i])))))),
+      el('ol', {}, A.investigate.map((q, i) => el('li', {}, R(q), keyed(() => reveal('Expected answer', P(A.answers[i]))))))),
     el('div', { class: 'tc-outcomes' }, el('h4', {}, 'Expected learning outcomes'), el('ul', { class: 'tc-list' }, A.outcomes.map(o => el('li', {}, R(o))))));
 }
 
@@ -135,7 +141,7 @@ function guided(L) {
       el('span', { class: 'tc-tag' }, g.concept), g.mtb ? el('span', { class: 'tc-tag tc-tag--mtb' }, 'MTB') : null),
     P(g.q, 'tc-problem-q'),
     g.graph ? figure(g.graph, g.caption) : null,
-    reveal('Step-by-step solution', steps(g.steps), el('p', { class: 'tc-answer' }, el('span', {}, 'Answer: '), R(g.answer))))));
+    keyed(() => reveal('Step-by-step solution', steps(g.steps), el('p', { class: 'tc-answer' }, el('span', {}, 'Answer: '), R(g.answer)))))));
 }
 function practice(L) {
   let n = 0;
@@ -145,7 +151,7 @@ function practice(L) {
     return el('div', { class: 'tc-level' }, el('h3', { class: 'tc-level-title' }, label),
       el('ol', { class: 'tc-qlist', start: n + 1 }, items.map(p => { n++; return el('li', { class: 'tc-q' },
         P(p.q), p.graph ? figure(p.graph, p.caption) : null, el('div', { class: 'tc-workspace-lines', 'aria-hidden': 'true' }),
-        reveal('Answer', P(p.a), p.work ? steps(p.work) : null)); })));
+        keyed(() => reveal('Answer', P(p.a), p.work ? steps(p.work) : null))); })));
   });
 }
 function exitTicket(L) {
@@ -153,14 +159,14 @@ function exitTicket(L) {
     el('p', { class: 'tc-exit-n' }, 'Question ' + (i + 1)), P(x.q, 'tc-problem-q'),
     x.graph ? figure(x.graph, x.caption) : null,
     el('div', { class: 'tc-workspace-lines tc-workspace-lines--short', 'aria-hidden': 'true' }),
-    reveal('Answer and explanation', el('p', { class: 'tc-answer' }, el('span', {}, 'Answer: '), R(x.a)), P(x.why, 'tc-why')))));
+    keyed(() => reveal('Answer and explanation', el('p', { class: 'tc-answer' }, el('span', {}, 'Answer: '), R(x.a)), P(x.why, 'tc-why'))))));
 }
 
 // ---------- 11. teacher resources ----------
 function resources(L) {
   const R0 = L.resources;
   let n = 0;
-  const key = el('div', { class: 'tc-res-card tc-res-card--key' }, el('h3', {}, 'Answer key'),
+  const key = !KEYS ? el('div', { class: 'tc-res-card tc-res-card--key' }, el('h3', {}, 'Answer key'), P(LOCKED)) : el('div', { class: 'tc-res-card tc-res-card--key' }, el('h3', {}, 'Answer key'),
     el('p', { class: 'tc-mini' }, 'Independent practice'),
     el('ol', { class: 'tc-key' }, L.practice.map(p => { n++; return el('li', {}, R(p.a)); })),
     el('p', { class: 'tc-mini' }, 'Exit ticket'),
@@ -175,15 +181,18 @@ function resources(L) {
       el('p', { class: 'tc-mini' }, 'Extend'), el('ul', { class: 'tc-list' }, R0.extend.map(x => el('li', {}, R(x)))),
       R0.ell ? [el('p', { class: 'tc-mini' }, 'Language support'), el('ul', { class: 'tc-list' }, R0.ell.map(x => el('li', {}, R(x))))] : null),
     el('div', { class: 'tc-res-card' }, el('h3', {}, 'Challenge questions'),
-      el('ol', { class: 'tc-qlist' }, R0.challenge.map(c => el('li', { class: 'tc-q' }, P(c.q), reveal('Answer', P(c.a)))))),
+      el('ol', { class: 'tc-qlist' }, R0.challenge.map(c => el('li', { class: 'tc-q' }, P(c.q), keyed(() => reveal('Answer', P(c.a))))))),
     el('div', { class: 'tc-res-card tc-res-card--print' }, el('h3', {}, 'Printable student worksheet'),
       el('p', {}, 'The independent practice and exit ticket on their own, with room to work and no answers.'),
       el('button', { type: 'button', class: 'button button--ghost', 'data-print': 'worksheet' }, 'Print the worksheet')));
 }
 
 // ---------- the whole plan ----------
-export function renderLesson(L) {
+export const LOCKED = 'Answer keys open once we’ve checked that you teach. Email hello@mathletemtb.com from your school email address, or with your school’s name, and we’ll switch them on. Everything else in the plan is yours to use now.';
+export function renderLesson(L, opts = {}) {
+  KEYS = opts.answerKeys !== false;
   const frag = document.createDocumentFragment();
+  if (!KEYS) frag.append(el('aside', { class: 'tc-callout tc-callout--keys', role: 'note' }, el('p', { class: 'tc-callout-title' }, 'Answer keys are on their way'), P(LOCKED)));
   frag.append(
     section('objectives', 2, 'Learning objectives', {},
       el('p', { class: 'tc-sec-lead' }, 'By the end of this lesson, students will be able to:'),

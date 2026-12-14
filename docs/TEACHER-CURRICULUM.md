@@ -28,8 +28,16 @@ or a cloud drive): it is the only copy of the lesson sources.
 - Teachers: the full plan. A teacher is a platform admin, a direct account
   with role `tutor` or `admin`, or an owner/admin/instructor of an
   organization whose license includes `feature.teacher-curriculum` and has it
-  switched on. Students never are. The database decides (`is_teacher()`);
-  the page only asks `teacher_lesson(id)`, which returns nothing to anyone else.
+  switched on, or a self-signed-up `teacher` (docs/ACCOUNTS.md). Students never
+  are. The database decides (`is_teacher()`); the page only asks
+  `teacher_lesson(id)`, which returns nothing to anyone else.
+- Self-signed-up teachers get the plan **without its answers** (practice and
+  exit-ticket answers, guided solutions, activity and challenge answers) until
+  you verify them: `node scripts/admin.mjs teachers` lists who's waiting, and
+  `node scripts/admin.mjs verify <email>` opens their keys
+  (`profiles.teacher_verified_at`; `answer_keys_open()` and
+  `lesson_without_answers()` in teacher-curriculum.sql). A school instructor
+  gets them through the school's licence without this.
 - Lessons with status `review` are visible only to platform admins.
 
 ## Setting it up (once)

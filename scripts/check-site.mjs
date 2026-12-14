@@ -116,6 +116,10 @@ for (const page of ['dashboard.html', 'my-progress.html', 'review.html', 'goals.
   check('Accounts: sign-up asks role, then age before any details, and links the terms and privacy policy', su.indexOf('id="step-who"') > 0 && su.indexOf('id="step-who"') < su.indexOf('id="step-details"') && su.includes('href="terms.html"') && su.includes('href="privacy.html"') && su.includes('I&rsquo;m 18 or over and I teach or tutor.'));
   check('Accounts: an under-13 answer stores only a timestamp, never the birth details', /localStorage\.setItem\(BLOCK_KEY, String\(Date\.now\(\)\)\)/.test(sj) && (sj.match(/localStorage\.setItem/g) || []).length === 1 && sj.includes('Ask your teacher') === false && su.includes('Ask your teacher for a class code to join Mathlete.'));
   check('Accounts: auth.js asks the database who you are in one call (my_access), with a fallback', /sb\.rpc\('my_access'\)/.test(read('js/auth.js')) && read('js/auth.js').includes("'PGRST202'"));
+  const tcSql = read('supabase/teacher-curriculum.sql'), tcRender = read('js/teacher-curriculum/render.js');
+  check('Accounts: an unverified self-signed-up teacher gets lesson plans without answers (SQL trims them, the page draws no answer toggles)',
+    /if not public\.answer_keys_open\(\) then[\s\S]{0,120}lesson_without_answers\(r\.content\)/.test(tcSql) && /teacher_verified_at is null/.test(tcSql)
+    && (tcRender.match(/keyed\(\(\) => reveal\(/g) || []).length === 5 && !/[^d]\(\) => reveal|, reveal\('(Answer|Expected|Step)/.test(tcRender.replace(/keyed\(\(\) => reveal\(/g, '')));
   check('Accounts: the trigger accepts only student or teacher', /v_type not in \('student', 'teacher'\)/.test(read('supabase/accounts.sql')));
 }
 {

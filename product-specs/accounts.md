@@ -215,5 +215,6 @@ Each phase gets its own build write-up in `docs/` and passes check-site and ever
 - **Q2. Teacher lesson-plan library:** should self-signed-up teachers get it?
   - Recommended: **yes, read-only**, since it's what makes a free teacher account useful.
   - Alternative: members and school instructors only.
+  - **Decided 2026-12-13 (owner):** yes, read-only, but **answer keys wait until Mathlete verifies the teacher** (`admin.mjs verify`), because the teacher box is self-declared and a student could tick it. Teachers who come through a school's licence get keys without this.
 - **Q3. Free teacher limits:** 5 classes and 150 students (recommended), or something else.
 - **Q4. Data kept after a managed class is archived:** 12 months, then deleted (recommended).

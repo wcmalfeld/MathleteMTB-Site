@@ -9,7 +9,7 @@ and save progress. Under-13 students join later through a teacher's class code (
 | Account | How it's made | Saves progress | Private tools | Coaching, whiteboard | Lesson-plan library |
 |---|---|---|---|---|---|
 | Free student (13+) | `signup.html` | yes | no | no | overviews only |
-| Free teacher or tutor (18+) | `signup.html` | yes (their own) | no | no | yes, read-only |
+| Free teacher or tutor (18+) | `signup.html` | yes (their own) | no | no | yes, read-only; answer keys once verified |
 | Member (invited) | `admin.mjs invite` | yes | yes | yes | by role |
 | School member | an organization invitation | yes | no | yes (licensed) | by role |
 
@@ -48,6 +48,18 @@ The database decides all of this; the pages only show it.
 - Accounts made without these details (invitations, `admin.mjs`, the join Edge Function) are
   left alone.
 - An account made through the raw sign-up API without them gets no profile, and so no access.
+
+**Answer keys wait for verification.** Nothing proves a self-declared teacher teaches, so
+`teacher_lesson()` sends them each plan without its answers until you verify them:
+
+- What's held back: practice answers and working, exit-ticket answers and explanations,
+  guided-practice solutions, activity expected answers, challenge answers.
+- What stays: everything else, including the worked examples in the mathematical foundation.
+- The page shows a note asking them to email hello@mathletemtb.com from a school address or
+  with their school's name.
+- `node scripts/admin.mjs teachers` lists who's waiting; `verify <email>` opens their keys.
+- Tutors, admins, teachers you set by hand, and school instructors (through a licence) aren't
+  affected.
 
 **Deviations from the spec, for the owner:**
 
@@ -132,10 +144,12 @@ Videos:
 | `node scripts/admin.mjs enable <email>` | Undoes `disable`. |
 | `node scripts/admin.mjs revoke <email>` | Bans the login. Works for any account. |
 | `node scripts/admin.mjs role <email> teacher` | `teacher` is now an allowed role. |
+| `node scripts/admin.mjs teachers` | Self-signed-up teachers, and who's waiting for answer keys. |
+| `node scripts/admin.mjs verify <email>` / `unverify <email>` | Open or close a self-signed-up teacher's answer keys. |
 
 ## Tests
 
-- **Offline, PGlite database checks** (scratchpad harness, not in the repo): 47/47.
+- **Offline, PGlite database checks** (scratchpad harness, not in the repo): 56/56, including the answer-key rules. All 41 real lessons run through `lesson_without_answers()` with no answer left, and render with no errors and no answer toggles.
   - every sign-up rule
   - learner access, saving, rewards, goals and curriculum reads
   - the private bucket refused to learners

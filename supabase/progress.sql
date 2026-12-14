@@ -57,6 +57,9 @@ alter table public.profiles add column if not exists birth_year smallint;
 alter table public.profiles add column if not exists disabled boolean not null default false;
 alter table public.profiles add column if not exists terms_version text;
 alter table public.profiles add column if not exists terms_accepted_at timestamptz;
+-- When Mathlete checked that a self-signed-up teacher really teaches (admin.mjs verify).
+-- Until then their lesson plans come without answer keys (teacher-curriculum.sql).
+alter table public.profiles add column if not exists teacher_verified_at timestamptz;
 alter table public.profiles drop constraint if exists profiles_account_source_check;
 alter table public.profiles add constraint profiles_account_source_check check (account_source in ('invited', 'self', 'managed'));
 alter table public.profiles drop constraint if exists profiles_birth_year_check;

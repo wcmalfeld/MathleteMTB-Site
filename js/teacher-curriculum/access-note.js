@@ -15,7 +15,10 @@ async function check() {
     if (res.error) return;
     const p = document.createElement('p');
     p.className = 'tc-access-text';
-    if (res.data && res.data.teacher) {
+    if (res.data && res.data.teacher && res.data.answer_keys === false) {
+      box.classList.add('tc-access--ok');
+      p.textContent = 'You’re signed in as a teacher: every lesson plan and worksheet is open to you. Answer keys open once we’ve checked that you teach: email hello@mathletemtb.com from your school address, or with your school’s name.';
+    } else if (res.data && res.data.teacher) {
       box.classList.add('tc-access--ok');
       p.textContent = 'You’re signed in as a teacher: every lesson plan, worksheet and answer key is open to you.';
     } else {
