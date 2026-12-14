@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<title>Your Classes — Mathlete MTB</title>
+<meta name="description" content="Your Mathlete classes: class codes, login cards and each student's progress.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/lab.css?v=22">
+<link rel="stylesheet" href="css/student.css?v=6">
+<link rel="stylesheet" href="css/organization.css?v=2">
+<link rel="stylesheet" href="css/teacher.css?v=1">
+</head>
+<body class="lab">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
+    <ul class="nav-links">
+      <li><a href="index.html">The Lab</a></li>
+      <li><a href="classes/">Courses</a></li>
+      <li><a href="ski/">Ski</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
+      <li><a href="resources/">Resources</a></li>
+      <li><a href="about.html">About</a></li>
+      <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>
+      <li data-auth-show="signed-in" hidden><a href="#" data-logout>Log out</a></li>
+      <li class="nav-login" data-auth-show="guest"><a href="login.html">Log in</a></li>
+    </ul>
+    <a class="nav-book" href="book.html" data-track="book_cta_nav">Book a Session</a>
+  </div>
+</nav>
+
+<!-- Teacher dashboard (product-specs/accounts.md §8, docs/ACCOUNTS.md). Everything
+     below is drawn by js/teacher.js from supabase/classes.sql, which only ever
+     returns the signed-in teacher's own classes. -->
+<main id="main">
+
+<header class="page-head lab-head student-head">
+  <div class="wrap">
+    <p class="eyebrow">Teaching</p>
+    <h1 class="page-title" id="student-title">Your Classes</h1>
+    <p class="hero-lede" id="student-lede">Loading&hellip;</p>
+  </div>
+</header>
+
+<div id="student-main" aria-live="polite">
+  <section class="student-state"><div class="wrap"><p class="meta">Loading&hellip;</p></div></section>
+</div>
+<noscript><section class="student-state"><div class="wrap"><p>This page needs JavaScript.</p></div></section></noscript>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
+    <span class="footer-links">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="account.html">Change password</a>
+    </span>
+  </div>
+</footer>
+
+<script src="js/tools-config.js?v=15" defer></script>
+<script src="js/supabase-config.js?v=7" defer></script>
+<script src="js/auth.js?v=9" defer></script>
+<script src="js/my-course.js?v=1" defer></script>
+<script src="js/student.js?v=9" defer></script>
+<script src="js/teacher.js?v=1" defer></script>
+</body>
+</html>

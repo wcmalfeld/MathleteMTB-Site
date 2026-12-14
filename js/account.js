@@ -78,6 +78,8 @@
     }
 
     if (managed) {
+      // A class login's address is a placeholder nobody needs to see.
+      $('account-email').textContent = 'Signed in with a class login' + (st.name ? ' as ' + st.name : '') + '.';
       $('managed-note').hidden = false;
       $('data-section').hidden = false;
       wireDownload(sb);

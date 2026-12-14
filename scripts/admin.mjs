@@ -19,6 +19,8 @@
 //   node scripts/admin.mjs teachers                    self-signed-up teachers, and whether their answer keys are open
 //   node scripts/admin.mjs verify you@example.com      you've checked they teach: open the lesson plans' answer keys
 //   node scripts/admin.mjs unverify you@example.com    close them again
+//   node scripts/admin.mjs purge-managed               list class-login (under-13) accounts due for deletion
+//   node scripts/admin.mjs purge-managed --yes         delete them (their classes archived 12+ months ago)
 //
 // Students and tutors (needs supabase/progress.sql; see docs/PROGRESS-TRACKING.md):
 //   node scripts/admin.mjs role you@example.com tutor   make an account a student, teacher, tutor or admin
@@ -349,6 +351,18 @@ const commands = {
     console.log('\n  Open their answer keys with: node scripts/admin.mjs verify <email>\n');
   },
   async enable(email) { await setDisabled(email, false); },
+
+  // Q4 (product-specs/accounts.md): class-login accounts go 12 months after
+  // their class is archived. Dry run unless --yes.
+  async 'purge-managed'(flag) {
+    const yes = flag === '--yes';
+    const out = await api('POST', '/rest/v1/rpc/purge_managed_accounts', { p_dry_run: !yes }).catch(e => {
+      if (/purge_managed_accounts|PGRST202/.test(e.message)) die('Run supabase/classes.sql in the Supabase SQL Editor first.');
+      throw e;
+    });
+    if (yes) console.log(`\n  Deleted ${out.count} class-login account(s) whose classes were archived 12+ months ago.\n`);
+    else console.log(`\n  ${out.count} class-login account(s) are due for deletion.${out.count ? ' Delete them with: node scripts/admin.mjs purge-managed --yes' : ''}\n`);
+  },
 
   async reset(email) {
     await requireUser(email);

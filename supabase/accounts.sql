@@ -193,7 +193,7 @@ begin
       ('student_goals', 'student_id'), ('student_tutors', 'student_id'),
       ('reward_profiles', 'user_id'), ('reward_ledger', 'user_id'), ('reward_days', 'user_id'),
       ('reward_user_achievements', 'user_id'), ('reward_user_items', 'user_id'), ('reward_notices', 'user_id'),
-      ('organization_memberships', 'user_id'), ('lab_state', 'student_id'),
+      ('organization_memberships', 'user_id'), ('lab_state', 'student_id'), ('class_members', 'user_id'),
       ('athlete_coaches', 'athlete_id'), ('athlete_goals', 'athlete_id'), ('athlete_goal_steps', 'athlete_id'),
       ('training_items', 'athlete_id'), ('training_logs', 'athlete_id'),
       ('whiteboard_sessions', 'student_id'), ('whiteboard_participants', 'user_id')

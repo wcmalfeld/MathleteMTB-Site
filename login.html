@@ -91,6 +91,41 @@
         <button class="link-button" type="button" id="resend-button">Send the confirmation link again</button>
       </div>
       <p class="form-note">New here? <a href="signup.html">Create an account</a>. It&rsquo;s free.</p>
+      <p class="form-note">Got a login card from your teacher? Use <a href="#class">Class login</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Class login: students whose teacher made their account (under 13) sign in
+     with the class code, username and password on their login card. js/login.js
+     asks the database for the account (supabase/classes.sql, class_login_email). -->
+<section class="section" id="class" aria-labelledby="class-title">
+  <div class="wrap split">
+    <h2 class="label split-label" id="class-title">Class login</h2>
+    <div class="form-panel">
+      <div class="notice" id="class-notice" role="status" aria-live="polite" hidden></div>
+      <form class="form" id="class-form" novalidate>
+        <p class="form-note">For students with a login card from their teacher.</p>
+        <div class="field">
+          <label for="class-code">Class code</label>
+          <input class="input input--code" id="class-code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" maxlength="12" required>
+        </div>
+        <div class="field">
+          <label for="class-username">Username</label>
+          <input class="input" id="class-username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" required>
+        </div>
+        <div class="field">
+          <label for="class-password">Password</label>
+          <input class="input" id="class-password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="field" id="class-captcha-field" hidden>
+          <div id="class-captcha"></div>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit" id="class-button">Log in to my class</button>
+        </div>
+        <p class="form-note">Forgot your password? Ask your teacher for a new login card.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -111,6 +146,6 @@
 <script src="js/supabase-config.js?v=7" defer></script>
 <script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
-<script src="js/login.js?v=10" defer></script>
+<script src="js/login.js?v=11" defer></script>
 </body>
 </html>

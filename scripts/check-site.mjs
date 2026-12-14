@@ -132,14 +132,41 @@ for (const page of ['dashboard.html', 'my-progress.html', 'review.html', 'goals.
   const ls = read('js/lab-state.js');
   check('Accounts: lab-state.js builds its dialog without HTML strings, and newer-wins saving is in the database', !/innerHTML|insertAdjacentHTML|document\.write/.test(ls)
     && /where l\.client_updated_at <= excluded\.client_updated_at/.test(read('supabase/accounts.sql')));
+  // Phase C: teachers and classes (supabase/classes.sql, docs/ACCOUNTS.md).
+  {
+    const cls = read('supabase/classes.sql'), fn = read('supabase/functions/class-students/index.ts');
+    check('Classes: every class table has row-level security and no table grants',
+      ['classes', 'class_members', 'class_code_tries'].every(t => cls.includes(`alter table public.${t} enable row level security`))
+      && /revoke all on public\.classes, public\.class_members, public\.class_code_tries from anon, authenticated/.test(cls) && !/grant (select|insert|update|delete)[^;]*public\.class/.test(cls));
+    check('Classes: codes use the 31-character alphabet with no look-alikes (0/O, 1/I/L)',
+      (() => { const a = (cls.match(/a text := '([A-Z0-9]+)';/) || [])[1] || ''; return a.length === 31 && new Set(a).size === 31 && !/[01ILO]/.test(a) && /\[ABCDEFGHJKMNPQRSTUVWXYZ2-9\]\{8\}/.test(cls); })());
+    check('Classes: wrong codes are counted (join returns, never raises, on a miss) and gated',
+      /class_code_gate\('join'\)/.test(cls) && /class_code_note\('join', false\)/.test(cls) && /class_code_gate\('login'\)/.test(cls));
+    check('Classes: only Class login is open to signed-out visitors',
+      /grant execute on function public\.class_login_email\(text, text\) to anon, authenticated;/.test(cls)
+      && (cls.match(/to anon/g) || []).length === 1);
+    check('Classes: managed accounts can\'t change their own password or email (auth.users guard)',
+      /create trigger mathlete_guard_managed\s+before update on auth\.users/.test(cls) && /password_reset_until/.test(cls));
+    check('Classes: the teacher\'s own organization carries no licence (no subscription is made)',
+      !/insert into public\.subscriptions/.test(cls) && /personal_teacher/.test(read('supabase/organizations.sql')));
+    check('Classes: a class teacher\'s students come through my_student_ids() (progress.sql)',
+      /from public\.class_members t\s+join public\.class_members m on m\.class_id = t\.class_id and m\.role = 'student'/.test(read('supabase/progress.sql')));
+    check('Classes: the Edge Function decides nothing itself (asks prepare/begin as the teacher) and never stores passwords',
+      /asTeacher\('prepare_managed_students'/.test(fn) && /asTeacher\('begin_managed_reset'/.test(fn) && /students\.mathletemtb\.invalid/.test(fn)
+      && !/console\.(log|info)\([^)]*password/.test(fn) && !/rest\/v1\/(profiles|class)/.test(fn));
+    check('Classes: teacher.html, Class login and the dashboard are wired',
+      existsSync(root + 'teacher.html') && /src="js\/teacher\.js\?v=\d+"/.test(read('teacher.html')) && read('teacher.html').indexOf('src="js/student.js') < read('teacher.html').indexOf('src="js/teacher.js')
+      && /id="class-form"/.test(read('login.html')) && /class_login_email/.test(read('js/login.js'))
+      && /join_class/.test(read('js/dashboard.js')) && /href: 'teacher\.html'/.test(read('js/dashboard.js')));
+  }
   check('Accounts: the trigger accepts only student or teacher', /v_type not in \('student', 'teacher'\)/.test(read('supabase/accounts.sql')));
 }
 {
   // Text from the database must never be inserted as HTML on these pages.
-  const unsafe = ['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/org.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js'].filter(f => /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read(f)));
+  const unsafe = ['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/org.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js', 'js/teacher.js'].filter(f => /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read(f)));
   check('Student pages never build HTML from data (text only)', unsafe.length === 0, unsafe.join(', '));
-  const sql = ['setup', 'progress', 'accounts', 'organizations', 'resources', 'curriculum'].map(f => read(`supabase/${f}.sql`)).join('\n');
-  const calls = [...new Set(['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/progress.js', 'js/org.js', 'js/auth.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js', 'js/classes.js', 'supabase/functions/invite/index.ts', 'supabase/functions/join/index.ts'].flatMap(f => [...read(f).matchAll(/\.rpc\(([^,)]+)[,)]/g)].flatMap(m => [...m[1].matchAll(/'([a-z]+_[a-z_]+)'/g)].map(x => x[1]))))];
+  const sql = ['setup', 'progress', 'accounts', 'organizations', 'resources', 'curriculum', 'classes'].map(f => read(`supabase/${f}.sql`)).join('\n');
+  const calls = [...new Set(['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/progress.js', 'js/org.js', 'js/auth.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js', 'js/classes.js', 'js/teacher.js', 'supabase/functions/invite/index.ts', 'supabase/functions/join/index.ts'].flatMap(f => [...read(f).matchAll(/\.rpc\(([^,)]+)[,)]/g)].flatMap(m => [...m[1].matchAll(/'([a-z]+_[a-z_]+)'/g)].map(x => x[1]))))];
   const missing = calls.filter(fn => !sql.includes(`function public.${fn}(`));
   check(`Every database function the pages call exists in supabase/ (${calls.join(', ')})`, calls.length >= 7 && missing.length === 0, missing.join(', '));
 }

@@ -127,25 +127,38 @@ as $$
   where p.user_id = auth.uid() and public.has_learning_access();
 $$;
 
--- Students the signed-in tutor is assigned to (every student, for an admin).
+-- Students the signed-in tutor is assigned to (every student, for an admin),
+-- and the students of every class the signed-in person teaches (classes.sql,
+-- once that file has been run). Everything a tutor may see of a student
+-- (their dashboard, answers, sessions, goals) follows from this list.
 create or replace function public.my_student_ids()
 returns setof uuid
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  select s.user_id
-  from public.profiles me
-  join public.profiles s on s.role = 'student'
-  where me.user_id = auth.uid()
-    and public.has_learning_access()
-    and (
-      me.role = 'admin'
-      or (me.role = 'tutor' and exists (
-            select 1 from public.student_tutors st
-            where st.tutor_id = me.user_id and st.student_id = s.user_id and st.active))
-    );
+begin
+  if auth.uid() is null or not public.has_learning_access() then return; end if;
+  return query
+    select s.user_id
+    from public.profiles me
+    join public.profiles s on s.role = 'student'
+    where me.user_id = auth.uid()
+      and (
+        me.role = 'admin'
+        or (me.role = 'tutor' and exists (
+              select 1 from public.student_tutors st
+              where st.tutor_id = me.user_id and st.student_id = s.user_id and st.active))
+      );
+  if to_regclass('public.class_members') is not null then
+    return query
+      select distinct m.user_id
+      from public.class_members t
+      join public.class_members m on m.class_id = t.class_id and m.role = 'student'
+      where t.user_id = auth.uid() and t.role = 'teacher';
+  end if;
+end;
 $$;
 
 -- Tutors actively assigned to the signed-in student.

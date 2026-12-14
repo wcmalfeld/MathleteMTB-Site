@@ -1,4 +1,5 @@
-// Login page: email + password sign-in, and "forgot password".
+// Login page: email + password sign-in, "forgot password", and Class login
+// (class code + username + password, for accounts a teacher made).
 (function () {
   'use strict';
   var A = window.MathleteAuth;
@@ -142,6 +143,62 @@
       if (forgotCaptcha) forgotCaptcha.reset();
     });
   });
+
+  // ---------- Class login ----------
+  // The database turns class code + username into the account's hidden
+  // address (classes.sql, class_login_email); the password and captcha are
+  // then checked by the normal sign-in. A wrong code, username or password
+  // all get the same answer.
+  var classForm = document.getElementById('class-form');
+  var classButton = document.getElementById('class-button');
+  var classNotice = document.getElementById('class-notice');
+  var classCaptcha = A.mountCaptcha(document.getElementById('class-captcha'));
+  document.getElementById('class-captcha-field').hidden = !classCaptcha.enabled;
+  function classShow(kind, text) {
+    classNotice.className = 'notice notice--' + kind;
+    classNotice.textContent = text;
+    classNotice.setAttribute('role', kind === 'error' ? 'alert' : 'status');
+    classNotice.hidden = false;
+  }
+  var WRONG = 'That class code, username and password don’t match. Check your login card and try again.';
+  classForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = classForm.code.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    var username = classForm.username.value.trim().toLowerCase();
+    var password = classForm.password.value;
+    if (code.length !== 8 || !username || !password) return classShow('error', 'Type the class code (8 letters and numbers), your username and your password.');
+    if (classCaptcha.enabled && !classCaptcha.token()) return classShow('error', 'Complete the anti-spam check first.');
+    classButton.disabled = true;
+    classButton.textContent = 'Logging in…';
+    A.client().then(function (sb) {
+      return sb.rpc('class_login_email', { p_code: code, p_username: username });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      if (!r.data || !r.data.ok) { classShow('error', (r.data && r.data.error) || WRONG); return; }
+      return A.signIn(r.data.email, password, classCaptcha.token()).then(function (res) {
+        if (res.error) {
+          if (/captcha/i.test(res.error.message || '')) classShow('error', 'The anti-spam check didn’t go through. Try it again.');
+          else if (res.error.status === 429) classShow('error', 'Too many tries. Wait a minute and try again.');
+          else classShow('error', WRONG);
+          return;
+        }
+        return A.status({ force: true }).then(function (st) {
+          if (st.member) { location.replace(next); return; }
+          return A.signOut().then(function () { classShow(MESSAGES.unauthorized[0], 'This class login can’t be used right now. Ask your teacher.'); });
+        });
+      });
+    }).catch(function () {
+      classShow('error', 'Couldn’t reach the login service. Check your connection and try again.');
+    }).then(function () {
+      classButton.disabled = false;
+      classButton.textContent = 'Log in to my class';
+      classForm.password.value = '';
+      classCaptcha.reset();
+    });
+  });
+  // The login card's code may come in the link (login.html?class=ABCD2345#class).
+  var cardCode = (params.get('class') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  if (cardCode.length === 8) classForm.code.value = cardCode.slice(0, 4) + '-' + cardCode.slice(4);
 
   // Resend the sign-up confirmation (after "Email not confirmed").
   resendButton.addEventListener('click', function () {

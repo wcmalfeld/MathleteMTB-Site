@@ -233,9 +233,11 @@
     }).catch(function () { /* the switcher is optional */ });
   }
 
-  // The dashboard document for the signed-in student (one request).
-  function loadDashboard(sb) {
-    return sb.rpc('student_dashboard').then(function (res) {
+  // The dashboard document for the signed-in student (one request), or for
+  // one of their students when a teacher or tutor passes a student id (the
+  // database refuses anyone else's).
+  function loadDashboard(sb, studentId) {
+    return sb.rpc('student_dashboard', studentId ? { p_student: studentId } : {}).then(function (res) {
       if (res.error) throw res.error;
       if (res.data && res.data.settings) timeZone = res.data.settings.timezone;
       return res.data;

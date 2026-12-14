@@ -89,6 +89,10 @@ create table if not exists public.organization_memberships (
 );
 -- When the owner finished the getting-started steps (PRD 2.6). Null = not yet.
 alter table public.organizations add column if not exists setup_completed_at timestamptz;
+-- A self-signed-up teacher's own organization ("Your classes", classes.sql):
+-- the teacher it belongs to. It holds their classes and carries no licence.
+alter table public.organizations add column if not exists personal_teacher uuid references auth.users (id) on delete set null;
+create unique index if not exists organizations_personal_teacher_idx on public.organizations (personal_teacher) where personal_teacher is not null and status <> 'archived';
 
 create index if not exists organization_memberships_user_idx on public.organization_memberships (user_id) where status = 'active';
 create index if not exists organization_memberships_org_idx on public.organization_memberships (organization_id, role, status);
@@ -360,7 +364,8 @@ returns jsonb language sql stable security definer set search_path = '' as $$
            order by o.name), '[]'::jsonb)
   from public.organization_memberships m
   join public.organizations o on o.id = m.organization_id
-  where m.user_id = auth.uid() and m.status = 'active' and o.status <> 'archived' and public.has_live_session();
+  where m.user_id = auth.uid() and m.status = 'active' and o.status <> 'archived' and public.has_live_session()
+    and o.personal_teacher is null;   -- a teacher's own classes live on teacher.html, not in the switcher
 $$;
 
 -- An organization's overview (owners, admins, platform admins).

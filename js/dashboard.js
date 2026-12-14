@@ -2,9 +2,18 @@
 // skills and recent activity, all from one request: the database
 // function student_dashboard() (supabase/progress.sql), which only ever
 // returns the signed-in student's own records.
+//
+// A teacher or tutor opens one student's dashboard with ?student=<id>
+// (teacher.html): the same page, read-only, without the student's own
+// links. The database decides whether they may (my_student_ids()).
+// Students also see their classes here and join one with a code
+// (supabase/classes.sql); teachers get a link to teacher.html.
 (function () {
   'use strict';
   var S = window.MathleteStudent, el = S.el;
+  var params = new URLSearchParams(location.search);
+  var VIEW = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.get('student') || '') ? params.get('student') : null;
+  var FROM = /^[0-9a-f-]{36}$/i.test(params.get('class') || '') ? params.get('class') : null;
 
   function section(id, title, note) {
     var body = el('div');
@@ -42,7 +51,7 @@
            w.questions ? w.first_correct + ' of ' + w.questions + (w.questions < d.settings.min_sample ? ' (a small sample)' : '') : 'no questions yet', !w.questions),
       stat('Practice sessions', String(w.sessions), w.completed ? S.plural(w.completed, 'challenge') + ' finished' : null, !w.sessions),
       stat('Waiting for review', String(d.review.waiting),
-           d.review.waiting ? el('a', { href: 'review.html' }, 'Review them') : (d.review.corrected ? S.plural(d.review.corrected, 'mistake') + ' corrected so far' : 'nothing to fix'), !d.review.waiting),
+           d.review.waiting ? (VIEW ? S.plural(d.review.waiting, 'mistake') + ' to fix' : el('a', { href: 'review.html' }, 'Review them')) : (d.review.corrected ? S.plural(d.review.corrected, 'mistake') + ' corrected so far' : 'nothing to fix'), !d.review.waiting),
       // Counted only between one answer and the next, so an open tab adds nothing.
       stat('Time practicing', mins ? (mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + ' min') : '—',
            mins ? 'spent answering questions' : 'shows once you answer a few in a row', !mins)));
@@ -84,7 +93,8 @@
       el('p', { class: 'rec-kicker' }, kicker + (time ? ' · ' + time : '')),
       el('h3', { class: 'rec-title' }, title),
       el('p', { class: 'rec-why' }, why),
-      el('a', { class: 'read-link', href: href }, link, el('span', { 'aria-hidden': 'true' }, ' →'))));
+      // A teacher viewing a student: review.html would show the teacher's own mistakes.
+      VIEW && r.type === 'review' ? null : el('a', { class: 'read-link', href: href }, link, el('span', { 'aria-hidden': 'true' }, ' →'))));
   }
 
   function sessionRow(s) {
@@ -109,7 +119,87 @@
     return sec;
   }
 
-  function render(d, goals, sb) {
+  // ---------- classes ----------
+  function classesSection(sb, data) {
+    var sec = section('classes-title', 'Your classes');
+    var msg = el('div', { 'aria-live': 'polite' });
+    var say = function (kind, text) { S.clear(msg); if (text) msg.appendChild(el('div', { class: 'notice notice--' + kind, role: kind === 'error' ? 'alert' : 'status' }, text)); };
+    sec.body.appendChild(msg);
+    if (data.classes.length) {
+      sec.body.appendChild(el('ul', { class: 'dash-classes' }, data.classes.map(function (c) {
+        var leave = null;
+        if (c.via === 'code') {
+          leave = el('button', { class: 'link-button', type: 'button' }, 'Leave');
+          leave.addEventListener('click', function () {
+            if (!window.confirm('Leave ' + c.name + '? Your teacher will stop seeing your progress. You can join again with the code.')) return;
+            leave.disabled = true;
+            sb.rpc('leave_class', { p_class: c.id }).then(function (r) { if (r.error) throw r.error; location.reload(); })
+              .catch(function () { leave.disabled = false; say('error', 'Couldn’t leave the class. Try again.'); });
+          });
+        }
+        return el('li', null,
+          el('span', null, c.name, c.teachers.length ? el('span', { class: 'meta' }, ' · ' + c.teachers.join(', ')) : null),
+          leave);
+      })));
+      sec.body.appendChild(el('p', { class: 'student-note' }, 'Your teacher sees your progress in these classes: your answers, the labs you’ve started and finished, and how often you’re right on the first try.'));
+    }
+    if (data.can_join) {
+      var input = el('input', { class: 'input input--code', id: 'join-code', name: 'code', type: 'text', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: '12' });
+      var button = el('button', { class: 'button', type: 'submit' }, 'Join');
+      var form = el('form', { class: 'dash-join', novalidate: true },
+        el('div', { class: 'field' }, el('label', { for: 'join-code' }, 'Join a class: type the code from your teacher'), input), button);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var code = input.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        if (code.length !== 8) return say('error', 'A class code has 8 letters and numbers.');
+        button.disabled = true;
+        sb.rpc('join_class', { p_code: code }).then(function (r) {
+          if (r.error) throw r.error;
+          if (!r.data.ok) return say('error', r.data.error);
+          say('success', (r.data.already ? 'You’re already in ' : 'You’ve joined ') + r.data.class.name + '.');
+          setTimeout(function () { location.reload(); }, 1200);
+        }).catch(function (err) { say('error', (err && err.code === 'PT403' && err.message) || 'Couldn’t join just now. Try again.'); })
+          .then(function () { button.disabled = false; });
+      });
+      sec.body.appendChild(form);
+    }
+    return sec;
+  }
+  function teachingSection() {
+    var sec = section('teaching-title', 'Teaching');
+    sec.body.appendChild(el('p', null, el('a', { class: 'button', href: 'teacher.html' }, 'Go to your classes')));
+    sec.body.appendChild(el('p', { class: 'student-note' }, 'Make classes, share codes or print login cards, and see each student’s progress.'));
+    return sec;
+  }
+
+  // ---------- one student, opened by their teacher or tutor ----------
+  function renderView(d) {
+    var main = document.getElementById('student-main');
+    var name = d.student && d.student.display_name ? d.student.display_name : 'Student';
+    document.getElementById('student-title').textContent = name + '’s dashboard';
+    document.title = name + '’s dashboard — Mathlete MTB';
+    document.getElementById('student-lede').textContent = 'What ' + name + ' has practised: this week, skills and recent activity. Practice indicators, not grades.';
+    var tabs = document.getElementById('student-tabs');
+    if (tabs) tabs.hidden = true;
+    S.clear(main);
+    main.appendChild(el('div', { class: 'wrap dash-viewing' }, el('a', { class: 'read-link', href: FROM ? 'teacher.html?class=' + encodeURIComponent(FROM) : 'teacher.html' },
+      el('span', { 'aria-hidden': 'true' }, '← '), FROM ? 'Back to the class' : 'Back to your classes')));
+    main.appendChild(weekSection(d));
+    var next = section('next-title', 'Suggested next steps', 'As ' + name + ' sees them');
+    next.body.appendChild(el('ul', { class: 'rec-list' }, d.recommendations.map(recCard)));
+    main.appendChild(next);
+    var skills = section('skills-title', 'Skills', 'Right on the first try, last ' + d.settings.window_days + ' days');
+    if (d.skills.length) skills.body.appendChild(el('ul', { class: 'skill-list' }, d.skills.map(function (s) { return S.skillRow(s, d.settings, true); })));
+    else skills.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, 'No skills to show yet.')));
+    main.appendChild(skills);
+    var recent = section('recent-title', 'Recent activity');
+    if (d.recent.length) recent.body.appendChild(el('ul', { class: 'rows' }, d.recent.map(sessionRow)));
+    else recent.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, 'No practice sessions yet.')));
+    main.appendChild(recent);
+    main.hidden = false;
+  }
+
+  function render(d, goals, sb, classes, teaches) {
     var main = document.getElementById('student-main');
     var name = d.student && d.student.display_name ? d.student.display_name : 'Mathlete';
     document.getElementById('student-title').textContent = 'Welcome back, ' + name + '.';
@@ -131,6 +221,8 @@
     var next = section('next-title', 'Next steps');
     next.body.appendChild(el('ul', { class: 'rec-list' }, d.recommendations.map(recCard)));
     main.appendChild(next);
+    if (teaches) main.appendChild(teachingSection());
+    if (classes && (classes.classes.length || classes.can_join)) main.appendChild(classesSection(sb, classes));
 
     var skills = section('skills-title', 'Skills', 'Right on the first try, last ' + d.settings.window_days + ' days');
     if (d.skills.length) {
@@ -157,10 +249,13 @@
   }
 
   S.ready('dashboard').then(function (ctx) {
-    // Goals are a bonus on this page: if they can't be loaded, show the rest.
+    if (VIEW) return S.loadDashboard(ctx.sb, VIEW).then(renderView);
+    // Goals and classes are a bonus on this page: if they can't be loaded, show the rest.
     var goals = ctx.sb.rpc('student_goals').then(function (r) { return r.error ? [] : r.data; }, function () { return []; });
-    return Promise.all([S.loadDashboard(ctx.sb), goals]).then(function (r) {
-      render(r[0], r[1], ctx.sb);
+    var classes = ctx.sb.rpc('my_classes').then(function (r) { return r.error ? null : r.data; }, function () { return null; });
+    var teaches = window.MathleteAuth.status().then(function (st) { return ['teacher', 'tutor', 'admin'].indexOf(st.role) >= 0; }, function () { return false; });
+    return Promise.all([S.loadDashboard(ctx.sb), goals, classes, teaches]).then(function (r) {
+      render(r[0], r[1], ctx.sb, r[2], r[3]);
       // The school the student is working in (branding, what it has switched on).
       if (window.MathleteOrg && window.MathleteOrg.mountSchool) window.MathleteOrg.mountSchool(ctx.sb, document.getElementById('student-main'));
     });

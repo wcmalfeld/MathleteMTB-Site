@@ -105,6 +105,8 @@ It has two functions, `get_lab_state(lab)` and `save_lab_state(lab, state, updat
 
 ## 8. Teachers and classes (Phase C)
 
+*Built 2026-12-13: see docs/ACCOUNTS.md → "Teachers and classes (Phase C)".*
+
 **Where classes live.** Every class belongs to an organization, so the school rules already built (licences, resources, privacy between schools) apply as they are:
 - A **school** instructor creates classes inside the school's organization.
 - A **self-signed-up teacher** gets their own small organization on first sign-in: type `educational`, the free `teacher` plan, the teacher as owner. They never need to see the word "organization": the page calls it "Your classes".
