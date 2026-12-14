@@ -276,7 +276,7 @@ Videos:
 7. **Edge Function `class-students`** (Phase C): Edge Functions → Deploy a new function → name
    `class-students` → paste `supabase/functions/class-students/index.ts`. Leave **Verify JWT on**.
    Secret `SITE_URL` (already set for `invite`).
-8. **Test:** run `node scripts/test-signup.mjs` against the live project. It makes throwaway
+8. **Test:** run `node scripts/test-classes.mjs` for Phase C, and `node scripts/test-signup.mjs` against the live project. It makes throwaway
    accounts through the admin API and deletes them. No emails are sent.
 
 ## Admin
@@ -352,6 +352,19 @@ Videos:
   - a class login's account page
   - 390 px
 - **check-site:** 9 Phase C checks.
+- **Phase C, live:** `node scripts/test-classes.mjs` (needs `classes.sql` and the deployed
+  `class-students` function; run it before Captcha is switched on). It walks the spec's "done
+  when" against the real project, with the real Edge Function:
+  - a teacher's own space, the consent rule, three login cards
+  - Class login and the decoy; the class login signs in and works
+  - what a class login can't change, including its password and email in Supabase Auth itself
+  - a 13+ student joins by code
+  - the class view, the student's dashboard
+  - isolation from a second teacher, a student and signed-out visitors
+  - reset, rename, delete, a new code, joining switched off, remove
+  - the audit log, purge (dry run only), and deleting the teacher
+  It cleans up every account, class and organization it makes, and keeps wrong codes to a few
+  so your network isn't rate-limited.
 - **Live:** `scripts/test-signup.mjs`. Not run. It's a live suite, so run it only on purpose.
 
 ## Files
