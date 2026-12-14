@@ -19,7 +19,7 @@ async function check() {
       box.classList.add('tc-access--ok');
       p.textContent = 'You’re signed in as a teacher: every lesson plan, worksheet and answer key is open to you.';
     } else {
-      p.textContent = 'You’re signed in, but your account isn’t a teacher account, so you’ll see lesson overviews only. Instructors: ask your school’s Mathlete administrator for access.';
+      p.textContent = 'You’re signed in, but your account isn’t a teacher account, so you’ll see lesson overviews only. Teachers and tutors can make a free teacher account from the sign-up page, or ask their school’s Mathlete administrator.';
     }
     box.replaceChildren(p);
     box.hidden = false;

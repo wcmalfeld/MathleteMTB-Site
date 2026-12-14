@@ -1,10 +1,12 @@
-// Member sign-in for Mathlete MTB (Supabase Auth).
+// Sign-in and sign-up for Mathlete (Supabase Auth).
 //
 // What this file does NOT do: decide who may use a private tool. That
 // decision is made by the database: private tool files live in a private
 // Storage bucket whose row-level-security policy only serves them to a
 // signed-in user with an active row in public.members and a live session
-// (see supabase/setup.sql). Everything here only shapes what the page
+// (see supabase/setup.sql), and saving progress needs a live session plus a
+// member row, an organization licence or a confirmed learner account
+// (has_learning_access, supabase/accounts.sql). Everything here only shapes what the page
 // shows; changing it in the browser cannot unlock anything.
 (function () {
   'use strict';
@@ -60,10 +62,15 @@
     return clientPromise;
   }
 
-  // Ask the server who this is and whether they currently have access.
-  // Returns { configured, user, member, individual, expired }.
-  //   member:     may use the site (direct account or a licensed organization)
-  //   individual: has a direct account (needed for private tools)
+  // Ask the server who this is and what they may do. Returns
+  // { configured, user, member, individual, own, tools, learner, role,
+  //   name, confirmed, source, expired }.
+  //   member:     may learn and save progress (a free learner account, a
+  //               direct member, or someone in a licensed organization)
+  //   individual: a direct member (needed for the private tools)
+  //   tools:      member or licensed organization (coaching, whiteboard)
+  //   own:        a direct member or a free learner account of their own
+  //   learner:    a free self-sign-up account with a confirmed email
   function status(opts) {
     opts = opts || {};
     if (!configured) return Promise.resolve({ configured: false, user: null, member: false });
@@ -75,16 +82,20 @@
         // A network failure isn't the same as "signed out".
         if (res.error && !res.error.status) return { configured: true, user: null, member: false, error: true };
         if (!user) return { configured: true, user: null, member: false, expired: hadSession };
-        return sb.rpc('has_tool_access').then(function (r) {
-          if (r.error) return { configured: true, user: user, member: false, error: true };
-          var member = r.data === true;
-          if (!member) return { configured: true, user: user, member: false, individual: false };
-          // Members through an organization use the site but not (yet) the
-          // private tools, which are for direct accounts. Before
-          // organizations.sql is run, every member is a direct account.
-          return sb.rpc('has_individual_access').then(function (i) {
-            return { configured: true, user: user, member: true, individual: i.error ? true : i.data === true };
-          });
+        return sb.rpc('my_access').then(function (r) {
+          if (!r.error && r.data) {
+            var a = r.data;
+            return {
+              configured: true, user: user,
+              member: a.learning === true, individual: a.individual === true,
+              tools: a.tools === true, own: a.own === true, learner: a.learner === true,
+              role: a.role || null, name: a.name || null, source: a.source || null,
+              confirmed: a.confirmed === true, disabled: a.disabled === true
+            };
+          }
+          // Before supabase/accounts.sql is run there is no my_access.
+          if (r.error && r.error.code !== 'PGRST202') return { configured: true, user: user, member: false, error: true };
+          return legacyStatus(sb, user);
         });
       });
     }).catch(function () {
@@ -92,9 +103,88 @@
     });
   }
 
-  function signIn(email, password) {
+  function legacyStatus(sb, user) {
+    return sb.rpc('has_tool_access').then(function (r) {
+      if (r.error) return { configured: true, user: user, member: false, error: true };
+      var member = r.data === true;
+      if (!member) return { configured: true, user: user, member: false, individual: false };
+      // Members through an organization use the site but not the private
+      // tools, which are for direct accounts.
+      return sb.rpc('has_individual_access').then(function (i) {
+        var ind = i.error ? true : i.data === true;
+        return { configured: true, user: user, member: true, tools: true, individual: ind, own: ind };
+      });
+    });
+  }
+
+  // Self sign-up (product-specs/accounts.md §6). The database checks the
+  // account type, age and terms again: these details are only a request.
+  function signUp(email, password, data, captchaToken) {
     return client().then(function (sb) {
-      return sb.auth.signInWithPassword({ email: email, password: password });
+      var opts = { data: data, emailRedirectTo: siteUrl('account.html') };
+      if (captchaToken) opts.captchaToken = captchaToken;
+      return sb.auth.signUp({ email: email, password: password, options: opts });
+    });
+  }
+
+  function resendConfirmation(email, captchaToken) {
+    return client().then(function (sb) {
+      var opts = { emailRedirectTo: siteUrl('account.html') };
+      if (captchaToken) opts.captchaToken = captchaToken;
+      return sb.auth.resend({ type: 'signup', email: email, options: opts });
+    });
+  }
+
+  // Cloudflare Turnstile, once the owner turns on Supabase's captcha and
+  // puts the site key in js/supabase-config.js (turnstileSiteKey). Supabase
+  // then wants a token for sign-up, sign-in, password resets and resends.
+  // mountCaptcha(element, onError) → { enabled, token(), reset() }.
+  var turnstileLoad = null;
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (turnstileLoad) return turnstileLoad;
+    turnstileLoad = new Promise(function (resolve, reject) {
+      window.mathleteTurnstileReady = function () { resolve(window.turnstile); };
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=mathleteTurnstileReady';
+      s.async = true;
+      s.onerror = function () { turnstileLoad = null; reject(new Error('captcha-failed')); };
+      document.head.appendChild(s);
+    });
+    return turnstileLoad;
+  }
+  function mountCaptcha(el, onError) {
+    var key = cfg.turnstileSiteKey;
+    var c = { enabled: !!key, value: null, id: null };
+    var api = {
+      enabled: c.enabled,
+      token: function () { return c.value; },
+      reset: function () {
+        c.value = null;
+        if (window.turnstile && c.id !== null) window.turnstile.reset(c.id);
+      }
+    };
+    if (!key || !el) return api;
+    loadTurnstile().then(function (t) {
+      c.id = t.render(el, {
+        sitekey: key,
+        callback: function (v) { c.value = v; },
+        'expired-callback': function () { c.value = null; },
+        'error-callback': function () { c.value = null; }
+      });
+    }).catch(function () { if (onError) onError(); });
+    return api;
+  }
+
+  function siteUrl(path) {
+    return new URL(path, location.origin + location.pathname.replace(/[^/]*$/, '')).href;
+  }
+
+  function signIn(email, password, captchaToken) {
+    return client().then(function (sb) {
+      var creds = { email: email, password: password };
+      if (captchaToken) creds.options = { captchaToken: captchaToken };
+      return sb.auth.signInWithPassword(creds);
     });
   }
 
@@ -175,6 +265,9 @@
     client: client,
     status: status,
     signIn: signIn,
+    signUp: signUp,
+    mountCaptcha: mountCaptcha,
+    resendConfirmation: resendConfirmation,
     signOut: signOut,
     safeNext: safeNext,
     toolById: toolById,

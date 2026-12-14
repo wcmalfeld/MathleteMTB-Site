@@ -6,7 +6,7 @@
 //   node scripts/admin.mjs invite you@example.com      email an invite (they choose a password)
 //   node scripts/admin.mjs create you@example.com      make an account now, print a temporary password
 //   node scripts/admin.mjs list                        everyone with access, and whether it's active
-//   node scripts/admin.mjs revoke you@example.com      take access away immediately and block login
+//   node scripts/admin.mjs revoke you@example.com      take access away immediately and block login (any account, self-made too)
 //   node scripts/admin.mjs restore you@example.com     give access back (also: grant)
 //   node scripts/admin.mjs reset you@example.com       email a "set a new password" link
 //   node scripts/admin.mjs reset-link you@example.com  print that link instead (to send yourself)
@@ -14,9 +14,11 @@
 //                                                      put a private tool in the private bucket
 //   node scripts/admin.mjs inquiries [all]             tutoring and College & Beyond inquiries not yet handled (or all)
 //   node scripts/admin.mjs handled <inquiry-id>        mark an inquiry as handled
+//   node scripts/admin.mjs disable you@example.com     stop an account saving progress, but let it log in (needs accounts.sql)
+//   node scripts/admin.mjs enable you@example.com      undo "disable"
 //
 // Students and tutors (needs supabase/progress.sql; see docs/PROGRESS-TRACKING.md):
-//   node scripts/admin.mjs role you@example.com tutor   make an account a student, tutor or admin
+//   node scripts/admin.mjs role you@example.com tutor   make an account a student, teacher, tutor or admin
 //   node scripts/admin.mjs name you@example.com Noah    set the first name shown on dashboards
 //   node scripts/admin.mjs assign student@example.com tutor@example.com
 //                                                      give a tutor access to a student's progress
@@ -160,6 +162,19 @@ async function ensureProfile(user) {
   }
 }
 
+// profiles.disabled (supabase/accounts.sql): the account can still log in
+// and download or delete its data, but saves nothing (the free labs still work).
+async function setDisabled(email, on) {
+  const user = await requireUser(email);
+  const rows = await api('PATCH', `/rest/v1/profiles?user_id=eq.${user.id}`, { disabled: on }, { Prefer: 'return=representation' }).catch(e => {
+    if (/disabled|PGRST204|42703/.test(e.message)) die('Run supabase/progress.sql and supabase/accounts.sql in the Supabase SQL Editor first.');
+    throw e;
+  });
+  if (!rows.length) die(`${email} has no profile, so there's nothing to ${on ? 'disable' : 'enable'}.`);
+  console.log(on ? `\n  Disabled ${email}: they can log in, but nothing saves. Undo with: node scripts/admin.mjs enable ${email}\n`
+    : `\n  ${email} can save progress again.\n`);
+}
+
 async function profileOf(email) {
   const user = await requireUser(email);
   await ensureProfile(user);
@@ -168,7 +183,7 @@ async function profileOf(email) {
   return rows[0];
 }
 
-const ROLES = ['student', 'tutor', 'parent', 'admin', 'coach'];
+const ROLES = ['student', 'teacher', 'tutor', 'parent', 'admin', 'coach'];
 const AREAS = ['fundamentals', 'cornering', 'technical', 'jumping', 'tricks', 'downhill', 'racing', 'fitness', 'mindset'];
 
 // GET that returns [] when coaching.sql hasn't been run yet (instead of failing).
@@ -295,6 +310,9 @@ const commands = {
     console.log(`\n  Revoked ${email}. Private tools stop loading for them right away, and they can't log in.`);
     console.log(`  Undo with: node scripts/admin.mjs restore ${email}\n`);
   },
+
+  async disable(email) { await setDisabled(email, true); },
+  async enable(email) { await setDisabled(email, false); },
 
   async reset(email) {
     await requireUser(email);
@@ -665,7 +683,7 @@ async function main() {
   }
   if (!BASE || !KEY) die('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env (see .env.example).');
   const isEmail = v => !!v && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
-  if (['invite', 'create', 'grant', 'restore', 'revoke', 'reset', 'reset-link', 'role', 'name', 'goal', 'goals', 'coach', 'ride-plan', 'superadmin'].includes(cmd)) {
+  if (['invite', 'create', 'grant', 'restore', 'revoke', 'disable', 'enable', 'reset', 'reset-link', 'role', 'name', 'goal', 'goals', 'coach', 'ride-plan', 'superadmin'].includes(cmd)) {
     if (!isEmail(args[0])) die(`Usage: ${cmd} <email>${cmd === 'role' ? ' <' + ROLES.join('|') + '>' : cmd === 'name' ? ' <first name>' : cmd === 'coach' ? ' <specialties...|off>' : cmd === 'ride-plan' ? ' <sessions> <what to practice>' : ''}`);
     args[0] = args[0].trim().toLowerCase();
   }

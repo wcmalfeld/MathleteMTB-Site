@@ -21,7 +21,9 @@
   function load(sb, status) {
     return sb.rpc('my_organizations').then(function (res) {
       var orgs = res.error ? [] : (res.data || []);
-      var individual = !status || status.individual !== false;
+      // "My own account": a direct member or a free learner account
+      // (status.own); before accounts.sql, only direct members (individual).
+      var individual = !status || ('own' in status ? status.own !== false : status.individual !== false);
       var learnable = orgs.filter(function (o) { return o.can_learn; });
       var stored = read(), current = null;
       if (stored && learnable.some(function (o) { return o.id === stored; })) current = stored;

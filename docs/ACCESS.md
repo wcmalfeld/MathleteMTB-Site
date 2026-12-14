@@ -1,5 +1,7 @@
 # Member access: public tools and invite-only tools
 
+> Since product-specs/accounts.md (2026-12-13), anyone 13+ can make a free account that saves progress; the private tools below are still for members only. See docs/ACCOUNTS.md.
+
 The site stays a static GitHub Pages site. Member login uses
 [Supabase](https://supabase.com) Auth, and the actual protection happens in
 Supabase's database and file storage, not in the browser.
@@ -82,9 +84,10 @@ off its Pages site) — until then, anyone with that link can still play it.
 1. **Create a Supabase project** at supabase.com (free tier is fine).
 2. **Run the SQL:** Dashboard → SQL Editor → paste `supabase/setup.sql` → Run.
    It is safe to run again.
-3. **Turn off public sign-up:** Authentication → Sign In / Providers → Email:
-   turn **off** "Allow new users to sign up". Keep Email provider enabled.
-   (Set minimum password length to 8 while you're there.)
+3. **Sign-up:** Authentication → Sign In / Providers → Email. Until
+   self-serve accounts go live, keep "Allow new users to sign up" **off**.
+   When they go live, turn it on with "Confirm email" (see docs/ACCOUNTS.md).
+   Keep the Email provider enabled and the minimum password length at 8.
 4. **Redirect URLs:** Authentication → URL Configuration:
    - Site URL: `https://www.mathletemtb.com`
    - Redirect URLs: add `https://www.mathletemtb.com/account.html`

@@ -14,11 +14,16 @@
   var forgotToggle = document.getElementById('forgot-toggle');
   var forgotForm = document.getElementById('forgot-form');
   var forgotButton = document.getElementById('forgot-button');
+  var resendBox = document.getElementById('resend-box');
+  var resendButton = document.getElementById('resend-button');
+  var unconfirmedEmail = null;
 
   var MESSAGES = {
     login:        ['info', 'Please log in to open that tool.'],
     expired:      ['info', 'Your session has ended. Please log in again.'],
-    unauthorized: ['error', 'That account doesn’t have access to member tools right now. If you think that’s a mistake, get in touch.'],
+    unauthorized: ['error', 'That account can’t be used right now. If you think that’s a mistake, email hello@mathletemtb.com.'],
+    confirmed:    ['success', 'Your email is confirmed. Log in to get started.'],
+    deleted:      ['success', 'Your account and everything saved to it have been deleted.'],
     invite:       ['info', 'Log in with the email address your invitation was sent to, and you’ll go straight back to accept it.'],
     signedout:    ['success', 'You’ve been logged out.'],
     password:     ['success', 'Your password is set. Log in with your new password.']
@@ -35,7 +40,7 @@
   if (MESSAGES[reason]) show(MESSAGES[reason][0], MESSAGES[reason][1]);
 
   if (!A.configured) {
-    show('error', 'Member login isn’t set up yet. The public learning tools still work without an account.');
+    show('error', 'Accounts aren’t set up on this copy of the site. The free labs still work without one.');
     form.querySelectorAll('input, button').forEach(function (el) { el.disabled = true; });
     forgotToggle.hidden = true;
     return;
@@ -54,6 +59,11 @@
     }).catch(function () { return null; });
   }
 
+  // Anti-spam checks, when the owner has switched captcha on (auth.js).
+  var captcha = A.mountCaptcha(document.getElementById('captcha'));
+  document.getElementById('captcha-field').hidden = !captcha.enabled;
+  var forgotCaptcha = null;
+
   // Already signed in with access? Go straight on.
   if (A.hasStoredSession() && reason !== 'unauthorized') {
     A.status().then(destination).then(function (to) { if (to) location.replace(to); });
@@ -64,13 +74,21 @@
     var email = form.email.value.trim();
     var password = form.password.value;
     if (!email || !password) return show('error', 'Enter your email and password.');
+    if (captcha.enabled && !captcha.token()) return show('error', 'Complete the anti-spam check first.');
     button.disabled = true;
     button.textContent = 'Logging in…';
+    resendBox.hidden = true;
 
-    A.signIn(email, password).then(function (res) {
+    A.signIn(email, password, captcha.token()).then(function (res) {
       if (res.error) {
         var s = res.error.status;
-        if (s === 400) show('error', 'That email and password don’t match an account.');
+        var code = res.error.code || '';
+        if (code === 'email_not_confirmed' || /not confirmed/i.test(res.error.message || '')) {
+          unconfirmedEmail = email;
+          resendBox.hidden = false;
+          show('info', 'Confirm your email first: open the link we sent when you signed up. Can’t find it? Check spam, or send it again.');
+        } else if (/captcha/i.test(res.error.message || '')) show('error', 'The anti-spam check didn’t go through. Try it again.');
+        else if (s === 400) show('error', 'That email and password don’t match an account.');
         else if (s === 429) show('error', 'Too many attempts. Wait a minute and try again.');
         else show('error', 'Couldn’t log in right now. Try again in a moment.');
         return;
@@ -89,6 +107,7 @@
       button.disabled = false;
       button.textContent = 'Log in';
       form.password.value = '';
+      captcha.reset();
     });
   });
 
@@ -96,6 +115,10 @@
     var open = forgotForm.hidden;
     forgotForm.hidden = !open;
     forgotToggle.setAttribute('aria-expanded', String(open));
+    if (open && !forgotCaptcha) {
+      forgotCaptcha = A.mountCaptcha(document.getElementById('forgot-captcha'));
+      document.getElementById('forgot-captcha-field').hidden = !forgotCaptcha.enabled;
+    }
     if (open) {
       forgotForm.email.value = form.email.value;
       forgotForm.email.focus();
@@ -106,15 +129,33 @@
     e.preventDefault();
     var email = forgotForm.email.value.trim();
     if (!email) return show('error', 'Enter your email.');
+    if (forgotCaptcha && forgotCaptcha.enabled && !forgotCaptcha.token()) return show('error', 'Complete the anti-spam check first.');
     forgotButton.disabled = true;
     A.client().then(function (sb) {
-      return sb.auth.resetPasswordForEmail(email, {
-        redirectTo: new URL('account.html', location.href).href
-      });
+      var opts = { redirectTo: new URL('account.html', location.href).href };
+      if (forgotCaptcha && forgotCaptcha.token()) opts.captchaToken = forgotCaptcha.token();
+      return sb.auth.resetPasswordForEmail(email, opts);
     }).catch(function () {}).then(function () {
       // Same message either way, so the form can't be used to find accounts.
       show('success', 'If that email has an account, a link to set a new password is on its way.');
       forgotButton.disabled = false;
+      if (forgotCaptcha) forgotCaptcha.reset();
+    });
+  });
+
+  // Resend the sign-up confirmation (after "Email not confirmed").
+  resendButton.addEventListener('click', function () {
+    if (!unconfirmedEmail) return;
+    if (captcha.enabled && !captcha.token()) return show('error', 'Complete the anti-spam check first, then send the link again.');
+    resendButton.disabled = true;
+    A.resendConfirmation(unconfirmedEmail, captcha.token()).then(function (r) {
+      if (r && r.error && r.error.status === 429) show('error', 'Too many emails just now. Wait a few minutes and try again.');
+      else show('success', 'If that address is waiting to be confirmed, a new link is on its way.');
+    }).catch(function () {
+      show('error', 'Couldn’t reach the login service. Try again in a moment.');
+    }).then(function () {
+      captcha.reset();
+      setTimeout(function () { resendButton.disabled = false; }, 30000);
     });
   });
 })();

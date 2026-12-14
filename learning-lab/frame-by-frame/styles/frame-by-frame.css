@@ -194,3 +194,8 @@
   .fbf .fbf-rr--engineer { break-before: page; page-break-before: always; }
   .fbf .fbf-bench, .fbf .ms-level-block { display: none; }
 }
+
+/* ---------- Lesson 5: the jump-parts overview (a white-background drawing) ---------- */
+.fbf .fbf-profile { margin: 12px 0; }
+.fbf .fbf-profile img { display: block; width: 100%; height: auto; background: #fff; border-radius: 8px; padding: 6px; box-sizing: border-box; }
+.fbf .fbf-profile figcaption { margin-top: 6px; }

@@ -124,7 +124,7 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="stylesheet" href="css/lab.css?v=22">
 <link rel="stylesheet" href="css/classes.css?v=12">
 </head>
@@ -157,14 +157,16 @@ ${body}
   <div class="wrap">
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
-      <a href="login.html" data-auth-show="guest">Member login</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="login.html" data-auth-show="guest">Log in</a>
     </span>
   </div>
 </footer>
 
 <script src="js/tools-config.js?v=15" defer></script>
 <script src="js/supabase-config.js?v=7" defer></script>
-<script src="js/auth.js?v=8" defer></script>
+<script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
@@ -548,10 +550,12 @@ create index if not exists curriculum_question_skills_skill_idx on public.curric
 
 alter table public.curriculum_skills enable row level security;
 alter table public.curriculum_question_skills enable row level security;
-drop policy if exists "Members read curriculum skills" on public.curriculum_skills;
-create policy "Members read curriculum skills" on public.curriculum_skills for select to authenticated using ((select public.has_tool_access()));
+drop policy if exists "Members read curriculum skills" on public.curriculum_skills;   -- the old name (before learner accounts)
+drop policy if exists "Learners read curriculum skills" on public.curriculum_skills;
+create policy "Learners read curriculum skills" on public.curriculum_skills for select to authenticated using ((select public.has_learning_access()));
 drop policy if exists "Members read curriculum links" on public.curriculum_question_skills;
-create policy "Members read curriculum links" on public.curriculum_question_skills for select to authenticated using ((select public.has_tool_access()));
+drop policy if exists "Learners read curriculum links" on public.curriculum_question_skills;
+create policy "Learners read curriculum links" on public.curriculum_question_skills for select to authenticated using ((select public.has_learning_access()));
 revoke all on public.curriculum_skills, public.curriculum_question_skills from anon, authenticated;
 grant select on public.curriculum_skills, public.curriculum_question_skills to authenticated;
 
@@ -593,7 +597,7 @@ as $$
 declare
   v_sid uuid := coalesce(p_student, auth.uid());
 begin
-  if auth.uid() is null or not public.has_tool_access() then
+  if auth.uid() is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   if v_sid <> auth.uid() and v_sid not in (select public.my_student_ids()) then

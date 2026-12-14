@@ -36,10 +36,12 @@ create index if not exists curriculum_question_skills_skill_idx on public.curric
 
 alter table public.curriculum_skills enable row level security;
 alter table public.curriculum_question_skills enable row level security;
-drop policy if exists "Members read curriculum skills" on public.curriculum_skills;
-create policy "Members read curriculum skills" on public.curriculum_skills for select to authenticated using ((select public.has_tool_access()));
+drop policy if exists "Members read curriculum skills" on public.curriculum_skills;   -- the old name (before learner accounts)
+drop policy if exists "Learners read curriculum skills" on public.curriculum_skills;
+create policy "Learners read curriculum skills" on public.curriculum_skills for select to authenticated using ((select public.has_learning_access()));
 drop policy if exists "Members read curriculum links" on public.curriculum_question_skills;
-create policy "Members read curriculum links" on public.curriculum_question_skills for select to authenticated using ((select public.has_tool_access()));
+drop policy if exists "Learners read curriculum links" on public.curriculum_question_skills;
+create policy "Learners read curriculum links" on public.curriculum_question_skills for select to authenticated using ((select public.has_learning_access()));
 revoke all on public.curriculum_skills, public.curriculum_question_skills from anon, authenticated;
 grant select on public.curriculum_skills, public.curriculum_question_skills to authenticated;
 
@@ -11533,7 +11535,7 @@ as $$
 declare
   v_sid uuid := coalesce(p_student, auth.uid());
 begin
-  if auth.uid() is null or not public.has_tool_access() then
+  if auth.uid() is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   if v_sid <> auth.uid() and v_sid not in (select public.my_student_ids()) then

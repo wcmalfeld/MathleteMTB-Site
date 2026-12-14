@@ -52,7 +52,7 @@ function page({ path, depth, title, description, body, scripts, noindex, styles 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 <link rel="stylesheet" href="css/library.css?v=4">${styles.map(s => `\n<link rel="stylesheet" href="${s}">`).join('')}
 </head>
 <body class="library">
@@ -84,18 +84,20 @@ ${body}
   <div class="wrap">
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
-      <a href="login.html" data-auth-show="guest">Member login</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="login.html" data-auth-show="guest">Log in</a>
     </span>
   </div>
 </footer>
 
 <script src="js/tools-config.js?v=15" defer></script>
 <script src="js/supabase-config.js?v=7" defer></script>
-<script src="js/auth.js?v=8" defer></script>
+<script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
-<script src="js/library-common.js?v=1" defer></script>
+<script src="js/library-common.js?v=2" defer></script>
 ${scripts.map(s => `<script src="${s}" defer></script>`).join('\n')}
 </body>
 </html>

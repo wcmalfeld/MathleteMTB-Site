@@ -9,11 +9,19 @@
 --                             members row (a direct account) or, once
 --                             organizations.sql is run, an active
 --                             membership in a licensed organization.
+--   * has_learner_account() - true for anyone signed in with a live
+--                             session, a confirmed email and a profile
+--                             that isn't disabled: every account made
+--                             on the sign-up page (accounts.sql).
+--   * has_learning_access() - has_tool_access() OR has_learner_account():
+--                             who may save progress and use the student
+--                             pages (progress.sql, rewards.sql, curriculum).
 --   * private-tools bucket  - private Storage bucket holding the private
---                             tools; files are served only when
---                             has_tool_access() is true.
--- Nobody can add themselves: there are no insert/update/delete
+--                             tools; files are served only to direct
+--                             members (has_individual_access()).
+-- Nobody can make themselves a member: there are no insert/update/delete
 -- policies, so only you (dashboard / service role) can change members.
+-- A free account from the sign-up page saves progress but is NOT a member.
 -- ============================================================
 
 -- 1. Members ---------------------------------------------------
@@ -104,12 +112,51 @@ begin
 end;
 $$;
 
+-- A free learner account (docs/ACCOUNTS.md): signed in, email confirmed,
+-- with a profile that isn't disabled. Before progress.sql is run there are
+-- no profiles, so this is simply false.
+create or replace function public.has_learner_account()
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if not public.has_live_session() then return false; end if;
+  if to_regclass('public.profiles') is null then return false; end if;
+  return exists (
+    select 1 from auth.users u join public.profiles p on p.user_id = u.id
+    where u.id = auth.uid() and u.email_confirmed_at is not null and not p.disabled);
+exception when undefined_column then
+  return false;   -- profiles not yet upgraded by progress.sql
+end;
+$$;
+
+-- Who may save progress and use the student pages: members and school
+-- members (as before), and every learner account.
+create or replace function public.has_learning_access()
+returns boolean
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  return public.has_tool_access() or public.has_learner_account();
+end;
+$$;
+
 revoke all on function public.has_live_session() from public, anon;
 revoke all on function public.has_individual_access() from public, anon;
 revoke all on function public.has_tool_access() from public, anon;
+revoke all on function public.has_learner_account() from public, anon;
+revoke all on function public.has_learning_access() from public, anon;
 grant execute on function public.has_live_session() to authenticated;
 grant execute on function public.has_individual_access() to authenticated;
 grant execute on function public.has_tool_access() to authenticated;
+grant execute on function public.has_learner_account() to authenticated;
+grant execute on function public.has_learning_access() to authenticated;
 
 -- 3. Private tools bucket ----------------------------------------
 insert into storage.buckets (id, name, public)

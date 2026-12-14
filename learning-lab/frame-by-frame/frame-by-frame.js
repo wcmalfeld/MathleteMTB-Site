@@ -228,11 +228,19 @@ function vectorsPage(ctx) {
 }
 
 // ================================================================ Lesson 5: Air Time
+// The owner's overview drawing of a jump's parts (assets/Diagrams). Its angles are illustrative, not this lesson's numbers.
+const JUMP_PROFILE = new URL('../../assets/Diagrams/mtb_gap_jump_profile.png', import.meta.url).href;
+function jumpProfile() {
+  return el('figure', { class: 'fbf-profile' },
+    el('img', { src: JUMP_PROFILE, width: 2720, height: 1580, loading: 'lazy', decoding: 'async',
+      alt: 'Side view of a jump, left to right: the run-in to build speed, the takeoff lip, the gap the rider must clear, the knuckle with its rounded top, the landing slope with its sweet spot, and the flat run-out. A dashed flight path rises from the lip to the apex and comes down onto the landing, with dots at equal time steps. Arrows mark + across and + up.' }),
+    el('figcaption', { class: 'ls-small' }, `The parts of a jump. The angles here are for illustration only: this lesson’s jump has a ${TAKEOFF.deg}° lip, a deck out to the knuckle, and a landing that drops 1 m for every 2 m across.`));
+}
 function airPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-p-1', 'Lesson 5 · air time', 'Air Time', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in Jump Lab', 'Explain how takeoff speed and angle change the airtime and range']),
-      plainWords(ctx, 'air'), Pa(HOOKS.air), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
+      plainWords(ctx, 'air'), Pa(HOOKS.air), jumpProfile(), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
     act(ctx, 'fbf-p-2', 'Activity', 'The air frames',
       predict(ctx, 'gaps', { prompt: 'In the air, the frames show the rider’s x every 48 frames. Do the gaps between those positions grow, shrink or stay the same?',
         options: [{ id: 'grow', text: 'Grow', right: false }, { id: 'shrink', text: 'Shrink', right: false }, { id: 'same', text: 'Stay the same', right: true }],

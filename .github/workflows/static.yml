@@ -39,6 +39,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
           node -e '
             const fs = require("fs");
@@ -51,7 +52,9 @@ jobs:
               if (/^sb_secret_/.test(anonKey)) { console.error("SUPABASE_ANON_KEY is a secret key. Use the publishable/anon key."); process.exit(1); }
             }
             if (!url || !anonKey) console.log("::warning::SUPABASE_URL / SUPABASE_ANON_KEY not set; member login will be disabled.");
-            fs.writeFileSync("js/supabase-config.js", "window.MATHLETE_SUPABASE = " + JSON.stringify({ url, anonKey }) + ";\n");
+            // Optional: the Cloudflare Turnstile SITE key (public) for the sign-up and login captcha.
+            const turnstileSiteKey = (process.env.TURNSTILE_SITE_KEY || "").trim();
+            fs.writeFileSync("js/supabase-config.js", "window.MATHLETE_SUPABASE = " + JSON.stringify(turnstileSiteKey ? { url, anonKey, turnstileSiteKey } : { url, anonKey }) + ";\n");
           '
       - name: Setup Pages
         uses: actions/configure-pages@v5

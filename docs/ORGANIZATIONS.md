@@ -15,10 +15,11 @@ re-run, and re-running any of them later is fine):
 
 1. `supabase/setup.sql`
 2. `supabase/progress.sql`
-3. `supabase/organizations.sql`
-4. `supabase/resources.sql`
-5. `supabase/curriculum.sql`
-6. `supabase/catalog.sql`
+3. `supabase/accounts.sql` (self-serve sign-up; see docs/ACCOUNTS.md)
+4. `supabase/organizations.sql`
+5. `supabase/resources.sql`
+6. `supabase/curriculum.sql`
+7. `supabase/catalog.sql`
 
 `catalog.sql` and `curriculum.sql` are generated (`node scripts/build-catalog.mjs`,
 `node scripts/build-classes.mjs`); re-run them in the SQL Editor whenever labs

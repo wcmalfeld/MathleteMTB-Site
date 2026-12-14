@@ -774,7 +774,7 @@ declare
   v_today date; v_streak integer; v_state text; v_target integer; v_lvl record; v_next record;
   v_org uuid; v_allow boolean := true; v_week_start date;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in to see your rewards.';
   end if;
   if to_regprocedure('public.my_default_org()') is not null then v_org := public.my_default_org(); end if;
@@ -862,7 +862,7 @@ create or replace function public.set_daily_goal(p_goal text)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_uid uuid := auth.uid(); r public.reward_profiles%rowtype; v_today date; v_allow boolean;
 begin
-  if v_uid is null or not public.has_tool_access() then raise sqlstate 'PT403' using message = 'Sign in first.'; end if;
+  if v_uid is null or not public.has_learning_access() then raise sqlstate 'PT403' using message = 'Sign in first.'; end if;
   if public.reward_cfg('goals') -> p_goal is null then raise sqlstate 'PT422' using message = 'Unknown goal.'; end if;
   select * into r from public.reward_profiles x where x.user_id = v_uid for update;
   if not found then raise sqlstate 'PT422' using message = 'Open your rewards page first.'; end if;
@@ -889,7 +889,7 @@ create or replace function public.equip_reward(p_item text, p_on boolean default
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_uid uuid := auth.uid(); i public.reward_items%rowtype; v jsonb;
 begin
-  if v_uid is null or not public.has_tool_access() then raise sqlstate 'PT403' using message = 'Sign in first.'; end if;
+  if v_uid is null or not public.has_learning_access() then raise sqlstate 'PT403' using message = 'Sign in first.'; end if;
   select * into i from public.reward_items x where x.id = p_item and x.active;
   if not found then raise sqlstate 'PT422' using message = 'Unknown item.'; end if;
   if not exists (select 1 from public.reward_user_items u where u.user_id = v_uid and u.item_id = p_item) then

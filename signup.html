@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<title>Create Your Account — Mathlete MTB</title>
+<meta name="description" content="Create a free Mathlete account to save your progress, as a student or as a teacher or tutor.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
+    <ul class="nav-links">
+      <li><a href="index.html">The Lab</a></li>
+      <li><a href="classes/">Courses</a></li>
+      <li><a href="ski/">Ski</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
+      <li><a href="resources/">Resources</a></li>
+      <li><a href="about.html">About</a></li>
+      <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>
+      <li data-auth-show="signed-in" hidden><a href="#" data-logout>Log out</a></li>
+    </ul>
+    <a class="nav-book" href="book.html" data-track="book_cta_nav">Book a Session</a>
+  </div>
+</nav>
+
+<main id="main">
+<header class="page-head">
+  <svg class="contour-field" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20,90 C 180,50 320,130 500,90 C 680,50 820,120 1120,80" fill="none" stroke="#1F2B24" stroke-opacity="0.10" stroke-width="1"/>
+    <path d="M-20,200 C 220,160 340,230 540,190 C 720,155 880,220 1120,185" fill="none" stroke="#47DD2C" stroke-opacity="0.12" stroke-width="1"/>
+    <path d="M-20,310 C 240,275 360,340 560,300 C 740,265 900,325 1120,290" fill="none" stroke="#1F2B24" stroke-opacity="0.08" stroke-width="1"/>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Free account</p>
+    <h1 class="page-title">Create Your Account</h1>
+    <p class="hero-lede">Save your answers, progress and rewards, and pick up where you left off on any device.</p>
+  </div>
+</header>
+<section class="section" aria-labelledby="signup-title">
+  <div class="wrap split">
+    <h2 class="label split-label" id="signup-title">Sign up</h2>
+    <div class="form-panel">
+      <div class="notice" id="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+      <form class="form" id="step-who" novalidate>
+        <fieldset class="field choice-group" id="who-group" aria-describedby="who-error">
+          <legend>I&rsquo;m a&hellip;</legend>
+          <div class="choices choices--row">
+            <label class="choice"><input type="radio" name="who" value="student"> Student</label>
+            <label class="choice"><input type="radio" name="who" value="teacher"> Teacher or tutor</label>
+          </div>
+          <p class="field-error" id="who-error" hidden></p>
+        </fieldset>
+
+        <fieldset class="field choice-group" id="born-group" hidden aria-describedby="born-error">
+          <legend>When were you born?</legend>
+          <div class="choices choices--row">
+            <div class="field">
+              <label for="born-month">Month</label>
+              <select class="input" id="born-month" name="month">
+                <option value="">Month</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="born-year">Year</label>
+              <select class="input" id="born-year" name="year">
+                <option value="">Year</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-error" id="born-error" hidden></p>
+        </fieldset>
+
+        <div class="field" id="adult-field" hidden>
+          <label class="choice choice--consent"><input type="checkbox" id="adult" name="adult" value="yes" aria-describedby="adult-error"> I&rsquo;m 18 or over and I teach or tutor.</label>
+          <p class="field-error" id="adult-error" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button class="button" type="submit" id="who-button">Continue</button>
+        </div>
+      </form>
+
+      <div id="class-code" hidden>
+        <p class="hero-lede">Ask your teacher for a class code to join Mathlete.</p>
+        <p class="form-note">You can still use every free lab without an account. <a href="index.html">Go to the labs</a></p>
+      </div>
+
+      <form class="form" id="step-details" hidden novalidate>
+        <div class="field">
+          <label for="first-name">First name</label>
+          <input class="input" id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="40" required aria-describedby="first-name-error">
+          <p class="field-error" id="first-name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint password-error">
+          <p class="field-hint" id="password-hint">At least 8 characters.</p>
+          <p class="field-error" id="password-error" hidden></p>
+        </div>
+        <div class="field">
+          <label class="choice choice--consent"><input type="checkbox" id="terms" name="terms" value="yes" aria-describedby="terms-error"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">terms of use</a> and the <a href="privacy.html" target="_blank" rel="noopener">privacy policy</a>.</span></label>
+          <p class="field-error" id="terms-error" hidden></p>
+        </div>
+        <div class="field" id="captcha-field" hidden>
+          <div id="captcha"></div>
+          <p class="field-error" id="captcha-error" hidden></p>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit" id="signup-button">Create account</button>
+          <button class="link-button" type="button" id="back-button">Back</button>
+        </div>
+      </form>
+
+      <div id="check-email" hidden>
+        <p class="hero-lede">Check your email.</p>
+        <p class="form-note" id="check-email-text">We&rsquo;ve sent a link to confirm your address. Open it to finish creating your account, then log in.</p>
+        <div class="form-actions">
+          <button class="link-button" type="button" id="resend-button">Send the link again</button>
+        </div>
+      </div>
+
+      <p class="form-note" id="have-account">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
+    <span class="footer-links">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    </span>
+  </div>
+</footer>
+
+<script src="js/tools-config.js?v=15" defer></script>
+<script src="js/supabase-config.js?v=7" defer></script>
+<script src="js/auth.js?v=9" defer></script>
+<script src="js/my-course.js?v=1" defer></script>
+<script src="js/signup.js?v=1" defer></script>
+</body>
+</html>

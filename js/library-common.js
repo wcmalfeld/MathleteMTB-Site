@@ -104,7 +104,7 @@
     }
     if (h === 'vimeo.com' || h === 'player.vimeo.com') {
       id = (/(?:^|\/)(\d{6,12})(?:$|[/?#])/.exec(u.pathname) || [])[1];
-      if (id) return { provider: 'Vimeo', id: id, embed: 'https://player.vimeo.com/video/' + id, thumb: null };
+      if (id) return { provider: 'Vimeo', id: id, embed: 'https://player.vimeo.com/video/' + id + '?dnt=1', thumb: null };
     }
     return null;
   }

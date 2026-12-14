@@ -6,13 +6,13 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<title>Set Your Password — Mathlete MTB</title>
-<meta name="description" content="Set the password for your Mathlete MTB member account.">
+<title>Your Account — Mathlete MTB</title>
+<meta name="description" content="Your Mathlete account: name, email, password, your data, and deleting the account.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,20 +43,68 @@
     <path d="M-20,310 C 240,275 360,340 560,300 C 740,265 900,325 1120,290" fill="none" stroke="#1F2B24" stroke-opacity="0.08" stroke-width="1"/>
   </svg>
   <div class="wrap">
-    <p class="eyebrow">Members</p>
-    <h1 class="page-title" id="account-heading">Set Your Password</h1>
-    <p class="hero-lede" id="account-lede">Choose a password for your member account.</p>
+    <p class="eyebrow">Your account</p>
+    <h1 class="page-title" id="account-heading">Your Account</h1>
+    <p class="hero-lede" id="account-lede">Your name, email and password, a copy of your data, and deleting the account.</p>
   </div>
 </header>
 
 <section class="section" aria-labelledby="account-title">
   <div class="wrap split">
-    <h2 class="label split-label" id="account-title">Password</h2>
+    <h2 class="label split-label" id="account-title">Account</h2>
     <div class="form-panel">
-      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+      <div class="notice" id="notice" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      <p class="form-note" id="account-email"></p>
+      <div class="form-actions" id="dashboard-link" hidden>
+        <a class="button" href="dashboard.html">Go to my dashboard</a>
+      </div>
+      <p class="form-note" id="managed-note" hidden>Your teacher looks after this account. Ask them to change your name or password, or to delete the account.</p>
+      <p class="form-note" id="signed-out-note" hidden><a href="login.html">Log in</a> to see your account. New here? <a href="signup.html">Create an account</a>.</p>
+    </div>
+  </div>
+</section>
 
-      <form class="form" id="password-form" hidden novalidate>
-        <p class="form-note" id="account-email"></p>
+<section class="section" id="name-section" aria-labelledby="name-title" hidden>
+  <div class="wrap split">
+    <h2 class="label split-label" id="name-title">Name</h2>
+    <div class="form-panel">
+      <form class="form" id="name-form" novalidate>
+        <div class="field">
+          <label for="first-name">First name or nickname</label>
+          <input class="input" id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="40" required>
+          <p class="field-hint">Shown on your dashboard and to your teachers.</p>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit" id="name-button">Save name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="email-section" aria-labelledby="email-title" hidden>
+  <div class="wrap split">
+    <h2 class="label split-label" id="email-title">Email</h2>
+    <div class="form-panel">
+      <form class="form" id="email-form" novalidate>
+        <div class="field">
+          <label for="new-email">New email address</label>
+          <input class="input" id="new-email" name="email" type="email" autocomplete="email" required>
+          <p class="field-hint">We&rsquo;ll send a link to confirm the change. Until you open it, your old address keeps working.</p>
+        </div>
+        <div class="form-actions">
+          <button class="button" type="submit" id="email-button">Change email</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="password-section" aria-labelledby="password-title" hidden>
+  <div class="wrap split">
+    <h2 class="label split-label" id="password-title">Password</h2>
+    <div class="form-panel">
+      <form class="form" id="password-form" novalidate>
         <div class="field">
           <label for="new-password">New password</label>
           <input class="input" id="new-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
@@ -70,8 +118,36 @@
           <button class="button" type="submit" id="password-button">Save password</button>
         </div>
       </form>
+    </div>
+  </div>
+</section>
 
-      <p class="form-note"><a href="login.html">Back to member login</a></p>
+<section class="section" id="data-section" aria-labelledby="data-title" hidden>
+  <div class="wrap split">
+    <h2 class="label split-label" id="data-title">Your data</h2>
+    <div class="form-panel">
+      <p class="form-note">Download a copy of everything your account holds: your details, answers, goals and rewards, plus any lab work saved in this browser. It comes as a JSON file.</p>
+      <div class="form-actions">
+        <button class="button" type="button" id="download-button">Download my data</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="delete-section" aria-labelledby="delete-title" hidden>
+  <div class="wrap split">
+    <h2 class="label split-label" id="delete-title">Delete account</h2>
+    <div class="form-panel">
+      <form class="form" id="delete-form" novalidate>
+        <p class="form-note">This deletes your account and everything saved to it: answers, progress, goals and rewards. It can&rsquo;t be undone. You may want to download your data first.</p>
+        <div class="field">
+          <label for="delete-email">Type your email address to confirm</label>
+          <input class="input" id="delete-email" name="email" type="email" autocomplete="off" required>
+        </div>
+        <div class="form-actions">
+          <button class="button button--danger" type="submit" id="delete-button">Delete my account</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
@@ -82,14 +158,16 @@
   <div class="wrap">
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
     </span>
   </div>
 </footer>
 
 <script src="js/tools-config.js?v=15" defer></script>
 <script src="js/supabase-config.js?v=7" defer></script>
-<script src="js/auth.js?v=8" defer></script>
+<script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
-<script src="js/account.js?v=8" defer></script>
+<script src="js/account.js?v=9" defer></script>
 </body>
 </html>

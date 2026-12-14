@@ -27,22 +27,44 @@
 --   * nobody writes to these tables from the browser. Students save
 --     attempts through record_attempt(); you manage accounts, roles and
 --     assignments with scripts/admin.mjs (service role).
--- Everything also requires has_tool_access() (an active, unexpired
--- members row and a live session), so revoking an account cuts off its
--- progress data too.
+-- Everything also requires has_learning_access() (setup.sql): a live
+-- session and either member/school access or a free learner account (a
+-- confirmed email and a profile that isn't disabled). Disabling a profile
+-- or ending a member's access cuts off its progress data too.
 -- ============================================================
 
 -- 1. Profiles and roles ------------------------------------------
 create table if not exists public.profiles (
   user_id      uuid primary key references auth.users (id) on delete cascade,
   role         text not null default 'student'
-                 check (role in ('student', 'tutor', 'parent', 'admin', 'coach')),  -- 'coach': see coaching.sql
+                 check (role in ('student', 'tutor', 'parent', 'admin', 'coach', 'teacher')),  -- 'coach': see coaching.sql; 'teacher': accounts.sql
   -- First name or nickname only; the email lives in auth.users.
   display_name text not null check (char_length(btrim(display_name)) between 1 and 60),
   grade_level  text check (grade_level is null or char_length(grade_level) <= 20),
   baseline     text check (baseline is null or char_length(baseline) <= 200),
   created_at   timestamptz not null default now()
 );
+
+-- Self-serve accounts (accounts.sql, docs/ACCOUNTS.md). Added here so the
+-- access checks in setup.sql can read them as soon as this file is run.
+--   account_source: 'invited' (you or a school), 'self' (the sign-up page),
+--                   'managed' (made by a teacher for an under-13 class, Phase C)
+--   birth_year:     self sign-ups only; the full date is never asked for
+--   disabled:       true cuts the account off from saving and the student
+--                   pages (`node scripts/admin.mjs disable <email>`)
+alter table public.profiles add column if not exists account_source text not null default 'invited';
+alter table public.profiles add column if not exists birth_year smallint;
+alter table public.profiles add column if not exists disabled boolean not null default false;
+alter table public.profiles add column if not exists terms_version text;
+alter table public.profiles add column if not exists terms_accepted_at timestamptz;
+alter table public.profiles drop constraint if exists profiles_account_source_check;
+alter table public.profiles add constraint profiles_account_source_check check (account_source in ('invited', 'self', 'managed'));
+alter table public.profiles drop constraint if exists profiles_birth_year_check;
+alter table public.profiles add constraint profiles_birth_year_check check (birth_year is null or birth_year between 1900 and 2100);
+-- The role list (also set by coaching.sql, which must list 'teacher' too).
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check
+  check (role in ('student', 'tutor', 'parent', 'admin', 'coach', 'teacher'));
 
 -- Everyone who already has access becomes a student. Fix names and roles
 -- afterwards with `node scripts/admin.mjs name ...` / `role ...`.
@@ -88,7 +110,7 @@ create trigger student_tutors_check_roles
 -- 2. Who am I, and whose records may I see? -----------------------
 -- These run with the owner's rights so they can read profiles and
 -- student_tutors regardless of row-level security; each one is still
--- limited to the signed-in user and requires has_tool_access().
+-- limited to the signed-in user and requires has_learning_access().
 
 create or replace function public.my_role()
 returns text
@@ -99,7 +121,7 @@ set search_path = ''
 as $$
   select p.role
   from public.profiles p
-  where p.user_id = auth.uid() and public.has_tool_access();
+  where p.user_id = auth.uid() and public.has_learning_access();
 $$;
 
 -- Students the signed-in tutor is assigned to (every student, for an admin).
@@ -114,7 +136,7 @@ as $$
   from public.profiles me
   join public.profiles s on s.role = 'student'
   where me.user_id = auth.uid()
-    and public.has_tool_access()
+    and public.has_learning_access()
     and (
       me.role = 'admin'
       or (me.role = 'tutor' and exists (
@@ -133,7 +155,7 @@ set search_path = ''
 as $$
   select st.tutor_id
   from public.student_tutors st
-  where st.student_id = auth.uid() and st.active and public.has_tool_access();
+  where st.student_id = auth.uid() and st.active and public.has_learning_access();
 $$;
 
 revoke all on function public.my_role() from public, anon;
@@ -151,7 +173,7 @@ create policy "Own profile, my students, my tutors"
   on public.profiles for select
   to authenticated
   using (
-    (select public.has_tool_access())
+    (select public.has_learning_access())
     and (user_id = (select auth.uid())
          or user_id in (select public.my_student_ids())
          or user_id in (select public.my_tutor_ids()))
@@ -162,7 +184,7 @@ create policy "Own tutor links"
   on public.student_tutors for select
   to authenticated
   using (
-    (select public.has_tool_access())
+    (select public.has_learning_access())
     and (student_id = (select auth.uid())
          or (tutor_id = (select auth.uid()) and student_id in (select public.my_student_ids()))
          or (select public.my_role()) = 'admin')
@@ -729,25 +751,25 @@ alter table public.review_events enable row level security;
 drop policy if exists "Own or assigned student's sessions" on public.game_sessions;
 create policy "Own or assigned student's sessions"
   on public.game_sessions for select to authenticated
-  using ((select public.has_tool_access())
+  using ((select public.has_learning_access())
          and (student_id = (select auth.uid()) or student_id in (select public.my_student_ids())));
 
 drop policy if exists "Own or assigned student's attempts" on public.question_attempts;
 create policy "Own or assigned student's attempts"
   on public.question_attempts for select to authenticated
-  using ((select public.has_tool_access())
+  using ((select public.has_learning_access())
          and (student_id = (select auth.uid()) or student_id in (select public.my_student_ids())));
 
 drop policy if exists "Own or assigned student's review items" on public.review_items;
 create policy "Own or assigned student's review items"
   on public.review_items for select to authenticated
-  using ((select public.has_tool_access())
+  using ((select public.has_learning_access())
          and (student_id = (select auth.uid()) or student_id in (select public.my_student_ids())));
 
 drop policy if exists "Own or assigned student's review history" on public.review_events;
 create policy "Own or assigned student's review history"
   on public.review_events for select to authenticated
-  using ((select public.has_tool_access())
+  using ((select public.has_learning_access())
          and (student_id = (select auth.uid()) or student_id in (select public.my_student_ids())));
 
 -- Read-only from the browser: no insert/update/delete for anyone but you.
@@ -808,7 +830,7 @@ declare
   v_has_item boolean;
   v_org      uuid := p_organization_id;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account to save progress.';
   end if;
   -- Which organization (if any) this work belongs to, checked on the server.
@@ -817,8 +839,10 @@ begin
       raise sqlstate 'PT403' using message = 'You can''t save work in that organization right now (not a member, or its access isn''t active).';
     end if;
   elsif not public.has_individual_access() then
+    -- No org named: a school member's work goes to their school by default;
+    -- with no school, a learner account's work is their own (v_org stays null).
     if to_regprocedure('public.my_default_org()') is not null then v_org := public.my_default_org(); end if;
-    if v_org is null then
+    if v_org is null and not public.has_learner_account() then
       raise sqlstate 'PT422' using message = 'Choose which organization you''re working in.';
     end if;
   end if;
@@ -983,7 +1007,7 @@ as $$
 declare
   v_uid uuid := auth.uid();
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account to save progress.';
   end if;
   if p_metrics is not null and (jsonb_typeof(p_metrics) <> 'object' or octet_length(p_metrics::text) > 4000) then
@@ -1117,7 +1141,7 @@ declare
   r record;
   v_used text[] := '{}';
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   if v_sid <> v_uid and v_sid not in (select public.my_student_ids()) then
@@ -1280,7 +1304,7 @@ declare
   v_uid uuid := auth.uid();
   v_item public.review_items%rowtype;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   select * into v_item from public.review_items r where r.id = p_review_item_id and r.student_id = v_uid for update;
@@ -1320,7 +1344,7 @@ declare
   v_first public.question_attempts%rowtype;
   v_org   uuid;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account to save progress.';
   end if;
   select a.* into v_first
@@ -1390,7 +1414,7 @@ alter table public.student_goals enable row level security;
 drop policy if exists "Own or assigned student's goals" on public.student_goals;
 create policy "Own or assigned student's goals"
   on public.student_goals for select to authenticated
-  using ((select public.has_tool_access())
+  using ((select public.has_learning_access())
          and (student_id = (select auth.uid()) or student_id in (select public.my_student_ids())));
 revoke all on public.student_goals from anon, authenticated;
 grant select on public.student_goals to authenticated;
@@ -1415,7 +1439,7 @@ declare
   v_progress integer;
   v_out  jsonb := '[]'::jsonb;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   v_self := v_sid = v_uid;
@@ -1494,7 +1518,7 @@ declare
   v_goal public.student_goals%rowtype;
   v_id   uuid;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   v_role := public.my_role();
@@ -1511,7 +1535,7 @@ begin
   if not v_self and v_sid not in (select public.my_student_ids()) then
     raise sqlstate 'PT403' using message = 'That student is not assigned to you.';
   end if;
-  if v_self and v_role <> 'student' then
+  if v_self and v_role not in ('student', 'teacher') then   -- teachers learn too (accounts.sql)
     raise sqlstate 'PT422' using message = 'Goals are for student accounts.';
   end if;
   if p_goal_id is not null and v_self and v_goal.created_by is distinct from v_uid then
@@ -1578,7 +1602,7 @@ declare
   v_goal public.student_goals%rowtype;
   v_self boolean;
 begin
-  if v_uid is null or not public.has_tool_access() then
+  if v_uid is null or not public.has_learning_access() then
     raise sqlstate 'PT403' using message = 'Sign in with an active account.';
   end if;
   if p_status is null or p_status not in ('active', 'completed', 'archived') then

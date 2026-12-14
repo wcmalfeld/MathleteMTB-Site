@@ -11,7 +11,8 @@
 -- overview. The complete plans (teaching timeline, worked solutions,
 -- answer keys, misconceptions) live only in this table, and only teachers
 -- can read them:
---   * platform admins, and direct accounts whose role is tutor or admin;
+--   * platform admins, and accounts whose role is tutor, admin or teacher
+--     (teacher: a sign-up teacher account, read-only like everyone here);
 --   * owners, admins and instructors of an organization whose license
 --     includes the Teacher Curriculum and has it switched on.
 -- Students never can, whatever their organization.
@@ -47,7 +48,7 @@ create or replace function public.is_teacher()
 returns boolean language sql stable security definer set search_path = '' as $$
   select auth.uid() is not null and (
        public.is_platform_operator()
-    or coalesce(public.my_role(), '') in ('tutor', 'admin')
+    or coalesce(public.my_role(), '') in ('tutor', 'admin', 'teacher')   -- 'teacher': a sign-up teacher account (read-only library, product-specs/accounts.md Q2)
     or exists (
          select 1 from public.organization_memberships m
          where m.user_id = auth.uid() and m.status = 'active'

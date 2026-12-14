@@ -6,13 +6,13 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-<title>Member Login — Mathlete MTB</title>
-<meta name="description" content="Log in to use every Mathlete MTB learning tool.">
+<title>Log In — Mathlete MTB</title>
+<meta name="description" content="Log in to Mathlete to save your progress and pick up where you left off.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=19">
+<link rel="stylesheet" href="css/site.css?v=20">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,9 +43,9 @@
     <path d="M-20,310 C 240,275 360,340 560,300 C 740,265 900,325 1120,290" fill="none" stroke="#1F2B24" stroke-opacity="0.08" stroke-width="1"/>
   </svg>
   <div class="wrap">
-    <p class="eyebrow">Members</p>
-    <h1 class="page-title">Member Login</h1>
-    <p class="hero-lede">Students I work with get every learning tool. Log in with the account I set up for you.</p>
+    <p class="eyebrow">Your account</p>
+    <h1 class="page-title">Log In</h1>
+    <p class="hero-lede">Log in to save your progress and pick up where you left off.</p>
   </div>
 </header>
 
@@ -64,6 +64,9 @@
           <label for="password">Password</label>
           <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
         </div>
+        <div class="field" id="captcha-field" hidden>
+          <div id="captcha"></div>
+        </div>
         <div class="form-actions">
           <button class="button" type="submit" id="login-button">Log in</button>
           <button class="link-button" type="button" id="forgot-toggle" aria-expanded="false" aria-controls="forgot-form">Forgot your password?</button>
@@ -71,17 +74,23 @@
       </form>
 
       <form class="form form--sub" id="forgot-form" hidden novalidate>
-        <p class="form-note">Enter your email and I&rsquo;ll send a link to set a new password.</p>
+        <p class="form-note">Enter your email and we&rsquo;ll send a link to set a new password.</p>
         <div class="field">
           <label for="forgot-email">Email</label>
           <input class="input" id="forgot-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field" id="forgot-captcha-field" hidden>
+          <div id="forgot-captcha"></div>
         </div>
         <div class="form-actions">
           <button class="button" type="submit" id="forgot-button">Send reset link</button>
         </div>
       </form>
 
-      <p class="form-note">Accounts are by invitation only &mdash; there&rsquo;s no sign-up. Want access for your student? <a href="index.html#contact">Get in touch.</a></p>
+      <div class="form-actions" id="resend-box" hidden>
+        <button class="link-button" type="button" id="resend-button">Send the confirmation link again</button>
+      </div>
+      <p class="form-note">New here? <a href="signup.html">Create an account</a>. It&rsquo;s free.</p>
     </div>
   </div>
 </section>
@@ -92,14 +101,16 @@
   <div class="wrap">
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
     </span>
   </div>
 </footer>
 
 <script src="js/tools-config.js?v=15" defer></script>
 <script src="js/supabase-config.js?v=7" defer></script>
-<script src="js/auth.js?v=8" defer></script>
+<script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
-<script src="js/login.js?v=9" defer></script>
+<script src="js/login.js?v=10" defer></script>
 </body>
 </html>

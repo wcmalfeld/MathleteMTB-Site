@@ -33,7 +33,7 @@
 -- coaches keeps the 'tutor' role and also gets a coaches row.
 alter table public.profiles drop constraint if exists profiles_role_check;
 alter table public.profiles add constraint profiles_role_check
-  check (role in ('student', 'tutor', 'parent', 'admin', 'coach'));
+  check (role in ('student', 'tutor', 'parent', 'admin', 'coach', 'teacher'));   -- 'teacher': accounts.sql
 
 -- 2. Riding areas -----------------------------------------------------
 create table if not exists public.riding_areas (

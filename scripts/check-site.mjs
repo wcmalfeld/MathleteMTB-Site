@@ -103,11 +103,27 @@ for (const page of ['dashboard.html', 'my-progress.html', 'review.html', 'goals.
   check(`${page} is kept out of search engines`, html.includes('<meta name="robots" content="noindex">'));
 }
 {
+  // Self-serve accounts, Phase A (product-specs/accounts.md §6, §10).
+  const termsSql = (read('supabase/accounts.sql').match(/current_terms_version\(\)[\s\S]*?select '(\d{4}-\d{2}-\d{2})'/) || [])[1];
+  const termsJs = (read('js/signup.js').match(/TERMS_VERSION = '(\d{4}-\d{2}-\d{2})'/) || [])[1];
+  const pagesV = ['privacy.html', 'terms.html'].map(f => (read(f).match(/Version (\d{4}-\d{2}-\d{2})/) || [])[1]);
+  check('Accounts: one terms version in accounts.sql, signup.js, privacy.html and terms.html', !!termsSql && [termsJs, ...pagesV].every(v => v === termsSql), `${termsSql} / ${termsJs} / ${pagesV.join(' / ')}`);
+  const footers = execSync("grep -rl 'class=\"footer-links\"' --include='*.html' . || true", { cwd: root, encoding: 'utf8' }).split('\n').filter(f => f && !f.includes('node_modules') && !f.includes('private-content'));
+  const noLegal = footers.filter(f => { const h = read(f.replace(/^\.\//, '')); return !h.includes('<a href="privacy.html">Privacy</a>') || !h.includes('<a href="terms.html">Terms</a>'); });
+  check(`Accounts: every page footer links the privacy policy and terms (${footers.length} pages)`, footers.length > 500 && noLegal.length === 0, noLegal.slice(0, 5).join(', '));
+  const su = read('signup.html'), sj = read('js/signup.js');
+  check('Accounts: the login page offers "Create an account"', /New here\? <a href="signup.html">Create an account<\/a>/.test(read('login.html')));
+  check('Accounts: sign-up asks role, then age before any details, and links the terms and privacy policy', su.indexOf('id="step-who"') > 0 && su.indexOf('id="step-who"') < su.indexOf('id="step-details"') && su.includes('href="terms.html"') && su.includes('href="privacy.html"') && su.includes('I&rsquo;m 18 or over and I teach or tutor.'));
+  check('Accounts: an under-13 answer stores only a timestamp, never the birth details', /localStorage\.setItem\(BLOCK_KEY, String\(Date\.now\(\)\)\)/.test(sj) && (sj.match(/localStorage\.setItem/g) || []).length === 1 && sj.includes('Ask your teacher') === false && su.includes('Ask your teacher for a class code to join Mathlete.'));
+  check('Accounts: auth.js asks the database who you are in one call (my_access), with a fallback', /sb\.rpc\('my_access'\)/.test(read('js/auth.js')) && read('js/auth.js').includes("'PGRST202'"));
+  check('Accounts: the trigger accepts only student or teacher', /v_type not in \('student', 'teacher'\)/.test(read('supabase/accounts.sql')));
+}
+{
   // Text from the database must never be inserted as HTML on these pages.
-  const unsafe = ['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/org.js', 'js/organization.js', 'js/join.js', 'js/login.js'].filter(f => /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read(f)));
+  const unsafe = ['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/org.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js'].filter(f => /\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read(f)));
   check('Student pages never build HTML from data (text only)', unsafe.length === 0, unsafe.join(', '));
-  const sql = ['setup', 'progress', 'organizations', 'resources', 'curriculum'].map(f => read(`supabase/${f}.sql`)).join('\n');
-  const calls = [...new Set(['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/progress.js', 'js/org.js', 'js/auth.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/classes.js', 'supabase/functions/invite/index.ts', 'supabase/functions/join/index.ts'].flatMap(f => [...read(f).matchAll(/\.rpc\(([^,)]+)[,)]/g)].flatMap(m => [...m[1].matchAll(/'([a-z]+_[a-z_]+)'/g)].map(x => x[1]))))];
+  const sql = ['setup', 'progress', 'accounts', 'organizations', 'resources', 'curriculum'].map(f => read(`supabase/${f}.sql`)).join('\n');
+  const calls = [...new Set(['js/student.js', 'js/dashboard.js', 'js/my-progress.js', 'js/review.js', 'js/goals.js', 'js/progress.js', 'js/org.js', 'js/auth.js', 'js/organization.js', 'js/join.js', 'js/login.js', 'js/signup.js', 'js/account.js', 'js/classes.js', 'supabase/functions/invite/index.ts', 'supabase/functions/join/index.ts'].flatMap(f => [...read(f).matchAll(/\.rpc\(([^,)]+)[,)]/g)].flatMap(m => [...m[1].matchAll(/'([a-z]+_[a-z_]+)'/g)].map(x => x[1]))))];
   const missing = calls.filter(fn => !sql.includes(`function public.${fn}(`));
   check(`Every database function the pages call exists in supabase/ (${calls.join(', ')})`, calls.length >= 7 && missing.length === 0, missing.join(', '));
 }
@@ -1198,7 +1214,7 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('Library bucket is private and refuses HTML, SVG and scripts', /\('library', 'library', false/.test(lsql) && mimes.length > 0 && !/html|svg|javascript|octet-stream|x-ms/.test(mimes));
   check('Library pages never build HTML from strings', ['js/library-common.js', 'js/library.js', 'js/library-manage.js'].every(f => !/\.(innerHTML|outerHTML)\s*=|insertAdjacentHTML|document\.write/.test(read(f))));
   const common = read('js/library-common.js');
-  check('Video embeds are built from YouTube/Vimeo ids only', common.includes("'https://www.youtube-nocookie.com/embed/' + id") && common.includes("'https://player.vimeo.com/video/' + id"));
+  check('Video embeds are built from YouTube/Vimeo ids only, privacy-enhanced (youtube-nocookie, Vimeo dnt=1)', common.includes("'https://www.youtube-nocookie.com/embed/' + id") && common.includes("'https://player.vimeo.com/video/' + id + '?dnt=1'"));
   let htmlFiles = [];
   try { htmlFiles = execSync("git ls-files --cached --others --exclude-standard '*.html'", { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean); } catch {}
   const navPages = htmlFiles.filter(f => existsSync(root + f) && read(f).includes('class="nav-links"'));

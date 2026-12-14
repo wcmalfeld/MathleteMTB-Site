@@ -57,7 +57,7 @@ const MANIFEST = 'content/teacher-curriculum/lessons.json';
 const BUNDLE = 'private-content/build/teacher-lessons.json';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-const V = { site: 19, lab: 22, classes: 7, tc: 5 };
+const V = { site: 20, lab: 22, classes: 7, tc: 6 };
 
 // ---------- rich text to HTML (same markup as js/teacher-curriculum/math.js) ----------
 const SPECIAL = { frac: 1, sqrt: 1, sup: 1, sub: 1, over: 1, arrow: 1, grp: 1 };
@@ -229,14 +229,16 @@ ${body}
   <div class="wrap">
     <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
     <span class="footer-links">
-      <a href="login.html" data-auth-show="guest">Member login</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="login.html" data-auth-show="guest">Log in</a>
     </span>
   </div>
 </footer>
 
 <script src="js/tools-config.js?v=15" defer></script>
 <script src="js/supabase-config.js?v=7" defer></script>
-<script src="js/auth.js?v=8" defer></script>
+<script src="js/auth.js?v=9" defer></script>
 <script src="js/my-course.js?v=1" defer></script>
 <script src="js/site.js?v=8" defer></script>
 <script src="js/track.js?v=1" defer></script>
