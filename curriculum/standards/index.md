@@ -225,3 +225,18 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [F14: OpenStax College Physics 2e, §15.1 The First Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics)
 - [F15: OpenStax College Physics 2e, §15.3 Introduction to the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency)
 - [F16: OpenStax College Physics 2e, §15.6 Entropy and the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy)
+
+## Good Vibrations
+
+- [F1: OpenStax College Physics 2e, §16.1 Hooke’s Law: Stress and Strain Revisited](https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited)
+- [F2: OpenStax College Physics 2e, §16.2 Period and Frequency in Oscillations](https://openstax.org/books/college-physics-2e/pages/16-2-period-and-frequency-in-oscillations)
+- [F3: OpenStax College Physics 2e, §16.3 Simple Harmonic Motion: A Special Periodic Motion](https://openstax.org/books/college-physics-2e/pages/16-3-simple-harmonic-motion-a-special-periodic-motion)
+- [F4: OpenStax College Physics 2e, §16.5 Energy and the Simple Harmonic Oscillator](https://openstax.org/books/college-physics-2e/pages/16-5-energy-and-the-simple-harmonic-oscillator)
+- [F5: OpenStax College Physics 2e, §16.7 Damped Harmonic Motion](https://openstax.org/books/college-physics-2e/pages/16-7-damped-harmonic-motion)
+- [F6: OpenStax College Physics 2e, §16.8 Forced Oscillations and Resonance](https://openstax.org/books/college-physics-2e/pages/16-8-forced-oscillations-and-resonance)
+- [F7: OpenStax College Physics 2e, §16.9 Waves](https://openstax.org/books/college-physics-2e/pages/16-9-waves)
+- [F8: OpenStax College Physics 2e, §16.10 Superposition and Interference](https://openstax.org/books/college-physics-2e/pages/16-10-superposition-and-interference)
+- [F9: OpenStax College Physics 2e, §17.1 Sound](https://openstax.org/books/college-physics-2e/pages/17-1-sound)
+- [F10: OpenStax College Physics 2e, §17.2 Speed of Sound, Frequency, and Wavelength](https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength)
+- [F11: OpenStax College Physics 2e, §17.3 Sound Intensity and Sound Level](https://openstax.org/books/college-physics-2e/pages/17-3-sound-intensity-and-sound-level)
+- [F12: OpenStax College Physics 2e, §17.4 Doppler Effect and Sonic Booms](https://openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms)

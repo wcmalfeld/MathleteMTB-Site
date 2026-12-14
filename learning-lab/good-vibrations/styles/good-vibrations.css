@@ -1,0 +1,193 @@
+/* ============================================================
+   Good Vibrations (Mathlete MTB, Physics, Oscillations, Waves, and
+   Sound): Halden Test Works' test bench (fictional team). Dark
+   Mathlete Lab ground with the MTB accent; the drawings sit on a light
+   sheet. Loaded after the lesson kit, its mission-shell styles, the
+   Dream Line styles (workbench, badges, tutor panel) and Map the
+   Line's (tables). Everything is scoped under .gv. Nothing relies on
+   colour alone: damping types are solid, dashed and dotted lines with
+   letters; harmonics show node dots and antinode rings; each pulse is
+   a thin line and their sum a thick one; the spring's energy share is
+   outlined and the motion's solid.
+   ============================================================ */
+/* The text font may not have −, ², ³, λ, μ, ω, β, π, √, ₀–₉ or ⁻ in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Ledger Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+00B3, U+0394, U+2248, U+2192, U+2080-2089, U+03BB, U+03BC, U+03C0, U+03C9, U+03B2, U+221A, U+2213, U+2715, U+2070-207F, U+00B9, U+2190-2191, U+00B0, U+2099;
+}
+.gv {
+  --f-body: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --orange: #47DD2C; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --dirt: #9A6B3F; --sky: #1D5C8C;
+  background: var(--bg);
+}
+.gv .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.gv .gv-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(71, 221, 44, 0.07); }
+.gv .gv-notes p, .gv .gv-note { margin: 4px 0; overflow-wrap: anywhere; }
+.gv .gv-model { margin: 6px 0 2px; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.gv .gv-leaves { margin: 2px 0 6px; color: var(--soft); }
+.gv .gv-facts { margin: 10px 0 0; }
+.gv .gv-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.gv .gv-desc { margin-top: 8px; }
+.gv .gv-tool, .gv .gv-live, .gv .gv-view { min-width: 0; }
+.gv .gv-tool { display: grid; gap: 10px; }
+.gv .gv-view { display: grid; gap: 10px; overflow-x: auto; }
+.gv .gv-view--frames { display: flex; flex-wrap: wrap; gap: 8px; }
+.gv .gv-view--frames > .gv-draw { flex: 1 1 200px; max-width: 320px; }
+.gv .gv-view--meter > .gv-draw { max-width: 320px; }
+.gv .gv-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.gv .gv-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.gv .gv-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.gv .gv-box { width: 100%; min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.gv .gv-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.gv .gv-preset, .gv .gv-hear { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.gv .gv-hear[aria-pressed="true"] { background: rgba(71, 221, 44, 0.18); border-color: var(--orange); color: var(--ink); }
+.gv .gv-hear-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; }
+.gv .gv-hear-box > div { flex: 1 1 220px; min-width: 0; }
+.gv .gv-hear-box .gv-note { margin: 2px 0; color: var(--soft); }
+.gv .gv-hear-msg { margin: 4px 0 0; min-height: 1em; }
+.gv .gv-sub { margin: 14px 0 0; font-size: 15px; color: var(--ink); }
+.gv .gv-held { margin: 0; }
+.gv .gv-seg-label { margin: 0 0 4px; }
+.gv .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.gv .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.gv .ls-top .ls-back, .gv .ls-skip, .gv .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.gv .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.gv .ls-range { min-height: 44px; }
+.gv .ls-seg { min-height: 44px; }
+.gv button:disabled { opacity: 0.55; cursor: not-allowed; }
+.gv .gv-careers { margin-top: 14px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.gv .gv-careers a { color: var(--gold); overflow-wrap: anywhere; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.gv .gv-draw { display: block; width: 100%; max-width: 760px; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.gv .gv-draw--open { max-width: 640px; }
+.gv .gv-bg { fill: var(--paper); }
+.gv .gv-draw text { fill: var(--line); font-family: var(--f-mono); }
+.gv .gv-svg-tiny { font-size: 10px; }
+.gv .gv-svg-small { font-size: 11px; }
+.gv .gv-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.gv .gv-mid { text-anchor: middle; }
+.gv .gv-end { text-anchor: end; }
+.gv .gv-on-mass { fill: #fff !important; font-weight: 700; }
+.gv .gv-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.gv .gv-arrow polygon { fill: var(--line); }
+.gv .gv-arrow--go line { stroke: var(--sky); stroke-width: 3; }
+.gv .gv-arrow--go polygon { fill: var(--sky); }
+.gv .gv-grid { stroke: rgba(16, 26, 32, 0.22); stroke-width: 1; }
+.gv .gv-axis { stroke: rgba(16, 26, 32, 0.6); stroke-width: 1.2; }
+.gv .gv-tick { stroke: var(--line); stroke-width: 2; }
+.gv .gv-mark, .gv .gv-rest { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 3; }
+.gv .gv-rest { stroke-width: 1.2; opacity: 0.7; }
+.gv .gv-bar { fill: rgba(194, 65, 12, 0.7); stroke: var(--line); stroke-width: 1.5; }
+.gv .gv-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+.gv .gv-bar--spring { fill: #fff; stroke-width: 2.5; stroke-dasharray: 5 3; }
+.gv .gv-bar--motion { fill: rgba(194, 65, 12, 0.8); }
+.gv .gv-curve { fill: none; stroke: var(--hi); stroke-width: 3; stroke-linejoin: round; }
+.gv .gv-curve--a { stroke: var(--line); }
+.gv .gv-curve--b { stroke: var(--sky); stroke-dasharray: 9 5; }
+.gv .gv-curve--c { stroke: var(--hi); stroke-dasharray: 2 4; stroke-linecap: round; }
+.gv .gv-curve--none { stroke-width: 2; }
+.gv .gv-curve--critical, .gv .gv-curve--heavy { stroke-width: 3.5; }
+.gv .gv-curve--ghost { stroke: var(--line); stroke-width: 1.5; opacity: 0.55; }
+.gv .gv-curve--ghost.gv-curve--b { stroke: var(--sky); }
+.gv .gv-curve--sum { stroke: var(--hi); stroke-width: 4; }
+.gv .gv-dot { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+/* the fork, wheel, spoke and hub */
+.gv .gv-stand { fill: rgba(16, 26, 32, 0.7); }
+.gv .gv-leg { fill: rgba(16, 26, 32, 0.45); stroke: var(--line); stroke-width: 2; }
+.gv .gv-leg--ghost { fill: none; stroke-dasharray: 5 3; }
+.gv .gv-leg-line { stroke: var(--line); stroke-width: 4; }
+.gv .gv-coil { fill: none; stroke: var(--line); stroke-width: 2.5; stroke-linejoin: round; }
+.gv .gv-mass { fill: var(--sky); stroke: var(--line); stroke-width: 2; }
+.gv .gv-wavy { fill: none; stroke: var(--hi); stroke-width: 2; }
+.gv .gv-bump { fill: rgba(154, 107, 63, 0.35); stroke: var(--dirt); stroke-width: 2.5; }
+.gv .gv-wheel { fill: none; stroke: var(--line); stroke-width: 5; }
+.gv .gv-hub { fill: var(--line); }
+.gv .gv-hubshell { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.gv .gv-hubcore { fill: rgba(16, 26, 32, 0.12); stroke: var(--line); stroke-width: 1.5; }
+.gv .gv-rim { fill: rgba(16, 26, 32, 0.6); stroke: var(--line); stroke-width: 2; }
+.gv .gv-spoke { fill: none; stroke: var(--line); stroke-width: 3; }
+.gv .gv-spoke-thin { stroke: var(--line); stroke-width: 1.2; }
+.gv .gv-node { fill: var(--line); }
+.gv .gv-antinode { fill: none; stroke: var(--hi); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.gv .gv-tooth { fill: rgba(16, 26, 32, 0.25); stroke: var(--line); stroke-width: 1; stroke-linejoin: round; }
+.gv .gv-pawl { stroke: var(--hi); stroke-width: 5; stroke-linecap: round; }
+.gv .gv-click text { fill: var(--hi) !important; }
+.gv .gv-front { fill: none; stroke: var(--sky); stroke-width: 1.5; }
+.gv .gv-road { stroke: var(--dirt); stroke-width: 6; stroke-linecap: round; }
+.gv .gv-rider { fill: var(--hi); stroke: var(--line); stroke-width: 2; }
+.gv .gv-listener { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.gv .gv-art { overflow: visible; }
+
+.gv .gv-open-fig { margin: 0; }
+.gv .gv-open-fig figcaption { margin-top: 6px; }
+.gv .gv-table td, .gv .gv-table th { overflow-wrap: anywhere; vertical-align: top; }
+
+/* ---------- the Test Sheet ---------- */
+.gv .gv-sp, .gv .gv-sp * { min-width: 0; }
+.gv .gv-sp section { margin: 14px 0; }
+.gv .gv-sp > .gv-noprint { margin-bottom: 18px; }
+.gv .gv-sp-question { display: grid; gap: 8px; }
+.gv .gv-sp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.gv .gv-sp-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.gv .gv-sp-note { margin: 8px 0; }
+.gv .gv-sp-note-h { margin: 0; font-weight: 600; }
+.gv .gv-sources a { overflow-wrap: anywhere; }
+.gv .gv-sp td.ms-mono { white-space: nowrap; }
+.gv .gv-sp-grid .gv-table th[scope=row] { white-space: normal; }
+.gv .gv-sp-grid .gv-table td.ms-mono { width: 1%; }
+.gv .gv-sp .gv-careers { background: none; }
+
+@media (max-width: 640px) {
+  /* On a phone the drawings keep a readable width and scroll sideways inside their bench (the page itself never
+     scrolls sideways); their labels grow a little too. */
+  .gv .gv-view > .gv-draw { min-width: 560px; touch-action: pan-x pan-y; }
+  .gv .gv-view--frames > .gv-draw, .gv .gv-view--meter > .gv-draw { min-width: 0; }
+  .gv .gv-svg-small { font-size: 15px; }
+  .gv .gv-svg-tiny { font-size: 15px; }
+  .gv .gv-svg-label { font-size: 15px; }
+  .gv .gv-sliderbox { grid-template-columns: 1fr 5.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gv .gv-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the question and disclaimers across the top, two rows of two blocks, the notes, careers and sources. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .gv .ls-top, .gv .ms-crumbs, .gv .ls-section-foot, .gv .gv-noprint, .gv .ms-mission > .ls-section-head, .gv .ls-skip { display: none; }
+  .gv, .gv .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .gv, .gv .ls-wrap, .gv .ls-main, .gv .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .gv .gv-sp, .gv .gv-sp h2, .gv .gv-sp h3, .gv .gv-sp p, .gv .gv-sp b, .gv .gv-sp span, .gv .gv-sp th, .gv .gv-sp td, .gv .gv-sp a, .gv .gv-sp li, .gv .gv-sp .ls-kicker, .gv .gv-sp .ls-small { color: #000 !important; }
+  .gv .gv-sp h2 { font-size: 12.5pt; margin: 0 0 2px; }
+  .gv .gv-sp h3 { font-size: 9pt; margin: 1px 0; }
+  .gv .gv-sp p, .gv .gv-sp th, .gv .gv-sp td, .gv .gv-sp li { font-size: 7.4pt; line-height: 1.14; }
+  .gv .gv-sp section { margin: 3px 0 0; break-inside: avoid; }
+  .gv .gv-sp-grid { grid-template-columns: 1fr 1fr; gap: 0.05in 0.14in; }
+  .gv .gv-sp-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .gv .gv-sp .ls-small, .gv .gv-sp .ls-kicker { font-size: 6.6pt; }
+  .gv .gv-sp .ls-table-wrap { overflow: visible; }
+  .gv .gv-sp .ls-table th, .gv .gv-sp .ls-table td { padding: 0 5px 0 0; vertical-align: top; }
+  .gv .gv-sp .ls-table td *, .gv .gv-sp .ls-table th * { font-size: inherit; }
+  .gv .gv-sp-notes { columns: 2; column-gap: 0.14in; }
+  .gv .gv-sp-notes h3 { column-span: all; }
+  .gv .gv-sp-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Four answers share the page: each prints up to six whole lines, ending in … if longer (the full text stays on screen). */
+  .gv .gv-sp .gv-written { font-size: 6.6pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; line-clamp: 6; overflow: hidden; }
+  .gv .gv-sp .gv-sources ul { columns: 2; column-gap: 0.14in; margin: 0; padding-left: 1em; }
+  .gv .gv-sp .gv-sources li { margin: 0; font-size: 5.8pt; line-height: 1.08; break-inside: avoid; overflow-wrap: anywhere; }
+  .gv .gv-sp p { margin: 0 0 1px; }
+  .gv .gv-sp .gv-careers { padding: 0; border: 0; margin: 2px 0 0; }
+  .gv .gv-sp .gv-careers ul { margin: 0; }
+  .gv .gv-sp .gv-careers li { font-size: 6.4pt; margin: 0; }
+  .gv .gv-sp .gv-notes { background: none; border-left: 2px solid #000; padding: 1px 0 1px 6px; margin-top: 2px; }
+  .gv .gv-sp .gv-notes p { font-size: 6.2pt; line-height: 1.1; margin: 0 0 1px; }
+}

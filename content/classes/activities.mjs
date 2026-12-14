@@ -611,6 +611,9 @@ const GLACIER_TO_VALLEY = Object.fromEntries(Object.entries(gtvKinds()).map(([q,
 // Hot Rotor (Physics Unit 9, Thermal Physics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/hot-rotor/logic/questions.js).
 import { questionKinds as hrKinds, skillOf as hrSkill } from '../../learning-lab/hot-rotor/logic/questions.js';
 const HOT_ROTOR = Object.fromEntries(Object.entries(hrKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(hrSkill))]]));
+// Good Vibrations (Physics Unit 10, Oscillations, Waves, and Sound): tracked ideas map to phys1.<topic>.<skill> (learning-lab/good-vibrations/logic/questions.js).
+import { questionKinds as gvKinds, skillOf as gvSkill } from '../../learning-lab/good-vibrations/logic/questions.js';
+const GOOD_VIBRATIONS = Object.fromEntries(Object.entries(gvKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(gvSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1729,6 +1732,35 @@ export const ACTIVITIES = [
       'phys1.entropy': { route: 'oneway', label: 'Lesson 5: One Way Down' }
     },
     tracking: { gameId: 'hot-rotor', questions: HOT_ROTOR }
+  },
+  // Good Vibrations: the MTB lab for all four Oscillations, Waves, and Sound topics (spec B1); home topic phys1.oscillations, so it's the Unit 10 card.
+  {
+    id: 'good-vibrations',
+    title: 'Good Vibrations',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/good-vibrations/',
+    image: null,
+    home: 'phys1.oscillations',
+    summary: 'A test day at a fictional test team: one bike on the bench before it rides. Find how far the fork sinks under its load with Hooke’s law, how fast it bounces (T = 2π√(m/k)) and where its energy goes, see why one speed over evenly spaced bumps feels awful (damping and resonance), work out why a spoke rings and how its note follows the tension (standing waves), and put numbers on the freehub’s buzz: its pitch from the clicks, its level in decibels and its Doppler shift as the rider passes. Ends with a printable Test Sheet.',
+    objectives: [
+      'Use Hooke’s law, the sag under a load, and T = 2π√(m/k) for a fork as a spring and a mass, and track its energy and its graphs',
+      'Explain damping, tell its three kinds apart, and predict the speed where evenly spaced bumps match the fork',
+      'Use v = fλ and v = √(T ÷ μ), add waves where they meet, and find a spoke’s standing waves and notes',
+      'Find a freehub’s pitch from its clicks, use the decibel scale, and calculate the Doppler shift as a rider passes'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (4 lessons)',
+    parts: ['4 lessons', 'Bounce bench', 'Bump bench', 'Spoke bench', 'Freehub bench', 'Pass bench', 'Ride Tester (12)', 'Test Sheet'],
+    skills: [...new Set(Object.values(GOOD_VIBRATIONS).flat())],
+    stages: {
+      'phys1.oscillations': { route: 'bounce', label: 'Lesson 1: Bounce' },
+      'phys1.damping-and-resonance': { route: 'bumps', label: 'Lesson 2: Bump Run' },
+      'phys1.waves': { route: 'spokes', label: 'Lesson 3: Spoke Song' },
+      'phys1.sound': { route: 'buzz', label: 'Lesson 4: Freehub' }
+    },
+    tracking: { gameId: 'good-vibrations', questions: GOOD_VIBRATIONS }
   },
   {
     id: 'intro-to-physics',

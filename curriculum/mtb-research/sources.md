@@ -233,3 +233,11 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F9: 49 CFR 571.116 (FMVSS No. 116, Motor vehicle brake fluids), 2023 CFR, govinfo](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol6/xml/CFR-2023-title49-vol6-sec571-116.xml)
 - [F17: the race, Alpe d’Huez tourist office (as context, as in Glacier to Valley)](https://www.alpedhuez.com/?p=51626)
 - [F17: NASA Glenn’s Earth Atmosphere Model](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html)
+
+## Good Vibrations
+
+- [F13, F14: P. W. Macdermid, P. W. Fink, S. R. Stannard, “Transference of 3D accelerations during cross country mountain biking”, Journal of Biomechanics 47(8):1829–1837 (2014), abstract on PubMed](https://pubmed.ncbi.nlm.nih.gov/24735505/)
+- [F15: F. Anderson, “How to set your suspension sag…”, BikeRadar, 20 Nov 2024 (the method only)](https://www.bikeradar.com/advice/workshop/how-to-set-your-suspension-sag)
+- [F16: J. Allen, “Check Spoke Tension by Ear”, Sheldon Brown](https://www.sheldonbrown.com/spoke-pitch.html)
+- [F17: J. Allen, “Spoke pitch equation”](https://bikexprt.com/bicycle/pitcheqn.htm)
+- [F19: P. Norman, “Freehubs: everything you need to know”, BikeRadar, 4 Aug 2023](https://www.bikeradar.com/advice/buyers-guides/freehubs)

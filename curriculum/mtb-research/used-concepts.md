@@ -15,7 +15,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 
 | Concept | Used by |
 |---|---|
-| Suspension, sag and damping | Suspension & Systems Lab (Algebra 2, exponentials and logarithms), Race-Day Workshop (sag window) |
+| Suspension, sag and damping | Suspension & Systems Lab (Algebra 2, exponentials and logarithms), Race-Day Workshop (sag window), Good Vibrations (Physics, oscillations: the fork as a spring and a mass, sag as a method only; see below) |
 | Enduro route planning | Enduro Route Intelligence Lab (Algebra 2, rational and radical functions) |
 | Gearing and drivetrain | Gear Ratio Lab (physics), Ride Systems Lab (Algebra 2, functions), Assist Mode (Physics, rotation: its Test Loop is Gear Ratio Lab's round, ported and extended with the motor) |
 | Berms and cornering | Berm Lab (physics) |
@@ -40,11 +40,12 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | An e-MTB's mid-drive motor: cadence and angular speed, pedal and motor torque against the EU and US power and speed limits, the drivetrain as a lever chain, climbing balance and pitch-over on steep grades, and the wheel's moment of inertia and spin-up | Assist Mode (Physics, rotation, torque and mechanical advantage: a fictional e-MTB test bench, the TR-1) |
 | A glacier-to-valley race as the setting (a real race named only as context): tire gauge vs absolute pressure at altitude on the cable car (NASA's atmosphere model), the tire's contact patch as load ÷ pressure, a hydraulic brake's force chain from lever to tire (piston sizes from a published brake), Archimedes on parts-box bolts, and a fork damper's oil flow through its ports | Glacier to Valley (Physics, fluids, pressure and hydraulics: a fictional team, Ardoise Racing) |
 | Brake heat on a long descent (one published study of a bicycle disc brake's temperature, its 550 K halt): Q = mcΔT for a light steel rotor ring after a hard stop and on a steep section, conduction, convection and radiation and the ring's plateau, the tire's cold start at the glacier (PV = nRT, the sequel to Unit 8's lift), and the descent's energy, efficiency and the second law | Hot Rotor (Physics, thermal physics: the same fictional team, Ardoise Racing, the sequel to Glacier to Valley) |
+| A test day on one bike (no race): the fork as a spring and a mass (Hooke's law, sag as a physics answer, the period, graphs and energy of a bounce), damping and the resonance of evenly spaced bumps, a spoke as a string with standing waves (its note and the tension, with the truing caution), and the freehub's buzz (pitch from clicks, decibels, the Doppler shift as the rider passes) | Good Vibrations (Physics, oscillations, waves and sound: Halden Test Works, fictional) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
 - bike fit (frame geometry is now used: Drawing Board)
-- wheels, rotation and tire contact (wheel size, rollout and spoke holes are now used: Wheel Bench; a first contact-patch estimate: Glacier to Valley; rotation speed is not)
+- tire contact (wheels are now used: wheel size, rollout and spoke holes in Wheel Bench; spokes as standing waves and the freehub's turns per second in Good Vibrations; a first contact-patch estimate: Glacier to Valley; tire contact mechanics are not)
 - trail drainage and water bars (cuts, culverts, drain dips and outlet sumps are now used: Runoff; water bars and rolling grade dips' hydraulics are not)
 - navigation and bearings (trail signs and a loop map are now used: Wayfinder; map scale and topographic sheets: Quad Sheet; bearings are not)
 - lighting for night riding

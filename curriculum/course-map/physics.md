@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 39 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | — |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | — |
 | 9 | Thermal Physics | 5 | Hot Rotor | — |
-| 10 | Oscillations, Waves, and Sound | 4 | — | — |
+| 10 | Oscillations, Waves, and Sound | 4 | Good Vibrations | — |
 | 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
 | 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — | — |
 
@@ -883,7 +883,8 @@ Hooke’s law, sag and spring rate, the period of a spring-mass system, and ener
 - `shm-graphs`: Read displacement, velocity and acceleration graphs of simple harmonic motion
 - `energy-in-shm`: Track spring and kinetic energy through an oscillation
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Good Vibrations (`learning-lab/good-vibrations/`) (home topic) → Lesson 1: Bounce (`#bounce`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Damping and Resonance
@@ -902,7 +903,8 @@ How damping ends an oscillation, under-, critical and over-damping, driving freq
 - `driving-frequency`: Find a driving frequency from speed and bump spacing
 - `resonance`: Explain resonance and predict when it happens
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 2: Bump Run (`#bumps`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Wave Properties
@@ -922,7 +924,8 @@ Transverse and longitudinal waves, wavelength, frequency and speed, superpositio
 - `interference`: Predict constructive and destructive interference
 - `standing-waves`: Describe standing waves and their nodes and antinodes
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 3: Spoke Song (`#spokes`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Sound
@@ -941,7 +944,8 @@ Sound as a pressure wave, pitch and frequency, the decibel scale, and the Dopple
 - `decibels`: Use the decibel scale to compare sound intensities
 - `doppler`: Explain the Doppler effect for a passing rider
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 4: Freehub (`#buzz`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 11: Electricity, Magnetism, and the E-MTB
