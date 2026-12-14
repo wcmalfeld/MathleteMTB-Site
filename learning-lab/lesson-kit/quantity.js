@@ -65,6 +65,16 @@ const UNITS = [
     .map(u => [u, 'specific heat', 1]),
   ...['kj/(kg*k)', 'kj/kg/k', 'kj/(kg*°c)', 'kj/kg/°c', 'kj/(kg k)', 'kj/kg*k', 'kj/kgk', 'kj/kg°c'].map(u => [u, 'specific heat', 1000]),
   ['j/k', 'heat capacity', 1], ['j/°c', 'heat capacity', 1], ['j/ºc', 'heat capacity', 1], ['j/c', 'heat capacity', 1], ['j*k^-1', 'heat capacity', 1], ['j k^-1', 'heat capacity', 1], ['kj/k', 'heat capacity', 1000], ['kj/°c', 'heat capacity', 1000],
+  // Spelled-out names ("4.5 joules", "300 newtons", "2.5 hertz", "39 millimetres", "200 newtons per metre"): a unit written as
+  // a word reads like its symbol. (metre(s), second(s), minute(s), degree(s), watt(s) and litre(s) are above.)
+  ...[['millimetre', 'length', 0.001], ['millimeter', 'length', 0.001], ['centimetre', 'length', 0.01], ['centimeter', 'length', 0.01],
+    ['kilometre', 'length', 1000], ['kilometer', 'length', 1000], ['millisecond', 'time', 0.001],
+    ['kilogram', 'mass', 1], ['gram', 'mass', 0.001], ['newton', 'force', 1], ['kilonewton', 'force', 1000],
+    ['joule', 'energy', 1], ['kilojoule', 'energy', 1000], ['megajoule', 'energy', 1e6], ['kilowatt', 'power', 1000]]
+    .flatMap(([u, kind, f]) => [[u, kind, f], [u + 's', kind, f]]),
+  ['hertz', 'frequency', 1],
+  ...['metre', 'meter'].flatMap(m => [['metres/second', 'velocity', 1], ['meters/second', 'velocity', 1], ['metre/second', 'velocity', 1], ['meter/second', 'velocity', 1],
+    ['newtons/' + m, 'stiffness', 1], ['newton/' + m, 'stiffness', 1]]),
   // A temperature typed into a quantity box is read only so it can be called the wrong kind ("That's a unit of temperature"):
   // no key is ever a temperature (scales have offsets, so labs ask for temperatures as plain numbers).
   ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1])

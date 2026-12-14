@@ -37,8 +37,6 @@ export const TEAM_NOTE = 'The team and its people are fictional.';
 export const DISCLAIMERS = [SETUP_NOTE, MECHANIC_NOTE, RIDING_NOTE, SOUND_NOTE, TEAM_NOTE];
 // The truing caution (from F16), on the spoke bench and the Test Sheet (spec B6).
 export const TRUING_NOTE = "Spoke pitch here is physics. A wheel isn't trued by matching notes; that's a trained mechanic's job.";
-// The label students see (brief §7, spec A4).
-export const FICTION_NOTE = 'The team and its people are fictional. Spring rates, masses, bump spacings and hub figures are model values for physics, not measurements of any product or recommended settings.';
 // Beside each "Hear it" button (spec B3).
 export const HEAR_NOTE = 'Optional. Turn your volume down first.';
 // Stated beside the benches (spec B3).
@@ -163,7 +161,7 @@ export const ROUNDS = ['A', 'B', 'C', 'D'].map((id, i) => ({
   'f-bn-energy': [{ k: 12000, X: 0.025 }, { k: 8000, X: 0.040 }, { k: 15000, X: 0.022 }, { k: 10000, X: 0.035 }][i],
   'f-bm-drive': [{ d: 1.2, v: 4.2 }, { d: 0.75, v: 4.5 }, { d: 1.5, v: 3.3 }, { d: 0.90, v: 6.3 }][i],
   'f-bm-res': [{ m: 40, k: 12000, d: 1.2 }, { m: 50, k: 10000, d: 0.80 }, { m: 30, k: 14000, d: 1.1 }, { m: 45, k: 9000, d: 1.5 }][i],
-  'f-bm-damp': [{ E: 8.0, r: 0.5, n: 3 }, { E: 5.0, r: 0.3, n: 2 }, { E: 10, r: 0.7, n: 2 }, { E: 4.0, r: 0.25, n: 2 }][i],
+  'f-bm-damp': [{ E: 8.0, r: 0.5, n: 3 }, { E: 5.0, r: 0.3, n: 2 }, { E: 10, r: 0.7, n: 2 }, { E: 4.8, r: 0.25, n: 2 }][i],   // round D: 4.8 J (spec Addendum 1, I2)
   'f-sw-speed': [{ f: 320, lambda: 0.50 }, { f: 275, lambda: 0.60 }, { f: 450, lambda: 0.40 }, { f: 360, lambda: 0.75 }][i],
   'f-sw-f1': [{ L: 0.28, T: 900, mu: 0.0250 }, { L: 0.30, T: 1100, mu: 0.0250 }, { L: 0.26, T: 1000, mu: 0.0220 }, { L: 0.32, T: 1200, mu: 0.0270 }][i],
   'f-sw-interf': [{ a: 4.0, b: 2.5, inStep: true }, { a: 3.5, b: 1.5, inStep: false }, { a: 2.2, b: 1.8, inStep: true }, { a: 5.0, b: 3.0, inStep: false }][i],

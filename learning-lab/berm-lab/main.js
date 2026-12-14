@@ -39,7 +39,7 @@ function onComplete(s) {
 function backLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
   if (/^(learning-lab\/[a-z0-9-]+\/|(ski\/)?classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: 'Back' };
-  return { href: '../../learning-lab/engineering/', label: 'Back to Engineering Lab' };
+  return { href: '../../resources/#tools', label: 'Back to All tools' };
 }
 
 mount(document.getElementById('berm-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });

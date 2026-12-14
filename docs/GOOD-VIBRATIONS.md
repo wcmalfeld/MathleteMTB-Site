@@ -110,7 +110,7 @@ The student finishes with a one-page **Test Sheet**.
 | 1. Setup: model numbers, no suspension or wheel setup advice | opening; Lesson 1 (beside the sag items); the bounce bench; the sheet |
 | 2. Mechanic: never adjust a real fork, shock or wheel | Lesson 1; Lesson 3; the bounce and spoke benches; the sheet |
 | 3. Riding: bump speeds are model values, not riding advice | Lesson 2; the bump bench; the sheet |
-| 4. Sound: levels for context, not hearing-health advice | Lesson 4 (before and after the decibel items); the sound meter; beside every "Hear it"; the sheet |
+| 4. Sound: levels for context, not hearing-health advice | Lesson 4 (before the decibel items); the sound meter; beside every "Hear it"; the sheet |
 | 5. Team: the team and its people are fictional | opening; the sheet |
 | Truing: spoke pitch is physics, not how a wheel is trued | Lesson 3; the spoke bench; the sheet |
 
@@ -126,7 +126,7 @@ The student finishes with a one-page **Test Sheet**.
   - **Waves:** `waveSpeed`, `stringWaveSpeed`, `harmonicFrequency`, `harmonicWavelength`, `nodeCount`, `superpose`.
   - **Sound:** `engagementAngle`, `turnsPerSecond`, `clickFrequency`, `decibels`, `intensityFromDecibels`, `dopplerSource`.
   - **Tests:** `scripts/test-waves.mjs`.
-- **`quantity.js` is unchanged** (spec B2).
+- **`quantity.js`:** unchanged at build (spec B2). After the review it reads spelled-out unit names ("4.5 joules", "300 newtons", "2.52 hertz", "200 newtons per metre"); see below.
 
 ## Setup SQL
 
@@ -173,3 +173,16 @@ After pulling, re-run these in the Supabase SQL Editor:
   - the sheet on one page
   - the report
   - 390 px and reduced motion
+
+## After the review
+
+The review (`lesson-specifications/reports/physics-u10-oscillations-waves-and-sound-review.md`) rated the lab NEEDS REVISION, for two answer-key issues. All fixes were approved on 2026-12-14 and applied:
+
+- **I1:** `bm-res-speed`'s second hint no longer gives the answer.
+- **I2:** final round D's damper item is now 4.8 J → 0.3 J, so its answer no longer equals the given fraction.
+- **N1:** the sound note no longer repeats in Lesson 4.
+- **N2:** an unused note was removed.
+- **N3:** the kit reads spelled-out unit names.
+
+I1 and I2 are recorded as Addendum 1 in the spec. The same day, at the owner's request, the home page's "Pick a lab" section and the four MTB lab category pages were removed. Berm Lab's default back link now goes to All tools.
+

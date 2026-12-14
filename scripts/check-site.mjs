@@ -710,7 +710,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
     check('Good Vibrations shows the disclaimers where the spec says: setup and the team on the opening and the Sheet; setup and the mechanic on Lesson 1 (beside the sag items); riding on Lesson 2 and the bump bench; the truing caution and the mechanic on Lesson 3 and the spoke bench; sound on Lesson 4 (the decibel items), the sound meter and beside every Hear it; all on the Sheet',
       (t => /const opening = [^\n]*notes\(SETUP_NOTE, TEAM_NOTE\)/.test(t) && /function bouncePage[\s\S]*?notes\(SETUP_NOTE, MECHANIC_NOTE\),\s*Qs\(ctx, \['bn-k', 'bn-sag-mm', 'bn-sag-pct'\]\)[\s\S]*?afterRender/.test(t)
         && /function bumpsPage[\s\S]*?notes\(RIDING_NOTE\)[\s\S]*?afterRender/.test(t) && /function spokesPage[\s\S]*?notes\(TRUING_NOTE, MECHANIC_NOTE\)[\s\S]*?afterRender/.test(t)
-        && /function buzzPage[\s\S]*?notes\(SOUND_NOTE\),[\s\S]*?Qs\(ctx, \['fh-db', 'fh-db-two', 'fh-db-ten', 'fh-db-ratio'\]\), notes\(SOUND_NOTE\)[\s\S]*?afterRender/.test(t))(read(gvbDir + 'good-vibrations.js'))
+        && /function buzzPage[\s\S]*?notes\(SOUND_NOTE\),[\s\S]*?Qs\(ctx, \['fh-db', 'fh-db-two', 'fh-db-ten', 'fh-db-ratio'\]\)[\s\S]*?afterRender/.test(t))(read(gvbDir + 'good-vibrations.js'))
       && (t => /export function bumpBench[\s\S]*?notes\(RIDING_NOTE\)/.test(t) && /export function spokeBench[\s\S]*?notes\(TRUING_NOTE, MECHANIC_NOTE\)/.test(t) && /export function freehubBench[\s\S]*?Sound meter'\), Hs\.node, meter, notes\(SOUND_NOTE\)/.test(t)
         && /function hearIt[\s\S]*?HEAR_NOTE\)[\s\S]*?SOUND_NOTE\)/.test(t))(read(gvbDir + 'components/labs.js'))
       && (t => ['small(SETUP_NOTE, TEAM_NOTE)', 'small(SETUP_NOTE, MECHANIC_NOTE)', 'small(RIDING_NOTE)', 'small(TRUING_NOTE)', 'small(SOUND_NOTE)'].every(s => t.includes(s)))(read(gvbDir + 'components/sheet.js')));
@@ -811,7 +811,9 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check(`Berm Lab question kinds match supabase/progress.sql (${kinds.length})`, kinds.length > 0 && kinds.join() === sqlKinds.join(), `lab: ${kinds.join(' ')} | sql: ${sqlKinds.join(' ')}`);
   const t = tools.find(x => x.id === 'berm-lab');
   check('Berm Lab is a live public tool in The Lab → Engineering Lab, with its card image', !!t && t.status === 'live' && t.access === 'public' && t.category === 'engineering' && existsSync(root + t.image) && t.url.endsWith('/learning-lab/berm-lab/'));
-  check('Berm Lab is listed in All tools (Resources) and on the Engineering Lab page, and its placeholder is gone', read('resources/index.html').includes('learning-lab/berm-lab/') && read('learning-lab/engineering/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
+  check('Berm Lab is listed in All tools (Resources), and its placeholder is gone', read('resources/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
+  // The MTB lab pages (Engineering Lab, Trail Crew, Race Team, Bike Workshop) were deleted on 2026-12-14 (owner).
+  check('The MTB lab pages are gone, and nothing links to them', ['engineering', 'trail-crew', 'race-team', 'bike-workshop'].every(c => !existsSync(root + 'learning-lab/' + c + '/index.html')) && !siteFilesForTools().concat('learning-lab/berm-lab/main.js').some(f => /learning-lab\/(engineering|trail-crew|race-team|bike-workshop)\//.test(read(f))));
 }
 
 // ---- The knowledge base (CLAUDE.md, .claude/skills, curriculum/, lesson-specifications/) ----

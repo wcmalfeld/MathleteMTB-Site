@@ -37,7 +37,7 @@ export const DURATIONS = { quick: 'Quick activity', challenge: 'Full challenge',
 export const SPORTS = {
   // MTB's "All tools" list lives on the Resources page (owner 2026-12-10, "for now");
   // its home page keeps the "Pick a lab" tiles. Ski keeps both on its home page.
-  mtb: { home: 'index.html', href: 'index.html', tools: 'resources/index.html', toolsHref: 'resources/', catBase: 'learning-lab/', name: 'The Mathlete Lab', bodyClass: 'lab' },
+  mtb: { home: 'index.html', href: 'index.html', tools: 'resources/index.html', toolsHref: 'resources/', catBase: 'learning-lab/', name: 'The Mathlete Lab', bodyClass: 'lab', catPages: false },   // no MTB lab pages since 2026-12-14 (owner): tools live in Resources → All tools
   ski: { home: 'ski/index.html', href: 'ski/', catBase: 'ski/', name: 'Mathlete Ski', bodyClass: 'lab lab--ski' }
 };
 const sportOf = c => (c && c.sport) || 'mtb';
@@ -315,7 +315,7 @@ export function render() {
       pages[toolsFile] = fill(read(toolsFile), { 'lab-tools': toolsPart });
     }
 
-    for (const c of cats) {
+    for (const c of info.catPages === false ? [] : cats) {
       const inCat = live.filter(t => t.category === c.id);
       const others = cats.filter(o => o.id !== c.id);
       const soon = c.upcoming || [];

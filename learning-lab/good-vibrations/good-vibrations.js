@@ -153,7 +153,7 @@ function buzzPage(ctx) {
       sim('Freehub bench', freehubBench(ctx)), Qs(ctx, ['fh-angle', 'fh-revs', 'fh-clicks', 'fh-clicks-36', 'fh-pitch', 'fh-faster'])),
     act(ctx, 'gv-fh-3', 'Activity', 'Decibels', facts(DB_FACT), wb(ctx, 'decibels'), notes(SOUND_NOTE),
       explain('Worked example: a level', [`I = ${sci(W.db.I)} W/m².`, `β = 10 log₁₀(${sci(W.db.I)} ÷ 10⁻¹²) = 10 log₁₀(10⁴) = ${N(decibels(W.db.I))} dB.`], 'Divide by I₀, take the log, times 10.'),
-      Qs(ctx, ['fh-db', 'fh-db-two', 'fh-db-ten', 'fh-db-ratio']), notes(SOUND_NOTE)),
+      Qs(ctx, ['fh-db', 'fh-db-two', 'fh-db-ten', 'fh-db-ratio'])),
     act(ctx, 'gv-fh-4', 'Activity', 'The pass bench', facts(DOPPLER_FACT), wb(ctx, 'doppler'),
       predict(ctx, 'pass-pitch', { prompt: `${STORY.rider} coasts toward you and past. The buzz you hear is…`,
         options: opts([['same', 'The same all the way'], ['high-low', 'Higher as he comes, lower as he goes', true], ['low-high', 'Lower as he comes, higher as he goes']]),
@@ -162,7 +162,7 @@ function buzzPage(ctx) {
           explain('Worked example: OpenStax’s horn (F12)', [`A ${W.dop.f} Hz horn at ${N1(W.dop.vs)} m/s, sound at ${W.dop.vw} m/s.`, `Coming: ${W.dop.f} × ${W.dop.vw} ÷ (${W.dop.vw} − ${N1(W.dop.vs)}) = ${qt(dopplerSource(W.dop.f, W.dop.vs, true, W.dop.vw), 'Hz')}. Going: ÷ (${W.dop.vw} + ${N1(W.dop.vs)}) = ${qt(dopplerSource(W.dop.f, W.dop.vs, false, W.dop.vw), 'Hz')}.`], 'Minus coming, plus going.'),
           Qs(ctx, ['fh-dop-app', 'fh-dop-rec', 'fh-dop-why', 'fh-dop-rider'])] }),
       write(ctx, 'fh-write')),
-    kc(ctx, 'gv-fh-5', ['kc-fh-1', 'kc-fh-2', 'kc-fh-3', 'kc-fh-4']), notes(SOUND_NOTE),
+    kc(ctx, 'gv-fh-5', ['kc-fh-1', 'kc-fh-2', 'kc-fh-3', 'kc-fh-4']),
     act(ctx, 'gv-fh-6', 'Independent practice', 'Buzz table', practiceBox()),
     badgeNote(ctx, 'buzz'), careers()
   ];

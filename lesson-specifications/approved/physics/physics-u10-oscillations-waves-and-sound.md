@@ -7,6 +7,7 @@ approved_by: owner
 approved_on: 2026-12-14
 approval_note: 'Gate B in chat: "approve Good Vibrations spec with all defaults". Approved as written, with the lab renamed Good Vibrations (lab id good-vibrations) at the owner''s request; the six open questions keep their drafted defaults (Halden Test Works, Noor Castell, Teo, Test Sheet and Ride Tester; the new model values; the optional "Hear it" tone; lesson-kit/waves.js with no quantity.js change; a 12-item final passing at 10, covering 12 skills; the Unit 10 card).'
 previous: curriculum/mtb-research/physics-u10-oscillations-waves-and-sound.md
+addendum_1: 'Review fixes approved in chat 2026-12-14: "approve all fixes, delete the orphaned lab pages" (reports/physics-u10-oscillations-waves-and-sound-review.md). The changed text is marked *(Addendum 1)* and listed at the end.'
 ---
 
 # Lesson specification: Good Vibrations
@@ -405,7 +406,7 @@ Every lesson ends with a written reflection, saved for the tutor and printed on 
 | `bm-drive` | driving-frequency | Foundation | quantity | Bumps 1.0 m apart, ridden at 4.0 m/s. How often does the wheel hit one? | 4.00 Hz | 1. Bumps per second. 2. Metres per second ÷ metres per bump. 3. 4.0 ÷ 1.0. | 4.00 Hz. | 0.250 Hz → `inverted-ratio` → "That's seconds per bump. Flip it." |
 | `bm-drive-cm` | driving-frequency | Application | quantity | Bumps 80 cm apart at 3.0 m/s. Driving frequency? | 3.75 Hz | 1. cm to m: 0.80 m. 2. v ÷ d. 3. 3.0 ÷ 0.80. | 3.75 Hz. | 0.0375 Hz → `cm-not-m` → "Use 0.80 m." · 2.40 Hz → `multiplied` |
 | `bm-gap-time` | driving-frequency | Foundation | quantity | At 4.0 m/s over the 1.0 m bumps, the time from one bump to the next? | 0.250 s | 1. Time = distance ÷ speed. 2. 1.0 ÷ 4.0. 3. — | 0.250 s, the driving period. | 4.00 s → `inverted-ratio` |
-| `bm-res-speed` | resonance | Application | quantity | The fork's natural frequency is 2.52 Hz. Over the 1.0 m bumps, at what speed do the bumps match it? | 2.52 m/s | 1. f_drive = v ÷ d. 2. Set it to 2.52. 3. v = 2.52 × 1.0. | 2.52 m/s, about 9 km/h. | 0.397 m/s → `inverted-ratio` · 15.8 m/s → `omega-for-f` → "Use f in hertz, not 2πf." |
+| `bm-res-speed` | resonance | Application | quantity | The fork's natural frequency is 2.52 Hz. Over the 1.0 m bumps, at what speed do the bumps match it? | 2.52 m/s | 1. f_drive = v ÷ d. 2. v = f × d: speed is frequency times spacing. 3. v = 2.52 × 1.0. *(Addendum 1)* | 2.52 m/s, about 9 km/h. Over 1.0 m bumps the number stays the same; the unit changes from Hz to m/s. *(Addendum 1)* | 0.397 m/s → `inverted-ratio` · 15.8 m/s → `omega-for-f` → "Use f in hertz, not 2πf." |
 | `bm-res-which` | resonance | Foundation | choice | Over the 1.0 m bumps, which speed shakes this fork hardest? | 2.5 m/s | 1. Which speed makes 2.5 bumps a second? 2. The fork's f is 2.52 Hz. 3. Match them. | 2.5 m/s puts the bumps at the fork's own frequency (F6). | 1.0 m/s / 5.0 m/s · "That's 5 bumps a second: too fast for the fork to follow." / 10 m/s → `faster-is-worse` → "Worse isn't always faster: it's the match that matters." |
 | `bm-res-spacing` | resonance | Application | quantity | At 5.0 m/s, what bump spacing would hit this fork's 2.52 Hz? | 1.98 m | 1. d = v ÷ f. 2. 5.0 ÷ 2.52. 3. — | 1.98 m. | 12.6 m → `multiplied` |
 | `bm-res-damp` | resonance | Application | choice | With more damping, the resonance peak gets… | lower and wider | 1. F6: less damping, narrower. 2. So more damping… 3. …and smaller. | "The less the damping, the narrower the resonance" (F6); heavy damping keeps the bounce small. | taller and narrower / moves to a higher speed · "Damping changes the peak's size, not where it sits (much)." / disappears for every speed → `damping-removes-resonance` |
@@ -503,7 +504,7 @@ Every lesson ends with a written reflection, saved for the tutor and printed on 
 | `f-bn-energy` | 12,000, 0.025 → 3.75 J | 8,000, 0.040 → 6.40 | 15,000, 0.022 → 3.63 | 10,000, 0.035 → 6.13 |
 | `f-bm-drive` | 1.2 m, 4.2 m/s → 3.50 Hz | 0.75, 4.5 → 6.00 | 1.5, 3.3 → 2.20 | 0.90, 6.3 → 7.00 |
 | `f-bm-res` | 40 kg, 12,000, 1.2 m → 3.31 m/s | 50, 10,000, 0.80 → 1.80 | 30, 14,000, 1.1 → 3.78 | 45, 9,000, 1.5 → 3.38 |
-| `f-bm-damp` | 8.0 J, 0.5, 3 → 1.00 J | 5.0, 0.3, 2 → 0.450 | 10, 0.7, 2 → 4.90 | 4.0, 0.25, 2 → 0.250 |
+| `f-bm-damp` | 8.0 J, 0.5, 3 → 1.00 J | 5.0, 0.3, 2 → 0.450 | 10, 0.7, 2 → 4.90 | 4.8, 0.25, 2 → 0.300 *(Addendum 1)* |
 | `f-sw-speed` | 320 Hz, 0.50 m → 160 m/s | 275, 0.60 → 165 | 450, 0.40 → 180 | 360, 0.75 → 270 |
 | `f-sw-f1` | 0.28 m, 900 N, 0.0250 → 339 Hz | 0.30, 1,100, 0.0250 → 350 | 0.26, 1,000, 0.0220 → 410 | 0.32, 1,200, 0.0270 → 329 |
 | `f-sw-interf` | 4.0 + 2.5, in step → 6.5 mm | 3.5, 1.5, out → 2.0 | 2.2, 1.8, in → 4.0 | 5.0, 3.0, out → 2.0 |
@@ -840,7 +841,7 @@ const F = [
   ['f-bn-energy', 1, 'energy-in-shm', 'energy', [[12000, 0.025], [8000, 0.040], [15000, 0.022], [10000, 0.035]].map(([k, X]) => ({ given: `${k} N/m, ${X} m`, key: springE(k, X), traps: [[k * X * X, 'forgot-half'], [0.5 * k * X, 'forgot-square']] }))],
   ['f-bm-drive', 2, 'driving-frequency', 'frequency', [[1.2, 4.2], [0.75, 4.5], [1.5, 3.3], [0.90, 6.3]].map(([d, v]) => ({ given: `${d} m at ${v} m/s`, key: driveF(v, d), traps: [[d / v, 'inverted-ratio'], [d * v, 'multiplied']] }))],
   ['f-bm-res', 2, 'resonance', 'velocity', [[40, 12000, 1.2], [50, 10000, 0.80], [30, 14000, 1.1], [45, 9000, 1.5]].map(([m, k, d]) => ({ given: `${m} kg, ${k} N/m, ${d} m`, key: resSpeed(freq(m, k), d), traps: [[omega(m, k) * d, 'omega-for-f'], [d / freq(m, k), 'inverted-ratio']] }))],
-  ['f-bm-damp', 2, 'damping', 'energy', [[8.0, 0.5, 3], [5.0, 0.3, 2], [10, 0.7, 2], [4.0, 0.25, 2]].map(([E, r, n]) => ({ given: `${E} J, keeps ${r}, ${n} cycles`, key: energyAfter(E, r, n), traps: [[E * r, 'one-step'], [E * r * n, 'multiplied']] }))],
+  ['f-bm-damp', 2, 'damping', 'energy', [[8.0, 0.5, 3], [5.0, 0.3, 2], [10, 0.7, 2], [4.8, 0.25, 2]].map(([E, r, n]) => ({ given: `${E} J, keeps ${r}, ${n} cycles`, key: energyAfter(E, r, n), traps: [[E * r, 'one-step'], [E * r * n, 'multiplied']] }))],
   ['f-sw-speed', 3, 'wave-speed', 'velocity', [[320, 0.50], [275, 0.60], [450, 0.40], [360, 0.75]].map(([f, lam]) => ({ given: `${f} Hz, ${lam} m`, key: waveV(f, lam), traps: [[f / lam, 'divided'], [lam / f, 'inverted-ratio']] }))],
   ['f-sw-f1', 3, 'standing-waves', 'frequency', [[0.28, 900, 0.0250], [0.30, 1100, 0.0250], [0.26, 1000, 0.0220], [0.32, 1200, 0.0270]].map(([L, T, mu]) => ({ given: `L ${L} m, ${T} N, ${mu} kg/m`, key: harmonic(1, stringV(T, mu), L), traps: [[stringV(T, mu) / L, 'forgot-2'], [harmonic(1, T / mu, L), 'forgot-root']] }))],
   ['f-sw-interf', 3, 'interference', 'length', [[4.0, 2.5, 'in'], [3.5, 1.5, 'out'], [2.2, 1.8, 'in'], [5.0, 3.0, 'out']].map(([a, b, ph]) => ({ given: `${a} mm + ${b} mm, ${ph} of step`, key: ph === 'in' ? a + b : a - b, traps: [[ph === 'in' ? a - b : a + b, ph === 'in' ? 'subtracted' : 'added']] }))],
@@ -971,7 +972,7 @@ FINAL
   f-bn-energy: A 12000 N/m, 0.025 m -> 3.75 | B 8000 N/m, 0.04 m -> 6.4 | C 15000 N/m, 0.022 m -> 3.63 | D 10000 N/m, 0.035 m -> 6.125
   f-bm-drive: A 1.2 m at 4.2 m/s -> 3.5 | B 0.75 m at 4.5 m/s -> 6 | C 1.5 m at 3.3 m/s -> 2.2 | D 0.9 m at 6.3 m/s -> 7
   f-bm-res: A 40 kg, 12000 N/m, 1.2 m -> 3.308 | B 50 kg, 10000 N/m, 0.8 m -> 1.801 | C 30 kg, 14000 N/m, 1.1 m -> 3.782 | D 45 kg, 9000 N/m, 1.5 m -> 3.376
-  f-bm-damp: A 8 J, keeps 0.5, 3 cycles -> 1 | B 5 J, keeps 0.3, 2 cycles -> 0.45 | C 10 J, keeps 0.7, 2 cycles -> 4.9 | D 4 J, keeps 0.25, 2 cycles -> 0.25
+  f-bm-damp: A 8 J, keeps 0.5, 3 cycles -> 1 | B 5 J, keeps 0.3, 2 cycles -> 0.45 | C 10 J, keeps 0.7, 2 cycles -> 4.9 | D 4.8 J, keeps 0.25, 2 cycles -> 0.3
   f-sw-speed: A 320 Hz, 0.5 m -> 160 | B 275 Hz, 0.6 m -> 165 | C 450 Hz, 0.4 m -> 180 | D 360 Hz, 0.75 m -> 270
   f-sw-f1: A L 0.28 m, 900 N, 0.025 kg/m -> 338.8 | B L 0.3 m, 1100 N, 0.025 kg/m -> 349.6 | C L 0.26 m, 1000 N, 0.022 kg/m -> 410 | D L 0.32 m, 1200 N, 0.027 kg/m -> 329.4
   f-sw-interf: A 4 mm + 2.5 mm, in of step -> 6.5 | B 3.5 mm + 1.5 mm, out of step -> 2 | C 2.2 mm + 1.8 mm, in of step -> 4 | D 5 mm + 3 mm, out of step -> 2
@@ -1128,3 +1129,21 @@ check-site must find all five strings, word for word, in the lab (straight apost
 4. **The kit change:** a new `lesson-kit/waves.js`; no change to `quantity.js` (the lab shows its own time example where the kit's 0.40 s would give `bn-period` away). OK?
 5. **The final covers 12 of 18 skills,** 3 per lesson, with a pass of 10 of 12 (83%). The six left out are concept skills tracked in their lessons. OK?
 6. **The Unit 10 card** on the Physics course page becomes Good Vibrations. OK?
+
+---
+
+## Addendum 1: review fixes (approved 2026-12-14)
+
+**Approved in chat:** "approve all fixes, delete the orphaned lab pages". The fixes come from `lesson-specifications/reports/physics-u10-oscillations-waves-and-sound-review.md`.
+
+The changed text above is marked *(Addendum 1)*. The A10.1 script and its printed A10.2 output carry the new round D numbers.
+
+**Spec changes:**
+
+| Review # | Section | Change |
+|---|---|---|
+| I1 | A7 `bm-res-speed` | Hint 2 "Set it to 2.52." → "v = f × d: speed is frequency times spacing." The solution adds: "Over 1.0 m bumps the number stays the same; the unit changes from Hz to m/s." |
+| I2 | A9, A10 (final round D, `f-bm-damp`) | 4.0 J, keeps 0.25, 2 cycles → 0.250 J becomes **4.8 J, keeps 0.25, 2 cycles → 0.300 J** (traps: one-step 1.2 J, multiplied 2.4 J), so the answer no longer equals the given fraction or a hint. |
+
+**Build-only fixes** (no spec change): N1, the sound note no longer repeats right after the decibel items or after Lesson 4's knowledge check; N2, the unused fiction note is removed from the model; N3, the kit's quantity answers read spelled-out unit names (joules, newtons, hertz, metres, seconds…).
+

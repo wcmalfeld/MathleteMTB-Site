@@ -148,5 +148,13 @@ ok('quantityText: "45.2 J/°C", "452 J/(kg·°C)", "1.61 J/K"', Q.quantityText(4
 ok('Run-together and spelled-out forms: J/kgK, J/kg°C, kJ/kgK, "J per °C", "J per kg per °C"; "per" also reads for other kinds (m per s)', ['452 J/kgK', '452 J/kg°C', '0.452 kJ/kgK', '452 J per kg per °C'].every(x => Q.checkQuantity(SH, x).correct) && Q.checkQuantity(HC, '45.2 J per °C').correct && Q.unitOf('m per s').kind === 'velocity' && Q.checkQuantity(SH, '452 J per °C').code === 'wrong-unit');
 ok('The new kinds have words and examples', ['specific heat', 'heat capacity'].every(k => Q.KINDS.includes(k) && Q.KIND_WORDS[k] && Q.KIND_EXAMPLES[k]));
 
+ok('Spelled-out unit names read like their symbols: joules, newtons, hertz, millimetres, kilograms, newtons per metre, metres per second',
+  Q.checkQuantity({ answer: 4.5, unit: 'J' }, '4.5 joules').correct && Q.checkQuantity({ answer: 4.5, unit: 'J' }, '4.5 Joule').correct
+  && Q.checkQuantity({ answer: 300, unit: 'N' }, '300 newtons').correct && Q.checkQuantity({ answer: 2.52, unit: 'Hz' }, '2.52 hertz').correct
+  && Q.checkQuantity({ answer: 39.2, unit: 'mm' }, '39.2 millimetres').correct && Q.checkQuantity({ answer: 39.2, unit: 'mm' }, '3.92 centimeters').correct
+  && Q.checkQuantity({ answer: 75, unit: 'kg' }, '75 kilograms').correct && Q.checkQuantity({ answer: 12500, unit: 'N/m' }, '12500 newtons per metre').correct
+  && Q.checkQuantity({ answer: 2.52, unit: 'm/s' }, '2.52 metres per second').correct && Q.checkQuantity({ answer: 0.397, unit: 's' }, '397 milliseconds').correct);
+ok('A spelled-out unit of the wrong kind is still wrong-unit ("4.5 newtons" for an energy)', Q.checkQuantity({ answer: 4.5, unit: 'J' }, '4.5 newtons').code === 'wrong-unit');
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);
