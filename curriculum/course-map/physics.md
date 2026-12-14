@@ -705,7 +705,7 @@ Density, pressure as force over area, units of pressure, and gauge versus absolu
 - `gauge-absolute`: Tell gauge pressure from absolute pressure
 
 **Covered by (MTB):**
-- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 1: Start Gate (`#start`)
+- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 1: Start Gate (`#gate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pascal’s Principle and Hydraulic Brakes

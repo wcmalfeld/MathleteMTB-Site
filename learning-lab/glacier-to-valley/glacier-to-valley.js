@@ -55,7 +55,7 @@ const wb = (ctx, key) => workbench(ctx, voiceAll(WORKBENCH[key]));
 const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title), steps.map(voice), voice(meaning));
 const facts = t => el('p', { class: 'ls-small gtv-facts' }, voice(t));
 const write = (ctx, id) => writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
-const units = ctx => ctx.note('info', 'answers have units', 'Type every number with its unit, like 125 kPa, 1.25 bar, 15.0 cm², 45.0 mm³, 1.50 g/cm³, 900 N or 3.00 m/s. Any unit of the right kind works: Pa, kPa, MPa, bar, psi and N/mm² are all pressures; cm³, mL and cc are one volume. Questions that ask for a plain number (a conversion, a ratio, a temperature) take just the number. Give three significant figures when the answer isn’t exact; it’s accepted within 1%.');
+const units = ctx => ctx.note('info', 'answers have units', 'Type every number with its unit, like 125 kPa, 1.25 bar, 15.0 cm², 45.0 mm³, 1.50 g/cm³, 900 N or 2.50 m/s. Any unit of the right kind works: Pa, kPa, MPa, bar, psi and N/mm² are all pressures; cm³, mL and cc are one volume. Questions that ask for a plain number (a conversion, a ratio, a temperature) take just the number. Give three significant figures when the answer isn’t exact; it’s accepted within 1%.');
 const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right }));
 const T = STORY.first;
 
@@ -191,6 +191,8 @@ const MODES = [['patch', 'Patch bench'], ['brake', 'Brake bench'], ['lift', 'Lif
 const opening = () => el('div', null, openingArt(), notes(RACE_NOTE, SETUP_NOTE));
 const FINAL_BY_LESSON = [['Lesson 1', 'Density and Pressure'], ['Lesson 2', 'Pascal’s Principle and Hydraulic Brakes'], ['Lesson 3', 'Fluid Statics, Altitude, and Buoyancy'], ['Lesson 4', 'Fluid Flow and Damping']]
   .map(([k, t], i) => [k, t, FINAL_IDS.filter(id => FINAL_LESSON[id] === i + 1)]);
+// The report's "needing more practice" list names a final item by its lesson and idea, not its id.
+const FINAL_LABELS = Object.fromEntries(FINAL_IDS.map(id => [id, { prompt: `Glacier Mechanic, ${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][0]} (${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][1]}): ${finalQuestions(1)[id].ideas.map(i => IDEAS[i] || i).join(', ')}` }]));
 
 export const LAB = {
   id: ID, title: 'Glacier to Valley', eventPrefix: 'glacier-to-valley', rootClass: 'gtv mtl dlp', noun: 'lab',
@@ -201,7 +203,7 @@ export const LAB = {
     lede: 'Read the gauge. Squeeze the brake. Ride the lift. Follow the oil.',
     body: `You’re the team mechanic at ${STORY.team}. Race day starts on a glacier at 3,330 m and ends in the valley at 700 m. ${STORY.manager}, the team manager, has questions about everything that’s full of air or oil: the tire, the brakes and the fork. ${STORY.rider} rides. Four lessons, from the tire gauge to the damper’s oil, and you finish with the ${STORY.report}.`,
     enter: 'Open the team tent →', back: 'Back to the team tent →',
-    meta: 'Four lessons (about 3 hours with the final and the Pressure Sheet) · a final with four rounds · the Pressure Sheet · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Pressure Sheet) · a final with four rounds · the Pressure Sheet · progress saves on this device',
     art: opening
   },
   board: { title: 'The team tent', hook: 'Four lessons, one race. Each lesson earns a badge; all four unlock the final, Glacier Mechanic.',
@@ -226,7 +228,7 @@ export const LAB = {
     ctx.card('Patterns to watch', 'Slips by kind', el('dl', { class: 'ms-stats' }, Object.entries(SLIP_GROUPS).map(([k, G2]) => el('div', null, el('dt', null, G2.label), el('dd', null, String((s.slips || {})[k] || 0)))))),
     ctx.card('Written work', 'The mechanic’s notes', Object.entries(WRITTEN).map(([id, w]) => [w.label, ctx.progress.written(id)])
       .map(([label, text]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, label)), el('p', { class: 'ls-p gtv-written' }, text || 'Not written yet.')))),
-    reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
+    reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: { ...QUESTIONS, ...FINAL_LABELS }, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Unit 9.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
       revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: [`View the ${STORY.report}`, '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },

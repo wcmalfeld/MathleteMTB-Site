@@ -1685,7 +1685,7 @@ export const ACTIVITIES = [
       'Use continuity to find the oil’s speed in a damper’s ports, and explain viscosity, damping and Bernoulli’s idea'
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
-    minutes: '3 hours (4 lessons)',
+    minutes: '2¾ hours (4 lessons)',
     parts: ['4 lessons', 'Patch bench', 'Brake bench', 'Lift ride', 'Parts box', 'Damper bench', 'Glacier Mechanic (12)', 'Pressure Sheet'],
     skills: [...new Set(Object.values(GLACIER_TO_VALLEY).flat())],
     stages: {

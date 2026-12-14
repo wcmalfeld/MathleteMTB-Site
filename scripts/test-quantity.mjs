@@ -137,6 +137,7 @@ ok('The fluid kinds stay apart from each other and from length, mass and stiffne
   && Q.checkQuantity({ answer: 4.54, unit: 'g/cm³' }, '4.54 g').code === 'wrong-unit' && Q.checkQuantity({ answer: 6.29, unit: 'MPa' }, '6.29 N/mm').code === 'wrong-unit' && Q.unitOf('mm').kind === 'length' && Q.unitOf('N/mm').kind === 'stiffness');
 ok('A plain digit after a unit reads as a power, and the old spellings still work (m/s2, kg m2, rad/s2)', Q.unitOf('m/s2').kind === 'acceleration' && Q.unitOf('kg m2').kind === 'moment of inertia' && Q.unitOf('rad/s2').kind === 'angular acceleration' && Q.unitOf('kg*m2/s').kind === 'angular momentum');
 ok('quantityText: "206 kPa", "32.7 cm²", "509 mm³", "4.54 g/cm³", "6.29 MPa"', Q.quantityText(206.017, 'kPa') === '206 kPa' && Q.quantityText(32.667, 'cm²') === '32.7 cm²' && Q.quantityText(508.938, 'mm³') === '509 mm³' && Q.quantityText(4.54, 'g/cm³') === '4.54 g/cm³' && Q.quantityText(6.288, 'MPa') === '6.29 MPa');
+ok('Decimals grouped in threes join up: "0.003 27 m²" (and with a thin space), "3.141 592 6", "1 234.567 8 J"; "0.5 2 m" is not read as 0.52', near(Q.parseQuantity('0.003 27 m²').value, 0.00327) && near(Q.parseQuantity('0.003\u200927 m²').value, 0.00327) && near(Q.parseQuantity('3.141 592 6').value, 3.1415926) && near(Q.parseQuantity('1 234.567 8 J').value, 1234.5678) && !Q.parseQuantity('0.5 2 m').ok && Q.checkQuantity({ answer: 0.00327, unit: 'm²' }, '0.003 27 m²').correct);
 
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

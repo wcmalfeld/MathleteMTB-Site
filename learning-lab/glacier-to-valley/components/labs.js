@@ -85,14 +85,14 @@ function patchSvg(st) {
     svg('ellipse', { cx, cy, rx: Math.min(a, gw / 2 - 2), ry: b, class: 'gtv-foot' }), txt(gx, gy + gh + 22, 'each square is 1 cm × 1 cm', 'gtv-svg-small'));
 }
 function barsSvg(st) {
-  const Wd = 640, Ht = 170, sc = SCALES[st.scale], kpa = st.bar * BAR_KPA, atm = AIR.valley, k = 380 / (300 + 100);
+  const Wd = 640, Ht = 170, sc = SCALES[st.scale], kpa = st.bar * BAR_KPA, atm = AIR.valley, k = 300 / (260 + 100);   // the longest absolute bar (2.6 bar + the valley's air) ends at 625 of 640
   const ticks = []; for (let v = 0; v <= sc.max + 1e-9; v += sc.step) ticks.push([v * sc.f / (sc.max * sc.f), String(+v.toFixed(1))]);
   return svg('svg', { viewBox: `0 0 ${Wd} ${Ht}`, class: 'gtv-draw gtv-draw--bars', role: 'img', 'aria-label': `A pressure gauge with its scale in ${sc.name}, the needle on the tire's gauge pressure.${st.abs ? ' Beside it, a gauge bar and a longer absolute bar: the absolute adds the air outside.' : ' Beside it, the gauge bar.'}` },
     svg('rect', { x: 0, y: 0, width: Wd, height: Ht, class: 'gtv-bg' }),
     dial(110, 110, 80, kpa / (sc.max * sc.f), `gauge (${sc.name})`, ticks),
     txt(240, 40, 'gauge', 'gtv-svg-label'), svg('rect', { x: 330, y: 28, width: kpa * k, height: 18, class: 'gtv-bar' }),
     st.abs ? svg('g', null, txt(240, 90, 'absolute', 'gtv-svg-label'), svg('rect', { x: 330, y: 78, width: kpa * k, height: 18, class: 'gtv-bar' }), svg('rect', { x: 330 + kpa * k, y: 78, width: atm * k, height: 18, class: 'gtv-bar gtv-bar--air' }),
-      txt(330 + kpa * k + 6, 118, '+ the air outside (the valley)', 'gtv-svg-small')) : txt(240, 90, 'turn on “absolute” to add the air outside', 'gtv-svg-small'),
+      txt(330, 118, 'the extra length: + the air outside (the valley)', 'gtv-svg-small')) : txt(240, 90, 'turn on “absolute” to add the air outside', 'gtv-svg-small'),
     txt(240, 150, 'bars have no numbers: compare their lengths', 'gtv-svg-small'));
 }
 export function patchBench(ctx) {
@@ -180,7 +180,7 @@ export function brakeBench(ctx) {
 // A graph of NASA's model and the ρgh straight line from the valley; ticks every 20 kPa and 500 m only.
 const pRho = h => AIR.valley - RHO_AIR * G * (h - H_VAL) / 1000;
 function liftSvg(h) {
-  const Wd = 640, Ht = 300, x0 = 30, y0 = 260, k = (Ht - 70) / (H_TOP - H_VAL + 300), X = hh => x0 + (hh - H_VAL) / (H_TOP - H_VAL) * 330, Y = hh => y0 - (hh - H_VAL + 50) * k;
+  const Wd = 640, Ht = 320, x0 = 30, y0 = 280, k = 230 / (H_TOP - H_VAL + 300), X = hh => x0 + (hh - H_VAL) / (H_TOP - H_VAL) * 330, Y = hh => y0 - (hh - H_VAL + 50) * k;
   const ridge = [[H_VAL, 0], [1200, 0.18], [H_MID, 0.45], [2600, 0.75], [H_TOP, 1]].map(([hh, f]) => [x0 + f * 330, Y(hh)]);
   const car = [X(h), Y(h) - 10], pOut = nasaPressure(h), gauge = gaugeAfterMove(SET, AIR.valley, pOut);
   return svg('svg', { viewBox: `0 0 ${Wd} ${Ht}`, class: 'gtv-draw', role: 'img', 'aria-label': `A mountain from the valley to the glacier start, with the cable car ${h <= H_VAL + 1 ? 'in the valley' : h >= H_TOP - 1 ? 'at the start' : 'part way up'}. The outside-air dial is ${h > H_VAL + 1 ? 'lower' : 'at its valley reading'}; the tire gauge dial is ${h > H_VAL + 1 ? 'higher than its valley setting' : 'at its valley setting'}; the absolute bar stays the same.` },
@@ -208,7 +208,7 @@ function graphSvg(h) {
     svg('line', { x1: hx(h), y1: gy, x2: hx(h), y2: gy + gh, class: 'gtv-marker' }), svg('circle', { cx: hx(h), cy: py(nasaPressure(h)), r: 5, class: 'gtv-dot' }), svg('rect', { x: hx(h) - 4, y: py(pRho(h)) - 4, width: 8, height: 8, class: 'gtv-dot' }));
 }
 export function liftRide(ctx) {
-  const st = recall(ctx, 'lift', { h: H_VAL }), out = el('div', { class: 'gtv-view' }), msg = live();
+  const st = recall(ctx, 'lift', { h: H_VAL }), out = el('div', { class: 'gtv-view gtv-view--drag' }), msg = live();
   const update = () => { put(out, liftSvg(st.h), graphSvg(st.h)); remember(ctx, 'lift', st); msg.textContent = st.h <= H_VAL ? 'In the valley: the gauge reads its setting.' : `At ${st.h} metres: the air outside is lower, so the gauge reads higher.`; };
   const Hs = sliderBox({ label: 'Cable car altitude', min: H_VAL, max: H_TOP, step: 10, value: st.h, unit: 'm', onInput: v => { st.h = v; update(); } });
   // Arrow keys move the car 100 m at a time (B3).
@@ -259,16 +259,19 @@ export function partsBox(ctx) {
 }
 
 // ================================================================ Lesson 4: the damper bench
-// A damper cut away: the piston and its ports, oil moving above the piston and through the ports at speeds in the
-// continuity ratio (slowed for the screen); an illustrative force bar; a pipe that narrows, with two pressure tubes.
+// A damper cut away: the piston and its ports, oil moving slowly above the piston and fast through the ports
+// (slowed for the screen, not to scale); an illustrative force bar; a pipe that narrows, with two pressure tubes.
 const D_PIST = 16;
 const portRatio = n => circleArea(D_PIST) / (n * circleArea(D_PORT));
+// The illustrative force bar, 0–1: longer for a faster shaft, thicker oil and FEWER open ports (F10: the smaller the
+// way through, the harder it resists). Its shape is not a measurement.
+export const damperForce = st => Math.min(1, (st.thick ? 1.6 : 1) * (st.v / 3) * Math.sqrt(portRatio(st.ports) / portRatio(4)) * 0.42 + 0.04);
 function damperSvg(st, phase, still) {
   const Wd = 640, Ht = 320, cx = 150, top = 30, bot = 290, pw = 170, py = 170, r = portRatio(st.ports), slow = Math.min(1, st.v / 3);
   const ports = [-60, -20, 20, 60].map((dx, i) => ({ x: cx + dx, open: i < st.ports }));
   const dots = []; for (let i = 0; i < 12; i++) { const yy = top + 20 + ((i * 11 + phase * 10 * slow) % 120); dots.push(svg('circle', { cx: cx - 70 + (i % 6) * 28, cy: yy, r: 3, class: 'gtv-oil-dot' })); }
   const jets = ports.filter(p => p.open).flatMap(p => [0, 1, 2].map(j => svg('circle', { cx: p.x, cy: py + 4 + ((j * 30 + phase * Math.min(120, 10 * slow * r / 4)) % 90), r: 3, class: 'gtv-oil-dot gtv-oil-dot--fast' })));
-  const force = Math.min(1, (st.thick ? 1.6 : 1) * (st.v / 3) * Math.sqrt(portRatio(1) / r) * 0.55 + 0.04), sp = 1 / Math.max(1, 1 + st.v * 2);
+  const force = damperForce(st), sp = 1 / Math.max(1, 1 + st.v * 2);
   return svg('svg', { viewBox: `0 0 ${Wd} ${Ht}`, class: 'gtv-draw', role: 'img', 'aria-label': say(`A damper cut away, its piston pushed down at ${st.v} m/s with ${st.ports} of its 4 ports open and ${st.thick ? 'thick' : 'thin'} oil. The oil above the piston moves slowly; in the open ports it moves much faster. An illustrative force bar, and a pipe that narrows: the pressure tube over the narrow part is lower.`) },
     svg('rect', { x: 0, y: 0, width: Wd, height: Ht, class: 'gtv-bg' }),
     svg('rect', { x: cx - pw / 2 - 6, y: top, width: pw + 12, height: bot - top, class: 'gtv-cyl' }), svg('rect', { x: cx - pw / 2, y: top + 4, width: pw, height: bot - top - 8, class: st.thick ? 'gtv-oil gtv-oil--thick' : 'gtv-oil' }),
@@ -303,7 +306,7 @@ export function damperBench(ctx) {
   const node = tool('Damper bench',
     el('div', { class: 'gtv-ctl-row' }, preset('Slow push: 0.2 m/s', () => set({ v: 0.2, ports: 4 })), preset('Hard hit: 2 m/s', () => set({ v: 2.0, ports: 4 })), still ? null : pause),
     Vs.node, el('div', { class: 'gtv-ctl-grid' }, Ps, Os), out, msg,
-    description('A damper cut away: a cylinder of oil, a shaft pushing a piston down, and four small ports through the piston; closed ports are marked with a cross. Dots in the oil move slowly above the piston and much faster through the open ports, in the continuity ratio (slowed for the screen). Fewer ports or a faster shaft make the port dots faster. To the right, a damping-force bar, which is illustrative: the source says the force rises with speed, not by how much; thicker oil makes it longer. Last, a pipe that narrows, with two pressure tubes: the water stands lower over the narrow part, where the flow is faster (Bernoulli). With reduced motion the dots are still and arrows show the speeds.'),
+    description('A damper cut away: a cylinder of oil, a shaft pushing a piston down, and four small ports through the piston; closed ports are marked with a cross. Dots in the oil move slowly above the piston and much faster through the open ports (slowed for the screen, not to scale). Fewer ports or a faster shaft make the port dots faster. To the right, a damping-force bar, which is illustrative: the source says the force rises with speed, not by how much. A faster shaft, fewer open ports or thicker oil make it longer. Last, a pipe that narrows, with two pressure tubes: the water stands lower over the narrow part, where the flow is faster (Bernoulli). With reduced motion the dots are still and arrows show the speeds.'),
     modelLine('damper'), notes(SETUP_NOTE, SIZES_NOTE));
   draw(); update();
   if (playing) raf = requestAnimationFrame(tick);

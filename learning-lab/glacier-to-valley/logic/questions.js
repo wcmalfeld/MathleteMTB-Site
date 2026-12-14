@@ -29,7 +29,7 @@ const WORDS = [['g/cm³', ' grams per cubic centimetre'], ['kg/m³', ' kilograms
   ['P_abs', 'P absolute'], ['P_gauge', 'P gauge'], ['P_atm', 'P atmospheric'], ['F_out', 'F out'], ['F_in', 'F in'], ['A_out', 'A out'], ['A_in', 'A in'], ['F_b', 'F buoyant'], ['r_pad', 'r pad'], ['r_tire', 'r tire'],
   ['A₁', 'A 1'], ['A₂', 'A 2'], ['v₁', 'v 1'], ['v₂', 'v 2'], ['P₀', 'P nought'], ['p₀', 'p nought'],
   ['ρ', 'rho'], ['μ', 'mu'], ['Δ', 'change in '], ['π', ' pi '], ['²', ' squared'], ['³', ' cubed'], ['°C', ' degrees Celsius'], ['°', ' degrees'],
-  ['×', ' times '], ['÷', ' divided by '], ['−', 'minus '], ['≈', ' about '], ['→', ' to '], ['·', ' '], [' ', '']];
+  ['×', ' times '], ['÷', ' divided by '], ['−', 'minus '], ['≈', ' about '], ['→', ' to '], ['·', ' '], ['\u202f', '']];   // \u202f: the narrow space between digit groups, written as an escape so it can't turn into a plain space
 export const say = t => WORDS.reduce((s, [a, b]) => s.split(a).join(b), String(t))
   .replace(/(\d)\s?kPa\b/g, '$1 kilopascals').replace(/(\d)\s?MPa\b/g, '$1 megapascals').replace(/(\d)\s?Pa\b/g, '$1 pascals').replace(/(\d)\s?psi\b/g, '$1 p s i').replace(/(\d)\s?mL\b/g, '$1 millilitres')
   .replace(/(\d)\s?kg\b/g, '$1 kilograms').replace(/(\d)\s?mm\b/g, '$1 millimetres').replace(/(\d)\s?cm\b/g, '$1 centimetres').replace(/(\d)\s?g\b/g, '$1 grams')
@@ -192,7 +192,7 @@ const L2 = {
   'sq-pascal': choice('With the oil still (A12), the pressure at the caliper compared with at the master piston is…', 'the same', [['bigger', 'Pascal: the pressure is the same everywhere in a still, enclosed fluid.'], ['smaller', 'Pascal: the pressure is the same everywhere in a still, enclosed fluid.'], ['zero', 'Pascal: the pressure is the same everywhere in a still, enclosed fluid.']],
     { ideas: ['pascal'], level: 'beginner', hints: Hn('Pascal: pressure passes everywhere.', 'It’s the force that changes.', 'Same pressure, different areas.'), solution: 'Equal pressure throughout.' }),
   'sq-caliper-area': qty(aC, 'mm²', { ideas: ['hydraulic-advantage'], level: 'beginner', prompt: `Each caliper piston is ${D_CALIPER} mm across (F8). Its area?`,
-    traps: [tr(circleArea(2 * D_CALIPER), 'diameter-for-radius'), tr(PI * D_CALIPER, 'circumference-for-area')], hints: Hn(`r = ${D_CALIPER / 2} mm.`, `π × ${D_CALIPER / 2}².`, 'mm².'), solution: `${Q(aC, 'mm²')} (${N(aC)} mm²).` }),
+    traps: [tr(circleArea(2 * D_CALIPER), 'diameter-for-radius'), tr(PI * D_CALIPER, 'circumference-for-area')], hints: Hn(`r = ${D_CALIPER / 2} mm.`, `π × ${D_CALIPER / 2}².`, 'mm².'), solution: `π × ${D_CALIPER / 2}² ≈ ${Q(aC, 'mm²')}.` }),
   'sq-ratio': num(aC / aM, { ideas: ['hydraulic-advantage'], prompt: 'Caliper piston area ÷ master piston area? (Type the number.)',
     traps: [tr(D_CALIPER / D_MASTER, 'diameter-ratio', 'Area goes with diameter squared.'), tr(aM / aC, 'ratio-upside-down')], hints: Hn(`${N(aC)} ÷ ${N1(S.aMaster)}.`, `Or (${D_CALIPER} ÷ ${D_MASTER})².`, 'Twice the diameter.'), solution: `(${D_CALIPER}/${D_MASTER})² = ${N(aC / aM)}.` }),
   'sq-piston-f': qty(BRAKE.pistonForce, 'N', { ideas: ['hydraulic-advantage'], prompt: 'The force on one caliper piston?',
@@ -350,7 +350,7 @@ export function forkPractice(n) {
   const [d, k, v] = pick(P_FK, n, 7), r = circleArea(d) / (k * circleArea(D_PORT)), u = v * r;
   return arrange({ brief: `A new damper: a ${d} mm piston, ${k} ports of ${N1(D_PORT)} mm, the shaft at ${N1(v)} m/s.`, sheet: { flow: [d, k, v] },
     'p-fk-flow': qty(u, 'm/s', { ideas: ['continuity'], prompt: `A ${d} mm piston at ${N1(v)} m/s pushes oil through ${k} ports, each ${N1(D_PORT)} mm across. The oil’s speed in the ports?`,
-      traps: [tr(v / r, 'ratio-upside-down'), tr(u * k, 'one-port')], hints: Hn('A₁v₁ = A₂v₂.', `Area ratio: ${d}² ÷ (${k} × ${N1(D_PORT)}²) = ${N(r)}.`, `× ${N1(v)}.`), solution: `${N1(v)} × ${N(r)} ≈ ${Q(u, 'm/s')}.` }) }, 'v' + n);
+      traps: [tr(v / r, 'ratio-upside-down'), tr(u * k, 'one-port')], hints: Hn('A₁v₁ = A₂v₂.', `Area ratio: ${d}² ÷ (${k} × ${N1(D_PORT)}²).`, `Multiply the ratio by ${N1(v)} m/s.`), solution: `${N1(v)} × ${N(r)} ≈ ${Q(u, 'm/s')}.` }) }, 'v' + n);
 }
 
 // ================================================================ written answers (A7), saved for the Pressure Sheet
@@ -439,7 +439,7 @@ export function finalQuestions(roundNo) {
     'f-lf-depth': F('f-lf-depth', `${N2(d.h)} m of water (${RHO_WATER} kg/m³) under air at ${N1(d.p0)} kPa. Absolute pressure at the bottom?`, Hn('P = P₀ + ρgh.', `ρgh = ${RHO_WATER} × ${G} × ${N2(d.h)} Pa.`, `+ ${N1(d.p0)} kPa.`), `${N1(d.p0)} + ${N(RHO_WATER * G * d.h / 1000)} = ${U('f-lf-depth')}.`),
     'f-lf-buoy': F('f-lf-buoy', `A part weighs ${N1(b.m)} g in air and ${N1(b.m2)} g hanging in water (${N2(RHO_W)} g/cm³). Its density?`, Hn('Volume = mass lost in water.', `${N1(b.m)} − ${N1(b.m2)} = ${N1(b.m - b.m2)} cm³.`, `${N1(b.m)} ÷ ${N1(b.m - b.m2)}.`), `${N1(b.m)} ÷ ${N1(b.m - b.m2)} ≈ ${U('f-lf-buoy')}.`),
     'f-fk-cont': F('f-fk-cont', `Oil at ${N2(ct.v1)} m/s through ${N1(ct.A1)} cm² flows into ${N2(ct.A2)} cm². Its speed there?`, Hn('A₁v₁ = A₂v₂.', `${N1(ct.A1)} × ${N2(ct.v1)} ÷ ${N2(ct.A2)}.`, 'm/s.'), `${U('f-fk-cont')}.`),
-    'f-fk-port': F('f-fk-port', `A ${po.d} mm piston moves at ${N2(po.v)} m/s, pushing oil through ${po.n} ports of ${N1(po.dp)} mm. The oil’s speed in the ports?`, Hn('Areas go as diameter squared.', `Ratio: ${po.d}² ÷ (${po.n} × ${N1(po.dp)}²) = ${N(po.d ** 2 / (po.n * po.dp ** 2))}.`, `× ${N2(po.v)}.`), `${N2(po.v)} × ${N(po.d ** 2 / (po.n * po.dp ** 2))} ≈ ${U('f-fk-port')}.`),
+    'f-fk-port': F('f-fk-port', `A ${po.d} mm piston moves at ${N2(po.v)} m/s, pushing oil through ${po.n} ports of ${N1(po.dp)} mm. The oil’s speed in the ports?`, Hn('Areas go as diameter squared.', `Ratio: ${po.d}² ÷ (${po.n} × ${N1(po.dp)}²).`, `Multiply the ratio by ${N2(po.v)} m/s.`), `${N2(po.v)} × ${N(po.d ** 2 / (po.n * po.dp ** 2))} ≈ ${U('f-fk-port')}.`),
     'f-fk-bern': choice(BERN[X['f-fk-bern']], 'where the flow is fastest', [['where the flow is slowest', 'Faster fluid, lower pressure.'], ['the same everywhere', 'Faster fluid, lower pressure.'], ['where the flow is widest', 'Faster fluid, lower pressure.']],
       { ideas: FINAL_SKILLS['f-fk-bern'], level: FINAL_LEVEL['f-fk-bern'], hints: Hn('Bernoulli.', 'Where does it speed up?', 'Fast flow, low pressure.'), solution: 'Where the flow is fastest, the pressure is lowest.' })
   }, 'r' + X.id);

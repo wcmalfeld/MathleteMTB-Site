@@ -83,9 +83,13 @@ export function unitOf(name) { return name ? TABLE.get(normUnit(String(name))) |
 
 // Thousands typed with spaces ("70 000", "39 200", also thin or no-break spaces) join up; the first group has 1–3 digits.
 const GROUPED = /^([+\-−–]?\s*\d{1,3})((?:[ \u00a0\u2009\u202f]\d{3})+)(?=\D|$)/;
+// Decimals grouped in threes after the point ("0.003 27", "3.141 592 6", as SI style writes them) join up too:
+// the group right after the point has exactly 3 digits, any middle groups 3, the last 1–3.
+const DEC_GROUPED = /^([+\-−–]?\s*\d*\.\d{3})((?:[ \u00a0\u2009\u202f]\d{3})*[ \u00a0\u2009\u202f]\d{1,3})(?=\D|$)/;
 const NUM = /^([+\-−–]?)\s*(\d+(?:\.\d*)?|\.\d+)(?:\s*[eE]\s*([+\-−]?\d+))?/;
 export function parseQuantity(raw) {
-  const s = String(raw == null ? '' : raw).replace(/ /g, ' ').trim().replace(GROUPED, (m, a, b) => a + b.replace(/[ \u00a0\u2009\u202f]/g, ''));
+  const s = String(raw == null ? '' : raw).replace(/ /g, ' ').trim().replace(GROUPED, (m, a, b) => a + b.replace(/[ \u00a0\u2009\u202f]/g, ''))
+    .replace(DEC_GROUPED, (m, a, b) => a + b.replace(/[ \u00a0\u2009\u202f]/g, ''));
   if (!s) return { empty: true, ok: false };
   const m = s.replace(/,(?=\d{3}\b)/g, '').match(NUM);
   if (!m) return { ok: false };

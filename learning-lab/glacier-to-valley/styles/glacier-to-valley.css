@@ -145,7 +145,13 @@
 .gtv .gtv-sp .gtv-careers { background: none; }
 
 @media (max-width: 640px) {
-  .gtv .gtv-svg-small { font-size: 13px; }
+  /* On a phone the drawings keep a readable width and scroll sideways inside their bench (the page itself never
+     scrolls sideways); their labels grow a little too. The lift ride keeps pan-y: dragging moves its car. */
+  .gtv .gtv-view > .gtv-draw { min-width: 560px; touch-action: pan-x pan-y; }
+  .gtv .gtv-view--drag > .gtv-draw { touch-action: pan-y; }
+  .gtv .gtv-svg-small { font-size: 15px; }
+  .gtv .gtv-svg-tiny { font-size: 13px; }
+  .gtv .gtv-svg-label { font-size: 15px; }
   .gtv .gtv-sliderbox { grid-template-columns: 1fr 5.5em; }
 }
 @media (prefers-reduced-motion: reduce) {

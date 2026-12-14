@@ -350,6 +350,24 @@ const allQty = [...Object.values(QQ), ...Object.values(L.PRACTICE).flatMap(P => 
 const exBad = allQty.filter(q => { const m = /e\.g\. ([\d.]+ [^ )(]+)/.exec(q.expect || ''); return !m || Qk.checkQuantity(q, m[1]).correct; }).map(q => [q.id, q.expect]);
 ok(`Every quantity box shows its kind’s example, and no example is accepted as an answer (${allQty.length} boxes)`, exBad.length === 0, exBad);
 
+// No hint gives the answer away: a hinted first try counts on the final (missions.js), so no hint may print a
+// number inside its question's answer window unless the prompt already shows that number.
+const numsIn = t => (String(t).replace(/(\d)[ ,](?=\d{3}\b)/g, '$1').match(/\d+(?:\.\d+)?/g) || []).map(Number);
+const allNum = [...Object.values(QQ), ...Object.values(L.PRACTICE).flatMap(P => Array.from({ length: P.count }, (_, n) => P.ids.map(id => P.questions(n)[id])).flat()), ...[1, 2, 3, 4].flatMap(r => L.FINAL_IDS.map(id => L.finalQuestions(r)[id]))].filter(q => typeof q.answer === 'number');
+// sg-al is exempt: its third hint is the spec's own (A7: "Compare F6: 2.699"), NIST's reference value to compare with.
+const leaks = allNum.filter(q => q.id !== 'sg-al').flatMap(q => { const given = new Set(numsIn(q.prompt)), w = Math.max(Math.abs(q.answer) * 0.01, 0.01);
+  return (q.hints || []).flatMap((h, i) => numsIn(h).filter(x => !given.has(x) && Math.abs(x - q.answer) <= w).map(x => [q.id, 'hint ' + (i + 1), x])); });
+ok(`No hint prints its own answer (${allNum.length} number items: lessons, practice, final rounds)`, leaks.length === 0, leaks.slice(0, 12));
+
+// The damper's illustrative force bar runs the right way (F10): fewer open ports, a faster shaft or thicker oil make it longer.
+const { damperForce } = await import(new URL('components/labs.js', base));
+const dfOk = [0.2, 1, 2, 3].every(v => [1, 2, 3].every(p => damperForce({ v, ports: p, thick: false }) > damperForce({ v, ports: p + 1, thick: false }) || damperForce({ v, ports: p, thick: false }) === 1)
+  && damperForce({ v, ports: 4, thick: true }) > damperForce({ v, ports: 4, thick: false }) && (v === 0.2 || damperForce({ v, ports: 4, thick: false }) > damperForce({ v: 0.2, ports: 4, thick: false })));
+ok('The damper force bar grows with fewer ports, a faster shaft and thicker oil', dfOk);
+
+// say() voices symbols for screen readers; it must keep ordinary spaces (it once removed every space).
+ok('say() keeps the spaces: "A damper cut away at 2 metres per second", "pi times 9 squared"; a narrow digit-group space joins up', L.say('A damper cut away at 2 m/s') === 'A damper cut away at 2 metres per second' && /^\s*pi\s+times 9 squared$/.test(L.say('π × 9²').replace(/\s+/g, ' ')) && L.say('70\u202f000') === '70000');
+
 // ---- skills and the activity (B7 #5)
 const kinds = L.questionKinds(), act = ACTIVITIES.find(a => a.id === 'glacier-to-valley');
 const fullSkills = new Set(Object.values(kinds).flat().map(L.skillOf));
