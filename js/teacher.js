@@ -1,15 +1,17 @@
 // Teacher dashboard (teacher.html): a teacher's classes, each class's join
 // code, login cards for students under 13, the roster with each student's
 // progress, the class's skills and most-missed questions, and the students
-// they tutor. Product spec: product-specs/accounts.md §8; database:
-// supabase/classes.sql; the cards come from the class-students Edge Function.
+// they tutor, and the work set for each class. Product specs:
+// product-specs/accounts.md §8 and product-specs/assignments.md; database:
+// supabase/classes.sql and supabase/assignments.sql; the cards come from the
+// class-students Edge Function.
 //
 // What this file does NOT do: decide who sees what. Every function it calls
 // checks in the database that the class is the caller's own. Names and
 // answers from the database go on the page as plain text, never as HTML.
 (function () {
   'use strict';
-  var S = window.MathleteStudent, el = S.el;
+  var S = window.MathleteStudent, el = S.el, AS = window.MathleteAssignments;
   var COURSES = { alg1: 'Algebra 1', geo: 'Geometry', alg2: 'Algebra 2', precalc: 'Precalculus', phys1: 'Physics' };
   var CONSENT = 'My school has agreed to let students use Mathlete for school, and I’ll keep their sign-in details safe.';
   var sb, teaching, main = document.getElementById('student-main');
@@ -98,6 +100,7 @@
     var list = section('classes-title', 'Classes', lim ? 'Free teacher account: ' + lim.classes + ' of ' + lim.max_classes + ' classes, ' + lim.students + ' of ' + lim.max_students + ' students' : null);
     if (active.length) {
       list.body.appendChild(el('ul', { class: 'tch-cards' }, active.map(classCard)));
+      fillDueDates();
     } else {
       list.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, 'No classes yet. Make your first one below.')));
     }
@@ -131,7 +134,18 @@
       el('p', { class: 'rec-kicker' }, (COURSES[c.course] || 'Any course') + (c.under_13 ? ' · login cards' : '') + (c.personal ? '' : ' · ' + c.organization_name)),
       el('h3', { class: 'rec-title' }, c.name),
       el('p', { class: 'rec-why' }, facts.join(' · ')),
+      el('p', { class: 'tch-card-due', 'data-class': c.id, hidden: true }),
       el('p', { class: 'tch-card-code' }, c.code_enabled ? 'Code ' + fmtCode(c.code) : 'Code switched off')));
+  }
+  // The next due date on each card (supabase/assignments.sql); nothing if it isn't set up.
+  function fillDueDates() {
+    sb.rpc('my_class_due_dates').then(function (r) {
+      if (r.error || !r.data) return;
+      Array.prototype.forEach.call(document.querySelectorAll('.tch-card-due'), function (p) {
+        var due = r.data[p.getAttribute('data-class')];
+        if (due) { p.textContent = 'Next ' + AS.dueText(due).replace(/^Due/, 'due'); p.hidden = false; }
+      });
+    }, function () {});
   }
 
   function courseSelect(id, value) {
@@ -187,20 +201,24 @@
   // ---------- one class ----------
   function openClass(id) {
     S.clear(main).appendChild(el('section', { class: 'student-state' }, el('div', { class: 'wrap' }, el('p', { class: 'meta' }, 'Loading…'))));
-    return rpc('class_detail', { p_class: id }).then(drawClass, function (err) {
+    // Assignments are optional: before assignments.sql has been run, the page works without them.
+    var work = sb.rpc('class_assignments', { p_class: id }).then(function (r) { return r.error ? null : r.data; }, function () { return null; });
+    return Promise.all([rpc('class_detail', { p_class: id }), work]).then(function (r) { drawClass(r[0], r[1]); }, function (err) {
       setHead('Class', '');
       S.showState('Can’t open that class', errText(err, 'Check your connection and try again.'), [{ href: 'teacher.html', label: 'All classes', primary: true }]);
     });
   }
 
-  function drawClass(d) {
+  function drawClass(d, work) {
     var c = d.class;
+    d.work = work;
     cardsHost = null;
     setHead(c.name, [COURSES[c.course] || 'Any course', S.plural(d.roster.length, 'student'), c.archived_at ? 'archived' : null].filter(Boolean).join(' · '));
     S.clear(main);
     main.appendChild(el('div', { class: 'wrap tch-back' }, el('a', { class: 'read-link', href: 'teacher.html', onclick: link(null) }, el('span', { 'aria-hidden': 'true' }, '← '), 'All classes')));
     main.appendChild(codeSection(c));
     if (!c.archived_at) main.appendChild(c.under_13 ? cardsSection(c) : under13Section(c));
+    if (work) main.appendChild(assignmentsSection(d, work));
     main.appendChild(rosterSection(d));
     main.appendChild(skillsSection(d));
     main.appendChild(slipsSection(d));
@@ -289,6 +307,7 @@
         area.value = (res.failed || []).join('\n');
         showCards(c, res.cards, res.failed);
         return load(false).then(function () { return rpc('class_detail', { p_class: c.id }); }).then(function (d) {
+          d.work = null;
           var old = document.getElementById('roster-section');
           if (old) old.replaceWith(rosterSection(d));
         });
@@ -386,14 +405,21 @@
       return el('tr', null,
         el('td', { 'data-label': 'Student' }, el('span', null, r.name, r.username ? el('span', { class: 'meta tch-username' }, ' ' + r.username) : null)),
         el('td', { 'data-label': 'Last active' }, r.last_active ? S.ago(r.last_active) : el('span', { class: 'meta' }, 'Not yet')),
+        d.work ? el('td', { 'data-label': 'Assignments' }, workCell(d.work, r.user_id)) : null,
         el('td', { 'data-label': 'Labs' }, labsCell(r)),
         el('td', { 'data-label': 'Right first try' }, r.first_tries ? S.pct(r.first_right, r.first_tries) + ' of ' + r.first_tries : el('span', { class: 'meta' }, '—')),
         el('td', { 'data-label': 'Actions' }, el('div', { class: 'org-row-actions' }, acts)));
     });
     sec.body.appendChild(el('div', { class: 'org-table-wrap' }, el('table', { class: 'org-table' },
-      el('thead', null, el('tr', null, ['Student', 'Last active', 'Labs', 'Right first try', ''].map(function (h) { return el('th', { scope: 'col' }, h || el('span', { class: 'sr-only' }, 'Actions')); }))),
+      el('thead', null, el('tr', null, ['Student', 'Last active'].concat(d.work ? ['Assignments'] : [], ['Labs', 'Right first try', '']).map(function (h) { return el('th', { scope: 'col' }, h || el('span', { class: 'sr-only' }, 'Actions')); }))),
       el('tbody', null, rows))));
     return sec;
+  }
+  // Open assignments done, e.g. "2 of 3" (only work that has started and isn't closed).
+  function workCell(work, uid) {
+    var w = work.per_student[uid];
+    if (!w || !w.open) return el('span', { class: 'meta' }, '—');
+    return el('span', null, w.done + ' of ' + w.open + ' done');
   }
   function action(label, fn, danger) {
     var b = el('button', { class: 'link-button' + (danger ? ' link-button--danger' : ''), type: 'button' }, label);
@@ -431,6 +457,221 @@
         el('p', { class: 'row-side' }, s.missed + ' of ' + S.plural(s.tries, 'first try', 'first tries')));
     })));
     return sec;
+  }
+
+  // ---------- assignments (product-specs/assignments.md §6) ----------
+  function assignmentsSection(d, work) {
+    var c = d.class;
+    var open = work.assignments.filter(function (a) { return a.open; });
+    var closed = work.assignments.filter(function (a) { return !a.open; });
+    var sec = section('work-title', 'Assignments', c.archived_at ? 'This class is archived: its assignments are closed.'
+      : 'Work counts wherever it’s done, even before you set it. Practice, not grades.');
+    sec.id = 'work-section';
+    var msg = slot();
+    sec.body.appendChild(msg);
+    var formHost = el('div');
+    if (!c.archived_at) {
+      var add = el('button', { class: 'button', type: 'button', 'aria-expanded': 'false' }, 'Set work');
+      add.addEventListener('click', function () {
+        if (formHost.firstChild) { S.clear(formHost); add.setAttribute('aria-expanded', 'false'); return; }
+        formHost.appendChild(assignForm(d, null, function () { add.setAttribute('aria-expanded', 'false'); }));
+        add.setAttribute('aria-expanded', 'true');
+        var first = formHost.querySelector('input, select'); if (first) first.focus();
+      });
+      sec.body.appendChild(el('div', { class: 'org-actions' }, add));
+      sec.body.appendChild(formHost);
+    }
+    if (!open.length) {
+      sec.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, c.archived_at ? 'No assignments.' : 'Nothing set yet. Set a lab or a topic, with a due date if you like.')));
+    } else {
+      sec.body.appendChild(el('ul', { class: 'rows tch-work' }, open.map(function (a) { return workRow(d, a, msg); })));
+    }
+    if (closed.length) {
+      sec.body.appendChild(el('details', { class: 'tch-closed' },
+        el('summary', null, 'Closed (' + closed.length + ')'),
+        el('ul', { class: 'rows tch-work' }, closed.map(function (a) { return workRow(d, a, msg); }))));
+    }
+    return sec;
+  }
+
+  function workRow(d, a, msg) {
+    var c = d.class, t = AS.target(a.kind, a.target), k = a.counts;
+    var overdue = a.open && a.due_at && new Date(a.due_at) < new Date() && k.done < k.total;
+    var facts = [t.kindLabel + ': ' + t.name + (a.aim_mastered ? ' (aim: Mastered)' : '')];
+    if (a.scheduled) facts.push('shows from ' + S.fmtDate(a.starts_at, { weekday: 'short', month: 'short', day: 'numeric' }));
+    if (!a.everyone) facts.push('for ' + S.plural(k.total, 'student'));
+    var counts = k.total ? [k.done + ' done', k.started + ' started', k.not_started + ' not started'].join(' · ') + (k.late ? ' · ' + k.late + ' late' : '') : 'Nobody in it yet';
+    var detail = el('div', { class: 'tch-work-detail' });
+    var acts = [];
+    var view = action('Who’s done', function (b) {
+      if (detail.firstChild) { S.clear(detail); b.setAttribute('aria-expanded', 'false'); return; }
+      b.setAttribute('aria-expanded', 'true');
+      detail.appendChild(el('p', { class: 'meta' }, 'Loading…'));
+      rpc('assignment_detail', { p_assignment: a.id }).then(function (x) { S.clear(detail).appendChild(workDetail(d, x)); })
+        .catch(function (err) { S.clear(detail).appendChild(notice('error', errText(err, 'Couldn’t load it. Try again.'))); });
+    });
+    view.setAttribute('aria-expanded', 'false');
+    acts.push(view);
+    if (!c.archived_at) {
+      if (a.open) acts.push(action('Edit', function () {
+        S.clear(detail).appendChild(assignForm(d, a, function () { S.clear(detail); }));
+      }));
+      acts.push(action(a.open ? 'Close' : 'Reopen', function (b) {
+        if (a.open && !window.confirm('Close “' + a.title + '”? Students stop seeing it. You can reopen it.')) return;
+        var done = busy(b, 'Saving…');
+        rpc('close_assignment', { p_assignment: a.id, p_closed: a.open }).then(function () { return openClass(c.id); })
+          .catch(function (err) { msg.say('error', errText(err, 'Couldn’t change it. Try again.')); done(); });
+      }));
+    }
+    acts.push(action('Delete', function (b) {
+      if (!window.confirm('Delete “' + a.title + '”? Students’ work stays theirs; only the assignment goes.')) return;
+      var done = busy(b, 'Deleting…');
+      rpc('delete_assignment', { p_assignment: a.id }).then(function () { return openClass(c.id); })
+        .catch(function (err) { msg.say('error', errText(err, 'Couldn’t delete it. Try again.')); done(); });
+    }, true));
+    return el('li', { class: 'tch-work-item' },
+      el('div', { class: 'row' },
+        el('div', null,
+          el('p', { class: 'row-title' }, a.title, overdue ? el('span', { class: 'tch-flag' }, 'Overdue') : null),
+          el('p', { class: 'row-meta' }, facts.join(' · ')),
+          el('p', { class: 'row-meta' }, counts)),
+        el('div', { class: 'row-side' },
+          a.due_at ? el('p', { class: 'tch-due' }, AS.dueText(a.due_at, !overdue && k.done === k.total && k.total > 0)) : el('p', { class: 'meta' }, 'No due date'),
+          el('div', { class: 'org-row-actions' }, acts))),
+      detail);
+  }
+
+  function workDetail(d, x) {
+    var a = x.assignment;
+    var wrap = el('div');
+    if (a.note) wrap.appendChild(el('p', { class: 'student-note' }, 'Note to students: ', a.note));
+    if (!x.students.length) { wrap.appendChild(el('p', { class: 'meta' }, 'No students in it.')); return wrap; }
+    var rows = x.students.map(function (s) {
+      var when = s.status === 'done' ? S.fmtDateTime(s.done_at) + (s.before_set ? ' (before it was set)' : '')
+        : s.status === 'started' ? 'started ' + S.ago(s.started_at) : '';
+      return el('tr', null,
+        el('td', { 'data-label': 'Student' }, s.name),
+        el('td', { 'data-label': 'Status' }, el('span', { class: 'tch-status tch-status--' + s.status }, (s.status === 'done' ? '✓ ' : '') + AS.statusText(s.status)),
+          s.late ? el('span', { class: 'tch-flag' }, 'Late') : null),
+        el('td', { 'data-label': 'When' }, when || el('span', { class: 'meta' }, '—')),
+        el('td', { 'data-label': 'Dashboard' }, el('a', { class: 'read-link', href: 'dashboard.html?student=' + encodeURIComponent(s.user_id) + '&class=' + encodeURIComponent(d.class.id) }, 'Dashboard')));
+    });
+    wrap.appendChild(el('div', { class: 'org-table-wrap' }, el('table', { class: 'org-table' },
+      el('thead', null, el('tr', null, ['Student', 'Status', 'When', ''].map(function (h) { return el('th', { scope: 'col' }, h || el('span', { class: 'sr-only' }, 'Dashboard')); }))),
+      el('tbody', null, rows))));
+    return wrap;
+  }
+
+  // The form to set work (a === null) or edit it. Labs and topics come from js/assignables.js.
+  function assignForm(d, a, onClose) {
+    var c = d.class, data = AS.data, editing = !!a;
+    var msg = slot();
+    var pre = 'af-' + (a ? a.id.slice(0, 8) : 'new') + '-';
+    var kindLab = el('input', { type: 'radio', name: 'kind', value: 'lab', id: pre + 'lab', checked: !a || a.kind === 'lab', disabled: editing });
+    var kindTopic = el('input', { type: 'radio', name: 'kind', value: 'topic', id: pre + 'topic', checked: !!a && a.kind === 'topic', disabled: editing });
+    var all = el('input', { type: 'checkbox', id: pre + 'all', name: 'allcourses' });
+    var allLine = c.course ? el('label', { class: 'org-check-line', for: pre + 'all' }, all, el('span', null, 'Show every course, not just ' + COURSES[c.course])) : null;
+    var pick = el('select', { class: 'input', id: pre + 'pick', name: 'pick', disabled: editing });
+    var title = el('input', { class: 'input', id: pre + 'title', name: 'title', type: 'text', maxlength: '120', value: a ? a.title : '' });
+    var titleTouched = editing;
+    title.addEventListener('input', function () { titleTouched = true; });
+    var note = el('textarea', { class: 'input', id: pre + 'note', name: 'note', rows: '2', maxlength: '500' }, a && a.note ? a.note : '');
+    var starts = el('input', { class: 'input', id: pre + 'starts', name: 'starts', type: 'date', value: a ? AS.fieldValue(a.starts_at) : AS.today() });
+    var due = el('input', { class: 'input', id: pre + 'due', name: 'due', type: 'date', value: a ? AS.fieldValue(a.due_at) : '' });
+    var mastered = el('input', { type: 'checkbox', id: pre + 'mastered', name: 'mastered', checked: !!(a && a.aim_mastered) });
+    var masteredLine = el('div', { class: 'field' }, el('label', { class: 'org-check-line', for: pre + 'mastered' }, mastered,
+      el('span', null, 'Aim for Mastered: done when each skill is right on 80% of its latest first tries (at least 2). Otherwise done when every skill has been tried.')));
+    var everyone = el('input', { type: 'radio', name: 'who', value: 'all', id: pre + 'everyone', checked: !a || a.everyone });
+    var chosen = el('input', { type: 'radio', name: 'who', value: 'some', id: pre + 'chosen', checked: !!a && !a.everyone });
+    var picked = (a && a.students) || [];
+    var studentBoxes = el('div', { class: 'tch-pick-students', hidden: !chosen.checked }, d.roster.map(function (r) {
+      var id = pre + 's-' + r.user_id.slice(0, 8);
+      return el('label', { class: 'org-check-line', for: id }, el('input', { type: 'checkbox', id: id, value: r.user_id, checked: picked.indexOf(r.user_id) >= 0 }), el('span', null, r.name));
+    }));
+    [everyone, chosen].forEach(function (r) { r.addEventListener('change', function () { studentBoxes.hidden = !chosen.checked; }); });
+
+    function fill() {
+      var kind = kindTopic.checked ? 'topic' : 'lab';
+      var only = c.course && !all.checked ? c.course : null;
+      S.clear(pick);
+      if (editing) { pick.appendChild(el('option', { value: a.target, selected: true }, AS.target(a.kind, a.target).name)); return; }
+      pick.appendChild(el('option', { value: '' }, kind === 'lab' ? 'Choose a lab…' : 'Choose a topic…'));
+      data.courses.forEach(function (co) {
+        if (only && co.id !== only) return;
+        if (kind === 'lab') {
+          var labs = data.labs.filter(function (l) { return l.c === co.id && !l.hidden; });
+          if (labs.length) pick.appendChild(el('optgroup', { label: co.name }, labs.map(function (l) {
+            return el('option', { value: l.id }, l.t + (l.u ? ' (Unit ' + l.u + ')' : '') + (l.s !== 'mtb' ? ' · ' + l.s.charAt(0).toUpperCase() + l.s.slice(1) : ''));
+          })));
+        } else {
+          co.units.forEach(function (u) {
+            var ts = data.topics.filter(function (t) { return t.c === co.id && t.u === u.n; });
+            if (ts.length) pick.appendChild(el('optgroup', { label: co.name + ' · Unit ' + u.n + ': ' + u.t }, ts.map(function (t) { return el('option', { value: t.id }, t.t); })));
+          });
+        }
+      });
+      masteredLine.hidden = kind !== 'topic';
+    }
+    fill();
+    masteredLine.hidden = (a ? a.kind : 'lab') !== 'topic';
+    [kindLab, kindTopic, all].forEach(function (i) { i.addEventListener('change', function () { fill(); if (!titleTouched) title.value = ''; }); });
+    pick.addEventListener('change', function () {
+      if (titleTouched || !pick.value) return;
+      title.value = AS.target(kindTopic.checked ? 'topic' : 'lab', pick.value).name;
+    });
+
+    var save = el('button', { class: 'button', type: 'submit' }, editing ? 'Save' : 'Assign');
+    var cancel = el('button', { class: 'button button--quiet', type: 'button' }, 'Cancel');
+    cancel.addEventListener('click', function () { form.remove(); if (onClose) onClose(); });
+    var form = el('form', { class: 'form tch-form tch-assign', novalidate: true },
+      el('h3', { class: 'tch-form-title' }, editing ? 'Edit “' + a.title + '”' : 'Set work for ' + c.name),
+      msg,
+      el('fieldset', { class: 'field tch-fieldset' }, el('legend', null, 'What'),
+        el('label', { class: 'org-check-line', for: pre + 'lab' }, kindLab, el('span', null, 'A lab')),
+        el('label', { class: 'org-check-line', for: pre + 'topic' }, kindTopic, el('span', null, 'A topic: practise its skills in any lab'))),
+      allLine && !editing ? el('div', { class: 'field' }, allLine) : null,
+      el('div', { class: 'field' }, el('label', { for: pre + 'pick' }, editing ? 'Assigned' : 'Lab or topic'), pick),
+      masteredLine,
+      el('div', { class: 'field' }, el('label', { for: pre + 'title' }, 'Title students see'), title),
+      el('div', { class: 'field' }, el('label', { for: pre + 'note' }, 'Note (optional)'), note),
+      el('div', { class: 'org-grid' },
+        el('div', { class: 'field' }, el('label', { for: pre + 'starts' }, 'Show from'), starts),
+        el('div', { class: 'field' }, el('label', { for: pre + 'due' }, 'Due (optional, end of that day)'), due)),
+      el('fieldset', { class: 'field tch-fieldset' }, el('legend', null, 'Who'),
+        el('label', { class: 'org-check-line', for: pre + 'everyone' }, everyone, el('span', null, 'Everyone in the class, including students who join later')),
+        el('label', { class: 'org-check-line', for: pre + 'chosen' }, chosen, el('span', null, 'Chosen students')),
+        studentBoxes),
+      el('div', { class: 'form-actions' }, save, cancel));
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var kind = editing ? a.kind : (kindTopic.checked ? 'topic' : 'lab');
+      var tgt = editing ? a.target : pick.value;
+      if (!tgt) return msg.say('error', kind === 'lab' ? 'Choose a lab.' : 'Choose a topic.');
+      var t = title.value.trim();
+      if (!t) return msg.say('error', 'Give it a title.');
+      // Show from: today or earlier = now; a later day = the start of that day; unchanged on edit = kept.
+      var startIso;
+      if (editing && starts.value === AS.fieldValue(a.starts_at)) startIso = null;
+      else if (starts.value && starts.value > AS.today()) startIso = AS.startOf(starts.value);
+      else startIso = editing ? new Date().toISOString() : null;
+      var dueIso = AS.endOfDay(due.value);
+      if (dueIso && starts.value && due.value < starts.value) return msg.say('error', 'The due date can’t be before the day it shows from.');
+      if (!editing && dueIso && new Date(dueIso) < new Date()) return msg.say('error', 'That due date has already passed.');
+      var students = null;
+      if (chosen.checked) {
+        students = Array.prototype.map.call(studentBoxes.querySelectorAll('input:checked'), function (i) { return i.value; });
+        if (!students.length) return msg.say('error', 'Tick at least one student, or choose Everyone.');
+      }
+      var done = busy(save, 'Saving…');
+      var call = editing
+        ? rpc('update_assignment', { p_assignment: a.id, p_title: t, p_note: note.value.trim() || null, p_starts_at: startIso, p_due_at: dueIso, p_aim_mastered: kind === 'topic' && mastered.checked, p_students: students })
+        : rpc('create_assignment', { p_class: c.id, p_kind: kind, p_target: tgt, p_title: t, p_note: note.value.trim() || null, p_starts_at: startIso, p_due_at: dueIso, p_aim_mastered: kind === 'topic' && mastered.checked, p_students: students });
+      call.then(function () { return openClass(c.id); })
+        .then(function () { var s = document.getElementById('work-section'); if (s) s.scrollIntoView({ block: 'start' }); })
+        .catch(function (err) { msg.say('error', errText(err, 'Couldn’t save it. Try again.')); done(); });
+    });
+    return form;
   }
 
   // ---------- settings ----------

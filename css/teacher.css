@@ -75,3 +75,38 @@
 
 /* Tap targets of at least 24px for the links that stand on their own. */
 .tch-back .read-link, .org-table .read-link, .dash-viewing .read-link, .dash-classes .link-button { display: inline-flex; align-items: center; min-height: 28px; }
+
+/* ---------- assignments (product-specs/assignments.md) ---------- */
+.tch-work { margin-top: 18px; }
+.tch-work-item { border-bottom: 1px solid var(--rule); }
+.tch-work-item > .row { border-bottom: 0; }
+.tch-work .row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.tch-work .row-meta { margin-top: 2px; }
+.tch-due { margin: 0; font-weight: 600; color: var(--ink); }
+.tch-flag {
+  display: inline-block; margin-left: 10px; padding: 1px 8px; vertical-align: 2px;
+  border: 1px solid var(--blaze); color: var(--ink);
+  font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.tch-work-detail:not(:empty) { padding: 4px 0 18px; }
+.tch-status--done { color: var(--ink); font-weight: 600; }
+.tch-status--started { color: var(--ink); }
+.tch-status--not_started { color: var(--ink-soft); }
+.tch-closed { margin-top: 18px; }
+.tch-closed summary, .dash-earlier summary { cursor: pointer; min-height: 28px; display: flex; align-items: center; color: var(--ink); }
+.tch-assign { margin: 18px 0 8px; padding: 20px; border: 1px solid var(--rule); background: var(--panel); }
+.tch-form-title { margin: 0 0 12px; font-size: 20px; color: var(--ink); }
+.tch-pick-students { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 4px 16px; margin: 6px 0 0 28px; }
+.tch-card-due { margin: 0; color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) { .tch-work .row-side { align-items: flex-start; } }
+
+/* "Assigned to you" on the student dashboard */
+.dash-work-what { margin: 0; color: var(--ink-soft); font-size: 14px; }
+.dash-work-status { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; font-size: 14px; }
+.dash-work-state { font-weight: 600; color: var(--ink); }
+.dash-work-due { color: var(--ink); }
+.dash-work-due--late { font-weight: 600; color: var(--ink); }
+.dash-work-due--late::before { content: '! '; color: var(--blaze); }
+.dash-work--late { border-left: 3px solid var(--blaze); }
+.dash-work--done .rec-title { color: var(--ink-soft); }
+.dash-earlier { margin-top: 18px; max-width: 44rem; }

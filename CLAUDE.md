@@ -61,7 +61,7 @@ node scripts/check-site.mjs              # site-wide checks: must pass
 node scripts/test-<lab>.mjs              # one lab's unit tests
 ```
 
-Offline unit suites are safe to run. **Don't run the live-Supabase suites unprompted**: test-access, test-coaching, test-organizations, test-progress, test-library, test-rewards, test-teacher-curriculum, test-signup, test-classes, test-whiteboard-live.
+Offline unit suites are safe to run. **Don't run the live-Supabase suites unprompted**: test-access, test-coaching, test-organizations, test-progress, test-library, test-rewards, test-teacher-curriculum, test-signup, test-classes, test-assignments, test-whiteboard-live.
 
 ## Working rules
 

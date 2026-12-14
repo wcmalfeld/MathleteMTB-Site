@@ -7,10 +7,11 @@
 // (teacher.html): the same page, read-only, without the student's own
 // links. The database decides whether they may (my_student_ids()).
 // Students also see their classes here and join one with a code
-// (supabase/classes.sql); teachers get a link to teacher.html.
+// (supabase/classes.sql), and the work their teachers set ("Assigned to
+// you", supabase/assignments.sql); teachers get a link to teacher.html.
 (function () {
   'use strict';
-  var S = window.MathleteStudent, el = S.el;
+  var S = window.MathleteStudent, el = S.el, AS = window.MathleteAssignments;
   var params = new URLSearchParams(location.search);
   var VIEW = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.get('student') || '') ? params.get('student') : null;
   var FROM = /^[0-9a-f-]{36}$/i.test(params.get('class') || '') ? params.get('class') : null;
@@ -119,6 +120,41 @@
     return sec;
   }
 
+  // ---------- assigned work (product-specs/assignments.md §5) ----------
+  function workCard(a) {
+    var t = AS.target(a.kind, a.target), done = a.status === 'done';
+    var overdue = !done && a.due_at && new Date(a.due_at) < new Date();
+    var status = done ? '✓ Done' + (a.before_set ? ' (already done before it was set)' : '')
+      : a.status === 'started' ? 'Started' : 'Not started';
+    var aim = a.kind === 'topic' ? (a.aim_mastered ? 'Aim: Mastered on every skill' : 'Aim: practise every skill') : null;
+    return el('li', null, el('div', { class: 'rec dash-work' + (done ? ' dash-work--done' : '') + (overdue ? ' dash-work--late' : '') },
+      el('p', { class: 'rec-kicker' }, [t.kindLabel, a.class.name, a.teachers.length ? a.teachers.join(', ') : null].filter(Boolean).join(' · ')),
+      el('h3', { class: 'rec-title' }, a.title),
+      a.title !== t.name ? el('p', { class: 'dash-work-what' }, t.name) : null,
+      a.note ? el('p', { class: 'rec-why' }, a.note) : null,
+      el('p', { class: 'dash-work-status' },
+        el('span', { class: 'dash-work-state' }, status),
+        a.due_at ? el('span', { class: overdue ? 'dash-work-due dash-work-due--late' : 'dash-work-due' }, AS.dueText(a.due_at, done)) : null,
+        aim ? el('span', { class: 'meta' }, aim) : null),
+      t.href ? el('a', { class: 'read-link', href: t.href }, done ? 'Open it again' : a.status === 'started' ? 'Keep going' : (a.kind === 'lab' ? 'Open the lab' : 'Open the topic'), el('span', { 'aria-hidden': 'true' }, ' →')) : null));
+  }
+  function workSection(w) {
+    if (!w || (!w.open.length && !w.earlier.length)) return null;
+    var left = w.open.filter(function (a) { return a.status !== 'done'; }).length;
+    var sec = section('work-title', 'Assigned to you', left ? S.plural(left, 'thing') + ' to do' : 'All done');
+    if (w.open.length) sec.body.appendChild(el('ul', { class: 'rec-list' }, w.open.map(workCard)));
+    if (w.earlier.length) {
+      sec.body.appendChild(el('details', { class: 'dash-earlier' }, el('summary', null, 'Earlier (' + w.earlier.length + ')'),
+        el('ul', { class: 'rows' }, w.earlier.map(function (a) {
+          return el('li', { class: 'row' },
+            el('div', null, el('p', { class: 'row-title' }, a.title), el('p', { class: 'row-meta' }, a.class.name + ' · ' + AS.target(a.kind, a.target).name)),
+            el('p', { class: 'row-side' }, '✓ Done ' + S.fmtDate(a.done_at, { month: 'short', day: 'numeric' })));
+        }))));
+    }
+    sec.body.appendChild(el('p', { class: 'student-note' }, 'Work counts wherever you do it while logged in: from here, a course page or another device.'));
+    return sec;
+  }
+
   // ---------- classes ----------
   function classesSection(sb, data) {
     var sec = section('classes-title', 'Your classes');
@@ -199,7 +235,7 @@
     main.hidden = false;
   }
 
-  function render(d, goals, sb, classes, teaches) {
+  function render(d, goals, sb, classes, teaches, work) {
     var main = document.getElementById('student-main');
     var name = d.student && d.student.display_name ? d.student.display_name : 'Mathlete';
     document.getElementById('student-title').textContent = 'Welcome back, ' + name + '.';
@@ -214,6 +250,8 @@
 
     // Rewards strip (js/rewards.js): streak, today's goal, level.
     if (window.MathleteRewards && sb) { var strip = el('div'); main.appendChild(strip); window.MathleteRewards.strip(sb, strip); }
+    var ws = workSection(work);
+    if (ws) main.appendChild(ws);
     main.appendChild(weekSection(d));
     var gs = goalsSection(goals || []);
     if (gs) main.appendChild(gs);
@@ -253,9 +291,10 @@
     // Goals and classes are a bonus on this page: if they can't be loaded, show the rest.
     var goals = ctx.sb.rpc('student_goals').then(function (r) { return r.error ? [] : r.data; }, function () { return []; });
     var classes = ctx.sb.rpc('my_classes').then(function (r) { return r.error ? null : r.data; }, function () { return null; });
+    var work = ctx.sb.rpc('my_assignments').then(function (r) { return r.error ? null : r.data; }, function () { return null; });
     var teaches = window.MathleteAuth.status().then(function (st) { return ['teacher', 'tutor', 'admin'].indexOf(st.role) >= 0; }, function () { return false; });
-    return Promise.all([S.loadDashboard(ctx.sb), goals, classes, teaches]).then(function (r) {
-      render(r[0], r[1], ctx.sb, r[2], r[3]);
+    return Promise.all([S.loadDashboard(ctx.sb), goals, classes, teaches, work]).then(function (r) {
+      render(r[0], r[1], ctx.sb, r[2], r[3], r[4]);
       // The school the student is working in (branding, what it has switched on).
       if (window.MathleteOrg && window.MathleteOrg.mountSchool) window.MathleteOrg.mountSchool(ctx.sb, document.getElementById('student-main'));
     });

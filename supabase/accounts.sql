@@ -204,6 +204,13 @@ begin
       into v_rows using v_uid;
     v_out := v_out || jsonb_build_object(t.tbl, v_rows);
   end loop;
+  -- Work set for you by your teachers (assignments.sql), once that file has been run.
+  if to_regprocedure('public.my_assignments()') is not null then
+    begin
+      v_out := v_out || jsonb_build_object('assignments', public.my_assignments());
+    exception when others then null;
+    end;
+  end if;
   return v_out;
 end;
 $$;
