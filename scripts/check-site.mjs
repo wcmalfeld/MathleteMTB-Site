@@ -788,7 +788,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check(`Carve Lab question kinds match supabase/progress.sql (${kinds.length})`, kinds.length > 0 && kinds.join() === sqlKinds.join(), `lab: ${kinds.join(' ')} | sql: ${sqlKinds.join(' ')}`);
   const t = tools.find(x => x.id === 'carve-lab');
   check('Carve Lab is a live public tool in Mathlete Ski → Tuning Bench, with its card image', !!t && t.status === 'live' && t.access === 'public' && t.category === 'tuning-bench' && existsSync(root + t.image) && t.url.endsWith('/learning-lab/carve-lab/'));
-  check('Carve Lab is listed on the Ski home and the Tuning Bench page', read('ski/index.html').includes('learning-lab/carve-lab/') && read('ski/tuning-bench/index.html').includes('learning-lab/carve-lab/'));
+  check('Carve Lab is listed in the Ski home’s tools', read('ski/index.html').includes('learning-lab/carve-lab/'));
 }
 
 // ---- Berm Lab (Mathlete MTB; standalone module; tests: scripts/test-berm-lab.mjs) ----
@@ -812,8 +812,11 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   const t = tools.find(x => x.id === 'berm-lab');
   check('Berm Lab is a live public tool in The Lab → Engineering Lab, with its card image', !!t && t.status === 'live' && t.access === 'public' && t.category === 'engineering' && existsSync(root + t.image) && t.url.endsWith('/learning-lab/berm-lab/'));
   check('Berm Lab is listed in All tools (Resources), and its placeholder is gone', read('resources/index.html').includes('learning-lab/berm-lab/') && !read('js/lab-categories.js').includes("'Berm Lab'"));
-  // The MTB lab pages (Engineering Lab, Trail Crew, Race Team, Bike Workshop) were deleted on 2026-12-14 (owner).
-  check('The MTB lab pages are gone, and nothing links to them', ['engineering', 'trail-crew', 'race-team', 'bike-workshop'].every(c => !existsSync(root + 'learning-lab/' + c + '/index.html')) && !siteFilesForTools().concat('learning-lab/berm-lab/main.js').some(f => /learning-lab\/(engineering|trail-crew|race-team|bike-workshop)\//.test(read(f))));
+  // The lab pages were deleted on 2026-12-14 (owner): MTB's Engineering Lab, Trail Crew, Race Team, Bike Workshop and Ski's
+  // Slope Physics, Tuning Bench, Mountain Ops, Race Room. Tools live in Resources → All tools (MTB) and the Ski home's tools.
+  const goneLabs = ['learning-lab/engineering/', 'learning-lab/trail-crew/', 'learning-lab/race-team/', 'learning-lab/bike-workshop/', 'ski/slope-physics/', 'ski/tuning-bench/', 'ski/mountain-ops/', 'ski/race-room/'];
+  check('The lab pages are gone, and nothing links to them', goneLabs.every(d => !existsSync(root + d + 'index.html')) && !siteFilesForTools().concat('learning-lab/berm-lab/main.js', 'learning-lab/carve-lab/main.js').some(f => goneLabs.some(d => read(f).includes(d + '"') || read(f).includes(d + "'"))));
+  check('No page mentions "the Lab" any more: no nav tab, no "Pick a lab", no "Explore the Lab"', !siteFilesForTools().some(f => />The Lab<|The Mathlete Lab|Pick a lab|Explore the Lab|Explore our labs|Explore Mathlete Labs|id="labs"/.test(read(f))));
 }
 
 // ---- The knowledge base (CLAUDE.md, .claude/skills, curriculum/, lesson-specifications/) ----

@@ -39,7 +39,7 @@ function onComplete(s) {
 function backLink() {
   const from = new URLSearchParams(location.search).get('from') || '';
   if (/^(ski\/([a-z0-9-]+\/)?|classes\/[a-z0-9-]+\/([a-z0-9-]+\/)?)$/.test(from)) return { href: '../../' + from, label: from === 'ski/' ? 'Back to Mathlete Ski' : 'Back' };
-  return { href: '../../ski/tuning-bench/', label: 'Back to Tuning Bench' };
+  return { href: '../../ski/#tools', label: 'Back to Mathlete Ski' };
 }
 
 mount(document.getElementById('carve-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });

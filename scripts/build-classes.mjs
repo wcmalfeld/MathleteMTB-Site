@@ -72,7 +72,6 @@ export function sportView(sport, model) {
     others: t => SPORTS.filter(o => o.id !== sport).map(o => ({ sport: o, acts: t.activities.filter(a => a.sport === o.id) })).filter(g => g.acts.length),
     courseActs: c => new Set(c.units.flatMap(u => u.topics.flatMap(t => own(t).map(a => a.id)))),
     crumbRoot: main ? [{ label: 'Courses', href: 'classes/' }] : [{ label: s.brand, href: s.home }, { label: 'Courses', href: pre + 'classes/' }],
-    labHome: main ? 'resources/#tools' : s.home + '#labs',
     depth: main ? 0 : s.home.split('/').filter(Boolean).length,
     ...(() => { const l = main ? { courses: model.courses.filter(offers), topicById: model.topicById } : localize(model.courses.filter(offers), sport); return { courses: l.courses, topicById: l.topicById }; })()
   };
@@ -135,7 +134,6 @@ function page({ path, depth, title, description, body, noindex, image, sport = D
   <div class="wrap">
     <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
     <ul class="nav-links">
-      <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/"${main ? ` class="active"${depth === 1 ? ' aria-current="page"' : ''}` : ''}>Courses</a></li>
       <li><a href="ski/"${sport === 'ski' ? ' class="active"' : ''}>Ski</a></li>
       <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
@@ -442,8 +440,7 @@ function topicPage(t, model, v) {
       <p>Until then, practice the same skills with the ${also.map(g => esc(g.sport.name)).join(' and ')} ${also.length === 1 && also[0].acts.length === 1 ? 'activity' : 'activities'} below. Your progress counts toward the same skills.</p>
     </div>` : `<div class="cls-empty">
       <p><b>Learning activities for this topic are being developed.</b></p>
-      <p>The skills above show what this topic covers. ${prev && v.own(prev).length || next && v.own(next).length ? 'Nearby topics already have activities.' : 'In the meantime, the Lab has standalone tools you can explore.'}</p>
-      <p><a class="read-link" href="${v.labHome}">Explore the Lab <span aria-hidden="true">&rarr;</span></a></p>
+      <p>The skills above show what this topic covers. ${prev && v.own(prev).length || next && v.own(next).length ? 'Nearby topics already have activities.' : 'Activities are on the way.'}</p>
     </div>`}${also.map(g => `
     <div class="lab-section-head" data-sport="${g.sport.id}" data-sport-name="${esc(g.sport.brand)}"><h3 class="label">Also in ${esc(g.sport.name)}</h3></div>
     <div class="cls-activities">${g.acts.map(card).join('')}
@@ -657,7 +654,7 @@ function sportLanding(model, v) {
     <div class="lab-section-head"><h2 class="label" id="courses-title">${physics ? 'Courses' : 'Math courses'}</h2></div>
     <ul class="cls-courses">${courseCards(v.courses, 'h2', v)}
     </ul>
-    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. More courses are on <a href="classes/">Mathlete MTB</a>, and the standalone ${brand} tools are in <a href="${v.s.home}#labs">the labs</a>.</p>
+    <p class="cls-note">Courses follow a common US high school sequence. Your school’s order may differ: every topic is its own page, so jump straight to what you’re learning. More courses are on <a href="classes/">Mathlete MTB</a>.</p>
   </div>
 </section>
 `

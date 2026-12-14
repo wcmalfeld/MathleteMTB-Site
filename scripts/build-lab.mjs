@@ -33,12 +33,12 @@ export const SUBJECTS = {
 export const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
 export const DURATIONS = { quick: 'Quick activity', challenge: 'Full challenge', extended: 'Extended exploration' };
 
-// Each sport has its own Lab home page and category pages.
+// Each sport has a home page; lab category pages are no longer built (2026-12-14).
 export const SPORTS = {
   // MTB's "All tools" list lives on the Resources page (owner 2026-12-10, "for now");
-  // its home page keeps the "Pick a lab" tiles. Ski keeps both on its home page.
-  mtb: { home: 'index.html', href: 'index.html', tools: 'resources/index.html', toolsHref: 'resources/', catBase: 'learning-lab/', name: 'The Mathlete Lab', bodyClass: 'lab', catPages: false },   // no MTB lab pages since 2026-12-14 (owner): tools live in Resources → All tools
-  ski: { home: 'ski/index.html', href: 'ski/', catBase: 'ski/', name: 'Mathlete Ski', bodyClass: 'lab lab--ski' }
+  // its home page no longer shows lab tiles (2026-12-14). Ski keeps its tools on its home page.
+  mtb: { home: 'index.html', href: 'index.html', tools: 'resources/index.html', toolsHref: 'resources/', catBase: 'learning-lab/', name: 'Mathlete MTB', bodyClass: 'lab', catPages: false },   // no MTB lab pages since 2026-12-14 (owner): tools live in Resources → All tools
+  ski: { home: 'ski/index.html', href: 'ski/', catBase: 'ski/', name: 'Mathlete Ski', bodyClass: 'lab lab--ski', catPages: false },   // no Ski lab pages since 2026-12-14 (owner)
 };
 const sportOf = c => (c && c.sport) || 'mtb';
 export const catHref = c => SPORTS[sportOf(c)].catBase + c.id + '/';
@@ -93,7 +93,7 @@ function toolCard(t, cats) {
     <article class="tool-card lab-card" id="${esc(cardId(t))}" data-lab-tool="${esc(t.id)}" data-category="${esc(t.category || '')}" data-subjects="${esc(t.subjects.join(' '))}" data-difficulty="${esc(t.difficulty.join(' '))}" data-duration="${esc(t.duration)}">
       <span class="tool-thumb">${flag}<img src="${esc(t.image)}" alt="" loading="lazy" decoding="async"></span>
       <div class="tool-card-body">
-        <p class="kicker">${esc(cat ? cat.name : 'The Lab')}</p>
+        <p class="kicker">${esc(cat ? cat.name : 'Tool')}</p>
         <h3 class="tool-card-title"><a href="${esc(href)}"${ext}>${esc(t.name)}</a></h3>
         <p class="tool-card-desc">${esc(t.summary)}</p>
         <dl class="lab-facts">
@@ -159,7 +159,6 @@ function page({ path, depth, title, description, body, sport = 'mtb' }) {
   <div class="wrap">
     <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
     <ul class="nav-links">
-      <li><a href="index.html"${sport === 'mtb' ? ' class="active"' : ''}>The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/"${sport === 'ski' ? ' class="active"' : ''}>Ski</a></li>
       <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
@@ -241,7 +240,7 @@ const redirect = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>The Mathlete Lab — Mathlete MTB</title>
+<title>All tools — Mathlete MTB</title>
 <link rel="canonical" href="${SITE}resources/">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=../resources/#tools">
@@ -307,9 +306,10 @@ export function render() {
     </div>`;
 
     const toolsFile = info.tools || info.home;
-    if (toolsFile === info.home) pages[info.home] = fill(read(info.home), { 'lab-cats': catTiles, 'lab-tools': toolsPart });
+    // Neither home page shows lab tiles any more (owner, 2026-12-14): lab-cats is filled only where a page still has the markers.
+    const withCats = html => (html.includes('<!-- BUILD:lab-cats -->') ? { 'lab-cats': catTiles } : {});
+    if (toolsFile === info.home) pages[info.home] = fill(read(info.home), { ...withCats(read(info.home)), 'lab-tools': toolsPart });
     else {
-      // The MTB home no longer has a "Pick a lab" section (owner, 2026-12-14): fill it only where a page still has one.
       const homeHtml = read(info.home);
       if (homeHtml.includes('<!-- BUILD:lab-cats -->')) pages[info.home] = fill(homeHtml, { 'lab-cats': catTiles });
       pages[toolsFile] = fill(read(toolsFile), { 'lab-tools': toolsPart });
@@ -329,7 +329,7 @@ export function render() {
 <header class="page-head lab-head">${contour}
   <div class="wrap">
     <a class="lab-crumb" href="${info.toolsHref ? info.toolsHref + '#tools' : info.href + '#labs'}"><span aria-hidden="true">&larr;</span> ${info.toolsHref ? 'All tools' : esc(info.name)}</a>
-    <p class="eyebrow">${sport === 'ski' ? 'Mathlete Ski' : 'The Lab'}</p>
+    <p class="eyebrow">${sport === 'ski' ? 'Mathlete Ski' : 'Mathlete MTB'}</p>
     <h1 class="page-title">${esc(c.name)}</h1>
     <p class="hero-lede">${esc(c.focus)}</p>
     <ul class="pill-row" aria-label="Math concepts">

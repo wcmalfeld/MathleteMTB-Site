@@ -67,7 +67,6 @@ function page({ path, depth, title, description, body }) {
   <div class="wrap">
     <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
     <ul class="nav-links">
-      <li><a href="index.html">The Lab</a></li>
       <li><a href="classes/">Courses</a></li>
       <li><a href="ski/">Ski</a></li>
       <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
