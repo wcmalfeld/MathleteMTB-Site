@@ -52,10 +52,10 @@
 
 <!-- ============================================================
      THE MATHLETE LAB: the home page.
-     The lab tiles and the tool grid (between the BUILD markers) are
-     written by  node scripts/build-lab.mjs  from js/tools-config.js,
-     js/lab-categories.js and content/tool-details/. Don't edit inside
-     the markers; everything else on this page is hand-edited.
+     The course cards (between the BUILD:home-courses markers) are
+     written by  node scripts/build-classes.mjs. Don't edit inside the
+     markers; everything else on this page is hand-edited. (The "Pick a
+     lab" section was removed 2026-12-14; tools live in resources/#tools.)
      ============================================================ -->
 <header class="page-head lab-head lab-home-head lab-home-head--center lab-home-head--video" id="top">
   <!-- The hero video: the owner's jump-event footage (source assets/videos/MathleteMainPage2_Short.mov, never committed),
@@ -248,40 +248,6 @@
     </div>
   </div>
 </section>
-
-<section class="section" id="labs" aria-labelledby="cats-title">
-  <div class="wrap">
-    <p class="eyebrow">The Lab</p>
-    <div class="lab-section-head">
-      <h2 class="label" id="cats-title">Pick a lab</h2>
-    </div>
-    <ul class="lab-cats"><!-- BUILD:lab-cats -->
-      <li><a class="lab-cat" href="learning-lab/engineering/">
-        <h3 class="lab-cat-name">Engineering Lab</h3>
-        <p class="lab-cat-focus">Physics, motion and mechanical systems: what happens when a rider leaves the lip of a jump, carves a berm or compresses the fork.</p>
-        <span class="lab-cat-count">3 tools &middot; 1 in development</span>
-      </a></li>
-      <li><a class="lab-cat" href="learning-lab/trail-crew/">
-        <h3 class="lab-cat-name">Trail Crew</h3>
-        <p class="lab-cat-focus">Trail design, mapping, navigation and terrain: plan a line, hit an elevation target and stay on budget.</p>
-        <span class="lab-cat-count">1 tool &middot; 2 in development</span>
-      </a></li>
-      <li><a class="lab-cat" href="learning-lab/race-team/">
-        <h3 class="lab-cat-name">Race Team</h3>
-        <p class="lab-cat-focus">Performance analysis, statistics and speed: read the data, find the fastest line and back your call with numbers.</p>
-        <span class="lab-cat-count">1 tool &middot; 1 in development</span>
-      </a></li>
-      <li><a class="lab-cat" href="learning-lab/bike-workshop/">
-        <h3 class="lab-cat-name">Bike Workshop</h3>
-        <p class="lab-cat-focus">Bicycle mechanics and component setup: gearing, wheel sizes and the ratios that decide whether you climb or walk.</p>
-        <span class="lab-cat-count">1 tool &middot; 2 in development</span>
-      </a></li>
-    <!-- /BUILD:lab-cats -->
-    </ul>
-    <p class="lab-all-tools"><a class="read-link" href="resources/#tools" data-track="lab_cta_all_tools">See all tools in Resources <span aria-hidden="true">&rarr;</span></a></p>
-  </div>
-</section>
-
 
 <!-- ============================================================
      LET'S TALK

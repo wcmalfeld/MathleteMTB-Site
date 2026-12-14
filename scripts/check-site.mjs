@@ -1164,7 +1164,8 @@ check('Every tool card is a live tool in the config', cards.every(id => liveIds.
 const noDetails = tools.filter(t => t.status === 'live' && !existsSync(root + detailsPath(t))).map(t => t.id);
 check('Every live tool has a description in content/tool-details/', noDetails.length === 0, noDetails.join(', '));
 check('No private tool file is linked from the home page or the tools page', priv.every(t => toolPages.concat('index.html').every(f => !read(f).includes(t.file))));
-check('The MTB home page links to All tools on the Resources page, and no longer lists the tools', index.includes('href="resources/#tools"') && !/data-lab-tool=/.test(index) && !/BUILD:lab-tools/.test(index));
+// The "Pick a lab" section left the MTB home page on 2026-12-14 (owner): tools are in Resources → All tools.
+check('The MTB home page has no lab section or tool list (tools are in Resources → All tools)', !/id="labs"|BUILD:lab-cats/.test(index) && !/data-lab-tool=/.test(index) && !/BUILD:lab-tools/.test(index) && index.includes('href="resources/"'));
 check('Nothing links to the old home-page tool list (index.html#tools)', !siteFilesForTools().some(f => read(f).includes('index.html#tools')), siteFilesForTools().filter(f => read(f).includes('index.html#tools')).join(', '));
 
 // ---- script order on pages ----
@@ -1194,7 +1195,10 @@ check('Every lab has a sport (mtb or ski)', categories.every(c => c.sport in SPO
 for (const [sport, info] of Object.entries(SPORTS)) {
   const home = read(info.home);
   const mine = categories.filter(c => c.sport === sport);
-  check(`${info.home} links to every ${sport} lab, and only those`, mine.every(c => home.includes(`href="${catHref(c)}"`)) &&
+  // A home page without a lab section (MTB, since 2026-12-14) links to none; one with it links to every lab of its sport.
+  const listsLabs = home.includes('<!-- BUILD:lab-cats -->');
+  check(listsLabs ? `${info.home} links to every ${sport} lab, and only those` : `${info.home} has no lab section and links to no lab page`,
+    (listsLabs ? mine.every(c => home.includes(`href="${catHref(c)}"`)) : mine.every(c => !home.includes(`href="${catHref(c)}"`))) &&
     categories.filter(c => c.sport !== sport).every(c => !home.includes(`href="${catHref(c)}"`)));
 }
 const ski = read('ski/index.html').replace(/<!--[\s\S]*?-->/g, '');

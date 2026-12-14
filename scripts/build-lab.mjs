@@ -309,7 +309,9 @@ export function render() {
     const toolsFile = info.tools || info.home;
     if (toolsFile === info.home) pages[info.home] = fill(read(info.home), { 'lab-cats': catTiles, 'lab-tools': toolsPart });
     else {
-      pages[info.home] = fill(read(info.home), { 'lab-cats': catTiles });
+      // The MTB home no longer has a "Pick a lab" section (owner, 2026-12-14): fill it only where a page still has one.
+      const homeHtml = read(info.home);
+      if (homeHtml.includes('<!-- BUILD:lab-cats -->')) pages[info.home] = fill(homeHtml, { 'lab-cats': catTiles });
       pages[toolsFile] = fill(read(toolsFile), { 'lab-tools': toolsPart });
     }
 
@@ -326,7 +328,7 @@ export function render() {
         body: `
 <header class="page-head lab-head">${contour}
   <div class="wrap">
-    <a class="lab-crumb" href="${info.href}#labs"><span aria-hidden="true">&larr;</span> ${esc(info.name)}</a>
+    <a class="lab-crumb" href="${info.toolsHref ? info.toolsHref + '#tools' : info.href + '#labs'}"><span aria-hidden="true">&larr;</span> ${info.toolsHref ? 'All tools' : esc(info.name)}</a>
     <p class="eyebrow">${sport === 'ski' ? 'Mathlete Ski' : 'The Lab'}</p>
     <h1 class="page-title">${esc(c.name)}</h1>
     <p class="hero-lede">${esc(c.focus)}</p>
