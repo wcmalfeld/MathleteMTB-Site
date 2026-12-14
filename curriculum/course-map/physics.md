@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 34 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 39 of 55 · Ski 4 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | — |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | — |
-| 9 | Thermal Physics | 5 | — | — |
+| 9 | Thermal Physics | 5 | Hot Rotor | — |
 | 10 | Oscillations, Waves, and Sound | 4 | — | — |
 | 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
 | 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — | — |
@@ -784,7 +784,8 @@ Temperature, heat and internal energy, temperature scales, and thermal equilibri
 - `temperature-scales`: Convert between Celsius, kelvin and Fahrenheit
 - `thermal-equilibrium`: Explain thermal equilibrium
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 1: The Readout (`#readout`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Specific Heat
@@ -802,7 +803,8 @@ Heating with Q = mcΔT, why small, light parts heat fast, and estimating a brake
 - `braking-heat`: Estimate a brake’s temperature rise from the energy braking removes, stating the assumptions
 - `heat-capacity`: Compare how materials and masses heat up
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Hot Rotor (`learning-lab/hot-rotor/`) (home topic) → Lesson 2: One Hard Stop (`#stop`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Heat Transfer
@@ -820,7 +822,8 @@ Conduction, convection and radiation, and how fins, surface area and airflow coo
 - `cooling-factors`: Explain how area, temperature difference and airflow change the rate of cooling
 - `cooling-design`: Evaluate a cooling design using heat-transfer ideas
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 3: Cool Down (`#cool`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Gas Laws and the First Law
@@ -838,7 +841,8 @@ The ideal gas law for tires and air springs, internal energy, and the first law 
 - `pressure-temperature`: Predict a pressure change from a temperature change at fixed volume
 - `first-law`: Apply the first law of thermodynamics with a stated sign convention
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 4: Cold Start (`#cold`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Efficiency and Entropy
@@ -856,7 +860,8 @@ Why heat flows from hot to cold, why no engine or body is 100% efficient, and an
 - `efficiency-limit`: Explain why no engine, motor or body is 100% efficient
 - `entropy`: Describe entropy as energy spreading out
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 5: One Way Down (`#oneway`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 10: Oscillations, Waves, and Sound

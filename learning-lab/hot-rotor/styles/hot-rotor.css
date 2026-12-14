@@ -1,0 +1,201 @@
+/* ============================================================
+   Hot Rotor (Mathlete MTB, Physics, Thermal Physics): Ardoise Racing's
+   team tent again, now following the descent's energy into the brakes
+   and out into the air (fictional team). Dark Mathlete Lab ground with
+   the MTB accent; the drawings sit on a light sheet. Loaded after the
+   lesson kit, its mission-shell styles, the Dream Line styles
+   (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .hr. Nothing relies on colour alone:
+   "hotter" / "cooler", "in" / "out" and the halt line are words, arrow
+   directions and dashes; heat arrows are solid, conduction dashed,
+   radiation dotted.
+   ============================================================ */
+/* The text font may not have −, ², ³, ρ, μ, Δ, ≈, →, ₀–₉ or π in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Ledger Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+00B3, U+0394, U+2248, U+2192, U+2080-2089, U+03C1, U+03BC, U+03C0, U+2715, U+2070-207F, U+00B9, U+03C3, U+2190-2191, U+221D, U+00B0;
+}
+.hr {
+  --f-body: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Ledger Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --orange: #47DD2C; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --dirt: #9A6B3F; --sky: #1D5C8C; --ice: #BFD9EA; --oilc: #C79A2B;
+  background: var(--bg);
+}
+.hr .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.hr .hr-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(71, 221, 44, 0.07); }
+.hr .hr-notes p, .hr .hr-note { margin: 4px 0; overflow-wrap: anywhere; }
+.hr .hr-model { margin: 6px 0 2px; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.hr .hr-leaves { margin: 2px 0 6px; color: var(--soft); }
+.hr .hr-facts { margin: 10px 0 0; }
+.hr .hr-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.hr .hr-desc { margin-top: 8px; }
+.hr .hr-tool, .hr .hr-live, .hr .hr-view { min-width: 0; }
+.hr .hr-tool { display: grid; gap: 10px; }
+.hr .hr-view { display: grid; gap: 10px; overflow-x: auto; }
+.hr .hr-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hr .hr-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.hr .hr-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.hr .hr-box { width: 100%; min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.hr .hr-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.hr .hr-toggle, .hr .hr-preset { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.hr .hr-toggle[aria-pressed="true"] { background: rgba(71, 221, 44, 0.18); border-color: var(--orange); color: var(--ink); }
+.hr .hr-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.hr .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.hr .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.hr .ls-top .ls-back, .hr .ls-skip, .hr .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.hr .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.hr .ls-range { min-height: 44px; }
+.hr .ls-seg { min-height: 44px; }
+.hr .hr-careers { margin-top: 14px; padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.hr .hr-careers a { color: var(--gold); overflow-wrap: anywhere; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.hr .hr-draw { display: block; width: 100%; max-width: 760px; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.hr .hr-draw--open { max-width: 640px; }
+.hr .hr-bg { fill: var(--paper); }
+.hr .hr-draw text { fill: var(--line); font-family: var(--f-mono); }
+.hr .hr-svg-tiny { font-size: 10px; }
+.hr .hr-svg-small { font-size: 11px; }
+.hr .hr-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.hr .hr-svg-big { font-size: 26px; font-weight: 700; }
+.hr .hr-mid { text-anchor: middle; }
+.hr .hr-end { text-anchor: end; }
+.hr .hr-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.hr .hr-arrow polygon { fill: var(--line); }
+.hr .hr-arrow--push line, .hr .hr-arrow--load line { stroke: var(--hi); stroke-width: 3; }
+.hr .hr-arrow--push polygon, .hr .hr-arrow--load polygon { fill: var(--hi); }
+.hr .hr-arrow--fast line { stroke: var(--sky); stroke-width: 3; }
+.hr .hr-arrow--fast polygon { fill: var(--sky); }
+.hr .hr-arrow--thin line { stroke-width: 1.5; }
+.hr .hr-hub { fill: var(--line); }
+.hr .hr-ground { stroke: var(--dirt); stroke-width: 5; stroke-linecap: round; }
+.hr .hr-grid, .hr .hr-axis { stroke: rgba(16, 26, 32, 0.3); stroke-width: 1; }
+.hr .hr-axis { stroke: rgba(16, 26, 32, 0.6); }
+.hr .hr-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.hr .hr-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+.hr .hr-bar--hot { fill: rgba(194, 65, 12, 0.8); }
+.hr .hr-bar--rear { fill: rgba(29, 92, 140, 0.4); stroke-dasharray: 4 3; }
+.hr .hr-on-bar { fill: #fff !important; font-weight: 700; }
+.hr .hr-dial-face { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.hr .hr-tick { stroke: var(--line); stroke-width: 2; }
+.hr .hr-needle { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.hr .hr-needle--ghost { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 3; opacity: 0.55; }
+.hr .hr-dim { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.hr .hr-arrow--heat line { stroke: var(--hi); stroke-width: 3; }
+.hr .hr-arrow--heat polygon { fill: var(--hi); }
+.hr .hr-arrow--cond line { stroke: var(--line); stroke-width: 3; stroke-dasharray: 6 3; }
+.hr .hr-arrow--rad line { stroke: var(--gold); stroke-width: 3; stroke-dasharray: 2 3; }
+.hr .hr-arrow--rad polygon { fill: var(--gold); stroke: var(--line); stroke-width: 0.5; }
+.hr .hr-arrow--out line { stroke: var(--sky); stroke-width: 3; }
+.hr .hr-arrow--out polygon { fill: var(--sky); }
+/* the rotor and thermometers */
+.hr .hr-ring { fill: rgba(16, 26, 32, 0.5); stroke: var(--line); stroke-width: 2; }
+.hr .hr-ring-in { fill: var(--paper); stroke: var(--line); stroke-width: 1.5; }
+.hr .hr-arm { stroke: rgba(16, 26, 32, 0.6); stroke-width: 6; stroke-linecap: round; }
+.hr .hr-centre { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.hr .hr-wave { fill: none; stroke: var(--hi); stroke-width: 2; }
+.hr .hr-tube { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.hr .hr-bulb { fill: var(--hi); stroke: var(--line); stroke-width: 2; }
+.hr .hr-fill { fill: var(--hi); }
+.hr .hr-mark { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 2; }
+/* the readout bench */
+.hr .hr-scroll-cue { display: none; }
+.hr .hr-seg-label { margin: 0 0 4px; }
+.hr .hr-line-ctl { display: block; border-radius: 8px; cursor: ns-resize; touch-action: pan-x; }
+.hr .hr-draw--readout { max-width: 520px; }
+.hr .hr-line-ctl:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.hr .hr-readline { stroke: var(--hi); stroke-width: 3; }
+.hr .hr-handle { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.hr .hr-block { fill: rgba(29, 92, 140, 0.35); stroke: var(--line); stroke-width: 2; }
+.hr .hr-block--hot { fill: rgba(194, 65, 12, 0.6); }
+/* the stop and cooling benches */
+.hr .hr-slope { fill: rgba(154, 107, 63, 0.3); stroke: var(--line); stroke-width: 2; }
+.hr .hr-rider circle, .hr .hr-rider line { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.hr .hr-halt { stroke: var(--line); stroke-width: 2; stroke-dasharray: 8 5; }
+.hr .hr-curve { fill: none; stroke: var(--hi); stroke-width: 3; }
+/* the lift bench and the opening */
+.hr .hr-mountain { fill: rgba(154, 107, 63, 0.25); stroke: var(--line); stroke-width: 2; stroke-linejoin: round; }
+.hr .hr-glacier { fill: var(--ice); stroke: var(--line); stroke-width: 1.5; }
+.hr .hr-cable { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 2 3; }
+.hr .hr-car { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.hr .hr-route { fill: none; stroke: var(--hi); stroke-width: 2.5; stroke-dasharray: 7 4; stroke-linejoin: round; }
+/* the one-way bench */
+.hr .hr-zone { fill: rgba(29, 92, 140, 0.12); stroke: var(--line); stroke-width: 2; }
+.hr .hr-zone--hot { fill: rgba(194, 65, 12, 0.15); stroke-width: 3; }
+.hr .hr-packet { fill: var(--line); }
+.hr .hr-back { min-height: 1em; }
+.hr button:disabled { opacity: 0.55; cursor: not-allowed; }
+.hr .hr-draw--short { max-width: 640px; }
+
+.hr .hr-open-fig { margin: 0; }
+.hr .hr-open-fig figcaption { margin-top: 6px; }
+.hr .hr-table td, .hr .hr-table th { overflow-wrap: anywhere; vertical-align: top; }
+
+/* ---------- the Heat Sheet ---------- */
+.hr .hr-sp, .hr .hr-sp * { min-width: 0; }
+.hr .hr-sp section { margin: 14px 0; }
+.hr .hr-sp > .hr-noprint { margin-bottom: 18px; }
+.hr .hr-sp-question { display: grid; gap: 8px; }
+.hr .hr-sp-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.hr .hr-sp-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.hr .hr-sp-note { margin: 8px 0; }
+.hr .hr-sp-note-h { margin: 0; font-weight: 600; }
+.hr .hr-sources a { overflow-wrap: anywhere; }
+.hr .hr-sp td.ms-mono { white-space: nowrap; }
+.hr .hr-sp-grid .hr-table th[scope=row] { white-space: normal; }
+.hr .hr-sp-grid .hr-table td.ms-mono { width: 1%; }
+.hr .hr-sp .hr-careers { background: none; }
+
+@media (max-width: 640px) {
+  /* On a phone the drawings keep a readable width and scroll sideways inside their bench (the page itself never
+     scrolls sideways); their labels grow a little too. The readout line keeps its own drag (touch-action: none). */
+  .hr .hr-view > .hr-draw { min-width: 560px; touch-action: pan-x pan-y; }
+  .hr .hr-line-ctl > .hr-draw { min-width: 420px; }
+  .hr .hr-scroll-cue { display: block; position: sticky; left: 0; max-width: 70vw; margin: 6px 0 0; }
+  .hr .hr-svg-small { font-size: 15px; }
+  .hr .hr-svg-tiny { font-size: 13px; }
+  .hr .hr-svg-label { font-size: 15px; }
+  .hr .hr-sliderbox { grid-template-columns: 1fr 5.5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr .hr-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the question and disclaimers across the top, two blocks, three blocks, the notes, careers and sources. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .hr .ls-top, .hr .ms-crumbs, .hr .ls-section-foot, .hr .hr-noprint, .hr .ms-mission > .ls-section-head, .hr .ls-skip { display: none; }
+  .hr, .hr .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .hr, .hr .ls-wrap, .hr .ls-main, .hr .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .hr .hr-sp, .hr .hr-sp h2, .hr .hr-sp h3, .hr .hr-sp p, .hr .hr-sp b, .hr .hr-sp span, .hr .hr-sp th, .hr .hr-sp td, .hr .hr-sp a, .hr .hr-sp li, .hr .hr-sp .ls-kicker, .hr .hr-sp .ls-small { color: #000 !important; }
+  .hr .hr-sp h2 { font-size: 12.5pt; margin: 0 0 2px; }
+  .hr .hr-sp h3 { font-size: 9pt; margin: 1px 0; }
+  .hr .hr-sp p, .hr .hr-sp th, .hr .hr-sp td, .hr .hr-sp li { font-size: 7pt; line-height: 1.12; }
+  .hr .hr-sp section { margin: 3px 0 0; break-inside: avoid; }
+  .hr .hr-sp-grid { grid-template-columns: 1fr 1fr 1fr; gap: 0.05in 0.14in; }
+  .hr .hr-sp-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .hr .hr-sp .ls-small, .hr .hr-sp .ls-kicker { font-size: 6.6pt; }
+  .hr .hr-sp .ls-table-wrap { overflow: visible; }
+  .hr .hr-sp .ls-table th, .hr .hr-sp .ls-table td { padding: 0 5px 0 0; vertical-align: top; }
+  .hr .hr-sp .ls-table td *, .hr .hr-sp .ls-table th * { font-size: inherit; }
+  .hr .hr-sp-notes { columns: 2; column-gap: 0.14in; }
+  .hr .hr-sp-notes h3 { column-span: all; }
+  .hr .hr-sp-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen). */
+  .hr .hr-sp .hr-written { font-size: 6.6pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .hr .hr-sp .hr-sources ul { columns: 2; column-gap: 0.14in; margin: 0; padding-left: 1em; }
+  .hr .hr-sp .hr-sources li { margin: 0; font-size: 5.8pt; line-height: 1.08; break-inside: avoid; overflow-wrap: anywhere; }
+  .hr .hr-sp p { margin: 0 0 1px; }
+  .hr .hr-sp .hr-careers { padding: 0; border: 0; margin: 2px 0 0; }
+  .hr .hr-sp .hr-careers ul { margin: 0; }
+  .hr .hr-sp .hr-careers li { font-size: 6.4pt; margin: 0; }
+  .hr .hr-sp .hr-notes { background: none; border-left: 2px solid #000; padding: 1px 0 1px 6px; margin-top: 2px; }
+  .hr .hr-sp .hr-notes p { font-size: 6.2pt; line-height: 1.1; margin: 0 0 1px; }
+}

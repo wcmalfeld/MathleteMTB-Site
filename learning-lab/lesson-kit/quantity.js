@@ -57,22 +57,33 @@ const UNITS = [
   ['n/m^2', 'pressure', 1], ['n/mm^2', 'pressure', 1e6], ['n*m^-2', 'pressure', 1], ['n m^-2', 'pressure', 1],
   ['m^2', 'area', 1], ['cm^2', 'area', 1e-4], ['mm^2', 'area', 1e-6], ['sq m', 'area', 1], ['sq cm', 'area', 1e-4], ['sq mm', 'area', 1e-6],
   ['m^3', 'volume', 1], ['cm^3', 'volume', 1e-6], ['cc', 'volume', 1e-6], ['mm^3', 'volume', 1e-9], ['ml', 'volume', 1e-6], ['l', 'volume', 1e-3], ['litre', 'volume', 1e-3], ['litres', 'volume', 1e-3], ['liter', 'volume', 1e-3], ['liters', 'volume', 1e-3],
-  ['kg/m^3', 'density', 1], ['g/cm^3', 'density', 1000], ['g/cc', 'density', 1000], ['g/ml', 'density', 1000], ['kg/l', 'density', 1000], ['g/l', 'density', 1], ['kg*m^-3', 'density', 1], ['kg m^-3', 'density', 1]
+  ['kg/m^3', 'density', 1], ['g/cm^3', 'density', 1000], ['g/cc', 'density', 1000], ['g/ml', 'density', 1000], ['kg/l', 'density', 1000], ['g/l', 'density', 1], ['kg*m^-3', 'density', 1], ['kg m^-3', 'density', 1],
+  // heat: a specific heat in joules per kilogram per degree (a degree Celsius and a kelvin are the same size, so °C and K
+  // are one unit here), and a heat capacity, which entropy changes share (J/K). A temperature on its own ("°C", "K") isn't a
+  // unit here: temperature scales have offsets, so a lab asks for a temperature as a plain number.
+  ...['j/(kg*k)', 'j/(kg k)', 'j/(kgk)', 'j/kg/k', 'j/kg*k', 'j/kg k', 'j kg^-1 k^-1', 'j*kg^-1*k^-1', 'j/(kg*°c)', 'j/(kg °c)', 'j/(kg°c)', 'j/kg/°c', 'j/kg*°c', 'j/kg °c', 'j/(kg*ºc)', 'j/kg/ºc', 'j/(kg*c)', 'j/kg/c', 'j/kgk', 'j/kg°c', 'j/kgºc']
+    .map(u => [u, 'specific heat', 1]),
+  ...['kj/(kg*k)', 'kj/kg/k', 'kj/(kg*°c)', 'kj/kg/°c', 'kj/(kg k)', 'kj/kg*k', 'kj/kgk', 'kj/kg°c'].map(u => [u, 'specific heat', 1000]),
+  ['j/k', 'heat capacity', 1], ['j/°c', 'heat capacity', 1], ['j/ºc', 'heat capacity', 1], ['j/c', 'heat capacity', 1], ['j*k^-1', 'heat capacity', 1], ['j k^-1', 'heat capacity', 1], ['kj/k', 'heat capacity', 1000], ['kj/°c', 'heat capacity', 1000],
+  // A temperature typed into a quantity box is read only so it can be called the wrong kind ("That's a unit of temperature"):
+  // no key is ever a temperature (scales have offsets, so labs ask for temperatures as plain numbers).
+  ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1])
 ];
 // Units of two kinds: N·m is an energy (a joule) and also a torque. unitOf files them as energy; a torque key accepts them.
 const TORQUE_UNITS = new Set(['n*m', 'n m', 'nm']);
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
-export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity', 'torque', 'angular acceleration', 'moment of inertia', 'angular momentum', 'pressure', 'area', 'volume', 'density'];
-export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity', torque: 'a torque', 'angular acceleration': 'an angular acceleration', 'moment of inertia': 'a moment of inertia', 'angular momentum': 'an angular momentum', pressure: 'a pressure', area: 'an area', volume: 'a volume', density: 'a density' };
+export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity', 'torque', 'angular acceleration', 'moment of inertia', 'angular momentum', 'pressure', 'area', 'volume', 'density', 'specific heat', 'heat capacity'];
+export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity', torque: 'a torque', 'angular acceleration': 'an angular acceleration', 'moment of inertia': 'a moment of inertia', 'angular momentum': 'an angular momentum', pressure: 'a pressure', area: 'an area', volume: 'a volume', density: 'a density', 'specific heat': 'a specific heat', 'heat capacity': 'a heat capacity or entropy change (J/K)' };
 // The examples show under every answer box of their kind, so none may equal a lab's answer (each lab's
 // tests check its own keys against them).
-export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m', frequency: 'a frequency, e.g. 2.4 Hz (or rev/s)', 'angular velocity': 'an angular velocity, e.g. 2.5 rad/s', torque: 'a torque, e.g. 92.0 N·m', 'angular acceleration': 'an angular acceleration, e.g. 1.80 rad/s²', 'moment of inertia': 'a moment of inertia, e.g. 0.350 kg·m²', 'angular momentum': 'an angular momentum, e.g. 4.50 kg·m²/s', pressure: 'a pressure, e.g. 125 kPa (or bar, psi)', area: 'an area, e.g. 15.0 cm²', volume: 'a volume, e.g. 45.0 cm³ (or mL)', density: 'a density, e.g. 1.50 g/cm³' };
+export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m', frequency: 'a frequency, e.g. 2.4 Hz (or rev/s)', 'angular velocity': 'an angular velocity, e.g. 2.5 rad/s', torque: 'a torque, e.g. 92.0 N·m', 'angular acceleration': 'an angular acceleration, e.g. 1.80 rad/s²', 'moment of inertia': 'a moment of inertia, e.g. 0.350 kg·m²', 'angular momentum': 'an angular momentum, e.g. 4.50 kg·m²/s', pressure: 'a pressure, e.g. 125 kPa (or bar, psi)', area: 'an area, e.g. 15.0 cm²', volume: 'a volume, e.g. 45.0 cm³ (or mL)', density: 'a density, e.g. 1.50 g/cm³', 'specific heat': 'a specific heat, e.g. 500 J/(kg·°C)', 'heat capacity': 'a heat capacity or entropy change, e.g. 12.5 J/K' };
 const SUP = { '⁻': '-', '¹': '1', '²': '2', '³': '3', '⁰': '0' };
 
 // A unit as typed → its canonical spelling: lower case, one space, ^ for powers, * for a product.
 function normUnit(u) {
   let t = u.toLowerCase().replace(/[⁻¹²³⁰]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/\s+/g, ' ').trim();
   if (t === '°' || t === 'º') return 'deg';
+  t = t.replace(/\s+per\s+/g, '/');   // "J per °C", as the labs write it in words
   t = t.replace(/\s*[·•⋅*.]\s*/g, '*').replace(/\s*\/\s*/g, '/').replace(/\s*\^\s*/g, '^').replace(/\^\(?(-?\d)\)?/g, '^$1');
   // A power typed as a plain digit after a unit's letters (cm2, kg/m3, m/s2) reads as ^2 or ^3.
   t = t.replace(/([a-z])([23])(?!\d)/g, '$1^$2');
@@ -128,7 +139,7 @@ export function checkQuantity(spec, raw) {
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
 const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s', 'rad/s^2': 'rad/s²', 'kg*m^2': 'kg·m²', 'kg m^2': 'kg·m²', 'kg*m^2/s': 'kg·m²/s', 'kg m^2/s': 'kg·m²/s', mph: 'mph', rpm: 'rpm',
-  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL' };
+  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).

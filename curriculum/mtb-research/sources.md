@@ -226,3 +226,10 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F7: USGS Water Science School, Water Density](https://www.usgs.gov/special-topics/water-science-school/science/water-density)
 - [F12: K.H. Dijkman, Impact of bicycle tire parameter on the total rolling losses, MSc thesis, TU Delft, 2024 (abstract)](https://repository.tudelft.nl/record/uuid:7d45c36f-5df4-46bf-a526-b3f28a4a9fab)
 - [F14: L. Mordfin, NBSIR 75-786, National Bureau of Standards (now NIST), 1975, §10.5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-786.pdf)
+
+## Hot Rotor
+
+- [F1–F4: I. Feier, J. Way, R. Redfield, “Bicycle Disc Brake Thermal Performance: Combining Dynamometer Tests, Bicycle Experiments, and Modeling”, Proceedings 2020, 49(1), 100 (MDPI, CC BY 4.0)](https://doi.org/10.3390/proceedings2020049100)
+- [F9: 49 CFR 571.116 (FMVSS No. 116, Motor vehicle brake fluids), 2023 CFR, govinfo](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol6/xml/CFR-2023-title49-vol6-sec571-116.xml)
+- [F17: the race, Alpe d’Huez tourist office (as context, as in Glacier to Valley)](https://www.alpedhuez.com/?p=51626)
+- [F17: NASA Glenn’s Earth Atmosphere Model](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html)

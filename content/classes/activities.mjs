@@ -608,6 +608,9 @@ const ASSIST_MODE = Object.fromEntries(Object.entries(asmKinds()).map(([q, ideas
 // Glacier to Valley (Physics Unit 8, Fluids, Pressure, and Hydraulics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/glacier-to-valley/logic/questions.js).
 import { questionKinds as gtvKinds, skillOf as gtvSkill } from '../../learning-lab/glacier-to-valley/logic/questions.js';
 const GLACIER_TO_VALLEY = Object.fromEntries(Object.entries(gtvKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(gtvSkill))]]));
+// Hot Rotor (Physics Unit 9, Thermal Physics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/hot-rotor/logic/questions.js).
+import { questionKinds as hrKinds, skillOf as hrSkill } from '../../learning-lab/hot-rotor/logic/questions.js';
+const HOT_ROTOR = Object.fromEntries(Object.entries(hrKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(hrSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1695,6 +1698,37 @@ export const ACTIVITIES = [
       'phys1.fluid-flow': { route: 'fork', label: 'Lesson 4: The Fork' }
     },
     tracking: { gameId: 'glacier-to-valley', questions: GLACIER_TO_VALLEY }
+  },
+  // Hot Rotor: the MTB lab for all five Thermal Physics topics (spec B1); home topic phys1.specific-heat, so it's the Unit 9 card.
+  {
+    id: 'hot-rotor',
+    title: 'Hot Rotor',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/hot-rotor/',
+    image: null,
+    home: 'phys1.specific-heat',
+    summary: 'The sequel to Glacier to Valley: the same fictional team, now following 2,630 metres of descent into the brakes as heat. Convert a published brake study’s kelvin readings to °C and °F, use Q = mcΔT to find how hot a light steel rotor ring gets after one hard stop, find where it settles when conduction, convection and radiation take the heat away, see why a tire set in a warm tent reads about the same on the cold glacier (PV = nRT), and follow the energy one way, with efficiency and entropy. Ends with a printable Heat Sheet.',
+    objectives: [
+      'Tell temperature, thermal energy and heat apart, convert between °C, K and °F, and find where two parts settle at thermal equilibrium',
+      'Use Q = mcΔT and heat capacity to estimate the heat a stop or a steep section puts into a brake rotor',
+      'Calculate conduction, convection and radiation rates, and judge a cooling design by its steady temperature',
+      'Use the ideal gas law for a sealed tire from a warm tent to a cold start, and the first law with its signs',
+      'Explain the second law, use efficiency to find work and heat, and calculate an entropy change'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (5 lessons)',
+    parts: ['5 lessons', 'Readout bench', 'Stop bench', 'Cooling bench', 'Lift bench', 'One-way bench', 'Heat Mechanic (15)', 'Heat Sheet'],
+    skills: [...new Set(Object.values(HOT_ROTOR).flat())],
+    stages: {
+      'phys1.temperature-and-heat': { route: 'readout', label: 'Lesson 1: The Readout' },
+      'phys1.specific-heat': { route: 'stop', label: 'Lesson 2: One Hard Stop' },
+      'phys1.heat-transfer': { route: 'cool', label: 'Lesson 3: Cool Down' },
+      'phys1.thermodynamics': { route: 'cold', label: 'Lesson 4: Cold Start' },
+      'phys1.entropy': { route: 'oneway', label: 'Lesson 5: One Way Down' }
+    },
+    tracking: { gameId: 'hot-rotor', questions: HOT_ROTOR }
   },
   {
     id: 'intro-to-physics',

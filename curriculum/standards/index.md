@@ -212,3 +212,16 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §11.5 Pascal’s Principle](https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle)
 - [OpenStax §11.7 Archimedes’ Principle](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle)
 - [OpenStax Ch. 12: Fluid Dynamics (§12.1 flow rate and continuity, §12.2 Bernoulli)](https://openstax.org/books/college-physics-2e/pages/12-introduction-to-fluid-dynamics-and-its-biological-and-medical-applications)
+
+## Hot Rotor
+
+- [F5: OpenStax College Physics 2e, §14.2 Temperature Change and Heat Capacity](https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity)
+- [F6: OpenStax College Physics 2e, §13.1 Temperature](https://openstax.org/books/college-physics-2e/pages/13-1-temperature)
+- [F8: OpenStax College Physics 2e, §13.3 The Ideal Gas Law](https://openstax.org/books/college-physics-2e/pages/13-3-the-ideal-gas-law)
+- [F10: OpenStax College Physics 2e, §14.5 Conduction](https://openstax.org/books/college-physics-2e/pages/14-5-conduction)
+- [F11: OpenStax College Physics 2e, §14.6 Convection](https://openstax.org/books/college-physics-2e/pages/14-6-convection)
+- [F11: OpenStax College Physics 2e, §14.7 Radiation](https://openstax.org/books/college-physics-2e/pages/14-7-radiation)
+- [F12: OpenStax College Physics 2e, §7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)
+- [F14: OpenStax College Physics 2e, §15.1 The First Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics)
+- [F15: OpenStax College Physics 2e, §15.3 Introduction to the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency)
+- [F16: OpenStax College Physics 2e, §15.6 Entropy and the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy)
