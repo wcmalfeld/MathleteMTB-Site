@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-1/adding-and-subtracting-polynomials/', label: 'Exit' };
 }
 
-mount(document.getElementById('wrap-lab'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('wrap-lab'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Adding and Subtracting Polynomials', href: '../../classes/algebra-1/adding-and-subtracting-polynomials/' }, { label: 'Wrap Lab' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['wrap-lab']) : Promise.resolve({})).then(start, () => start({}));

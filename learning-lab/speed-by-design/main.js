@@ -49,8 +49,13 @@ function exitLink() {
   return { href: '../../classes/physics/uniform-circular-motion/', label: 'Exit' };
 }
 
-mount(document.getElementById('speed-by-design'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('speed-by-design'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Uniform Circular Motion', href: '../../classes/physics/uniform-circular-motion/' }, { label: 'Speed by Design' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['speed-by-design']) : Promise.resolve({})).then(start, () => start({}));

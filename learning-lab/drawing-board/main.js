@@ -49,8 +49,13 @@ function exitLink() {
   return { href: '../../classes/geometry/segments-and-angles/', label: 'Exit' };
 }
 
-mount(document.getElementById('drawing-board'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('drawing-board'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Segments and Angles', href: '../../classes/geometry/segments-and-angles/' }, { label: 'Drawing Board' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['drawing-board']) : Promise.resolve({})).then(start, () => start({}));

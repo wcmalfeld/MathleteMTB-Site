@@ -3,7 +3,8 @@
 // Supabase project (Node 18+). LIVE: run it only on purpose.
 //   node scripts/test-signup.mjs
 // Needs SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY in .env,
-// and setup.sql, progress.sql, accounts.sql and curriculum.sql run.
+// and setup.sql, progress.sql, accounts.sql (with Phase B's lab_state) and
+// curriculum.sql run.
 //
 // Accounts are made with the admin API carrying the same details the sign-up
 // page sends, so the database trigger runs exactly as for a real sign-up, but
@@ -77,6 +78,16 @@ async function main() {
   record('my_access: learning and own, but not tools or individual', a.ok && a.data.learning && a.data.own && !a.data.tools && !a.data.individual && a.data.role === 'student', JSON.stringify(a.data));
   const att = await rpc('record_attempt', sTok, { p_attempt_id: randomUUID(), p_game_id: 'frame-by-frame', p_question_id: 'frame-by-frame:m-frames', p_snapshot: { prompt: 'signup test' }, p_is_correct: true });
   record('The student saves an answer', att.ok, att.ok ? '' : att.text);
+  // Phase B: lab work kept in the account.
+  const kit = at => ({ version: 1, updatedAt: at, questions: { 'm-frames': { attempts: 1, correct: true } }, written: { note: 'live test' }, visited: {}, data: {} });
+  const t1 = new Date(Date.now() - 60000).toISOString(), t0 = new Date(Date.now() - 120000).toISOString();
+  let ls = await rpc('save_lab_state', sTok, { p_lab: 'frame-by-frame', p_state: kit(t1), p_updated_at: t1 });
+  record('The student’s lab work saves to the account', ls.ok && ls.data.saved === true, ls.ok ? '' : ls.text);
+  ls = await rpc('save_lab_state', sTok, { p_lab: 'frame-by-frame', p_state: { ...kit(t0), written: {} }, p_updated_at: t0 });
+  const got = await rpc('get_lab_states', sTok, { p_labs: ['frame-by-frame'] });
+  record('…an older copy doesn’t replace it, and it reads back', ls.ok && ls.data.saved === false && got.ok && got.data['frame-by-frame'].state.written.note === 'live test', got.ok ? '' : got.text);
+  const badLab = await rpc('save_lab_state', sTok, { p_lab: 'no-such-lab', p_state: {}, p_updated_at: t1 });
+  record('An unknown lab is refused', !badLab.ok, `HTTP ${badLab.status}`);
   const files = await call('POST', '/storage/v1/object/list/private-tools', { token: sTok, body: { prefix: '', limit: 5 } });
   record('A free account can’t list the private tools', !files.ok || (Array.isArray(files.data) && files.data.length === 0), `HTTP ${files.status}`);
 
@@ -121,7 +132,9 @@ async function main() {
   record('delete_my_account deletes the account', del.ok && del.data.deleted === true, del.ok ? '' : del.text);
   const gone = await admin('GET', `/auth/v1/admin/users/${s.id}`);
   const left = await admin('GET', `/rest/v1/question_attempts?student_id=eq.${s.id}&select=id`);
-  record('…and its answers are gone too', gone.status === 404 && Array.isArray(left.data) && left.data.length === 0, `user HTTP ${gone.status}, ${Array.isArray(left.data) ? left.data.length : '?'} answers left`);
+  const leftLab = await admin('GET', `/rest/v1/lab_state?student_id=eq.${s.id}&select=lab_id`);
+  record('…and its answers and lab work are gone too', gone.status === 404 && Array.isArray(left.data) && left.data.length === 0 && Array.isArray(leftLab.data) && leftLab.data.length === 0,
+    `user HTTP ${gone.status}, ${Array.isArray(left.data) ? left.data.length : '?'} answers, ${Array.isArray(leftLab.data) ? leftLab.data.length : '?'} labs left`);
   if (gone.status === 404) created.splice(created.indexOf(s.id), 1);
 }
 

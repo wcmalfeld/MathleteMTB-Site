@@ -82,6 +82,8 @@ No one can give themselves the tutor, admin, coach or member role by signing up.
 
 ## 7. Progress that follows the student (Phase B)
 
+**Built 2026-12-13** (docs/ACCOUNTS.md). The table and functions live in `supabase/accounts.sql` §7 (`get_lab_states`, `save_lab_state`, `clear_lab_state`).
+
 **A new table, `lab_state`,** holds one row per student per lab:
 - the kit's saved state (the same object it keeps in localStorage)
 - when it was last updated

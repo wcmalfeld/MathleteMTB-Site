@@ -49,8 +49,13 @@ function exitLink() {
   return { href: '../../ski/classes/physics/momentum-and-collisions/', label: 'Exit' };
 }
 
-mount(document.getElementById('soft-landings'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('soft-landings'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Momentum and Impulse', href: '../../ski/classes/physics/momentum-and-collisions/' }, { label: 'Soft Landings' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['soft-landings']) : Promise.resolve({})).then(start, () => start({}));

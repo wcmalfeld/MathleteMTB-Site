@@ -1,4 +1,4 @@
-# Self-serve accounts (Phase A)
+# Self-serve accounts (Phases A and B)
 
 Spec: `product-specs/accounts.md` (approved 2026-12-13, with Q1–Q4 as recommended). Phase A lets
 teachers, and students aged 13 or over, make their own free account, confirm their email, sign in
@@ -85,6 +85,51 @@ The database decides all of this; the pages only show it.
 - **Managed accounts** (Phase C) see only a note and the download.
 - Invitation and password-reset links still show only the password form.
 
+## Lab work that follows the student (Phase B)
+
+Every lesson-kit lab (35) now keeps its saved work in the account as well as in the browser. That
+covers answers, hints, notes, experiments, badges, the final and the level. A lab finished on one
+device opens the same on another.
+
+**Database** (`supabase/accounts.sql` §7): `lab_state` holds one row per student per lab, read
+and written only through three functions:
+
+- `get_lab_states(labs)`: up to 10 labs at once.
+- `save_lab_state(lab, state, updated_at)`:
+  - An older copy, by the lab's own clock, never replaces a newer one.
+  - A clock set far ahead counts as now.
+  - The lab must be a registered game, and the state must be an object of 1 MB or less.
+- `clear_lab_state(lab)`: for Fresh start.
+
+All three need `has_learning_access()`. The table has no grants. Rows go with the account when it
+is deleted, and "Download my data" includes them.
+
+**Browser** (`js/lab-state.js`): each kit lab's `main.js` calls
+`MathleteLabState.open(['<lab>'])` before mounting. It passes `{ studentId, storage }` to the kit,
+or `{}` when signed out or the account can't be reached, which leaves the lab working as before.
+The kit itself is unchanged, apart from the Fresh start wording.
+
+- **Opening a lab:** between the account's copy and this browser's copy for the account, the
+  newer wins. A newer local copy is sent at once, so work done offline catches up.
+- **Guest work on this device:**
+  - If the account has none for that lab, it moves in automatically.
+  - If both have work, a dialog asks: "Keep the progress in your account" (the default) or "Keep
+    the progress on this device". The other copy is cleared. Escape decides later.
+  - For a lab read alongside (Goes Pro reading Unit 1's park), the account's copy is kept.
+- **While working:** every save is written locally at once and sent within about 6 seconds, when
+  the page is hidden, and with a keepalive request when it closes (up to 64 KB; anything bigger
+  goes next time).
+- **Fresh start:** clears the account's copy at once, then saves the empty lab.
+- **Keys:** saves are now `mathlete-<lab>:v1:<account id>` instead of `…:guest`. Students
+  signed in before Phase B had their work under `guest`, so it moves into their account the
+  first time they open each lab.
+- **Dream Line Goes Pro** opens with `['dream-line-goes-pro', 'dream-line-project']`, so the
+  Unit 1 park comes from the account on a new device.
+
+**Not in scope** (unchanged, answers only): the older stand-alone tools (Trail Builder, Gear Ratio
+Lab, Strava Showdown, Jump Lab, Physics Playground, Summit Expedition) and Carve Lab, Berm Lab and
+the Jump Trajectory Lab, which keep their own saves.
+
 ## Privacy and terms
 
 `privacy.html` and `terms.html` are plain-language drafts (version **2026-12-13**). That version
@@ -167,6 +212,20 @@ Videos:
   - phone width
 - **check-site:** 7 new account checks (terms version, footers, sign-up order, no birth data
   stored, `my_access`, trigger roles).
+- **Phase B, offline database:** 19 more checks (75 in all): newer wins, the clock clamp,
+  unknown labs, size and shape limits, other students, signed out, disabled, export, Fresh start,
+  and deletion.
+- **Phase B, two browsers** with a fake account backend: 16/16.
+  - A finished Frame by Frame (128 answers, final passed) moves from guest to the account.
+  - A second browser shows the same mission board, report and Run Report.
+  - A note typed in one browser reaches the other.
+  - An out-of-date copy loses to the account's.
+  - Both the conflict choices work.
+  - Fresh start clears both copies.
+  - Goes Pro gets the Unit 1 park.
+  - Signed out is unchanged.
+- **Phase B, all 35 labs:** signed in, each saves to the account with no page errors. Signed out,
+  the existing smoke run passes as before.
 - **Live:** `scripts/test-signup.mjs`. Not run. It's a live suite, so run it only on purpose.
 
 ## Files

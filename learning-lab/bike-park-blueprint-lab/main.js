@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-2/systems-of-equations/', label: 'Exit' };
 }
 
-mount(document.getElementById('bike-park-blueprint-lab'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('bike-park-blueprint-lab'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Linear Systems and Matrices', href: '../../classes/algebra-2/systems-of-equations/' }, { label: 'Bike Park Blueprint Lab' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['bike-park-blueprint-lab']) : Promise.resolve({})).then(start, () => start({}));

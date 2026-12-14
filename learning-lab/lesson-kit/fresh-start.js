@@ -1,8 +1,9 @@
 // Lesson kit: "Fresh start", the button every lab shows in its top bar.
-// After the student confirms, the lab clears everything it saved in this
-// browser (answers, the hints and solutions seen, written work,
-// experiments, settings, the final challenge) and opens again at its start
-// page. Answers already sent to a signed-in student's account stay in its
+// After the student confirms, the lab clears everything it saved
+// (answers, the hints and solutions seen, written work, experiments,
+// settings, the final challenge), in this browser and, through the storage
+// the host page passes, in the student's account; then it opens again at
+// its start page. Answers already sent to a signed-in student's account stay in its
 // history: the host page's onReset ends that session so the next answers
 // start a new one.
 //
@@ -16,7 +17,7 @@ export const FRESH_ICON = '↺';   // shown before the label, hidden from screen
 export const CLEARS = 'every answer, hint and solution you’ve seen, your saved work and the final challenge';
 
 export function freshStartQuestion(name, clears) {
-  return `Fresh start for ${name}?\n\nThis clears ${clears || CLEARS} in this browser, and opens it again at the start.\n\nIf you’re signed in, answers already saved to your Mathlete account stay in its history.`;
+  return `Fresh start for ${name}?\n\nThis clears ${clears || CLEARS}, here and (if you’re signed in) in your Mathlete account, and opens it again at the start.\n\nAnswers already saved to your account stay in its history.`;
 }
 
 export function confirmFreshStart({ name, clears, ask } = {}) {

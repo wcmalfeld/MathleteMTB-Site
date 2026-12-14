@@ -49,7 +49,12 @@ function exitLink() {
   return { href: '../../classes/algebra-2/solving-equations-and-modeling-constraints/', label: 'Exit' };
 }
 
-mount(document.getElementById('race-day-workshop'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('race-day-workshop'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' }
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['race-day-workshop']) : Promise.resolve({})).then(start, () => start({}));

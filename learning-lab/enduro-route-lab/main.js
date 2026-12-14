@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-2/graphing-rational-functions/', label: 'Exit' };
 }
 
-mount(document.getElementById('enduro-route-lab'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('enduro-route-lab'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Graphing Rational Functions', href: '../../classes/algebra-2/graphing-rational-functions/' }, { label: 'Enduro Route Intelligence Lab' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['enduro-route-lab']) : Promise.resolve({})).then(start, () => start({}));

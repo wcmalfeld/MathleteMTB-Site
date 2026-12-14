@@ -3,6 +3,8 @@
 -- Phase A: the sign-up page's accounts, what a page needs to know about the
 -- signed-in person, editing your name, downloading your data and deleting
 -- your account.
+-- Phase B: each lab's saved work kept in the account (lab_state), so it
+-- follows the student between devices (js/lab-state.js).
 --
 -- Run in Supabase -> SQL Editor AFTER setup.sql and progress.sql (the run
 -- order is in docs/ACCOUNTS.md). Safe to re-run: every statement is idempotent.
@@ -191,7 +193,7 @@ begin
       ('student_goals', 'student_id'), ('student_tutors', 'student_id'),
       ('reward_profiles', 'user_id'), ('reward_ledger', 'user_id'), ('reward_days', 'user_id'),
       ('reward_user_achievements', 'user_id'), ('reward_user_items', 'user_id'), ('reward_notices', 'user_id'),
-      ('organization_memberships', 'user_id'),
+      ('organization_memberships', 'user_id'), ('lab_state', 'student_id'),
       ('athlete_coaches', 'athlete_id'), ('athlete_goals', 'athlete_id'), ('athlete_goal_steps', 'athlete_id'),
       ('training_items', 'athlete_id'), ('training_logs', 'athlete_id'),
       ('whiteboard_sessions', 'student_id'), ('whiteboard_participants', 'user_id')
@@ -253,10 +255,108 @@ begin
 end;
 $$;
 
--- 7. Permissions --------------------------------------------------------------
+-- 7. Lab work that follows the student (Phase B) ------------------------------
+-- One row per student per lab: the lesson kit's saved state, the same object
+-- it keeps in the browser (learning-lab/lesson-kit/progress.js). The browser
+-- keeps writing its own copy at once and sends this one every few seconds;
+-- when a lab opens, the newer of the two wins (js/lab-state.js).
+-- Only the student reads or writes their rows, through the functions below
+-- (teachers will read their class's in Phase C). No table grants.
+create table if not exists public.lab_state (
+  student_id        uuid not null references auth.users (id) on delete cascade,
+  lab_id            text not null check (lab_id ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(lab_id) <= 60),
+  version           smallint not null default 1,
+  state             jsonb not null check (jsonb_typeof(state) = 'object'),
+  client_updated_at timestamptz not null,       -- the lab's own updatedAt: what "newer" compares
+  updated_at        timestamptz not null default now(),
+  primary key (student_id, lab_id)
+);
+alter table public.lab_state enable row level security;
+revoke all on public.lab_state from anon, authenticated;
+
+-- The saved work for one or more labs: { "<lab>": { state, updated_at, version } }.
+create or replace function public.get_lab_states(p_labs text[])
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null or not public.has_learning_access() then
+    raise sqlstate 'PT403' using message = 'Sign in first.';
+  end if;
+  if p_labs is null or cardinality(p_labs) > 10 then
+    raise sqlstate 'PT422' using message = 'Ask for between 1 and 10 labs.';
+  end if;
+  return coalesce((
+    select jsonb_object_agg(l.lab_id, jsonb_build_object('state', l.state, 'updated_at', l.client_updated_at, 'version', l.version))
+    from public.lab_state l where l.student_id = auth.uid() and l.lab_id = any (p_labs)), '{}'::jsonb);
+end;
+$$;
+
+-- Save one lab's work. An older copy (by the lab's own clock) never replaces
+-- a newer one: { saved, updated_at } says which the account now holds. A
+-- clock set far ahead counts as now, so it can't win for ever.
+create or replace function public.save_lab_state(p_lab text, p_state jsonb, p_updated_at timestamptz)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_uid uuid := auth.uid();
+  v_at  timestamptz := least(coalesce(p_updated_at, now()), now() + interval '5 minutes');
+  v_row public.lab_state%rowtype;
+begin
+  if v_uid is null or not public.has_learning_access() then
+    raise sqlstate 'PT403' using message = 'Sign in first.';
+  end if;
+  if p_lab is null or not exists (select 1 from public.questions q where q.game_id = p_lab) then
+    raise sqlstate 'PT422' using message = 'Unknown lab.';
+  end if;
+  if p_state is null or jsonb_typeof(p_state) <> 'object' then
+    raise sqlstate 'PT422' using message = 'A lab''s saved work is an object.';
+  end if;
+  if octet_length(p_state::text) > 1048576 then
+    raise sqlstate 'PT422' using message = 'This lab''s saved work is too large to keep in the account (over 1 MB).';
+  end if;
+  insert into public.lab_state as l (student_id, lab_id, version, state, client_updated_at, updated_at)
+  values (v_uid, p_lab, case when (p_state ->> 'version') ~ '^[0-9]{1,4}$' then (p_state ->> 'version')::smallint else 1 end, p_state, v_at, now())
+  on conflict (student_id, lab_id) do update
+    set version = excluded.version, state = excluded.state,
+        client_updated_at = excluded.client_updated_at, updated_at = now()
+    where l.client_updated_at <= excluded.client_updated_at
+  returning * into v_row;
+  if found then return jsonb_build_object('saved', true, 'updated_at', v_row.client_updated_at); end if;
+  select * into v_row from public.lab_state l where l.student_id = v_uid and l.lab_id = p_lab;
+  return jsonb_build_object('saved', false, 'updated_at', v_row.client_updated_at);
+end;
+$$;
+
+-- Fresh start: forget one lab's saved work (answers already sent stay in
+-- the account's history, as before).
+create or replace function public.clear_lab_state(p_lab text)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null or not public.has_learning_access() then
+    raise sqlstate 'PT403' using message = 'Sign in first.';
+  end if;
+  delete from public.lab_state l where l.student_id = auth.uid() and l.lab_id = p_lab;
+  return jsonb_build_object('cleared', true);
+end;
+$$;
+
+-- 8. Permissions --------------------------------------------------------------
 revoke all on function public.current_terms_version() from public;
 revoke all on function public.my_access(), public.update_my_profile(text),
-  public.my_data_export(), public.delete_my_account(text) from public, anon;
+  public.my_data_export(), public.delete_my_account(text),
+  public.get_lab_states(text[]), public.save_lab_state(text, jsonb, timestamptz), public.clear_lab_state(text) from public, anon;
 grant execute on function public.current_terms_version() to anon, authenticated;
 grant execute on function public.my_access(), public.update_my_profile(text),
-  public.my_data_export(), public.delete_my_account(text) to authenticated;
+  public.my_data_export(), public.delete_my_account(text),
+  public.get_lab_states(text[]), public.save_lab_state(text, jsonb, timestamptz), public.clear_lab_state(text) to authenticated;

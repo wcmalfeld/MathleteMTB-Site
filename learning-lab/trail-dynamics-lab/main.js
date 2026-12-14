@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-2/quadratic-graphs/', label: 'Exit' };
 }
 
-mount(document.getElementById('trail-dynamics-lab'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('trail-dynamics-lab'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Quadratic Functions', href: '../../classes/algebra-2/quadratic-graphs/' }, { label: 'Trail Dynamics Lab' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['trail-dynamics-lab']) : Promise.resolve({})).then(start, () => start({}));

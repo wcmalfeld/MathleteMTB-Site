@@ -42,4 +42,9 @@ function backLink() {
   return { href: '../../classes/physics/newtons-laws/', label: 'Physics: Unit 3' };
 }
 
-mount(document.getElementById('newtons-laws'), { onAttempt, onComplete, onReset, backLink: backLink() });
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('newtons-laws'), { ...acct, onAttempt, onComplete, onReset, backLink: backLink() });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['newtons-laws']) : Promise.resolve({})).then(start, () => start({}));

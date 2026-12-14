@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-1/data-representation/', label: 'Exit' };
 }
 
-mount(document.getElementById('split-report'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('split-report'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Data Representation', href: '../../classes/algebra-1/data-representation/' }, { label: 'The Split Report' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['split-report']) : Promise.resolve({})).then(start, () => start({}));

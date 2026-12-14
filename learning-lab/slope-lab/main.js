@@ -75,8 +75,13 @@ function exitLink() {
   return { href: '../../classes/algebra-1/slope-and-rate-of-change/', label: 'Exit' };
 }
 
-mount(document.getElementById('slope-lab'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('slope-lab'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Map the Line' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['slope-lab']) : Promise.resolve({})).then(start, () => start({}));

@@ -120,6 +120,18 @@ for (const page of ['dashboard.html', 'my-progress.html', 'review.html', 'goals.
   check('Accounts: an unverified self-signed-up teacher gets lesson plans without answers (SQL trims them, the page draws no answer toggles)',
     /if not public\.answer_keys_open\(\) then[\s\S]{0,120}lesson_without_answers\(r\.content\)/.test(tcSql) && /teacher_verified_at is null/.test(tcSql)
     && (tcRender.match(/keyed\(\(\) => reveal\(/g) || []).length === 5 && !/[^d]\(\) => reveal|, reveal\('(Answer|Expected|Step)/.test(tcRender.replace(/keyed\(\(\) => reveal\(/g, '')));
+  // Phase B: every lesson-kit lab's saved work follows the student (js/lab-state.js).
+  const kitLabs = readdirSync(root + 'learning-lab').filter(d => existsSync(root + `learning-lab/${d}/main.js`)
+    && /mountMissions|mountLesson/.test(readdirSync(root + `learning-lab/${d}`).filter(f => f.endsWith('.js') && f !== 'main.js').map(f => read(`learning-lab/${d}/${f}`)).join('\n')));
+  const unwired = kitLabs.filter(d => {
+    const m = read(`learning-lab/${d}/main.js`), h = read(`learning-lab/${d}/index.html`);
+    return !m.includes(`LS.open(['${d}'`) || !/const start = acct => mount\(document\.getElementById\('[a-z0-9-]+'\), \{ \.\.\.acct,/.test(m)
+      || !(h.indexOf('js/lab-state.js') > 0 && h.indexOf('js/lab-state.js') < h.indexOf('src="main.js'));
+  });
+  check(`Accounts: every lesson-kit lab (${kitLabs.length}) opens through js/lab-state.js, so its saved work follows the student`, kitLabs.length >= 35 && unwired.length === 0, unwired.join(', '));
+  const ls = read('js/lab-state.js');
+  check('Accounts: lab-state.js builds its dialog without HTML strings, and newer-wins saving is in the database', !/innerHTML|insertAdjacentHTML|document\.write/.test(ls)
+    && /where l\.client_updated_at <= excluded\.client_updated_at/.test(read('supabase/accounts.sql')));
   check('Accounts: the trigger accepts only student or teacher', /v_type not in \('student', 'teacher'\)/.test(read('supabase/accounts.sql')));
 }
 {

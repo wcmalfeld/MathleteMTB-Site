@@ -48,8 +48,13 @@ function exitLink() {
   return { href: '../../classes/algebra-1/writing-linear-equations/', label: 'Exit' };
 }
 
-mount(document.getElementById('frame-the-line'), {
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('frame-the-line'), { ...acct,
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Writing Linear Equations', href: '../../classes/algebra-1/writing-linear-equations/' }, { label: 'Frame the Line' }]
 });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['frame-the-line']) : Promise.resolve({})).then(start, () => start({}));

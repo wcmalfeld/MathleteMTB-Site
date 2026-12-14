@@ -42,4 +42,9 @@ function backLink() {
   return { href: '../../classes/physics/introduction-to-physics/', label: 'Physics: Unit 1' };
 }
 
-mount(document.getElementById('intro-to-physics'), { onAttempt, onComplete, onReset, backLink: backLink() });
+// Signed in, the lab's saved work follows the student between devices:
+// js/lab-state.js fetches the account's copy first and gives the kit
+// { studentId, storage }. Signed out, acct is {} and nothing changes.
+const start = acct => mount(document.getElementById('intro-to-physics'), { ...acct, onAttempt, onComplete, onReset, backLink: backLink() });
+const LS = window.MathleteLabState;
+(LS ? LS.open(['intro-to-physics']) : Promise.resolve({})).then(start, () => start({}));
