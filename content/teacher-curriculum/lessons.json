@@ -1730,6 +1730,271 @@
   }
  },
  {
+  "id": "alg1.exponent-rules",
+  "title": "Count the Factors",
+  "hook": "Every exponent rule comes from one idea: count the factors.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students read an exponent as a count of factors and use that one idea to build the product, quotient, power of a power and power of a product rules. They extend the pattern to zero and negative exponents (a negative exponent means a reciprocal, not a negative value), write answers with positive exponents, and name the law behind each step, ready for the Prototype Design Lab in Project Evolve.",
+  "standards": [
+   "8.EE.A.1",
+   "HSA-SSE.A.2"
+  ],
+  "image": null,
+  "objectives": [
+   "Use the product and quotient rules to multiply and divide powers with the same base, including terms with coefficients.",
+   "Use the power of a power and power of a product rules, applying an outside exponent to every factor inside the parentheses.",
+   "Simplify zero and negative exponents, and write answers with positive exponents."
+  ],
+  "question": "How can counting factors explain every exponent rule?",
+  "mtb": {
+   "text": [
+    "Designers scale parts in computer-aided design (CAD) software. When every length of a part is multiplied by $k$, its area is multiplied by $k^2$ and its volume by $k^3$, so exponents appear as soon as a part is scaled. Tiny measurements use negative powers of ten: $10^{-3}$ of a meter is a millimeter.",
+    "In tonight’s lab, students join the design team of a fictional bike company. They scale CAD models, simplify the expressions with the exponent rules, work with zero and negative exponents, and name the law behind each simplification."
+   ],
+   "pairs": [
+    [
+     "Exponent as a count",
+     "A cube with edge $s$ has volume $s^3$: three lengths multiplied."
+    ],
+    [
+     "Power of a product",
+     "Scaling every edge of a cube by $k$ multiplies its volume by $k^3$."
+    ],
+    [
+     "Negative exponents",
+     "Small measurements: $10^{-3}$ m is a millimeter."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Which law?",
+   "objective": "Decide whether each simplification is right, fix the wrong ones, and name the exponent law each card should use.",
+   "materials": [
+    "One set of 6 cards per pair, cut from the list below (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "project-evolve",
+   "minutes": 30,
+   "assign": "Do Stage 1, the Prototype Design Lab, in Project Evolve, over three nights of about 25–30 minutes each. Night 1: from the start of the stage through Activity 4, “Power of a power”. Night 2: Activities 5 to 7, the power of a product, zero exponents and negative exponents. Night 3: Activity 8, the prototype design challenge, then the knowledge check and the independent challenge (more CAD expressions), up to the Prototype Designer badge. The badge needs every part. Set night 1 tonight. The later nights are spaced review, set after 6.4 and only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of a lesson’s night 1. Keep this order: Stage 1 night 2, Stage 1 night 3, Stage 2 night 2, Stage 3 night 2, Stage 4 night 2. Stage 1 night 2 is review night 1 of 5, and night 3 is review night 2 of 5. If Unit 5’s review nights aren’t finished, they follow the same rule: evenings with no new lab night only.",
+   "why": "Students join the design team of a fictional bike company. They scale CAD models, simplify the scaling expressions with the product, quotient and power rules, work with zero and negative exponents, and name the law behind each simplification: today’s rules in a new setting."
+  }
+ },
+ {
+  "id": "alg1.scientific-notation",
+  "title": "Huge and Tiny",
+  "hook": "A number with seven zeros, or six decimal places, is easy to misread. A power of ten shows its size at a glance.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students write very large and very small numbers in scientific notation and back, normalize coefficients, multiply and divide by working with the coefficients and the powers of ten separately (then normalizing), and compare quantities by their powers of ten first, keeping and matching units, ready for the Engineering Test Lab in Project Evolve.",
+  "standards": [
+   "8.EE.A.3",
+   "8.EE.A.4"
+  ],
+  "image": null,
+  "objectives": [
+   "Convert between standard numbers and scientific notation, for numbers larger than 10 and smaller than 1.",
+   "Multiply and divide numbers in scientific notation and normalize the answer.",
+   "Compare quantities in scientific notation by their powers of ten first, keeping and matching units."
+  ],
+  "question": "How can a power of ten make a huge or tiny number easy to read, compare and compute with?",
+  "mtb": {
+   "text": [
+    "Bike components are tested on machines that record sensor readings many times a second, so a long test quickly produces millions of readings. Precision parts are measured in tiny fractions of a meter. Both ends of the scale are easier to read, compare and compute with in scientific notation.",
+    "In tonight’s lab, students work in the test lab of a fictional bike company. They count the readings from a long test, write huge datasets and tiny measurements in scientific notation, multiply and divide them, and compare measurements."
+   ],
+   "pairs": [
+    [
+     "Large numbers",
+     "Readings in a long test, GPS points on a long ride."
+    ],
+    [
+     "Small numbers",
+     "Measurements in meters: a millimeter is $10^{-3}$ m."
+    ],
+    [
+     "Multiplying",
+     "Readings per second times seconds."
+    ],
+    [
+     "Comparing",
+     "Which of two measurements is larger: powers of ten first."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Magnitude line-up",
+   "objective": "Order quantities written in different forms from smallest to largest by comparing powers of ten first, normalizing where needed and matching units.",
+   "materials": [
+    "One set of 8 cards per pair, cut from the list below (shuffled), plus a ninth card held back",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "project-evolve",
+   "minutes": 30,
+   "assign": "Do Stage 2, the Engineering Test Lab, in Project Evolve, over two nights of about 30 minutes each. Night 1: from the start of the stage through Activity 4, “Multiplication”. Night 2: Activities 5 to 7 (division, comparing measurements and the engineering test challenge), then the knowledge check and the independent challenge (more test files), up to the Test Engineer badge. The badge needs every part. Set night 1 tonight. The later nights are spaced review, set after 6.4 and only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of a lesson’s night 1. Keep this order: Stage 1 night 2, Stage 1 night 3, Stage 2 night 2, Stage 3 night 2, Stage 4 night 2. Stage 2 night 2 is review night 3 of 5.",
+   "why": "Students work in the test lab of a fictional bike company. They count the readings from a long test, write huge datasets and tiny measurements in scientific notation, multiply and divide them, and compare measurements: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.exponential-growth",
+  "title": "Same Factor Every Time",
+  "hook": "Add the same amount each step and you get a line. Multiply by the same factor and you get a curve that leaves every line behind.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students model quantities that grow by the same percent each period with $y = a(1 + r)^t$, telling the growth rate from the growth factor and the starting value from both. They build and read growth tables, evaluate models (power first, rounding people only for display), and tell linear from exponential growth in tables, equations, graphs and words, ready for the Product Launch in Project Evolve.",
+  "standards": [
+   "HSF-LE.A.1a",
+   "HSF-LE.A.1c",
+   "HSF-LE.A.2",
+   "HSF-LE.A.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Recognize exponential growth in a table (equal ratios), a graph (a curve that gets steeper) and an equation, and name its growth factor.",
+   "Write and evaluate a growth model $y = a(1 + r)^t$ from a starting value and a percent rate.",
+   "Tell linear growth (adding the same amount) from exponential growth (multiplying by the same factor), and explain why exponential growth pulls ahead."
+  ],
+  "question": "What changes when a quantity grows by the same percent instead of the same amount?",
+  "mtb": {
+   "text": [
+    "Interest in a new trail, a club or a product can grow by a percent of its current size, at least for a while, which is exponential growth. A steady campaign that adds the same number of people each month is linear. Real growth rarely stays at one percent rate for long, so these models are simplified.",
+    "In tonight’s lab, students prepare the launch of a fictional bike. They model its early-access waitlist growing by the same percent each month, build the growth table, compare it with a campaign that adds the same number each month, and write and evaluate their own growth models."
+   ],
+   "pairs": [
+    [
+     "Growth factor",
+     "A list growing 30% a month is multiplied by 1.30 each month."
+    ],
+    [
+     "Initial value",
+     "The list’s size at launch, month 0."
+    ],
+    [
+     "Linear vs exponential",
+     "Adding 20 riders a month against growing 10% a month."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Growth sort",
+   "objective": "Sort situations into linear, exponential or neither, and write each one’s starting value and its amount added or factor.",
+   "materials": [
+    "One set of 8 cards per pair, cut from the list below (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "project-evolve",
+   "minutes": 25,
+   "assign": "Do Stage 3, the Product Launch, in Project Evolve, over two nights of about 25 minutes each. Night 1: from the start of the stage through Activity 3, “Linear or exponential?”. Night 2: Activities 4 to 6 (identifying the growth factor, writing your own growth model and the launch momentum simulator), then the knowledge check and the independent challenge (more campaigns), up to the Product Launch Manager badge. The badge needs every part. Set night 1 tonight. The later nights are spaced review, set after 6.4 and only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of a lesson’s night 1. Keep this order: Stage 1 night 2, Stage 1 night 3, Stage 2 night 2, Stage 3 night 2, Stage 4 night 2. Stage 3 night 2 is review night 4 of 5.",
+   "why": "Students prepare the launch of a fictional bike: they model its early-access waitlist growing by the same percent each month, build the growth table, compare it with a campaign that adds the same number each month, and write and evaluate growth models: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.exponential-decay",
+  "title": "What’s Left Each Year",
+  "hook": "Lose the same percent every period and you never quite reach zero, but a table shows when you pass a target.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students model quantities that lose the same percent each period with $y = a(1 - r)^t$, telling the decay rate from the retention factor. They evaluate and tabulate decay models, compare them with linear decrease (which reaches zero), use a table to find between which periods and in which whole period a value first drops below a target (without logarithms), and say why a modeled value is an estimate, ready for The Used Market in Project Evolve.",
+  "standards": [
+   "HSF-LE.A.1c",
+   "HSF-LE.A.2",
+   "HSF-LE.B.5",
+   "HSF-IF.C.8b"
+  ],
+  "image": null,
+  "objectives": [
+   "Recognize exponential decay (a factor between 0 and 1) and tell the decay rate from the retention factor.",
+   "Write and evaluate a decay model $y = a(1 - r)^t$, and compare it with a linear decrease.",
+   "Use a table to find between which periods, and in which whole period, a decaying value first drops below a target."
+  ],
+  "question": "If a quantity loses the same percent every year, when does it run out, and how can you tell when it passes a target?",
+  "mtb": {
+   "text": [
+    "Used things usually sell for less as they age, and a simplified model has them losing the same percent of their value each year. Shops also mark prices down by a percent at a time. The models are estimates: real prices depend on condition, maintenance, demand and the season.",
+    "In tonight’s lab, students become market analysts for a fictional bike after its release. They model its value losing the same percent each year, build the depreciation table, compare it with a linear model, and start on when the value drops below a target."
+   ],
+   "pairs": [
+    [
+     "Retention factor",
+     "A price marked down 10% a month keeps 90%: × 0.90."
+    ],
+    [
+     "Never reaching zero",
+     "Each markdown takes a percent of a smaller price."
+    ],
+    [
+     "A target",
+     "The first month a price is below \\$2,000, read from a table."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Coin decay",
+   "objective": "Generate real decay data, compare it with an exponential model, and find when it first drops below a target.",
+   "materials": [
+    "48 coins (or two-colored counters) and a cup per group of 3–4",
+    "A recording table: round 0 to 6, coins left",
+    "The model $C(t) = 48(0.5)^t$ on the board, hidden until the end"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "project-evolve",
+   "minutes": 25,
+   "assign": "Do Stage 4, The Used Market, in Project Evolve, over two nights of about 25 minutes each. Night 1 (tonight): from the start of the stage through Activity 3, “Linear vs exponential decay”. Night 2: Activities 4 to 6 (the target value, changing the depreciation rate and the model’s real-world limitations), then the knowledge check and the independent challenge (more listings), up to the Market Analyst badge. The badge needs every part. Set night 1 tonight. The later nights are spaced review, set after 6.4 and only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of a lesson’s night 1. Keep this order: Stage 1 night 2, Stage 1 night 3, Stage 2 night 2, Stage 3 night 2, Stage 4 night 2. Stage 4 night 2 is review night 5 of 5. Students who have all four badges can then try the MTB Product Innovation Certification.",
+   "why": "Students become market analysts for a fictional bike after its release. They model its value losing the same percent each year, build the depreciation table, compare it with a linear model, find when it drops below a target, and say what the model leaves out: today’s lesson in a new setting."
+  }
+ },
+ {
   "id": "geo.triangle-classification",
   "title": "The Frame Is Two Triangles",
   "hook": "Why are bike frames built from triangles?",
