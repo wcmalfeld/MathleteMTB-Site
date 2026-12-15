@@ -1,6 +1,6 @@
 # The Mathlete curriculum knowledge base
 
-The shared knowledge the four lesson skills (`.claude/skills/`) use. Reusable knowledge belongs here, not in a skill.
+The shared knowledge the lesson skills (`.claude/skills/`) use. Reusable knowledge belongs here, not in a skill.
 
 | File or folder | What it holds | Maintained by |
 |---|---|---|
@@ -17,5 +17,8 @@ The shared knowledge the four lesson skills (`.claude/skills/`) use. Reusable kn
 | `<sport>-research/sources.md` | The real-world sources that sport's labs cite | **Generated** |
 | `<sport>-research/used-concepts.md` | That sport's scenarios already used, so they aren't recycled | Hand-written; updated when a lab ships |
 | `<sport>-research/<slug>.md` | Research briefs (stage 1 output) | `research-mathlete-lesson` |
+| `lesson-plans/research.md` | The sourced evidence on effective math and science lessons (R#) | `plan-mathlete-unit` (researched once, reused) |
+| `lesson-plans/framework.md` | The 50-minute class lesson standard (P#), with the lab as homework | Hand-written from the evidence |
+| `lesson-plans/rubric.md` | The eight review categories for lesson plans | Hand-written |
 
 Lesson specs and the implementation and review reports live in `../lesson-specifications/`.

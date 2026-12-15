@@ -1,6 +1,6 @@
 # Mathlete lesson skills
 
-Four Claude Code skills take a lesson from an idea to a reviewed lab, with an owner approval between each stage. The rules they share (stages, gates, file names, approvals, evidence) are in [`curriculum/workflow.md`](../../curriculum/workflow.md). The teaching knowledge they use is in [`curriculum/`](../../curriculum/), not in the skills.
+Four Claude Code skills take a lab from an idea to a reviewed lab, with an owner approval between each stage. The rules they share (stages, gates, file names, approvals, evidence) are in [`curriculum/workflow.md`](../../curriculum/workflow.md). The teaching knowledge they use is in [`curriculum/`](../../curriculum/), not in the skills.
 
 ## The workflow
 
@@ -10,6 +10,15 @@ Four Claude Code skills take a lesson from an idea to a reviewed lab, with an ow
 | 2 Author | `author-mathlete-lesson` | *"Author the spec for geometry-u1-…"* (or `/author-mathlete-lesson <slug>`) | `lesson-specifications/drafts/<slug>.md`: Part A educational content, Part B implementation requirements, with verified answer keys | **Gate B:** read it, then approve by name: *"Spec approved: geometry-u1-…"*. It moves to `approved/<course>/`. |
 | 3 Implement | `implement-mathlete-lesson` | **Manual only:** type `/implement-mathlete-lesson <slug>` | the lab in `learning-lab/<id>/`, its site wiring, tests and docs, and `lesson-specifications/reports/<slug>-implementation.md` (every file changed, check output, what's incomplete) | Re-run the SQL it lists in Supabase. Decide on commits. |
 | 4 Review | `review-mathlete-lesson` | *"Review <slug>"* (or `/review-mathlete-lesson <slug>`) | `lesson-specifications/reports/<slug>-review.md`: PASS / NEEDS REVISION / FAIL for 8 categories, with findings and evidence | **Gate C:** sign off, or send findings back to stage 2 or 3 |
+
+## Teacher lesson plans
+
+Two more skills write and review the Teacher Curriculum's class lesson plans: one 50-minute lesson per topic, after which students do that topic's lab as homework. The standard is [`curriculum/lesson-plans/framework.md`](../../curriculum/lesson-plans/framework.md), built on the sourced evidence in [`research.md`](../../curriculum/lesson-plans/research.md). The plans themselves are private (`private-content/lesson-plans/`), because they hold the answer keys.
+
+| Step | Skill | How to start it | It writes | Then you… |
+|---|---|---|---|---|
+| Plan | `plan-mathlete-unit` | *"Plan Algebra 1 unit 1"* (or `/plan-mathlete-unit algebra 1 unit 1`) | the unit's plans (status review) and their math check, in `private-content/`; the rebuilt pages; `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md` (no answers) | **Gate P:** read the plans on the site (logged in), then *"approve the Unit 1 plans"* |
+| Review | `review-mathlete-lesson-plans` | *"Review the Algebra 1 unit 1 plans"* | `…-plans-review.md`: PASS / NEEDS REVISION / FAIL for 8 categories ([`rubric.md`](../../curriculum/lesson-plans/rubric.md)) | **Gate Q:** sign off; the plans are published, then upload them with `node scripts/admin.mjs lessons-upload` |
 
 **Sports:** every lesson is for one sport (`content/sports.mjs`); a request that names none is Mathlete MTB. Each sport has its own research folder (`curriculum/<sport>-research/`) and its own coverage in the course map.
 
@@ -31,6 +40,8 @@ Four Claude Code skills take a lesson from an idea to a reviewed lab, with an ow
   author-mathlete-lesson/SKILL.md    stage 2
   implement-mathlete-lesson/SKILL.md stage 3 (manual)
   review-mathlete-lesson/SKILL.md    stage 4
-lesson-specifications/templates/     the four output templates (research brief, lesson spec, implementation report, review report)
+  plan-mathlete-unit/SKILL.md        lesson plans for one unit (the lab as homework)
+  review-mathlete-lesson-plans/SKILL.md  review of a unit's plans
+lesson-specifications/templates/     the output templates (research brief, lesson spec, implementation and review reports, lesson-plan report)
 curriculum/                          the shared knowledge (see curriculum/README.md)
 ```

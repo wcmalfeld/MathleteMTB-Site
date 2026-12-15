@@ -75,6 +75,36 @@ first two; teacher/student steps, questions and expected answers), `guided`,
 `practice` (levels concept → standard → mtb → challenge), `exit` (3–5),
 and `resources` (notes, misconceptions, support, extend, ell, challenge).
 
+#### Format 2: the class lesson, then the lab as homework
+
+Plans with `format: 2` follow `curriculum/lesson-plans/framework.md` (the
+evidence is in `research.md` beside it). They are written by the
+`plan-mathlete-unit` skill and reviewed by `review-mathlete-lesson-plans`.
+On top of format 1, `checkFormat2()` in `content/teacher-curriculum/schema.mjs` requires:
+
+- `minutes: 50`.
+- `warmup`: 3–5 `{q, a, from}` retrieval items, where `from` is an earlier
+  topic id or `'prior'`, never this topic.
+- At least two stages with a `check: {q, a, ifWrong}`, a check for
+  understanding that every student answers.
+- `guided` items with a `phase` (`model` → `together` → `try`), at least
+  one of each, in that order.
+- `activity.kind`: `classroom` or `problem`. The lab is not done in class.
+- `homework: {lab, minutes, assign, why, before[], followup[], review[{q, a}]}`.
+  `lab` must be a course lab on the topic. The page links it at the
+  topic's lesson (`stages` in `content/classes/activities.mjs`).
+
+The page adds the sections **Warm-up** and **Homework: the lab**, and
+numbers every section from `planSections()` in
+`js/teacher-curriculum/render.js`. The public page shows the homework lab
+and its link. Answers to the warm-up, checks and homework review are
+trimmed for unverified teachers by `lesson_without_answers()`, so after
+changing it, re-run `supabase/teacher-curriculum.sql`. Format 1 plans
+(no `format`) are unchanged.
+
+Each unit's math-check script lives in `private-content/lesson-plans/<course>/checks/`;
+the build skips `checks/` folders.
+
 Math is written `$…$` in a small LaTeX-like notation (`\\frac{a}{b}`,
 `x^2`, `\\sqrt{}`, `\\theta`, …; see the top of `js/teacher-curriculum/math.js`).
 In JS strings double every backslash; the build rejects single ones.

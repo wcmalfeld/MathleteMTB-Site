@@ -1,0 +1,86 @@
+---
+name: plan-mathlete-unit
+description: Write the Teacher Curriculum lesson plans for one unit of a Mathlete course, one 50-minute class lesson per topic, built on the sourced evidence about effective math and science teaching in curriculum/lesson-plans/, so that each topic's course lab can be set as homework after the lesson. Researches and records the evidence first if it is missing. Use when asked to plan, write, rewrite or improve lesson plans, teacher lesson plans or the Teacher Curriculum for a course unit. Stops at drafts in review for the owner to approve; does not build labs.
+argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
+---
+
+# Plan a Mathlete unit (lesson plans)
+
+**Job:** for every topic in one unit, a class lesson plan that teaches the topic well and prepares students for that topic's lab, which they then do as homework.
+
+**Boundaries:**
+- Write lesson plans only. Never change a lab, its questions or its answers. If a lab is wrong or doesn't fit the topic, report it: the lab workflow (`.claude/skills/README.md`) fixes it.
+- No real-world claim that isn't already verified in the lab's research brief (`curriculum/<sport>-research/`), and every made-up number is labelled fictional or simplified.
+- Drafts only: plans are written with `status: 'review'`. Only the owner approves, and only the review skill's sign-off step publishes.
+- **Answers stay private.** Plans live in the git-ignored `private-content/lesson-plans/`. Nothing with an answer goes in any committed file, including the unit report.
+
+## Read first
+
+- `curriculum/lesson-plans/research.md`: the evidence (R1…), each with its source.
+- `curriculum/lesson-plans/framework.md`: the 50-minute lesson standard, its principles (P1…) and the homework-lab contract.
+- `curriculum/lesson-plans/rubric.md`: how the plans will be reviewed.
+- `docs/TEACHER-CURRICULUM.md`: the plan format (fields, markup, graphs) and the build.
+- `content/teacher-curriculum/schema.mjs`: `checkLesson()`, the rules a plan must pass (format 2 is in `checkFormat2`).
+- `curriculum/course-map/<course>.md`: the unit's topics, skill ids and earlier units.
+- `curriculum/mathlete-philosophy.md` and `curriculum/teaching-framework.md`.
+
+## Inputs
+
+- **Required:** the course and the unit (number or title).
+- **Optional:** the owner's notes (pacing, emphasis, a class they have in mind).
+
+## Gate check (stop if it fails)
+
+1. **The evidence exists.** If `curriculum/lesson-plans/research.md` is missing, or has no rows of Tier A or B evidence, research it first (see "Researching the evidence" below), and show it to the owner before writing any plan.
+2. **Every topic has a lab.** For each topic, look in `content/classes/activities.mjs` for a live activity on it, with a stage for the topic (`stages`). A topic with no lab can't have a format-2 plan: list it and ask the owner whether to skip it or plan it in format 1.
+3. **Not already in review.** If plans for the unit already exist with `status: 'review'` and an unsigned report, ask whether to revise them or start over.
+
+## Workflow
+
+1. **Map the unit.** For each topic, record:
+   - its skills (course map) and what students already know: earlier topics and units, and Unit 1 of the course for warm-up material
+   - its lab and the lab's lesson for this topic: the stage in `activities.mjs`, that lesson in the approved spec (`lesson-specifications/approved/<course>/…`, A6 and A7), and its questions in the lab's code (`learning-lab/<id>/logic/`)
+   - any existing plan for the topic (`private-content/lesson-plans/<course>/*.mjs`)
+2. **Fit the lesson to the lab.** The lab is the homework, so the lesson must teach everything the lab's lesson asks, in the lab's notation and vocabulary, at the level the lab starts.
+   - List what the lab assumes (`homework.before`). Every item must be taught or retrieved in class.
+   - Don't repeat the lab's own numbers or scenario in class: the homework should feel like using the lesson, not redoing it.
+   - Estimate the homework's minutes from the lab lesson's length (the spec's time estimate, or its question count).
+3. **Write each plan** to the standard in `framework.md`:
+   - the warm-up (spaced retrieval of earlier topics)
+   - the stages, totalling 50 minutes, with at least two checks for understanding
+   - worked examples that fade (`model` → `together` → `try`)
+   - a short hands-on or problem activity in class (`classroom` or `problem`; the lab isn't done in class)
+   - practice, the exit ticket, and the homework with its next-day review
+   - Tie each design choice to a principle (P#) in your notes for the report.
+   - Keep what was good in an existing plan; rewrite the rest.
+4. **One file per unit:** `private-content/lesson-plans/<course>/u<n>-<unit-slug>.mjs`, exporting an array of plans with `format: 2`, `minutes: 50`, `status: 'review'`. When a topic's old plan lives in another file, remove it from there (the build refuses two plans for one topic).
+5. **Verify the math.** Write `private-content/lesson-plans/<course>/checks/u<n>.mjs`, which recomputes every numeric answer in the plans (warm-up, checks, guided, practice, exit, homework review, challenge) with the kit's engines in `learning-lab/lesson-kit/` (`frac.js`, `expr.js`, `equation.js`, `stats.js`…), and run it. A typed answer that the script can't recompute is listed in the report as "checked by hand".
+6. **Build and check.**
+   - `node scripts/build-teacher-curriculum.mjs` (it runs `checkLesson` on every plan and stops on any failure)
+   - `node scripts/check-site.mjs`
+   - If a browser is available, render each plan from disk with `renderLesson()` (as `docs/TEACHER-CURRICULUM.md` describes) and look at it at desktop and phone widths. Never serve `private-content/` from a local web server.
+7. **Write the unit report,** `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md`, from `lesson-specifications/templates/lesson-plan-report-template.md`. **No answers in it** (the repository is public):
+   - per topic: the lesson's arc in a few lines, the lab lesson set as homework, what the lesson teaches so the homework works, and the principles each part uses
+   - the checks run, with their actual output
+   - anything a lab does that the lesson can't prepare for, and any lab problem found
+   - open questions for the owner
+
+## Output
+
+- The unit's plans in `private-content/lesson-plans/<course>/u<n>-<unit-slug>.mjs` (status review) and their check script.
+- The rebuilt Teacher Curriculum pages (generated, public parts only).
+- The unit report.
+- **In chat:** the unit, each topic's lesson and homework in one line, what changed from any old plans, and open questions. Ask the owner to approve the drafts (**Gate P**).
+
+## Gate P
+
+After the owner approves the drafts by name ("approve the Unit 1 plans"), record it in the report's frontmatter (`status: approved`, `approved_on`, `approval_note` quoting them). The plans stay in review; the next step is `review-mathlete-lesson-plans <course> unit <n>`. Never review or publish your own plans from this skill.
+
+## Researching the evidence (only when it's missing)
+
+The evidence is shared by every course and sport, so it's researched once and reused.
+
+- Prefer Tier A: syntheses and practice guides that rate their evidence (IES What Works Clearinghouse practice guides, the EEF guidance reports, peer-reviewed meta-analyses and reviews). Tier B: widely cited peer-reviewed papers and professional standards bodies (NCTM, NSTA).
+- Open every source and record the exact recommendation, where it appears (page or section), its evidence rating, and the date accessed, as `curriculum/source-guidelines.md` describes.
+- Never cite a finding you haven't opened, and never strengthen it: "moderate evidence" stays moderate. Anything you couldn't verify goes in a "not verified" list.
+- Then update `framework.md` so each principle cites the rows it rests on.

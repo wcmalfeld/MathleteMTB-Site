@@ -101,6 +101,19 @@ begin
   if jsonb_typeof(c -> 'activity') = 'object' then
     c := jsonb_set(c, '{activity}', (c -> 'activity') - 'answers');
   end if;
+  -- Format 2 (curriculum/lesson-plan-framework.md): warm-up answers, the answers
+  -- to the checks for understanding inside the stages, and the homework's
+  -- next-day review answers.
+  if jsonb_typeof(c -> 'warmup') = 'array' then
+    c := jsonb_set(c, '{warmup}', coalesce((select jsonb_agg(e - 'a') from jsonb_array_elements(c -> 'warmup') e), '[]'::jsonb));
+  end if;
+  if jsonb_typeof(c -> 'stages') = 'array' then
+    c := jsonb_set(c, '{stages}', coalesce((select jsonb_agg(case when jsonb_typeof(e -> 'check') = 'object' then jsonb_set(e, '{check}', (e -> 'check') - 'a') else e end order by n)
+      from jsonb_array_elements(c -> 'stages') with ordinality as x(e, n)), '[]'::jsonb));
+  end if;
+  if jsonb_typeof(c #> '{homework,review}') = 'array' then
+    c := jsonb_set(c, '{homework,review}', coalesce((select jsonb_agg(e - 'a') from jsonb_array_elements(c #> '{homework,review}') e), '[]'::jsonb));
+  end if;
   if jsonb_typeof(c #> '{resources,challenge}') = 'array' then
     c := jsonb_set(c, '{resources,challenge}', coalesce((select jsonb_agg(e - 'a') from jsonb_array_elements(c #> '{resources,challenge}') e), '[]'::jsonb));
   end if;

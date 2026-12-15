@@ -31,6 +31,39 @@ function* graphs(v, path) {
 
 const BLOCKS = ['p', 'formula', 'graph', 'example', 'note', 'list', 'table', 'steps'];
 
+// Format 2 (curriculum/lesson-plan-framework.md): a 50-minute class lesson whose
+// homework is the topic's course lab. Format 1 plans (no `format`) keep their old rules.
+export const FORMAT2_MINUTES = 50;
+export const GUIDED_PHASES = { model: 'Model', together: 'Together', try: 'On your own' };
+export const IN_CLASS_KINDS = ['classroom', 'problem'];
+const isFormat2 = L => L.format === 2;
+
+function checkFormat2(L, topic, need) {
+  need(L.minutes === FORMAT2_MINUTES, `format 2 lessons are ${FORMAT2_MINUTES} minutes`);
+  // Warm-up: retrieval of earlier learning, 3–5 short items.
+  need(arr(L.warmup, 3) && L.warmup.length <= 5, 'warmup needs 3–5 items');
+  (L.warmup || []).forEach((w, i) => need(str(w.q) && str(w.a) && str(w.from), `warmup[${i}] needs q, a and from (an earlier topic id, or "prior")`));
+  need((L.warmup || []).every(w => w.from !== L.id), 'warm-up items review earlier learning, not this topic');
+  // Checks for understanding, inside the teaching stages.
+  (L.stages || []).forEach((s, i) => { if (s.check) need(str(s.check.q) && str(s.check.a) && str(s.check.ifWrong), `stage ${i + 1} check needs q, a and ifWrong`); });
+  need((L.stages || []).filter(s => s.check).length >= 2, 'at least 2 stages need a check for understanding');
+  // The in-class activity is hands-on or a problem; the lab is the homework.
+  need(IN_CLASS_KINDS.includes((L.activity || {}).kind), `format 2 activity.kind is ${IN_CLASS_KINDS.join(' or ')} (the lab is the homework)`);
+  // Guided practice fades: model → together → try, at least one of each.
+  const order = Object.keys(GUIDED_PHASES);
+  (L.guided || []).forEach((g, i) => need(GUIDED_PHASES[g.phase], `guided[${i}].phase must be ${order.join(', ')}`));
+  for (const ph of order) need((L.guided || []).some(g => g.phase === ph), `guided practice needs a "${ph}" example`);
+  need((L.guided || []).every((g, i, a) => !i || order.indexOf(a[i - 1].phase) <= order.indexOf(g.phase)), 'guided practice must go model → together → try');
+  // Homework: the course lab's lesson on this topic.
+  const H = L.homework || {};
+  const labs = ((topic && topic.activities) || []).map(a => a.id);
+  need(str(H.lab) && (!topic || labs.includes(H.lab)), `homework.lab "${H.lab}" must be a course lab on this topic (${labs.join(', ') || 'none'})`);
+  need(Number.isInteger(H.minutes) && H.minutes >= 10 && H.minutes <= 60, 'homework.minutes must be a whole number from 10 to 60');
+  need(str(H.assign) && str(H.why), 'homework needs assign (what students do) and why (how it follows the lesson)');
+  need(arr(H.before) && arr(H.followup), 'homework needs before (what class must cover first) and followup (what to do with it next class)');
+  need(arr(H.review, 2) && H.review.length <= 4 && H.review.every(r => str(r.q) && str(r.a)), 'homework.review needs 2–4 {q, a} next-day questions');
+}
+
 export function checkLesson(L, topic) {
   const e = [];
   const need = (ok, msg) => { if (!ok) e.push(msg); };
@@ -38,6 +71,7 @@ export function checkLesson(L, topic) {
   need(str(L.title), 'title missing');
   need(str(L.hook), 'hook (the subtitle question) missing');
   need(Number.isInteger(L.minutes) && L.minutes >= 20 && L.minutes <= 120, 'minutes must be a whole number from 20 to 120');
+  need(L.format === undefined || L.format === 2, 'format must be 2 (or left out for the original format)');
   need(LESSON_STATUSES[L.status], `status must be one of ${Object.keys(LESSON_STATUSES).join(', ')}`);
   need(str(L.summary), 'summary missing');
   need(arr(L.standards), 'standards missing (Common Core codes)');
@@ -64,6 +98,7 @@ export function checkLesson(L, topic) {
   need(total === L.minutes, `stage minutes add up to ${total}, not the lesson's ${L.minutes}`);
   // 7. activity
   const A = L.activity || {};
+  if (isFormat2(L)) checkFormat2(L, topic, need);
   need(ACTIVITY_KINDS[A.kind], `activity.kind must be one of ${Object.keys(ACTIVITY_KINDS).join(', ')}`);
   // A lab or tool is either a course lab that covers this topic (any live activity in
   // content/classes/activities.mjs listed on the topic, e.g. frame-the-line), which then
@@ -117,7 +152,8 @@ export function publicPart(L) {
     objectives: L.objectives, question: L.question,
     mtb: { text: L.mtb.text, pairs: L.mtb.pairs },
     activity: { kind: A.kind, tool: A.tool || null, title: A.title, objective: A.objective, materials: A.materials },
-    counts: { stages: L.stages.length, guided: L.guided.length, practice: L.practice.length, exit: L.exit.length }
+    counts: { stages: L.stages.length, guided: L.guided.length, practice: L.practice.length, exit: L.exit.length },
+    ...(isFormat2(L) ? { format: 2, warmup: L.warmup.length, homework: { lab: L.homework.lab, minutes: L.homework.minutes, assign: L.homework.assign, why: L.homework.why } } : {})
   };
 }
 
@@ -132,6 +168,7 @@ export function studentPart(L) {
       materials: A.materials, students: A.students, investigate: A.investigate },
     guided: L.guided.map(g => ({ q: g.q, concept: g.concept, graph: g.graph })),
     practice: L.practice.map(p => ({ level: p.level, q: p.q, graph: p.graph })),
-    exit: L.exit.map(x => ({ q: x.q }))
+    exit: L.exit.map(x => ({ q: x.q })),
+    ...(isFormat2(L) ? { format: 2, warmup: L.warmup.map(w => ({ q: w.q })), homework: { lab: L.homework.lab, minutes: L.homework.minutes, assign: L.homework.assign } } : {})
   };
 }

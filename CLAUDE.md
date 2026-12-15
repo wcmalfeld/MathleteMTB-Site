@@ -13,6 +13,7 @@ curriculum/                the knowledge base (see curriculum/README.md)
   course-map/              GENERATED: units, topics, skills and coverage per course
   standards/               standards notes + GENERATED index of what each lab cites
   source-guidelines.md     how research sources are chosen and recorded (every sport)
+  lesson-plans/            lesson plan evidence (research.md), the 50-minute standard, its rubric
   mtb-research/            MTB research briefs, areas, used concepts + GENERATED index of sources cited
   ski-research/            the same for Mathlete Ski
   lesson-library/          GENERATED: every live lab/lesson, its spec and its write-up
@@ -46,7 +47,9 @@ Four skills, in order, with an owner approval between each. **`.claude/skills/RE
 3. `/implement-mathlete-lesson <slug>`: **manual only**. It builds the lab and writes `lesson-specifications/reports/<slug>-implementation.md`.
 4. `review-mathlete-lesson` → `reports/<slug>-review.md`, with PASS / NEEDS REVISION / FAIL per category → **owner signs off**
 
-Never skip a gate, and never call anything complete without the output of its checks. Find units with no lab yet in `curriculum/course-map/` (marked "nothing yet").
+Never skip a gate, and never call anything complete without the output of its checks.
+
+**Teacher lesson plans** (one 50-minute class lesson per topic, with the topic's lab as homework) have two more skills: `plan-mathlete-unit` (Gate P: the owner approves the drafts) and `review-mathlete-lesson-plans` (Gate Q: sign-off, then publish). The standard and its evidence are in `curriculum/lesson-plans/`. The plans are private (`private-content/lesson-plans/`), because they hold the answers. Find units with no lab yet in `curriculum/course-map/` (marked "nothing yet").
 
 ## Commands
 

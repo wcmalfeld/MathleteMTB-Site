@@ -27,6 +27,7 @@ import { loadClasses } from '../content/classes/model.mjs';
 import { ART } from './build-classes.mjs';
 import { TEACHER_COURSES, CURRENT_QUARTER, QUARTER_DATES, SCHOOL_YEAR, TOOLS, ACTIVITY_KINDS } from '../content/teacher-curriculum/quarters.mjs';
 import { checkLesson, publicPart, LESSON_STATUSES } from '../content/teacher-curriculum/schema.mjs';
+import { planSections, sectionNumber } from '../js/teacher-curriculum/render.js';
 import { parseRich } from '../js/teacher-curriculum/math.js';
 import { SPORTS, DEFAULT_SPORT } from '../content/sports.mjs';
 
@@ -57,7 +58,7 @@ const MANIFEST = 'content/teacher-curriculum/lessons.json';
 const BUNDLE = 'private-content/build/teacher-lessons.json';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plural = (n, one, many) => `${n} ${n === 1 ? one : (many || one + 's')}`;
-const V = { site: 20, lab: 22, classes: 7, tc: 7 };
+const V = { site: 20, lab: 22, classes: 7, tc: 8 };
 
 // ---------- rich text to HTML (same markup as js/teacher-curriculum/math.js) ----------
 const SPECIAL = { frac: 1, sqrt: 1, sup: 1, sub: 1, over: 1, arrow: 1, grp: 1 };
@@ -93,7 +94,8 @@ const plain = s => parseRich(s).map(p => p.t === 'math' ? flatMath(p.ast) : p.s)
 async function loadLessons() {
   if (!existsSync(PRIVATE)) return { source: 'manifest', lessons: JSON.parse(readFileSync(root + MANIFEST, 'utf8')), full: null };
   const files = [];
-  const walk = d => readdirSync(d).sort().forEach(f => { const p = d + '/' + f; if (statSync(p).isDirectory()) walk(p); else if (f.endsWith('.mjs')) files.push(p); });
+  // checks/ holds each unit's math-check scripts (plan-mathlete-unit), not lessons.
+  const walk = d => readdirSync(d).sort().forEach(f => { const p = d + '/' + f; if (statSync(p).isDirectory()) { if (f !== 'checks') walk(p); } else if (f.endsWith('.mjs')) files.push(p); });
   walk(PRIVATE.replace(/\/$/, ''));
   const full = [];
   for (const f of files) {
@@ -422,16 +424,19 @@ function coursePage(c, model) {
 }
 
 // ---------- lesson ----------
-const SECTIONS = [
-  ['objectives', 'Learning objectives'], ['question', 'Essential question'], ['math', 'Mathematical foundation'],
-  ['mtb', 'MTB connection'], ['timeline', 'Teaching plan'], ['activity', 'MTB activity'], ['guided', 'Guided practice'],
-  ['practice', 'Independent practice'], ['exit', 'Exit ticket'], ['resources', 'Teacher resources']
-];
+// Format 2's homework is the topic's course lab, opened at the topic's stage.
+function homeworkOf(t, from) {
+  const H = t.lesson && t.lesson.homework;
+  const lab = H && (t.labs || []).find(x => x.id === H.lab);
+  return lab ? { name: lab.title, href: labHref(lab, from), stage: lab.stage, sport: lab.sport } : null;
+}
 function lessonPage(t, prev, next) {
   const L = t.lesson, c = t.course, q = t.quarter, u = t.unit;
   const tool = toolOf(t, L.href);
   const launch = tool ? tool.href : null;
-  const toc = SECTIONS.map(([id, label], i) => `<li><a href="${L.href}#${id}" data-toc="${id}"><span class="tc-toc-n">${i + 2}</span>${label}</a></li>`).join('');
+  const F = L.format === 2 ? 2 : 1, N = id => sectionNumber(F, id);
+  const hw = F === 2 ? homeworkOf(t, L.href) : null;
+  const toc = planSections(F).map(([id, label], i) => `<li><a href="${L.href}#${id}" data-toc="${id}"><span class="tc-toc-n">${i + 2}</span>${label}</a></li>`).join('');
   const nav = (x, dir) => x ? `<a class="tc-pn tc-pn--${dir}" href="${x.lesson.href}"><span class="tc-pn-dir">${dir === 'prev' ? '&larr; Previous lesson' : 'Next lesson &rarr;'}</span><span class="tc-pn-title">${rich(x.lesson.title)}</span><span class="tc-pn-where">${esc(x.course.name)} &middot; Quarter ${x.quarter.n} &middot; ${esc(x.unit.title)}</span></a>` : '<span></span>';
   return page({
     path: L.href, depth: 3, title: `${plain(L.title)} — ${c.name} lesson plan — Mathlete MTB`,
@@ -462,33 +467,43 @@ function lessonPage(t, prev, next) {
   </nav>
   <div class="tc-plan" data-lesson-plan>
     <section class="tc-sec" id="objectives" aria-labelledby="objectives-h">
-      <h2 class="tc-sec-title" id="objectives-h"><span class="tc-sec-n">2</span>Learning objectives</h2>
+      <h2 class="tc-sec-title" id="objectives-h"><span class="tc-sec-n">${N('objectives')}</span>Learning objectives</h2>
       <p class="tc-sec-lead">By the end of this lesson, students will be able to:</p>
       <ul class="tc-objectives">${L.objectives.map(o => `<li>${rich(o)}</li>`).join('')}</ul>
     </section>
     <section class="tc-sec" id="question" aria-labelledby="question-h">
-      <h2 class="tc-sec-title" id="question-h"><span class="tc-sec-n">3</span>Essential question</h2>
+      <h2 class="tc-sec-title" id="question-h"><span class="tc-sec-n">${N('question')}</span>Essential question</h2>
       <blockquote class="tc-eq"><p>${rich(L.question)}</p></blockquote>
     </section>
     <section class="tc-sec" id="mtb" aria-labelledby="mtb-h">
-      <h2 class="tc-sec-title" id="mtb-h"><span class="tc-sec-n">5</span>MTB connection</h2>
+      <h2 class="tc-sec-title" id="mtb-h"><span class="tc-sec-n">${N('mtb')}</span>MTB connection</h2>
       ${L.mtb.text.map(p => `<p>${rich(p)}</p>`).join('\n      ')}
       <table class="tc-pairs"><thead><tr><th scope="col">The math</th><th scope="col">On the trail</th></tr></thead><tbody>${L.mtb.pairs.map(p => `<tr><td>${rich(p[0])}</td><td>${rich(p[1])}</td></tr>`).join('')}</tbody></table>
     </section>
     <section class="tc-sec" id="activity" aria-labelledby="activity-h">
-      <h2 class="tc-sec-title" id="activity-h"><span class="tc-sec-n">7</span>MTB activity</h2>
+      <h2 class="tc-sec-title" id="activity-h"><span class="tc-sec-n">${N('activity')}</span>${F === 2 ? 'Class activity' : 'MTB activity'}</h2>
       <article class="tc-launch">
         <p class="tc-launch-kind">${esc(ACTIVITY_KINDS[L.activity.kind])}</p>
         <h3 class="tc-launch-title">${rich(L.activity.title)}</h3>
         <p>${rich(L.activity.objective)}</p>
         <p class="tc-launch-materials"><strong>You’ll need:</strong> ${L.activity.materials.map(rich).join('; ')}</p>
         ${launch ? `<a class="button" href="${esc(launch)}" target="_blank" rel="noopener">Open ${esc(tool.name)}${tool.stage ? ` at ${esc(tool.stage.label)}` : ''} <span aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>` : ''}
-        ${labsLine(t, L.href)}
+        ${F === 2 ? '' : labsLine(t, L.href)}
       </article>
-    </section>
+    </section>${hw ? `
+    <section class="tc-sec" id="homework" aria-labelledby="homework-h">
+      <h2 class="tc-sec-title" id="homework-h"><span class="tc-sec-n">${N('homework')}</span>Homework: the lab</h2>
+      <article class="tc-launch">
+        <p class="tc-launch-kind">Homework${hw.sport !== DEFAULT_SPORT ? ` &middot; ${esc(sportBrand(hw.sport))} lab` : ''} &middot; about ${L.homework.minutes} minutes</p>
+        <h3 class="tc-launch-title">${esc(hw.name)}${hw.stage ? `: ${esc(hw.stage.label)}` : ''}</h3>
+        <p>${rich(L.homework.assign)}</p>
+        <p>${rich(L.homework.why)}</p>
+        <a class="button" href="${esc(hw.href)}" target="_blank" rel="noopener">Open the lab <span aria-hidden="true">&nearr;</span><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </article>
+    </section>` : ''}
     <section class="tc-sec tc-locked" data-locked aria-labelledby="locked-h">
       <h2 class="tc-sec-title" id="locked-h">The full lesson plan is for teachers</h2>
-      <p>Teachers also get the mathematical foundation with worked examples, a ${L.counts.stages}-stage teaching plan with timings, step-by-step activity instructions, ${L.counts.guided} guided examples with solutions, ${L.counts.practice} practice problems, a ${L.counts.exit}-question exit ticket, a printable worksheet, common misconceptions, differentiation ideas and the complete answer key.</p>
+      <p>Teachers also get ${F === 2 ? `a ${L.warmup}-question retrieval warm-up, ` : ''}the mathematical foundation with worked examples, a ${L.counts.stages}-stage teaching plan with timings, step-by-step activity instructions, ${L.counts.guided} guided examples with solutions, ${L.counts.practice} practice problems, a ${L.counts.exit}-question exit ticket, a printable worksheet, common misconceptions, differentiation ideas and the complete answer key.</p>
       <p data-locked-msg><a class="button" href="login.html?next=${encodeURIComponent(L.href)}">Log in to open it</a></p>
       <p class="tc-locked-who">Open to Mathlete tutors, and to instructors at partner schools whose license includes the Teacher Curriculum.</p>
     </section>
@@ -518,9 +533,10 @@ export async function render() {
       manifest.push(pub);
       if (t.full) {
         const { _file, ...L } = t.full;
-        const tool = toolOf(t, t.lesson.href);
+        const tool = toolOf(t, t.lesson.href), hw = homeworkOf(t, t.lesson.href);
         const content = { ...L, context: { course: c.name, quarter: t.quarter.n, unit: t.unit.title, topic: t.title,
           tool: tool ? { name: tool.name, route: tool.href, stage: tool.stage ? tool.stage.label : null } : null,
+          homework: hw ? { name: hw.name, route: hw.href, stage: hw.stage ? hw.stage.label : null, sport: hw.sport !== DEFAULT_SPORT ? sportBrand(hw.sport) : null } : null,
           labs: t.labs.map(lab => ({ name: lab.title, sport: sportBrand(lab.sport), stage: lab.stage ? lab.stage.label : null, route: labHref(lab, t.lesson.href) })) } };
         const json = JSON.stringify(content);
         bundle.push({ id: L.id, course_id: c.id, quarter: t.quarter.n, topic_id: t.id, title: plain(L.title), status: L.status,

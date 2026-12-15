@@ -1,5 +1,281 @@
 [
  {
+  "id": "alg1.variables-and-expressions",
+  "title": "Writing the Ride in Algebra",
+  "hook": "How can one line of algebra describe every ride?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students meet variables as numbers that can change, name the parts of an expression (variables, coefficients, constants, terms), translate everyday descriptions into expressions, and explain what each part means, ready to write the build plan for their own bike park in the lab.",
+  "standards": [
+   "6.EE.A.2a",
+   "6.EE.A.2b",
+   "HSA-SSE.A.1a"
+  ],
+  "image": null,
+  "objectives": [
+   "Write an expression from a description in words, using a letter for each quantity that can change.",
+   "Identify the variables, coefficients, constants and terms in an expression.",
+   "Explain what each part of an expression means in a situation, including what the coefficient says about adding one more."
+  ],
+  "question": "How can a single expression describe a situation when we don’t yet know the numbers?",
+  "mtb": {
+   "text": [
+    "Every ride is different (a quick after-school loop, a long weekend day), but the way we total it up is the same. A rider who rides $n$ laps of a 4 km loop, plus 3 km to get to the trail, rides $4n + 3$ km whatever $n$ is. One expression covers every possible ride.",
+    "In tonight’s lab, students design their own bike park, and the crew time to build it is one expression: a term for each kind of feature, plus a fixed amount for preparing the site. Today they learn to write and read expressions like that."
+   ],
+   "pairs": [
+    [
+     "Variable",
+     "The number of laps, features or riders: it changes from plan to plan."
+    ],
+    [
+     "Coefficient",
+     "The amount for **each** one: kilometres per lap, dollars per tube."
+    ],
+    [
+     "Constant",
+     "The fixed part: the ride to the trailhead, a shipping charge."
+    ],
+    [
+     "Terms",
+     "Separate kinds of things stay separate: laps and tubes don’t add together."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Match the note",
+   "objective": "Match descriptions to expressions, and explain the matches by naming what changes and what is fixed.",
+   "materials": [
+    "One set of 6 note cards and 6 expression cards per pair (printed from the list below)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-project",
+   "minutes": 20,
+   "assign": "Do Stage 1, Create the Blueprint, in The Dream Line Project: all its activities, the knowledge check and one practice sheet, up to the Blueprint Designer badge.",
+   "why": "Students write and read the build plan for a park they design. It uses exactly today’s parts (variables, coefficients, constants and terms) in a new setting."
+  }
+ },
+ {
+  "id": "alg1.evaluating-expressions",
+  "title": "Plug In the Numbers",
+  "hook": "Once you know the numbers, what does the expression say?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students substitute values into expressions and formulas, always writing the substitution with brackets before working it out, and evaluate with negatives, fractions and decimals, ready to plan their park’s build in the lab.",
+  "standards": [
+   "6.EE.A.2c",
+   "7.NS.A.3",
+   "HSA-SSE.A.1a"
+  ],
+  "image": null,
+  "objectives": [
+   "Substitute values into an expression, writing each value in brackets where its variable was, before working it out.",
+   "Evaluate expressions with negative numbers, fractions and decimals.",
+   "Evaluate real-world formulas, including ones written with subscripts and $\\Delta$ (“change in”)."
+  ],
+  "question": "How does replacing letters with numbers turn a general rule into an answer for one situation?",
+  "mtb": {
+   "text": [
+    "A rental price list, a ride plan or a training log is just an expression waiting for numbers. Substituting answers the real question: how much will Saturday cost, and how long will the ride take?",
+    "In tonight’s lab, students evaluate the build plan for their own park, then work with elevation changes (positive gains, negative losses), fractions of a trail network, and decimal distances."
+   ],
+   "pairs": [
+    [
+     "Substitute, then evaluate",
+     "Put in the number of hours or laps, then work out the cost or distance."
+    ],
+    [
+     "Negative values",
+     "A descent is a negative change in elevation."
+    ],
+    [
+     "Fractions",
+     "Two-thirds of a loop is singletrack: multiply the loop length by $\\frac{2}{3}$."
+    ],
+    [
+     "Formulas",
+     "Average speed $s = \\frac{d}{t}$ from a ride’s distance and time."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "Predict and check",
+   "objective": "Make a sensible prediction, then substitute and evaluate four real formulas, and judge whether each answer makes sense.",
+   "materials": [
+    "Four formula cards per pair (below)",
+    "Mini whiteboards or the practice sheet"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-project",
+   "minutes": 25,
+   "assign": "Do Stage 2, Plan the Build, in The Dream Line Project: all its activities, the knowledge check and one crew sheet, up to the Build Planner badge.",
+   "why": "Students substitute into their own park’s build plan, then use the same skills on elevation changes, fractions of a trail network and decimal distances."
+  }
+ },
+ {
+  "id": "alg1.order-of-operations",
+  "title": "One Right Answer",
+  "hook": "Why does everyone have to do the steps in the same order?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students learn the agreed order of operations (grouping, exponents, multiplication and division left to right, addition and subtraction left to right), including brackets inside brackets and the fraction bar as a grouping symbol, and find the first wrong line in someone else’s working, ready to check the crew’s calculations in the lab.",
+  "standards": [
+   "6.EE.A.1",
+   "6.EE.A.2c",
+   "HSA-SSE.A.1b"
+  ],
+  "image": null,
+  "objectives": [
+   "Simplify numerical expressions using the order of operations, working left to right for operations of equal priority.",
+   "Work with parentheses, brackets, exponents and the fraction bar as grouping symbols.",
+   "Find the first wrong line in someone’s working, name the rule it breaks, and fix it."
+  ],
+  "question": "Why does mathematics need one agreed order of operations, and what goes wrong without it?",
+  "mtb": {
+   "text": [
+    "A ride’s total climbing is often a calculation like laps × (climb per lap) + the climb to the trailhead. Done in the wrong order, the same numbers give a very different total, and a rider plans for the wrong ride.",
+    "In tonight’s lab, students are the inventory manager for their park’s build: they simplify the crew’s material counts step by step, and find where crew members went wrong."
+   ],
+   "pairs": [
+    [
+     "Grouping first",
+     "The climb for one lap is worked out before it is multiplied by the laps."
+    ],
+    [
+     "Multiply before adding",
+     "Laps × climb comes before adding the ride to the trailhead."
+    ],
+    [
+     "The fraction bar",
+     "Total cost ÷ number of riders: add up the whole cost first, then share it."
+    ],
+    [
+     "Spot the error",
+     "Checking someone else’s plan line by line, as a crew leader would."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "Error detective",
+   "objective": "Find the first wrong line in four worked solutions, name the rule each breaks, and write the correct working.",
+   "materials": [
+    "Four posters (or slides) of the worked solutions below",
+    "Sticky notes or markers"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-project",
+   "minutes": 25,
+   "assign": "Do Stage 3, Organize the Materials, in The Dream Line Project: all its activities, including “Catch the crew’s mistake”, the knowledge check and one inventory sheet, up to the Materials Manager badge.",
+   "why": "Students apply today’s order to the inventory for their park, choose the next operation themselves, and catch crew members’ errors, exactly the error-detective skill from class."
+  }
+ },
+ {
+  "id": "alg1.properties-of-real-numbers",
+  "title": "Rules That Never Break",
+  "hook": "Which shortcuts always work, and which ones only look like they do?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students sort numbers into natural, whole, integer, rational and irrational, name and use the commutative, associative, identity and inverse properties (and see where they fail), and use the distributive property and like terms to simplify, ready for the lab’s builder’s toolkit.",
+  "standards": [
+   "8.NS.A.1",
+   "6.EE.A.3",
+   "7.EE.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Classify numbers as natural, whole, integer, rational or irrational, and explain how the sets nest.",
+   "Identify and use the commutative, associative, identity and inverse properties, including where they do not apply.",
+   "Use the distributive property to expand expressions, and combine like terms."
+  ],
+  "question": "Which rules about numbers are always true, and how do they let us rewrite expressions without changing their value?",
+  "mtb": {
+   "text": [
+    "A rider adding up four lap times can add them in any order and grouping that makes the mental math easy: that is the commutative and associative properties at work. A shop order of 3 identical kits of a chain lube and a rag can be totalled per kit or per item: that is the distributive property.",
+    "In tonight’s lab, students sort number cards from their park (counts, elevation changes, fractions of the build, $\\pi$ in a wheel’s circumference), then use each property in a builder’s toolkit workshop."
+   ],
+   "pairs": [
+    [
+     "Commutative and associative",
+     "Adding lap times in a convenient order and grouping."
+    ],
+    [
+     "Distributive",
+     "3 kits of (lube + rag) cost $3 \\times$ lube $+ 3 \\times$ rag."
+    ],
+    [
+     "Like terms",
+     "Tubes and tubes combine; tubes and tyres don’t."
+    ],
+    [
+     "Number sets",
+     "A count of riders is natural; a change in elevation can be a negative integer; $\\pi$ in a wheel’s circumference is irrational."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Property sort",
+   "objective": "Sort statements by the property they show, and find the statements that are false.",
+   "materials": [
+    "A set of 10 statement cards per pair (below)",
+    "Six headers: Commutative, Associative, Identity, Inverse, Distributive, False"
+   ]
+  },
+  "counts": {
+   "stages": 6,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-project",
+   "minutes": 25,
+   "assign": "Do Stage 4, The Builder’s Math Toolkit, in The Dream Line Project: the number sort, every workshop, the rapid-fire round, the knowledge check and one card set, up to the Master Shaper badge. Students who finish can start the Final Algebra Certification.",
+   "why": "Students classify number cards from their own park and use each property in the builder’s workshop, the same properties and non-examples as the property sort."
+  }
+ },
+ {
   "id": "alg1.coordinate-plane",
   "title": "Mapping the Bike Park",
   "hook": "Where on the map is the jump line?",

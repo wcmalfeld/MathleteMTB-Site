@@ -194,6 +194,11 @@ html:not(.tc-has-plan) .tc-toc a[data-toc="exit"], html:not(.tc-has-plan) .tc-to
 .tc-ask ul { margin: 0; padding-left: 1.1em; }
 .tc-ask li { font-style: italic; }
 .tc-expect { margin: 12px 0 0; font-size: 15px !important; color: var(--ink-soft) !important; }
+/* format 2: a check for understanding inside a stage */
+.tc-check { margin-top: 14px; padding: 12px 16px; border: 1px solid rgba(71, 221, 44, 0.35); border-left: 3px solid var(--blaze); background: rgba(71, 221, 44, 0.04); }
+.tc-check .tc-mini { color: var(--blaze); }
+.tc-check-q { margin: 4px 0 8px; font-weight: 600; }
+.tc-check-if { margin: 10px 0 0; font-size: 15px !important; color: var(--ink-soft) !important; }
 
 /* activity (component 7) */
 .tc-launch, .tc-activity { background: var(--cream); border: 1px solid var(--rule); border-top: 3px solid var(--blaze); }
@@ -245,6 +250,10 @@ html:not(.tc-has-plan) .tc-toc a[data-toc="exit"], html:not(.tc-has-plan) .tc-to
 .tc-workspace-lines { display: none; }
 .tc-exit { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .tc-exit-card { padding: 18px 20px; background: var(--cream); border: 1px solid var(--rule); border-top: 3px solid var(--moss); }
+.tc-warmup { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.tc-warmup-item { padding: 16px 18px; background: var(--cream); border: 1px solid var(--rule); border-top: 3px solid var(--chalk); }
+.tc-tag--phase { color: var(--chalk); border-color: rgba(134, 182, 212, 0.5); }
+.tc-homework { border-top: 3px solid var(--blaze); }
 .tc-exit-n { margin: 0 0 6px; font-family: var(--f-mono); font-size: 12px !important; letter-spacing: 0.1em; text-transform: uppercase; color: var(--moss) !important; }
 .tc-why { margin-top: 8px !important; font-size: 15px !important; }
 
@@ -336,7 +345,7 @@ html:not(.tc-has-plan) .tc-toc a[data-toc="exit"], html:not(.tc-has-plan) .tc-to
   .tc-sec-title { font-size: 20pt; break-after: avoid; }
   .tc-sec p, .tc-sec li, .tc-sec dd, .tc-sec td { font-size: 11pt; line-height: 1.45; }
   .tc-eq p { font-size: 15pt !important; }
-  .tc-problem, .tc-exit-card, .tc-example, .tc-formula, .tc-term, .tc-stage, .tc-figure, .tc-q, .tc-res-card { break-inside: avoid; }
+  .tc-problem, .tc-exit-card, .tc-warmup-item, .tc-check, .tc-example, .tc-formula, .tc-term, .tc-stage, .tc-figure, .tc-q, .tc-res-card { break-inside: avoid; }
   .tc-reveal summary { display: none; }
   .tc-reveal-body { background: none; }
   .tc-graph .tc-g-grid line { stroke: #ddd; }

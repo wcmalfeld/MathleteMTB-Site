@@ -119,7 +119,9 @@ for (const page of ['dashboard.html', 'my-progress.html', 'review.html', 'goals.
   const tcSql = read('supabase/teacher-curriculum.sql'), tcRender = read('js/teacher-curriculum/render.js');
   check('Accounts: an unverified self-signed-up teacher gets lesson plans without answers (SQL trims them, the page draws no answer toggles)',
     /if not public\.answer_keys_open\(\) then[\s\S]{0,120}lesson_without_answers\(r\.content\)/.test(tcSql) && /teacher_verified_at is null/.test(tcSql)
-    && (tcRender.match(/keyed\(\(\) => reveal\(/g) || []).length === 5 && !/[^d]\(\) => reveal|, reveal\('(Answer|Expected|Step)/.test(tcRender.replace(/keyed\(\(\) => reveal\(/g, '')));
+    && (tcRender.match(/keyed\(\(\) => reveal\(/g) || []).length === 8 && !/[^d]\(\) => reveal|, reveal\('(Answer|Expected|Step)/.test(tcRender.replace(/keyed\(\(\) => reveal\(/g, '')));
+  check('Teacher Curriculum: format 2 answers (warm-up, checks for understanding, homework review) are trimmed for unverified teachers too',
+    /jsonb_set\(c, '\{warmup\}'[\s\S]{0,120}e - 'a'/.test(tcSql) && /jsonb_set\(e, '\{check\}', \(e -> 'check'\) - 'a'\)/.test(tcSql) && /jsonb_set\(c, '\{homework,review\}'[\s\S]{0,140}e - 'a'/.test(tcSql));
   // Phase B: every lesson-kit lab's saved work follows the student (js/lab-state.js).
   const kitLabs = readdirSync(root + 'learning-lab').filter(d => existsSync(root + `learning-lab/${d}/main.js`)
     && /mountMissions|mountLesson/.test(readdirSync(root + `learning-lab/${d}`).filter(f => f.endsWith('.js') && f !== 'main.js').map(f => read(`learning-lab/${d}/${f}`)).join('\n')));
