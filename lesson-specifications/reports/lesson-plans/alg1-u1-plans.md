@@ -17,6 +17,8 @@ checks: private-content/lesson-plans/alg1/checks/u1.mjs                  # git-i
 
 These are the first plans written to the format-2 standard (`curriculum/lesson-plans/framework.md`). Each is a 50-minute class lesson; afterwards, students do that topic's stage of **The Dream Line Project** as homework. Unit 1 had no plans before, so nothing was rewritten.
 
+> **Correction (2026-12-14, after review):** the "Not repeated from the lab" lines below were wrong for 1.2, 1.3 and 1.4: the class used several of the lab's own items. They were replaced; see `alg1-u1-plans-review.md`.
+
 ## 1. The unit at a glance
 
 | Topic | Class lesson (50 min) | Homework: lab lesson | Homework minutes |

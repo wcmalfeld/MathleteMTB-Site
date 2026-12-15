@@ -33,7 +33,7 @@ Work through the rubric in order, recording evidence:
 
 1. **Math:** write your own check script in the scratchpad (not the planner's), recompute every answer with the kit's engines, and compare.
 2. **Evidence alignment:** check each plan against P1–P12, reading the stages as a teacher would deliver them. Is each check for understanding really answered by every student? Does the warm-up only review earlier topics?
-3. **Lab fit:** for each topic, open the lab lesson (spec and code) and list what it asks. Then confirm each item is taught or retrieved in the plan, the vocabulary and notation match, and the minutes are realistic. If a browser is available, do the lab lesson as a student who only had the class lesson.
+3. **Lab fit:** run `node scripts/lesson-plan-overlap.mjs <plans file> <lab id>`, then, for each topic, open the lab lesson (spec and code) and list what it asks. Then confirm each item is taught or retrieved in the plan, the vocabulary and notation match, and the minutes are realistic. If a browser is available, do the lab lesson as a student who only had the class lesson.
 4. **Timing:** total each plan's stages and judge whether each stage's content fits its minutes.
 5. **Curriculum:** objectives against the course map's skills; standards codes against the official source; warm-up `from` ids against real earlier topics.
 6. **Sport honesty:** every real-world claim against the lab's research brief; labels on simplified numbers; the MTB share of practice.

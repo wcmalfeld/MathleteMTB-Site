@@ -64,7 +64,7 @@
   "homework": {
    "lab": "dream-line-project",
    "minutes": 20,
-   "assign": "Do Stage 1, Create the Blueprint, in The Dream Line Project: all its activities, the knowledge check and one practice sheet, up to the Blueprint Designer badge.",
+   "assign": "Do Stage 1, Create the Blueprint, in The Dream Line Project: all its activities, the knowledge check and one sheet of builder’s notes, up to the Blueprint Designer badge.",
    "why": "Students write and read the build plan for a park they design. It uses exactly today’s parts (variables, coefficients, constants and terms) in a new setting."
   }
  },
@@ -78,8 +78,7 @@
   "summary": "Students substitute values into expressions and formulas, always writing the substitution with brackets before working it out, and evaluate with negatives, fractions and decimals, ready to plan their park’s build in the lab.",
   "standards": [
    "6.EE.A.2c",
-   "7.NS.A.3",
-   "HSA-SSE.A.1a"
+   "7.NS.A.3"
   ],
   "image": null,
   "objectives": [
@@ -125,11 +124,11 @@
   "counts": {
    "stages": 7,
    "guided": 4,
-   "practice": 10,
+   "practice": 11,
    "exit": 3
   },
   "format": 2,
-  "warmup": 4,
+  "warmup": 3,
   "homework": {
    "lab": "dream-line-project",
    "minutes": 25,
@@ -146,9 +145,9 @@
   "status": "review",
   "summary": "Students learn the agreed order of operations (grouping, exponents, multiplication and division left to right, addition and subtraction left to right), including brackets inside brackets and the fraction bar as a grouping symbol, and find the first wrong line in someone else’s working, ready to check the crew’s calculations in the lab.",
   "standards": [
+   "5.OA.A.1",
    "6.EE.A.1",
-   "6.EE.A.2c",
-   "HSA-SSE.A.1b"
+   "6.EE.A.2c"
   ],
   "image": null,
   "objectives": [
@@ -185,9 +184,9 @@
    "kind": "problem",
    "tool": null,
    "title": "Error detective",
-   "objective": "Find the first wrong line in four worked solutions, name the rule each breaks, and write the correct working.",
+   "objective": "Find the first wrong line in three worked solutions, name the rule each breaks, and write the correct working.",
    "materials": [
-    "Four posters (or slides) of the worked solutions below",
+    "Three posters (or slides) of the worked solutions below",
     "Sticky notes or markers"
    ]
   },
@@ -198,7 +197,7 @@
    "exit": 3
   },
   "format": 2,
-  "warmup": 4,
+  "warmup": 3,
   "homework": {
    "lab": "dream-line-project",
    "minutes": 25,
@@ -261,17 +260,17 @@
    ]
   },
   "counts": {
-   "stages": 6,
+   "stages": 7,
    "guided": 4,
    "practice": 11,
    "exit": 3
   },
   "format": 2,
-  "warmup": 4,
+  "warmup": 3,
   "homework": {
    "lab": "dream-line-project",
-   "minutes": 25,
-   "assign": "Do Stage 4, The Builder’s Math Toolkit, in The Dream Line Project: the number sort, every workshop, the rapid-fire round, the knowledge check and one card set, up to the Master Shaper badge. Students who finish can start the Final Algebra Certification.",
+   "minutes": 30,
+   "assign": "Do Stage 4, The Builder’s Math Toolkit, in The Dream Line Project: the number sort, every workshop, the rapid-fire round, the knowledge check and one set of workshop cards, up to the Master Shaper badge. Students who finish can start the Final Algebra Certification.",
    "why": "Students classify number cards from their own park and use each property in the builder’s workshop, the same properties and non-examples as the property sort."
   }
  },

@@ -43,7 +43,9 @@ argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
    - any existing plan for the topic (`private-content/lesson-plans/<course>/*.mjs`)
 2. **Fit the lesson to the lab.** The lab is the homework, so the lesson must teach everything the lab's lesson asks, in the lab's notation and vocabulary, at the level the lab starts.
    - List what the lab assumes (`homework.before`). Every item must be taught or retrieved in class.
-   - Don't repeat the lab's own numbers or scenario in class: the homework should feel like using the lesson, not redoing it.
+   - Don't repeat the lab's own numbers, statements, crew names or scenario in class: the homework should feel like using the lesson, not redoing it. Check against the lab's **code**, not your memory of its spec. Standard textbook statements are lab items too, if the lab uses them (a property-sort card that is one of the lab's rapid-fire items).
+   - Teach every error the lab traps (its `MISCONCEPTIONS` and each question's trap codes), and use the lab's words (its item names, "numerator", "reciprocal").
+   - Why: the first unit planned this way reused the lab's own rapid-fire items, fraction items and crew mistakes, and missed a trap the lab uses three times. The review caught it; this step stops it earlier.
    - Estimate the homework's minutes from the lab lesson's length (the spec's time estimate, or its question count).
 3. **Write each plan** to the standard in `framework.md`:
    - the warm-up (spaced retrieval of earlier topics)
@@ -55,13 +57,17 @@ argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
    - Keep what was good in an existing plan; rewrite the rest.
 4. **One file per unit:** `private-content/lesson-plans/<course>/u<n>-<unit-slug>.mjs`, exporting an array of plans with `format: 2`, `minutes: 50`, `status: 'review'`. When a topic's old plan lives in another file, remove it from there (the build refuses two plans for one topic).
 5. **Verify the math.** Write `private-content/lesson-plans/<course>/checks/u<n>.mjs`, which recomputes every numeric answer in the plans (warm-up, checks, guided, practice, exit, homework review, challenge) with the kit's engines in `learning-lab/lesson-kit/` (`frac.js`, `expr.js`, `equation.js`, `stats.js`…), and run it. A typed answer that the script can't recompute is listed in the report as "checked by hand".
-6. **Build and check.**
+6. **Search for lab overlap:** `node scripts/lesson-plan-overlap.mjs <plans file> <lab id>`. It lists every calculation and decimal used in class that also appears in the lab's `logic/` code.
+   - Change every real match.
+   - Read the decimal matches in context: many are coincidence.
+   - A clean run isn't proof, because the lab may word an item differently. Skim the lab's questions as well.
+7. **Build and check.**
    - `node scripts/build-teacher-curriculum.mjs` (it runs `checkLesson` on every plan and stops on any failure)
    - `node scripts/check-site.mjs`
    - If a browser is available, render each plan from disk with `renderLesson()` (as `docs/TEACHER-CURRICULUM.md` describes) and look at it at desktop and phone widths. Never serve `private-content/` from a local web server.
-7. **Write the unit report,** `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md`, from `lesson-specifications/templates/lesson-plan-report-template.md`. **No answers in it** (the repository is public):
+8. **Write the unit report,** `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md`, from `lesson-specifications/templates/lesson-plan-report-template.md`. **No answers in it** (the repository is public):
    - per topic: the lesson's arc in a few lines, the lab lesson set as homework, what the lesson teaches so the homework works, and the principles each part uses
-   - the checks run, with their actual output
+   - the checks run, with their actual output, including the overlap search and why any remaining match stays
    - anything a lab does that the lesson can't prepare for, and any lab problem found
    - open questions for the owner
 
