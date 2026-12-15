@@ -2248,6 +2248,331 @@
   }
  },
  {
+  "id": "alg1.graphing-quadratics",
+  "title": "Every Number Has a Job",
+  "hook": "In a quadratic, a sets the direction and the width, and each form shows a different feature of the same parabola.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students recognize quadratic functions, tell which way a parabola opens from the sign of a and how wide it is from the size of a, graph a quadratic from a table, read its intercepts and its maximum or minimum, and connect standard, vertex and factored form to the same graph, ready for Shape the Flow in Pump Track Architect.",
+  "standards": [
+   "HSF-IF.C.7a",
+   "HSF-IF.B.4",
+   "HSF-IF.C.8a"
+  ],
+  "image": null,
+  "objectives": [
+   "Recognize a quadratic function and its parabola, and tell which way it opens from the sign of $a$.",
+   "Graph a quadratic from a table, read its intercepts and its maximum or minimum, and describe how the size of $a$ changes its width.",
+   "Connect standard, vertex and factored form to the same parabola, and say which feature each form shows."
+  ],
+  "question": "What does each number in a quadratic function tell you about its graph?",
+  "mtb": {
+   "text": [
+    "A pump-track roller is a raised bump riders pump through to keep their speed without pedaling. Its side profile can be modeled by a downward parabola: one trail’s construction drawings show a typical roller about 10–12 ft long and 18–24 in tall.",
+    "In tonight’s lab, students are junior designers on a fictional pump-track project. They shape a roller profile with sliders, build one to a brief, and decode its standard, vertex and factored forms."
+   ],
+   "pairs": [
+    [
+     "Opens downward ($a < 0$)",
+     "A roller: its vertex is the crest, the highest point."
+    ],
+    [
+     "Opens upward ($a > 0$)",
+     "A dip between rollers: its vertex is the lowest point."
+    ],
+    [
+     "x-intercepts",
+     "Where the roller starts and ends at ground level."
+    ],
+    [
+     "Size of $|a|$",
+     "How steep the roller is."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Form match",
+   "objective": "Group eight equation cards into the parabolas they describe, label each parabola’s features, and set aside the cards that belong to neither.",
+   "materials": [
+    "One set of 8 cards per pair, cut from the list below (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "pump-track-architect",
+   "minutes": 35,
+   "assign": "Do Lesson 1, Shape the Flow, in Pump Track Architect (about 45–50 minutes in all), over two nights. Night 1 (about 15–20 minutes): the brief, the pump track profile designer and Mission 2, Build the roller. Night 2 (about 30–35 minutes, the longer night): Missions 3–5 (decode, intercept and compare), the knowledge check and the independent practice (more roller proposals), up to the Profile Shaper badge. The lab’s levels Trailhead, Singletrack and Black Diamond mean beginner, intermediate and advanced. The badge needs every part. Set night 1 tonight: the next lesson’s review questions come from it. Night 2 is spaced review: set it only on an evening with no new lab night (a weekend, or the unit review and test days), never on top of another lesson’s night 1, in this order: Lesson 1 night 2, Lesson 2 night 2, Lesson 3 night 2, Lesson 4 night 2, Lesson 5 night 2. A five-lesson unit has about four such evenings, so the last night 2 may come after the unit test, and the Final Design Challenge waits until all five badges are done.",
+   "why": "Students are junior designers on a fictional pump-track project: they recognize quadratics, read the direction and steepness from $a$, find intercepts and connect the three forms of one roller profile: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.vertex-and-axis-of-symmetry",
+  "title": "Find the Turning Point",
+  "hook": "Halfway between the roots is the axis of symmetry, and x = −b/2a finds it even when the roots are hard to find.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students find the vertex of a quadratic in standard form with x = −b/2a and substitution, write the axis of symmetry and use it to find mirror points, decide whether the vertex is a maximum or a minimum, read and write vertex form, and interpret the vertex in context with units, ready for Find the Flow in Pump Track Architect.",
+  "standards": [
+   "HSF-IF.B.4",
+   "HSF-IF.C.7a"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the vertex of $y = ax^2 + bx + c$ with $x = -\\frac{b}{2a}$, then substitute to find its $y$-value.",
+   "Write the axis of symmetry and use it to find points at the same height.",
+   "Decide whether the vertex is a maximum or a minimum, and interpret it in context, with units."
+  ],
+  "question": "How can you find the turning point of a parabola without graphing it?",
+  "mtb": {
+   "text": [
+    "On a pump-track roller, the vertex is the crest: how far along it is, and how tall. A symmetric roller has its crest halfway, and riders meet the same slope on the way up as on the way down.",
+    "In tonight’s lab, the fictional design team needs the crest of their roller: students find it with $x = -\\frac{b}{2a}$, convert its height to inches, use the axis of symmetry, and move the crest in a design change."
+   ],
+   "pairs": [
+    [
+     "Vertex of a downward parabola",
+     "The crest of a roller: a maximum."
+    ],
+    [
+     "Vertex of an upward parabola",
+     "The bottom of a dip: a minimum."
+    ],
+    [
+     "Axis of symmetry",
+     "The vertical line through the crest that splits the roller into mirror halves."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Mirror points",
+   "objective": "For four quadratics, each with one known point, find the axis of symmetry, the mirror point and whether the vertex is a maximum or a minimum, and check by substituting.",
+   "materials": [
+    "Four cards per pair, from the list below",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "pump-track-architect",
+   "minutes": 25,
+   "assign": "Do Lesson 2, Find the Flow, in Pump Track Architect (about 40–45 minutes in all), over two nights of about 20–25 minutes each. Night 1: the crest (the prediction, the worked example and its four questions) and the crest finder lab. Night 2: the missions (crests, symmetry and a design change), the knowledge check and the independent practice (more crests), up to the Crest Finder badge. The badge needs every part. Set night 1 tonight: the next lesson’s review questions come from it. Night 2 is spaced review: set it only on an evening with no new lab night (a weekend, or the unit review and test days), never on top of another lesson’s night 1, in this order: Lesson 1 night 2, Lesson 2 night 2, Lesson 3 night 2, Lesson 4 night 2, Lesson 5 night 2. A five-lesson unit has about four such evenings, so the last night 2 may come after the unit test, and the Final Design Challenge waits until all five badges are done.",
+   "why": "Students find the crest of the fictional team’s roller with $x = -\\frac{b}{2a}$, give its height in feet and inches, use the axis of symmetry, and move the crest in a design change: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.solving-quadratics-by-factoring",
+  "title": "Set It to Zero",
+  "hook": "Only zero has the zero-product property, so get 0 on one side, factor, and let each factor be 0.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students solve quadratic equations by rewriting them with 0 on one side, factoring (GCF first, never dividing by x) and using the zero-product property, read each root with the right sign, check by substituting, and decide which solutions make sense in context, ready for Find the Landing Points in Pump Track Architect.",
+  "standards": [
+   "HSA-REI.B.4b",
+   "HSA-SSE.B.3a"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve a quadratic equation in factored form with the zero-product property.",
+   "Rewrite a quadratic equation in standard form, with 0 on one side, before factoring, without dividing by $x$.",
+   "Check solutions by substituting, and decide which make sense in context."
+  ],
+  "question": "Why does a quadratic equation need 0 on one side before you factor it?",
+  "mtb": {
+   "text": [
+    "Builders mark key points along a feature: where it begins, where it returns to ground level, and where it reaches a particular height. When the profile is a quadratic, each of those is a quadratic equation.",
+    "In tonight’s lab, students mark the fictional team’s roller: where it meets the trail, and where to place markers at a target height, by rewriting in standard form, factoring and using the zero-product property."
+   ],
+   "pairs": [
+    [
+     "Roots of $h(x) = 0$",
+     "Where the roller starts and ends at ground level."
+    ],
+    [
+     "Two solutions at one height",
+     "A marker on the way up and its mirror on the way down."
+    ],
+    [
+     "Solutions outside the feature",
+     "Locations that aren’t on the trail."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Check the solver",
+   "objective": "Check six worked solutions by substituting, find the ones with a slip, name each slip and fix it.",
+   "materials": [
+    "One set of 6 cards per pair (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "pump-track-architect",
+   "minutes": 25,
+   "assign": "Do Lesson 3, Find the Landing Points, in Pump Track Architect (about 45–50 minutes in all), over two nights of about 25 minutes each. Night 1: the endpoints (the worked example and its question) and the trail marker challenge with its five questions. Night 2: the missions (work backward and solve the design problem), the knowledge check and the independent practice (more marker jobs), up to the Trail Marker badge. The badge needs every part. Set night 1 tonight: the next lesson’s review questions come from it. Night 2 is spaced review: set it only on an evening with no new lab night (a weekend, or the unit review and test days), never on top of another lesson’s night 1, in this order: Lesson 1 night 2, Lesson 2 night 2, Lesson 3 night 2, Lesson 4 night 2, Lesson 5 night 2. A five-lesson unit has about four such evenings, so the last night 2 may come after the unit test, and the Final Design Challenge waits until all five badges are done.",
+   "why": "Students mark the fictional team’s roller: where it meets the trail and where markers go at a target height, by rewriting in standard form, factoring and the zero-product property, then deciding which locations are on the trail: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.quadratic-formula",
+  "title": "Any Quadratic at All",
+  "hook": "Factoring needs friendly numbers; the quadratic formula works every time, and its discriminant says how many answers to expect.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students identify a, b and c with their signs after writing an equation in standard form, solve with the quadratic formula, simplify the square root and divide every term by 2a, give exact answers and decimals, use the discriminant to tell two, one or no real solutions and what that means on a graph, and choose between factoring and the formula, ready for The Precision Builder in Pump Track Architect.",
+  "standards": [
+   "HSA-REI.B.4b"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve any quadratic equation with the quadratic formula, giving exact answers and decimals.",
+   "Use the discriminant $b^2 - 4ac$ to tell whether there are two, one or no real solutions, and what that means on a graph.",
+   "Choose between factoring and the formula for a given equation, and explain why."
+  ],
+  "question": "How can you solve a quadratic that won’t factor, and how do you know how many solutions to expect?",
+  "mtb": {
+   "text": [
+    "Some heights on a curved feature don’t come out as whole numbers, and some heights are never reached at all. The quadratic formula finds the first, and the discriminant warns about the second before anyone measures.",
+    "In tonight’s lab, the fictional team needs precision marks on its roller: students use the formula for a height that won’t factor, read the discriminant for heights below, at and above the crest, and choose a method."
+   ],
+   "pairs": [
+    [
+     "$\\Delta > 0$",
+     "A height line crosses the roller twice: two marks."
+    ],
+    [
+     "$\\Delta = 0$",
+     "The height line touches the crest: one mark."
+    ],
+    [
+     "$\\Delta < 0$",
+     "The height is above the crest: no marks at all."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Discriminant sort",
+   "objective": "Find the discriminant of six quadratics, sort them into two, one or no real solutions, and mark the ones that factor over the integers.",
+   "materials": [
+    "One set of 6 cards per pair (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "pump-track-architect",
+   "minutes": 25,
+   "assign": "Do Lesson 4, The Precision Builder, in Pump Track Architect (about 45–50 minutes in all), over two nights of about 25 minutes each. Night 1: the formula (the worked example and its five questions) and the discriminant explorer with its five questions. Night 2: choose your method, the knowledge check and the independent practice (more precision marks), up to the Precision Builder badge. The badge needs every part. Set night 1 tonight: the next lesson’s review questions come from it. Night 2 is spaced review: set it only on an evening with no new lab night (a weekend, or the unit review and test days), never on top of another lesson’s night 1, in this order: Lesson 1 night 2, Lesson 2 night 2, Lesson 3 night 2, Lesson 4 night 2, Lesson 5 night 2. A five-lesson unit has about four such evenings, so the last night 2 may come after the unit test, and the Final Design Challenge waits until all five badges are done.",
+   "why": "Students place precision marks on the fictional team’s roller with the quadratic formula, read the discriminant for heights below, at and above the crest, and choose a method: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.applications-of-quadratic-functions",
+  "title": "Best Fit and Landing",
+  "hook": "The vertex answers “the most” and “the highest”; the roots answer “when it lands”; and the situation decides which answers count.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students write an area function from a fencing constraint (three sides against an existing boundary), find the best width and the maximum area with the vertex, model a projectile with r(t) = −16t² + vt + h₀ (feet and seconds) to find its peak and landing time, discard solutions that don’t fit the situation, and name the limits of a classroom model, ready for Build the Ultimate Pump Track in Pump Track Architect.",
+  "standards": [
+   "HSA-CED.A.1",
+   "HSF-IF.B.4",
+   "HSF-IF.B.5"
+  ],
+  "image": null,
+  "objectives": [
+   "Write a quadratic area function from a fixed amount of fencing, and use the vertex to find the best dimensions and the maximum area.",
+   "Use a projectile model $r(t) = -16t^2 + vt + h_0$ to find the highest point and the landing time.",
+   "Decide which solutions make sense in the situation, and say what a simplified model leaves out."
+  ],
+  "question": "How do the vertex and the roots answer real questions, and how do you know which answers count?",
+  "mtb": {
+   "text": [
+    "Building a feature needs planning beyond its shape: space for tools and materials, and an understanding of what riders throw off the track. Quadratic models help with both, as long as their limits are stated.",
+    "In tonight’s lab, the fictional team plans a fenced construction zone against an existing boundary, models dirt thrown from a tire at a berm exit with a simplified projectile model, and reviews the whole roller design. Students who have all five badges can then try the Final Design Challenge (12 questions, pass mark 10)."
+   ],
+   "pairs": [
+    [
+     "Optimizing area",
+     "The largest construction zone from a fixed length of fencing."
+    ],
+    [
+     "Projectile model",
+     "A simplified path for a small particle thrown off a tire."
+    ],
+    [
+     "Discarding a solution",
+     "A negative time is before the dirt left the tire."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Keep or discard?",
+   "objective": "For six solved situations, decide which solutions make sense, keep or discard each one, and give a reason.",
+   "materials": [
+    "One set of 6 cards per pair (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "pump-track-architect",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Build the Ultimate Pump Track, in Pump Track Architect (about 50–60 minutes in all), over two nights. Night 1 (about 25–30 minutes): Challenge A, optimize the construction zone, with the Trail Builder’s Blueprint and its seven questions, and Challenge B, the dirt roost. Night 2 (about 20–25 minutes): Challenge C (the final track design and its written response), the knowledge check and the independent practice (more site plans), up to the Pump Track Architect badge. The badge needs every part. Set night 1 tonight: the next lesson’s review questions come from it. Night 2 is spaced review: set it only on an evening with no new lab night (a weekend, or the unit review and test days), never on top of another lesson’s night 1, in this order: Lesson 1 night 2, Lesson 2 night 2, Lesson 3 night 2, Lesson 4 night 2, Lesson 5 night 2. A five-lesson unit has about four such evenings, so the last night 2 may come after the unit test, and the Final Design Challenge waits until all five badges are done. Students with all five badges can then try the Final Design Challenge (12 questions, pass mark 10).",
+   "why": "Students plan the fictional team’s fenced construction zone, model the dirt thrown off a tire with a simplified projectile model, and review the whole roller design, deciding which solutions make sense: today’s lesson in a new setting."
+  }
+ },
+ {
   "id": "geo.triangle-classification",
   "title": "The Frame Is Two Triangles",
   "hook": "Why are bike frames built from triangles?",
