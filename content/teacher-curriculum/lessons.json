@@ -1042,12 +1042,12 @@
  },
  {
   "id": "alg1.writing-linear-equations",
-  "title": "Writing the Trail’s Equation",
-  "hook": "Can one equation describe a whole climb?",
+  "title": "One Equation, Any Day",
+  "hook": "A fee paid once, plus the same amount every time. Can one equation price every day?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students write the equation of a line from a slope and a point, from two points and from a real description, and use it to predict elevations on a climb.",
+  "summary": "Students write linear equations from a real description (a one-off amount plus a rate), from a slope and a point, and from two points, a table or a graph, always in the situation’s own letters and always checked with a second point, ready for Plan the Production in the lab.",
   "standards": [
    "8.F.B.4",
    "HSA-CED.A.2",
@@ -1055,188 +1055,206 @@
   ],
   "image": null,
   "objectives": [
-   "Write $y = mx + b$ from the slope and the $y$-intercept.",
-   "Write the equation of a line from a slope and any point.",
-   "Write the equation of a line through two points.",
-   "Write a linear model from a real-world description and use it to predict."
+   "Write a linear model $y = mx + b$ from a description, using the starting value as $b$, the rate as $m$, and the situation’s own letters.",
+   "Write the equation of a line from its slope and one point by substituting the point and solving for $b$.",
+   "Write the equation of a line from two points, a table or a graph, and check it with a second point."
   ],
-  "question": "How can one equation tell a rider their elevation anywhere on a climb?",
+  "question": "How can one equation give the total for any number of days, hours or sessions?",
   "mtb": {
    "text": [
-    "A climb with a steady grade is a line. Its equation, elevation $= \\text{grade} \\times \\text{distance} + \\text{start}$, lets a rider (or a trail designer) find the elevation at any point without measuring it.",
-    "Trail designers use exactly this model to check that a planned trail reaches a ridge without exceeding a maximum grade."
+    "Many costs can be modeled as a one-off amount plus a rate. For example, a bike-shop repair is a check-in fee plus a labor rate per hour, a coaching block is a booking fee plus a price per session, and a trail crew’s tool-trailer is a delivery fee plus a daily hire. The one-off part is $b$ and the repeated part is $m$.",
+    "In tonight’s lab, students are the executive producer of a fictional mountain bike film. They write the film’s budget equation from a producer’s note, from a daily rate and one day’s total, from two budget checkpoints, from a table and from a graph, then four more parts of the production."
    ],
    "pairs": [
     [
-     "$m$",
-     "The trail’s grade"
-    ],
-    [
      "$b$",
-     "Elevation at the trailhead"
+     "The amount paid once: a booking, delivery or check-in fee."
     ],
     [
-     "$y = mx + b$",
-     "Elevation anywhere on the climb"
+     "$m$",
+     "The amount added each day, hour or session."
+    ],
+    [
+     "Input letter",
+     "Days $d$, hours $h$ or sessions $s$: whatever is being counted."
     ],
     [
      "Two points",
-     "Two GPS readings on the climb"
+     "Two receipts or checkpoints: divide the change, not a total."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 1: Plan the Production",
-   "objective": "Write the budget equation of a fictional mountain bike film from a description, a slope and a point, two checkpoints, a table and a graph, then model four more parts of the production.",
+   "kind": "classroom",
+   "tool": null,
+   "title": "Receipt match",
+   "objective": "Match descriptions, receipts, points and tables that describe the same line, and write each line’s equation.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 1",
-    "Notebook or recording sheet",
-    "Calculator (optional)"
+    "One set of 12 cards per pair, cut from the list below (shuffled)",
+    "Mini whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 30,
+   "assign": "Do Stage 1, Plan the Production, in Frame the Line: all six activities, the knowledge check and one set of extra budget checkpoints, up to the Executive Producer badge.",
+   "why": "Students are the executive producer of a fictional mountain bike film. They write its budget equation from a note, a daily rate and one day’s total, two checkpoints, a table and a graph, using today’s two questions (paid once? added each time?), today’s “divide the change” rule, and the check with a second point."
   }
  },
  {
   "id": "alg1.slope-intercept-form",
-  "title": "Reading y = mx + b",
-  "hook": "What do m and b mean on the trail?",
+  "title": "Read the Rule",
+  "hook": "Every number in y = mx + b has a job. What does each one tell you?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students identify the slope and $y$-intercept from $y = mx + b$, interpret both in context, rewrite equations in slope-intercept form, and use Frame the Line’s production budget explorer to see how each changes the line.",
+  "summary": "Students read the slope and the y-intercept from y = mx + b, whatever order and letters it is written in, explain what each means with units, compare models by their slopes (steeper, parallel), and rewrite equations into slope-intercept form by getting the output alone and dividing every term, ready for Understand the Budget in the lab.",
   "standards": [
    "8.F.B.4",
    "HSF-LE.B.5",
-   "HSF-IF.C.7a"
+   "HSA-CED.A.4"
   ],
   "image": null,
   "objectives": [
-   "Identify the slope and $y$-intercept from an equation in the form $y = mx + b$.",
-   "Explain what $m$ and $b$ mean in a real situation, with units.",
-   "Rewrite a linear equation in slope-intercept form.",
-   "Predict how changing $m$ or $b$ changes the graph."
+   "Identify the slope $m$ and the $y$-intercept $b$ of $y = mx + b$, including negative slopes, other letters and the constant written first.",
+   "Explain what $m$ and $b$ mean in a real situation, with units, and compare two models by their slopes and intercepts.",
+   "Rewrite an equation in slope-intercept form by getting the output variable alone and dividing every term."
   ],
-  "question": "What do the two numbers in $y = mx + b$ tell you about a trail, and what happens when you change them?",
+  "question": "What does each number in a linear equation tell you about the situation?",
   "mtb": {
    "text": [
-    "Elevation $=$ grade $\\times$ distance $+$ starting elevation is slope-intercept form. The grade is $m$ and the trailhead elevation is $b$.",
-    "Riders compare trails by $m$ (how hard) and plan their day by $b$ (where they start). Two trails with the same grade but different starts are parallel lines."
+    "A climb written as elevation = grade × distance + trailhead elevation is slope-intercept form: the slope is how many meters you gain per kilometer, and the intercept is where you start. A rider’s water, $W = 1500 - 250h$, has a negative slope: it runs down.",
+    "In tonight’s lab, students are the budget director of a fictional mountain bike film. They read the slope and intercept of the film’s budget, explain what they mean, compare budgets in an explorer, rewrite budget memos into $y = mx + b$, and interpret slopes and intercepts in other production models."
    ],
    "pairs": [
     [
      "$m$",
-     "Grade (rate of climb or descent)"
+     "Meters climbed per kilometer, or dollars per shoot day."
     ],
     [
      "$b$",
-     "Starting elevation"
-    ],
-    [
-     "Parallel lines",
-     "Same grade, different trailheads"
+     "The trailhead elevation, or the cost before day 1."
     ],
     [
      "Negative $m$",
-     "A descent"
+     "Something running down: water, battery, money left."
+    ],
+    [
+     "Parallel lines",
+     "The same rate with a different start."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 2: Understand the Budget",
-   "objective": "Read and interpret the slope and $y$-intercept of a fictional film’s budget, $C = 420d + 1800$, explore how changing each one changes the budget line, and rewrite production equations in slope-intercept form.",
+   "kind": "classroom",
+   "tool": null,
+   "title": "What the numbers mean",
+   "objective": "Rewrite four models into slope-intercept form and match each slope and intercept to its meaning.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 2",
-    "Recording sheet",
-    "Calculator (optional)"
+    "One set of cards per pair: 4 model cards, 5 slope-meaning cards (one a decoy) and 4 intercept-meaning cards",
+    "Mini whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 25,
+   "assign": "Do Stage 2, Understand the Budget, in Frame the Line: all five activities, the knowledge check and one extra budget memo, up to the Budget Director badge.",
+   "why": "Students are the budget director of a fictional mountain bike film. They read $m$ and $b$ in the budget, say what they mean, compare budgets in an explorer (faster, parallel), rewrite memos into slope-intercept form, and interpret other production models, using today’s reading, meanings with units and “output alone, then divide every term”."
   }
  },
  {
   "id": "alg1.point-slope-form",
-  "title": "From the Trail Sign",
-  "hook": "You know where you are and how steep it is. What comes next?",
+  "title": "Pick Up Mid-Ride",
+  "hook": "You know where you are now and how fast things change, but not where it all started. Is that enough?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students write lines in point-slope form from any point and a slope, convert to slope-intercept form, and choose the most useful form for a problem.",
+  "summary": "Students write a line straight from a known point and its slope in point-slope form, y − y₁ = m(x − x₁), with the signs right even for negative coordinates, convert it to slope-intercept form by distributing to both terms, and choose the form that fits the information given, ready for Calculate Mid-Project Costs in the lab.",
   "standards": [
-   "8.F.B.4",
    "HSA-CED.A.2",
-   "HSA-SSE.A.1"
+   "HSF-LE.A.2",
+   "HSA-SSE.A.2"
   ],
   "image": null,
   "objectives": [
-   "Write the equation of a line in point-slope form, $y - y_1 = m(x - x_1)$.",
-   "Convert from point-slope to slope-intercept form.",
-   "Choose a useful form of a line for a given problem.",
-   "Use a point-slope model from a trail sign to predict elevations."
+   "Write the equation of a line in point-slope form, $y - y_1 = m(x - x_1)$, from its slope and any point on it.",
+   "Convert between point-slope and slope-intercept form by distributing the slope to both terms and collecting the constant.",
+   "Choose the form that fits the information given, and explain what each number in a point-slope equation means."
   ],
-  "question": "Why write a line starting from any point, instead of always from the $y$-intercept?",
+  "question": "How can you write a line from the middle, when you don’t know where it starts?",
   "mtb": {
    "text": [
-    "Trail signs, GPS readings and map markers give a point in the middle of a trail, not at the trailhead. Point-slope form uses that point directly.",
-    "A rider reading “7% for the next mile” at a sign can predict the elevation at the top of the climb without knowing where the trail began."
+    "Mid-ride, a rider’s computer knows where they are and how fast things are changing, not where the trail started: a sign at 4 km and 920 m, climbing 60 m per km. Point-slope form writes the rest of the climb from there.",
+    "In tonight’s lab, students are the production coordinator of a fictional mountain bike film, mid-shoot. They write the budget from a day-3 checkpoint, convert it to slope-intercept form, choose the form that fits each piece of information, work three departments’ checkpoints and use a point-slope builder."
    ],
    "pairs": [
     [
      "$(x_1, y_1)$",
-     "A trail sign’s position and elevation"
+     "A checkpoint: where you are now, such as a trail sign."
     ],
     [
      "$m$",
-     "The grade on the sign"
+     "The rate from there: meters per km, dollars per day."
     ],
     [
-     "$y - y_1 = m(x - x_1)$",
-     "Elevation from the sign onward"
+     "Converting",
+     "Working back to the start: the trailhead, or day 0."
     ],
     [
-     "Converting forms",
-     "Finding the elevation the trail would have had at the trailhead"
+     "Choosing a form",
+     "Use the one that matches what you were told."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 3: Calculate Mid-Project Costs",
-   "objective": "Write point-slope equations from mid-production checkpoints of a fictional mountain bike film, convert them to slope-intercept form, and choose the form that fits the information given.",
+   "kind": "classroom",
+   "tool": null,
+   "title": "Same line, different clues",
+   "objective": "Write lines from different clues in the most direct form, convert each to slope-intercept form, and find which clues describe the same line.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 3",
-    "Mini whiteboards or notebook",
-    "Calculator (optional)"
+    "One set of 6 clue cards per pair, from the list below",
+    "Mini whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 25,
+   "assign": "Do Stage 3, Calculate Mid-Project Costs, in Frame the Line: all five activities, the knowledge check and one extra checkpoint, up to the Production Coordinator badge.",
+   "why": "Students are the production coordinator of a fictional mountain bike film, mid-shoot. They write the budget from a checkpoint in point-slope form, convert it, choose the form that fits, and work three departments’ checkpoints, one with a negative slope, using today’s form, “distribute to both terms”, and the choice table."
   }
  },
  {
   "id": "alg1.graphing-linear-equations",
-  "title": "Graphing Two Trails",
-  "hook": "Which trail climbs faster?",
+  "title": "Draw It Fast",
+  "hook": "Two points make a line. Which two are quickest to find?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students graph lines from slope and intercept, from the two intercepts and from a table, graph horizontal and vertical lines, and compare two trails on one set of axes.",
+  "summary": "Students graph lines from the y-intercept and slope (the right way for a negative slope, on each axis’s own scale), from the x- and y-intercepts (including standard form Ax + By = C), and graph horizontal and vertical lines, and say what intercepts and slopes mean in context, ready for Build the Production Graph in the lab.",
   "standards": [
    "8.F.A.3",
    "HSF-IF.C.7a",
@@ -1244,178 +1262,195 @@
   ],
   "image": null,
   "objectives": [
-   "Graph a line from its slope and $y$-intercept.",
-   "Graph a line using its $x$- and $y$-intercepts.",
-   "Graph horizontal and vertical lines.",
-   "Compare two linear models on the same axes and interpret where they meet."
+   "Graph a line from its $y$-intercept and slope, moving the right way for a negative slope and reading each axis’s scale.",
+   "Find the $x$- and $y$-intercepts of a line, including one in standard form $Ax + By = C$, and graph the line from them.",
+   "Graph horizontal lines ($y = k$, slope 0) and vertical lines ($x = k$, undefined slope), and explain what an intercept or a slope means in context."
   ],
-  "question": "How does putting two trails on one graph help you compare them?",
+  "question": "What is the fastest way to draw a line from its equation, and what do the places it crosses the axes mean?",
   "mtb": {
    "text": [
-    "Comparing trail profiles on one graph shows at a glance which climb is steeper (the steeper line), which starts higher (the higher intercept) and where they cross.",
-    "Two trails starting from different trailheads up to the same ridge are a classic choice: steep and short, or gentle and long."
+    "Graphs show a model at a glance. On a fictional e-bike’s battery graph, where the line meets the distance axis is where the battery runs out; a horizontal line can mark a level that never changes, and a vertical line a fixed point in time, such as the end of a trail-crew shift.",
+    "In tonight’s lab, students are the graphing editor of a fictional mountain bike film. They graph its budget from the intercept and slope, graph a memory-card model from its intercepts and say what they mean, graph standard-form lines from intercepts, draw horizontal and vertical lines, and read a falling graph’s slope and intercept."
    ],
    "pairs": [
     [
-     "Steeper line",
-     "Harder climb"
+     "$y$-intercept",
+     "What you start with: the full battery, the full water tank."
     ],
     [
-     "Higher $y$-intercept",
-     "Higher trailhead"
+     "$x$-intercept",
+     "When it runs out: battery empty, tank dry."
     ],
     [
-     "Intersection",
-     "Where two trails are at the same elevation"
+     "Horizontal line",
+     "A level that stays the same, such as a minimum to keep."
     ],
     [
-     "Horizontal line $y = c$",
-     "A contour: constant elevation"
+     "Vertical line",
+     "A fixed moment, such as the end of a shift."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 4: Build the Production Graph",
-   "objective": "Graph the production models of a fictional mountain bike film from slope and intercept and from intercepts, graph horizontal and vertical lines, and interpret what points and intercepts mean.",
+   "kind": "problem",
+   "tool": null,
+   "title": "The trail-crew graph",
+   "objective": "Graph a falling model from its intercepts, a horizontal line and a vertical line on one set of axes, and read their meanings.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 4",
-    "Graph paper",
-    "Calculator (optional)"
+    "Graph paper with axes: hours $h$ from 0 to 10 (one step = 1 hour) and water $W$ from 0 to 300 L (one step = 30 L)",
+    "Rulers"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 30,
+   "assign": "Do Stage 4, Build the Production Graph, in Frame the Line: all five activities, the knowledge check and one extra graph, up to the Graphing Editor badge.",
+   "why": "Students are the graphing editor of a fictional mountain bike film. They graph its budget from the intercept and slope on a scaled grid, graph a memory-card model from its intercepts and explain them, graph standard-form lines, draw horizontal and vertical lines, and read a falling graph, using today’s three methods and special lines."
   }
  },
  {
   "id": "alg1.domain-and-range",
-  "title": "From Trailhead to Summit",
-  "hook": "Where does the model make sense?",
+  "title": "What Makes Sense?",
+  "hook": "An equation will take any number. Does every number make sense?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students find domain and range from graphs, tables and sets of pairs, choose reasonable domains for real models, and write them with inequalities and interval notation.",
+  "summary": "Students find the domain and range from graphs (open and closed endpoints), tables and lists of points, choose a domain that makes sense for a real model (an interval, or a list of whole-number values), find the range by evaluating the endpoints, and write both as inequalities, in interval notation or as a set, ready for Manage the Production Limits in the lab.",
   "standards": [
    "HSF-IF.A.1",
-   "HSF-IF.B.5",
-   "HSF-IF.A.2"
+   "HSF-IF.B.5"
   ],
   "image": null,
   "objectives": [
-   "Find the domain and range from a graph, a table or a set of ordered pairs.",
-   "Choose a reasonable domain and range for a real-world model.",
-   "Write domain and range using inequalities and interval notation.",
-   "Tell the difference between a discrete and a continuous domain."
+   "Find the domain and range of a relation from a graph (with open and closed endpoints), a table or a list of points.",
+   "Choose a domain that makes sense for a real situation, deciding between an interval and a list of whole-number values, and find the range by evaluating the endpoints.",
+   "Write a domain or range as an inequality, in interval notation, or as a set of separate values."
   ],
-  "question": "A trail equation can be evaluated anywhere. Why does it only make sense on part of the number line?",
+  "question": "Which inputs make sense for a real model, and what outputs do they give?",
   "mtb": {
    "text": [
-    "The equation for a climb can be evaluated at $d = -3000$ or $d = 20000$, but the trail doesn’t exist there. The domain is the part of the model that matches the real trail: trailhead to summit.",
-    "Choosing the domain is a modelling decision, and stating it is what stops a model from making silly predictions."
+    "Every real model has limits. A fictional bike light’s battery model only makes sense from switching it on until it is used up; a bike park sells passes in whole numbers, up to a limit. Those limits are the domain, and the outputs they give are the range.",
+    "In tonight’s lab, students are the production manager of a fictional mountain bike film approved for a maximum number of shoot days. They set the domain and range of the budget, switch to whole days only, find the limits of a storage model, read domains and ranges from graphs, points and tables, and explain in writing why the domain is not all real numbers."
    ],
    "pairs": [
     [
      "Domain",
-     "Trailhead to summit"
+     "The inputs that make sense: hours from switch-on to empty, or whole passes."
     ],
     [
      "Range",
-     "Lowest to highest elevation on the section"
+     "The outputs those inputs give: battery percent, total cost."
     ],
     [
-     "Discrete domain",
-     "Number of laps or runs"
+     "Interval",
+     "Anything in between makes sense: time, distance."
     ],
     [
-     "Continuous domain",
-     "Distance or time"
+     "Set",
+     "Only whole numbers make sense: passes, riders, bikes."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 5: Manage the Production Limits",
-   "objective": "Choose reasonable domains and ranges for the production models of a fictional mountain bike film, discrete or continuous, find domain and range from graphs, points and tables, and write them in interval, inequality and set notation.",
+   "kind": "classroom",
+   "tool": null,
+   "title": "Sense check",
+   "objective": "Decide whether each model’s domain is an interval or a set of whole numbers, and write its domain and range.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 5",
-    "Number-line strip or notebook",
-    "Calculator (optional)"
+    "One set of 3 model cards per pair, from the list below",
+    "Mini whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 30,
+   "assign": "Do Stage 5, Manage the Production Limits, in Frame the Line: all five activities (including the written explanation), the knowledge check and one extra production model, up to the Production Manager badge.",
+   "why": "Students are the production manager of a fictional mountain bike film. They set the budget’s domain and range, switch to whole days only, find a storage model’s limits, read domains and ranges from graphs, points and tables, and explain why the domain isn’t all real numbers, using today’s notation, “interval or set?”, and “smaller first”."
   }
  },
  {
   "id": "alg1.function-notation",
-  "title": "E(d): Function Notation on the Trail",
-  "hook": "What does E(500) = 1,640 mean?",
+  "title": "f of What?",
+  "hook": "One input in, one output out. What makes a rule a function, and how do you name it?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students decide whether a relation is a function, evaluate functions in $f(x)$ notation, solve $f(x) = c$, and interpret statements like $E(500) = 1640$ in context.",
+  "summary": "Students decide whether a relation given as pairs, a table, a description or a graph is a function (one output for each input; the vertical line test), evaluate functions written as f(x), read values from tables and graphs, and interpret statements such as f(3) = 12 in context, ready for Direct the Film in the lab.",
   "standards": [
+   "8.F.A.1",
    "HSF-IF.A.1",
-   "HSF-IF.A.2",
-   "HSF-IF.B.4"
+   "HSF-IF.A.2"
   ],
   "image": null,
   "objectives": [
-   "Decide whether a relation is a function from a table, a set of pairs or a graph.",
-   "Evaluate functions written in $f(x)$ notation.",
-   "Solve equations of the form $f(x) = c$.",
-   "Interpret function notation in a real context."
+   "Decide whether a relation given as pairs, a table, a description or a graph is a function, using “exactly one output for each input” and the vertical line test.",
+   "Evaluate a function written in $f(x)$ notation, including with negative coefficients, and read its values from a table or a graph.",
+   "Interpret a statement such as $f(3) = 12$ in context, and write a described quantity in function notation."
   ],
-  "question": "Why do mathematicians give functions names, and what does a statement like $E(500) = 1640$ tell a rider?",
+  "question": "What makes a rule a function, and what does $f(3)$ really ask?",
   "mtb": {
    "text": [
-    "A ride file is a set of functions of time: distance $D(t)$, elevation $E(t)$, speed $S(t)$. At each moment there is exactly one value of each.",
-    "Function notation is how coaches and data apps talk about a ride precisely: $S(30) = 24$ means “24 km/h at 30 minutes”."
+    "Function notation names what a number depends on. If $W(m)$ is a rider’s water after $m$ minutes, $W(20)$ is the water left after 20 minutes. A fictional bike-shop price list is a function: each service has one price, even if two services cost the same.",
+    "In tonight’s lab, students are in the director’s chair of a fictional mountain bike film. They evaluate its production functions, decide which relations are functions, use a vertical line test, read function values from tables and graphs, and calculate outputs on a director’s dashboard."
    ],
    "pairs": [
     [
-     "$E(d)$",
-     "Elevation after $d$ of trail"
+     "$f(x)$",
+     "A model named by what it depends on: water after $m$ minutes is $W(m)$."
     ],
     [
-     "$S(t)$",
-     "Speed at time $t$"
+     "Input",
+     "Minutes ridden, sessions booked, kilometers."
     ],
     [
-     "Solving $E(d) = c$",
-     "Where on the trail you reach an elevation"
+     "Output",
+     "Water left, total cost, charge remaining."
     ],
     [
-     "Not a function",
-     "A trail that passes the same distance mark at two elevations (impossible)"
+     "Function",
+     "Each input has one output: one price per service."
     ]
    ]
   },
   "activity": {
-   "kind": "lab",
-   "tool": "frame-the-line",
-   "title": "Frame the Line, Stage 6: Direct the Film",
-   "objective": "Evaluate and interpret the production functions of a fictional mountain bike film in $f(x)$ notation, and decide whether a relation is a function.",
+   "kind": "classroom",
+   "tool": null,
+   "title": "Function machines",
+   "objective": "Feed inputs to a secret rule, record the results in function notation, and spot the machine that isn’t a function.",
    "materials": [
-    "One device per pair, with Frame the Line open at Stage 6",
-    "Notebook or two-column chart (input → output)",
-    "Calculator (optional)"
+    "One set of 5 rule cards per pair, from the list below",
+    "Mini whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 7,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "frame-the-line",
+   "minutes": 30,
+   "assign": "Do Stage 6, Direct the Film, in Frame the Line: all seven activities (including the vertical line test and the director’s dashboard), the knowledge check and one extra production function, up to the Film Director badge. Students who finish all six badges may try the Film Producer Certification.",
+   "why": "Students are in the director’s chair of a fictional mountain bike film. They evaluate its production functions, explain that the brackets aren’t multiplication, decide which relations are functions, use the vertical line test and read function values from tables and graphs, using today’s definition, “brackets hold the input” and the interpretation sentences."
   }
  },
  {
