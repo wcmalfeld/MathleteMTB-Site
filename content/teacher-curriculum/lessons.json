@@ -275,6 +275,355 @@
   }
  },
  {
+  "id": "alg1.one-step-equations",
+  "title": "Undo It",
+  "hook": "If you know what was done to a number, can you get the number back?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students treat an equation as a balance, solve one-step equations by doing the inverse operation to both sides (including negative coefficients, decimals and fraction answers), check every solution in the original equation, and write one-step equations from situations, ready for the Setup Garage in the lab.",
+  "standards": [
+   "HSA-REI.A.1",
+   "HSA-REI.B.3",
+   "HSA-CED.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve a one-step equation by doing the inverse operation to both sides, including negative and decimal values.",
+   "Check a solution by substituting it into the original equation, and say whether it is a solution.",
+   "Write a one-step equation from a situation, choosing the operation from the words, then solve it."
+  ],
+  "question": "Why does doing the same thing to both sides keep an equation true, and how do we know which thing to do?",
+  "mtb": {
+   "text": [
+    "A mechanic’s job is full of missing numbers: a total is known, and one part of it isn’t. Written as an equation and undone, the missing amount drops out.",
+    "In tonight’s lab, students are the lead mechanic in a bike workshop. They fill the blanks on fictional setup sheets with one-step equations, check another mechanic’s answers by substituting, and write equations from short workshop stories, including one about suspension sag, written as a percentage (a decimal) of the shock’s stroke."
+   ],
+   "pairs": [
+    [
+     "Equation",
+     "A setup sheet with a blank: a known total and one missing amount."
+    ],
+    [
+     "Inverse operation",
+     "Undoing what happened: parts were added, so subtract them."
+    ],
+    [
+     "Checking a solution",
+     "Checking a mechanic’s number before it goes on the bike."
+    ],
+    [
+     "Percent as a decimal",
+     "A target written as a percentage, such as 40%, is used as $0.40$ in an equation."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Story sort",
+   "objective": "Match one-step stories to equations that use the same numbers, then solve and check each one.",
+   "materials": [
+    "One set of 4 story cards and 4 equation cards per pair (printed from the list below)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-goes-pro",
+   "minutes": 25,
+   "assign": "Do Stage 1, the Setup Garage, in The Dream Line Goes Pro: all four activities, the knowledge check and one sheet of setup problems, up to the Bike Mechanic badge.",
+   "why": "Students are the workshop’s lead mechanic: every blank on a setup sheet is a one-step equation. They use today’s inverse operations, today’s check by substitution, and today’s operation words in a new setting."
+  }
+ },
+ {
+  "id": "alg1.multi-step-equations",
+  "title": "Tidy, Then Undo",
+  "hook": "When several things happen to the unknown, which do you undo first?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students solve equations that need two or more steps: tidy each side first (distribute, combine like terms), then undo addition or subtraction before multiplication or division. They write multi-step equations from situations with a fixed part and a repeated part, and check in the original, ready for the Build Crew in the lab.",
+  "standards": [
+   "HSA-REI.A.1",
+   "HSA-REI.B.3",
+   "HSA-CED.A.1",
+   "8.EE.C.7b"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve equations that need two or more steps, undoing addition or subtraction before multiplication or division.",
+   "Distribute and combine like terms on each side before undoing operations.",
+   "Write a multi-step equation from a situation with a fixed part and a repeated part, solve it, and check it in the original."
+  ],
+  "question": "In what order do we undo the operations in an equation, and why that order?",
+  "mtb": {
+   "text": [
+    "Many real costs have a fixed part and a repeated part: a fee paid once, plus an amount for each hour, ride or item. Set that equal to a budget and you have a two-step equation.",
+    "In tonight’s lab, students join the build crew for their park. They budget a fictional equipment rental (a fixed fee plus an hourly rate), distribute feature packages written with brackets, and solve multi-step construction equations, checking each answer in the original."
+   ],
+   "pairs": [
+    [
+     "Fixed part (constant)",
+     "A fee paid once, such as a booking fee."
+    ],
+    [
+     "Repeated part (coefficient × variable)",
+     "An amount for each hour, ride or package."
+    ],
+    [
+     "Brackets",
+     "A package of items repeated several times: $3(x + 2)$."
+    ],
+    [
+     "Equation",
+     "The total set equal to a budget or a count."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Find the slip",
+   "objective": "Find, name and fix the mistake in three worked solutions, and use a check in the original equation to prove each fix.",
+   "materials": [
+    "Three station posters (printed from the list below)",
+    "Sticky notes or mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-goes-pro",
+   "minutes": 25,
+   "assign": "Do Stage 2, the Build Crew, in The Dream Line Goes Pro: all four activities, the knowledge check and one sheet of crew jobs, up to the Build Engineer badge.",
+   "why": "Students budget and build their park with the same moves as today: a fixed fee plus a rate set equal to a budget, packages written with brackets, tidy then undo, and a check in the original."
+  }
+ },
+ {
+  "id": "alg1.variables-on-both-sides",
+  "title": "When Do They Meet?",
+  "hook": "Two plans, two prices: are they ever equal, never, or always?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students solve equations with the variable on both sides by collecting the variable terms on one side, recognise equations with no solution or infinitely many solutions (and what that means on a graph), and solve “when are they equal” problems, deciding whether the answer fits the situation, ready for the Design Showdown in the lab.",
+  "standards": [
+   "8.EE.C.7a",
+   "8.EE.C.7b",
+   "HSA-REI.B.3",
+   "HSA-CED.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve an equation with the variable on both sides by collecting the variable terms on one side, then check it.",
+   "Recognise an equation with no solution or infinitely many solutions, and explain what each means on a graph.",
+   "Write and solve a “when are they equal” equation from two situations, and decide whether the answer fits the situation."
+  ],
+  "question": "When two quantities change at different rates, how can we tell if and when they will be equal?",
+  "mtb": {
+   "text": [
+    "Planning anything costs money in two ways: a starting amount and a rate. Two quotes for the same job rarely match, so a planner asks: “At what size do the two quotes cost the same? Which is cheaper below that, and above it?” Setting the two expressions equal answers it.",
+    "In tonight’s lab, two design teams quote fictional costs for the student’s park. Students set the quotes equal, solve, and decide whether the quotes cross once, never (same rate) or always (the same plan written two ways), and whether a crossing point that isn’t a whole number of features makes sense."
+   ],
+   "pairs": [
+    [
+     "Each side of the equation",
+     "One team’s quote: a starting amount plus a rate per feature."
+    ],
+    [
+     "One solution",
+     "The number of features at which the quotes cost the same."
+    ],
+    [
+     "No solution",
+     "Same rate per feature, different start: one quote is always more."
+    ],
+    [
+     "Infinitely many",
+     "The same quote written two ways: they always agree."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "The candle problem",
+   "objective": "Find when two changing quantities are equal using a table, a graph and an equation, and see what “never” and “always” look like.",
+   "materials": [
+    "Graph paper or a printed grid (0 to 12 hours, 0 to 30 cm)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-goes-pro",
+   "minutes": 25,
+   "assign": "Do Stage 3, the Design Showdown, in The Dream Line Goes Pro: all four activities, the knowledge check and one sheet of comparisons, up to the Design Analyst badge.",
+   "why": "Students compare two design teams’ quotes for their park: setting them equal, collecting, and deciding between one, none and infinitely many solutions, exactly as in class, then judging whether a crossing point fits a park."
+  }
+ },
+ {
+  "id": "alg1.literal-equations",
+  "title": "One Formula, Many Questions",
+  "hook": "If a formula gives you one quantity, can it give you the others too?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students solve formulas for a chosen letter with the same inverse operations they use on equations (clearing a fraction first), test a rearrangement with numbers, and use rearranged formulas with the right units (hours to minutes, percentages, horizontal run), ready for the Formula Garage in the lab.",
+  "standards": [
+   "HSA-CED.A.4",
+   "HSN-Q.A.1",
+   "HSA-REI.B.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve a formula for a chosen letter, treating the other letters like numbers and undoing operations on both sides.",
+   "Rearrange formulas with a fraction by clearing the denominator first, and test a rearrangement with numbers.",
+   "Substitute into a rearranged formula and give the answer with the right units, converting hours to minutes where needed."
+  ],
+  "question": "Why can one formula answer several different questions?",
+  "mtb": {
+   "text": [
+    "Three formulas come up again and again in this unit’s MTB setting: speed, distance and time; trail grade, the rise as a percentage of the horizontal run; and suspension sag, how much of the shock’s stroke is used when the rider sits on the bike, as a percentage.",
+    "In tonight’s lab, students rearrange those three formulas for each letter and use them with units. All the values are classroom numbers: sag targets depend on the bike, suspension and rider, so they are not setup instructions, and the lab’s grade limit is a fictional project rule, not a trail-building standard."
+   ],
+   "pairs": [
+    [
+     "Solving for a letter",
+     "Turning “how far?” into “how long?” or “how fast?”."
+    ],
+    [
+     "A percentage formula",
+     "Grade and sag both have the form $100 \\times$ part $\\div$ whole."
+    ],
+    [
+     "Units",
+     "Times come out in hours; riders often want minutes."
+    ],
+    [
+     "Horizontal run",
+     "Grade uses the flat distance, not the distance along the trail."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "One formula, three questions",
+   "objective": "Rearrange one formula for each of its letters, and test every form with one set of numbers.",
+   "materials": [
+    "Formula cards, one per pair: $I = Prt$ (simple interest), $D = \\frac{m}{V}$ (density), $A = \\frac{h(a + b)}{2}$ (trapezoid area), $c = \\frac{n}{m}$ (cadence: $n$ pedal turns in $m$ minutes)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 10,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-goes-pro",
+   "minutes": 30,
+   "assign": "Do Stage 4, the Formula Garage, in The Dream Line Goes Pro: all four activities, the knowledge check and one engineering job sheet, up to the MTB Engineer badge.",
+   "why": "Students rearrange the speed, trail-grade and suspension-sag formulas for each letter and use them with units: the same moves, tests and unit checks as today, on real MTB formulas."
+  }
+ },
+ {
+  "id": "alg1.inequalities",
+  "title": "Limits, Not Targets",
+  "hook": "When the answer is “anything up to a limit”, how do we write it?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students write inequalities from limits (at most, at least), solve them with the moves they use for equations, reversing the sign when multiplying or dividing by a negative, graph solutions on a number line with open and closed circles, and solve and graph compound inequalities (and, or), ready for Park Operations in the lab.",
+  "standards": [
+   "HSA-REI.B.3",
+   "HSA-CED.A.1",
+   "HSA-CED.A.3",
+   "7.EE.B.4b"
+  ],
+  "image": null,
+  "objectives": [
+   "Solve one- and multi-step inequalities, reversing the sign when multiplying or dividing by a negative number.",
+   "Graph a solution on a number line, using a closed circle for $\\le$ or $\\ge$ and an open circle for $<$ or $>$.",
+   "Solve and graph compound inequalities, telling an “and” interval from an “or” pair of rays.",
+   "Write an inequality for a real-world limit, and give the values that make sense (whole numbers for counts)."
+  ],
+  "question": "How is solving for a range of answers like solving for one, and where is it different?",
+  "mtb": {
+   "text": [
+    "Real plans live inside limits, not on exact targets: a budget of at most so much, a minimum number of features, a maximum steepness. Each limit is an inequality, and a plan has to pass all of them.",
+    "In tonight’s lab, students keep their park inside a fictional budget and design limits: they write and solve inequalities (including one where dividing by a negative flips the sign), graph solutions on a number line, solve compound inequalities, and check five candidate plans against every condition. The limits are fictional classroom rules, not trail-construction standards."
+   ],
+   "pairs": [
+    [
+     "$\\le$ (at most)",
+     "A budget: spending can be anything up to it."
+    ],
+    [
+     "$\\ge$ (at least)",
+     "A minimum: at least so many features, or so much money left."
+    ],
+    [
+     "Whole-number solutions",
+     "You can’t buy half a package."
+    ],
+    [
+     "Compound inequality",
+     "A value that must stay between two limits."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Human number line",
+   "objective": "Decide whether numbers are solutions of inequalities, including endpoints, “and”, “or”, and what multiplying by $-1$ does to order.",
+   "materials": [
+    "Number cards from $-10$ to $10$ (one per student; double up if needed)",
+    "Tape or a chalk line along the front of the room"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "dream-line-goes-pro",
+   "minutes": 30,
+   "assign": "Do Stage 5, Park Operations, in The Dream Line Goes Pro: all six activities, the knowledge check and one constraint sheet, up to the Park Manager badge. Students who finish all five stages can try the Final Park Engineer Certification.",
+   "why": "Students keep their park inside its limits with today’s tools: writing constraints, solving with and without a flip, number-line graphs, compound inequalities, and checking plans against every condition."
+  }
+ },
+ {
   "id": "alg1.coordinate-plane",
   "title": "Mapping the Bike Park",
   "hook": "Where on the map is the jump line?",
