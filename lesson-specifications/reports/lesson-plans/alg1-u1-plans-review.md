@@ -5,6 +5,9 @@ stage: lesson-plans-review
 verdict: fail            # as first reviewed; after the approved fixes every category passes (see the end)
 fixes_approved_on: 2026-12-14
 fixes_approval_note: "approve all fixes"
+signed_off_by: owner
+signed_off_on: 2026-12-14
+sign_off_note: "Unit 1 plans signed off"
 reviewed_on: 2026-12-14
 reviews: lesson-specifications/reports/lesson-plans/alg1-u1-plans.md
 plans: private-content/lesson-plans/alg1/u1-foundations-of-algebra.mjs   # git-ignored
@@ -164,4 +167,4 @@ render: 4 plans × 1280/390 px, 12 sections each, 0 page errors, 0 overflow;
 
 ## Sign-off (Gate Q)
 
-<!-- the owner's words, then: status published, rebuild, owner uploads with node scripts/admin.mjs lessons-upload -->
+Signed off by the owner on 2026-12-14: “Unit 1 plans signed off”. All four plans are set to `status: 'published'`, and the Teacher Curriculum is rebuilt (45 lessons; check-site 837/837; math check 209/0). The owner uploads them with `node scripts/admin.mjs lessons-upload`.

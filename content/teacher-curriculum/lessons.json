@@ -5,7 +5,7 @@
   "hook": "How can one line of algebra describe every ride?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students meet variables as numbers that can change, name the parts of an expression (variables, coefficients, constants, terms), translate everyday descriptions into expressions, and explain what each part means, ready to write the build plan for their own bike park in the lab.",
   "standards": [
    "6.EE.A.2a",
@@ -74,7 +74,7 @@
   "hook": "Once you know the numbers, what does the expression say?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students substitute values into expressions and formulas, always writing the substitution with brackets before working it out, and evaluate with negatives, fractions and decimals, ready to plan their park’s build in the lab.",
   "standards": [
    "6.EE.A.2c",
@@ -142,7 +142,7 @@
   "hook": "Why does everyone have to do the steps in the same order?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students learn the agreed order of operations (grouping, exponents, multiplication and division left to right, addition and subtraction left to right), including brackets inside brackets and the fraction bar as a grouping symbol, and find the first wrong line in someone else’s working, ready to check the crew’s calculations in the lab.",
   "standards": [
    "5.OA.A.1",
@@ -211,7 +211,7 @@
   "hook": "Which shortcuts always work, and which ones only look like they do?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students sort numbers into natural, whole, integer, rational and irrational, name and use the commutative, associative, identity and inverse properties (and see where they fail), and use the distributive property and like terms to simplify, ready for the lab’s builder’s toolkit.",
   "standards": [
    "8.NS.A.1",

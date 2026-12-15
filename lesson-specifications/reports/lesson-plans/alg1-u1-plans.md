@@ -2,7 +2,7 @@
 course: alg1
 unit: 1
 stage: lesson-plans
-status: approved         # draft → approved (Gate P) → review signed off (Gate Q)
+status: signed-off       # draft → approved (Gate P) → review signed off (Gate Q)
 approved_by: owner
 approved_on: 2026-12-14
 approval_note: "approve the Unit 1 plans"
