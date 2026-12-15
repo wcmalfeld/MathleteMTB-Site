@@ -1995,6 +1995,259 @@
   }
  },
  {
+  "id": "alg1.adding-and-subtracting-polynomials",
+  "title": "Like Terms Only",
+  "hook": "Only like terms combine. Subtracting a polynomial flips every sign inside it, not just the first.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students name polynomials by degree and number of terms, write them in standard form, and tell a polynomial from an expression with a variable in a denominator. They add polynomials by combining like terms (with algebra tiles, then symbols), subtract by distributing the negative to every term, and test a result by substituting a value, ready for Design the Protection Kit in Wrap Lab.",
+  "standards": [
+   "HSA-APR.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Classify a polynomial by its degree and number of terms, and write it in standard form.",
+   "Add polynomials by combining like terms, keeping every exponent the same.",
+   "Subtract polynomials by distributing the negative to every term of the polynomial being subtracted."
+  ],
+  "question": "When can two terms be combined into one, and what does a minus sign in front of a bracket do?",
+  "mtb": {
+   "text": [
+    "Mountain bike frames are often protected with clear film, cut into panels: one for each tube, planned panel by panel. When each panel’s area depends on one design length, the kit’s total area is a sum of polynomials, and the film left over after a batch is a difference.",
+    "In tonight’s lab, students are pattern designers at a fictional frame protection studio. They classify panel cards, add panel areas with algebra tiles, and subtract cut sections from the film stock, distributing every negative."
+   ],
+   "pairs": [
+    [
+     "Adding polynomials",
+     "The total film for two panels is the sum of their area polynomials."
+    ],
+    [
+     "Subtracting polynomials",
+     "Film left over: the stock minus a batch of panels."
+    ],
+    [
+     "Like terms",
+     "Large squares, long strips and small squares of film are counted separately."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Same or not?",
+   "objective": "Test six claimed simplifications by substituting $x = 2$ into both sides, mark each right or wrong, and fix the wrong ones.",
+   "materials": [
+    "One set of 6 cards per pair, cut from the list below (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wrap-lab",
+   "minutes": 15,
+   "assign": "Do Stage 1, Design the Protection Kit, in Wrap Lab (about 10–15 minutes), up to the Pattern Designer badge: classifying the panel cards, combining panels with the tile organizer, the remaining material, distributing the negative, the material kit with its written explanation, and the independent challenge (more panel cards). One night. If Unit 6’s spaced-review nights aren’t finished, they still go only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of tonight’s stage.",
+   "why": "Students are pattern designers at a fictional frame protection studio. They classify panel cards by degree and terms, add panel areas with algebra tiles, and subtract cut sections from the film stock, distributing every negative: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.multiplying-polynomials",
+  "title": "Every Term Times Every Term",
+  "hook": "Split each factor into its terms, multiply every pair, and the area model keeps the count honest.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students multiply a monomial by a polynomial with the distributive property and the exponent rules, multiply two binomials with the area model (FOIL names its four regions), multiply a binomial by a trinomial with a grid, and use the square-of-a-sum and difference-of-squares patterns, explaining the middle term and the cut-out picture, ready for Expand the Graphics in Wrap Lab.",
+  "standards": [
+   "HSA-APR.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Multiply a monomial by a polynomial, using the distributive property and the product rule for exponents.",
+   "Multiply two binomials, and a binomial by a trinomial, with the area model and a grid, then combine like terms.",
+   "Use the patterns $(a + b)^2 = a^2 + 2ab + b^2$ and $(a + b)(a - b) = a^2 - b^2$, and explain where each term comes from."
+  ],
+  "question": "Why does $(x + 10)^2$ have a middle term, and why does $(x + 9)(x - 9)$ lose it?",
+  "mtb": {
+   "text": [
+    "A frame protection panel around a tube junction is often fitted in sections, much as the area model splits a rectangle into parts. A rectangular graphic whose length and width both depend on a design length has an area found by multiplying two binomials.",
+    "In tonight’s lab, students expand the graphic panels for production at a fictional frame protection studio, with the area model, special products and bigger grids."
+   ],
+   "pairs": [
+    [
+     "Area model",
+     "A rectangular graphic split into regions, one for each product."
+    ],
+    [
+     "Square of a sum",
+     "A square graphic: two identical strips plus two squares."
+    ],
+    [
+     "Difference of squares",
+     "A square sheet with a square cut out, rearranged into a rectangle."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Sign detective",
+   "objective": "Match six binomial products to their expansions, find the two expansions with no match, and explain how the signs decide each term.",
+   "materials": [
+    "One set of 6 product cards and 8 expansion cards per pair (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wrap-lab",
+   "minutes": 15,
+   "assign": "Do Stage 2, Expand the Graphics, in Wrap Lab (about 10–15 minutes), up to the Graphics Expansion Specialist badge: the area model (with its prediction), monomials, two binomials, the square of a sum, the difference of squares, more terms, the expansion challenge and the independent challenge (more graphics orders). One night. If Unit 6’s spaced-review nights aren’t finished, they still go only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of tonight’s stage.",
+   "why": "Students expand the graphic panels for production at a fictional frame protection studio, with the area model, the special products and a multiplication grid: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.factoring-expressions",
+  "title": "Undo the Multiplication",
+  "hook": "Factoring runs multiplication backwards, and multiplying back checks every answer.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students factor out the greatest common factor (the greatest number and the smallest power of each shared variable), factor out a common binomial, and factor four-term polynomials by grouping, recognizing when a grouping has no common binomial. They check every factorization by multiplying back and make sure it is complete, ready for Optimize the Cut Sheets in Wrap Lab.",
+  "standards": [
+   "HSA-SSE.A.2"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the greatest common factor of the terms of a polynomial, numbers and variables, and factor it out.",
+   "Factor a four-term polynomial by grouping, taking out a common binomial, and tell when a grouping has none.",
+   "Check a factorization by multiplying back, and say whether it is complete."
+  ],
+  "question": "How do you run multiplication backwards, and how do you know the answer is right?",
+  "mtb": {
+   "text": [
+    "Frame protection panels are cut from sheets of film, and fitting them onto as few sheets as possible is where shared factors help: identical groups of a pattern can be cut together.",
+    "In tonight’s lab, students optimize the cut sheets at a fictional frame protection studio: finding greatest common factors, factoring by grouping, and multiplying back to check every sheet."
+   ],
+   "pairs": [
+    [
+     "Greatest common factor",
+     "A cut sheet split into identical groups of one pattern."
+    ],
+    [
+     "Factoring by grouping",
+     "Two groups of panels that share one design component."
+    ],
+    [
+     "Multiply back",
+     "Check the plan reproduces the whole sheet."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Factor and check",
+   "objective": "Factor six polynomials in pairs, with the partner multiplying back to check each one, and recognize a grouping that doesn’t factor.",
+   "materials": [
+    "The six items on the board or a card",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 7,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wrap-lab",
+   "minutes": 15,
+   "assign": "Do Stage 3, Optimize the Cut Sheets, in Wrap Lab (about 10–15 minutes), up to the Cut Sheet Optimizer badge: the greatest common factor, more complex GCFs, grouping, the grouping workshop, checking by multiplying back, and the independent challenge (more cut sheets). One night. If Unit 6’s spaced-review nights aren’t finished, they still go only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of tonight’s stage.",
+   "why": "Students optimize the cut sheets at a fictional frame protection studio: finding the greatest common factor, factoring by grouping, and multiplying back to check: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.factoring-quadratics",
+  "title": "Find the Pair",
+  "hook": "Two numbers that multiply to one thing and add to another unlock almost every quadratic.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students factor $x^2 + bx + c$ by finding the pair that multiplies to $c$ and adds to $b$, with the sign rules; factor $ax^2 + bx + c$ by multiplying $a \\times c$, splitting the middle term and grouping; recognize perfect-square trinomials and differences of squares; take out a GCF first; and recognize quadratics that don’t factor over the integers, checking every answer by multiplying back, ready for Reverse Engineer the Panel in Wrap Lab.",
+  "standards": [
+   "HSA-SSE.A.2"
+  ],
+  "image": null,
+  "objectives": [
+   "Factor $x^2 + bx + c$ by finding two integers whose product is $c$ and whose sum is $b$.",
+   "Factor $ax^2 + bx + c$ by splitting the middle term with the $a \\times c$ method and grouping.",
+   "Factor perfect-square trinomials and differences of squares, and recognize quadratics that don’t factor over the integers."
+  ],
+  "question": "How can an area polynomial tell you the rectangle’s sides, and when can’t it?",
+  "mtb": {
+   "text": [
+    "A rectangular protection panel’s area, written as a polynomial in one design length, hides its two side lengths. Factoring the area polynomial recovers them, and multiplying back checks the answer.",
+    "In tonight’s lab, students reverse-engineer panels for customers at a fictional frame protection studio: factor pairs, leading coefficients, perfect squares and differences of squares, and one quadratic that doesn’t factor.",
+    "After the last stage, students with all four badges can try the Custom Frame Designer Certification (12 questions, pass mark 10). Mention it at the start of the lesson, so the homework launch only has to point to it."
+   ],
+   "pairs": [
+    [
+     "Factoring $x^2 + bx + c$",
+     "A panel’s area, $x^2 + 11x + 24$, gives its sides $x + 3$ and $x + 8$."
+    ],
+    [
+     "Perfect-square trinomial",
+     "A square panel: both sides the same binomial."
+    ],
+    [
+     "Doesn’t factor",
+     "Not every area polynomial comes from whole-number sides."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Which tool?",
+   "objective": "Sort six polynomials by the factoring method each needs, including any that don’t factor, then factor one of them.",
+   "materials": [
+    "One set of 6 cards per pair (shuffled)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 14,
+   "exit": 4
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wrap-lab",
+   "minutes": 20,
+   "assign": "Do Stage 4, Reverse Engineer the Panel, in Wrap Lab (about 15–20 minutes: 24 items, most of them typed factorizations), up to the Master Pattern Engineer badge: recovering dimensions, the factor pair finder, leading coefficients, perfect squares, differences of squares, the reverse engineering challenge and the independent challenge (more customer panels). One night. If Unit 6’s spaced-review nights aren’t finished, they still go only on evenings with no new lab night (a weekend, or the unit review and test days), never on top of tonight’s stage. Students with all four badges can then try the Custom Frame Designer Certification (12 questions, pass mark 10).",
+   "why": "Students reverse-engineer panels for customers at a fictional frame protection studio: recovering the side lengths from area polynomials with factor pairs, $a \\times c$, perfect squares and differences of squares, and spotting one that doesn’t factor: today’s lesson in a new setting."
+  }
+ },
+ {
   "id": "geo.triangle-classification",
   "title": "The Frame Is Two Triangles",
   "hook": "Why are bike frames built from triangles?",
