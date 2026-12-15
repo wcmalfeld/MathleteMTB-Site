@@ -1298,7 +1298,7 @@ if (/http-equiv="refresh" content="0; url=tutoring\.html"/.test(read('college-be
   check('College & Beyond is hidden and nothing links to it', linksCb.length === 0, linksCb.join(', '));
 }
 const cb = read('college-beyond.html');
-// ---- About page (product-specs/newAboutPage.md) ----
+// ---- About page (product-specs/AboutPage2.md) ----
 const about = read('about.html');
 check('About page has exactly one <h1>, its canonical URL, and is indexable',
   (about.match(/<h1\b/g) || []).length === 1 &&
@@ -1315,7 +1315,8 @@ const deadAbout = aboutLinks.filter(h => !existsSync(root + (h.endsWith('/') ? h
 check('Every internal link on the About page points at a real page', deadAbout.length === 0, deadAbout.join(', '));
 // The PRD's honesty rule: real labs only, and no promises about grades or results.
 check('About page promises no grades or results', !/\bguarantee|raise (your|their) (grades|scores)|test scores? (will|go)|proven to\b/i.test(noComments(about)));
-check('About page names only labs that exist (each "Open … Lab" link goes to learning-lab/)', [...about.matchAll(/class="ab-lab-shot" href="([^"]+)"/g)].every(m => /^learning-lab\/[a-z0-9-]+\/$/.test(m[1]) && existsSync(root + m[1] + 'index.html')));
+const aboutLabs = [...about.matchAll(/class="ab-(?:lab-shot|mtb-card)" href="([^"]+)"/g)].map(m => m[1]);
+check(`About page names only labs that exist (its ${aboutLabs.length} lab cards each go to a real learning-lab/ page)`, aboutLabs.length >= 3 && aboutLabs.every(h => /^learning-lab\/[a-z0-9-]+\/$/.test(h) && existsSync(root + h + 'index.html')));
 check('College & Beyond page has exactly one <h1>', (cb.match(/<h1\b/g) || []).length === 1);
 check('College & Beyond page has its own canonical URL', cb.includes('<link rel="canonical" href="https://www.mathletemtb.com/college-beyond.html">'));
 const anchors = [...cb.matchAll(/href="#([^"]+)"/g)].map(m => m[1]).filter(id => id !== 'main');
