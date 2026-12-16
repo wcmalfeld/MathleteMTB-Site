@@ -2833,6 +2833,266 @@
   }
  },
  {
+  "id": "geo.points-lines-and-planes",
+  "title": "Name Everything First",
+  "hook": "Before geometry measures anything, every point, line and plane gets a name, and the name says what kind of figure it is.",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students name points, lines, rays, segments and planes with the right notation (a ray endpoint first, a plane by three non-collinear points or a script letter), decide where lines and planes meet, and use the basic postulates, ready for Lesson 1, The Drawing Board, in the Drawing Board lab.",
+  "standards": [
+   "HSG-CO.A.1",
+   "4.G.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Name points, lines, rays, segments and planes with the right symbol, writing a ray’s endpoint first.",
+   "Decide whether two lines, two planes, or a line and a plane meet in a point, in a line or not at all.",
+   "Use the basic postulates: two points lie on exactly one line; three non-collinear points lie in exactly one plane; a line through two points of a plane lies in that plane; two planes that meet, meet in a line."
+  ],
+  "question": "How can you describe a figure so exactly that someone who can’t see it could draw it?",
+  "mtb": {
+   "text": [
+    "A bike’s side-view drawing is a plane figure. Before anyone measures it, every point and line on it gets a name.",
+    "In tonight’s lab, students are design interns at a fictional frame studio, labeling the side-view drawing of a fictional prototype bike: its axle line, its ground line, its steering axis and the plane of the frame, and deciding where they meet."
+   ],
+   "pairs": [
+    [
+     "The side view of a bike",
+     "A plane: the whole drawing lies flat in it."
+    ],
+    [
+     "A drawn tube",
+     "A segment: it stops at both ends, but the line it lies on goes on forever."
+    ],
+    [
+     "A wheel axle sticking out of the side view",
+     "A line crossing a plane: it meets the plane in one point."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "The classroom box",
+   "objective": "Name the points, segments, lines and planes of a box-shaped room, and decide where its faces and edges meet.",
+   "materials": [
+    "The box figure (foundation), projected or on one card per pair",
+    "Whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "drawing-board",
+   "minutes": 30,
+   "assign": "Do Lesson 1, The Drawing Board, in Drawing Board, then its knowledge check and independent practice (new drawing sheets, with the points relettered), up to the Plane Reader badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the drawing shows the side view of a fictional bike with its points labeled, the drawing explorer has a 3-D view, and the lab spells center “centre”; in the answer boxes, choose the name with the right symbol (↔ for a line, → for a ray with its endpoint first, a bar for a segment), tick every right option when a question says to tick all, type the number only (the unit is shown beside the box), give the angle or length as well as x when both are asked, and use the hints before the solution. Words in the lab: in the lab’s drawing, the axle line runs through both wheel centers and the bottom bracket, where the cranks turn; the steering axis is the line the fork turns about; the frame plane is the side view; the rear-center is the segment from the rear axle to the bottom bracket (spelled “rear-centre” in the lab). Some sheets name other parts of the bike (stack, reach, seat line, ground trail): read them as points, lines and segments.",
+   "why": "Students name the points, lines, rays, segments and planes in the side view of a fictional bike, decide where its lines and planes meet, and use the postulates: today’s lesson on a new figure."
+  }
+ },
+ {
+  "id": "geo.segments-and-angles",
+  "title": "Parts and Wholes",
+  "hook": "Lengths and angles both add up: the parts make the whole, so a missing part is a subtraction or an equation away.",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students use segment addition to find a whole or a missing part (with x where the parts are expressions) and a part as a percent of the whole, measure angles with a protractor on the right scale, classify them, and use angle addition, ready for Lesson 2, The Geometry Chart, in the Drawing Board lab.",
+  "standards": [
+   "HSG-CO.A.1",
+   "4.MD.C.5",
+   "4.MD.C.6",
+   "4.MD.C.7"
+  ],
+  "image": null,
+  "objectives": [
+   "Use segment addition to find a whole or a missing part, including parts written with x, and find a part as a percent of the whole.",
+   "Measure an angle with a protractor, reading the scale that starts at 0 on the first ray, and classify it as acute, right, obtuse or straight.",
+   "Use angle addition to find a whole angle or a missing part, including parts written with x."
+  ],
+  "question": "If you know the whole and one part, what else do you know?",
+  "mtb": {
+   "text": [
+    "A bike’s geometry chart lists lengths and angles. Some are measured directly; others are worked out by adding or subtracting parts along one line.",
+    "In tonight’s lab, students fill in the blanks on a fictional prototype’s geometry chart: lengths along the axle line and the ground found by segment addition, then the frame’s angles, measured with an on-screen protractor and added at the bottom bracket."
+   ],
+   "pairs": [
+    [
+     "Two lengths along one straight line",
+     "Parts that add up to a whole: segment addition."
+    ],
+    [
+     "A frame angle split by a tube",
+     "An angle split by a ray inside it: angle addition."
+    ],
+    [
+     "One length as a share of another",
+     "A part as a percent of the whole."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Measure and check",
+   "objective": "Measure segments and angles on a drawn sheet, classify the angles, and check that the parts add up to the wholes.",
+   "materials": [
+    "A protractor and a millimeter ruler per pair",
+    "A sheet drawn before class (see the teacher notes), labeled but with no measures shown"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "drawing-board",
+   "minutes": 30,
+   "assign": "Do Lesson 2, The Geometry Chart, in Drawing Board, then its knowledge check and independent practice (new chart sheets), up to the Chart Measurer badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the chart lists the fictional prototype’s lengths in millimeters and its angles in degrees, the protractor and ruler tool measures the drawing and shows both protractor scales, and the lab spells center “centre” and tire “tyre”; in the answer boxes, choose the name with the right symbol (↔ for a line, → for a ray with its endpoint first, a bar for a segment), tick every right option when a question says to tick all, type the number only (the unit is shown beside the box), give the angle or length as well as x when both are asked, and use the hints before the solution, and round a percent to the nearest tenth (a calculator is fine). Words in the lab: the wheelbase is the distance between the two axles; the rear-center and front-center are its parts on each side of the bottom bracket (spelled “centre” in the lab); ground trail is the distance along the ground between where the front tire touches it and where the steering axis meets it (the lab spells tire “tyre”); mm means millimeters, and 10 mm make 1 cm.",
+   "why": "Students find a fictional bike’s wheelbase and ground trail by segment addition, a missing part with x and a part as a percent of the whole, then measure, classify and add the frame’s angles: today’s lesson on a new figure."
+  }
+ },
+ {
+  "id": "geo.angle-relationships",
+  "title": "Pairs That Move Together",
+  "hook": "When one angle changes, its partners change too: supplements and complements move the opposite way, vertical angles move with it.",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students use complementary and supplementary angles, linear pairs and vertical angles to find unknown angles, say how the other angles change when one changes, and write and solve equations when angles are given as expressions, ready for Lesson 3, Slacker by Degrees, in the Drawing Board lab.",
+  "standards": [
+   "7.G.B.5",
+   "HSG-CO.C.9"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the complement and the supplement of an angle, use linear pairs, and convert an angle from horizontal to an angle from vertical.",
+   "Identify vertical angles and linear pairs where two lines cross, explain why vertical angles are equal, and say how each angle changes when one changes.",
+   "Write and solve an equation when two related angles are given as expressions, then substitute back to find the angles."
+  ],
+  "question": "If one of the angles where two lines cross changes, what happens to the other three?",
+  "mtb": {
+   "text": [
+    "A bike’s head angle is the angle between its steering axis and the ground. A smaller head angle is called “slacker”.",
+    "In tonight’s lab, the fictional studio wants its prototype a little slacker. Students follow every angle around the steering axis as the head angle changes, with supplements, complements and vertical angles, then solve angle equations."
+   ],
+   "pairs": [
+    [
+     "The head angle and the angle on the other side of the steering axis",
+     "A linear pair: as one gets smaller, the other gets bigger by the same amount."
+    ],
+    [
+     "The steering axis extended below the ground",
+     "Two crossing lines: vertical angles, which stay equal."
+    ],
+    [
+     "An angle measured from horizontal, and from vertical",
+     "Complementary angles."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Crossing lines",
+   "objective": "Draw two crossing lines, measure all four angles, and find the rules that hold for every pair of crossing lines.",
+   "materials": [
+    "A ruler and a protractor per student",
+    "Plain paper",
+    "A class table on the board: one row per student, with columns for the four angles"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "drawing-board",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Slacker by Degrees, in Drawing Board, then its knowledge check and independent practice (new angle sheets), up to the Angle Finder badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the head-angle slider changes the fictional prototype’s head angle in half-degree steps and the angles around the steering axis update, and one question asks for a written explanation; in the answer boxes, choose the name with the right symbol (↔ for a line, → for a ray with its endpoint first, a bar for a segment), tick every right option when a question says to tick all, type the number only (the unit is shown beside the box), give the angle or length as well as x when both are asked, and use the hints before the solution. Words in the lab: the head angle is the angle between the steering axis and the ground; slacker means a smaller head angle; the seat angle is the seat line’s angle with the horizontal; the stack line is vertical; angles are named with the vertex in the middle, such as ∠PSH with vertex S; the angles where the steering axis crosses the ground are numbered ∠5 to ∠8: upper left, upper right, lower left, lower right.",
+   "why": "Students slacken a fictional bike’s head angle and follow every angle around its steering axis with supplements, complements and vertical angles, then solve angle equations: today’s lesson on a new figure."
+  }
+ },
+ {
+  "id": "geo.parallel-and-perpendicular-lines",
+  "title": "Eight Angles, Two Measures",
+  "hook": "A line crossing two parallel lines makes eight angles with only two measures, and the angles can prove lines are parallel.",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students name the angle pairs a transversal makes with two lines, find their measures when the lines are parallel, use the converses to prove lines parallel or show they are not, and use perpendicular lines, including a perpendicular to two parallels and the distance between them, ready for Lesson 4, Parallel Lines, One Steering Axis, in the Drawing Board lab.",
+  "standards": [
+   "8.G.A.5",
+   "HSG-CO.C.9",
+   "HSG-CO.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Name corresponding, alternate interior, alternate exterior and same-side interior angles, and vertical angles and linear pairs, using ∠1 to ∠8.",
+   "Find all eight angles when the lines are parallel, and use a converse to prove two lines parallel, or show they are not.",
+   "Use perpendicular lines: a line perpendicular to one of two parallel lines is perpendicular to the other, and the distance between parallel lines is measured along a perpendicular."
+  ],
+  "question": "How can you prove two lines are parallel when you can never follow them forever?",
+  "mtb": {
+   "text": [
+    "A bike’s side-view drawing hangs on reference lines: the ground, and a horizontal line above it. Checking that two such lines really are parallel is an angle question.",
+    "In tonight’s lab, the fictional studio’s software draws a reach line it calls horizontal. Students use the angles the steering axis makes with the reach line and the ground to prove the two are parallel, check an intern’s draft that is slightly off, and use perpendicular lines for stack and reach."
+   ],
+   "pairs": [
+    [
+     "The ground line and a horizontal reference line above it",
+     "Two parallel lines."
+    ],
+    [
+     "The steering axis crossing both",
+     "A transversal: it makes eight angles with them."
+    ],
+    [
+     "Stack (a vertical length) and reach (a horizontal length)",
+     "Perpendicular lines."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Parallel or not?",
+   "objective": "Decide from two angle measures whether two lines cut by a transversal are parallel, and name the converse that proves it.",
+   "materials": [
+    "Six cards per group of three, each with the numbered transversal figure (foundation) and two angle measures",
+    "The pair table (foundation) as a reference card"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "drawing-board",
+   "minutes": 30,
+   "assign": "Do Lesson 4, Parallel Lines, One Steering Axis, in Drawing Board, then its knowledge check and independent practice (new transversal sheets), up to the Parallel Prover badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The two review questions below open the unit review. How the lab works: the transversal explorer shows the pair name for any two angles you pick, and can switch to an intern’s draft that is slightly off or add a second transversal; in the answer boxes, choose the name with the right symbol (↔ for a line, → for a ray with its endpoint first, a bar for a segment), tick every right option when a question says to tick all, type the number only (the unit is shown beside the box), give the angle or length as well as x when both are asked, and use the hints before the solution. Words in the lab: the reach line is a horizontal reference line through the top of the head tube; reach is a horizontal length and stack a vertical one; the steering axis is the transversal; the transversal explorer names the pair for any two angles you pick.",
+   "why": "Students prove a fictional bike drawing’s reach line parallel to the ground with the angles the steering axis makes, check a draft that is slightly off, and use perpendicular lines for stack and reach: today’s lesson on a new figure."
+  }
+ },
+ {
   "id": "geo.triangle-classification",
   "title": "The Frame Is Two Triangles",
   "hook": "Why are bike frames built from triangles?",
