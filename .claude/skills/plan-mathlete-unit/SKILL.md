@@ -55,7 +55,11 @@ argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
    - practice, the exit ticket, and the homework with its next-day review
    - Tie each design choice to a principle (P#) in your notes for the report.
    - Keep what was good in an existing plan; rewrite the rest.
-4. **One file per unit:** `private-content/lesson-plans/<course>/u<n>-<unit-slug>.mjs`, exporting an array of plans with `format: 2`, `minutes: 50`, `status: 'review'`. When a topic's old plan lives in another file, remove it from there (the build refuses two plans for one topic).
+4. **One file per unit:** `private-content/lesson-plans/<course>/u<n>-<unit-slug>.mjs`, exporting an array of plans with `format: 2`, `minutes: 50`, `status: 'review'`. When a topic's old plan lives in another file, the build refuses both (two plans for one topic):
+   - **If the old plan is published,** write the new file in `<course>/parked/`, which the build skips. Teachers keep the published plan until Gate Q.
+   - **To build or render the drafts,** swap them in for a moment, then swap back so check-site passes.
+   - **At sign-off,** the old file is retired (renamed, never deleted) and the drafts move up to `<course>/`.
+   - **If the old plan isn't published,** remove it from its file.
 5. **Verify the math.** Write `private-content/lesson-plans/<course>/checks/u<n>.mjs`, which recomputes every numeric answer in the plans (warm-up, checks, guided, practice, exit, homework review, challenge) with the kit's engines in `learning-lab/lesson-kit/` (`frac.js`, `expr.js`, `equation.js`, `stats.js`…), and run it. A typed answer that the script can't recompute is listed in the report as "checked by hand".
 6. **Search for lab overlap:** `node scripts/lesson-plan-overlap.mjs <plans file> <lab id>`. It lists every calculation and decimal used in class that also appears in the lab's `logic/` code.
    - Change every real match.

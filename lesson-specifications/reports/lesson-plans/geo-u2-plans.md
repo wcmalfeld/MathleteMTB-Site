@@ -2,7 +2,10 @@
 course: geo
 unit: 2
 stage: lesson-plans
-status: draft            # draft → approved (Gate P) → review signed off (Gate Q)
+status: approved         # draft → approved (Gate P) → review signed off (Gate Q)
+approved_by: owner
+approved_on: 2026-12-16
+approval_note: "Approved in chat (Gate P): “approve the Unit 2 plans, Unit 3 plans and Trailhead Count spec”"
 written_on: 2026-12-15
 plans: private-content/lesson-plans/geo/u2-reasoning-and-proof.mjs   # git-ignored
 checks: private-content/lesson-plans/geo/checks/u2.mjs               # git-ignored
@@ -21,16 +24,18 @@ There are four format-2 plans, one per topic (`curriculum/lesson-plans/framework
 |---|---|---|---|
 | 2.1 Logical Reasoning | **"Patterns Suggest, Rules Decide":** conjectures from cases; one counterexample; conclusions from one rule or two. Activity: "The kiln log". | Lesson 1, The Log | 1 night, about 30 min |
 | 2.2 Conditional Statements | **"Swap It, Negate It":** if-then form; converse, inverse and contrapositive; which relatives agree; biconditionals and definitions. Activity: "Four cards, one log". | Lesson 2, The Rules | 1 night, about 30 min |
-| 2.3 Geometric Proofs | **"A Reason for Every Line":** naming a property by what changed; a complete proof to read, then missing reasons, then missing statements, then students' own. Activity: "Does it prove it?". | Lesson 3, The Proof | 1 night, about 35 min |
+| 2.3 Geometric Proofs (two class periods) | **"A Reason for Every Line":** naming a property by what changed; a complete proof to read, then missing reasons, then missing statements, then students' own. Activity: "Does it prove it?". | Lesson 3, The Proof | 1 night, about 35 min |
 | 2.4 Congruence Statements | **"The Letters Are the Map":** writing a statement in corresponding order; reading six pairs from it; CPCTC as a reason; solving for a side or an angle. Activity: "Fit one on the other". | Lesson 4, The Mirror | 1 night, about 30 min |
 
-Every plan has a 4-question retrieval warm-up, three checks for understanding, guided examples that fade (model, together, try), 12 or 13 practice problems with 2 about mountain biking, a 3-question exit ticket and 2 next-day review questions from the lab. 2.3 has three guided examples instead of four, so that students have 5 minutes for a whole proof of their own.
+Every plan has a 4-question retrieval warm-up, at least three checks for understanding, guided examples that fade (model, together, try), 12 to 14 practice problems with 2 or 3 about mountain biking, a 3-question exit ticket and 2 next-day review questions from the lab. 2.1 has 13 practice items and 2.2 has 14 (3 about mountain biking). 2.3 has three guided examples instead of four, and four checks (the day-1 close adds one).
+
+**2.3 takes two class periods** (changed after review, fix I2). Its 50-minute timeline is day 1, which stops after Teach 3. Day 2 starts with the third proof and is written out as a 50-minute timeline in the plan's teacher notes, because the plan format holds one timeline per topic. The lab is set after day 2.
 
 | Topic | Stage minutes (total 50) |
 |---|---|
 | 2.1 | 5 / 3 / 8 / 7 / 7 / 7 / 8 / 5 |
-| 2.2 | 5 / 3 / 7 / 8 / 7 / 7 / 8 / 5 |
-| 2.3 | 5 / 3 / 7 / 7 / 7 / 8 / 7 / 6 |
+| 2.2 | 5 / 3 / 7 / 8 / 6 / 9 / 7 / 5 |
+| 2.3 (day 1; day 2 in the notes) | 5 / 3 / 8 / 8 / 8 / 4 / 9 / 5 |
 | 2.4 | 5 / 3 / 8 / 7 / 7 / 7 / 8 / 5 |
 
 **The final.** 2.4's notes mention the Alignment Inspector (12 questions, pass mark 10 on the first try) as a possible unit review. No plan sets it (§5).
@@ -56,16 +61,16 @@ Every plan has a 4-question retrieval warm-up, three checks for understanding, g
 | Inductive or deductive | Guided example 2 |
 | Gauge and frame words | homework assignment |
 
-**Traps taught:** affirm-conclusion, converse-assumed, counter-fits, counter-misses-hypothesis, guide-misread, ignore-rule, ind-ded, inverse-assumed, irrelevant-fact, left-right, misread-log, no-deduction, one-case-true, pattern-is-proof, quarter, whole-not-half.
+**Traps taught** (`quarter` and `whole-not-half` also in a practice item each, after review fix N1)**:** affirm-conclusion, converse-assumed, counter-fits, counter-misses-hypothesis, guide-misread, ignore-rule, ind-ded, inverse-assumed, irrelevant-fact, left-right, misread-log, no-deduction, one-case-true, pattern-is-proof, quarter, whole-not-half.
 
 **Principles used:** P1 and P2 (warm-up), P3 and P5 (three chunks, each with a check), P4 (fading examples), P6 ("why can one case do what a thousand can't?"), P7 (numbers, a table and words), P8 (practice that climbs), P9 (named slips), P10, P11, P12.
 
 ### 2.2 Conditional Statements (`geo.conditional-statements`)
 
 **The arc:**
-- **Warm-up:** a counterexample and a rule read backward (2.1); a quadratic equation (Algebra 1); a midpoint (Unit 1).
+- **Warm-up:** a counterexample and a rule read backward (2.1); a quadratic equation (Algebra 1); segment addition (Unit 1). (Before review it had a midpoint item, but no earlier topic teaches the midpoint; fix I1.)
 - **Launch:** a fictional pool's sign, and what it doesn't say.
-- **Teach 1:** if-then form. **Teach 2:** the three relatives, made with two strips of paper. **Teach 3:** truth values, which relatives agree, biconditionals and definitions.
+- **Teach 1:** if-then form. **Teach 2:** the three relatives, made with two strips of paper. **Teach 3:** truth values and which relatives agree. Biconditionals and definitions, including the midpoint's two conditions, are worked in Guided example 2 (moved after review, fix I2).
 - **Then:** guided examples including a fictional bike park's sign and a mistake to find; four cards tested against the kiln log from 2.1; the exit ticket.
 
 **What the lab lesson asks:** rewriting the gauge's rules; every form of statements about the log, true or false; biconditional definitions; a contrapositive in the student's own words.
@@ -75,10 +80,11 @@ Every plan has a 4-question retrieval warm-up, three checks for understanding, g
 | If-then form, with the condition last or an instruction | Teach 1 |
 | The three relatives, including parts that already say "not" | Teach 2, Guided examples 1 and 4 |
 | True or false against a table | Teach 3, Guided example 3, activity |
-| Biconditionals and definitions with a missing condition | Teach 3, Guided example 2, practice |
+| Biconditionals and definitions with a missing condition | Guided example 2, practice |
+| The midpoint's definition (two conditions) | vocabulary, foundation, Guided example 2 |
 | Gauge, frame and material words | homework assignment |
 
-**Traps taught:** contra-differs, converse-assumed, counter-fits, counter-misses-hypothesis, example-not-definition, guide-misread, half-negated, ignore-rule, inverse-assumed, inverse-contra, irrelevant-fact, missing-condition, one-case-true, overgeneral, swap-hyp-concl.
+**Traps taught** (`overgeneral` also in a practice item, after review fix N1)**:** contra-differs, converse-assumed, counter-fits, counter-misses-hypothesis, example-not-definition, guide-misread, half-negated, ignore-rule, inverse-assumed, inverse-contra, irrelevant-fact, missing-condition, one-case-true, overgeneral, swap-hyp-concl.
 
 **Principles used:** as in 2.1, plus P7 through the paper strips, the circles figure and the table together.
 
@@ -92,6 +98,7 @@ Every plan has a 4-question retrieval warm-up, three checks for understanding, g
 - **Teach 3:** the perpendicular bisector theorem the lab needs, then a proof with its reasons missing.
 - **Guided:** an equation with reasons; a proof with its statements missing, about a fictional trail; then a whole proof of the student's own.
 - **Then:** "Does it prove it?", four paragraphs to judge and one to repair; an exit ticket that ends with a short proof.
+- **Days:** day 1 ends after Teach 3 with a whiteboard check; day 2 starts with the third proof (after review, fix I2).
 
 **What the lab lesson asks:** reasons for three two-column proofs, chosen from a list; properties by name; equations with reasons; a valid paragraph among four; a paragraph proof in the student's own words.
 
@@ -139,6 +146,8 @@ The math check script, `node private-content/lesson-plans/geo/checks/u2.mjs`:
 Geometry Unit 2 plan checks: 659 passed, 0 failed
 ```
 
+After the review fixes (2026-12-16): 702 passed, 0 failed.
+
 It recomputes numbers, truth values, counterexamples, conditional forms, congruence partners and equations with the lab's kit, and looks up most printed answers in the plan. It tests each proof's lines on random lengths and angles that satisfy the given, and its reasons against the lab's list. That is evidence, not a formal proof check.
 
 **Checked by hand only:** if-then rewrites of everyday sentences, open-ended and "explain" answers, the paragraph cards, wording, and whether each stage fits its minutes.
@@ -161,9 +170,18 @@ READ: 0
 
 An earlier run flagged one solving step shared with the lab; the problem was changed. The `--phrases` run lists shared six-word phrases: definitions, theorem and property names, and two lines quoted from the lab to launch the homework.
 
-**Not run:** `build-teacher-curriculum.mjs`, `check-site.mjs` and the render check. The main session builds Units 2 and 3 together. No figure has been seen rendered.
+**Not run by the planner:** `build-teacher-curriculum.mjs`, `check-site.mjs` and the render check. The main session ran them afterwards (below).
 
-**Standards.** The Common Core site couldn't be opened on 2026-12-15 (the network blocked it). HSG-CO.B.7, HSG-CO.C.9 and MP3 were confirmed for the lab's spec on 2026-12-08, and HSG-CO.A.1 in the Unit 1 review. **HSA-REI.A.1 (2.3) hasn't been confirmed against the source.**
+**Standards.** The Common Core site couldn't be opened on 2026-12-15 (the network blocked it). HSG-CO.B.7, HSG-CO.C.9 and MP3 were confirmed for the lab's spec on 2026-12-08, and HSG-CO.A.1 in the Unit 1 review. HSA-REI.A.1 (2.3) was confirmed against the source by the review (2026-12-16).
+
+### Build, render and site checks (main session, 2026-12-16)
+
+- `node scripts/build-teacher-curriculum.mjs`: built with the other units, with no schema errors (85 files, 79 lessons).
+- `node scripts/check-site.mjs`: 839/839 passed.
+- **Render** (`scripts/lesson-plan-render.mjs`, from disk): at first 7 of 8 pages were clean. One answer line in 2.1 was a single formula too wide for a phone, so it was split into two shorter pieces with words between them. Now **8 of 8 clean**.
+- `checks/u2.mjs` after that change: 659 passed, 0 failed.
+- **Figures seen:** the two circles (2.2), the four points on a line and the perpendicular bisector (2.3), and the tick-marked triangles and parallelogram with its diagonal (2.4). All are correct and readable at desktop and phone width.
+- HSA-REI.A.1 (on 2.3) was confirmed later by the review.
 
 ## 4. Lab problems found
 
@@ -173,19 +191,19 @@ None was fixed here; they go to the lab workflow.
 2. **Lesson 3 never leaves a statement blank** and never asks for a student-written two-column proof, although the spec (A6) calls for blank statements too. Class covers both.
 3. **A "predict first" in Lesson 1** stores the "can't tell until we check" option as not right, which sits awkwardly with the lesson's own point about patterns.
 4. **An unused misconception code:** `need-many-counters` belongs to no question.
-5. **One practice letter set** can repeat a congruence statement from the lesson (small).
+5. **One practice letter set** can repeat a congruence statement from the lesson (small: 6 of the lab's 108 Lesson 4 practice sheets).
 6. **Written answers** are saved for a tutor and printed on the student's report. A class teacher sees them only if students bring them, so each plan asks for that.
 
 The lab also writes congruent segments without a bar, and uses m∠ in one question. The plans tell students both.
 
 ## 5. Open questions for the owner
 
-1. **One day or two for Geometric Proofs?** The plan goes from reading a proof to writing one in 50 minutes, and it is tight. Its notes say where to split it. Default: one day.
+1. **One day or two for Geometric Proofs?** Answered: two days (review fix I2, option a, approved 2026-12-16). Still open: day 2 lives in the teacher notes, and the public page says 50 minutes; a real second timeline needs a plan-format change.
 2. **Is 35 minutes fine for the 2.3 homework?** It is the top of the framework's range. Default: yes.
 3. **Should the Alignment Inspector be set as the unit's assessment?** Default: mentioned, not set.
 4. **Is it fine to use the Converse of the Perpendicular Bisector Theorem before it can be proved?** The lab needs it. The plan calls it accepted for now, with the proof possible after Unit 3. Default: yes.
-5. **Standards.** No Common Core code names conditional statements, so 2.1 lists MP3 and 2.2 lists MP3 and HSG-CO.A.1. Default: keep these, and confirm HSA-REI.A.1 before publishing.
+5. **Standards.** No Common Core code names conditional statements, so 2.1 lists MP3 and 2.2 lists MP3 and HSG-CO.A.1. Default: keep these. HSA-REI.A.1 is now confirmed.
 
 ## 6. Approval (Gate P)
 
-<!-- approved_on, approval_note: the owner's words -->
+Approved by the owner on 2026-12-16, in chat: “approve the Unit 2 plans, Unit 3 plans and Trailhead Count spec”. The plans stay in review; next is `/review-mathlete-lesson-plans geometry unit 2`.

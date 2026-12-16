@@ -3093,140 +3093,402 @@
   }
  },
  {
-  "id": "geo.triangle-classification",
-  "title": "The Frame Is Two Triangles",
-  "hook": "Why are bike frames built from triangles?",
+  "id": "geo.logical-reasoning",
+  "title": "Patterns Suggest, Rules Decide",
+  "hook": "A pattern can suggest that something is always true, one case can show that it isn’t, and a rule can make a conclusion certain.",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students classify triangles by sides and by angles, use the triangle inequality to decide which side lengths can form a triangle, and apply both to a mountain bike frame.",
+  "summary": "Students make conjectures from patterns and tables, disprove a conjecture with one counterexample that meets its condition, draw conclusions from a rule and a fact, chain two rules, and spot conclusions that don’t follow, ready for Lesson 1, The Log, in the Center Line lab.",
   "standards": [
-   "7.G.A.2",
-   "HSG-CO.C.10",
-   "HSG-MG.A.1"
+   "MP3"
   ],
   "image": null,
   "objectives": [
-   "Classify a triangle by its sides as scalene, isosceles or equilateral.",
-   "Classify a triangle by its angles as acute, right or obtuse.",
-   "Use the triangle inequality to decide whether three lengths make a triangle.",
-   "Find the possible lengths of a third side."
+   "Make a conjecture from a pattern in numbers or a table of cases, and explain why cases that fit can’t prove it.",
+   "Disprove a conjecture with one counterexample: a case that meets the “every … that …” part and breaks the rest.",
+   "Draw a conclusion from a rule and a fact, chain two rules, and say when nothing follows."
   ],
-  "question": "What makes a triangle a triangle, and why is it the strongest shape for a bike frame?",
+  "question": "What does it take to be certain?",
   "mtb": {
    "text": [
-    "A traditional bike frame is two triangles: the front triangle (top tube, down tube, seat tube) and the rear triangle (seat stays, chainstays, seat tube). Because triangles are rigid, the frame keeps its shape under a rider’s weight and the hits of a trail.",
-    "Frame designers start from side lengths and angles, so the triangle inequality and triangle classification are part of every frame drawing."
+    "A frame alignment gauge is a real shop tool, and its published instructions are rules: each reading on the gauge has one stated meaning.",
+    "In tonight’s lab, students are inspection techs at a fictional bike shop. They look for patterns in its fictional log of frames, find the frame that breaks a conjecture, and use the gauge’s rules to decide what a reading means. The gauge rules are quoted from Park Tool’s published instructions as real examples of if-then rules; Mathlete isn’t affiliated with Park Tool."
    ],
    "pairs": [
     [
-     "Rigid triangle",
-     "A frame that doesn’t flex out of shape"
+     "A log of inspected frames",
+     "A set of cases: they can suggest a conjecture or break one."
     ],
     [
-     "Side lengths",
-     "Tube lengths"
+     "A gauge’s instruction sheet",
+     "Accepted rules: a reading and a rule give a certain conclusion."
     ],
     [
-     "Triangle inequality",
-     "Which tube lengths can actually be joined"
-    ],
-    [
-     "Obtuse angle",
-     "The wide angle at the head tube junction on many frames"
+     "One frame that doesn’t fit the pattern",
+     "A counterexample."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Frame Triangle Investigation",
-   "objective": "Classify the triangles in a mountain bike frame and use the triangle inequality to test frame designs.",
+   "title": "The kiln log",
+   "objective": "Test four conjectures against a table of cases, find a counterexample where there is one, and say what the table can and can’t show.",
    "materials": [
-    "Straws or card strips cut to the lengths below (1 cm = 2 cm of tube)",
-    "Paper fasteners or tape",
-    "Protractor",
-    "A bike or a frame photo (optional)"
+    "The kiln log (foundation), projected or one copy per pair",
+    "Whiteboards"
    ]
   },
   "counts": {
-   "stages": 5,
-   "guided": 5,
-   "practice": 9,
-   "exit": 4
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "center-line",
+   "minutes": 30,
+   "assign": "Do Lesson 1, The Log, in Center Line, then its knowledge check and independent practice (a new log sheet), up to the Counterexample badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the log table lets you add frames and test a conjecture, and “Apply a rule” gives you a reading and asks for the rule and the conclusion. The lab’s inspection log is one tap away under each question that needs it: read the rows, don’t guess. In the answer boxes, pick the one right option, type the number only (the unit is shown beside the box), and use the hints before the solution. One question asks for two or three written sentences: bring them to class. The lab’s first prediction marks one option as right after the log is revealed; if you chose “can’t tell”, say why in class. Words in the lab: alignment gauge: a tool that checks whether the two sides of a frame match; head tube and seat tube: the frame’s front upright tube and the upright tube below the saddle; rear triangle: the back part of the frame, which holds the rear wheel; dropouts: the two slots, left and right, that hold the rear wheel’s axle; hub: the middle of the wheel, which sits between the dropouts; a gap: a space where the gauge doesn’t touch the frame; aligned: the gauge touches the same three places on both sides; right of center, left of center: which way the rear triangle is off; pass the rear-triangle check: the same contacts, or a gap under 2 mm; pass inspection: pass that check and have parallel dropouts. The rules are numbered R1 to R6, and F with a number marks a quoted fact.",
+   "why": "Students make and break conjectures with a fictional shop’s log of frames, then use an alignment gauge’s rules to decide what a reading means: today’s lesson on a new table and new rules."
+  }
+ },
+ {
+  "id": "geo.conditional-statements",
+  "title": "Swap It, Negate It",
+  "hook": "Swap the two parts of an if-then statement, negate them, or do both, and you get three new statements. Only one of them is sure to be as true as the original.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students rewrite sentences in if-then form, write the converse, inverse and contrapositive, decide whether each is true (by a counterexample, or against a table of data), and join a true conditional and its true converse into a biconditional, ready for Lesson 2, The Rules, in the Center Line lab.",
+  "standards": [
+   "MP3",
+   "HSG-CO.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Rewrite a sentence in if-then form, and name its hypothesis and conclusion.",
+   "Write the converse, inverse and contrapositive of a conditional statement, including one that already contains “not”.",
+   "Decide whether a conditional is true, back up “false” with a counterexample, and use the fact that a conditional and its contrapositive always agree.",
+   "Join a true conditional and its true converse into a biconditional, and test a definition both ways."
+  ],
+  "question": "If a statement is true, which of its relatives must be true too?",
+  "mtb": {
+   "text": [
+    "The instructions for a frame alignment gauge are written as if-then statements: if the gauge touches here and leaves a gap there, then the frame is off to one side.",
+    "In tonight’s lab, students rewrite those rules in if-then form, turn each one every way round, and check statements about a fictional shop’s frames against its log. The rules are quoted from Park Tool’s published instructions as real examples of if-then rules; Mathlete isn’t affiliated with Park Tool."
+   ],
+   "pairs": [
+    [
+     "A gauge’s instruction",
+     "A conditional: the reading is the hypothesis, its meaning is the conclusion."
+    ],
+    [
+     "Reading an instruction backward",
+     "The converse: it may or may not be true."
+    ],
+    [
+     "One frame in the log that breaks a statement",
+     "A counterexample: the statement is false."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Four cards, one log",
+   "objective": "Write all four forms of a statement, test each against a table of cases, and see which forms always agree.",
+   "materials": [
+    "The kiln log (foundation), projected or one copy per group",
+    "Four index cards per group for each statement",
+    "A results table on the board: one row per statement, one column per form"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 14,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "center-line",
+   "minutes": 30,
+   "assign": "Do Lesson 2, The Rules, in Center Line, then its knowledge check and independent practice (a new rule sheet), up to the Contrapositive badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the statement builder writes any form of a statement for you and checks it against the log of ten frames. The lab’s inspection log is one tap away under each question that needs it: read the rows, don’t guess. “True in the log” means that no frame in the log breaks the statement. In each question pick the one right option; read every word, because the options differ by a single “not”; and use the hints before the solution. One question asks for a contrapositive in your own words: bring it to class. Words in the lab: R1 to R6 are the gauge’s rules and S1 and S2 are statements about the log; FAI-2 and FFG-2 are the names of two gauges; cold-set means bent on purpose to correct a frame; carbon fiber, aluminum, steel and titanium are frame materials; a fork holds the front wheel; thru axles are one kind of wheel axle; head tube and seat tube: the frame’s front upright tube and the upright tube below the saddle; rear triangle: the back part of the frame, which holds the rear wheel; dropouts: the two slots, left and right, that hold the rear wheel’s axle; hub: the middle of the wheel, which sits between the dropouts.",
+   "why": "Students rewrite an alignment gauge’s rules in if-then form, write their converses, inverses and contrapositives, and test statements about a fictional shop’s frames against its log: today’s lesson on new statements."
+  }
+ },
+ {
+  "id": "geo.geometric-proofs",
+  "title": "A Reason for Every Line",
+  "hook": "A proof starts from what you’re given, gives a reason for every line, and ends with what you set out to show. Nobody has to take your word for anything.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students name the property behind each step, read a complete two-column proof, supply missing reasons, then missing statements, then write a short proof of their own, and tell a valid paragraph proof from one that is circular, only tests examples or skips a reason, ready for Lesson 3, The Proof, in the Center Line lab. The topic takes two class periods, and the lab follows the second.",
+  "standards": [
+   "HSG-CO.C.9",
+   "HSA-REI.A.1",
+   "MP3"
+  ],
+  "image": null,
+  "objectives": [
+   "Name the property of equality or congruence that justifies a step, by saying exactly what changed.",
+   "Complete a two-column proof by supplying its missing reasons and statements, then write a short one from the given to the goal.",
+   "Read and write a proof as a paragraph, and spot an argument that assumes what it proves, only tests examples, or skips a reason."
+  ],
+  "question": "What turns “it looks true” into “it must be true”?",
+  "mtb": {
+   "text": [
+    "To find the center line of a bike, one published shop guide (Park Tool’s) says to divide the hub width by two. A proof shows why that works for every hub, not just the ones somebody has measured.",
+    "In tonight’s lab, students prove that rule for a fictional shop’s customer, then prove that a frame’s center line runs halfway between the left and right sides. Park Tool is named as a source; Mathlete isn’t affiliated with it."
+   ],
+   "pairs": [
+    [
+     "The middle of a hub",
+     "The midpoint of a segment."
+    ],
+    [
+     "A part the same distance from the left and right sides",
+     "A point equidistant from the ends of a segment: it lies on the perpendicular bisector."
+    ],
+    [
+     "Showing a customer why a rule works",
+     "A proof: a reason for every step."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Does it prove it?",
+   "objective": "Judge four paragraph arguments for the same statement, say what each one is missing, if anything, and repair one.",
+   "materials": [
+    "The four paragraph cards, one set per pair (copy them from the teacher notes)",
+    "The foundation’s paragraph proof, as a model",
+    "Paper for the rewrite"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 3,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "center-line",
+   "minutes": 35,
+   "assign": "Do Lesson 3, The Proof, in Center Line, then its knowledge check and independent practice (new hubs), up to the QED badge: about 35 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the proof bench shows a two-column proof with a list of reasons to choose from for each blank, marks each row when you press Check, and can read your proof back as a paragraph. “Of Equality” goes with =, and “of Congruence” with ≅; the lab writes congruent segments without a bar. In the number boxes, type the number only (the unit is shown beside the box; halves are fine as decimals). Use the hints before the solution. One question asks you to write a paragraph proof: bring it to class. Words in the lab: hub: the middle of the wheel; its width is measured between L and R, the faces of the left and right dropouts (the slots that hold the wheel’s axle); M: the hub’s midpoint; center line: the line through the middle of the bike; stay: one of the frame’s thin rear tubes (SL on the left and SR on the right in the lab’s drawing); template length T: the length each stay is compared with; S and H: the places where the gauge touches the seat tube and the head tube; spacer stack: rings that fill a gap.",
+   "why": "Students prove that a bike’s center line is half the hub width from each side, then prove where that line runs, choosing a reason for every step: today’s lesson on a new figure."
+  }
+ },
+ {
+  "id": "geo.congruence-statements",
+  "title": "The Letters Are the Map",
+  "hook": "One short line, △ACE ≅ △YWJ, holds six facts. You don’t need a picture to read them: the order of the letters tells you everything.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students write a congruence statement with its letters in matching order, read all six pairs of corresponding parts from it, use CPCTC as a reason in a proof, and solve for a missing length or angle, ready for Lesson 4, The Mirror, in the Center Line lab.",
+  "standards": [
+   "HSG-CO.B.7"
+  ],
+  "image": null,
+  "objectives": [
+   "Write a congruence statement whose letters are in corresponding order, and decide whether two statements say the same thing.",
+   "Read the six pairs of corresponding parts from a statement alone, and use CPCTC only after the triangles are known to be congruent.",
+   "Use congruent triangles to find a missing length or angle, and answer the question that was asked."
+  ],
+  "question": "How can one short line tell you six facts about two triangles?",
+  "mtb": {
+   "text": [
+    "If a bike frame is straight, its left side and right side match like a reflection. In tonight’s lab, each side is modeled as a triangle, and the two triangles share one side, along the middle of the frame.",
+    "A congruence statement tells a mechanic which measurement on the left to compare with which one on the right. Mixing up the order compares the wrong parts."
+   ],
+   "pairs": [
+    [
+     "Left and right sides of a straight frame",
+     "Two congruent triangles that share a side."
+    ],
+    [
+     "Which left measurement goes with which right one",
+     "Corresponding parts, read from the order of the letters."
+    ],
+    [
+     "The side both triangles use",
+     "A shared side: it is congruent to itself (reflexive property)."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Fit one on the other",
+   "objective": "Write a congruence statement by fitting one cut-out on another, then use someone else’s statement, with no triangles in sight, to list corresponding parts and predict a measurement.",
+   "materials": [
+    "For each pair of students: two congruent scalene triangles cut from paper, each corner lettered inside, with six different letters and some triangles flipped (cut two layers together, and letter one of them on the back)",
+    "A ruler and a protractor per pair",
+    "Scrap paper"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "center-line",
+   "minutes": 30,
+   "assign": "Do Lesson 4, The Mirror, in Center Line, then its knowledge check and independent practice (new statements), up to the Mirror Match badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The two review questions below open the unit review. How the lab works: type a congruence statement with the △ and ≅ keys beside the box (or type =~ for ≅), capital letters, vertices in order. For a side, type its two letters; the lab writes sides without a bar. m∠HSL means the measure of ∠HSL. In the number boxes, type the number only (the unit is shown beside the box). Some questions have no drawing, on purpose: read the letters. Use the hints before the solution. One question asks for a paragraph in your own words: bring it to class. Words in the lab: H and S: points on the head tube and the seat tube, at the front and in the middle of the frame; L and R: the left and right dropouts, the slots that hold the rear wheel; stay: one of the frame’s thin rear tubes (SL on the left, SR on the right); HS: the side that both triangles share.",
+   "why": "Students write and read congruence statements for the two sides of a frame, including the shared side, use CPCTC in a proof and solve for lengths and angles: today’s lesson on new triangles."
+  }
+ },
+ {
+  "id": "geo.triangle-classification",
+  "title": "Two Names for Every Triangle",
+  "hook": "A triangle gets one name from its sides and one from its angles. But three lengths don’t always make a triangle at all.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students classify triangles by their sides and by their angles, from angle measures or from three side lengths, and use the triangle inequality to decide whether three lengths make a triangle and what the third side could be, ready for Lesson 1, The Cut List, in the Panel Point lab.",
+  "standards": [
+   "7.G.A.2",
+   "8.G.B.6"
+  ],
+  "image": null,
+  "objectives": [
+   "Classify a triangle by its sides as equilateral, isosceles or scalene, giving the most exact name.",
+   "Classify a triangle by its angles as acute, right or obtuse, from its angle measures or from its three side lengths.",
+   "Use the triangle inequality to decide whether three lengths make a triangle, and to find the possible lengths of a third side."
+  ],
+  "question": "What do three side lengths tell you about a triangle before you draw it?",
+  "mtb": {
+   "text": [
+    "Some trail bridges are side-truss bridges: the deck runs between two long frames called trusses, one on each side. A truss is built from straight pieces called chords, posts and diagonals, and they divide it into triangles.",
+    "In tonight’s lab, students are the layout lead for a fictional trail crew replacing a washed-out creek crossing. They name the triangles in the truss and check that every set of lengths on the cut list can make a triangle. The bridge, the trail and the numbers are fictional."
+   ],
+   "pairs": [
+    [
+     "Three side lengths",
+     "Three pieces on a cut list that should meet at their ends."
+    ],
+    [
+     "A right triangle",
+     "An upright post, a level chord and the diagonal between them."
+    ],
+    [
+     "The triangle inequality",
+     "A check, before cutting, that the pieces can meet."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Build it or not",
+   "objective": "Predict whether three lengths make a triangle, test the prediction with paper strips, and name each triangle by its sides and by its angles.",
+   "materials": [
+    "Paper strips about 1 cm wide, cut before class to the lengths in the teacher notes, two sets per pair",
+    "Whiteboards",
+    "Calculators (optional)"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 1, The Cut List, in Panel Point, then its knowledge check and independent practice (new cut lists), up to the Cut List Checker badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: a point’s name is a letter and a number, so U0, L0 and L1 are three points, U0L1 is the segment between two of them, and △U0L0L1 is one triangle; the triangle builder joins three lengths if they can meet and shows the gap if they can’t; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a truss is the long side frame of the bridge, and a member is one straight piece of it; the top and bottom chords are level, the posts are upright, and a diagonal slants across a panel (one section of the truss); the cut list is the list of lengths to cut, and an offcut is a leftover piece; a Warren panel is a triangle with three equal sides, and the “shallow Warren” is a wide, flat one; ft means feet. Tags such as F3 or F6 are the numbers of the lab’s sources.",
+   "why": "Students name the triangles in a fictional trail bridge by their sides and their angles, then use the triangle inequality to check its cut list: today’s lesson on a new drawing."
   }
  },
  {
   "id": "geo.triangle-angle-relationships",
-  "title": "Angles in the Front Triangle",
-  "hook": "Know two angles, know the frame",
+  "title": "Know Two, Know Three",
+  "hook": "Tear the corners off any paper triangle and they always fit along a straight line. That one fact finds almost every missing angle.",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students use the triangle angle sum theorem, the exterior angle theorem and the base angles of isosceles triangles to find missing angles, including the angles in a bike frame.",
+  "summary": "Students find missing angles with the angle sum, the exterior angle and the base angles of an isosceles triangle, with numbers and with equations, and say why each rule is true, ready for Lesson 2, Reading the Angles, in the Panel Point lab.",
   "standards": [
-   "HSG-CO.C.10",
    "8.G.A.5",
-   "HSG-MG.A.1"
+   "HSG-CO.C.10"
   ],
   "image": null,
   "objectives": [
-   "Use the triangle angle sum theorem to find a missing angle.",
-   "Use the exterior angle theorem.",
-   "Use the base angles theorem for isosceles triangles.",
-   "Write and solve equations for unknown angles."
+   "Find a missing angle of a triangle from the angle sum, and explain why the sum is 180°.",
+   "Find an exterior angle from its two remote interior angles, and work backward from it.",
+   "Find the angles of an isosceles triangle from its base angles or its apex.",
+   "Write and solve an equation from an angle relationship, then give the angle that was asked for."
   ],
-  "question": "Why does knowing two angles of a triangle always tell you the third?",
+  "question": "How few angles do you need to know to find all the rest?",
   "mtb": {
    "text": [
-    "A frame’s front triangle has an angle at the head-tube junction, one at the seat cluster and one at the bottom bracket. Designers choose two; the angle sum fixes the third.",
-    "Riders talk about “head angle” and “seat angle”, measured from the ground rather than inside the triangle, but they’re linked to the triangle’s angles by straight-angle and parallel-line facts."
+    "In a truss, where two or more pieces meet is called a panel point. The angles there have to match the drawing, or the next piece won’t land where it should. Nobody needs to measure all of them: two angles of a triangle give the third.",
+    "In tonight’s lab, students work from a drawing of one truss and find the angles it leaves out, including at corners where one piece runs on past the joint. The bridge, the trail and the numbers are fictional."
    ],
    "pairs": [
     [
-     "Angle sum = 180°",
-     "Two frame angles fix the third"
+     "The angle sum",
+     "Two angles read from the drawing give the third."
     ],
     [
-     "Exterior angle",
-     "An angle measured outside the frame triangle"
+     "An exterior angle",
+     "The angle between a diagonal and a chord that runs on past the joint."
     ],
     [
-     "Isosceles base angles",
-     "A symmetric triangular truss"
-    ],
-    [
-     "Equation in $x$",
-     "A design spec with an unknown"
+     "Base angles",
+     "The two matching angles of a panel with two equal sides."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Frame Angle Detectives",
-   "objective": "Use triangle angle theorems to find the missing angles in a simplified bike frame.",
+   "title": "Angle chase",
+   "objective": "Find every angle in a figure made of two triangles, with a reason for each, and confirm one of them by a second route.",
    "materials": [
-    "The frame data below drawn on the board",
-    "Protractor (to check)",
-    "Calculator"
+    "The angle chase figure (at the end of the lesson foundation), projected or copied onto the board",
+    "Whiteboards or paper"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 2, Reading the Angles, in Panel Point, then its knowledge check and independent practice (new angle sheets), up to the Angle Reader badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: angles on the drawing are rounded to the nearest degree; an angle such as ∠U0L1L0 is named by three points, with its corner in the middle; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a panel point is a joint where pieces of the truss meet; a chord is a level piece along the top or bottom, a post is upright, and a diagonal slants between them; the apex is the corner between two equal sides; the deck is the surface you ride on; an outrigger is the sloping support that holds the side truss upright: a post, a floor beam (the level beam under the deck) and a brace between them, and the brace’s foot is where the brace meets the floor beam.",
+   "why": "Students find the angles a fictional bridge drawing leaves out, with the angle sum, exterior angles and base angles: today’s rules on a new figure."
   }
  },
  {
   "id": "geo.triangle-congruence",
-  "title": "Identical Frames: Triangle Congruence",
-  "hook": "How do builders know two triangles are exactly the same?",
-  "minutes": 55,
+  "title": "How Little Is Enough?",
+  "hook": "A triangle has six parts. Three of them can be enough to copy it exactly, if you choose the right three.",
+  "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students learn the SSS, SAS, ASA, AAS and HL congruence shortcuts, choose the right one, write short proofs, and use congruent triangles (CPCTC) to find measures.",
+  "summary": "Students decide whether three matching parts prove two triangles congruent (SSS, SAS, ASA, AAS, HL) or not (SSA, AAA), write a short proof using only the facts it needs, and use the matching order to find lengths and angles, ready for Lesson 3, Matching Panels, in the Panel Point lab.",
   "standards": [
    "HSG-CO.B.7",
    "HSG-CO.B.8",
@@ -3234,187 +3496,204 @@
   ],
   "image": null,
   "objectives": [
-   "Identify which congruence shortcut (SSS, SAS, ASA, AAS, HL) applies, or that none does.",
-   "Write a congruence statement with corresponding vertices in order.",
-   "Prove two triangles congruent in a two-column proof.",
-   "Use CPCTC to find missing sides and angles."
+   "Name the criterion that proves two triangles congruent: SSS, SAS, ASA, AAS or HL.",
+   "Explain why SSA and AAA are not enough.",
+   "Write a short two-column proof that two triangles are congruent, using only the facts it needs.",
+   "Use the order of the letters in a congruence statement to find matching lengths and angles."
   ],
-  "question": "What is the least information that guarantees two triangles are identical?",
+  "question": "Which three measurements would you send someone so that they could build exactly your triangle?",
   "mtb": {
    "text": [
-    "A bike’s left and right rear triangles (seat stays and chainstays on each side) must be congruent, or the rear wheel sits crooked and the bike pulls to one side. Frame builders check this on a jig.",
-    "A builder doesn’t measure everything: measuring three tube lengths (SSS) or two tubes and the angle between them (SAS) on each side is enough to guarantee the two sides match."
+    "Push sideways on the corner of a frame made of four pieces joined by single pins, and it leans into a new shape, although no piece has changed length. A frame of three pieces can’t do that: three side lengths allow only one triangle. That is SSS, and it is one reason trusses are made of triangles.",
+    "In tonight’s lab, students check that the triangular panels of a fictional trail bridge are exact copies, using as few measurements as they can. The bridge, the trail and the numbers are fictional."
    ],
    "pairs": [
-    [
-     "Congruent triangles",
-     "Left and right rear triangles"
-    ],
     [
      "SSS",
-     "Measure all three tube lengths on each side"
+     "Three pieces of fixed length give one possible triangle."
     ],
     [
-     "SAS",
-     "Two tubes and the angle where they join"
+     "Congruent triangles",
+     "Two panels cut to be exact copies, even if one is turned or flipped."
     ],
     [
-     "CPCTC",
-     "If the triangles match, the dropouts line up"
-    ]
-   ]
-  },
-  "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "The Frame Jig Check",
-   "objective": "Decide, from a builder’s measurements, whether a bike’s left and right rear triangles are guaranteed to be congruent.",
-   "materials": [
-    "The case cards below",
-    "Ruler and protractor (for the construction check)"
-   ]
-  },
-  "counts": {
-   "stages": 5,
-   "guided": 4,
-   "practice": 9,
-   "exit": 4
-  }
- },
- {
-  "id": "geo.similar-triangles",
-  "title": "How Tall Is That Tree?",
-  "hook": "Measuring what you can’t reach with similar triangles",
-  "minutes": 55,
-  "grade": null,
-  "status": "published",
-  "summary": "Students prove triangles similar using AA, SAS~ and SSS~, set up proportions between corresponding sides, and use shadows to measure a tree for a trail feature.",
-  "standards": [
-   "HSG-SRT.A.2",
-   "HSG-SRT.A.3",
-   "HSG-SRT.B.5"
-  ],
-  "image": null,
-  "objectives": [
-   "Prove triangles similar using AA, SAS~ or SSS~.",
-   "Write a similarity statement and the scale factor.",
-   "Use proportions to find missing side lengths.",
-   "Solve indirect-measurement problems with shadows."
-  ],
-  "question": "How can you measure the height of something you can’t climb?",
-  "mtb": {
-   "text": [
-    "Trail crews often need the height of a tree before building near it, or deciding whether a fallen trunk will reach across a gully. Shadows and similar triangles give that height with just a tape measure.",
-    "Scale models of jumps and trail features are similar figures too: a 1:10 model has every length one tenth of the real feature, and every angle the same."
-   ],
-   "pairs": [
-    [
-     "AA similarity",
-     "Rider and tree in the same sunlight"
-    ],
-    [
-     "Scale factor",
-     "Shadow of tree ÷ shadow of rider"
-    ],
-    [
-     "Proportion",
-     "Tree height from a rider’s height"
-    ],
-    [
-     "Similar figures",
-     "A scale model of a jump"
+     "Corresponding parts",
+     "The pieces and corners that line up when one panel is laid on the other."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Measure the Trail Tree",
-   "objective": "Use shadows and similar triangles to estimate the height of a tall object near the school (or a model indoors).",
+   "title": "Same recipe, same triangle?",
+   "objective": "Predict whether a set of three measurements allows only one triangle, then test the prediction by drawing and comparing.",
    "materials": [
-    "Tape measures (at least 10 m)",
-    "A sunny day, or a lamp and objects indoors",
-    "Recording sheet",
-    "Calculator"
+    "Rulers, protractors and compasses",
+    "Paper and scissors",
+    "The four recipes on the board"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Matching Panels, in Panel Point, then its knowledge check and independent practice (new matching sheets), up to the Panel Matcher badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the sign ≅ means “is congruent to”; a statement such as △K1K2K3 ≅ △N1N2N3 matches the points in order: K1 with N1, K2 with N2, K3 with N3; when a proof asks for facts, choose only the ones its criterion needs; one question asks for a written reason, so name a criterion in your sentence; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a panel is one section of the truss; a post is an upright piece and a diagonal a slanted one; a brace is a piece added to stop a frame from leaning; an outrigger is the sloping support that holds the side truss upright, and its floor beam is the level beam under the deck; the mirror panel is the matching panel at the other end of the truss, flipped; hinged means joined by a pin that can turn.",
+   "why": "Students decide which panels of a fictional bridge must be exact copies, and prove it from as few facts as possible: today’s criteria on a new drawing."
+  }
+ },
+ {
+  "id": "geo.similar-triangles",
+  "title": "Same Shape, Any Size",
+  "hook": "A scale model, an enlarged photo and the shadow of a tree have the same idea behind them: the size changes, the shape doesn’t.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students find and use scale factors, prove triangles similar (AA, SSS and SAS similarity, and a line parallel to a side), and find lengths they can’t measure with scale models and shadows, ready for Lesson 4, The Scale Model, in the Panel Point lab.",
+  "standards": [
+   "HSG-SRT.A.2",
+   "HSG-SRT.A.3",
+   "HSG-SRT.B.5",
+   "7.G.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the scale factor between similar triangles, in the right direction, and use it to find lengths.",
+   "Decide whether two triangles are similar by AA, SSS similarity or SAS similarity.",
+   "Find lengths cut off by a line parallel to one side of a triangle.",
+   "Use a scale such as 1:30, and shadows, to find lengths that can’t be measured directly."
+  ],
+  "question": "How can you find a length that you can’t reach with a tape measure?",
+  "mtb": {
+   "text": [
+    "A small model lets people look at a whole design before anything is cut. It only tells the truth if every length uses the same scale, so each triangle of the model is similar to the real one.",
+    "In tonight’s lab, students check a scale model of a fictional trail bridge, find where a level railing crosses a sloping piece, and work out a height from a shadow. The bridge, the trail and the numbers are fictional."
+   ],
+   "pairs": [
+    [
+     "Scale factor",
+     "The one number that links every length of the model to the real bridge."
+    ],
+    [
+     "A line parallel to a side",
+     "A level railing that crosses a post and a diagonal."
+    ],
+    [
+     "Height ÷ shadow",
+     "The same for every upright object on level ground at one moment."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Everyone’s triangle",
+   "objective": "Show that two angles fix the shape of a triangle: every triangle in the room has the same side ratios, whatever its size.",
+   "materials": [
+    "Rulers and protractors",
+    "Paper",
+    "Calculators",
+    "A class table on the board: base, shortest ÷ longest, shortest ÷ base"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 4, The Scale Model, in Panel Point, then its knowledge check and independent practice (new model sheets), up to the Scale Modeler badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the sign ~ means “is similar to”, and SSS~ and SAS~ are the similarity versions of SSS and SAS; the real bridge is in feet and the model in inches, so turn feet into inches first; decimals are fine; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: depth is the height of the truss; a panel’s length is measured along the level chord; a post is upright and a diagonal slants; the railing is the level bar riders could lean on, parallel to the deck (the riding surface). Tags such as F6 are the numbers of the lab’s sources.",
+   "why": "Students check a fictional bridge against its scale model, find lengths cut off by a level railing, and find a height from a shadow: today’s three tools on new figures."
   }
  },
  {
   "id": "geo.pythagorean-theorem",
   "title": "How Long Is the Trail, Really?",
-  "hook": "The surface length is the hypotenuse",
+  "hook": "Distance measured on a map is horizontal, because the map is flat. A right triangle shows how long a climbing trail really is, and tells you whether a corner is truly square.",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students use $a^2 + b^2 = c^2$ to find missing sides of right triangles, use the converse to test for right angles, and compare a trail’s horizontal run with its length along the surface.",
+  "summary": "Students find a missing side of a right triangle, use the converse to test whether a corner is square, too tight or too open, write roots in simplest form, and find the diagonal of a box, ready for Lesson 5, Sizing the Diagonals, in the Panel Point lab.",
   "standards": [
+   "8.G.B.6",
    "8.G.B.7",
-   "8.G.B.8",
-   "HSG-SRT.C.8"
+   "HSG-SRT.C.8",
+   "HSA-REI.B.4"
   ],
   "image": null,
   "objectives": [
-   "Find a missing side of a right triangle with the Pythagorean theorem.",
-   "Use the converse to decide whether a triangle is right.",
-   "Solve distance and length problems in context.",
-   "Compare a trail’s horizontal distance with its surface length."
+   "Find the hypotenuse or a leg of a right triangle, as a decimal or in simplest root form.",
+   "Use the converse to decide whether a corner is right, acute or obtuse from three lengths.",
+   "Find the diagonal of a rectangle and of a box.",
+   "Set up and solve a quadratic equation for the legs of a right triangle, and reject a length that can’t be."
   ],
-  "question": "If you know how far a trail goes across and how far it climbs, how long is it?",
+  "question": "How can three lengths tell you whether a corner is square?",
   "mtb": {
    "text": [
-    "Maps measure horizontal distance; your tyres roll the surface distance. The surface length is the hypotenuse of the rise and the run.",
-    "On ordinary trail grades the difference is tiny (about 2% at a 20% grade, 0.5% at 10%), which is why riders and maps can usually ignore it, and why slope calculations with either distance are close."
+    "Distance measured on a map is horizontal: the map is flat. The climb is the other leg of a right triangle, and the trail surface is the hypotenuse. On most slopes the extra length is surprisingly small.",
+    "In tonight’s lab, students size the diagonals of a fictional trail bridge, test whether corners are square from three measurements, and find the longest straight line through a box. The bridge, the trail and the numbers are fictional."
    ],
    "pairs": [
     [
      "Legs",
-     "Horizontal run and rise"
+     "The distance across on the map, and the height climbed."
     ],
     [
      "Hypotenuse",
-     "Distance along the trail surface"
+     "The length of the trail surface, or of a diagonal brace."
     ],
     [
-     "Converse",
-     "Checking a jump ramp is square to the ground"
-    ],
-    [
-     "3-4-5 triple",
-     "Builders’ trick for a right angle"
+     "The converse",
+     "Three measurements that show whether a corner is square."
     ]
    ]
   },
   "activity": {
-   "kind": "problem",
+   "kind": "classroom",
    "tool": null,
-   "title": "Grade Versus Surface Length",
-   "objective": "Calculate how much longer a trail’s surface is than its horizontal run, for a range of grades.",
+   "title": "Is it square?",
+   "objective": "Decide whether a corner is a right angle using only length measurements.",
    "materials": [
-    "Calculator",
-    "The table below"
+    "Rulers marked in millimeters",
+    "A sheet per pair with three corners drawn, as in the teacher notes",
+    "Calculators",
+    "One real corner per pair: a desk, a folder or a door frame"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Sizing the Diagonals, in Panel Point, then its knowledge check and independent practice (new tape sheets), up to the Diagonal Sizer badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: type a square root exactly (3√7, or 3sqrt(7) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; when a question asks for a√b, type the number outside the root in box a and the number inside in box b, with b as small as possible; corner questions ask whether the angle is acute (too tight), right (square) or obtuse (too open); in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a diagonal is the slanted piece across a panel, and the depth is the height of the truss; a brace runs corner to corner to hold a shape; the deck is the riding surface; an abutment is the base that holds up one end of the bridge.",
+   "why": "Students size the diagonals of a fictional bridge, test corners from three measurements, and find the diagonal of a box: today’s lesson with new numbers."
   }
  },
  {
   "id": "geo.special-right-triangles",
-  "title": "Ramp Builder’s Triangles",
-  "hook": "Exact answers without a calculator",
+  "title": "Half a Square, Half a Triangle",
+  "hook": "Fold a square and fold an equilateral triangle, and you get two right triangles whose sides you can find from a single length.",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students derive and use the side ratios of 45-45-90 and 30-60-90 triangles to find exact lengths, and apply them to designing ramps and features at standard angles.",
+  "summary": "Students derive the side ratios of 45-45-90 and 30-60-90 triangles from a square and an equilateral triangle, use them in both directions, and compare shapes built on the same width, ready for Lesson 6, Special Panels, in the Panel Point lab.",
   "standards": [
    "HSG-SRT.C.6",
    "HSG-SRT.C.8",
@@ -3422,51 +3701,56 @@
   ],
   "image": null,
   "objectives": [
-   "State and derive the side ratios $1 : 1 : \\sqrt{2}$ and $1 : \\sqrt{3} : 2$.",
-   "Find missing sides of 45-45-90 triangles exactly.",
-   "Find missing sides of 30-60-90 triangles exactly.",
-   "Solve design problems using special right triangles."
+   "Explain where the ratios 1 : 1 : √2 and 1 : √3 : 2 come from.",
+   "Find every side of a 45-45-90 triangle from a leg or from the hypotenuse.",
+   "Find every side of a 30-60-90 triangle from any one side, starting with the short leg.",
+   "Find the height of an equilateral triangle from its side, and its side from its height."
   ],
-  "question": "Why do two particular right triangles have side lengths you can find without a calculator?",
+  "question": "Why do two right triangles need only one length to give you the other two?",
   "mtb": {
    "text": [
-    "Ramp and feature builders work with standard angles. A 45° bank and a 30° kicker are special right triangles, so the height and base follow straight from the surface length.",
-    "Knowing the ratios lets a builder sanity-check a plan in their head: a 30° ramp is always exactly half as tall as it is long along the surface."
+    "A shape with simple angles has a useful property: one measurement gives all the others. A square panel with a diagonal makes 45° angles. A row of equilateral triangles makes 60° angles.",
+    "In tonight’s lab, students compare three ways to lay out the panels of a fictional trail bridge and work out the lengths each one needs. The bridge, the trail and the numbers are fictional."
    ],
    "pairs": [
     [
      "45-45-90",
-     "A 45° bank: height equals base"
+     "Half of a square panel, split by its diagonal."
     ],
     [
      "30-60-90",
-     "A 30° kicker: height is half the surface length"
+     "Half of a panel with three equal sides."
     ],
     [
-     "$\\sqrt{2}$, $\\sqrt{3}$",
-     "Ratios a builder can estimate as 1.41 and 1.73"
-    ],
-    [
-     "Exact form",
-     "Precise cutting plans"
+     "The height of an equilateral triangle",
+     "How deep a truss made of those panels is."
     ]
    ]
   },
   "activity": {
-   "kind": "problem",
+   "kind": "classroom",
    "tool": null,
-   "title": "Design the Feature Set",
-   "objective": "Use special right triangle ratios to find exact dimensions for a set of ramps and banks.",
+   "title": "Design the feature set",
+   "objective": "Use one given length and one angle to find every other length of three ramp shapes, exactly and rounded.",
    "materials": [
-    "The design brief below",
-    "Calculator (to convert exact answers)"
+    "The brief, on the board",
+    "Rulers and protractors",
+    "Calculators"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "panel-point",
+   "minutes": 30,
+   "assign": "Do Lesson 6, Special Panels, in Panel Point, then its knowledge check and independent practice (new panel sheets), up to the Special Panel Pro badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The two review questions below open the unit review. How the lab works: type a square root exactly (3√7, or 3sqrt(7) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; when a question asks for a√b, type the number outside the root in box a and the number inside in box b, with b as small as possible; a division such as 45/√3 can be typed as it is; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a 45° panel is a square panel with its diagonal; a Warren panel is an equilateral triangle, so a Warren truss has no upright posts; depth is the height of the truss; an outrigger is the sloping support that holds the side truss upright, and its brace is the slanted piece.",
+   "why": "Students compare three layouts for a fictional bridge and find the lengths each one needs from a single measurement: today’s two triangles on new drawings."
   }
  },
  {

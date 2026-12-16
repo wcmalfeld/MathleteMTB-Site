@@ -103,7 +103,7 @@ changing it, re-run `supabase/teacher-curriculum.sql`. Format 1 plans
 (no `format`) are unchanged.
 
 Each unit's math-check script lives in `private-content/lesson-plans/<course>/checks/`;
-the build skips `checks/` folders.
+the build skips `checks/` folders. It also skips `parked/` folders: a unit's new drafts wait in `<course>/parked/` when they replace plans that are already published. That keeps the published plans live until Gate Q, because the build refuses two plans for one topic. At sign-off, the old file is retired and the drafts move up a level.
 
 Math is written `$…$` in a small LaTeX-like notation (`\\frac{a}{b}`,
 `x^2`, `\\sqrt{}`, `\\theta`, …; see the top of `js/teacher-curriculum/math.js`).

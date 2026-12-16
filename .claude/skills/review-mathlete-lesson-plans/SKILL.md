@@ -58,9 +58,10 @@ Work through the rubric in order, recording evidence:
 
 Only after the owner signs off by name ("Unit 1 plans signed off"):
 
-1. Set each plan's `status: 'published'`.
-2. Run `node scripts/build-teacher-curriculum.mjs` and `node scripts/check-site.mjs`.
-3. Record the sign-off in the review's frontmatter, quoting the owner.
-4. Tell the owner to upload: `node scripts/admin.mjs lessons-upload`. It writes to Supabase, so the owner runs it, or asks for it to be run.
+1. If the plans wait in `<course>/parked/`, retire the old file they replace (rename it, for example to `.mjs.retired`, so the build skips it), and move them up to `<course>/`. Fix the import path in their check script.
+2. Set each plan's `status: 'published'`.
+3. Run `node scripts/build-teacher-curriculum.mjs` and `node scripts/check-site.mjs`.
+4. Record the sign-off in the review's frontmatter, quoting the owner.
+5. Tell the owner to upload: `node scripts/admin.mjs lessons-upload`. It writes to Supabase, so the owner runs it, or asks for it to be run.
 
 Never sign off on the owner's behalf, and never commit `private-content/`.

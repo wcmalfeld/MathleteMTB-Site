@@ -95,7 +95,9 @@ async function loadLessons() {
   if (!existsSync(PRIVATE)) return { source: 'manifest', lessons: JSON.parse(readFileSync(root + MANIFEST, 'utf8')), full: null };
   const files = [];
   // checks/ holds each unit's math-check scripts (plan-mathlete-unit), not lessons.
-  const walk = d => readdirSync(d).sort().forEach(f => { const p = d + '/' + f; if (statSync(p).isDirectory()) { if (f !== 'checks') walk(p); } else if (f.endsWith('.mjs')) files.push(p); });
+  // parked/ holds drafts that replace published plans: they wait there until
+  // Gate Q, so the published plans stay live (the build refuses two plans for a topic).
+  const walk = d => readdirSync(d).sort().forEach(f => { const p = d + '/' + f; if (statSync(p).isDirectory()) { if (f !== 'checks' && f !== 'parked') walk(p); } else if (f.endsWith('.mjs')) files.push(p); });
   walk(PRIVATE.replace(/\/$/, ''));
   const full = [];
   for (const f of files) {
