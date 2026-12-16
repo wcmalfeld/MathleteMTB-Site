@@ -1008,9 +1008,16 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   }
   const staleC = Object.entries(want).filter(([p, h]) => !existsSync(root + p) || read(p) !== h).map(([p]) => p);
   check('Classes pages and supabase/curriculum.sql are up to date (node scripts/build-classes.mjs)', staleC.length === 0, staleC.slice(0, 5).join(', '));
-  const mathCourses = model.courses.filter(c => c.subject === 'Mathematics');
+  const mathCourses = model.courses.filter(c => c.subject === 'Mathematics' && c.id !== 'stats');
   check('Classes: Algebra 1, Algebra 2, Geometry and Precalculus, 9 units each, every topic with skills',
     mathCourses.map(c => c.name).join() === 'Algebra 1,Algebra 2,Geometry,Precalculus' && mathCourses.every(c => c.units.length === 9) && model.topics.every(t => t.skills.length >= 2));
+
+  // Statistics (content/classes/statistics.mjs, product-specs/statisticsCourseBlueprint.md): one 11-unit
+  // course, MTB only for now (Ski's course list is explicit).
+  const stats = model.courses.find(c => c.id === 'stats'), sTopics = stats ? stats.units.flatMap(u => u.topics) : [];
+  check('Statistics: one course at classes/statistics/ with 11 units and 53 topics, every topic with at least 3 skills and an MTB hook',
+    !!stats && stats.slug === 'statistics' && stats.subject === 'Mathematics' && stats.units.length === 11 && sTopics.length === 53 && stats.units.every(u => u.desc) && sTopics.every(t => t.skills.length >= 3 && t.hooks.mtb));
+  check('Statistics: every topic id is in the approved blueprint', sTopics.every(t => read('product-specs/statisticsCourseBlueprint.md').includes('`' + t.slug + '`')));
 
   // Physics (content/classes/physics.mjs, product-specs/physicsCourseBlueprint.md): one 12-unit course,
   // laid out like the math courses; the retired pathway's addresses redirect into it.

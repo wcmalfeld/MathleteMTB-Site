@@ -81,6 +81,7 @@ const sportsWithClasses = () => SPORTS.filter(s => s.id !== DEFAULT_SPORT && s.s
 
 // ---------- course artwork (decorative line drawings) ----------
 export const ART = {
+  histogram: `<svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><rect class="cls-art-ground" x="30" y="98" width="18" height="10"/><rect class="cls-art-ground" x="50" y="86" width="18" height="22"/><rect class="cls-art-ground" x="70" y="68" width="18" height="40"/><rect class="cls-art-ground" x="90" y="46" width="18" height="62"/><rect class="cls-art-ground" x="110" y="30" width="18" height="78"/><rect class="cls-art-ground" x="130" y="50" width="18" height="58"/><rect class="cls-art-ground" x="150" y="74" width="18" height="34"/><rect class="cls-art-ground" x="170" y="90" width="18" height="18"/><rect class="cls-art-ground" x="190" y="100" width="18" height="8"/><path class="cls-art-line" d="M22,108 H218 M24,104 C70,100 88,24 119,24 C150,24 168,100 214,104"/></svg>`,
   climb: `<svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><path class="cls-art-ground" d="M0,108 L60,96 L120,70 L170,58 L240,22 L240,120 L0,120 Z"/><path class="cls-art-line" d="M0,108 L60,96 L120,70 L170,58 L240,22"/><path class="cls-art-dash" d="M120,70 L170,70 M170,70 L170,58"/><text x="140" y="84">run</text><text x="176" y="68">rise</text></svg>`,
   jump: `<svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><path class="cls-art-ground" d="M0,110 L40,110 L78,78 L84,110 L150,110 L170,92 L240,110 L240,120 L0,120 Z"/><path class="cls-art-line" d="M0,110 L40,110 L78,78"/><path class="cls-art-dash" d="M78,78 Q120,8 170,92"/><circle class="cls-art-dot" cx="120" cy="36" r="4"/><path class="cls-art-line" d="M150,110 L170,92 L240,110"/></svg>`,
   frame: `<svg class="cls-art" viewBox="0 0 240 120" aria-hidden="true"><circle class="cls-art-line" cx="58" cy="82" r="30"/><circle class="cls-art-line" cx="182" cy="82" r="30"/><path class="cls-art-line" d="M58,82 L104,82 L92,40 Z M104,82 L160,42 L92,40 M160,42 L182,82 M160,42 L156,28 M92,40 L88,30"/><path class="cls-art-dash" d="M104,82 m-14,0 a14,14 0 0 1 4,-10"/></svg>`,
@@ -239,7 +240,7 @@ function landing(model, v) {
   const science = courseCards(model.courses.filter(c => c.subject !== 'Mathematics'), 'h2', v);
   return page({
     path: 'classes/', depth: 1, title: 'Courses — Mathlete MTB',
-    description: 'Curriculum-aligned high school math and physics through mountain biking: Algebra 1, Algebra 2, Geometry, Precalculus and Physics, organized by unit, topic and skill.',
+    description: 'Curriculum-aligned high school math and physics through mountain biking: Algebra 1, Algebra 2, Geometry, Precalculus, Statistics and Physics, organized by unit, topic and skill.',
     body: `
 <header class="page-head lab-head cls-head">
   <div class="wrap">

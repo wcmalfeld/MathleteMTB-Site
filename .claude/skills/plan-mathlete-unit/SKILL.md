@@ -47,7 +47,7 @@ argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
    - Teach every error the lab traps (its `MISCONCEPTIONS` and each question's trap codes), and use the lab's words (its item names, "numerator", "reciprocal").
    - Why: the first unit planned this way reused the lab's own rapid-fire items, fraction items and crew mistakes, and missed a trap the lab uses three times. The review caught it; this step stops it earlier.
    - Estimate the homework's minutes from the lab lesson's length (the spec's time estimate, or its question count).
-3. **Write each plan** to the standard in `framework.md`:
+3. **Write each plan** to the standard in `framework.md`, and by the rules in "Lessons from past reviews" below:
    - the warm-up (spaced retrieval of earlier topics)
    - the stages, totalling 50 minutes, with at least two checks for understanding
    - worked examples that fade (`model` → `together` → `try`)
@@ -61,15 +61,44 @@ argument-hint: <course> unit <n>   (e.g. algebra 1 unit 1)
    - Change every real match.
    - Read the decimal matches in context: many are coincidence.
    - A clean run isn't proof, because the lab may word an item differently. Skim the lab's questions as well.
+   - Then run `node scripts/lesson-plan-scan.mjs <plans file> <lab id> --kept`. It generates every question the lab can show, so it finds shared expressions and solving steps the source search misses, and it finds answers in the text that teachers without answer access still see.
+     - **FAIL must be 0.** Read every READ line: fix it, or know why it stays.
+     - Read the `--kept` lines in full, asking "could someone work out an answer from this?"
+     - After writing the unit report, run it again with the report's path added.
 7. **Build and check.**
    - `node scripts/build-teacher-curriculum.mjs` (it runs `checkLesson` on every plan and stops on any failure)
    - `node scripts/check-site.mjs`
-   - If a browser is available, render each plan from disk with `renderLesson()` (as `docs/TEACHER-CURRICULUM.md` describes) and look at it at desktop and phone widths. Never serve `private-content/` from a local web server.
+   - If a browser is available, render the plans from disk: `PUPPETEER_DIR=<folder with puppeteer-core> node scripts/lesson-plan-render.mjs <plans file> <output folder outside the repository>`. Look at every figure, and one whole plan at each width. Never serve `private-content/` from a local web server.
 8. **Write the unit report,** `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md`, from `lesson-specifications/templates/lesson-plan-report-template.md`. **No answers in it** (the repository is public):
    - per topic: the lesson's arc in a few lines, the lab lesson set as homework, what the lesson teaches so the homework works, and the principles each part uses
    - the checks run, with their actual output, including the overlap search and why any remaining match stays
    - anything a lab does that the lesson can't prepare for, and any lab problem found
    - open questions for the owner
+
+## Lessons from past reviews
+
+Independent reviews of the first ten units kept finding these. Avoid them while writing; it's cheaper than fixing them later.
+
+- **Word kept text by the method, never the result.** Without answer access, a teacher still sees every stage's `teach`, `students`, `expect`, `ask` and `ifWrong`, the activity except its answers, all of `homework` except the review answers, `resources` except challenge answers, and `foundation`. So:
+  - `expect` and `ifWrong` describe the student's working and what to ask next: "ask whether x is the length the question asks for", not "ask whether 16 is CD".
+  - `followup` names the item to redo, not the mistake it traps.
+  - `investigate` questions and resource notes don't say which cards fail or what kind of object the answer is.
+- **A check must test something not on the board.** If the answer is in a table or example the teacher just showed, use a new context, or say to cover it first. Exit questions don't repeat a check, a guided example or an activity card.
+- **Use the lab's labels from the first lesson that needs them:** its angle numbers, point order and symbols. Check which lab lesson uses them first.
+- **No number does two jobs in a plan.** An example's result isn't also a practice, check or exit answer.
+- **Solve your equations and compare the steps with the lab's,** not only the expressions: two different equations can reduce to the same step.
+- **Given values match the figure:** an angle that looks acute is given an acute measure. Letters reused from a figure keep the figure's positions.
+- **Seven minutes is one idea, one worked example and one check.** Anything more goes to guided practice.
+- **Lab vocabulary goes in `homework.assign`** as a "Words in the lab" line, so students have it at home. The two-minute launch only points to it.
+- **In figures,** label angles with text in each sector (several arcs at one vertex merge into a circle) and keep labels off lines.
+- **Reports paraphrase, never quote, a leaked line.** Quoting it puts the answer back in a public file.
+
+## Planning several units at once
+
+- One helper per unit. Each writes only its own plans file, its own `checks/u<n>.mjs` and its own unit report.
+- Helpers **don't** run the build, change another unit's file (including moving a topic's old plan out of it), edit the kit, or commit. They list any old plan to retire.
+- The main session then retires old plans, builds once, and runs check-site, the scans and the renders for every unit.
+- Each unit keeps its own Gate P, even when they're presented together.
 
 ## Output
 

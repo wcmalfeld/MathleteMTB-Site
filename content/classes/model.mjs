@@ -3,6 +3,7 @@
 import { COURSES as MATH_COURSES } from './curriculum.mjs';
 import { ACTIVITIES } from './activities.mjs';
 import { PHYSICS_COURSES } from './physics.mjs';
+import { STATISTICS_COURSES } from './statistics.mjs';
 import { SPORTS, SPORT_IDS, DEFAULT_SPORT, SPORT_COPY_FIELDS } from '../sports.mjs';
 import { SPORT_TEXT } from './sport-text.mjs';
 import { SPORT_HOOKS } from './sport-hooks.mjs';
@@ -39,7 +40,7 @@ export function courseCopy(c, errors) {
   const copy = Object.fromEntries(SPORT_IDS.map(sport => [sport, { ...base, ...(blocks[sport] || {}) }]));
   return { base, copy };
 }
-const COURSES = [...MATH_COURSES, ...PHYSICS_COURSES];
+const COURSES = [...MATH_COURSES, ...PHYSICS_COURSES, ...STATISTICS_COURSES];
 
 export const ACTIVITY_TYPES = { lesson: 'Interactive lesson', lab: 'Interactive lab', guided: 'Guided activity', game: 'Game', practice: 'Practice' };
 export const LEVELS = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };

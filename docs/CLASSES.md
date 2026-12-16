@@ -196,6 +196,15 @@ Progress is stored against skill ids, so:
 - check-site checks that every page has the box, every index lists every
   topic, and every result matches its unit card. No SQL.
 
+## Statistics
+
+**One full-year, honors-level course, MTB only for now** (added 2026-12-15 from [product-specs/statisticsCourseBlueprint.md](../product-specs/statisticsCourseBlueprint.md)): 11 units, 53 topics, 208 skills, at `/classes/statistics/`.
+
+- **Content:** `content/classes/statistics.mjs`, course id `stats`, with the same fields as `physics.mjs`. A unit's `desc` is its central question.
+- **Labs:** none yet. Each unit gets one through the lesson workflow, starting with Unit 1.
+- **Cover photo:** none yet, so the card uses a line drawing. Add `cover` to the course's `sports.mtb` block when the owner supplies one.
+- **Mathlete Ski:** doesn't offer it. Ski's course list is explicit in `content/sports.mjs`.
+
 ## Physics
 
 **One full-year course, laid out like the math courses.** It was built 2026-12-08 from the approved blueprint [product-specs/physicsCourseBlueprint.md](../product-specs/physicsCourseBlueprint.md). It replaces the two-course pathway from `collegePhysics.md` (Trail Physics and Trail Technology, with its own dashboard and module statuses).

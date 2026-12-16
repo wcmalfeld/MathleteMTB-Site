@@ -2,8 +2,8 @@
 course: geo
 unit: 1
 stage: lesson-plans-review
-status: reviewed
-verdict: needs revision
+status: signed-off
+verdict: needs revision (fixes applied)
 reviewed_on: 2026-12-15
 plans: private-content/lesson-plans/geo/u1-foundations-of-geometry.mjs   # git-ignored
 planning_report: lesson-specifications/reports/lesson-plans/geo-u1-plans.md
@@ -11,6 +11,9 @@ lab: learning-lab/drawing-board/ (routes #plane, #chart, #angles, #parallel)
 gate_p: approved 2026-12-15 ("approve the Unit 1 plans")
 fixes_approved: 2026-12-15 ("approve all fixes, I2 option a, I4 option a"; N7–N9 included)
 fixes_applied: 2026-12-15
+signed_off_by: owner
+signed_off_on: 2026-12-15
+sign_off_note: "approve Trailhead Count and Geometry Unit 1 plans signed off"
 ---
 
 # Geometry Unit 1: Foundations of Geometry, lesson plans review
@@ -408,3 +411,32 @@ Report-only fixes applied by the planner (no plan changed):
 - **R6:** the unit report's 1.3 row cites the homework launch and assignment, and the privacy-scan example no longer uses a class answer.
 
 R2, R3, R4 and R7 change the plans, so they wait for the owner's approval.
+
+### Re-check fixes applied to the plans (2026-12-15)
+
+The owner approved: "approve all re-check fixes". R2, R3, R4 and R7 are now in the private plans. No lab was changed.
+
+- **R2:** 1.2 Teach 1 check (c) has new numbers. They were chosen by a search that rejects any expression, solving step or length used by the lab, and any value already in the lesson.
+- **R3:** 1.4 `exit[0]` now asks a corresponding pair, a pair at one crossing, and a same-side pair. The alternate interior pair is still tested by `exit[2]`. One pair also appears in practice, which is ordinary retrieval.
+- **R4:** 1.1 `exit[2]` uses letters that aren't in the line m figure.
+- **R7:** 1.4 Teach 2's two `ifWrong` hints ask for the method.
+- **Also corrected:** the planner's check script was testing the wrong angle pairs for 1.4's Teach 1 check and `exit[0]`. The plans were right; the script now tests the pairs they ask, and their wording.
+
+```
+$ node private-content/lesson-plans/geo/checks/u1.mjs
+361 passed, 0 failed
+$ node scripts/check-site.mjs
+837/837 checks passed.
+$ node scripts/lesson-plan-overlap.mjs <plans> drawing-board
+No calculations shared with the lab.
+$ node scripts/lesson-plan-scan.mjs <plans> drawing-board <both reports>      (new)
+FAIL: 0     READ: 5, all judged fine (given values repeated in their own item, or general facts)
+$ node scripts/lesson-plan-render.mjs <plans> <folder outside the repository>  (new)
+8 of 8 renders clean.
+```
+
+**Status:** all findings and re-check items are closed.
+
+## 9. Sign-off (Gate Q)
+
+The owner signed off on 2026-12-15: "Geometry Unit 1 plans signed off". The four plans are now `published`; the build and site checks pass (361/0 math, 839/839 site). The owner uploads them with `node scripts/admin.mjs lessons-upload`.

@@ -51,7 +51,7 @@ ok('Each math course has sport-neutral base copy that doesn’t mention mountain
   math.every(c => c.base.card && c.base.description && c.base.intro && !/mountain bik|trail|rider|\bMTB\b/i.test(c.base.card + c.base.description + c.base.intro)),
   math.filter(c => /mountain bik|trail|rider|\bMTB\b/i.test(c.base.card + c.base.description + c.base.intro)).map(c => c.id).join());
 ok('The base copy carries no MTB cover or line drawing', math.every(c => !c.base.cover && !c.base.art));
-ok('Ski has its own course copy for every math course, about skiing, never mountain biking', math.every(c => c.copy.ski.card !== c.base.card && c.copy.ski.intro !== c.copy.mtb.intro && /ski/i.test(c.copy.ski.card + c.copy.ski.intro) && !/mountain bik|\bMTB\b|rider/i.test(c.copy.ski.card + c.copy.ski.description + c.copy.ski.intro)));
+ok('Ski has its own course copy for every math course it offers, about skiing, never mountain biking', math.filter(c => S.SPORTS.find(s => s.id === 'ski').courses.includes(c.id)).every(c => c.copy.ski.card !== c.base.card && c.copy.ski.intro !== c.copy.mtb.intro && /ski/i.test(c.copy.ski.card + c.copy.ski.intro) && !/mountain bik|\bMTB\b|rider/i.test(c.copy.ski.card + c.copy.ski.description + c.copy.ski.intro)));
 ok('Algebra 1 keeps 9 units and 42 topics (shared by every sport)', (() => { const a = math.find(c => c.id === 'alg1'); return a.units.length === 9 && a.units.reduce((n, u) => n + u.topics.length, 0) === 42; })());
 ok('Every topic’s mtb field equals its MTB hook', model.topics.every(t => t.mtb === (t.hooks.mtb || null)));
 ok('Every hook is for a known sport', model.topics.every(t => Object.keys(t.hooks).every(s => S.SPORT_IDS.includes(s))));
@@ -63,7 +63,7 @@ const { sportView, render } = await import('./build-classes.mjs');
 const mtbV = sportView('mtb', model), skiV = sportView('ski', model);
 const alg1 = model.courses.find(c => c.id === 'alg1'), geo = model.courses.find(c => c.id === 'geo');
 const slope = model.topics.find(t => t.id === 'alg1.slope-and-rate-of-change');
-ok('MTB offers every course at classes/… (the four math courses and Physics); Ski offers them all too (Physics joined 2026-12-10)', mtbV.courses.length === 5 && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc', 'phys1']));
+ok('MTB offers every course at classes/… (the four math courses, Physics and Statistics); Ski offers all but Statistics', mtbV.courses.length === 6 && mtbV.courses.some(c => c.id === 'stats') && !Object.keys(render()).some(p => p.startsWith('ski/classes/statistics/')) && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc', 'phys1']));
 ok('MTB hrefs are unchanged', mtbV.courseHref(alg1) === 'classes/algebra-1/' && mtbV.topicHref(slope) === 'classes/algebra-1/slope-and-rate-of-change/' && mtbV.classes === 'classes/');
 ok('Ski hrefs are under ski/classes/', skiV.classes === 'ski/classes/' && skiV.courseHref(alg1) === 'ski/classes/algebra-1/' && skiV.topicHref(slope) === 'ski/classes/algebra-1/slope-and-rate-of-change/');
 ok('Ski’s Physics is under ski/classes/', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'ski/classes/physics/');

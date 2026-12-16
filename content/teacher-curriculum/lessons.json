@@ -2838,7 +2838,7 @@
   "hook": "Before geometry measures anything, every point, line and plane gets a name, and the name says what kind of figure it is.",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students name points, lines, rays, segments and planes with the right notation (a ray endpoint first, a plane by three non-collinear points or a script letter), decide where lines and planes meet, and use the basic postulates, ready for Lesson 1, The Drawing Board, in the Drawing Board lab.",
   "standards": [
    "HSG-CO.A.1",
@@ -2902,7 +2902,7 @@
   "hook": "Lengths and angles both add up: the parts make the whole, so a missing part is a subtraction or an equation away.",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students use segment addition to find a whole or a missing part (with x where the parts are expressions) and a part as a percent of the whole, measure angles with a protractor on the right scale, classify them, and use angle addition, ready for Lesson 2, The Geometry Chart, in the Drawing Board lab.",
   "standards": [
    "HSG-CO.A.1",
@@ -2968,7 +2968,7 @@
   "hook": "When one angle changes, its partners change too: supplements and complements move the opposite way, vertical angles move with it.",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students use complementary and supplementary angles, linear pairs and vertical angles to find unknown angles, say how the other angles change when one changes, and write and solve equations when angles are given as expressions, ready for Lesson 3, Slacker by Degrees, in the Drawing Board lab.",
   "standards": [
    "7.G.B.5",
@@ -3033,7 +3033,7 @@
   "hook": "A line crossing two parallel lines makes eight angles with only two measures, and the angles can prove lines are parallel.",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students name the angle pairs a transversal makes with two lines, find their measures when the lines are parallel, use the converses to prove lines parallel or show they are not, and use perpendicular lines, including a perpendicular to two parallels and the distance between them, ready for Lesson 4, Parallel Lines, One Steering Axis, in the Drawing Board lab.",
   "standards": [
    "8.G.A.5",

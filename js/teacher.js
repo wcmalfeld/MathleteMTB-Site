@@ -12,7 +12,7 @@
 (function () {
   'use strict';
   var S = window.MathleteStudent, el = S.el, AS = window.MathleteAssignments;
-  var COURSES = { alg1: 'Algebra 1', geo: 'Geometry', alg2: 'Algebra 2', precalc: 'Precalculus', phys1: 'Physics' };
+  var COURSES = { alg1: 'Algebra 1', geo: 'Geometry', alg2: 'Algebra 2', precalc: 'Precalculus', stats: 'Statistics', phys1: 'Physics' };
   var CONSENT = 'My school has agreed to let students use Mathlete for school, and I’ll keep their sign-in details safe.';
   var sb, teaching, main = document.getElementById('student-main');
   var params = new URLSearchParams(location.search);

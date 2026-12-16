@@ -33,7 +33,7 @@ Work through the rubric in order, recording evidence:
 
 1. **Math:** write your own check script in the scratchpad (not the planner's), recompute every answer with the kit's engines, and compare.
 2. **Evidence alignment:** check each plan against P1–P12, reading the stages as a teacher would deliver them. Is each check for understanding really answered by every student? Does the warm-up only review earlier topics?
-3. **Lab fit:** run `node scripts/lesson-plan-overlap.mjs <plans file> <lab id>`, then, for each topic, open the lab lesson (spec and code) and list what it asks. Then confirm each item is taught or retrieved in the plan, the vocabulary and notation match, and the minutes are realistic. If a browser is available, do the lab lesson as a student who only had the class lesson.
+3. **Lab fit:** run `node scripts/lesson-plan-overlap.mjs <plans file> <lab id>` and `node scripts/lesson-plan-scan.mjs <plans file> <lab id>`, then, for each topic, open the lab lesson (spec and code) and list what it asks. Then confirm each item is taught or retrieved in the plan, the vocabulary and notation match, and the minutes are realistic. If a browser is available, do the lab lesson as a student who only had the class lesson.
 4. **Timing:** total each plan's stages and judge whether each stage's content fits its minutes.
 5. **Curriculum:** objectives against the course map's skills; standards codes against the official source; warm-up `from` ids against real earlier topics.
 6. **Sport honesty:** every real-world claim against the lab's research brief; labels on simplified numbers; the MTB share of practice.
@@ -41,8 +41,10 @@ Work through the rubric in order, recording evidence:
 8. **Technical and privacy:**
    - Run `node scripts/build-teacher-curriculum.mjs` and `node scripts/check-site.mjs`, and paste their output.
    - Confirm no answer field appears in `content/teacher-curriculum/lessons.json` or the generated pages.
+   - Run `node scripts/lesson-plan-scan.mjs <plans file> <lab id> <both reports> --kept`: FAIL must be 0. Judge every READ line, and read the kept text in full. The scan finds numbers; only a reader finds a sentence that gives a verdict.
+   - In the report, paraphrase any leaked line. Never quote it.
    - Confirm `lesson_without_answers()` in `supabase/teacher-curriculum.sql` strips every answer field the plans use.
-   - Render the plans if a browser is available. Do it from disk, never by serving `private-content/` on a local server.
+   - Render the plans if a browser is available (`scripts/lesson-plan-render.mjs`). Do it from disk, never by serving `private-content/` on a local server.
 
 ## Output
 

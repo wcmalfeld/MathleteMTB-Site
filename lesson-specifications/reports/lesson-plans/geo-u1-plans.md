@@ -209,7 +209,7 @@ Every plan's stages total 50 minutes (5/3/8/7/7/7/8/5), the timing the Unit 9 re
 - stage totals (50), draft status, the homework lab, the MTB share of practice, and that every warm-up item comes from an earlier topic
 
 ```
-359 passed, 0 failed
+361 passed, 0 failed
 ```
 
 **Checked by hand:** the wording answers (naming figures, intersections, postulate explanations, the skew-lines and stool questions, and the proofs in the 1.4 challenges).
