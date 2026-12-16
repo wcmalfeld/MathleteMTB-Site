@@ -2573,6 +2573,266 @@
   }
  },
  {
+  "id": "alg1.data-representation",
+  "title": "Typical and Consistent",
+  "hook": "Center says what is typical, spread says how consistent, and the right display shows the one you need.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students choose between dot plots, histograms and box plots, find the mean, median, range, quartiles and interquartile range (median of halves), and compare two data sets by center and spread in context, ready for The Consistency Audit in The Split Report.",
+  "standards": [
+   "HSS-ID.A.1",
+   "HSS-ID.A.2",
+   "HSS-ID.A.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Choose a dot plot, histogram or box plot for a question, and say what each display shows and hides.",
+   "Find the mean, median, range, quartiles and interquartile range of a data set, using the median of halves for the quartiles.",
+   "Compare two data sets by center and spread, in context, and explain why a few extreme values move the mean more than the median."
+  ],
+  "question": "How can two data sets have similar typical values but tell very different stories?",
+  "mtb": {
+   "text": [
+    "Riders and coaches compare times the same way: a rider’s typical time is the center, and how consistent they are is the spread. In a timed downhill run, a lower time is faster.",
+    "In tonight’s lab, a fictional downhill race team compares two riders’ practice times with a dot plot, a histogram and box plots, then decides which rider is more consistent and which is generally faster."
+   ],
+   "pairs": [
+    [
+     "Median time",
+     "A rider’s typical run."
+    ],
+    [
+     "IQR of the times",
+     "How tightly the middle half of a rider’s runs are grouped: smaller is more consistent."
+    ],
+    [
+     "A few much larger values",
+     "A few much slower runs, which pull the mean time up more than the median."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Battery box plots",
+   "objective": "Find the five-number summaries of four fictional phones’ battery lives, draw their box plots on one shared scale, and compare center and spread.",
+   "materials": [
+    "Four cards, one per pair (several pairs share each card)",
+    "A number line from 5 to 19 hours on the board"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "split-report",
+   "minutes": 25,
+   "assign": "Do Mission 1, The Consistency Audit, in The Split Report (about 12–15 minutes), then its independent challenge (more timing sheets), up to the Consistency Auditor badge: about 25 minutes in all. One night: the mission, then its independent challenge, up to the badge. The next lesson’s review questions come from it. How the lab works: the timing board shows each rider’s times, and the dot plot, histogram and box plot tools draw them; in the answer boxes, type numbers as decimals (7.25, not 7¼), give times in seconds, keep the sign of a slope or a residual, and use the hints before the solution.",
+   "why": "Students compare two fictional downhill riders’ practice times with a dot plot, a histogram and box plots, find the mean, median, quartiles, range and IQR, and decide which rider is more consistent and which is generally faster: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.scatter-plots",
+  "title": "Every Dot Is a Pair",
+  "hook": "A scatter plot shows whether two quantities move together, and a point that doesn’t fit is worth a closer look.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students make scatter plots from paired data with the explanatory variable on the x-axis, describe an association by its direction and form, and spot outliers and clusters, flagging an outlier to investigate rather than deleting it, ready for The Pattern Scan in The Split Report.",
+  "standards": [
+   "HSS-ID.B.6",
+   "8.SP.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Make a scatter plot from paired data, with the variable used to predict on the x-axis.",
+   "Describe an association by its direction (positive, negative or none) and its form (linear or nonlinear).",
+   "Spot outliers and clusters, and explain why an outlier is flagged and investigated, not deleted."
+  ],
+  "question": "How can a graph show whether two quantities are related?",
+  "mtb": {
+   "text": [
+    "A coach or team analyst might plot two measurements for each rider, such as how much they trained and a timed result, to see whether the two move together. With times, a falling pattern means faster riders, and it is still a negative association.",
+    "In tonight’s lab, students plot ten fictional riders’ practice laps against their sector times, describe the pattern, explain why the points aren’t joined, and investigate one rider whose result doesn’t fit."
+   ],
+   "pairs": [
+    [
+     "One point",
+     "One rider: (practice, time) for that rider."
+    ],
+    [
+     "A negative association with times",
+     "Times falling as practice rises: faster, but still negative."
+    ],
+    [
+     "An outlier",
+     "A result to check (the timing record, the conditions, the bike), not one to delete."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Sketch and describe",
+   "objective": "Sketch four small fictional data sets as scatter plots and describe each one’s direction, form and any outlier or clusters.",
+   "materials": [
+    "Four cards per pair, from the list below",
+    "Small grids or mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "split-report",
+   "minutes": 15,
+   "assign": "Do Mission 2, The Pattern Scan, in The Split Report (about 10–12 minutes), then its independent challenge (more data sheets), up to the Pattern Hunter badge: about 15 minutes in all. One night: the mission, then its independent challenge, up to the badge. The next lesson’s review questions come from it. How the lab works: in the scatter plot builder, tap the grid or type a point (wrong points are flagged and can be moved), then investigate the outlier; in the answer boxes, type numbers as decimals (7.25, not 7¼), give times in seconds, keep the sign of a slope or a residual, and use the hints before the solution. Some data sheets use race words: a walk-through is walking the course before riding it, ruts are grooves worn into the track, a brake check is a quick dab of the brakes, entry speed is the speed going into a section, a rock garden is a rough section of rocks, the woods section runs through trees, and the start order is the order in which riders set off.",
+   "why": "Students plot ten fictional riders’ practice laps against their sector times, describe the association, explain why the points aren’t joined, and investigate a rider whose result doesn’t fit: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.correlation",
+  "title": "Strong Is Not the Same as Proven",
+  "hook": "r measures how closely points follow a line, but even a strong correlation can’t show that one thing causes another.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students describe correlation as positive, negative or none and strong or weak, interpret the correlation coefficient r (computed with technology), see how a curve or an outlier affects r, and explain why correlation doesn’t prove causation, ready for Signal or Noise? in The Split Report.",
+  "standards": [
+   "HSS-ID.C.8",
+   "HSS-ID.C.9"
+  ],
+  "image": null,
+  "objectives": [
+   "Describe a correlation by its direction (positive, negative or none) and its strength (strong or weak).",
+   "Interpret the correlation coefficient $r$: its sign, its size, its limits of $-1$ and 1, and how a curve or an outlier affects it.",
+   "Explain why a correlation alone doesn’t show cause, name other explanations, and write a responsible conclusion."
+  ],
+  "question": "If two things move together, does one cause the other?",
+  "mtb": {
+   "text": [
+    "An analyst might look for relationships in performance data, and would need to be careful about what a correlation can and can’t show: riders who choose to train more may differ in many other ways too.",
+    "In tonight’s lab, students explore $r$ with generated relationships, read the fictional team’s $r$, test how much one unusual rider changes it, separate association from causation, and rewrite a marketing headline responsibly."
+   ],
+   "pairs": [
+    [
+     "A strong negative $r$ with times",
+     "More of something goes with lower, faster times."
+    ],
+    [
+     "A sensitivity check",
+     "Hiding one unusual result to see how much it changes $r$, then keeping it in the data."
+    ],
+    [
+     "A lurking variable",
+     "Skill, experience, weather or equipment: things that could drive both training and results."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Cause or coincidence?",
+   "objective": "For four made-up correlations, decide what could explain each one and write a responsible conclusion.",
+   "materials": [
+    "Four cards per group, from the list below",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "split-report",
+   "minutes": 20,
+   "assign": "Do Mission 3, Signal or Noise?, in The Split Report (about 10–12 minutes), then its independent challenge (more correlations), up to the Signal Detective badge: about 20 minutes in all. One night: the mission, then its independent challenge, up to the badge. The next lesson’s review questions come from it. How the lab works: the correlation explorer asks for a prediction of the direction and strength before it shows $r$, and the sensitivity experiment hides one rider to see how $r$ changes; in the answer boxes, type numbers as decimals (7.25, not 7¼), give times in seconds, keep the sign of a slope or a residual, and use the hints before the solution.",
+   "why": "Students explore $r$ with generated relationships, read the fictional team’s $r$, test how much one unusual rider changes it, separate association from causation, and rewrite a headline responsibly: today’s lesson in a new setting."
+  }
+ },
+ {
+  "id": "alg1.lines-of-best-fit",
+  "title": "Draw It, Use It, Check It",
+  "hook": "A line of best fit turns a scatter plot into predictions, and residuals show how far to trust them.",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students fit a line to data by eye and read the least-squares line from technology, interpret its slope and intercept in context as average predictions, predict with it, calculate and read residuals (actual − predicted), and flag predictions outside the data, ready for Race-Day Forecast in The Split Report.",
+  "standards": [
+   "HSS-ID.B.6a",
+   "HSS-ID.B.6b",
+   "HSS-ID.B.6c",
+   "HSS-ID.C.7"
+  ],
+  "image": null,
+  "objectives": [
+   "Fit a line to a scatter plot by eye, write its equation, and explain what makes the least-squares line the best fit.",
+   "Interpret the slope and the intercept of a fitted line in context, with units, and judge whether the intercept is meaningful.",
+   "Predict with the line, calculate residuals as actual − predicted and explain their sign, and flag predictions outside the data as extrapolations."
+  ],
+  "question": "How can a line through scattered points make predictions, and how do we know how good they are?",
+  "mtb": {
+   "text": [
+    "An analyst might fit a line to timing data to make a forecast, then check it with residuals. With times, a negative residual means a run was faster than predicted.",
+    "In tonight’s lab, students fit a line to the fictional team’s data, interpret its slope and intercept, predict sector times, read residuals, flag an extrapolation, and write a race briefing. After all four badges, they can try the Race Intelligence Analyst Certification."
+   ],
+   "pairs": [
+    [
+     "A negative slope for times",
+     "Predicted times get lower (faster) as $x$ increases, on average."
+    ],
+    [
+     "A negative residual for a time",
+     "A run faster than the model predicted."
+    ],
+    [
+     "Extrapolation",
+     "Predicting beyond the range of the data the team collected."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Spaghetti lines",
+   "objective": "Fit a line of best fit by eye to a fictional data set, write its equation, find two residuals, and compare with other pairs’ lines.",
+   "materials": [
+    "A printed scatter plot per pair (the data below)",
+    "A strand of dry spaghetti or a ruler",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "split-report",
+   "minutes": 25,
+   "assign": "Do Mission 4, Race-Day Forecast, in The Split Report (about 12–15 minutes, plus the race briefing), then its independent challenge (more forecasts), up to the Race-Day Forecaster badge: about 25 minutes in all. One night: the mission, then its independent challenge, up to the badge. The two review questions below open the unit review. How the lab works: the line-fitting tool shows the total squared miss of a line, the residual visualizer marks a positive residual with a solid line and a negative one with a dashed line, the prediction tool shades the observed range, and the race briefing asks for a six-part written summary of the report (consistency, association, $r$, the line, a prediction and a residual, and a caution); in the answer boxes, type numbers as decimals (7.25, not 7¼), give times in seconds, keep the sign of a slope or a residual, and use the hints before the solution. With all four badges, students can try the Race Intelligence Analyst Certification (12 questions on new fictional data, pass mark 10), on another evening, and print their Race Intelligence Report.",
+   "why": "Students fit a line to the fictional team’s data, interpret its slope and intercept, predict sector times, calculate and read residuals, flag an extrapolation, and write a race briefing: today’s lesson in a new setting."
+  }
+ },
+ {
   "id": "geo.triangle-classification",
   "title": "The Frame Is Two Triangles",
   "hook": "Why are bike frames built from triangles?",

@@ -339,9 +339,9 @@ The planner's open questions in the unit report §5 still stand:
 
 | Fix | Change |
 |---|---|
-| I1 (a) | Each lesson's review questions now come from the previous lesson's night 1: two new 8.1 questions (the direction of the brief's two profiles, and why the built roller's constant is 0), 8.2's symmetry question, 8.3's two-locations question. The homework text now says night 1 feeds the next lesson's review, and that with about four spare evenings the last night 2 may come after the unit test, with the Final Design Challenge after all five badges. |
+| I1 (a) | Each lesson's review questions now come from the previous lesson's night 1: two new 8.1 questions (one on the brief's two profiles and one on the roller students built), 8.2's symmetry question, 8.3's two-locations question. The homework text now says night 1 feeds the next lesson's review, and that with about four spare evenings the last night 2 may come after the unit test, with the Final Design Challenge after all five badges. |
 | I2 | 8.5: night 1 is Challenges A and B (about 25–30 minutes), night 2 is Challenge C, the knowledge check and practice (about 20–25). |
-| I3 | 8.4 Teach 3 check (c) is now a common-factor equation. 8.5 Teach 3 check (c) now uses Teach 1's pen. 8.5 practice 8 is now a ball model read outside its domain. |
+| I3 | 8.4 Teach 3 check (c) is a new equation. 8.5 Teach 3 check (c) now uses Teach 1's pen. 8.5 practice 8 is a new projectile item. |
 | I4 | Both 8.3 misconception rows now use equations that are not assessed anywhere. |
 | I5 | 8.3 exit 2, practice 6, 7 and 12, and guided example 2 have new numbers. 8.1 practice 12 now compares a different parabola, so it no longer repeats practice 7. |
 | I6 | The three 8.3 `ifWrong` hints are worded by the student's working. |
