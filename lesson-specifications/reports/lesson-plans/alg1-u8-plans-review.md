@@ -382,3 +382,31 @@ The owner signed off: "Unit 8 plans signed off". The independent re-check of the
 - All five plans set to `status: 'published'`; the check script now expects `published`.
 - Math: 649 passed, 0 failed. Build: wrote 73 files (67 lessons). check-site: 837/837 checks passed.
 - Upload: the owner runs `node scripts/admin.mjs lessons-upload`.
+
+## 8. Post-publication re-check fixes (2026-12-15)
+
+An independent re-check, finished after the sign-off, found one important issue and some nits in the published plans. The owner approved them: "approve the Unit 8 fixes".
+
+| Finding | What changed |
+|---|---|
+| Important: the 8.1 Teach 2 check's function had a y-intercept equal to one of its x-intercepts, so it couldn't show the mix-up it targets | A new $a = -1$ function whose y-intercept is not a root, with a new table; checked against the lab by the quadratic scan. |
+| Important: two lines of §7 above hinted at answers | Reworded (committed in 416b5d8e). |
+| 8.3 Teach 1 gained a working-backward example without time | Teach 1 is 9 minutes and the launch 2 (8.4's pattern); the total stays 50. |
+| 8.3 Teach 1 `ifWrong` repeated itself | One instruction, with (b)'s number-times-$x$ factor named once. |
+| 8.5 nights didn't add up to the lab's 50–60 minutes | Night 2 is about 25–30 minutes. |
+| "berm" and "span" missing from the 8.5 word list and the unit report | Added to both. |
+| 8.3 resource note on the work-backward item | Now cites Teach 1 as well as the challenge. |
+| "labelled" in the unit report | US spelling. |
+| 8.5's first extension was answered by a practice item | A new extension (a pen split by a divider). |
+
+**Checks after these fixes:**
+
+```
+$ node private-content/lesson-plans/alg1/checks/u8.mjs
+equalities: 42 checked; 524 skipped (solved equations, prose or non-polynomial)
+651 passed, 0 failed
+
+quadratic scan: 58 shared items before and after, identical (no new lab match)
+```
+
+The build, site checks and leak scan are in the session's final run below.

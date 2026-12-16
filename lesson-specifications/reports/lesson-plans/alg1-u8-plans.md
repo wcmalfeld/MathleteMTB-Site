@@ -35,7 +35,7 @@ The lessons from the Unit 2 to Unit 7 reviews were applied in the first draft:
   - Every `ifWrong` hint is worded by the student's working, never by naming a wrong answer. (The review found three in 8.3 that weren't, now rewritten.)
   - Activity notes, investigate questions and `homework.before` give no verdicts.
   - No misconception row is an assessed item. (The review found two 8.3 rows that matched checks, now changed.)
-- **Lab words.** Every lab-specific word is glossed: roller, dip, crest, baseline, marker, height line, Δ, construction zone, existing boundary, roost, and the level names.
+- **Lab words.** Every lab-specific word is glossed: roller, dip, crest, baseline, marker, height line, Δ, construction zone, existing boundary, roost, berm, span, and the level names.
 - **Spelling and phone width.** The spelling is US. Long lines are split so they fit at 390 px, and no formula block scrolls.
 
 ## 1. The unit at a glance
@@ -46,7 +46,7 @@ The lessons from the Unit 2 to Unit 7 reviews were applied in the first draft:
 | 8.2 Vertex and Axis of Symmetry | **"Find the Turning Point":** $x = -\frac{b}{2a}$ derived from the roots; the axis $x = h$; mirror points; maximum or minimum; fractions for $a$ and $b$; the vertex in context; vertex form from a vertex and one point. Activity: "Mirror points". | Lesson 2, Find the Flow | 2 nights, about 20–25 min each |
 | 8.3 Solving Quadratics by Factoring | **"Set It to Zero":** the zero-product property and why only 0 works; the sign of a root; number factors; standard form first; clearing fractions; never dividing by $x$; two solutions at one height; which solutions make sense. Activity: "Check the solver". | Lesson 3, Find the Landing Points | 2 nights, about 25 min each |
 | 8.4 Quadratic Formula | **"Any Quadratic at All":** the formula; $a$, $b$, $c$ with their signs; simplifying square roots; dividing every term by $2a$; exact answers and decimals; the discriminant and the graph; choosing a method. Activity: "Discriminant sort". | Lesson 4, The Precision Builder | 2 nights, about 25 min each |
-| 8.5 Applications of Quadratic Functions | **"Best Fit and Landing":** an area from a fencing constraint with three fenced sides; the best width and the maximum area; the projectile model $-16t^2 + vt + h_0$; peak and landing; keeping or discarding solutions; model limits. Activity: "Keep or discard?". | Lesson 5, Build the Ultimate Pump Track | 2 nights: about 25–30 min, then about 20–25 min |
+| 8.5 Applications of Quadratic Functions | **"Best Fit and Landing":** an area from a fencing constraint with three fenced sides; the best width and the maximum area; the projectile model $-16t^2 + vt + h_0$; peak and landing; keeping or discarding solutions; model limits. Activity: "Keep or discard?". | Lesson 5, Build the Ultimate Pump Track | 2 nights, about 25–30 min each |
 
 **Every plan has:**
 - a 4-question retrieval warm-up from earlier units and topics, with the last lesson's two review questions timed into its 5 minutes
@@ -249,7 +249,7 @@ The plans use Unit 6's pattern. Night 2 is spaced review, set only on an evening
 - Night 1 (about 25–30 minutes):
   - Challenge A, the construction zone, with the blueprint (length, area, best width, maximum, why, domain)
   - Challenge B, the dirt roost (peak time, peak height, landing, which root, the model's limits)
-- Night 2 (about 20–25 minutes):
+- Night 2 (about 25–30 minutes):
   - Challenge C, the final review (two items and a written design response)
   - the knowledge check and practice
 
@@ -363,7 +363,7 @@ For the lab workflow, not fixed here:
    - "modelled": `components/build.js` (1)
    - "colour": `styles/pump-track-architect.css` (1, check whether this is in a comment)
    - "brackets": `logic/roller.js` (1); the earlier units also kept this word
-2. **The lab's length.** The lessons are labelled 40–60 minutes, each longer than one night under P11. The plans split them in two (§1). A shorter lab, or a marked optional part, would let each lesson be one night.
+2. **The lab's length.** The lessons are labeled 40–60 minutes, each longer than one night under P11. The plans split them in two (§1). A shorter lab, or a marked optional part, would let each lesson be one night.
 
 ## 5. Open questions for the owner
 
