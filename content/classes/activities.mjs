@@ -619,6 +619,10 @@ const GOOD_VIBRATIONS = Object.fromEntries(Object.entries(gvKinds()).map(([q, id
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
 const SOFT_LANDINGS = Object.fromEntries(Object.entries(sflKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sflSkill))]]));
 
+// Trailhead Count (Statistics Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/trailhead-count/logic/questions.js).
+import { questionKinds as thcKinds, skillOf as thcSkill } from '../../learning-lab/trailhead-count/logic/questions.js';
+const thcQuestionSkills = Object.fromEntries(Object.entries(thcKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(thcSkill))]]));
+
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
@@ -1487,6 +1491,36 @@ export const ACTIVITIES = [
       'geo.three-dimensional-geometry': { route: 'drawings', label: 'Lesson 5: The Drawings' }
     },
     tracking: { gameId: 'runoff', questions: runoffQuestionSkills }
+  },
+  {
+    id: 'trailhead-count',
+    title: 'Trailhead Count',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/trailhead-count/',
+    image: null,
+    home: 'stats.questions-and-variables',
+    summary: 'Volunteer with a fictional trail association whose trailhead counter has logged a summer of passes. Ask a statistical question, compare two visitor surveys with percents, see the season’s shape in stemplots, histograms and a cumulative graph, find a typical day’s center and spread, and investigate the days the 1.5 × IQR rule flags before keeping or removing them. Ends with a printable Trail Use Brief.',
+    objectives: [
+      'Write statistical questions and name individuals, variables and their types, in context',
+      'Make relative frequency tables and bar charts, compare groups with percents, and spot misleading graphs',
+      'Make and read dot plots, stemplots, histograms and cumulative graphs, and describe a distribution',
+      'Find mean, median, range, IQR and standard deviation, say which resist outliers, and choose a fitting pair',
+      'Draw box plots, flag outliers with the 1.5 × IQR rule, investigate them, and compare groups'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (5 lessons)',
+    parts: ['5 lessons', 'Counter bench', 'Count or percent', 'The flyer', 'Bin bench', 'Cumulative reader', 'Drag a day', 'Evidence board', 'Trail Data Analyst (15)', 'Trail Use Brief'],
+    skills: [...new Set(Object.values(thcQuestionSkills).flat())],
+    stages: {
+      'stats.questions-and-variables': { route: 'log', label: 'Lesson 1: The Log' },
+      'stats.categorical-displays': { route: 'who', label: 'Lesson 2: Who’s Out There' },
+      'stats.quantitative-displays': { route: 'shape', label: 'Lesson 3: The Shape of a Season' },
+      'stats.center-and-spread': { route: 'typical', label: 'Lesson 4: A Typical Day' },
+      'stats.comparing-distributions': { route: 'flag', label: 'Lesson 5: Flag It, Then Find Out' }
+    },
+    tracking: { gameId: 'trailhead-count', questions: thcQuestionSkills }
   },
   {
     id: 'center-line',

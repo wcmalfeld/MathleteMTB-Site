@@ -323,3 +323,36 @@
 .lsn .ls-eb-num { font-variant-numeric: tabular-nums; }
 @media print { .lsn .ls-eb-alt { display: none; } .lsn .ls-eb-bg { fill: #fff; } }
 @media (prefers-reduced-motion: reduce) { .lsn * { scroll-behavior: auto !important; } }
+/* ---------- statistics graphs (statplots.js): a light sheet; groups told apart by solid and striped bars, flagged values hollow with their value beside them ---------- */
+.lsn .ls-sp { margin: 8px 0; max-width: 760px; min-width: 0; }
+.lsn .ls-sp-svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.lsn .ls-sp-bg { fill: #F4F1E8; }
+.lsn .ls-sp-svg text { fill: #101A20; font-size: 12px; text-anchor: middle; }
+.lsn .ls-sp-svg .ls-sp-tick--y, .lsn .ls-sp-svg .ls-sp-rowlabel { text-anchor: end; }
+.lsn .ls-sp-svg .ls-sp-axtitle { font-weight: 700; font-size: 13px; }
+.lsn .ls-sp-svg .ls-sp-val, .lsn .ls-sp-svg .ls-sp-mlabel { font-weight: 700; paint-order: stroke; stroke: #F4F1E8; stroke-width: 3px; }
+.lsn .ls-sp-svg .ls-sp-mlabel--start, .lsn .ls-sp-svg .ls-sp-legend, .lsn .ls-sp-svg .ls-sp-warn { text-anchor: start; }
+.lsn .ls-sp-svg .ls-sp-warn { font-style: italic; font-size: 11px; }
+.lsn .ls-sp-svg .ls-sp-ftext { font-size: 10.5px; }
+.lsn .ls-sp-svg .ls-sp-cat { font-size: 11.5px; }
+.lsn .ls-sp-axis { stroke: #101A20; stroke-width: 1.5; }
+.lsn .ls-sp-grid { stroke: rgba(16, 26, 32, 0.12); stroke-width: 1; }
+.lsn .ls-sp-bar { fill: rgba(29, 92, 140, 0.6); stroke: #101A20; stroke-width: 1.2; }
+.lsn .ls-sp-stripe-bg { fill: #F4F1E8; }
+.lsn .ls-sp-stripe { stroke: rgba(194, 65, 12, 0.85); stroke-width: 3; }
+.lsn .ls-sp-dot { fill: #1D5C8C; stroke: #101A20; stroke-width: 1; }
+.lsn .ls-sp-dot--open { fill: #F4F1E8; stroke: #101A20; stroke-width: 2; }
+.lsn .ls-sp-box { fill: rgba(29, 92, 140, 0.25); stroke: #101A20; stroke-width: 1.5; }
+.lsn .ls-sp-median { stroke: #101A20; stroke-width: 3; }
+.lsn .ls-sp-whisker { stroke: #101A20; stroke-width: 1.5; }
+.lsn .ls-sp-fence { stroke: #C2410C; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.lsn .ls-sp-marker { stroke: #C2410C; stroke-width: 2; }
+.lsn .ls-sp-marker--alt { stroke-dasharray: 6 4; }
+.lsn .ls-sp-line { fill: none; stroke: #1D5C8C; stroke-width: 2.5; }
+.lsn .ls-sp-stem { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 16px; }
+.lsn .ls-sp-stem th, .lsn .ls-sp-stem td { padding: 3px 12px; border-bottom: 1px solid var(--rule-soft); text-align: left; letter-spacing: 0.18em; }
+.lsn .ls-sp-stem th[scope=row] { text-align: right; border-right: 2px solid var(--ink); }
+.lsn .ls-sp-alt { margin-top: 6px; }
+.lsn .ls-sp-alt summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.lsn .ls-sp-num { font-variant-numeric: tabular-nums; }
+@media print { .lsn .ls-sp-alt { display: none; } .lsn .ls-sp-bg, .lsn .ls-sp-stripe-bg { fill: #fff; } .lsn .ls-sp-stripe { stroke: #000; stroke-width: 2; } .lsn .ls-sp-bar { fill: #ddd; } .lsn .ls-sp-dot { fill: #555; } .lsn .ls-sp-box { fill: #eee; } }

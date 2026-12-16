@@ -5,12 +5,12 @@
 An honors-level high school statistics course: one- and two-variable data, collecting data, probability, random variables, sampling distributions, and inference for proportions, means, counts and slope.
 
 - **Course id:** `stats` · **Pages:** `classes/statistics/` (MTB)
-- **Units:** 11 · **Topics:** 53 · **Topics with a live activity:** MTB 0 of 53
+- **Units:** 11 · **Topics:** 53 · **Topics with a live activity:** MTB 5 of 53
 - **Not offered by:** Ski (add the course to its `courses` in `content/sports.mjs` first)
 
 | # | Unit | Topics | MTB activities |
 |---|---|---|---|
-| 1 | Exploring One-Variable Data | 5 | — |
+| 1 | Exploring One-Variable Data | 5 | Trailhead Count |
 | 2 | Position and the Normal Distribution | 4 | — |
 | 3 | Exploring Two-Variable Data | 6 | — |
 | 4 | Collecting Data | 5 | — |
@@ -38,7 +38,8 @@ What makes a question statistical, who or what the data describe, and the two ki
 - `categorical-or-quantitative`: Classify a variable as categorical or quantitative
 - `data-context`: Describe a data set’s context: who, what, when, where and how
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Trailhead Count (`learning-lab/trailhead-count/`) (home topic) → Lesson 1: The Log (`#log`)
 
 ### Displaying Categorical Data
 
@@ -54,7 +55,8 @@ Frequency and relative frequency tables, bar charts, and how a graph can mislead
 - `compare-relative-frequency`: Compare groups of different sizes using relative frequency
 - `misleading-graphs`: Find what makes a graph misleading and fix it
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 2: Who’s Out There (`#who`)
 
 ### Displaying Quantitative Data
 
@@ -70,7 +72,8 @@ Dot plots, stemplots, histograms and cumulative graphs, and describing what they
 - `cumulative-graphs`: Read a cumulative relative frequency graph
 - `describe-distribution`: Describe shape, center, spread and unusual features in context
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 3: The Shape of a Season (`#shape`)
 
 ### Measuring Center and Spread
 
@@ -87,7 +90,8 @@ Mean, median, range, interquartile range and standard deviation, and which pair 
 - `resistance`: Explain which measures an extreme value changes
 - `choose-measures`: Choose measures of center and spread that suit a distribution
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 4: A Typical Day (`#typical`)
 
 ### Box Plots, Outliers and Comparing Groups
 
@@ -103,7 +107,8 @@ The five-number summary, the 1.5 × IQR rule, and comparing distributions in wor
 - `investigate-outliers`: Decide what to do about an outlier, and justify it
 - `compare-groups`: Compare distributions in context: shape, center, spread and outliers
 
-**Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by:**
+- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 5: Flag It, Then Find Out (`#flag`)
 
 ## Unit 2: Position and the Normal Distribution
 

@@ -37,9 +37,15 @@ const trapTol = v => Math.max(0.01, Math.abs(v) * 0.015);
 
 // spec = { answer, tolerance, traps?: [{ value, code, message, tolerance? }] }
 export function checkNumber(spec, raw) {
-  const p = parseNumber(raw);
+  let p = parseNumber(raw);
+  // A trailing word that is the question's own unit ("102 passes", "3 day") is read as the number.
+  if (!p.ok && !p.empty && spec.unit && /^[a-z]+$/i.test(spec.unit)) {
+    const m = String(raw).trim().match(new RegExp(`^(.*?)\\s*${spec.unit.replace(/s$/i, '')}s?$`, 'i'));
+    if (m) p = parseNumber(m[1]);
+  }
   if (p.empty) return { correct: false, code: 'empty', message: 'Type an answer first.' };
-  if (!p.ok) return { correct: false, code: 'unreadable', message: 'Enter a number like 9.2, 41.4 or 1000 (or a multiple of π, like 738π).' };
+  // π is mentioned only when the student tried to type it.
+  if (!p.ok) return { correct: false, code: 'unreadable', message: /π|\bpi\b|\dpi/i.test(String(raw)) ? 'Enter a number like 9.2, 41.4 or 1000, or a multiple of π, like 738π.' : 'Enter a number like 9.2, 41.4 or 1000.' };
   const tol = spec.tolerance === undefined ? 1e-9 : spec.tolerance;
   if (close(p.value, spec.answer, tol)) return { correct: true, code: 'correct', value: p.value };
   for (const t of spec.traps || []) if (close(p.value, t.value, t.tolerance === undefined ? trapTol(t.value) : t.tolerance) && !close(t.value, spec.answer, tol)) return { correct: false, code: t.code, message: t.message, value: p.value };

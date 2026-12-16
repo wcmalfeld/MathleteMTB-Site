@@ -27,6 +27,40 @@ export function summary(a) {
   const q = quartiles(a);
   return { n: a.length, sum: sum(a), mean: mean(a), median: q.q2, min: q.min, q1: q.q1, q3: q.q3, max: q.max, range: q.max - q.min, iqr: q.iqr };
 }
+// A sample's variance and standard deviation: squared deviations from the
+// sample's own mean, divided by n − 1 (dividing by n is the population's).
+export function sampleVariance(a) {
+  if (a.length < 2) throw new Error('a sample variance needs at least two values');
+  const m = mean(a); return sum(a.map(x => (x - m) ** 2)) / (a.length - 1);
+}
+export const sampleSd = a => Math.sqrt(sampleVariance(a));
+// The 1.5 × IQR fences, and the values outside them (sorted), on the
+// median-of-halves quartiles above.
+export function fences(a) { const q = quartiles(a); return { lo: q.q1 - 1.5 * q.iqr, hi: q.q3 + 1.5 * q.iqr }; }
+export function flagged(a) { const f = fences(a); return sorted(a).filter(x => x < f.lo || x > f.hi); }
+// Where a box plot's whiskers end when flagged values are drawn as points:
+// the smallest and largest values inside the fences. { lo, hi }
+export function whiskers(a) { const f = fences(a), v = sorted(a).filter(x => x >= f.lo && x <= f.hi); return { lo: v[0], hi: v[v.length - 1] }; }
+// Cumulative counts at the right edge of each bin [lo, lo + w), …: how many
+// values (and what percent of all of them) are below each edge.
+// [{ below, count, percent }]; a value outside [lo, hi] is still in the total.
+export function cumulative(a, lo, hi, w) {
+  let t = 0; return histogram(a, lo, hi, w).map(b => { t += b.count; return { below: b.to, count: t, percent: 100 * t / a.length }; });
+}
+// A stemplot of whole numbers: stems are value ÷ unit (default 10, so the leaf
+// is the last digit), every stem from the lowest to the highest kept even when
+// empty, leaves in order. o.hi / o.lo: values above / below these are listed
+// apart (as "HI: 412") so one far value doesn't stretch the stems.
+// -> { stems: [{ stem, leaves: [..] }], hi: [..], lo: [..], unit }
+export function stemplot(a, o = {}) {
+  const unit = o.unit || 10, s = sorted(a);
+  const lo = o.lo !== undefined ? s.filter(x => x < o.lo) : [], hi = o.hi !== undefined ? s.filter(x => x > o.hi) : [];
+  const v = s.filter(x => !lo.includes(x) && !hi.includes(x));
+  if (!v.length) return { stems: [], hi, lo, unit };
+  const st = x => Math.floor(x / unit), first = st(v[0]), last = st(v[v.length - 1]);
+  const stems = Array.from({ length: last - first + 1 }, (_, i) => ({ stem: first + i, leaves: v.filter(x => st(x) === first + i).map(x => x - (first + i) * unit) }));
+  return { stems, hi, lo, unit };
+}
 // How many values sit at each value (dot-plot stacks), in value order.
 export function tally(a) {
   const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1);

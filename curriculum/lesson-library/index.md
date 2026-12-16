@@ -65,3 +65,9 @@ Every live lab and lesson on the site: its course, the topics it serves, where i
 | Wheel Bench | mtb | lab | Circumference, Area of Circles, Arc Length, Central and Inscribed Angles, Tangents and Secants | `learning-lab/wheel-bench/` | [spec](../../lesson-specifications/approved/geometry/geometry-u7-circles.md) | [docs/WHEEL-BENCH.md](../../docs/WHEEL-BENCH.md) |
 | Runoff | mtb | lab | Area of Two-Dimensional Figures, Surface Area, Volume, Composite Figures, Three-Dimensional Geometry | `learning-lab/runoff/` | [spec](../../lesson-specifications/approved/geometry/geometry-u8-area-and-volume.md) | [docs/RUNOFF.md](../../docs/RUNOFF.md) |
 | Center Line | mtb | lab | Logical Reasoning, Conditional Statements, Geometric Proofs, Congruence Statements | `learning-lab/center-line/` | [spec](../../lesson-specifications/approved/geometry/geometry-u2-reasoning-and-proof.md) | [docs/CENTER-LINE.md](../../docs/CENTER-LINE.md) |
+
+## Statistics
+
+| Activity | Sport | Type | Topics | Route | Spec | Write-up |
+|---|---|---|---|---|---|---|
+| Trailhead Count | mtb | lab | Statistical Questions and Variables, Displaying Categorical Data, Displaying Quantitative Data, Measuring Center and Spread, Box Plots, Outliers and Comparing Groups | `learning-lab/trailhead-count/` | [spec](../../lesson-specifications/approved/statistics/statistics-u1-exploring-one-variable-data.md) | [docs/TRAILHEAD-COUNT.md](../../docs/TRAILHEAD-COUNT.md) |

@@ -153,6 +153,16 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 19-4071.00, Forest and Conservation Technicians](https://www.onetonline.org/link/summary/19-4071.00)
 - [O*NET 45-4011.00, Forest and Conservation Workers](https://www.onetonline.org/link/summary/45-4011.00)
 
+## Trailhead Count
+
+- [Duluth Traverse 2021 Summer Visitor Profile, Parks & Trails Council of Minnesota (F1–F7)](https://duluthmn.gov/media/13011/duluth-traverse-visitor-profile-2021.pdf)
+- [Quality Counts, Project Brief 1026, NITC at Portland State University (F8–F10)](https://ppms.trec.pdx.edu/media/project_files/1026_Project_Brief_-_Bike_Ped_Count_Data_Quality_XMlfpGN.pdf)
+- [2025 Trail Use Counter Annual Report, City of Sammamish (F11)](https://www.sammamish.us/media/rvtozeeq/2025-trail-use-counter-annual-summary.pdf)
+- [Understanding the Count Data, Connecticut Trail Census (F12)](https://cttrails.uconn.edu/ct_trail_census/dashboard/count-data/)
+- [BLM Technical Note 462 (F13)](https://www.blm.gov/sites/default/files/docs/2025-01/Library_BLMTechnicalNote462.pdf)
+- [Improving parks through data, Three Rivers Park District (careers)](https://www.threeriversparks.org/blog/improving-parks-through-data-my-experience-researcher-parks)
+- [O*NET 15-2041.00, Statisticians (careers)](https://www.onetonline.org/link/summary/15-2041.00)
+
 ## Center Line
 
 - [FAI-2 Frame Alignment Indicator instructions, Park Tool (F1–F6)](https://www.parktool.com/assets/doc/product/FAI-2_instructions.pdf)

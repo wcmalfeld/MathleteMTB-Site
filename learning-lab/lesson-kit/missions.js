@@ -17,6 +17,7 @@
 //
 // LAB = {
 //   id, title, eventPrefix, rootClass, noun,            // noun: 'workshop', 'lab' (used in words)
+//   stageWord?,                                         // what a mission is called on screen: 'mission' (default), 'lesson', …
 //   brand?,                                             // the logo's second word: 'MTB' (default), 'Ski', …
 //   questions, kinds: { id: [ideas] }, ideas: { idea: label }, reportIdeas: [...], misconceptions: { code: label },
 //   open: { kicker, lines: [..], accent, lede, body, enter, back, meta, art: () => element },
@@ -71,6 +72,7 @@ export function photoFigure({ src, alt, width, height, hero, caption, cls }) {
 export function mountMissions(target, L, opts = {}) {
   if (!target) throw new Error(L.id + ': mount() needs an element');
   const MISSIONS = L.missions, CORE = MISSIONS.filter(m => !m.optional), QUESTIONS = L.questions, KINDS = L.kinds, FINAL = L.final, NOUN = L.noun || 'lab';
+  const SW = L.stageWord || 'mission', SWC = SW[0].toUpperCase() + SW.slice(1), BOARD = SWC + ' board', FINAL_K = L.stageWord ? 'Final challenge' : 'Final mission';
   const ROUTES = ['start', 'board', ...MISSIONS.map(m => m.id), 'final', ...(L.extension ? ['extension'] : []), 'report'];
   const routing = opts.routing === 'memory' ? 'memory' : 'hash';
   const fire = (n, d) => { try { target.dispatchEvent(new CustomEvent((L.eventPrefix || L.id) + ':' + n, { detail: d })); } catch (e) { /* old browsers */ } };
@@ -192,7 +194,7 @@ export function mountMissions(target, L, opts = {}) {
   const place = r => {
     if (routing !== 'hash' || r === 'start') return;
     const m = MISSIONS.find(x => x.id === r);
-    const label = r === null ? null : m ? m.title : r === 'board' ? 'Mission board' : r === 'final' ? 'Final challenge' : r === 'report' ? 'Your report' : r === 'extension' && L.extension ? L.extension.title : r;
+    const label = r === null ? null : m ? m.title : r === 'board' ? BOARD : r === 'final' ? 'Final challenge' : r === 'report' ? 'Your report' : r === 'extension' && L.extension ? L.extension.title : r;
     try { document.dispatchEvent(new CustomEvent('mathlete:place', { detail: { lab: L.id, title: L.title, route: r, label } })); } catch (e) { /* old browsers */ }
   };
   const freshStart = () => { if (!confirmFreshStart({ name: L.title, ask: opts.confirm })) return; P.reset(); fire('reset', null); call(opts.onReset); place(null); go('start'); };
@@ -216,9 +218,9 @@ export function mountMissions(target, L, opts = {}) {
     put(meter, el('ol', { class: 'ms-pips', 'aria-hidden': 'true' },
       s.missions.map(m => el('li', { class: m.complete ? 'is-done' : m.done ? 'is-part' : '' })),
       el('li', { class: 'ms-pip-flag ' + (s.certified ? 'is-done' : s.unlocked ? 'is-part' : '') }, '⚑')),
-      el('span', { class: 'ls-status' }, s.certified ? FINAL.doneShort : `${s.missionsDone}/${N} missions`));
+      el('span', { class: 'ls-status' }, s.certified ? FINAL.doneShort : `${s.missionsDone}/${N} ${SW}s`));
     meter.setAttribute('role', 'img');
-    meter.setAttribute('aria-label', `Progress: ${s.missionsDone} of ${N} missions complete; final challenge ${s.certified ? 'passed' : s.unlocked ? 'unlocked' : 'locked'}.`);
+    meter.setAttribute('aria-label', `Progress: ${s.missionsDone} of ${N} ${SW}s complete; final challenge ${s.certified ? 'passed' : s.unlocked ? 'unlocked' : 'locked'}.`);
   }
 
   // ---------- building blocks (also handed to the lab's pages) ----------
@@ -250,7 +252,7 @@ export function mountMissions(target, L, opts = {}) {
   const live = draw => { const box = el('div', { class: 'ms-live' }); const r = () => put(box, draw()); r(); refreshers.push(r); return box; };
   const ctx = { progress: P, cleanup: fn => cleanups.push(fn), rerender: () => rerender(), refresh: () => refresh(), q, card, eq, explain, note, sim, para, h3, practiceBox, live, level: () => P.level, levelBlock };
 
-  const missionLabel = m => (m.optional ? m.label || 'Optional' : 'Mission ' + m.n);
+  const missionLabel = m => (m.optional ? m.label || 'Optional' : SWC + ' ' + m.n);
   function missionHead(m) {
     return el('header', { class: 'ls-section-head ms-mission-head' },
       el('p', { class: 'ls-kicker' }, `${missionLabel(m)} · ${m.short} · about ${m.minutes} min`),
@@ -258,14 +260,14 @@ export function mountMissions(target, L, opts = {}) {
   }
   function missionFoot(m) {
     const st = el('p', { class: 'ls-section-status', 'aria-live': 'polite' });
-    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ ${missionLabel(m)} complete.` : s.done === s.total && s.needs && m.requiresNote ? `${s.done} of ${s.total} answered. ${m.requiresNote}` : `${s.done} of ${s.total} answered in this mission.`; st.classList.toggle('is-done', s.complete); };
+    const draw = () => { const s = missionState(m); st.textContent = s.complete ? `✓ ${missionLabel(m)} complete.` : s.done === s.total && s.needs && m.requiresNote ? `${s.done} of ${s.total} answered. ${m.requiresNote}` : `${s.done} of ${s.total} answered in this ${SW}.`; st.classList.toggle('is-done', s.complete); };
     refreshers.push(draw); draw();
     const next = m.optional ? null : CORE[CORE.indexOf(m) + 1];
-    return el('footer', { class: 'ls-section-foot' }, st, el('nav', { class: 'ls-pager', 'aria-label': 'Missions' },
-      el('a', { href: '#board' }, el('span', null, 'Back to'), 'Mission board'),
-      next ? el('a', { href: '#' + next.id }, el('span', null, 'Next'), `Mission ${next.n}: ${next.short}`) : el('a', { href: '#final' }, el('span', null, 'Then'), FINAL.title)));
+    return el('footer', { class: 'ls-section-foot' }, st, el('nav', { class: 'ls-pager', 'aria-label': SWC + 's' },
+      el('a', { href: '#board' }, el('span', null, 'Back to'), BOARD),
+      next ? el('a', { href: '#' + next.id }, el('span', null, 'Next'), `${SWC} ${next.n}: ${next.short}`) : el('a', { href: '#final' }, el('span', null, 'Then'), FINAL.title)));
   }
-  const backToBoard = () => el('a', { href: '#board' }, el('span', null, 'Back to'), 'Mission board');
+  const backToBoard = () => el('a', { href: '#board' }, el('span', null, 'Back to'), BOARD);
 
   // ---------- pages ----------
   function startPage() {
@@ -293,22 +295,22 @@ export function mountMissions(target, L, opts = {}) {
     const missionCard = m => {
       const st = missionState(m);
       return el('li', { class: 'ms-mcard' + (m.optional ? ' ms-mcard--optional' : '') + (st.complete ? ' is-done' : '') },
-        el('p', { class: 'ms-mcard-n' }, m.optional ? missionLabel(m) + ' · optional' : 'Mission ' + m.n), el('h2', { class: 'ms-mcard-h' }, m.short), el('p', { class: 'ms-mcard-t' }, m.blurb),
+        el('p', { class: 'ms-mcard-n' }, m.optional ? missionLabel(m) + ' · optional' : SWC + ' ' + m.n), el('h2', { class: 'ms-mcard-h' }, m.short), el('p', { class: 'ms-mcard-t' }, m.blurb),
         el('p', { class: 'ls-small' }, m.focus + ' · ' + m.minutes + ' min'),
         el('p', { class: 'ms-mcard-status' }, st.complete ? '✓ Complete' : st.done ? `${st.done} of ${st.total} answered` : 'Not started'),
-        el('a', { class: 'ls-btn ' + (st.complete ? 'ls-btn--quiet' : 'ls-btn--primary'), href: '#' + m.id }, st.complete ? 'Revisit' : st.done ? 'Continue' : 'Start', el('span', { class: 'ls-sr' }, ' ' + (m.optional ? missionLabel(m) : 'mission ' + m.n))));
+        el('a', { class: 'ls-btn ' + (st.complete ? 'ls-btn--quiet' : 'ls-btn--primary'), href: '#' + m.id }, st.complete ? 'Revisit' : st.done ? 'Continue' : 'Start', el('span', { class: 'ls-sr' }, ' ' + (m.optional ? missionLabel(m) : SW + ' ' + m.n))));
     };
     return el('article', { class: 'ms-board' },
-      el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, 'Mission board'), el('h1', { class: 'ls-h1' }, B.title),
+      el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, BOARD), el('h1', { class: 'ls-h1' }, B.title),
         el('p', { class: 'ls-hook' }, B.hook)),
       el('div', { class: 'ms-overall' }, el('div', { class: 'ms-overall-bar', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': pct, 'aria-label': NOUN[0].toUpperCase() + NOUN.slice(1) + ' progress' }, el('span', { style: { width: pct + '%' } })),
-        el('p', { class: 'ls-small' }, `${s.missionsDone} of ${N} missions · ${s.certified ? 'certified' : s.unlocked ? 'final unlocked' : 'final locked'} · ${s.questionsAnswered} questions answered, ${s.firstTryRight} right first try`)),
+        el('p', { class: 'ls-small' }, `${s.missionsDone} of ${N} ${SW}s · ${s.certified ? 'certified' : s.unlocked ? 'final unlocked' : 'final locked'} · ${s.questionsAnswered} questions answered, ${s.firstTryRight} right first try`)),
       B.extra ? B.extra(ctx, s) : null,
       el('ol', { class: 'ms-missions' + (N === 4 ? ' ms-missions--five' : '') }, MISSIONS.map(missionCard),
         el('li', { class: 'ms-mcard ms-mcard--final' + (s.unlocked ? '' : ' is-locked') + (s.certified ? ' is-done' : '') },
           el('p', { class: 'ms-mcard-n' }, 'Final'), el('h2', { class: 'ms-mcard-h' }, FINAL.title),
           el('p', { class: 'ms-mcard-t' }, FINAL.blurb),
-          el('p', { class: 'ms-mcard-status' }, s.certified ? '✓ ' + FINAL.doneShort : s.unlocked ? `Unlocked · ${s.final.done} of ${s.final.total}` : `🔒 Finish all ${word(N)} missions`),
+          el('p', { class: 'ms-mcard-status' }, s.certified ? '✓ ' + FINAL.doneShort : s.unlocked ? `Unlocked · ${s.final.done} of ${s.final.total}` : `🔒 Finish all ${word(N)} ${SW}s`),
           el('a', { class: 'ls-btn ' + (s.unlocked && !s.certified ? 'ls-btn--primary' : 'ls-btn--quiet'), href: '#final' }, s.certified ? 'Review' : s.unlocked ? 'Take the challenge' : 'See what’s left'))),
       L.extension ? el('section', { class: 'ls-card ms-extra' },
         el('div', null, el('p', { class: 'ls-kicker' }, 'Optional extension'), el('h2', { class: 'ls-h3' }, L.extension.title),
@@ -342,9 +344,9 @@ export function mountMissions(target, L, opts = {}) {
     if (!unlocked()) {
       const s = summary();
       return el('article', { class: 'ms-mission' },
-        el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, 'Final mission · locked'), el('h1', { class: 'ls-h1' }, FINAL.title),
-          el('p', { class: 'ls-hook' }, FINAL.lockedHook || `Finish all ${word(N)} missions to unlock the final challenge.`)),
-        el('ul', { class: 'ms-left' }, s.missions.map((x, i) => el('li', { class: x.complete ? 'is-done' : '' }, x.complete ? '✓ ' : '○ ', el('a', { href: '#' + x.id }, `Mission ${i + 1}: ${x.title}`), x.complete ? '' : ` · ${x.done} of ${x.total} answered`))),
+        el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, FINAL_K + ' · locked'), el('h1', { class: 'ls-h1' }, FINAL.title),
+          el('p', { class: 'ls-hook' }, FINAL.lockedHook || `Finish all ${word(N)} ${SW}s to unlock the final challenge.`)),
+        el('ul', { class: 'ms-left' }, s.missions.map((x, i) => el('li', { class: x.complete ? 'is-done' : '' }, x.complete ? '✓ ' : '○ ', el('a', { href: '#' + x.id }, `${SWC} ${i + 1}: ${x.title}`), x.complete ? '' : ` · ${x.done} of ${x.total} answered`))),
         el('nav', { class: 'ls-pager', 'aria-label': L.title }, backToBoard()));
     }
     const f = finalState(), F = FINAL.questions(f.round), key = f.key;
@@ -358,7 +360,7 @@ export function mountMissions(target, L, opts = {}) {
     };
     refreshers.push(drawScore); drawScore();
     return el('article', { class: 'ms-mission ms-final' },
-      el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, `Final mission · round ${f.round}`), el('h1', { class: 'ls-h1' }, FINAL.title),
+      el('header', { class: 'ls-section-head' }, el('p', { class: 'ls-kicker' }, `${FINAL_K} · round ${f.round}`), el('h1', { class: 'ls-h1' }, FINAL.title),
         el('p', { class: 'ls-hook' }, FINAL.hook), score),
       FINAL.page(ctx, F, key),
       done,
@@ -377,7 +379,7 @@ export function mountMissions(target, L, opts = {}) {
         button('Practice a new round', () => { P.setData('finalRound', finalRound() + 1); rerender(); }, 'ls-btn--quiet')));
   }
   function stats(s, cert) {
-    const items = [['Missions completed', `${s.missionsDone} of ${N}`], ['Final challenge', cert ? `${cert.right} of ${cert.total} (round ${cert.round})` : `${s.final.right} of ${s.final.total} so far`],
+    const items = [[SWC + 's completed', `${s.missionsDone} of ${N}`], ['Final challenge', cert ? `${cert.right} of ${cert.total} (round ${cert.round})` : `${s.final.right} of ${s.final.total} so far`],
       ['Correct answers', String(s.correct)], ['Attempts', String(s.attempts)], ['Right first try', String(s.firstTryRight)], ['Hints used', String(s.hintsUsed)], ['Time', s.activeMinutes < 1 ? 'under a minute' : `about ${s.activeMinutes} min`], ...(L.stats ? L.stats(s) : [])];
     return el('dl', { class: 'ms-stats' }, items.map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v))));
   }
@@ -402,7 +404,7 @@ export function mountMissions(target, L, opts = {}) {
         el('p', { class: 'ls-small' }, '“Worth more practice” means a solution was needed, or fewer than half were right on the first try.')),
       s.misconceptions.length ? card('Patterns to watch', 'Mistakes that came up',
         el('ul', { class: 'ms-miscon' }, s.misconceptions.map(m => el('li', null, m.label, el('span', { class: 'ls-small' }, ` · ${m.count} question${m.count === 1 ? '' : 's'}`))))) : null,
-      el('div', { class: 'ls-actions ms-report-actions' }, el('a', { class: 'ls-btn ls-btn--quiet', href: '#board' }, 'Mission board'),
+      el('div', { class: 'ls-actions ms-report-actions' }, el('a', { class: 'ls-btn ls-btn--quiet', href: '#board' }, BOARD),
         button([el('span', { class: 'ls-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], freshStart, 'ls-fresh')));
   }
 

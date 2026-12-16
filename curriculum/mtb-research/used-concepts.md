@@ -41,6 +41,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 | A glacier-to-valley race as the setting (a real race named only as context): tire gauge vs absolute pressure at altitude on the cable car (NASA's atmosphere model), the tire's contact patch as load ÷ pressure, a hydraulic brake's force chain from lever to tire (piston sizes from a published brake), Archimedes on parts-box bolts, and a fork damper's oil flow through its ports | Glacier to Valley (Physics, fluids, pressure and hydraulics: a fictional team, Ardoise Racing) |
 | Brake heat on a long descent (one published study of a bicycle disc brake's temperature, its 550 K halt): Q = mcΔT for a light steel rotor ring after a hard stop and on a steep section, conduction, convection and radiation and the ring's plateau, the tire's cold start at the glacier (PV = nRT, the sequel to Unit 8's lift), and the descent's energy, efficiency and the second law | Hot Rotor (Physics, thermal physics: the same fictional team, Ardoise Racing, the sequel to Glacier to Valley) |
 | A test day on one bike (no race): the fork as a spring and a mass (Hooke's law, sag as a physics answer, the period, graphs and energy of a bounce), damping and the resonance of evenly spaced bumps, a spoke as a string with standing waves (its note and the tension, with the truing caution), and the freehub's buzz (pitch from clicks, decibels, the Doppler shift as the rider passes) | Good Vibrations (Physics, oscillations, waves and sound: Halden Test Works, fictional) |
+| Trail counts and visitor surveys: an infrared trailhead counter's daily log of passes (passes, not people), two trailheads' visitor surveys, a season's histogram with weekday and weekend peaks, a typical day's center and spread, and flagged days investigated with hourly logs (a spider web on the sensor removed, an event day and a rainy day kept) | Trailhead Count (Statistics, exploring one-variable data: a fictional trail association's North Gate counter) |
 
 **Not yet used (candidates, unverified: research must source them):**
 
@@ -50,7 +51,7 @@ What existing Mathlete MTB labs already use as their central MTB scenario (Mathl
 - navigation and bearings (trail signs and a loop map are now used: Wayfinder; map scale and topographic sheets: Quad Sheet; bearings are not)
 - lighting for night riding
 - tire volume (tire pressure, gauge vs absolute, is now used: Glacier to Valley; a sealed tire's pressure with temperature: Hot Rotor)
-- trail-count and usage surveys
+- trail-count and usage surveys (one-variable counts and visitor surveys are now used: Trailhead Count; relationships between counts and weather, sampling and inference from counts are not)
 - materials and load testing
 - lift and shuttle logistics
 - weather and trail conditions

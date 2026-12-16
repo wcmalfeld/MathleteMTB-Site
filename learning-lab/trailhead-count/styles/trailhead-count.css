@@ -1,0 +1,120 @@
+/* ============================================================
+   Trailhead Count (Mathlete MTB, Statistics, Unit 1: Exploring One-Variable
+   Data): a fictional trail association's counter log. Dark Mathlete Lab
+   ground with the green accent; the graphs are the kit's statplots on a light
+   sheet (lesson-kit.css, .ls-sp-*). Loaded after the lesson kit, its
+   mission-shell styles, the Dream Line styles (workbench, badges, tutor
+   panel) and Map the Line's (tables). Everything is scoped under .thc.
+   Weekdays are solid and weekends striped (and say so in words); weekend
+   rows in the log are shaded and named in their Weekday cell; colour is
+   never the only signal. Tables scroll sideways at 390 px.
+   ============================================================ */
+@font-face {
+  font-family: 'Trailhead Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+221A, U+2248, U+00B2, U+2192, U+2260, U+2212, U+00D7;
+}
+.thc {
+  --f-body: 'Trailhead Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Trailhead Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #47DD2C; --gold: #E8BC4E; --paper: #F4F1E8; --pine: #2F5D3A; --earth: #8A6A45;
+  background: var(--bg);
+}
+.thc .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.thc .thc-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.thc .thc-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(71, 221, 44, 0.3); border-radius: 8px; min-width: 0; }
+.thc .thc-tile p { margin: 0; overflow-wrap: anywhere; }
+.thc .thc-tile-k { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); }
+.thc .thc-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; }
+.thc .thc-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(71, 221, 44, 0.07); }
+.thc .thc-note { margin: 4px 0; overflow-wrap: anywhere; }
+.thc .thc-facts { margin: 10px 0 0; }
+.thc .thc-fact { margin: 4px 0; }
+.thc .thc-live, .thc .thc-tool, .thc .thc-board { min-width: 0; }
+.thc .thc-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.thc .thc-locked { padding: 10px 12px; border: 1px dashed var(--rule); border-radius: 8px; }
+.thc .thc-pickers { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.thc .thc-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.thc .thc-num { min-height: 44px; width: 7em; max-width: 100%; box-sizing: border-box; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.thc .thc-num:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.thc textarea:focus-visible, .thc input[type="text"]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.thc .thc-segbox { margin: 6px 0; }
+.thc .thc-checks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; }
+.thc .thc-check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.thc .thc-check input { width: 20px; height: 20px; }
+.thc .ls-seg { min-height: 44px; }
+.thc .ls-top .ls-back, .thc .ls-skip, .thc .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.thc .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.thc .ls-range { min-height: 44px; }
+
+/* ---------- tables: scroll sideways on a phone (B5) ---------- */
+.thc .thc-scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.thc .thc-table { min-width: 0; }
+.thc .thc-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.thc .thc-table th, .thc .thc-table td { white-space: nowrap; }
+.thc .thc-scroll .thc-table { min-width: 520px; }
+.thc .thc-we th, .thc .thc-we td { background: rgba(232, 188, 78, 0.1); font-weight: 700; }
+
+/* ---------- the opening art ---------- */
+.thc .thc-open-fig { margin: 0; }
+.thc .thc-open-fig figcaption { margin-top: 6px; }
+.thc .thc-art { display: block; width: 100%; height: auto; border-radius: 8px; }
+.thc .thc-sky { fill: #1B2A33; }
+.thc .thc-ground { fill: #22301F; }
+.thc .thc-trail { fill: none; stroke: var(--earth); stroke-width: 14; stroke-linecap: round; }
+.thc .thc-tree path { fill: var(--pine); }
+.thc .thc-trunk { fill: #4A3524; }
+.thc .thc-post { fill: #7A5A3A; }
+.thc .thc-counter { fill: #2B3136; stroke: var(--ink); stroke-width: 1; }
+.thc .thc-lens { fill: var(--gold); }
+.thc .thc-beam { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.thc .thc-art-t { fill: var(--ink); font-family: var(--f-mono); font-size: 13px; }
+.thc .thc-open-notes { margin-top: 12px; }
+
+/* ---------- the Trail Use Brief ---------- */
+.thc .thc-brief, .thc .thc-brief * { min-width: 0; }
+.thc .thc-brief > .thc-noprint { margin-bottom: 18px; }
+.thc .thc-brief-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.thc .thc-brief-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.thc .thc-brief-block .ls-sp { margin: 6px 0; }
+.thc .thc-brief td, .thc .thc-brief th { overflow-wrap: anywhere; }
+.thc .thc-decisions { padding-left: 18px; }
+.thc .thc-sources { margin-top: 10px; }
+
+@media (max-width: 640px) {
+  .thc .thc-art-t { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thc * { transition: none !important; animation: none !important; }
+}
+/* One Letter page in black (spec A9): six blocks in two columns, then the notes. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .thc .ls-top, .thc .ms-crumbs, .thc .ls-section-foot, .thc .thc-noprint, .thc .ms-mission > .ls-section-head, .thc .ls-skip { display: none; }
+  .thc, .thc .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .thc, .thc .ls-wrap, .thc .ls-main, .thc .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .thc .thc-brief, .thc .thc-brief h2, .thc .thc-brief h3, .thc .thc-brief p, .thc .thc-brief b, .thc .thc-brief span, .thc .thc-brief th, .thc .thc-brief td, .thc .thc-brief li, .thc .thc-brief .ls-kicker, .thc .thc-brief .ls-small { color: #000 !important; }
+  .thc .thc-brief h2 { font-size: 13pt; margin: 0 0 2px; }
+  .thc .thc-brief h3 { font-size: 9.5pt; margin: 0 0 2px; }
+  .thc .thc-brief p, .thc .thc-brief th, .thc .thc-brief td, .thc .thc-brief li { font-size: 7.5pt; line-height: 1.15; margin: 0 0 2px; }
+  .thc .thc-brief .ls-small, .thc .thc-brief .ls-kicker { font-size: 7pt; }
+  .thc .thc-brief-grid { grid-template-columns: 1fr 1fr; gap: 0.08in 0.18in; }
+  .thc .thc-brief-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .thc .thc-brief .ls-sp { margin: 2px 0; background: #fff; }
+  .thc .thc-brief .ls-sp-svg { max-height: 1.45in; width: auto; max-width: 100%; display: block; }
+  .thc .thc-brief .ls-sp-alt, .thc .thc-brief figure > p { display: none; }
+  .thc .thc-brief .ls-sp-bg { fill: #fff; }
+  .thc .thc-brief .ls-table-wrap { overflow: visible; }
+  .thc .thc-brief .ls-table th, .thc .thc-brief .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .thc .thc-brief .thc-decisions { margin: 2px 0; padding-left: 12px; }
+  /* Five answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen and in the report). */
+  .thc .thc-brief .thc-written { font-size: 7.5pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .thc .thc-brief .thc-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 4px; }
+  .thc .thc-brief .thc-notes p, .thc .thc-brief .thc-sources p { font-size: 6.5pt; line-height: 1.1; margin: 0 0 1px; }
+}
