@@ -29,6 +29,7 @@ import { SHOP, FICTION_NOTE, AFFILIATION_NOTE, REPAIR_NOTE, NUMBERS_NOTE, FACTS,
 import { sentence, form } from '../lesson-kit/logic.js';
 import { logBench, ruleBench, statementBuilder, proofBench, mirror, frameSvg, hubSvg, notes, facts, voice, logDetails, description } from './components/labs.js';
 import { openingArt, inspectionReport } from './components/report.js';
+import { photo, photoCredits, PHOTO_NOTE } from './components/photos.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
 import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dream-line-project/components/labs.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
@@ -111,7 +112,7 @@ function proofPage(ctx) {
         reveal: () => [explain('Worked example: the half-hub proof', ['Given: LR = 135 mm; M is the midpoint of LR. Prove: LM = ' + S(centre(135)) + ' mm.', '1. M is the midpoint of LR (Given)', '2. LM = MR (Definition of midpoint)', '3. LM + MR = LR (Segment Addition Postulate)', '4. LM + LM = LR (Substitution Property, 2 into 3)', '5. LR = 135 (Given)', '6. 2·LM = 135 (Substitution Property, 5 into 4, and combining like terms)', `7. LM = ${S(centre(135))} (Division Property of Equality)`],
           'This is Chainline Concepts’ rule (F11: “dividing by two defines the mid plane”), proved rather than quoted.'), sim('The proof bench', proofBench(ctx)), ctx.note('key', 'a reason for every step', 'The reasons chain from the givens to the goal, and no step uses the goal before it’s proved.'),
           Qs(ctx, ['gp-mid', 'gp-mid-148', 'gp-proof-1', 'gp-solve', 'gp-solve-why', 'gp-proof-2'])] })),
-    act(ctx, 'cl-p-3', 'Activity', 'Where the center line runs', wb(ctx, 'paragraph'),
+    act(ctx, 'cl-p-3', 'Activity', 'Where the center line runs', photo('jig'), wb(ctx, 'paragraph'),
       el('figure', { class: 'cl-fig' }, frameSvg({ axle: true, label: 'The rear triangle from above, not to scale: S and H are each equidistant from L and R, so line HS is the perpendicular bisector of LR, through its midpoint M.' }), el('figcaption', { class: 'ls-small' }, 'S and H are each the same distance from L as from R, so both lie on the perpendicular bisector of LR. Not to scale.')),
       Qs(ctx, ['gp-proof-3', 'gp-para-valid']), written(ctx, 'gp-para')),
     kc(ctx, 'cl-p-4', ['kc-gp-1', 'kc-gp-2', 'kc-gp-3']),
@@ -126,7 +127,7 @@ function mirrorPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'cl-m-1', 'Lesson 4 · the mirror', 'The mirror', objectives(ctx, ['Write a congruence statement with the vertices in matching order', 'Name the side or angle that corresponds to a given one', 'Use CPCTC in a proof and to find a missing measure']),
-      Pa(HOOKS.mirror), facts(FACTS.F7), wb(ctx, 'congruence'), Qs(ctx, ['cg-write', 'cg-write-2'])),
+      Pa(HOOKS.mirror), photo('frame'), facts(FACTS.F7), wb(ctx, 'congruence'), Qs(ctx, ['cg-write', 'cg-write-2'])),
     act(ctx, 'cl-m-2', 'Activity', 'The mirror', wb(ctx, 'cpctc'),
       predict(ctx, 'mirror', { prompt: `On the left the stay meets the dropout at ${ANG.L}°. What will the matching angle on the right be?`, options: [{ id: 'same', text: `${ANG.L}°`, right: true }, { id: 'supp', text: `${180 - ANG.L}°`, right: false }, { id: 'tell', text: 'Can’t tell', right: false }, { id: 'sum', text: `180° − ${ANG.L}° − ${ANG.H}°`, right: false }],
         reveal: () => [explain('Worked example: the left and right stays', ['Given: △HSL ≅ △HSR (the gauge’s reading). Prove: SL ≅ SR and ∠HLS ≅ ∠HRS.', '1. △HSL ≅ △HSR (Given)', '2. SL ≅ SR (CPCTC)', '3. ∠HLS ≅ ∠HRS (CPCTC)', `With numbers: SL = ${SL} mm, so SR = ${SL} mm. ∠HLS = ${ANG.L}°, so ∠HRS = ${ANG.L}°.`],
@@ -184,7 +185,7 @@ export const LAB = {
     art: opening
   },
   board: { title: 'The inspection table', hook: 'Four lessons, one frame and its log. Each lesson earns a badge; all four unlock the final, Alignment Inspector.',
-    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
+    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
   extension: { kicker: 'Your report', title: 'Inspection Report', blurb: 'One printable page from your saved work: a frame’s reading and verdict, the rule and its contrapositive, the half-hub proof, the mirror and your paragraph proof, with the sources and disclaimers.', hook: 'The page Rue signs off.', page: ctx => [ctx.card(null, null, inspectionReport(ctx, certificate(ctx.progress)))] },
   final: {

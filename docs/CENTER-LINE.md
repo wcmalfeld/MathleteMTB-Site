@@ -104,3 +104,17 @@ The review (`lesson-specifications/reports/geometry-u2-reasoning-and-proof-revie
 - `curriculum/mtb-research/used-concepts.md`
 
 **Tests:** `scripts/test-center-line.mjs`, `scripts/test-logic.mjs`, `scripts/test-congruence.mjs`.
+
+## The photos (added 2026-12-16)
+
+The spec (B5) asks for original drawings and needs no photos, but allows a photo of a frame being aligned if its licence is recorded and no brand shows. Two photos of real steel frames being built were added at the owner's request, from the visual researcher's Center Line pack (photos 4 and 6). They're in `assets/photos/Geometry/center-line/`, and `components/photos.js` holds each one's description, caption and credit.
+
+| Where | Photo | Credit and licence |
+|---|---|---|
+| Lesson 3, "Where the center line runs" | A steel frame clamped in a builder's jig, which holds every tube on the frame's center plane | 4300streetcar, CC BY 4.0 (Wikimedia Commons) |
+| Lesson 4, first card | A part-built frame on a workshop floor: the two chainstays are mirror images either side of the center line | 4300streetcar, CC BY 4.0 (Wikimedia Commons) |
+
+- Each licence was checked on the photo's own Commons page (2026-12-16). Both are credited under References ("Photo credits"), and the References note says the photos are real, resized for the web, and not the shop's frames.
+- The web copies are 1200 × 900, re-saved without EXIF or location data, and under 400 KB. check-site checks this.
+- No bike or tool brand shows. A US Postal Service shipping box leans against the jig in the Lesson 3 photo; its small badge can't be read at the size shown.
+- Photos are hidden when the Inspection Report is printed, so it stays on one page.
