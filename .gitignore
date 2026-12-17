@@ -25,3 +25,8 @@ assets/videos/Joe_chile.MP4
 assets/videos/
 *.RW2
 *.rw2
+
+# Photo packs from the visual researcher (.claude/skills/mathlete-visual-researcher):
+# downloaded originals with their metadata, and reference-only links. Private working
+# folders; chosen photos are copied into assets/photos/ when placed in a lab.
+photo-packs/

@@ -20,6 +20,18 @@ Two more skills write and review the Teacher Curriculum's class lesson plans: on
 | Plan | `plan-mathlete-unit` | *"Plan Algebra 1 unit 1"* (or `/plan-mathlete-unit algebra 1 unit 1`) | the unit's plans (status review) and their math check, in `private-content/`; the rebuilt pages; `lesson-specifications/reports/lesson-plans/<course>-u<n>-plans.md` (no answers) | **Gate P:** read the plans on the site (logged in), then *"approve the Unit 1 plans"* |
 | Review | `review-mathlete-lesson-plans` | *"Review the Algebra 1 unit 1 plans"* | `…-plans-review.md`: PASS / NEEDS REVISION / FAIL for 8 categories ([`rubric.md`](../../curriculum/lesson-plans/rubric.md)) | **Gate Q:** sign off; the plans are published, then upload them with `node scripts/admin.mjs lessons-upload` |
 
+## Photos
+
+`mathlete-visual-researcher` finds real photos for a lab, unit or course. Ask, for example, *"Build a photo pack for Wayfinder"*, *"Find a cover photo for Center Line"* or *"Photos for the Geometry course"*. It reads what the lab teaches and searches openly licensed sources: Openverse and Wikimedia Commons, plus Unsplash and Pexels when their keys are set. It looks at and scores every candidate, and downloads full-size files only when their licence allows commercial use.
+
+It writes a pack to the git-ignored `photo-packs/<course>/<lab>/`:
+- the numbered photos
+- `sources.csv` (source, photographer, licence and credit for each)
+- a README and a contact sheet
+- a ZIP
+
+It never puts photos on the site. You choose the photos, then ask for them to be added to the lab.
+
 **Sports:** every lesson is for one sport (`content/sports.mjs`); a request that names none is Mathlete MTB. Each sport has its own research folder (`curriculum/<sport>-research/`) and its own coverage in the course map.
 
 **Slugs:** `<course>-u<unit>-<unit-slug>` for MTB, for example `geometry-u1-foundations-of-geometry`; `<sport>-<course>-u<unit>-<unit-slug>` for another sport, for example `ski-algebra-1-u3-linear-relationships`. Find unit numbers and titles in [`curriculum/course-map/`](../../curriculum/course-map/). Topics with no lab yet are marked "nothing yet".
@@ -42,6 +54,7 @@ Two more skills write and review the Teacher Curriculum's class lesson plans: on
   review-mathlete-lesson/SKILL.md    stage 4
   plan-mathlete-unit/SKILL.md        lesson plans for one unit (the lab as homework)
   review-mathlete-lesson-plans/SKILL.md  review of a unit's plans
+  mathlete-visual-researcher/       photo packs: SKILL.md, references/ (standards, scoring, licences, subject map), scripts/ (search, preview grid, download, validate, pack)
 lesson-specifications/templates/     the output templates (research brief, lesson spec, implementation and review reports, lesson-plan report)
 curriculum/                          the shared knowledge (see curriculum/README.md)
 ```
