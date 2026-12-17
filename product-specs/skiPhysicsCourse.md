@@ -63,6 +63,70 @@ Each idea below is a starting candidate for `research-mathlete-lesson`. The brie
 | 11 E&M ★ | **Beacon:** a 457 kHz transmitter's magnetic field, induction and radio waves (physics only); lift motors for power | Every freerider carries one | ETSI EN 300 718 (Tier A standard); ISSW 2018 paper on beacon field lines |
 | 12 Engineering | **Capstone: Design a Better Terrain-Park Jump** using EFH, projectile motion and energy | The course's park thread ends in a design | Same papers as Units 2 and 5 |
 
+## 3b. What carries over from Mathlete MTB (added 2026-12-16)
+
+Ski Physics shares the MTB course's ids, its lesson kit and its mission shell, so a Ski lab is mostly new **content** on proven **machinery**. What a Ski lab takes from MTB, unit by unit:
+
+| Unit | MTB lab (reference build) | Kit engines a Ski lab reuses as-is | What changes for skiing |
+|---|---|---|---|
+| 1 Measuring | Intro to Physics (lesson kit `lesson.js`) | `quantity.js` (units, sig figs), `lesson.js`, `draw.js` | Everything students measure: snow, park features, race timing |
+| 2 Kinematics | Frame by Frame (`missions.js`, three levels) | `kinematics.js`, `vec.js`, `plot.js`, `quantity.js`; frame-by-frame video analysis pattern; Explore/Apply/Engineer levels | Flight onto a *sloped* landing (MTB lands on flats and transitions); Soft Landings' trajectory drawing |
+| 3 Forces | Newton's Laws lesson | `lesson.js`, `graph.js`, `ask.js`; the slope force-diagram (F_g∥, F_g⊥, F_N) carries over almost word for word | Friction on snow (meltwater film) replaces tyre grip; drag in a tuck |
+| 4 Energy | Speed Without Pedals | `energybars.js`, `kinematics.js` | Pump track becomes halfpipe or other snow feature |
+| 5 Momentum | Two Bodies | built: **Soft Landings** | — |
+| 6 Circular | Speed by Design, Berm Lab | `circular.js` | Banked snow turns / GS arcs; Carve Lab (sidecut) is a neighbour, not a repeat |
+| 7 Rotation | Assist Mode (e-MTB motor) | `rotation.js` (torque, gear ratio, moment of inertia) | Spins in the air, chairlift bullwheel drive instead of an e-bike motor |
+| 8 Fluids | Glacier to Valley | `fluids.js` | Flotation in powder, snowcat hydraulics, drag; altitude pressure already used by MTB |
+| 9 Thermal | Hot Rotor | `thermal.js`, `fluids.js` | Snowmaking, latent heat, friction melting instead of brake heat |
+| 10 Waves | Good Vibrations | `waves.js` | Ski chatter, lift-cable waves, snow acoustics instead of suspension |
+| 11 E&M | none yet (Ski would be first) | a new kit module would be needed (circuits or fields), planned in its spec | Beacon fields (physics only), lift motors, heated gear |
+| 12 Capstone | none yet | all of the above | Park jump design, experimental method |
+
+**Shared site machinery every Ski lab inherits with no work:** the mission shell and its levels, progress and Trail XP, mistake codes (Season Pass), Fresh start, Lock In music, the floating calculator, the whiteboard, video spaces (`docs/VIDEO-SPACES.md`: Ski physics labs need at least one per unit too), the Ski lab styling (`body.lab--ski`), and Ski topic pages that list the lab first with MTB's under "Also in Mountain Biking".
+
+**Already shared today:** until a unit has a Ski lab, Ski students use the MTB lab for it, and progress counts for both sports, because the skill ids are the same.
+
+## 3c. Research briefs for every unit (2026-12-16)
+
+All eleven remaining units now have a research brief in `curriculum/ski-research/`, each `status: proposed`. Every brief compares 5–7 candidates from at least four areas of skiing, scores them openly, sources the top two in depth, and lists what's unverified. **None is approved:** each one waits for the owner's Gate A.
+
+| Unit | Recommended concept (score) | Runner-up (score) | Thread |
+|---|---|---|---|
+| 1 Measuring | **Park Survey**: survey a new tabletop, uncertainty, photo-gate speeds, a fair test (23) | Snow Stake: snow depth, SWE and density (22) | park |
+| 2 Kinematics | **Landing Zone**: one lap of a new tabletop, from inrun and speed trap to flight zones and run-out; a prequel to Soft Landings (23) | K-Point: ski jumping (21); the drag-free model fails on a real hill | park |
+| 3 Forces | **Glide: Speed Track Test Day**: free-body diagrams, snow friction, drag in a tuck, terminal speed (24) | Inrun: a ski-jump inrun and outrun (22) | racing / snow |
+| 4 Energy | **Halfpipe Energy Ledger**: an FIS-size superpipe, energy per hit from airtime, the hike back up (22) | Skin Track: ski-mountaineering power (21), folded in as Lesson 4 | park |
+| 5 Momentum | **Soft Landings**: built; the B1 addendum is drafted | | park |
+| 6 Circular | **Race Hill**: GS turns by FIS rules, compared with measured racer forces; crests; g on the mountain (23) | Banked Slalom / Ski Cross (19): no bank or roller dimensions could be sourced | racing |
+| 7 Rotation | **Spin Theory**: spin rates from airtime, tuck vs layout (L = Iω), plus the park lift's bullwheel drive (23) | Triple Twist: FIS aerials (21), its data used inside Spin Theory | park + lift |
+| 8 Fluids | **Float**: snow density, pressure under boots, skis and a snowcat, the blade hydraulics, snowmaking water pressure, why float isn't buoyancy (23) | Night Shift: groomer and snowmaker crews (21) | freeride + ops |
+| 9 Thermal | **Snowmaking Night**: wet-bulb, latent heat, compressed air and the gas law, the second law; one friction-melt mission (23) | Spring Snow in the Sun: albedo and refreeze (21) | mountain ops |
+| 10 Waves | **Chatter**: a ski vibration test day with published ski modes, resonance on snow ripples, a haul rope as a string, machine noise in dB (23) | Lift Line Swing (19) | equipment + lift |
+| 11 E&M | **Beacon Bench**: test a fictional avalanche beacon against ETSI EN 300 718 (457 kHz, near field, 1/r³, Faraday); physics only, never searching; a lift-drive side mission (24) | Gate Read: RFID lift tickets (19) | freeride |
+| 12 Capstone | **Better Jump**: redesign a tabletop to an EFH limit, a simulated test day with uncertainty, judge the published 15-run data, Design Review (23) | Glide Test: a fair glide test (21) | park |
+
+### Decisions that recur across the briefs (decide once)
+
+1. **One fictional mountain.** Units 1, 2, 4, 7, 9, 10 and 12 all suggest reusing Soft Landings' **Cinder Peak** and its terrain park, so the course tells one story: survey the jump (U1), fly it (U2), land it (U5), spin off it (U7), redesign it (U12). The briefs default to this.
+2. **The planned Ski Lab tools** (`js/lab-categories.js`) overlap several labs: Kicker Air Time (U2, U7, U12), Gravity & Friction Run (U3), Snowmaking Planner (U8, U9), Gate Timing Challenge (U1, U6), Slope Angle Finder (U1). Should a course lab stand in for a tool, or should the tools stay separate?
+3. **Park first?** Units 3 (speed skiing) and 6 (giant slalom) recommend racing concepts, because their park options couldn't be sourced as well. The plan asked for park and freeride first.
+4. **Snowboard data in a Ski lab:** some halfpipe and spin data is from snowboarders (U4, U7). The briefs label it.
+5. **New kit work** the specs would plan:
+   - uncertainty propagation (U1, U12)
+   - drag and terminal speed (U3)
+   - latent heat (U9)
+   - a first electricity module (U11, which MTB's future Unit 11 could reuse)
+   - small helpers: grade↔angle, feet and inches, half-life decay, spin rate from airtime
+
+### Checks run on the briefs (2026-12-16)
+
+- **Status:** all eleven are `proposed`, with no template placeholders. They have 14–30 fact rows each, and every row has its own link or "same source as F#".
+- **Links:** all 177 unique links were checked.
+  - 167 answer (200 or 203).
+  - 8 refuse scripted checks (403: BLS, Coolworks, RFID Journal, a university repository). The briefs record these pages as opened through the research tool.
+  - 2 return 404. The FIS ski-cross PDF is already listed as not verified in U6. The NXP ICODE page (U11, runner-up row F25 only) needs a re-check before that row is used.
+- **Ski Physics pages:** `test-sports` passes 57/57. The pages' own text has no bike words; bike wording appears only inside MTB lab cards ("Also in Mountain Biking"). A Ski lab's spec should give Ski wording to the bike-worded skills it practises: `pascal` (hydraulic brake), `braking-heat`, `skidding`/`braking-distance`, and the four Unit 7 equilibrium and inertia skills.
+
 ## 4. Order of work
 
 1. **Unit 5 Soft Landings (pilot).** It has the strongest Tier A sources, and it's park physics that's both safety-relevant and honest: the papers *are* about snow-park jumps. It reuses the physics kit (`quantity.js`, `vec.js`, `kinematics.js`). **Research brief written 2026-12-10:** `curriculum/ski-research/ski-physics-u5-momentum-and-collisions.md`.
@@ -80,7 +144,7 @@ Each unit goes through the four gates: brief → owner approves the concept → 
 
 1. **The plan:** the unit concepts in §3 as research starting points (the briefs still compare five candidates each), and the order in §4.
 2. **The Ski wording layer** (`sport-text.mjs`): Ski pages may use their own unit, topic and skill wording over the shared ids. This is a site decision. It's already built, and it's easy to undo.
-3. **Ski Physics without a photo cover:** for now it uses the "jump" line drawing. A park or freeride photo of yours would give it a cover, like MTB's.
+3. **Ski Physics cover (done 2026-12-17):** the owner chose the Whistler halfpipe photo (Patrick Hui, CC BY 2.0) with the Mathlete Ski logo, at `assets/classes/ski-physics-cover.jpg`; course cards now print a cover's `credit`. Previously: **Ski Physics without a photo cover:** for now it uses the "jump" line drawing. A park or freeride photo of yours would give it a cover, like MTB's.
 4. **SQL:** re-run `supabase/catalog.sql`. `curriculum.sql` didn't change, because the skill ids and the default wording are the same.
 
 ## Sources found while planning (leads, by tier; each brief re-checks them)

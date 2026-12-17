@@ -127,7 +127,7 @@ function page({ path, depth, title, description, body, noindex, image, video, sp
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20">
 <link rel="stylesheet" href="css/lab.css?v=22">
-<link rel="stylesheet" href="css/classes.css?v=12">${video ? '\n<link rel="stylesheet" href="learning-lab/video-spaces/video-spaces.css?v=1">' : ''}
+<link rel="stylesheet" href="css/classes.css?v=13">${video ? '\n<link rel="stylesheet" href="learning-lab/video-spaces/video-spaces.css?v=1">' : ''}
 </head>
 <body class="lab${main ? '' : ' lab--' + sport} cls" data-sport="${sport}" data-sport-name="${esc(brand)}">
 <a class="skip-link" href="${path}#main">Skip to content</a>
@@ -227,7 +227,8 @@ function courseCards(list, h = 'h2', v) {
         <p class="cls-course-desc">${esc(k.card)}</p>
         <ul class="pill-row" aria-label="Concepts">${c.concepts.map(x => `<li class="pill">${esc(x)}</li>`).join('')}</ul>
         <p class="cls-course-count">${plural(c.units.length, 'unit')} &middot; ${plural(topics, 'topic')} &middot; ${acts ? plural(acts, 'learning activity', 'learning activities') : v.main ? 'activities in development' : 'coming to ' + esc(v.s.brand)}</p>
-        <p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topics}" hidden></p>
+        ${k.cover && k.cover.credit ? `<p class="cls-course-credit"><a href="${esc(k.cover.credit[1])}">${esc(k.cover.credit[0])}</a></p>
+        ` : ''}<p class="cls-course-progress" data-course-progress="${esc(c.id)}" data-topics="${topics}" hidden></p>
         <a class="button" href="${href}">Enter ${esc(c.name)} <span aria-hidden="true">&rarr;</span></a>
       </div>
     </article></li>`;

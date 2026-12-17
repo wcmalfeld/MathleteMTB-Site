@@ -43,6 +43,10 @@ export const PHYSICS_COURSES = [
       },
       ski: {
         art: 'jump',
+        // A halfpipe contest run at Whistler (Patrick Hui, CC BY 2.0), with only the Mathlete Ski logo over it, like MTB's cover (owner 2026-12-17: "use the halfpipe photo as the cover").
+        cover: { src: 'assets/classes/ski-physics-cover.jpg', width: 1200, height: 800,
+          alt: 'Physics cover: a skier flips upside down high above the lip of a halfpipe, skis crossed against a cloudy sky, with tall firs behind and the Mathlete Ski logo in the corner',
+          credit: ['Photo: “World Skiing Invitational Halfpipe qualifications” by Patrick Hui, CC BY 2.0, cropped, logo added', 'https://commons.wikimedia.org/wiki/File:World_Skiing_Invitational_Halfpipe_qualifications.jpg'] },
         card: 'A full year of high school physics taught through skiing: air and spins in the terrain park, cliff drops and deep powder, carved turns, snow friction, wax and heat, chairlifts, snowmaking and the radio waves of an avalanche beacon.',
         description: 'An algebra-based high school physics course taught through skiing, starting in the terrain park and the freeride world: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.',
         intro: 'Why does a skier spin faster when they pull their arms in? Why do fat skis float in powder? Where does the energy go when you land a drop? Start on the snow, make a prediction, then learn the physics that explains it, one unit at a time.'
