@@ -1,0 +1,28 @@
+# Mathlete's visual preferences
+
+What the owner has chosen and turned down, so each new pack starts closer to the Mathlete look. **Read it before ranking candidates; add to it after every owner decision.**
+
+A single choice is a data point, not a rule. A preference becomes a pattern only when the owner says so ("always", "from now on") or makes the same choice again. Note which it is.
+
+## Patterns (the owner's stated direction)
+
+- **Covers should feel freeride, core and stylish ("steeze"),** not mellow trail riding. Big dirt jumps, slopestyle, tricks with style. (Owner, 2026-12-16; also the direction of the PRD `visualResearchUpdate.md`.)
+- **Industry credibility over generic visual appeal** (PRD, 2026-12-16): see `industry-authenticity.md`.
+
+## Decisions log
+
+| Date | Pack | Decision | Why, in the owner's words where given |
+|---|---|---|---|
+| 2026-12-16 | Wayfinder (lab) | Placed six free-to-use photos of real trail signs, posts and a map board | "yes, add photos 1–6 to Wayfinder" |
+| 2026-12-16 | Center Line (lab) | Placed photo 4 (frame in a builder's jig) and photo 6 (part-built steel frame) | The owner picked both from the pack |
+| 2026-12-16 | Center Line (hero) | Turned down the US Marine Corps desert trail rider as the cover | "I want it to be more freeridey, more core and steeze" |
+| 2026-12-16 | Center Line (hero) | Chose Damien Guiot's photo of Thomas Genon no-handed over big Vosges dirt jumps, **accepting the photographer's small watermark** | "Sure, that works": a one-off exception to the no-watermark rule, not a pattern |
+
+## Preferred photographers, events and styles
+
+So far: Damien Guiot (freeride, Vosges), Antoine Lamielle (FMB World Tour slopestyle), Fischer.H (dirt jump). See `photographer-directory/`.
+
+## Subjects to avoid repeating
+
+- Three Center Line photos and the Panel Point hero are already in packs. A course reuses a photo only on purpose (`photo-packs/library/production-assets.csv` lists everything already packed).
+- Jumps: Center Line's three hero options are all airborne riders. The next pack's cover should look for another kind of moment (building, racing, a feature, a landscape) unless its lesson is about jumps.

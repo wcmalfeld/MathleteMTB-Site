@@ -10,7 +10,7 @@
 // sheets can be read as images. Candidates without a preview are listed in the legend as such.
 // Look at a shortlisted photo at full size before choosing it (SKILL.md step 4).
 
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { esc, shortTitle, slug } from './lib.mjs';
@@ -25,6 +25,8 @@ const pdir = join(dir, 'research', 'previews');
 const files = existsSync(pdir) ? readdirSync(pdir) : [];
 const previewOf = c => { const stem = slug(c.id); return files.find(f => f.replace(/\.[a-z]+$/i, '') === stem); };
 
+// Sheets from an earlier run would mix with this one's numbers: remove them first.
+for (const f of readdirSync(join(dir, 'research'))) if (/^grid-\d+\.(html|png)$/.test(f)) unlinkSync(join(dir, 'research', f));
 const legend = [], sheets = [];
 for (let s = 0; s * per < cands.length; s++) {
   const page = cands.slice(s * per, (s + 1) * per);

@@ -15,6 +15,17 @@ Mathlete is a commercial education platform and its repository is public, so eve
 
 CC BY-NC, BY-NC-SA and BY-NC-ND are **non-commercial**: reference only. GFDL allows commercial use but must carry the full licence text, so avoid it.
 
+## Two collections, never mixed
+
+| | **Industry reference library** | **Approved production assets** |
+|---|---|---|
+| What | Excellent MTB photos that set the creative direction. They may be copyrighted editorial work, event galleries or social posts | Photos verified as usable: public domain, commercial Creative Commons, Unsplash or Pexels, or written permission the owner holds |
+| Used for | Inspiration, composition, finding photographers, events and trends | Photo packs, and from there the site |
+| Stored as | Links and notes only (`pack.json` `references`, and `photo-packs/library/industry-references.csv` across packs) | Downloaded files with licence, credit and the live licence check (`photo-packs/library/production-assets.csv` across packs) |
+| Downloaded? | **Never** | Yes, after `download_images.mjs` checks the licence where the photo lives |
+
+A photo moves from reference to production only with a cleared licence or the owner's written permission, recorded in `pack.json`. Never download editorial photos from publications, events, brands or social platforms for reuse.
+
 ## Rules
 
 - Never remove or crop out a watermark, bypass a paywall, sign-in or download limit, or scrape a site that forbids it.

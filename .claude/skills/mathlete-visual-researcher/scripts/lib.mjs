@@ -170,7 +170,9 @@ export function flickrId(c) {
   return m ? m[1] : '';
 }
 // The same photo, whichever site it came from: Flickr id, else the image or page URL.
-export const photoKey = c => (flickrId(c) ? 'flickr:' + flickrId(c) : (c.originalUrl || c.imageUrl || c.sourcePage || c.id).replace(/^https?:\/\//, '').replace(/\/\d+px-[^/]+$/, ''));
+// Image URLs compare without the scheme, tracking parameters, %-encoding or Wikimedia's /thumb/…/NNNpx- resizing.
+const urlKey = u => { let s = bareUrl(u).replace(/^https?:\/\//, ''); try { s = decodeURIComponent(s); } catch { /* keep as is */ } return s.replace('/commons/thumb/', '/commons/').replace(/\/\d+px-[^/]+$/, ''); };
+export const photoKey = c => (flickrId(c) ? 'flickr:' + flickrId(c) : urlKey(c.originalUrl || c.imageUrl || c.sourcePage || c.id));
 
 // Wikimedia Commons' live record for one file (by page id or title): licence, author, original URL and size.
 export async function commonsInfo({ pageid, title }) {
@@ -219,9 +221,16 @@ export const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace
 export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------------------------------------------------------------- scoring (references/image-evaluation.md)
+// Two scoring schemes (references/image-evaluation.md). The industry scheme is the default for
+// mountain-bike packs (standard 2, PRD visualResearchUpdate §6); the general scheme scores other
+// sports' packs and packs built under standard 1. Which one applies is read from the score keys.
 export const WEIGHTS = { relevance: 0.30, authenticity: 0.20, composition: 0.15, quality: 0.15, distinctiveness: 0.10, suitability: 0.10 };
-export function weighted(s) {
-  const miss = Object.keys(WEIGHTS).filter(k => typeof s?.[k] !== 'number' || s[k] < 1 || s[k] > 10);
+export const WEIGHTS_MTB = { education: 0.20, industry: 0.25, quality: 0.15, discipline: 0.15, composition: 0.10, culture: 0.10, distinctiveness: 0.05 };
+export const weightsFor = s => (s && 'industry' in s ? WEIGHTS_MTB : WEIGHTS);
+export function weighted(s, W = weightsFor(s)) {
+  const miss = Object.keys(W).filter(k => typeof s?.[k] !== 'number' || s[k] < 1 || s[k] > 10);
   if (miss.length) throw new Error('scores need 1–10 for: ' + miss.join(', '));
-  return Math.round(Object.entries(WEIGHTS).reduce((t, [k, w]) => t + w * s[k], 0) * 10) / 10;
+  return Math.round(Object.entries(W).reduce((t, [k, w]) => t + w * s[k], 0) * 10) / 10;
 }
+// The disciplines a mountain-bike photo is filed under (references/mtb-discipline-taxonomy.md). Not interchangeable.
+export const DISCIPLINES = ['freeride', 'slopestyle', 'dirt-jump', 'pump-track', 'downhill', 'enduro', 'cross-country', 'trail', 'bike-park', 'trail-building', 'bike-technology', 'adventure'];

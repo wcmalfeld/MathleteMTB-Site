@@ -2,9 +2,20 @@
 
 What a Mathlete photo looks like. A student should look at a lesson's photos and see that the math they're studying is used in the real mountain-bike world. The photos should feel like stepping into that world, not decoration added afterwards.
 
+## The Mathlete look: core, adventurous, technical, raw, premium, authentic
+
+Photos should look like they belong in an established mountain-bike publication, not like educational stock. Someone deep in the sport should recognise them as the real thing (`industry-authenticity.md`).
+
+Prioritize:
+- **Terrain and light:** dramatic terrain, interesting light and strong shadows, dust and dirt, atmosphere.
+- **Riding:** distinctive style, impressive technical features, and a sense of movement and progression.
+- **Camera:** unusual angles, tight detail shots and wide environmental compositions.
+- **People:** real people doing impressive things.
+
 ## Photography direction
 
-- **Real mountain-bike culture:** real trails, builders, mechanics, riders and places. No staged stock-photo scenes.
+- **Real mountain-bike culture:** real trails, builders, mechanics, riders, events and places. No staged stock-photo scenes.
+- **Specific, not generic:** a named discipline (`mtb-discipline-taxonomy.md`), and a real event, venue or crew where one can be verified.
 - **Premium outdoor editorial look:** natural light, strong composition and one clear subject.
 - **The subject being studied, shown plainly:** the bridge's trusses, the sign's shape, the linkage's pivots, the berm's angle. A photo that shows the math beats one that only shows riding.
 - **Variety across a pack:** wide and close, high and low, people and objects, building and riding.
@@ -13,11 +24,12 @@ What a Mathlete photo looks like. A student should look at a lesson's photos and
 
 ## Avoid
 
-- generic stock photography (handshakes, smiling teams, white-background bikes)
+- generic stock photography (handshakes, smiling teams, white-background bikes, outdoor advertising with a bike in it)
+- a photo chosen only because it has a mountain bike in it
 - cartoons, illustrations, diagrams and infographics, unless the request asks for them
 - heavy text, logos or graphic overlays; watermarks of any kind
 - photos that look AI-generated
-- **a rider in the air again:** a pack has at most one jump photo, and a course reuses one only on purpose
+- **near-identical riders in the air:** a pack has at most one jump photo, unless the lesson is about jumps. Then vary the moment and the angle. A course reuses a photo only on purpose
 - low-quality screenshots, phone-photo blur, heavy HDR or filters
 - road cycling, commuting or bike-share photos, unless the lab is about that
 - riders without helmets, or reckless riding shown as normal

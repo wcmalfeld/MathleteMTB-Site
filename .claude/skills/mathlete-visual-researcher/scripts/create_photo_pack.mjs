@@ -11,10 +11,10 @@
 // validation, or a licence isn't cleared. Licences and credits come from the live check made
 // at download, not the search index. Scores are weighted here (lib.WEIGHTS), never typed in.
 
-import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join, basename, dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { licence, assetOk, creditLine, csv, esc, weighted, WEIGHTS, sha256, today, shortTitle } from './lib.mjs';
+import { licence, assetOk, creditLine, csv, esc, weighted, weightsFor, WEIGHTS_MTB, DISCIPLINES, photoKey, sha256, today, shortTitle } from './lib.mjs';
 
 const args = process.argv.slice(2);
 if (args[0] === '--course') { courseZip(args[1]); process.exit(0); }
@@ -22,6 +22,9 @@ const dir = args[0];
 if (!dir || !existsSync(join(dir, 'pack.json'))) { console.error('usage: create_photo_pack.mjs <pack-dir> | --course <course-dir>'); process.exit(2); }
 const read = f => JSON.parse(readFileSync(join(dir, f), 'utf8'));
 const pack = read('pack.json');
+// Standard 2 (PRD visualResearchUpdate): every mountain-bike pack is held to the industry standard (discipline,
+// credibility, industry scores). Packs built before it carry "standard": 1 and build as they were.
+const sport = pack.sport || 'mtb', standard = pack.standard ?? 2, industry = sport === 'mtb' && standard >= 2;
 const allCands = read(pack.candidates || 'research/candidates.json');
 const find = id => allCands.find(c => c.id === id) || (() => { const h = allCands.filter(c => id && c.id.startsWith(id)); return h.length === 1 ? h[0] : undefined; })();
 const downloads = existsSync(join(dir, 'research/downloads.json')) ? read('research/downloads.json') : null;
@@ -49,6 +52,12 @@ for (const [i, im] of (pack.images || []).entries()) {
   if (c) { need(!seen.has(c.id), `image ${n}: the same candidate is used twice`); seen.add(c.id); }
   for (const k of ['name', 'role', 'shows', 'purpose', 'placement', 'why']) need(im[k], `image ${n}: "${k}" is missing`);
   try { im.score = weighted(im.scores); } catch (e) { errors.push(`image ${n}: ${e.message}`); }
+  if (industry) {
+    need(im.scores && 'industry' in im.scores, `image ${n}: a mountain-bike pack scores on the industry scheme: ${Object.keys(WEIGHTS_MTB).join(', ')}`);
+    need(DISCIPLINES.includes(im.discipline), `image ${n}: "discipline" must be one of ${DISCIPLINES.join(', ')}`);
+    for (const k of ['authentic', 'culture', 'compelling']) need(im.credibility?.[k], `image ${n}: credibility.${k} is missing (what makes it authentic, its connection to MTB culture, why it's compelling)`);
+    if (im.context && Object.keys(im.context).some(k => k !== 'source')) need(/^https?:\/\//.test(im.context.source || ''), `image ${n}: context details need context.source, the page they were verified on (never invent them)`);
+  }
   if (downloads) {
     need(d.status === 'downloaded', `image ${n}: ${d.status ? `download ${d.status}` : 'no download entry'}${d.reason ? ` (${d.reason})` : ''}. Choose another candidate, or move it to "references".`);
     if (d.status === 'downloaded') need(assetOk(d.licenceInfo), `image ${n}: the live licence, ${d.licence}, isn't cleared for commercial use`);
@@ -56,7 +65,11 @@ for (const [i, im] of (pack.images || []).entries()) {
 }
 const heroes = (pack.hero || []).slice().sort((a, b) => a.rank - b.rank);
 need(heroes.length && heroes[0].rank === 1, 'pack.json needs a hero list with a rank 1 first choice');
-for (const h of heroes) { need(find(h.candidate), `hero rank ${h.rank}: candidate not found`); for (const k of ['relevance', 'composition', 'objectives', 'use']) need(h[k], `hero rank ${h.rank}: "${k}" is missing`); }
+for (const h of heroes) {
+  need(find(h.candidate), `hero rank ${h.rank}: candidate not found`); for (const k of ['relevance', 'composition', 'objectives', 'use']) need(h[k], `hero rank ${h.rank}: "${k}" is missing`);
+  if (industry) need(DISCIPLINES.includes(h.discipline), `hero rank ${h.rank}: "discipline" must be one of ${DISCIPLINES.join(', ')}`);
+  if (h.context && Object.keys(h.context).some(k => k !== 'source')) need(/^https?:\/\//.test(h.context.source || ''), `hero rank ${h.rank}: context details need context.source`);
+}
 if (downloads && validation) {
   for (const d of downloads.filter(d => /^hero/.test(d.key) && d.status !== 'downloaded')) warnings.push(`${d.key} not downloaded (${d.status}: ${d.reason})`);
   const bad = validation.files.filter(f => !f.ok);
@@ -66,7 +79,8 @@ if (downloads && validation) {
 }
 // Variety (references/image-evaluation.md), from the optional people / airborne / viewpoint fields.
 const imgs = pack.images || [];
-if (imgs.filter(im => im.airborne).length > 1) warnings.push(`${imgs.filter(im => im.airborne).length} photos show a rider in the air (at most one)`);
+if (imgs.filter(im => im.airborne).length > (pack.jumps ? 3 : 1)) warnings.push(`${imgs.filter(im => im.airborne).length} photos show a rider in the air (at most ${pack.jumps ? 'three, and from different angles, in a jumps lesson' : 'one'})`);
+if (industry) { const ds = new Set(imgs.map(im => im.discipline)); if (imgs.length >= 4 && ds.size === 1 && !pack.jumps) warnings.push(`every photo is filed under one discipline (${[...ds][0]})`); }
 if (imgs.filter(im => (im.people || 0) > 0).length > 3) warnings.push('more than three photos have people in them');
 const views = new Set(imgs.map(im => im.viewpoint).filter(Boolean));
 if (imgs.every(im => im.viewpoint) && views.size < Math.min(4, imgs.length)) warnings.push(`only ${views.size} different viewpoints`);
@@ -76,21 +90,21 @@ if (errors.length) { console.error('Not built. Fix pack.json or rerun the earlie
 const site = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const yes = b => (b ? 'Yes' : 'No');
 const rows = [];
-imgs.forEach((im, i) => { const d = dl('image ' + (i + 1)); rows.push({ kind: `Image ${i + 1}: ${im.role}`, file: d.file, shows: im.shows, c: live(find(im.candidate), d, { creditTitle: im.creditTitle }), d, score: im.score }); });
+imgs.forEach((im, i) => { const d = dl('image ' + (i + 1)); rows.push({ kind: `Image ${i + 1}: ${im.role}`, file: d.file, shows: im.shows, c: live(find(im.candidate), d, { creditTitle: im.creditTitle }), d, score: im.score, discipline: im.discipline, item: im }); });
 for (const d of (downloads || []).filter(d => /^hero/.test(d.key))) {
   const h = heroes.find(x => find(x.candidate)?.id === d.id) || {};
-  rows.push({ kind: d.key === 'hero' ? 'Hero (first choice)' : `Hero (alternative ${h.rank - 1})`, file: d.status === 'downloaded' ? d.file : '', shows: h.shows || '', c: live(find(d.id), d, { creditTitle: h.creditTitle }), d, score: null });
+  rows.push({ kind: d.key === 'hero' ? 'Hero (first choice)' : `Hero (alternative ${h.rank - 1})`, file: d.status === 'downloaded' ? d.file : '', shows: h.shows || '', c: live(find(d.id), d, { creditTitle: h.creditTitle }), d, score: null, discipline: h.discipline, item: h });
 }
 for (const r of pack.references || []) {
   const base = typeof r.candidate === 'string' ? find(r.candidate) || { title: r.candidate } : r.candidate || {};
   const c = { ...base, ...(r.override || {}) };
   c.licence = (r.override?.licenseRaw || !c.licence) ? licence(c.licenseRaw) : c.licence;
   const cleared = assetOk(c.licence);
-  rows.push({ kind: 'Reference only', file: '', shows: r.shows || c.title || '', c, d: { status: 'link-only', reason: r.why || (cleared ? 'not downloaded' : 'not cleared for commercial use') }, score: null, cleared });
+  rows.push({ kind: 'Reference only', file: '', shows: r.shows || c.title || '', c, d: { status: 'link-only', reason: r.why || (cleared ? 'not downloaded' : 'not cleared for commercial use') }, score: null, cleared, discipline: r.discipline, item: r });
 }
 
-const header = ['Filename', 'Description', 'Original Image URL', 'Source Website', 'Source Page', 'Photographer', 'License', 'License URL', 'Commercial Use Permitted', 'Attribution Required', 'Credit Line', 'Share-Alike', 'Crops And Edits Allowed', 'Restrictions', 'Download Status', 'Licence Check', 'Pack Role', 'Weighted Score', 'Pixels', 'Size Note'];
-const table = rows.map(r => { const L = r.c.licence; return [r.file || '(link only)', r.shows, r.c.originalUrl || r.c.imageUrl || '', site(r.c.sourcePage), r.c.sourcePage || '', r.c.creator || 'unknown', L.name, L.url, yes(assetOk(L)), yes(L.attribution), L.attribution ? creditLine(r.c) : 'Not required (credit appreciated)', yes(L.shareAlike), yes(L.derivatives), [r.c.restrictions, L.note].filter(Boolean).join(' '), r.d.status === 'downloaded' ? 'Downloaded' : 'Link only: ' + (r.d.reason || ''), r.d.licenceCheck || 'not checked live (link only)', r.kind, r.score ?? '', r.d.width ? `${r.d.width}×${r.d.height}` : '', r.d.sizeNote || '']; });
+const header = ['Filename', 'Description', 'Original Image URL', 'Source Website', 'Source Page', 'Photographer', 'License', 'License URL', 'Commercial Use Permitted', 'Attribution Required', 'Credit Line', 'Share-Alike', 'Crops And Edits Allowed', 'Restrictions', 'Download Status', 'Licence Check', 'Pack Role', 'Weighted Score', 'Pixels', 'Size Note', 'Discipline'];
+const table = rows.map(r => { const L = r.c.licence; return [r.file || '(link only)', r.shows, r.c.originalUrl || r.c.imageUrl || '', site(r.c.sourcePage), r.c.sourcePage || '', r.c.creator || 'unknown', L.name, L.url, yes(assetOk(L)), yes(L.attribution), L.attribution ? creditLine(r.c) : 'Not required (credit appreciated)', yes(L.shareAlike), yes(L.derivatives), [r.c.restrictions, L.note].filter(Boolean).join(' '), r.d.status === 'downloaded' ? 'Downloaded' : 'Link only: ' + (r.d.reason || ''), r.d.licenceCheck || 'not checked live (link only)', r.kind, r.score ?? '', r.d.width ? `${r.d.width}×${r.d.height}` : '', r.d.sizeNote || '', r.discipline || '']; });
 writeFileSync(join(dir, 'sources.csv'), csv([header, ...table]));
 
 // ---------------------------------------------------------------- README
@@ -109,14 +123,35 @@ heroes.forEach(h => {
 });
 md.push('## The photos', '', '| # | File | Role | What it shows | What it teaches | Where it goes | Licence | Score |', '|---|---|---|---|---|---|---|---|');
 imgs.forEach((im, i) => { const d = dl('image ' + (i + 1)); md.push(`| ${i + 1} | \`${d.file}\` | ${im.role} | ${L(im.shows)} | ${L(im.purpose)} | ${L(im.placement)} | ${d.licence} | ${im.score} |`); });
-md.push('', 'Scores are weighted out of 10: ' + Object.entries(WEIGHTS).map(([k, w]) => `${k} ${Math.round(w * 100)}%`).join(', ') + '.', '');
+const W = weightsFor(imgs[0]?.scores), NAMES = { education: 'educational relevance', industry: 'MTB industry authenticity', discipline: 'discipline relevance', culture: 'cultural credibility', relevance: 'educational relevance', authenticity: 'MTB authenticity', suitability: 'platform suitability' };
+md.push('', 'Scores are weighted out of 10: ' + Object.entries(W).map(([k, w]) => `${NAMES[k] || k} ${Math.round(w * 100)}%`).join(', ') + '.' + (standard < 2 && sport === 'mtb' ? ' (Built under the original standard, before the industry-authenticity scoring.)' : ''), '');
 if (warnings.length) md.push(`**Variety and coverage notes:** ${warnings.join('; ')}.`, '');
 md.push('### Why each was chosen', '');
 imgs.forEach((im, i) => md.push(`${i + 1}. **${im.role}.** ${L(im.why)}`));
 md.push('');
+if (industry) {
+  const DN = d => ({ 'dirt-jump': 'Dirt jump', 'pump-track': 'Pump track', 'cross-country': 'Cross-country', 'bike-park': 'Bike park', 'trail-building': 'Trail building', 'bike-technology': 'Bike technology' })[d] || (d ? d[0].toUpperCase() + d.slice(1) : 'not given');
+  const ctx = x => { const c = x.context || {}, parts = ['event', 'venue', 'athlete', 'session', 'park', 'location'].filter(k => c[k]).map(k => `${k[0].toUpperCase() + k.slice(1)}: ${L(c[k])}`); return parts.length ? `${parts.join(' · ')} (verified on ${c.source})` : 'no event, venue or athlete verified'; };
+  const lic = r => (r.d.status === 'downloaded' ? (r.d.licenceVerified ? `Verified: ${r.d.licence}, ${r.d.licenceCheck}` : `Unverified: ${r.d.licence} from the Openverse index only; check by hand`) : 'Not in the pack');
+  md.push('## Why these images are industry-credible', '');
+  const scored = imgs.filter(im => im.scores?.industry);
+  const mean = k => Math.round(scored.reduce((s, im) => s + im.scores[k], 0) / scored.length * 10) / 10;
+  if (scored.length) md.push(`**Pack industry authenticity: ${mean('industry')}/10** (the mean of the photos' industry-authenticity scores; cultural credibility ${mean('culture')}/10; weighted score ${Math.round(imgs.reduce((s, im) => s + im.score, 0) / imgs.length * 10) / 10}/10).`, '');
+  for (const r of rows.filter(r => r.file && r.item?.discipline)) {
+    const x = r.item, cr = x.credibility || {};
+    md.push(`### \`${r.file}\` (${r.kind})`, '', `- **Discipline:** ${DN(x.discipline)}`, `- **Subject:** ${L(r.shows)}`, `- **Context:** ${ctx(x)}`, `- **Photographer:** ${r.c.creator || 'unknown'}`);
+    if (cr.authentic) md.push(`- **What makes it authentic:** ${L(cr.authentic)}`);
+    if (cr.culture) md.push(`- **Connection to MTB culture:** ${L(cr.culture)}`);
+    if (cr.compelling) md.push(`- **Why it's compelling:** ${L(cr.compelling)}`);
+    md.push(`- **Educational connection:** ${L(x.purpose || x.objectives || '')}`);
+    if (x.scores?.industry) md.push(`- **Authenticity:** ${x.scores.industry}/10 · cultural credibility ${x.scores.culture}/10 · discipline relevance ${x.scores.discipline}/10`);
+    md.push(`- **Commercial licensing:** ${lic(r)}`, '');
+  }
+}
 const refs = rows.filter(r => r.kind === 'Reference only');
 if (refs.length) {
-  md.push('## Reference only (not in the pack)', '');
+  md.push(industry ? '## Industry reference library (inspiration only, never production assets)' : '## Reference only (not in the pack)', '');
+  if (industry) md.push('Photos found for their creative direction: style, composition, photographers, events. They are not approved for Mathlete to use; using one needs the rights holder\'s written permission (or a cleared licence, where noted).', '');
   const ok = refs.filter(r => r.cleared), no = refs.filter(r => !r.cleared);
   if (ok.length) { md.push('**Cleared licences, but not downloaded** (they can be added once the reason is resolved):', ''); ok.forEach(r => md.push(`- ${L(r.shows || r.c.title).replace(/\.$/, '')}: ${r.c.sourcePage || r.c.imageUrl} (${r.c.licence.name}${r.c.creator ? ', ' + r.c.creator : ''}). ${L(r.d.reason)}`)); md.push(''); }
   if (no.length) { md.push(`**Not cleared for Mathlete to use** (${no.map(r => r.c.licence.name).filter((v, i, a) => a.indexOf(v) === i).join(', ')}). Links to look at, not assets; using one needs the rights holder's written permission${no.some(r => r.c.licence.code === 'unknown') ? ', or, where the licence is unknown, finding out what it is first' : ''}:`, ''); no.forEach(r => md.push(`- ${L(r.shows || r.c.title).replace(/\.$/, '')}: ${r.c.sourcePage || r.c.imageUrl} (${r.c.licence.name}${r.c.creator ? ', ' + r.c.creator : ''}). ${L(r.d.reason)}`)); md.push(''); }
@@ -154,6 +189,24 @@ figure.hero{grid-column:1/-1}figure.hero img{aspect-ratio:16/9}figcaption{paddin
 ${refs.length ? `<h2>Reference only (not in the pack)</h2><ul>${refs.map(r => `<li><a href="${esc(r.c.sourcePage || r.c.imageUrl)}">${esc(r.shows || r.c.title)}</a> · ${esc(r.c.licence.name)}${r.cleared ? ' (cleared, not downloaded)' : ''}</li>`).join('')}</ul>` : ''}
 </body></html>\n`;
 writeFileSync(join(dir, 'contact-sheet.html'), html);
+
+// ---------------------------------------------------------------- the two libraries (PRD visualResearchUpdate §10)
+// photo-packs/library/: every approved production asset across packs, and every industry reference, kept apart.
+const packsRoot = (() => { let p = resolve(dir); while (p !== dirname(p)) { if (basename(p) === 'photo-packs') return p; p = dirname(p); } return null; })();
+if (packsRoot) {
+  const lib = join(packsRoot, 'library'), packId = `${pack.course}/${pack.lab}`; mkdirSync(lib, { recursive: true });
+  const update = (name, entries, cols) => {
+    const f = join(lib, name + '.json'), old = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : [];
+    const list = [...old.filter(e => e.pack !== packId), ...entries].sort((a, b) => (a.pack + a.file + a.title).localeCompare(b.pack + b.file + b.title));
+    writeFileSync(f, JSON.stringify(list, null, 2) + '\n'); writeFileSync(join(lib, name + '.csv'), csv([cols, ...list.map(e => cols.map(k => e[k] ?? ''))]));
+    return list.length;
+  };
+  const nProd = update('production-assets', inPack.map(r => ({ pack: packId, file: r.file, role: r.kind, discipline: r.discipline || '', title: r.c.title || '', photographer: r.c.creator || '', licence: r.c.licence.name, licenceUrl: r.c.licence.url, licenceCheck: r.d.licenceCheck || '', verified: r.d.licenceVerified ? 'yes' : 'no', credit: r.c.licence.attribution ? creditLine(r.c) : '', sourcePage: r.c.sourcePage || '', key: photoKey(r.c), addedOn: today() })),
+    ['pack', 'file', 'role', 'discipline', 'title', 'photographer', 'licence', 'licenceUrl', 'licenceCheck', 'verified', 'credit', 'sourcePage', 'key', 'addedOn']);
+  const nRef = update('industry-references', refs.map(r => ({ pack: packId, file: '', title: shortTitle(r.shows || r.c.title, 120), discipline: r.discipline || '', photographer: r.c.creator || '', licence: r.c.licence.name, cleared: r.cleared ? 'yes (not downloaded)' : 'no', why: L(r.d.reason), sourcePage: r.c.sourcePage || r.c.imageUrl || '', addedOn: today() })),
+    ['pack', 'title', 'discipline', 'photographer', 'licence', 'cleared', 'why', 'sourcePage', 'addedOn']);
+  console.log(`  libraries: ${join(lib, 'production-assets.csv')} (${nProd} assets), ${join(lib, 'industry-references.csv')} (${nRef} references)`);
+}
 
 // ---------------------------------------------------------------- ZIP
 const zipPath = resolve(dirname(resolve(dir)), `${basename(resolve(dir))}-photo-pack.zip`);

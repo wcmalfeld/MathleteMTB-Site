@@ -5,6 +5,14 @@
 //   node search_images.mjs --q "trail bridge" --out <pack>/research/candidates.json --append --thumbs <pack>/research/previews
 //        [--providers openverse,commons,unsplash,pexels] [--limit 20] [--all-licences] [--min 1000]
 //
+// Going deeper than keywords (references/industry-source-directory.md, photographer-discovery.md):
+//   --category "Crankworx Whistler" [--depth 1]   every file in a Wikimedia Commons category (an event, venue,
+//                                                 discipline or photographer), and its subcategories to --depth (max 3)
+//   --creator "Antoine Lamielle"                  one photographer's openly licensed work (Openverse and Commons),
+//                                                 kept only when the creator matches the name exactly
+//   --related wm:66988604                         lists a Commons file's categories and author, so a strong find
+//                                                 leads to its event, venue and photographer (prints only, saves nothing)
+//
 // Providers:
 //   openverse  CC and public-domain images from Flickr, Wikimedia and others (no key; 100 a minute, 1,000 a day)
 //   commons    Wikimedia Commons search (no key; often "too busy", retried)
@@ -26,23 +34,44 @@ import { licence, assetOk, get, getJson, stripHtml, slug, sniff, today, cleanCre
 
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf('--' + k); return i < 0 ? d : (args[i + 1] && !args[i + 1].startsWith('--') ? args[i + 1] : true); };
-const q = opt('q'), out = opt('out'), limit = Math.min(Number(opt('limit', 20)) || 20, 50), min = Number(opt('min', 1000)) || 0;
+const category = opt('category'), creator = opt('creator'), related = opt('related'), depth = Math.min(Number(opt('depth', 1)) || 0, 3);
+const q = opt('q') || (creator !== undefined && creator !== true ? creator : undefined), out = opt('out'), limit = Math.min(Number(opt('limit', 20)) || 20, 50), min = Number(opt('min', 1000)) || 0;
 const all = !!opt('all-licences', false), thumbs = opt('thumbs', null), append = !!opt('append', false);
 const providers = String(opt('providers', 'openverse,commons')).split(',').map(s => s.trim()).filter(Boolean);
-if (!q || q === true || !out || out === true) { console.error('usage: search_images.mjs --q "<1–4 plain words>" --out <pack>/research/candidates.json [--append] [--thumbs <pack>/research/previews] [--providers openverse,commons] [--limit 20] [--min 1000] [--all-licences]'); process.exit(2); }
+if (related && related !== true) { await relatedOf(related); process.exit(0); }
+const mode = category && category !== true ? 'category' : creator && creator !== true ? 'creator' : 'query';
+const label = mode === 'category' ? 'category:' + category : mode === 'creator' ? 'creator:' + creator : q;
+if ((mode === 'query' && (!q || q === true)) || !out || out === true) { console.error('usage: search_images.mjs --q "<1–4 plain words>" --out <pack>/research/candidates.json [--append] [--thumbs <pack>/research/previews] [--providers openverse,commons] [--limit 20] [--min 1000] [--all-licences]\n   or: --category "<Commons category>" [--depth 1] --out …   or: --creator "<photographer>" --out …   or: --related <wm:pageid>'); process.exit(2); }
 
 // A Wikimedia file found through either provider: download a standard-width copy when it's huge, preview at 500 px.
 const wm = (original, width) => ({ imageUrl: commonsDownloads(original, width)[0], altUrls: commonsDownloads(original, width).slice(1), originalUrl: original, thumbUrl: commonsThumb(original, 500) });
 
+function fromCommons(p) {
+  const ii = p.imageinfo[0], m = ii.extmetadata || {}, val = k => stripHtml(m[k]?.value);
+  return {
+    id: 'wm:' + p.pageid, provider: 'commons', source: 'wikimedia', title: stripHtml(val('ObjectName')) || p.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, ''),
+    creator: cleanCreator(m.Artist?.value), creatorUrl: '', sourcePage: ii.descriptionurl || '', pageid: p.pageid,
+    width: ii.width, height: ii.height, licenseRaw: val('LicenseShortName') || val('UsageTerms'),
+    licence: licence(val('LicenseShortName') || val('UsageTerms'), '', val('LicenseUrl')), restrictions: val('Restrictions'),
+    description: val('ImageDescription').slice(0, 300), credit: val('Credit').slice(0, 200), sizeNote: '',
+    ...wm(ii.url, ii.width), thumbUrl: ii.thumburl || commonsThumb(ii.url, 500)
+  };
+}
+
 const P = {
   async openverse() {
     const u = new URL('https://api.openverse.org/v1/images/');
-    u.search = new URLSearchParams({ q, page_size: String(limit), mature: 'false', ...(all ? {} : { license_type: 'commercial' }) });
-    const d = await getJson(u.href);
-    return (d.results || []).map(r => {
+    // Anonymous requests return at most 20 a page; a photographer's work is read over up to three pages.
+    const results = [];
+    for (let page = 1; page <= (mode === 'creator' ? 3 : 1); page++) {
+      u.search = new URLSearchParams({ ...(mode === 'creator' ? { creator } : { q }), page_size: String(Math.min(limit, 20)), page: String(page), mature: 'false', ...(all ? {} : { license_type: 'commercial' }) });
+      const d = await getJson(u.href); results.push(...(d.results || []));
+      if (!d.page_count || page >= d.page_count) break;
+    }
+    return results.map(r => {
       const isWm = r.source === 'wikimedia' && /upload\.wikimedia\.org/.test(r.url || '');
       return {
-        id: 'ov:' + r.id, provider: 'openverse', source: r.source || r.provider, title: r.title || '', creator: cleanCreator(r.creator), creatorUrl: r.creator_url || '',
+        id: 'ov:' + r.id, provider: 'openverse', source: r.source || r.provider, title: stripHtml(r.title), creator: cleanCreator(r.creator), creatorUrl: r.creator_url || '',
         sourcePage: r.foreign_landing_url || '', imageUrl: r.url || '', thumbUrl: r.thumbnail || `https://api.openverse.org/v1/images/${r.id}/thumb/`,
         width: r.width || 0, height: r.height || 0, licenseRaw: `${r.license || ''} ${r.license_version || ''}`.trim(),
         licence: licence(r.license, r.license_version, r.license_url), restrictions: '', description: (r.tags || []).map(t => t.name).slice(0, 12).join(', '),
@@ -57,17 +86,25 @@ const P = {
       prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500',
       iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription|AttributionRequired|UsageTerms|Restrictions|ObjectName' });
     const d = await getJson(u.href);
-    return Object.values(d.query?.pages || {}).filter(p => p.imageinfo).map(p => {
-      const ii = p.imageinfo[0], m = ii.extmetadata || {}, val = k => stripHtml(m[k]?.value);
-      return {
-        id: 'wm:' + p.pageid, provider: 'commons', source: 'wikimedia', title: val('ObjectName') || p.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, ''),
-        creator: cleanCreator(m.Artist?.value), creatorUrl: '', sourcePage: ii.descriptionurl || '', pageid: p.pageid,
-        width: ii.width, height: ii.height, licenseRaw: val('LicenseShortName') || val('UsageTerms'),
-        licence: licence(val('LicenseShortName') || val('UsageTerms'), '', val('LicenseUrl')), restrictions: val('Restrictions'),
-        description: val('ImageDescription').slice(0, 300), credit: val('Credit').slice(0, 200), sizeNote: '',
-        ...wm(ii.url, ii.width), thumbUrl: ii.thumburl || commonsThumb(ii.url, 500)
-      };
-    });
+    return Object.values(d.query?.pages || {}).filter(p => p.imageinfo).map(fromCommons);
+  },
+  async category() {   // Commons only: the category and its subcategories, to --depth
+    const cats = [], seen = new Set(), queue = [['Category:' + String(category).replace(/^Category:/i, ''), 0]];
+    while (queue.length && cats.length < 30) {
+      const [c, dpt] = queue.shift(); if (seen.has(c)) continue; seen.add(c); cats.push(c);
+      if (dpt >= depth) continue;
+      const u = new URL('https://commons.wikimedia.org/w/api.php'); u.search = new URLSearchParams({ action: 'query', format: 'json', list: 'categorymembers', cmtitle: c, cmtype: 'subcat', cmlimit: '50' });
+      for (const s of (await getJson(u.href)).query?.categorymembers || []) queue.push([s.title, dpt + 1]);
+    }
+    const out = [];
+    for (const c of cats) {
+      const u = new URL('https://commons.wikimedia.org/w/api.php');
+      u.search = new URLSearchParams({ action: 'query', format: 'json', generator: 'categorymembers', gcmtitle: c, gcmtype: 'file', gcmlimit: String(limit),
+        prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '500', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|Credit|ImageDescription|AttributionRequired|UsageTerms|Restrictions|ObjectName' });
+      out.push(...Object.values((await getJson(u.href)).query?.pages || {}).filter(p => p.imageinfo && /^image\/(jpeg|png|webp)/.test(p.imageinfo[0].mime || 'image/jpeg')).map(p => ({ ...fromCommons(p), category: c.replace(/^Category:/, '') })));
+    }
+    console.error(`categories searched (${cats.length}): ${cats.map(c => c.replace(/^Category:/, '')).join('; ')}`);
+    return out;
   },
   async unsplash() {
     const key = process.env.UNSPLASH_ACCESS_KEY; if (!key) throw new Error('skipped: UNSPLASH_ACCESS_KEY is not set');
@@ -93,14 +130,17 @@ const P = {
   }
 };
 
+// The same name, ignoring case, accents and punctuation: Openverse's creator filter is fuzzy ("Damien Guiot" also finds other Damiens).
+const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const sameCreator = c => { const a = norm(c.creator), b = norm(creator); return !!a && (a === b || a.startsWith(b + ' ') || a.endsWith(' ' + b)); };
 const found = [], report = [];
-for (const name of providers) {
+for (const name of mode === 'category' ? ['category'] : providers) {
   if (!P[name]) { report.push(`${name}: unknown provider`); continue; }
   try {
     const list = await P[name]();
-    const kept = list.filter(c => (all || assetOk(c.licence)) && Math.max(c.width, c.height) >= min && c.imageUrl);
-    report.push(`${name}: ${list.length} found, ${kept.length} kept` + (list.length - kept.length ? ` (${list.length - kept.length} dropped: licence, size or no file)` : ''));
-    found.push(...kept.map(c => ({ ...c, query: q, foundOn: today(), assetOk: assetOk(c.licence), key: photoKey(c) })));
+    const kept = list.filter(c => (all || assetOk(c.licence)) && Math.max(c.width, c.height) >= min && c.imageUrl && (mode !== 'creator' || sameCreator(c)));
+    report.push(`${name}: ${list.length} found, ${kept.length} kept` + (list.length - kept.length ? ` (${list.length - kept.length} dropped: licence, size${mode === 'creator' ? ', another creator' : ''} or no file)` : ''));
+    found.push(...kept.map(c => ({ ...c, query: label, foundOn: today(), assetOk: assetOk(c.licence), key: photoKey(c) })));
   } catch (e) { report.push(`${name}: FAILED: ${e.message}`); }
 }
 
@@ -145,3 +185,16 @@ for (const r of report) console.log('  ' + r);
 console.log(`${fresh.length} new candidates` + (dupes ? `, ${dupes} duplicates folded in` : '') + ` (${list.length} in ${out})` + (thumbs && thumbs !== true ? `; previews: ${saved} saved, ${had} already there` + (failed.length ? `, ${failed.length} failed: ${failed.join(', ')}` : '') : ''));
 for (const c of fresh) console.log([c.id, `${c.width}×${c.height}`, (c.assetOk ? '' : '[ref only] ') + c.licence.name, (c.creator || '?').slice(0, 24), c.title.slice(0, 60)].join(' | '));
 if (report.some(r => /FAILED/.test(r)) && !found.length) process.exit(1);
+
+// A Commons file's categories (events, venues, disciplines, photographers) and author: where to look next.
+async function relatedOf(ref) {
+  const pageid = String(ref).replace(/^wm:/, '');
+  const u = new URL('https://commons.wikimedia.org/w/api.php');
+  u.search = new URLSearchParams({ action: 'query', format: 'json', prop: 'categories|imageinfo', clshow: '!hidden', cllimit: '50', iiprop: 'extmetadata|user', iiextmetadatafilter: 'Artist|Credit|ImageDescription', ...(/^\d+$/.test(pageid) ? { pageids: pageid } : { titles: 'File:' + pageid.replace(/^File:/, '') }) });
+  const p = Object.values((await getJson(u.href)).query?.pages || {})[0];
+  if (!p || p.missing !== undefined) { console.error('No such Commons file: ' + ref); process.exit(1); }
+  const m = p.imageinfo?.[0]?.extmetadata || {};
+  console.log(`${p.title}\n  author: ${cleanCreator(m.Artist?.value) || 'unknown'}  (uploaded by ${p.imageinfo?.[0]?.user || '?'})\n  credit: ${stripHtml(m.Credit?.value).slice(0, 160)}\n  about: ${stripHtml(m.ImageDescription?.value).slice(0, 200)}`);
+  console.log('  categories (search one with --category "<name>"):');
+  for (const c of p.categories || []) console.log('    ' + c.title.replace(/^Category:/, ''));
+}

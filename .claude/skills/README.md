@@ -24,11 +24,15 @@ Two more skills write and review the Teacher Curriculum's class lesson plans: on
 
 `mathlete-visual-researcher` finds real photos for a lab, unit or course. Ask, for example, *"Build a photo pack for Wayfinder"*, *"Find a cover photo for Center Line"* or *"Photos for the Geometry course"*. It reads what the lab teaches and searches openly licensed sources: Openverse and Wikimedia Commons, plus Unsplash and Pexels when their keys are set. It looks at and scores every candidate, and downloads full-size files only when their licence allows commercial use.
 
+Mountain-bike packs are held to an industry standard: photos a freerider, racer, mechanic or trail builder would recognise as the real thing. The skill translates the lab's concepts into real disciplines, events and builds, digs through event categories and photographers' openly licensed work, and studies MTB media for reference only (never downloaded).
+
 It writes a pack to the git-ignored `photo-packs/<course>/<lab>/`:
 - the numbered photos
 - `sources.csv` (source, photographer, licence and credit for each)
-- a README and a contact sheet
+- a README (with why the photos are industry-credible, and the pack's authenticity score) and a contact sheet
 - a ZIP
+
+It also keeps `photo-packs/library/` (approved assets apart from reference-only finds), a photographer directory, and a log of your photo decisions (`references/visual-preferences.md`), so later packs follow your taste.
 
 It never puts photos on the site. You choose the photos, then ask for them to be added to the lab.
 
@@ -54,7 +58,7 @@ It never puts photos on the site. You choose the photos, then ask for them to be
   review-mathlete-lesson/SKILL.md    stage 4
   plan-mathlete-unit/SKILL.md        lesson plans for one unit (the lab as homework)
   review-mathlete-lesson-plans/SKILL.md  review of a unit's plans
-  mathlete-visual-researcher/       photo packs: SKILL.md, references/ (standards, scoring, licences, subject map), scripts/ (search, preview grid, download, validate, pack)
+  mathlete-visual-researcher/       photo packs: SKILL.md, references/ (industry standard, disciplines, sources, photographers, preferences, scoring, licences, subject map), scripts/ (search, preview grid, download, validate, pack)
 lesson-specifications/templates/     the output templates (research brief, lesson spec, implementation and review reports, lesson-plan report)
 curriculum/                          the shared knowledge (see curriculum/README.md)
 ```

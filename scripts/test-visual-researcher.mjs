@@ -38,6 +38,7 @@ const jpeg = (w, h, { meta = true, end = true } = {}) => Buffer.concat([Buffer.f
 const png = (w, h) => { const b = Buffer.alloc(57); Buffer.from([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]).copy(b); b.writeUInt32BE(13, 8); b.write('IHDR', 12); b.writeUInt32BE(w, 16); b.writeUInt32BE(h, 20); b.write('IEND', 49); return b; };
 const s1 = lib.sniff(jpeg(2400, 1600));
 check('JPEG: size, completeness, EXIF and GPS read from the bytes', s1.format === 'jpeg' && s1.width === 2400 && s1.height === 1600 && s1.complete && s1.metadata && s1.gps, JSON.stringify(s1));
+check('Same photo through two providers: a Commons original (with tracking parameters) and its %-encoded /thumb/ copy share one key', lib.photoKey({ originalUrl: 'https://upload.wikimedia.org/wikipedia/commons/a/ab/Avant_La_Nuit_(89631909).jpeg?utm_source=commons.wikimedia.org' }) === lib.photoKey({ imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Avant_La_Nuit_%2889631909%29.jpeg/500px-Avant_La_Nuit_%2889631909%29.jpeg' }));
 check('JPEG: a cut-short file is caught', lib.sniff(jpeg(2400, 1600, { end: false })).complete === false);
 check('JPEG: bytes after the end marker (padding, a trailer) don\'t make a complete file "incomplete"', lib.sniff(Buffer.concat([jpeg(2400, 1600), Buffer.alloc(64)])).complete === true && lib.sniff(Buffer.concat([jpeg(2400, 1600), Buffer.from('trailer data')])).complete === true);
 check('PNG and an HTML error page are told apart', lib.sniff(png(1200, 800)).format === 'png' && lib.sniff(png(1200, 800)).width === 1200 && lib.sniff(Buffer.from('<!DOCTYPE html><html>busy</html>')).format === 'html');
@@ -50,6 +51,8 @@ const sc = { relevance: 9, authenticity: 8, composition: 7, quality: 8, distinct
 check('Weighted score: 0.30·9 + 0.20·8 + 0.15·7 + 0.15·8 + 0.10·6 + 0.10·7 = 7.9', lib.weighted(sc) === 7.9 && Math.abs(Object.values(lib.WEIGHTS).reduce((a, b) => a + b, 0) - 1) < 1e-9);
 let threw = false; try { lib.weighted({ ...sc, quality: 11 }); } catch { threw = true; }
 check('Weighted score refuses a score outside 1–10', threw);
+const scM = { education: 9, industry: 8, quality: 8, discipline: 7, composition: 7, culture: 6, distinctiveness: 10 };
+check('MTB industry score: 0.20·9 + 0.25·8 + 0.15·8 + 0.15·7 + 0.10·7 + 0.10·6 + 0.05·10 = 7.85 → 7.9; weights sum to 1; the scheme is picked from the keys', Math.abs(Object.values(lib.WEIGHTS_MTB).reduce((a, b) => a + b, 0) - 1) < 1e-9 && lib.weightsFor(scM) === lib.WEIGHTS_MTB && lib.weightsFor(sc) === lib.WEIGHTS && Math.abs(lib.weighted(scM) - 7.9) < 0.051, String(lib.weighted(scM)));
 check('CSV quotes commas, quotes and new lines', lib.csv([['a,b', 'say "hi"', 'x\ny']]) === '"a,b","say ""hi""","x\ny"\n');
 check('The search client name carries no person, project or contact details', !/@|mathlete|will/i.test(lib.UA));
 
@@ -64,7 +67,7 @@ const files = { 'image 1': ['01-context.jpg', jpeg(2400, 1600)], 'image 2': ['02
 const downloads = Object.entries(files).map(([key, [file, b]], i) => { writeFileSync(join(P, file), b); const s = lib.sniff(b); return { key, base: file.replace('.jpg', ''), id: cands[i].id, status: 'downloaded', file, sha256: lib.sha256(b), bytes: b.length, width: s.width, height: s.height, sourcePage: cands[i].sourcePage, licence: cands[i].licence.name, licenceInfo: cands[i].licence, licenceCheck: 'test', licenceVerified: true }; });
 writeFileSync(join(P, 'research/downloads.json'), JSON.stringify(downloads));
 const im = (candidate, name, role) => ({ candidate, name, role, shows: 'A real ' + name, purpose: 'Shows ' + name, placement: 'Lesson 1', scores: sc, why: 'Because' });
-const pack = { course: 'geometry', courseTitle: 'Geometry', lab: 'demo-lab', labTitle: 'Demo Lab', inspected: ['docs/DEMO.md'], candidates: 'research/candidates.json',
+const pack = { standard: 1, sport: 'mtb', course: 'geometry', courseTitle: 'Geometry', lab: 'demo-lab', labTitle: 'Demo Lab', inspected: ['docs/DEMO.md'], candidates: 'research/candidates.json',
   summary: { teaches: 'Polygons.', mtbConnection: 'Trail signs.', direction: 'Real signs.', together: 'Wide, close and overhead.' },
   concepts: ['signs', 'maps', 'junctions', 'aerials', 'builders'].map(c => ({ concept: c, queries: [c], kept: true, why: 'x' })),
   images: [im('a', 'context', 'Context'), im('b', 'detail', 'Technical detail'), im('c', 'overhead', 'Overhead')],
@@ -83,8 +86,8 @@ check('Pack: the non-commercial reference is listed as link-only and not commerc
 const readme = readFileSync(join(P, 'README.md'), 'utf8');
 check('Pack: README has the summary, hero, photo table with computed scores, licensing and share-alike note', /## Visual research summary/.test(readme) && /\*\*First choice:\*\*/.test(readme) && /\| 1 \| `01-context.jpg` \| Context \|.*\| 7\.9 \|/.test(readme) && /Share-alike/.test(readme) && /Reference only/.test(readme));
 check('Pack: README says how licences were checked, lists the non-commercial reference as not cleared, and has no "undefined"', /checked live/.test(readme) && /Not cleared for Mathlete to use/.test(readme) && !/undefined/.test(readme) && /Licence Check/.test(rows[0]));
-const g = run('preview_grid.mjs', P);
-check('Preview grid: numbered sheets and a legend, with candidates lacking a preview marked', g.status === 0 && existsSync(join(P, 'research/grid-01.html')) && /^\s+1  a  2400×1600  CC BY 2\.0  Photo a  \(no preview\)$/m.test(readFileSync(join(P, 'research/grid-legend.txt'), 'utf8')), g.stdout + g.stderr);
+writeFileSync(join(P, 'research/grid-09.html'), 'old'); const g = run('preview_grid.mjs', P);
+check('Preview grid: numbered sheets and a legend, with candidates lacking a preview marked and old sheets removed', g.status === 0 && !existsSync(join(P, 'research/grid-09.html')) && existsSync(join(P, 'research/grid-01.html')) && /^\s+1  a  2400×1600  CC BY 2\.0  Photo a  \(no preview\)$/m.test(readFileSync(join(P, 'research/grid-legend.txt'), 'utf8')), g.stdout + g.stderr);
 // Refusals
 const bad = { ...pack, images: [...pack.images, im('d', 'nc', 'Human interaction')] };
 writeFileSync(join(P, 'pack.json'), JSON.stringify(bad));
@@ -115,6 +118,35 @@ writeFileSync(join(P, 'pack.json'), JSON.stringify({ ...pack, images: [im('d', '
 const d = run('download_images.mjs', P), dl = JSON.parse(readFileSync(join(P, 'research/downloads.json'), 'utf8'));
 check('Download: a non-commercial licence is link-only (not fetched), an unknown id fails, nothing is substituted', dl[0].status === 'link-only' && /not cleared/.test(dl[0].reason) && dl[1].status === 'failed' && !existsSync(join(P, '01-nc.jpg')) && d.status === 1, JSON.stringify(dl));
 check('Download: files from the earlier run that are no longer in the pack are removed and listed', !existsSync(join(P, '01-context.jpg')) && !existsSync(join(P, '03-overhead.jpg')) && /Removed files from an earlier run.*01-context\.jpg/.test(d.stdout), d.stdout);
+// ---------------------------------------------------------------- standard 2: the MTB industry standard
+const Q = join(tmp, 'photo-packs', 'geometry', 'industry-lab'); mkdirSync(join(Q, 'research'), { recursive: true });
+writeFileSync(join(Q, 'research/candidates.json'), JSON.stringify(cands));
+const dl2 = Object.entries(files).map(([key, [file, b]], i) => { writeFileSync(join(Q, file), b); const s = lib.sniff(b); return { key, base: file.replace('.jpg', ''), id: cands[i].id, status: 'downloaded', file, sha256: lib.sha256(b), bytes: b.length, width: s.width, height: s.height, sourcePage: cands[i].sourcePage, licence: cands[i].licence.name, licenceInfo: cands[i].licence, licenceCheck: 'test', licenceVerified: true }; });
+writeFileSync(join(Q, 'research/downloads.json'), JSON.stringify(dl2));
+run('validate_images.mjs', Q);
+const cred = { authentic: 'A real build crew', culture: 'Slopestyle course building', compelling: 'Dust and low sun' };
+const imM = (candidate, name, role, discipline, extra = {}) => ({ ...im(candidate, name, role), discipline, scores: scM, credibility: cred, ...extra });
+const ind = { ...pack, standard: 2, lab: 'industry-lab', labTitle: 'Industry Lab',
+  images: [imM('a', 'context', 'Context', 'slopestyle', { context: { event: 'A real event', source: 'https://example.org/a' } }), imM('b', 'detail', 'Technical detail', 'bike-technology'), imM('c', 'overhead', 'Overhead', 'trail-building')],
+  hero: [{ ...pack.hero[0], discipline: 'slopestyle' }], references: [{ candidate: 'd', discipline: 'freeride', shows: 'An editorial freeride photo', why: 'CC BY-NC: reference only' }] };
+const { standard: _s, ...noStd } = ind;
+writeFileSync(join(Q, 'pack.json'), JSON.stringify({ ...noStd, images: pack.images, hero: pack.hero }));
+const q1 = run('create_photo_pack.mjs', Q);
+check('Standard 2 is the default for MTB: an old-style pack is refused for its scores, discipline and credibility', q1.status === 1 && /industry scheme/.test(q1.stderr) && /"discipline" must be one of/.test(q1.stderr) && /credibility\.authentic is missing/.test(q1.stderr) && /hero rank 1: "discipline"/.test(q1.stderr), q1.stderr);
+writeFileSync(join(Q, 'pack.json'), JSON.stringify({ ...ind, images: [imM('a', 'context', 'Context', 'slopestyle', { context: { event: 'Guessed event' } }), ...ind.images.slice(1)] }));
+const q2 = run('create_photo_pack.mjs', Q);
+check('Standard 2: an event or venue without the page it was verified on is refused', q2.status === 1 && /context details need context\.source/.test(q2.stderr), q2.stderr);
+writeFileSync(join(Q, 'pack.json'), JSON.stringify({ ...ind, sport: 'ski', images: pack.images, hero: pack.hero }));
+const q3 = run('create_photo_pack.mjs', Q);
+check('Other sports keep the general scheme (no industry fields needed)', q3.status === 0, q3.stderr);
+writeFileSync(join(Q, 'pack.json'), JSON.stringify(ind));
+const q4 = run('create_photo_pack.mjs', Q), rd = readFileSync(join(Q, 'README.md'), 'utf8');
+check('Standard 2 builds, with the industry-credibility section, the pack score and verified context', q4.status === 0 && /## Why these images are industry-credible/.test(rd) && /Pack industry authenticity: 8\/10/.test(rd) && /A real event/.test(rd) && /educational relevance 20%/.test(rd), q4.stderr + rd.slice(0, 400));
+check('Standard 2: the references are the industry reference library, and the CSV has a Discipline column', /## Industry reference library \(inspiration only, never production assets\)/.test(rd) && /Discipline/.test(readFileSync(join(Q, 'sources.csv'), 'utf8').split('\n')[0]));
+const LIB = join(tmp, 'photo-packs', 'library'), prod = existsSync(join(LIB, 'production-assets.json')) ? JSON.parse(readFileSync(join(LIB, 'production-assets.json'), 'utf8')) : [], refsL = existsSync(join(LIB, 'industry-references.json')) ? JSON.parse(readFileSync(join(LIB, 'industry-references.json'), 'utf8')) : [];
+check('Libraries: approved assets and industry references are written apart, the non-commercial photo only as a reference', prod.length === 3 && prod.every(e => e.pack === 'geometry/industry-lab' && e.verified === 'yes') && prod.some(e => e.discipline === 'slopestyle') && refsL.length === 1 && refsL[0].cleared === 'no' && !prod.some(e => /example\.org\/d$/.test(e.sourcePage)), JSON.stringify({ prod, refsL }));
+run('create_photo_pack.mjs', Q);
+check('Libraries: rebuilding a pack replaces its rows rather than adding them again', JSON.parse(readFileSync(join(LIB, 'production-assets.json'), 'utf8')).length === 3);
 check('photo-packs/ is git-ignored (the repository is public)', /^photo-packs\/$/m.test(readFileSync(join(root, '.gitignore'), 'utf8')));
 rmSync(tmp, { recursive: true, force: true });
 

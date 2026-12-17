@@ -5,7 +5,10 @@ Each photo has to show something the lesson is about, so work out what the stude
 1. **Academic concept** (from the lab, never from its name): for example "a regular polygon's interior angles", or "proving a quadrilateral is a parallelogram".
 2. **The mountain-bike application the lab uses:** its scenario and model. For example, a trail network's sign set (fictional) whose signs follow real sign-shape rules.
 3. **Visual subjects that show that application for real:** real trail signs of those shapes, a trailhead map board, a junction post.
-4. **Search phrases** for each subject (below).
+4. **Where the MTB industry does that for real:** the discipline, events, builders and workshops where the subject is shown at its most credible (`mtb-discipline-taxonomy.md`). Translate the concept into the industry, not into generic cycling. A frame's symmetry isn't "a bicycle"; it's frame alignment in a builder's jig, a linkage's pivots, a slopestyle kicker's centre line.
+5. **Search plan** for each subject: keyword searches, Commons categories, photographers (below, and `industry-source-directory.md`).
+
+Industry authenticity never overrides the lesson: the photo still has to show the lesson's idea (`industry-authenticity.md`).
 
 A lab often uses a **fictional** place or company. Photograph the real thing it stands for, and caption it as real.
 
@@ -24,6 +27,18 @@ Read these, in this order. List each file you read in `pack.json` `inspected`.
 | Photos the lab already has | `assets/photos/…`, and any `photo` or `photoFigure` in the lab's code |
 
 The live site (`https://www.mathletemtb.com/learning-lab/<id>/`) builds its pages with JavaScript, so a page fetch shows almost nothing. The repository is the reliable source. If you can open the page in a browser, look at it, but never claim to have inspected something you couldn't open.
+
+## Translating concepts into the industry: worked examples
+
+These show the kind of translation to make. They're examples, not a fixed list: do the same for every lab, from its own content.
+
+| Lab | Concept | Generic subject (avoid) | Industry subjects (search for) |
+|---|---|---|---|
+| Center Line (Geometry U2) | symmetry about a center line; congruent halves | "bicycle", "bike frame" | frame alignment in a builder's jig; rear linkage geometry; wheel truing; overhead shots of a bike; slopestyle feature construction; freeride jump layouts |
+| Panel Point (Geometry U3) | triangles in trusses | "bridge" | wooden trail-bridge builds; bike-park feature construction; freeride jump scaffolding and timber connections; bridge supports; trail builders |
+| Wayfinder (Geometry U4) | polygon shapes, maps | "sign" | real MTB trail networks; bike-park and resort trail maps (Whistler, Queenstown); professional trail signage; riders at junctions; aerials of bike-park trail systems |
+| Jump labs (Physics, Algebra) | projectile arcs | "mountain bike jump" | big freeride jumps; slopestyle riders in flight; side-profile jump photos; downhill jumps; dirt-jump trajectories; landings |
+| Suspension labs (Algebra 2) | curves, damping | "bike suspension" | suspension tuning in a race paddock; shock dyno testing; rear linkage close-ups; suspension mechanics at work |
 
 ## Starting points by subject
 
