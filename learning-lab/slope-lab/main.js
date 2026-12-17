@@ -58,6 +58,7 @@ function onAttempt(r) {
     correctAnswer: old ? correctText(old) : r.correctAnswer,
     isCorrect: !!r.correct,
     hintsUsed: r.hintsUsed || 0,
+    mistakeCode: r.code,
     gameSessionId: sessionId
   });
 }

@@ -122,6 +122,7 @@ MathleteProgress.recordQuestionAttempt({
   isCorrect: ok,
   hintsUsed: hintsShown,
   timeToAnswer: seconds,             // leave out if not measured reliably
+  mistakeCode: result.code,          // why a wrong answer is wrong, when the game knows
   gameSessionId: session
 });
 ```
@@ -140,6 +141,14 @@ Rules for the snapshot:
 - For a fixed challenge with a natural id, pass `questionKey:
   'challenge-3'` and retries are matched on that instead.
 - Under 20 KB.
+
+`mistakeCode` is the game's code for the kind of mistake (a lab's
+`MISCONCEPTIONS` key, or a kit code such as `sign`). Only wrong answers
+keep it, and codes that carry no reason (`wrong`, `empty`, `unreadable`,
+`no-unit`, `missed`, `ok`, `correct`) are dropped. Give every code a plain
+name in the lab's list: dashboards show the name, never the code, and
+`node scripts/build-mistakes.mjs` (checked by check-site) collects them
+into `supabase/mistakes.sql`. See `docs/MISTAKES.md`.
 
 The game does **not** send who the student is, the attempt number, or
 skill tags. The server works those out.

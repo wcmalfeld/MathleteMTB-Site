@@ -691,9 +691,9 @@ $$;
 
 -- One class: the roster with each student's last activity, labs started,
 -- finished and certified (from lab_state), and first-try accuracy; the
--- class's first-try accuracy by skill; and the questions most often missed
--- on the first try, with the most common wrong answer. Practice indicators,
--- not grades, and no ranking.
+-- class's first-try accuracy by skill; the questions most often missed
+-- on the first try, with the most common wrong answer; and the most common
+-- kinds of mistake. Practice indicators, not grades, and no ranking.
 create or replace function public.class_detail(p_class uuid)
 returns jsonb language plpgsql stable security definer set search_path = '' as $$
 declare
@@ -702,6 +702,8 @@ declare
   v_min integer := public.progress_setting('min_sample', 5);
   v_strong numeric := public.progress_setting('strong_at', 0.8);
   v_dev numeric := public.progress_setting('developing_at', 0.6);
+  v_mwin integer := public.progress_setting('mistake_window_days', 30);
+  v_mmin integer := public.progress_setting('mistake_min_questions', 2);
 begin
   return jsonb_build_object(
     'class', jsonb_build_object('id', c.id, 'name', c.name, 'course', c.course_id, 'code', c.join_code, 'code_enabled', c.code_enabled,
@@ -753,7 +755,27 @@ begin
                      group by f.question_id
                      having count(*) filter (where not f.first_correct) >= 2
                      order by 2 desc, 3 desc, 1 limit 8) z join public.questions q on q.id = z.question_id), '[]'::jsonb),
-    'settings', jsonb_build_object('window_days', v_win, 'min_sample', v_min, 'strong_at', v_strong, 'developing_at', v_dev),
+    -- The class's most common kinds of mistake (progress.sql: mistake_code,
+    -- with a plain name), each on at least mistake_min_questions different
+    -- questions across the class. Which students made them isn't listed here:
+    -- each student's own dashboard shows theirs.
+    'mistakes', coalesce((select jsonb_agg(jsonb_build_object('game_id', y.game_id, 'code', y.code, 'label', y.label,
+                 'students', y.students, 'questions', y.questions, 'times', y.times)
+                 order by y.students desc, y.questions desc, y.code)
+               from (select x.*, public.mistake_label(x.game_id, x.code) as label
+                     from (select a.game_id, a.mistake_code as code, count(distinct a.student_id) as students,
+                                  count(distinct a.question_id || ':' || a.question_hash) as questions, count(*) as times
+                           from public.question_attempts a
+                           where a.student_id in (select m.user_id from public.class_members m where m.class_id = c.id and m.role = 'student')
+                             and a.mistake_code is not null and not a.is_correct
+                             and a.occurred_at >= now() - make_interval(days => v_mwin)
+                           group by a.game_id, a.mistake_code) x
+                     where x.questions >= v_mmin
+                       and public.mistake_label(x.game_id, x.code) is not null
+                     order by x.students desc, x.questions desc, x.code
+                     limit 8) y), '[]'::jsonb),
+    'settings', jsonb_build_object('window_days', v_win, 'min_sample', v_min, 'strong_at', v_strong, 'developing_at', v_dev,
+                                   'mistake_window_days', v_mwin, 'mistake_min_questions', v_mmin),
     'generated_at', now());
 end;
 $$;

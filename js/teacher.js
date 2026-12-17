@@ -222,6 +222,7 @@
     main.appendChild(rosterSection(d));
     main.appendChild(skillsSection(d));
     main.appendChild(slipsSection(d));
+    main.appendChild(mistakesSection(d));
     main.appendChild(settingsSection(c));
     main.hidden = false;
   }
@@ -456,6 +457,26 @@
             s.common_wrong ? el('span', { class: 'tch-answer' }, s.common_wrong) : null)),
         el('p', { class: 'row-side' }, s.missed + ' of ' + S.plural(s.tries, 'first try', 'first tries')));
     })));
+    return sec;
+  }
+
+  // The class's most common kinds of mistake, by name (class_detail(); product-specs/seasonPass.md, Phase 1).
+  function mistakesSection(d) {
+    var st = d.settings || {}, list = d.mistakes || [];
+    var sec = section('mistakes-title', 'Common mistakes',
+      'Kinds of mistake on ' + (st.mistake_min_questions || 2) + ' or more questions, last ' + (st.mistake_window_days || 30) + ' days');
+    if (!list.length) {
+      sec.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, 'None yet. They show up here when the same kind of mistake comes up on more than one question.')));
+      return sec;
+    }
+    sec.body.appendChild(el('ul', { class: 'rows' }, list.map(function (m) {
+      return el('li', { class: 'row' },
+        el('div', null,
+          el('p', { class: 'row-title' }, m.label),
+          el('p', { class: 'row-meta' }, (function (t) { return t && t.href ? t.name : S.gameName(m.game_id); })(AS && AS.target ? AS.target('lab', m.game_id) : null) + ' · on ' + S.plural(m.questions, 'question'))),
+        el('p', { class: 'row-side' }, S.plural(m.students, 'student')));
+    })));
+    sec.body.appendChild(el('p', { class: 'student-note' }, 'Each student’s own dashboard shows the mistakes they’re working on.'));
     return sec;
   }
 

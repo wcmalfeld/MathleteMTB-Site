@@ -108,6 +108,13 @@
     return call.then(function (res) {
       if (!res.error) return 'saved';
       var status = res.status || 0;
+      // A database not yet updated for mistake codes (supabase/progress.sql)
+      // has no such setting: send the answer again without it.
+      if (it.params && it.params.p_mistake_code !== undefined && (res.error.code === 'PGRST202' || status === 404)) {
+        var params = {};
+        Object.keys(it.params).forEach(function (k) { if (k !== 'p_mistake_code') params[k] = it.params[k]; });
+        return send(sb, { id: it.id, kind: it.kind, at: it.at, uid: it.uid, params: params });
+      }
       // No answer, a server fault, "slow down", or an expired login: keep it.
       if (!status || status >= 500 || status === 429 || status === 401) return 'retry';
       if (window.console) console.warn('[Mathlete] Progress not saved: ' + (res.error.message || status));
@@ -208,6 +215,14 @@
   // ---------- what games call ----------
 
   function str(v) { return v === undefined || v === null ? null : String(v).slice(0, 1000); }
+  // A lab's code for why a wrong answer is wrong (lesson-kit/mistakes.js), or
+  // null: right answers, codes that carry no reason, and anything not shaped
+  // like a code. The server applies the same rule (clean_mistake_code()).
+  var NO_REASON = ['correct', 'wrong', 'empty', 'unreadable', 'no-unit', 'missed', 'ok'];
+  function mistake(code, isCorrect) {
+    if (isCorrect || typeof code !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9._-]{0,59}$/.test(code)) return null;
+    return NO_REASON.indexOf(code) >= 0 ? null : code;
+  }
   function int(v) { v = Math.round(Number(v)); return isFinite(v) && v >= 0 ? v : null; }
 
   // Start a play session. Returns its id straight away; pass it as
@@ -250,6 +265,9 @@
           p_question_key: a.questionKey ? String(a.questionKey).slice(0, 200) : null
         }
       };
+      // Sent only when there is one, so a page never depends on it.
+      var code = mistake(a.mistakeCode, a.isCorrect);
+      if (code) item.params.p_mistake_code = code;
       // The organization the student chose to work in (the "Working in"
       // switcher). Only sent when one is chosen; the server re-checks it.
       var org = currentOrg();

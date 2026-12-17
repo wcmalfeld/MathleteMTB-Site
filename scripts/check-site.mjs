@@ -1151,6 +1151,39 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Every page with the site nav links to Classes', navless.length === 0, navless.slice(0, 5).join(', '));
 }
 
+// ---- Mistake codes (product-specs/seasonPass.md, Phase 1; docs/MISTAKES.md) ----
+{
+  const M = await import('./build-mistakes.mjs');
+  const { problems } = await M.audit();
+  check('Every mistake code a lab can send has a plain name (lab MISCONCEPTIONS, lesson-kit/mistakes.js or build-mistakes.mjs EXTRA)', problems.length === 0,
+    problems.map(p => p.lab + ': ' + [...p.unnamed, ...(p.badShape || []).map(c => c + ' (bad shape)')].join(' ')).join('; '));
+  check('supabase/mistakes.sql is up to date (node scripts/build-mistakes.mjs)', existsSync(root + M.OUT) && read(M.OUT) === await M.render());
+  const saving = M.labs();
+  const silent = saving.filter(l => !/\n    mistakeCode: r\.(code|misconception),\n/.test(read(l.main)));
+  check(`Every lab that saves answers sends its mistake code (${saving.length} labs)`, saving.length >= 42 && silent.length === 0, silent.map(l => l.dir).join(', '));
+  check('Labs whose mistakes are saved but not yet named are only those listed in build-mistakes.mjs UNNAMED', Object.keys(M.UNNAMED).every(id => saving.some(l => l.id === id)));
+  // One rule in three places: the kit, the page script and the database.
+  const pjs = read('js/progress.js'), psql = read('supabase/progress.sql');
+  const list = t => (t || '').match(/'([a-z-]+)'/g).map(x => x.slice(1, -1)).sort().join();
+  const kitNone = [...M.NO_REASON].sort().join();
+  check('The codes that carry no reason are the same in lesson-kit/mistakes.js, js/progress.js and progress.sql',
+    list((pjs.match(/var NO_REASON = \[([^\]]*)\]/) || [])[1]) === kitNone && list((psql.match(/and p not in \(([^)]*)\) then p end/) || [])[1]) === kitNone);
+  const shape = M.CODE_RE.source;
+  check('A code has the same shape in build-mistakes.mjs, js/progress.js and progress.sql (the column and clean_mistake_code())',
+    pjs.includes('/' + shape + '/') && psql.split("'" + shape + "'").length - 1 === 2);
+  check('js/progress.js sends p_mistake_code only when there is one, and resends without it to a database that predates it',
+    /if \(code\) item\.params\.p_mistake_code = code;/.test(pjs) && /PGRST202/.test(pjs));
+  check('record_attempt() takes p_mistake_code last, keeps it only for wrong answers, and the old version is dropped',
+    /p_organization_id uuid default null,\s*p_mistake_code\s+text default null\s*\)/.test(psql) &&
+    psql.includes('case when p_is_correct then null else public.clean_mistake_code(p_mistake_code) end') &&
+    psql.includes('drop function if exists public.record_attempt(uuid, text, text, jsonb, boolean, text, text, integer, integer, uuid, text, timestamptz, text, uuid);') &&
+    psql.includes('public.record_attempt(uuid, text, text, jsonb, boolean, text, text, integer, integer, uuid, text, timestamptz, text, uuid, text) to authenticated'));
+  check('Dashboards show mistakes by name only (student_dashboard and class_detail join mistake_labels; the pages print m.label)',
+    /'mistakes', v_mistakes/.test(psql) && /'mistakes', coalesce/.test(read('supabase/classes.sql')) &&
+    /m\.label/.test(read('js/dashboard.js')) && /m\.label/.test(read('js/teacher.js')) && !/m\.code/.test(read('js/dashboard.js') + read('js/teacher.js')));
+  check('The privacy page says the kind of mistake is saved', read('privacy.html').includes('the kind of mistake behind a wrong one'));
+}
+
 // ---- Organizations (supabase/organizations.sql) ----
 {
   const sqlO = read('supabase/organizations.sql');
@@ -1486,8 +1519,8 @@ check('Inquiries are insert-only for visitors', /revoke all on public\.inquiries
   check('progress.js shows reward celebrations after saves', /function celebrate\(\)/.test(read('js/progress.js')) && read('js/progress.js').includes("js/rewards-live.js"));
   let pages = [];
   try { pages = execSync(`grep -rl 'js/progress.js' --include='*.html' .`, { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean); } catch {}
-  const stale = pages.filter(f => !f.includes('private-tools/')).filter(f => !/js\/progress\.js\?v=4/.test(read(f.replace(/^\.\//, ''))));
-  check('Every page loads the current progress.js (v=4)', stale.length === 0, stale.join(', '));
+  const stale = pages.filter(f => !f.includes('private-tools/')).filter(f => !/js\/progress\.js\?v=5/.test(read(f.replace(/^\.\//, ''))));
+  check('Every page loads the current progress.js (v=5)', stale.length === 0, stale.join(', '));
   check('Rewards tab is on the student pages', read('js/student.js').includes("href: 'rewards.html'") && existsSync(root + 'rewards.html'));
 }
 

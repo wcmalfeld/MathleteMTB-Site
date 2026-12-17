@@ -60,6 +60,7 @@ node scripts/build-classes.mjs           # course/topic pages + supabase/curricu
 node scripts/build-catalog.mjs           # supabase/catalog.sql
 node scripts/build-teacher-curriculum.mjs
 node scripts/build-knowledge-base.mjs    # the generated parts of curriculum/
+node scripts/build-mistakes.mjs          # supabase/mistakes.sql: the plain name of every lab's mistake codes
 node scripts/check-site.mjs              # site-wide checks: must pass
 node scripts/test-<lab>.mjs              # one lab's unit tests
 ```

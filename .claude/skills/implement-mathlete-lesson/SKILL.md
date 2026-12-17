@@ -57,7 +57,7 @@ disable-model-invocation: true
    1. Add the activity and its skills map in `content/classes/activities.mjs`, with `sport: '<sport>'` for any sport other than MTB. It then appears first on that sport's topic pages (e.g. `ski/classes/…`) and under "Also in …" on the others'.
    2. If the spec says it replaces something, set `listed: false` on the old activity.
    3. Update the topic hooks in `content/classes/curriculum.mjs` (`{ mtb: '…', ski: '…' }`) only if the spec says so.
-   4. Run `node scripts/build-classes.mjs` and `node scripts/build-catalog.mjs`.
+   4. Run `node scripts/build-classes.mjs`, `node scripts/build-catalog.mjs` and `node scripts/build-mistakes.mjs` (every mistake code the lab can send needs a name in its `MISCONCEPTIONS`; `docs/MISTAKES.md`).
    5. Add the activity row and the `<id>.final` assessment row to `supabase/rewards.sql`.
    6. In `scripts/check-site.mjs`: the `LABS` entry, a disclaimer check (the B6 strings), the topic → lesson link check, and the kit-coupling list.
    7. Run `node scripts/build-knowledge-base.mjs`, and add a row to the sport's `curriculum/<sport>-research/used-concepts.md`.

@@ -98,6 +98,35 @@
       VIEW && r.type === 'review' ? null : el('a', { class: 'read-link', href: href }, link, el('span', { 'aria-hidden': 'true' }, ' →'))));
   }
 
+  // Mistakes to fix (product-specs/seasonPass.md, Phase 1): the same kind of
+  // mistake on more than one question lately, by its plain name. The rule and
+  // the names live in the database (student_dashboard(), mistake_labels).
+  // A lab's name and address: every lab is in the assignables list (js/assignables.js),
+  // while the older tools list only knows the stand-alone games.
+  function labInfo(id) {
+    var t = AS && AS.target ? AS.target('lab', id) : null;
+    return { name: t && t.href ? t.name : S.gameName(id), href: t && t.href ? t.href : S.gameUrl(id) };
+  }
+  function mistakesSection(d, viewing) {
+    var list = d.mistakes || [], st = d.settings || {};
+    if (!list.length) return null;
+    var sec = section('mistakes-title', 'Mistakes to fix',
+      'The same kind of mistake on ' + (st.mistake_min_questions || 2) + ' or more questions, last ' + (st.mistake_window_days || 30) + ' days');
+    sec.body.appendChild(el('ul', { class: 'rows' }, list.map(function (m) {
+      var lab = labInfo(m.game_id);
+      return el('li', { class: 'row' },
+        el('div', null,
+          el('p', { class: 'row-title' }, m.label),
+          el('p', { class: 'row-meta' }, lab.name + ' · on ' + S.plural(m.questions, 'question') + ' · last ' + S.fmtDate(m.last_at, { month: 'short', day: 'numeric' }))),
+        viewing ? null : el('p', { class: 'row-side' },
+          el('a', { class: 'read-link', href: lab.href }, 'Practice in ' + lab.name, el('span', { 'aria-hidden': 'true' }, ' →'))));
+    })));
+    sec.body.appendChild(el('p', { class: 'student-note' }, viewing
+      ? 'Kinds of mistake that came up on more than one question. Practice indicators, not grades.'
+      : 'Each one came up on more than one question. Fix the idea once and it fixes them all.'));
+    return sec;
+  }
+
   function sessionRow(s) {
     var bits = [];
     if (s.questions) bits.push(S.plural(s.questions, 'question') + ', ' + s.first_correct + ' right first try');
@@ -224,6 +253,8 @@
     var next = section('next-title', 'Suggested next steps', 'As ' + name + ' sees them');
     next.body.appendChild(el('ul', { class: 'rec-list' }, d.recommendations.map(recCard)));
     main.appendChild(next);
+    var ms = mistakesSection(d, true);
+    if (ms) main.appendChild(ms);
     var skills = section('skills-title', 'Skills', 'Right on the first try, last ' + d.settings.window_days + ' days');
     if (d.skills.length) skills.body.appendChild(el('ul', { class: 'skill-list' }, d.skills.map(function (s) { return S.skillRow(s, d.settings, true); })));
     else skills.body.appendChild(el('div', { class: 'student-empty' }, el('p', null, 'No skills to show yet.')));
@@ -259,6 +290,8 @@
     var next = section('next-title', 'Next steps');
     next.body.appendChild(el('ul', { class: 'rec-list' }, d.recommendations.map(recCard)));
     main.appendChild(next);
+    var mine = mistakesSection(d, false);
+    if (mine) main.appendChild(mine);
     if (teaches) main.appendChild(teachingSection());
     if (classes && (classes.classes.length || classes.can_join)) main.appendChild(classesSection(sb, classes));
 

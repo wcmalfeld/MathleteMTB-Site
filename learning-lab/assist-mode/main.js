@@ -31,6 +31,7 @@ function onAttempt(r) {
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
     hintsUsed: r.hintsUsed || 0,
+    mistakeCode: r.code,
     gameSessionId: session()
   });
 }
