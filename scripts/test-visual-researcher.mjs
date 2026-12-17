@@ -147,6 +147,32 @@ const LIB = join(tmp, 'photo-packs', 'library'), prod = existsSync(join(LIB, 'pr
 check('Libraries: approved assets and industry references are written apart, the non-commercial photo only as a reference', prod.length === 3 && prod.every(e => e.pack === 'geometry/industry-lab' && e.verified === 'yes') && prod.some(e => e.discipline === 'slopestyle') && refsL.length === 1 && refsL[0].cleared === 'no' && !prod.some(e => /example\.org\/d$/.test(e.sourcePage)), JSON.stringify({ prod, refsL }));
 run('create_photo_pack.mjs', Q);
 check('Libraries: rebuilding a pack replaces its rows rather than adding them again', JSON.parse(readFileSync(join(LIB, 'production-assets.json'), 'utf8')).length === 3);
+// ---------------------------------------------------------------- fixes from the three-discipline test (PRD §15, 2026-12-16)
+check('Licences: a country version keeps its name and link (CC BY-SA 3.0 AU)', L('CC BY-SA 3.0 au').name === 'CC BY-SA 3.0 AU' && L('CC BY-SA 3.0 au').url.endsWith('/by-sa/3.0/au/') && L('CC BY-SA 3.0').name === 'CC BY-SA 3.0');
+check('Creator: "Photo by" isn\'t part of the name', lib.cleanCreator('Photo by Joe Mabel') === 'Joe Mabel' && lib.cleanCreator('Photography Byrne') === 'Photography Byrne');
+const folded = [{ id: 'wm:12', alsoAt: ['ov:abc https://x/1'] }, { id: 'wm:123' }];
+check('A folded duplicate\'s id still finds its photo; an ambiguous start of an id does not', lib.findCandidate(folded, 'ov:abc')?.id === 'wm:12' && lib.findCandidate(folded, 'wm:12')?.id === 'wm:12' && !lib.findCandidate(folded, 'wm:1'));
+check('Retries wait as long as the server asks, and at least 4, 8, 16 s', lib.retryWait('600', 0) === 600000 && lib.retryWait(null, 0) === 4000 && lib.retryWait('1', 2) === 16000);
+const realFetch = globalThis.fetch; let calls = 0;
+globalThis.fetch = async () => { calls++; return new Response('', { status: 429, headers: { 'retry-after': '600' } }); };
+let said = ''; try { await lib.get('https://upload.wikimedia.org/some/long/file.jpg', { maxWait: 30000 }); } catch (e) { said = e.message; } globalThis.fetch = realFetch;
+check('A server asking for a longer wait than allowed ends the try at once, saying so', calls === 1 && /HTTP 429/.test(said) && /600 s wait/.test(said) && said.includes('some/long/file.jpg'), said);
+run('preview_grid.mjs', Q); const full = readFileSync(join(Q, 'research/grid-legend.txt'), 'utf8'); run('preview_grid.mjs', Q, '--only', 'c');
+check('Preview grid: --only writes its own sheet and leaves the full sheets and legend alone', readFileSync(join(Q, 'research/grid-legend.txt'), 'utf8') === full && existsSync(join(Q, 'research/grid-01.html')) && /^\s+1  c /.test(readFileSync(join(Q, 'research/pick-legend.txt'), 'utf8')));
+const R = join(tmp, 'photo-packs', 'physics', 'second-lab'); mkdirSync(join(R, 'research'), { recursive: true });
+for (const [file, b] of Object.values(files)) writeFileSync(join(R, file), b);
+writeFileSync(join(R, 'research/candidates.json'), JSON.stringify(cands));
+writeFileSync(join(R, 'research/downloads.json'), JSON.stringify(dl2.map((x, i) => (i ? x : { ...x, uploader: 'Another Account' })))); run('validate_images.mjs', R);
+const fix = o => ({ ...ind, course: 'physics', lab: 'second-lab', images: ind.images.map((x, i) => (i === 1 ? { ...x, brands: ['Deere'], override: o } : { ...x, brands: [] })) });
+writeFileSync(join(R, 'pack.json'), JSON.stringify(fix({ creator: 'Real Photographer', licenseRaw: 'by 2.0', source: 'https://example.org/flickr', why: 'The original page says CC BY 2.0' })));
+const s4 = run('create_photo_pack.mjs', R), rs = s4.status === 0 ? readFileSync(join(R, 'README.md'), 'utf8') : '';
+check('Pack: warns when a photo is already in another pack', /image 1 is also in geometry\/industry-lab/.test(s4.stdout), s4.stdout + s4.stderr);
+check('Pack: readable brands, a corrected credit and a different uploader are all written in the README', /Readable brands.*\n- `02-detail\.jpg`: Deere/.test(rs) && /Credits corrected by hand/.test(rs) && /by Real Photographer, CC BY 2\.0/.test(rs) && /Uploaded by someone other/.test(rs) && /uploaded by Another Account/.test(rs));
+writeFileSync(join(R, 'pack.json'), JSON.stringify({ ...fix(undefined), images: ind.images.map((x, i) => (i === 2 ? { ...x, override: { licenseRaw: 'by 2.0', source: 'https://example.org/x', why: 'no' } } : x)) }));
+const s5 = run('create_photo_pack.mjs', R);
+check('Pack: an override can\'t loosen a licence (share-alike to CC BY is refused)', s5.status === 1 && /may only make the licence stricter/.test(s5.stderr), s5.stderr);
+const src = readFileSync(join(S, 'search_images.mjs'), 'utf8');
+check('Search: a missing category is an error, and uploads can be searched by account', /there is no Commons category called/.test(src) && /mode === 'uploader'/.test(src));
 check('photo-packs/ is git-ignored (the repository is public)', /^photo-packs\/$/m.test(readFileSync(join(root, '.gitignore'), 'utf8')));
 rmSync(tmp, { recursive: true, force: true });
 

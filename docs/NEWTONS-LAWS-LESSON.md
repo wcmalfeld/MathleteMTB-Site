@@ -89,6 +89,23 @@ aren't saved.
     https://www.ixsdownhillcup.com/en/preview-fort-william
 - **Rights, still open:** the racers are identifiable, and brands are visible (iXS, Commencal, Fox, team kits).
 
+## The photos (2026-12-16)
+
+The owner chose five photos and a unit cover from the Newton's Laws photo pack ("add your picks to both labs and use those covers").
+
+| Where | Photo | Credit |
+|---|---|---|
+| Section 1, forces | a racer in a rutted corner | Sumpu, CC BY-SA 4.0 |
+| Section 2, first law | a racer dropping off roots | Hugo LUC, CC BY-SA 4.0 |
+| Section 3, second law | leaving the start hut | Wikichops, CC BY-SA 4.0 |
+| Section 4, third law | tires throwing dirt | Hugo LUC, CC BY-SA 4.0 |
+| Section 5, free-body diagrams | a steep slope from above | Hugo LUC, CC BY-SA 4.0 |
+| Unit 3 card on the Physics page | the Mégavalanche mass start | Downhill911, CC BY-SA 3.0 |
+
+- **Code and files:** `components/photos.js`, placed with `{ t: 'visual', id: 'photo-…' }` blocks in `logic/lesson.js`; `assets/photos/Physics/newtons-laws/` (web-sized, no metadata).
+- **Credits** are under each caption, because this lesson has no references list, and on the unit card for the cover.
+- Sponsor logos show on the racers and the start hut. The licences don't clear those trademarks: the photos are captioned as real races, never as anything of the lab's.
+
 ## Tests
 
 - `node scripts/test-newtons-laws.mjs` runs 97 checks (5 for the rock-garden video): the PRD's worked

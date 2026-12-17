@@ -964,16 +964,24 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Intro to Physics branch map links only labs that exist', Object.keys(LIVE).length > 0 && deadLive.length === 0, deadLive.join(', '));
 }
 
-// ---- Frame by Frame's photos (components/photos.js): real, credited, labelled, web-sized, no metadata ----
+// ---- Photos placed from the photo packs (components/photos.js): real, described, credited, web-sized, no metadata ----
 {
   const { sniff } = await import('../.claude/skills/mathlete-visual-researcher/scripts/lib.mjs').catch(() => ({}));
-  const dir = 'assets/photos/Physics/frame-by-frame/', t = read('learning-lab/frame-by-frame/components/photos.js'), m = read('learning-lab/frame-by-frame/frame-by-frame.js'), page = read('classes/physics/index.html');
-  const files = [...[...t.matchAll(/file: '([^']+)'/g)].map(x => x[1]), 'cover-two-riders.jpg'];
-  const bad = files.filter(f => { if (!existsSync(root + dir + f)) return true; const b = readFileSync(root + dir + f); return b.length > 400 * 1024 || (sniff && sniff(b).metadata); });
-  check('Frame by Frame’s six photos and its cover exist, are web-sized and carry no metadata', files.length === 7 && bad.length === 0, bad.join(', '));
-  check('Frame by Frame’s photos are described, credited, labelled real and not from Clip 01, and left off the printed report', (t.match(/alt: '[^']{60,}'/g) || []).length === 6 && (t.match(/credit: \['[^']+', '[^']+CC BY(-SA)? \d\.0, cropped', 'https:/g) || []).length === 6
-    && /None is Copperline Bike Park or Clip 01, which are fictional/.test(t) && /PHOTO_NOTE, refs: REFS, credits: photoCredits\(\)/.test(m) && ['cornerPair()', "photo('line')", "photo('brake')", "photo('takeoff')", "photo('gap')"].every(s => m.includes(s)) && /@media print \{\n  \.fbf \.ms-photo \{ display: none; \}/.test(read('learning-lab/frame-by-frame/styles/frame-by-frame.css')));
-  check('Frame by Frame’s cover is credited on the Physics page', page.includes(dir + 'cover-two-riders.jpg') && page.includes('by Antoine Lamielle, CC BY-SA 4.0, cropped'));
+  const LIC = /CC BY(-SA)? \d\.0( AU)?, (cropped|resized)|public domain/;
+  for (const X of [
+    { name: 'Frame by Frame', id: 'frame-by-frame', dir: 'Physics/frame-by-frame/', cover: 'cover-two-riders.jpg', by: 'Antoine Lamielle, CC BY-SA 4.0, cropped', n: 6, page: 'classes/physics/index.html', root: 'fbf', places: ['cornerPair()', "photo('line')", "photo('brake')", "photo('takeoff')", "photo('gap')"], real: /None is Copperline Bike Park or Clip 01, which are fictional/ },
+    { name: 'Runoff', id: 'runoff', dir: 'Geometry/runoff/', cover: 'cover-berm.jpg', by: 'Leslie Kehmeier, CC BY 2.0, cropped', n: 4, page: 'classes/geometry/index.html', root: 'ro', places: ["photo('bench')", "photo('jumps')", "photo('crew')", "photo('berm')"], real: /None is this lab’s fictional crew or trail/ },
+    { name: 'Newton’s Laws', id: 'newtons-laws', dir: 'Physics/newtons-laws/', cover: 'cover-mass-start.jpg', by: 'Downhill911, CC BY-SA 3.0, cropped', n: 5, page: 'classes/physics/index.html', src: 'logic/lesson.js', places: ['corner', 'roots', 'start', 'dirt', 'steep'].map(k => `{ t: 'visual', id: 'photo-${k}' }`) }
+  ]) {
+    const lab = 'learning-lab/' + X.id + '/', dir = 'assets/photos/' + X.dir, t = read(lab + 'components/photos.js'), m = read(lab + (X.src || X.id + '.js')), page = read(X.page);
+    const files = [...[...t.matchAll(/file: '([^']+)'/g)].map(x => x[1]), X.cover];
+    const bad = files.filter(f => { if (!existsSync(root + dir + f)) return true; const b = readFileSync(root + dir + f); return b.length > 400 * 1024 || (sniff && sniff(b).metadata); });
+    check(`${X.name}’s ${X.n} photos and its cover exist, are web-sized and carry no metadata`, files.length === X.n + 1 && bad.length === 0, bad.join(', '));
+    const credits = [...t.matchAll(/credit: (\[[^\n]+\]|'[^']+')/g)].map(x => x[1]);
+    check(`${X.name}’s photos are each described, credited with a licence, and placed in the lesson`, (t.match(/alt: '[^']{60,}'/g) || []).length === X.n && credits.length === X.n && credits.every(c => LIC.test(c)) && X.places.every(s => m.includes(s)));
+    if (X.root) check(`${X.name}’s photos are labelled real, not the lab’s fiction, credited under References and left off the printed report`, X.real.test(t) && /PHOTO_NOTE, refs: REFS, credits: photoCredits\(\)/.test(m) && new RegExp(`@media print \\{\\n  \\.${X.root} \\.ms-photo \\{ display: none; \\}`).test(read(lab + 'styles/' + X.id + '.css')));
+    check(`${X.name}’s cover is on its unit card, with its credit`, page.includes(dir + X.cover) && page.includes('by ' + X.by));
+  }
 }
 
 // ---- Video spaces (docs/VIDEO-SPACES.md): every Physics unit has a place for the owner's rider videos ----

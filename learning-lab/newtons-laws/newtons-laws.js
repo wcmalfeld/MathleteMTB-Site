@@ -14,8 +14,9 @@
 
 import { mountLesson } from '../lesson-kit/lesson.js';
 import { visual } from './components/visuals.js';
-import { ACTIVITIES } from './components/activities.js?v=3';
-import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js?v=2';
+import { PHOTOS, photo } from './components/photos.js';
+import { ACTIVITIES } from './components/activities.js?v=4';
+import { SECTIONS, QUESTIONS, OBJECTIVES, LEVELS, CHECK_IDS, mastery } from './logic/lesson.js?v=3';
 
 export const VERSION = '1.1.0';
 
@@ -31,7 +32,7 @@ export const LESSON = {
   },
   sections: SECTIONS.map(s => ({ ...s, navTitle: s.title.replace(/^Newton’s (\w+) Law: /, '$1 law: ') })),
   questions: QUESTIONS, checkIds: CHECK_IDS, objectives: OBJECTIVES, levels: LEVELS,
-  activities: ACTIVITIES, visual,
+  activities: ACTIVITIES, visual: id => (PHOTOS[id] ? photo(id) : visual(id)),
   check: { intro: 'Eight questions on everything in the lesson. A question counts toward your score when it’s right on the first try. Mastery needs at least 7 of 8 (80%).' },
   mastery,
   masteryText: { done: '★ Newton’s laws: mastered', todo: 'What mastery takes', criteriaTitle: 'Your mastery',

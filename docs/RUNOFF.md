@@ -88,6 +88,22 @@ Reviewed 2026-12-08: NEEDS REVISION (`lesson-specifications/reports/geometry-u8-
 
 All checks were re-run and pass. **Gate C signed off by the owner 2026-12-08.** Still open: N7 and N11 (spec) and N10 (the site-wide whiteboard print rule).
 
+## The photos (2026-12-16)
+
+The owner chose four photos and a unit cover from the Runoff photo pack ("add your picks to both labs and use those covers"). This changes the "no photos" choice made at Gate A (spec, "Art").
+
+| Where | Photo | Credit |
+|---|---|---|
+| Lesson 1, The cut | a bench cut in Oregon | Bureau of Land Management, public domain |
+| Lesson 3, The haul | dirt jumps in Canberra | Bidgee, CC BY-SA 3.0 AU |
+| Lesson 4, The backfill | a crew shaping a turn in Idaho | US Forest Service, public domain |
+| Lesson 5, The drawings | the back of a berm in Erfurt | Kai Kemmann, CC BY-SA 4.0 |
+| Unit 8 card on the Geometry page | two riders in a hand-built berm | Leslie Kehmeier, CC BY 2.0 (from its Flickr page; Wikimedia Commons says public domain, so the stricter one is used) |
+
+- **Missing:** Lesson 2 (surface area) has no photo. No openly licensed photo of a culvert under a bike trail was found.
+- **Code and files:** `components/photos.js`, `assets/photos/Geometry/runoff/` (web-sized, no metadata). Credits are under References on the work site, and on the unit card for the cover.
+- **Honesty:** captions name the real places. The photos aren't the lab's crew or trail, nothing is measured from them, and they don't print on the Work-Day Sheet.
+
 ## Setup SQL
 
 Re-run in the Supabase SQL Editor:

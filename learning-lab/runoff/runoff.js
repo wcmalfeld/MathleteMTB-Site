@@ -26,6 +26,7 @@ import { CREW, FICTION_NOTE, SOURCE_NOTE, GEOMETRY_NOTE, SIMPLE_NOTE, WATER_FACT
   S, VT, text, CUT, CUT_VOL, CUT_YD, STRETCH, TREAD, PIPE, TRENCH, TRENCH_END, BACKFILL_END, BACKFILL, WRAP, PILE, PILE_VOL, PILE_YD, PIPE_VOL, value, R, toCubicYards } from './logic/model.js';
 import { surveyGrid, unroller, fillBench, trenchBuilder, slicer, notes, voice } from './components/labs.js';
 import { openingArt, workDaySheet } from './components/sheet.js';
+import { photo, photoCredits, PHOTO_NOTE } from './components/photos.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
 import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dream-line-project/components/labs.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
@@ -62,7 +63,7 @@ function cutPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'ro-c-1', 'Lesson 1 · the cut', 'The cut', objectives(ctx, ['Find the area of a triangle, trapezoid or parallelogram from the crew’s measurements', 'Choose the right area formula for a shape, including a semicircle, and use the right height', 'Find the area of a shape from its survey stakes on a grid, by boxing it in and subtracting the corners']),
-      Pa(HOOKS.cut), facts(WATER_FACT), facts(SECTION_FACT), wb(ctx, 'polygons')),
+      Pa(HOOKS.cut), photo('bench'), facts(WATER_FACT), facts(SECTION_FACT), wb(ctx, 'polygons')),
     act(ctx, 'ro-c-2', 'Activity', 'The survey grid', wb(ctx, 'grid'),
       predict(ctx, 'cut', { prompt: `The cut is a triangle across the ${TREAD} ft tread, inside a 3 by 3 square of the grid’s corner. Is it more than, less than, or the same as that square?`, options: [{ id: 'more', text: 'More', right: false }, { id: 'half', text: 'Less: about half', right: true }, { id: 'same', text: 'The same', right: false }],
         reveal: () => [explain('Worked example: the bench cut', [`The stakes: O (0, 0) and T (${S(CUT.w)}, 0) mark the tread’s edges, and B (${S(CUT.B[0])}, ${S(CUT.B[1])}) is where the 1:1 backslope meets the hillside (F7, F11).`,
@@ -103,7 +104,7 @@ function haulPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'ro-h-1', 'Lesson 3 · the haul', 'The haul', objectives(ctx, ['Find the volume of a prism or cylinder as base area × length, and convert to cubic yards', 'Find the volume of a pyramid or cone, and explain the ⅓', 'Find the volume of a sphere and convert cubic inches to cubic feet']),
-      Pa(HOOKS.haul), facts(UNITS_FACT), wb(ctx, 'prisms')),
+      Pa(HOOKS.haul), photo('jumps'), facts(UNITS_FACT), wb(ctx, 'prisms')),
     act(ctx, 'ro-h-2', 'Activity', 'The fill bench', wb(ctx, 'cones'),
       predict(ctx, 'third', { prompt: 'A cone-shaped pile and a cylinder with the same base and height. How many piles fill the cylinder?', options: [{ id: '2', text: '2', right: false }, { id: '3', text: '3', right: true }, { id: '4', text: '4', right: false }],
         reveal: () => [explain('Worked example: the gravel pile', [`The model: a cone ${PILE.d} ft across and ${PILE.h} ft high (A5), so r = ${PILE.r}.`, `The base: π · ${PILE.r}² = ${PILE.r * PILE.r}π ft².`, `The volume: ⅓ · ${PILE.r * PILE.r}π · ${PILE.h} = ${VT(PILE_VOL)} ft³.`, `In cubic yards: ${text(PILE_VOL)} ÷ 27 ≈ ${R(value(PILE_YD))} yd³.`],
@@ -122,7 +123,7 @@ function backfillPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'ro-b-1', 'Lesson 4 · the backfill', 'The backfill', objectives(ctx, ['Split a composite shape (the drain dip’s profile, the trench’s end) into pieces and add their areas', 'Find the volume of a composite solid by adding simpler solids', 'Subtract a region (the pipe from the trench) to find what’s left']),
-      Pa(HOOKS.backfill), facts(CULVERT_FACT), wb(ctx, 'subtract')),
+      Pa(HOOKS.backfill), photo('crew'), facts(CULVERT_FACT), wb(ctx, 'subtract')),
     act(ctx, 'ro-b-2', 'Activity', 'The trench builder',
       predict(ctx, 'backfill', { prompt: `The trench holds ${S(TRENCH_END.a.mul(PIPE.L))} ft³. The pipe takes ${text(PIPE_VOL)} ≈ ${R(value(PIPE_VOL))} ft³. How much backfill?`, options: [{ id: '40', text: '40', right: false }, { id: '33', text: 'About 33.7', right: true }, { id: '46', text: 'About 46.3', right: false }],
         reveal: () => [explain('Worked example: the backfill', [`The end view (F12): the bottom is 1.5 × ${PIPE.d} ft = ${S(TRENCH.b)} ft and the top is ${S(TRENCH.t)} ft (12 in each side at the top is the minimum; this one leaves 15 in). The depth is 6 in + ${PIPE.dIn} in + 6 in = ${S(TRENCH.h)} ft.`,
@@ -142,7 +143,7 @@ function drawingsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'ro-d-1', 'Lesson 5 · the drawings', 'The drawings', objectives(ctx, ['Name the shape you get when you slice a solid, and read a drawing’s section as a slice', 'Match a net to its solid, including an open one like a liner', 'Name the solid a flat shape makes when it spins round an axis']),
-      Pa(HOOKS.drawings), facts(SECTION_FACT), wb(ctx, 'slices')),
+      Pa(HOOKS.drawings), photo('berm'), facts(SECTION_FACT), wb(ctx, 'slices')),
     act(ctx, 'ro-d-2', 'Activity', 'The slicer and the spinner',
       predict(ctx, 'slice', { prompt: 'Slice the culvert straight across, as in the drawing’s end view. What shape is the slice?', options: [{ id: 'circle', text: 'A circle', right: true }, { id: 'rect', text: 'A rectangle', right: false }, { id: 'ellipse', text: 'An ellipse', right: false }],
         reveal: () => [explain('Worked example: reading the culvert drawing', ['The end view (F12) is a slice across the trail and the pipe: the pipe is a circle, the trench a trapezoid.', 'The elevation view (F12) is a slice along the pipe: the pipe is a rectangle.', 'The solid: the pipe is a rectangle spun round its axis.'],
@@ -201,7 +202,7 @@ export const LAB = {
     art: opening
   },
   board: { title: 'The work site', hook: 'Five lessons, one stretch of trail. Each lesson earns a badge; all five unlock the final, Drainage Planner.',
-    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + SOURCE_NOTE, refs: REFS },
+    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + SOURCE_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
   extension: { kicker: 'Your sheet', title: 'Work-Day Sheet', blurb: 'One printable page from your saved work: the cut, the culvert, the dip, the outlet and the pile, with your notes for the crew.', hook: 'The plan Sol signs off before the work day.', page: ctx => [ctx.card(null, null, workDaySheet(ctx, certificate(ctx.progress)))] },
   final: {

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Download the pack's chosen photos (pack.json) at full size, into the pack folder.
 //
-//   node download_images.mjs <pack-dir>
+//   node download_images.mjs <pack-dir> [--retry-failed]
 //
 // Reads <pack-dir>/pack.json and the candidates it names (research/candidates.json),
 // and writes <pack-dir>/research/downloads.json: one entry per file with its status.
@@ -14,24 +14,24 @@
 //     photo on Wikimedia Commons when there is one, else Flickr's 1024 px size.
 //     If nothing can be fetched, the entry says "failed" with the reason.
 //   - A file is kept only if its own bytes are a complete JPEG, PNG, WebP or GIF.
+//   - A photo that is only renamed or renumbered is copied, not fetched again. --retry-failed keeps every
+//     good file from the last run as it is and fetches only the missing ones.
+//   - Progress is printed as it goes, with any wait the server asks for. Run one pack's downloads at a
+//     time: Wikimedia limits several at once.
 //   - Files from an earlier run that no longer belong to the pack (renumbered or renamed)
 //     are removed, and listed.
 // Candidates can be named by their full id or a unique start of it (ov:4e13a057).
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { join } from 'node:path';
-import { get, getJson, sniff, sha256, assetOk, slug, flickrLicence, flickrId, commonsInfo, commonsDownloads, today } from './lib.mjs';
+import { get, getJson, sniff, sha256, assetOk, slug, flickrLicence, flickrId, commonsInfo, commonsDownloads, findCandidate, today } from './lib.mjs';
 
-const dir = process.argv[2];
+const dir = process.argv[2], retryOnly = process.argv.includes('--retry-failed');
 if (!dir || !existsSync(join(dir, 'pack.json'))) { console.error('usage: download_images.mjs <pack-dir>   (the folder holding pack.json)'); process.exit(2); }
 const pack = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
 const candFile = join(dir, pack.candidates || 'research/candidates.json');
 const all = JSON.parse(readFileSync(candFile, 'utf8'));
-function resolve(id) {
-  const exact = all.find(c => c.id === id); if (exact) return exact;
-  const hits = all.filter(c => id && c.id.startsWith(id));
-  return hits.length === 1 ? hits[0] : null;
-}
+const resolve = id => findCandidate(all, id) || null;
 const dlFile = join(dir, 'research', 'downloads.json');
 mkdirSync(join(dir, 'research'), { recursive: true });
 const before = existsSync(dlFile) ? JSON.parse(readFileSync(dlFile, 'utf8')) : [];
@@ -45,32 +45,36 @@ for (const h of (pack.hero || []).slice().sort((a, b) => a.rank - b.rank)) {
 
 const ext = f => ({ jpeg: 'jpg', png: 'png', webp: 'webp', gif: 'gif' })[f];
 const results = [];
-for (const w of wanted) {
+const intact = p => { const f = p.file && join(dir, p.file); return !!f && existsSync(f) && sha256(readFileSync(f)) === p.sha256; };
+const kept = new Map(before.filter(b => b.status === 'downloaded' && intact(b)).map(b => [b.id, { ...b, data: readFileSync(join(dir, b.file)) }]));
+for (const [i, w] of wanted.entries()) {
+  if (i) { const last = results[results.length - 1]; console.error(`  ${i}/${wanted.length} ${last.status}: ${last.file || last.base}`); }
   const c = resolve(w.id);
   if (!c) { results.push({ ...w, status: 'failed', reason: `candidate "${w.id}" not found (or not unique) in ${candFile}` }); continue; }
   w.id = c.id;
   const base = { ...w, sourcePage: c.sourcePage, title: c.title, creator: c.creator, licenceIndexed: c.licence.name };
   let check;
   try { check = await recheck(c); } catch (e) { results.push({ ...base, status: 'failed', reason: 'licence check failed: ' + e.message }); continue; }
-  Object.assign(base, { licence: check.licence.name, licenceInfo: check.licence, licenceCheck: check.how, licenceVerified: check.verified, creator: check.creator || c.creator, restrictions: check.restrictions || c.restrictions || '' });
+  Object.assign(base, { licence: check.licence.name, licenceInfo: check.licence, licenceCheck: check.how, licenceVerified: check.verified, creator: check.creator || c.creator, uploader: check.uploader || c.uploader || '', restrictions: check.restrictions || c.restrictions || '' });
   if (!check.ok) { results.push({ ...base, status: 'link-only', reason: check.reason }); continue; }
   // Reuse an earlier download only if it came from the best source there is now (a bigger copy may have appeared).
-  const prev = before.find(b => b.id === c.id && b.base === w.base && b.status === 'downloaded' && b.file && existsSync(join(dir, b.file)) && b.fetchedFrom === check.urls[0]?.url);
-  if (prev) { results.push({ ...prev, ...base, status: 'downloaded', file: prev.file, sha256: prev.sha256, bytes: prev.bytes, format: prev.format, width: prev.width, height: prev.height, metadata: prev.metadata, gps: prev.gps, fetchedFrom: prev.fetchedFrom, sizeNote: check.urls[0].note || '' }); continue; }
+  const had = kept.get(c.id), prev = had && (retryOnly || had.fetchedFrom === check.urls[0]?.url) ? had : null;
+  if (prev) { const file = w.base + '.' + ext(prev.format); if (file !== prev.file || !existsSync(join(dir, file)) || sha256(readFileSync(join(dir, file))) !== prev.sha256) writeFileSync(join(dir, file), prev.data);
+    results.push({ ...base, status: 'downloaded', file, sha256: prev.sha256, bytes: prev.bytes, format: prev.format, width: prev.width, height: prev.height, metadata: prev.metadata, gps: prev.gps, fetchedFrom: prev.fetchedFrom, sizeNote: check.urls.find(u => u.url === prev.fetchedFrom)?.note || prev.sizeNote || '' }); continue; }
   if (c.provider === 'unsplash' && c.downloadLocation && process.env.UNSPLASH_ACCESS_KEY)   // Unsplash's API terms: register each download
     await fetch(c.downloadLocation, { headers: { Authorization: 'Client-ID ' + process.env.UNSPLASH_ACCESS_KEY } }).catch(() => {});
   const tried = [];
   let got = null;
   for (const src of check.urls) {
     try {
-      const r = await get(src.url, { tries: 3, timeout: 90000 });
+      const r = await get(src.url, { tries: 5, timeout: 90000, maxWait: 660000 });
       if (!r.ok) { tried.push(`HTTP ${r.status} from ${src.what}`); continue; }
       const b = Buffer.from(await r.arrayBuffer()), s = sniff(b);
       if (!ext(s.format)) { tried.push(`${src.what} sent ${s.format || 'something that is not an image'}`); continue; }
       if (s.complete === false) { tried.push(`${src.what}: the file is cut short`); continue; }
       if (!s.width || !s.height) { tried.push(`${src.what}: image size unreadable`); continue; }
       got = { b, s, src }; break;
-    } catch (e) { tried.push(`${src.what}: ${e.message.slice(0, 80)}`); }
+    } catch (e) { tried.push(`${src.what}: ${e.message.slice(0, 260)}`); }
   }
   if (!got) { results.push({ ...base, status: 'failed', reason: tried.join('; ') || 'no file to fetch' }); continue; }
   const file = w.base + '.' + ext(got.s.format);
@@ -99,7 +103,7 @@ async function recheck(c) {
     if (family(info.licence) !== family(c.licence)) return { ok: false, verified: true, licence: info.licence, how: `Wikimedia Commons file record, ${d}`, reason: `the licence on Wikimedia Commons is now ${info.licence.name}, not ${c.licence.name}` };
     if (!assetOk(info.licence)) return { ok: false, verified: true, licence: info.licence, how: `Wikimedia Commons file record, ${d}`, reason: `${info.licence.name} is not cleared for commercial use` };
     const urls = commonsDownloads(info.url, info.width).map((u, i, a) => ({ url: u, what: 'Wikimedia Commons', note: i < a.length - 1 ? `original ${info.width}×${info.height}; downloaded at Wikimedia's ${u.match(/\/(\d+)px-/)[1]} px size` : '' }));
-    return { ok: true, verified: true, licence: info.licence, how: `Wikimedia Commons file record (${info.title}), ${d}`, urls, creator: info.creator, restrictions: info.restrictions };
+    return { ok: true, verified: true, licence: info.licence, how: `Wikimedia Commons file record (${info.title}), ${d}`, urls, creator: info.creator, uploader: info.uploader, restrictions: info.restrictions };
   };
   if (c.source === 'wikimedia') {
     const pageid = c.pageid || (String(c.sourcePage).match(/curid=(\d+)/) || [])[1];

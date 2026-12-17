@@ -1470,6 +1470,8 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/runoff/',
+    cover: 'assets/photos/Geometry/runoff/cover-berm.jpg',   // two riders in a hand-built berm (owner 2026-12-16)
+    coverCredit: ['Photo: “Mountain of the Rogue Trail System in Oregon” by Leslie Kehmeier, CC BY 2.0, cropped', 'https://www.flickr.com/photos/mypubliclands/20318218984'],
     image: null,
     home: 'geo.area-of-two-dimensional-figures',
     summary: 'Drainage Day: plan a fictional volunteer trail crew’s work day. Find the bench cut’s area on a survey grid, wrap a culvert pipe in fabric, plan the dirt and gravel haul in cubic yards, work out the backfill as the trench minus the pipe, and read the Forest Service’s standard drawings as slices, nets and spins. Ends with a printable Work-Day Sheet.',
@@ -1829,6 +1831,8 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/newtons-laws/',
+    cover: 'assets/photos/Physics/newtons-laws/cover-mass-start.jpg',   // the Mégavalanche mass start on snow (owner 2026-12-16)
+    coverCredit: ['Photo: “Megavalanche 2010 Huez” by Downhill911, CC BY-SA 3.0, cropped', 'https://commons.wikimedia.org/wiki/File:Megavalanche-2010-Huez.jpg'],
     image: null,
     home: 'phys1.newtons-laws',
     summary: 'Seven short sections on forces, inertia, F = ma and action-reaction, with free-body diagrams you build yourself, the MTB Force Lab, a knowledge check and a climbing challenge.',

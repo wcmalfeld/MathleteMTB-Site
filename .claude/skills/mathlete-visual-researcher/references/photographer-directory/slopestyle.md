@@ -11,6 +11,9 @@ Judged courses of built jumps, dirt-jump sessions, pump tracks. See `../photogra
 - **Strong photos:**
   - https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_02.jpg (Center Line hero option 3)
   - https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_18.jpg
+  - https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_13.jpg (the Frame by Frame cover)
+  - https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_05.jpg (in the Frame by Frame lab)
+  - https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_19.jpg (jump-building hero)
 - **Find more:** `--category "Slopestyle at the Natural Games"`, `--creator "Antoine Lamielle"`
 
 ### Fischer.H
@@ -31,3 +34,30 @@ Judged courses of built jumps, dirt-jump sessions, pump tracks. See `../photogra
   - https://commons.wikimedia.org/wiki/File:Crankworx_Rotorua_2018_-_Low_flying_bike.jpg
   - https://commons.wikimedia.org/w/index.php?curid=93041524 ("No Hands")
 - **Find more:** `--category "Crankworx Rotorua"`
+
+### Simon Legner (User:simon04)
+- **Portfolio:** not verified (Commons uploads)
+- **Discipline:** slopestyle courses (features without riders)
+- **Events and places:** the Crankworx Innsbruck course, Austria (May 2021)
+- **Licensing (verified on Commons, 2026-12-16):** CC BY-SA 4.0. Phone photos, sharp enough at web size.
+- **Strong photos:**
+  - https://commons.wikimedia.org/wiki/File:Crankworx_Innsbruck_(IMG_20210501_173103).jpg (in the Frame by Frame lab)
+  - https://commons.wikimedia.org/wiki/File:Crankworx_Innsbruck_(IMG_20210501_173155).jpg
+- **Find more:** `--category "Crankworx Innsbruck"`
+
+### Goodway
+- **Portfolio:** not verified (Commons uploads)
+- **Discipline:** dirt jump
+- **Events and places:** Dirtpark M-Trails, Magdeburg, Germany
+- **Licensing (verified on Commons, 2026-12-16):** CC BY-SA 3.0.
+- **Strong photos:**
+  - https://commons.wikimedia.org/wiki/File:Mtrails_Magdeburg5.jpg (jump-building pack)
+- **Find more:** `--category "Dirtpark M-Trails"`
+
+### A2905agii
+- **Portfolio:** not verified (Commons uploads)
+- **Discipline:** bike park, dirt jump
+- **Events and places:** Bike Park Skolnity, Wisła, Poland
+- **Licensing (verified on Commons, 2026-12-16):** CC BY-SA 4.0. The account posts many resort photos: confirm it took them before publishing one.
+- **Strong photos:**
+  - https://commons.wikimedia.org/wiki/File:Tiger_Bike.jpg (jump-building pack)

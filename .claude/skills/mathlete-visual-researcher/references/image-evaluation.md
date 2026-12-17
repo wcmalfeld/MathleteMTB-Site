@@ -57,7 +57,7 @@ Not every pack needs all six. Balance hero action, environment, technical detail
 
 Checks for the whole pack:
 - at least four different viewpoints
-- people in no more than three photos
+- at least one photo with nobody in it (a place, a feature or a part), however many riders the lesson calls for
 - at most one airborne rider, unless the lesson is about jumps (`"jumps": true` in `pack.json`). Then show different moments and angles: takeoff, side profile, landing, the feature itself
 - never six riders in nearly the same position
 - for mountain-bike packs, more than one discipline, unless the lesson is about one

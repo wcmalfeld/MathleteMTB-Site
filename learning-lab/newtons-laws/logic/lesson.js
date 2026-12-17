@@ -14,7 +14,7 @@
 //   example  { title, given, steps: [[label, text]], answer, meaning }
 //   note     { kind: 'key' | 'myth', title, text }
 //   level    { level: 'explore' | 'engineer', title, paras }   open by default at that level, folded otherwise
-//   visual   { id }                           a picture (components/visuals.js)
+//   visual   { id }                           a picture (components/visuals.js), or a photo ('photo-…', components/photos.js)
 //   activity { id }                           an interactive (components/activities.js)
 //   ask      { q }                            one question from QUESTIONS
 
@@ -264,6 +264,7 @@ export const SECTIONS = [
       { t: 'table', head: ['Type of force', 'Where you meet it on the bike'], rows: [
         ['Applied force', 'You push on the pedals and the bars.'], ['Gravity', 'Earth pulls you and the bike toward the ground.'], ['Normal force', 'The trail pushes up against the tires.'],
         ['Friction', 'The tires grip the dirt to drive you forward or brake.'], ['Air resistance', 'Air pushes against you, most on fast descents.'], ['Spring force', 'The suspension pushes back when it compresses.'], ['Tension', 'A tight chain or brake cable carries force along it.']] },
+      { t: 'visual', id: 'photo-corner' },
       { t: 'note', kind: 'key', title: 'Not every force, every time', text: 'Which forces act depends on the situation. Coasting, there’s no drive from the tire; in the air off a jump, there’s no normal force at all.' },
       { t: 'activity', id: 'identify-forces' },
       { t: 'p', text: 'Mass and weight sound alike but are different things.' },
@@ -294,6 +295,7 @@ export const SECTIONS = [
         { h: 'Inertia', text: 'Objects resist changes in motion.', mtb: 'At speed you can’t stop or swerve instantly: it takes a force, applied over time.' },
         { h: 'Mass and inertia', text: 'More mass, more inertia.', mtb: 'Under the same net force, a heavier rider-bike system accelerates less.' },
         { h: 'Braking', text: 'Slowing down needs an unbalanced force too.', mtb: 'Squeeze the brakes and the ground pushes back on the tires, changing your velocity.' }] },
+      { t: 'visual', id: 'photo-roots' },
       { t: 'activity', id: 'inertia' },
       { t: 'note', kind: 'myth', title: 'Why does the bike slow down when I stop pedalling?', text: 'Many people think a moving object needs a forward force to keep moving. It doesn’t: with no net force it would roll on forever. A real bike slows because rolling resistance and air drag push back, and once you stop pedalling nothing balances them. You pedal to balance resistance or to speed up, not to “keep moving”.' },
       { t: 'ask', q: 'coasting' },
@@ -309,6 +311,7 @@ export const SECTIONS = [
       { t: 'law', name: 'Newton’s Second Law', text: 'An object’s acceleration is set by the net external force on it and its mass: the net force equals mass times acceleration.' },
       { t: 'eq', eq: 'F_net = ma', where: [['F_net', 'net external force (N)'], ['m', 'mass (kg)'], ['a', 'acceleration (m/s²)']] },
       { t: 'p', text: 'This is one of the most important relationships in the whole course.' },
+      { t: 'visual', id: 'photo-start' },
       { t: 'cards', items: [
         { h: 'More force, more acceleration', text: 'At the same mass, acceleration goes up in proportion to the net force.', mtb: 'Push harder on the pedals and you jump forward faster.' },
         { h: 'More mass, less acceleration', text: 'With the same net force, more mass means less acceleration.', mtb: 'A heavier rider-bike system needs more force for the same kick.' },
@@ -334,6 +337,7 @@ export const SECTIONS = [
       { t: 'p', text: 'You push on the pedals, the chain turns the rear wheel, the tire grips the dirt. But something has to push the bike forward from outside. That’s the ground.' },
       { t: 'law', name: 'Newton’s Third Law', text: 'Whenever one object exerts a force on a second object, the second exerts a force of the same size in the opposite direction on the first.' },
       { t: 'note', kind: 'key', title: 'Two objects, two forces', text: 'Action-reaction forces act on different objects. That’s why they never cancel on one object’s free-body diagram.' },
+      { t: 'visual', id: 'photo-dirt' },
       { t: 'activity', id: 'who-pushes' },
       { t: 'cards', items: [
         { h: 'Tire and ground', text: 'The driven tire pushes backward on the ground; the ground pushes forward on the tire.', mtb: 'That forward push is what accelerates you.' },
@@ -360,6 +364,7 @@ export const SECTIONS = [
       { t: 'visual', id: 'fbd-climb' },
       { t: 'p', text: 'On a slope, gravity still points straight down. Split it into two parts: one along the slope, pulling you back down the hill, and one into the slope, which the normal force balances.' },
       { t: 'eq', eq: 'Fg∥ = mg sin θ     Fg⊥ = mg cos θ', where: [['θ', 'the slope angle'], ['Fg∥', 'gravity along the slope'], ['Fg⊥', 'gravity into the slope (balanced by N)']] },
+      { t: 'visual', id: 'photo-steep' },
       { t: 'level', level: 'explore', title: 'In plain words', paras: ['Steeper trail, bigger sin θ: more of your weight drags you backward. That’s why steep climbs need so much more effort for the same speed.'] },
       { t: 'level', level: 'engineer', title: 'Why sin for along the slope?', paras: ['Tilt your axes so x runs along the slope. The angle between gravity and the y-axis (perpendicular to the slope) equals the slope angle θ, so gravity’s components are mg sin θ along x and mg cos θ along y.', 'At θ = 0 these give 0 and mg (flat ground); at θ = 90° they give mg and 0 (a vertical wall).'] },
       { t: 'ask', q: 'slope-components' },

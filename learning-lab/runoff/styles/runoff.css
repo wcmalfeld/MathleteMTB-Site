@@ -130,7 +130,10 @@
 }
 /* One Letter page in black (spec A9): four blocks in two columns, then the written answers, the sources and the disclaimers. */
 @page { size: letter; margin: 0.35in; }
+/* Photos (components/photos.js) */
+.ro .ro-photo { max-width: 720px; margin: 14px 0; }
 @media print {
+  .ro .ms-photo { display: none; }
   .ro .ls-top, .ro .ms-crumbs, .ro .ls-section-foot, .ro .ro-noprint, .ro .ms-mission > .ls-section-head, .ro .ls-skip { display: none; }
   .ro, .ro .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
   .ro, .ro .ls-wrap, .ro .ls-main, .ro .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }

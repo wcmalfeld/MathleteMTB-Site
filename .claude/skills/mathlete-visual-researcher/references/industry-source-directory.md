@@ -22,17 +22,21 @@ Authentic photos come from the sport: its media, events, brands, photographers a
 |---|---|
 | Slopestyle | `Slopestyle at the Natural Games` (22 files; FMB World Tour, Millau 2017), `Slopestyle (mountain biking)` (3, 1) |
 | Freeride | `Freeride mountain biking` (10, 1) |
-| Dirt jump / pump track | `Dirt jumping` (12), `Pump tracks` (43, 7) |
+| Dirt jump / pump track | `Dirt jumping` (12; mixes in BMX, so check the bike), `Dirt parks`, `Dirtpark M-Trails`, `Pump tracks` (43, 7) |
 | Events | `Crankworx` → `Crankworx Whistler` (6), `Crankworx Innsbruck` (8), `Crankworx Rotorua` (2); `Natural Games` (10 subcategories) |
-| Downhill | `Downhill mountain biking` (111, 11); World Cup by year, e.g. `2019 UCI Mountain Bike World Cup`, `2024 UCI Mountain Bike World Cup`, `2009 UCI Mountain Bike World Cup Fort William (UK)`; `UCI Mountain Bike and Trials World Championships` |
+| Downhill | `Downhill mountain biking` (111, 11); World Cup by year, e.g. `2019 UCI Mountain Bike World Cup`, `2024 UCI Mountain Bike World Cup`, `2009 UCI Mountain Bike World Cup Fort William (UK)`, `2024 UCI Mountain Bike World Cup Loudenvielle (FRA)`, `2025 UCI Mountain Bike World Cup Loudenvielle (FRA)`; `Downhill mountain bikers`; `UCI Mountain Bike and Trials World Championships` |
 | Enduro | `Mégavalanche de l'Alpe d'Huez`, `Enduro bicycles`. **Not** `World Enduro Championship`: that's motorcycles |
 | Cross-country | `Cross-country mountain biking` (62, 21) |
-| Trails and parks | `Mountain bike trails` (73, 38), `Bike parks` (48, 16), `Whistler Mountain Bike Park` (4), `Whistler Blackcomb` (276, 3) |
-| Trail building | `Trail construction` (19, 1) |
-| Bike technology | `Bicycle frame building` (32, 2), `Bicycle frames` (132, 26), `Bicycle suspension` (13, 5), `Bicycle wheels` (304, 24), `Mountain bikes` (340, 21) |
+| Trails and parks | `Mountain bike trails` (73, 38), `Bike parks` (48, 16), `Whistler Mountain Bike Park` (4), `Whistler Blackcomb` (276, 3), `Christchurch Adventure Park`, `Stromlo Forest Park`, `Mountain of the Rogue Trail System` |
+| Trail building | `Trail construction` (19, 1; mostly hiking trails). Keywords such as "trail building" return hiking crews and road works: search the place instead (`--q "Bogus Basin"` found a US Forest Service flow-trail build) |
+| Bike technology | `Bicycle frame building` (32, 2), `Bicycle frames` (132, 26), `Bicycle suspension` (13, 5), `Bicycle wheels` (304, 24), `Mountain bikes` (340, 21), `Downhill mountain bikes`, `RockShox Boxxer` |
 | Adventure | `Mountain biking in British Columbia` (10, 2), `Mountain biking in New Zealand` (15, 9), `Mountain biking in Wales` (11, 3), `Mountain biking in France` (16, 16) |
 
-No Commons category was found for Red Bull Rampage, Red Bull Hardline, Darkfest or FEST Series: their photography is almost all copyrighted (reference only). Add categories to this table as research finds them, with the date checked.
+No Commons category was found for Red Bull Rampage, Red Bull Hardline, Darkfest or FEST Series: their photography is almost all copyrighted (reference only). The keyword "slopestyle" returns mostly snow sports: use the categories above.
+
+**Gaps found on 2026-12-16** (no openly licensed photo turned up): a jump being dug, a culvert under a bike trail, a drain dip, rock armouring, race pits and mechanics, suspension work. The owner's own photos or written permission are the way to fill them.
+
+Add categories to this table as research finds them, with the date checked.
 
 ## Reference sources (never downloaded for use)
 

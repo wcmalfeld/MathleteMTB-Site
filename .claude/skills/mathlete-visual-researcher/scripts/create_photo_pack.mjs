@@ -14,7 +14,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join, basename, dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { licence, assetOk, creditLine, csv, esc, weighted, weightsFor, WEIGHTS_MTB, DISCIPLINES, photoKey, sha256, today, shortTitle } from './lib.mjs';
+import { licence, assetOk, creditLine, csv, esc, weighted, weightsFor, WEIGHTS_MTB, DISCIPLINES, photoKey, findCandidate, sha256, today, shortTitle } from './lib.mjs';
 
 const args = process.argv.slice(2);
 if (args[0] === '--course') { courseZip(args[1]); process.exit(0); }
@@ -26,13 +26,15 @@ const pack = read('pack.json');
 // credibility, industry scores). Packs built before it carry "standard": 1 and build as they were.
 const sport = pack.sport || 'mtb', standard = pack.standard ?? 2, industry = sport === 'mtb' && standard >= 2;
 const allCands = read(pack.candidates || 'research/candidates.json');
-const find = id => allCands.find(c => c.id === id) || (() => { const h = allCands.filter(c => id && c.id.startsWith(id)); return h.length === 1 ? h[0] : undefined; })();
+const find = id => findCandidate(allCands, id);
 const downloads = existsSync(join(dir, 'research/downloads.json')) ? read('research/downloads.json') : null;
 const validation = existsSync(join(dir, 'research/validation.json')) ? read('research/validation.json') : null;
 const dl = key => (downloads || []).find(d => d.key === key) || {};
 // A candidate as the pack will use it: the live licence and credit from the download check,
 // and the researcher's own credit title.
-const live = (c, d = {}, extra = {}) => ({ ...c, licence: d.licenceInfo || c.licence, creator: d.creator || c.creator, restrictions: d.restrictions ?? c.restrictions, ...extra });
+// An image or hero may correct its credit (override: { creator, licenseRaw, source, why }) when two official pages disagree:
+// the correction must be a cleared licence that asks for credit, so it can only make the terms stricter.
+const live = (c, d = {}, item = {}) => { const o = item.override || {}; return { ...c, licence: o.licenseRaw ? licence(o.licenseRaw) : d.licenceInfo || c.licence, creator: o.creator || d.creator || c.creator, restrictions: d.restrictions ?? c.restrictions, creditTitle: item.creditTitle }; };
 
 // ---------------------------------------------------------------- refuse an incomplete pack
 const errors = [], warnings = [];
@@ -63,6 +65,11 @@ for (const [i, im] of (pack.images || []).entries()) {
     if (d.status === 'downloaded') need(assetOk(d.licenceInfo), `image ${n}: the live licence, ${d.licence}, isn't cleared for commercial use`);
   }
 }
+for (const [what, x] of [...(pack.images || []).map((im, i) => [`image ${i + 1}`, im]), ...(pack.hero || []).map(h => [`hero rank ${h.rank}`, h])]) if (x.override) {
+  const l = x.override.licenseRaw ? licence(x.override.licenseRaw) : null, now = downloads && (downloads.find(d => d.id === find(x.candidate)?.id) || {}).licenceInfo;
+  need(/^https?:\/\//.test(x.override.source || '') && x.override.why, `${what}: override needs "source" (the page that shows it) and "why"`);
+  if (l) need(assetOk(l) && l.attribution && (!now || ((l.shareAlike || !now.shareAlike) && (!l.derivatives || now.derivatives))), `${what}: an override may only make the licence stricter (cleared, credit required)`);
+}
 const heroes = (pack.hero || []).slice().sort((a, b) => a.rank - b.rank);
 need(heroes.length && heroes[0].rank === 1, 'pack.json needs a hero list with a rank 1 first choice');
 for (const h of heroes) {
@@ -81,7 +88,16 @@ if (downloads && validation) {
 const imgs = pack.images || [];
 if (imgs.filter(im => im.airborne).length > (pack.jumps ? 3 : 1)) warnings.push(`${imgs.filter(im => im.airborne).length} photos show a rider in the air (at most ${pack.jumps ? 'three, and from different angles, in a jumps lesson' : 'one'})`);
 if (industry) { const ds = new Set(imgs.map(im => im.discipline)); if (imgs.length >= 4 && ds.size === 1 && !pack.jumps) warnings.push(`every photo is filed under one discipline (${[...ds][0]})`); }
-if (imgs.filter(im => (im.people || 0) > 0).length > 3) warnings.push('more than three photos have people in them');
+if (imgs.length >= 4 && imgs.every(im => (im.people || 0) > 0)) warnings.push('every photo has a person in it: include a place, a feature or a part');
+// The same photo in another pack (photo-packs/library/production-assets.json), whichever site it came from.
+const packsRoot = (() => { let p = resolve(dir); while (p !== dirname(p)) { if (basename(p) === 'photo-packs') return p; p = dirname(p); } return null; })();
+const libFile = packsRoot && join(packsRoot, 'library', 'production-assets.json');
+const others = libFile && existsSync(libFile) ? JSON.parse(readFileSync(libFile, 'utf8')).filter(e => e.pack !== `${pack.course}/${pack.lab}`) : [];
+for (const [what, id] of [...imgs.map((im, i) => [`image ${i + 1}`, im.candidate]), ...(pack.hero || []).map(h => [`hero ${h.rank}`, h.candidate])]) {
+  const c = find(id), hit = c && others.filter(e => e.key === photoKey(c) || (e.sourcePage && e.sourcePage === c.sourcePage));
+  if (hit?.length) warnings.push(`${what} is also in ${hit.map(e => `${e.pack} (${e.file})`).join(', ')}`);
+}
+if (industry) { const b = imgs.map((im, i) => (Array.isArray(im.brands) ? 0 : i + 1)).filter(Boolean); if (b.length) warnings.push(`"brands" not recorded for image ${b.join(', ')} (list the logos you can read, or [])`); }
 const views = new Set(imgs.map(im => im.viewpoint).filter(Boolean));
 if (imgs.every(im => im.viewpoint) && views.size < Math.min(4, imgs.length)) warnings.push(`only ${views.size} different viewpoints`);
 if (errors.length) { console.error('Not built. Fix pack.json or rerun the earlier steps:\n  - ' + errors.join('\n  - ')); process.exit(1); }
@@ -90,10 +106,10 @@ if (errors.length) { console.error('Not built. Fix pack.json or rerun the earlie
 const site = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const yes = b => (b ? 'Yes' : 'No');
 const rows = [];
-imgs.forEach((im, i) => { const d = dl('image ' + (i + 1)); rows.push({ kind: `Image ${i + 1}: ${im.role}`, file: d.file, shows: im.shows, c: live(find(im.candidate), d, { creditTitle: im.creditTitle }), d, score: im.score, discipline: im.discipline, item: im }); });
+imgs.forEach((im, i) => { const d = dl('image ' + (i + 1)); rows.push({ kind: `Image ${i + 1}: ${im.role}`, file: d.file, shows: im.shows, c: live(find(im.candidate), d, im), d, score: im.score, discipline: im.discipline, item: im }); });
 for (const d of (downloads || []).filter(d => /^hero/.test(d.key))) {
   const h = heroes.find(x => find(x.candidate)?.id === d.id) || {};
-  rows.push({ kind: d.key === 'hero' ? 'Hero (first choice)' : `Hero (alternative ${h.rank - 1})`, file: d.status === 'downloaded' ? d.file : '', shows: h.shows || '', c: live(find(d.id), d, { creditTitle: h.creditTitle }), d, score: null, discipline: h.discipline, item: h });
+  rows.push({ kind: d.key === 'hero' ? 'Hero (first choice)' : `Hero (alternative ${h.rank - 1})`, file: d.status === 'downloaded' ? d.file : '', shows: h.shows || '', c: live(find(d.id), d, h), d, score: null, discipline: h.discipline, item: h });
 }
 for (const r of pack.references || []) {
   const base = typeof r.candidate === 'string' ? find(r.candidate) || { title: r.candidate } : r.candidate || {};
@@ -118,7 +134,7 @@ md.push('## Hero image', '');
 heroes.forEach(h => {
   const c = find(h.candidate), idx = imgs.findIndex(im => find(im.candidate)?.id === c.id), d = idx >= 0 ? dl('image ' + (idx + 1)) : (downloads.find(x => x.id === c.id) || {});
   const v = d.file && validation.files.find(x => x.file === d.file), crop = v ? (/^\d/.test(v.heroCrop16x9) ? ` Its 16:9 crop is ${v.heroCrop16x9}.` : ` Its 16:9 crop is ${v.heroCrop16x9.replace('too small', 'too small for the 1600 px rule')}.`) : '';
-  md.push(`${h.rank === 1 ? '**First choice' : '**Alternative ' + (h.rank - 1)}:** ${shortTitle(h.creditTitle || c.title) || h.candidate}${d.file && d.status === 'downloaded' ? ` (\`${d.file}\`)` : ` (not downloaded${d.reason ? ': ' + d.reason : ''})`}, ${d.creator || c.creator || 'unknown'}, ${d.licence || c.licence.name}.${crop}`, '',
+  md.push(`${h.rank === 1 ? '**First choice' : '**Alternative ' + (h.rank - 1)}:** ${shortTitle(h.creditTitle || c.title) || h.candidate}${d.file && d.status === 'downloaded' ? ` (\`${d.file}\`)` : ` (not downloaded${d.reason ? ': ' + d.reason : ''})`}, ${h.override?.creator || d.creator || c.creator || 'unknown'}, ${h.override?.licenseRaw ? licence(h.override.licenseRaw).name : d.licence || c.licence.name}.${crop}`, '',
     `- Relevance: ${L(h.relevance)}`, `- Composition: ${L(h.composition)}`, `- Learning objectives: ${L(h.objectives)}`, `- Best used as: ${L(h.use)}`, '');
 });
 md.push('## The photos', '', '| # | File | Role | What it shows | What it teaches | Where it goes | Licence | Score |', '|---|---|---|---|---|---|---|---|');
@@ -166,6 +182,13 @@ if (nd.length) md.push('', `**No crops or edits allowed:** ${nd.map(r => '`' + r
 if (rs.length) { md.push('', '**Other restrictions:**'); rs.forEach(r => md.push(`- \`${r.file}\`: ${[r.c.restrictions, r.c.licence.note].filter(Boolean).join(' ')}`)); }
 const meta = validation.files.filter(f => f.metadata || f.gps);
 md.push('', `**People and brands:** CC and public-domain licences cover the photographer's copyright only. They don't clear trademarks, logos or artworks shown in a photo (such as a sculpture), and they don't give permission from the people shown. Don't present a photo's real place, rider or brand as one of the lab's fictional ones, and caption each photo as real.`);
+const branded = inPack.filter(r => r.item?.brands?.length);
+if (branded.length) { md.push('', '**Readable brands** (trademarks the photo licence does not clear):'); branded.forEach(r => md.push(`- \`${r.file}\`: ${r.item.brands.join(', ')}`)); }
+const fixed = inPack.filter(r => r.item?.override);
+if (fixed.length) { md.push('', '**Credits corrected by hand** (two pages disagree; the stricter terms are used):'); fixed.forEach(r => md.push(`- \`${r.file}\`: ${L(r.item.override.why)} (${r.item.override.source})`)); }
+const same = (a, b) => [a, b].map(s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '')).reduce((x, y) => x === y || x.includes(y) || y.includes(x));
+const posted = inPack.filter(r => r.d.uploader && r.c.creator && !same(r.d.uploader, r.c.creator));
+if (posted.length) md.push('', `**Uploaded by someone other than the named photographer** (often a copy of a Flickr photo or a second account; check the source page before publishing): ${posted.map(r => `\`${r.file}\` (${r.c.creator}, uploaded by ${r.d.uploader})`).join('; ')}.`);
 const notDone = [...downloads.filter(d => d.status !== 'downloaded').map(d => `${d.key} (${d.status}: ${d.reason})`), ...unverified.map(r => `\`${r.file}\`: licence from the Openverse index only; check ${r.c.sourcePage} by hand`), ...refs.map(r => `reference "${shortTitle(r.shows, 50)}" (link only)`)];
 md.push('', `**Not downloaded or not verified:** ${notDone.join('; ') || 'none. Every pack photo was downloaded, validated, and its licence checked live.'}`);
 md.push('', '## Using these on the site', '', `1. The owner picks the photos to use.`, `2. Make web copies without location data: \`node .claude/skills/mathlete-visual-researcher/scripts/validate_images.mjs ${dir} --web-copy <folder>\`, then resize each to under 400 KB.${meta.length ? ` (${meta.length} file${meta.length > 1 ? 's carry' : ' carries'} EXIF/XMP data now${meta.some(f => f.gps) ? ', some with GPS' : ''}.)` : ''}`,
@@ -192,7 +215,6 @@ writeFileSync(join(dir, 'contact-sheet.html'), html);
 
 // ---------------------------------------------------------------- the two libraries (PRD visualResearchUpdate §10)
 // photo-packs/library/: every approved production asset across packs, and every industry reference, kept apart.
-const packsRoot = (() => { let p = resolve(dir); while (p !== dirname(p)) { if (basename(p) === 'photo-packs') return p; p = dirname(p); } return null; })();
 if (packsRoot) {
   const lib = join(packsRoot, 'library'), packId = `${pack.course}/${pack.lab}`; mkdirSync(lib, { recursive: true });
   const update = (name, entries, cols) => {
@@ -217,7 +239,7 @@ const listed = execFileSync('unzip', ['-Z1', zipPath]).toString().trim().split('
 const zipOk = inZip.every(f => listed.includes(f));
 
 console.log(`Pack built: ${dir}`);
-console.log(`  ${inPack.length} photos (${imgs.length} numbered + ${inPack.length - imgs.length} hero options), ${refs.length} reference-only links, hero: ${shortTitle(find(heroes[0].candidate)?.title, 60) || 'none'}`);
+console.log(`  ${inPack.length} photos (${imgs.length} numbered + ${inPack.length - imgs.length} hero options), ${refs.length} reference-only links, hero: ${shortTitle(heroes[0].creditTitle || find(heroes[0].candidate)?.title, 60) || 'none'}`);
 console.log(`  licences checked live: ${inPack.length - unverified.length} of ${inPack.length}` + (unverified.length ? ` (${unverified.map(r => r.file).join(', ')}: Openverse index only, check by hand)` : ''));
 if (warnings.length) console.log('  notes: ' + warnings.join('; '));
 console.log(`  sources.csv (${table.length} rows), README.md, contact-sheet.html`);

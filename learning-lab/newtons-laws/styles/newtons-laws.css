@@ -92,3 +92,8 @@
 .lsn .ls-pairs-sym { font-family: var(--f-mono); white-space: nowrap; }
 .lsn .ls-pairs-cap p { margin: 8px 0; }
 .lsn .ls-pairs-eq { font-size: 14.5px; color: var(--soft); }
+
+/* ---------- The photos (components/photos.js) ---------- */
+.lsn .ls-figure:has(> .nl-photo) { max-width: 742px; box-sizing: border-box; }
+.lsn .nl-photo { display: block; width: 100%; height: auto; }
+.lsn .nl-photo-cap { margin-top: 8px; }

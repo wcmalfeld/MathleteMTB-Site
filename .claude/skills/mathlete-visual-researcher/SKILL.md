@@ -82,20 +82,23 @@ The scripts are in `.claude/skills/mathlete-visual-researcher/scripts/`, and the
    ```
    node $S/search_images.mjs --q "<phrase>" --out $P/research/candidates.json --append --thumbs $P/research/previews
    node $S/search_images.mjs --category "<Commons category>" [--depth 1] --out … --append --thumbs …
-   node $S/search_images.mjs --creator "<photographer>" --out … --append --thumbs …
+   node $S/search_images.mjs --creator "<photographer>" --about "MTB,mountain bike,downhill" --out … --append --thumbs …
+   node $S/search_images.mjs --uploader "<Commons account>" --about "MTB,mountain bike" --out … --append --thumbs …
    node $S/search_images.mjs --related <wm:id>        # a strong find's categories and author: where to look next
    ```
    - The search keeps only commercially cleared licences of at least 1000 px. Add `--all-licences` only to note reference-only photos.
    - When a photo stands out, follow it (`photographer-discovery.md`):
      - `--related` gives its event, venue and photographer
      - `--category` searches the rest of the event
-     - `--creator` searches the photographer's other open work
+     - `--creator` searches the photographer's other open work. Add `--about` words: most photographers shoot more than bikes
+     - `--uploader` searches a Commons account, for a photographer who posts under another name (the results and `--related` show "uploaded by")
+     - when the script says more files credit a name only in the description, search the name with `--q`
    - **Web search is for the reference library only:** MTB media, event galleries, brands, photographers' portfolios. Record the best finds in `references` with the photographer and page, and never download them. Add photographers worth following to `photographer-directory/`.
-   - Space out searches if Wikimedia reports it's busy. The script retries and says when a provider failed. Report failures; don't hide them.
+   - Space out searches if Wikimedia reports it's busy. The script retries, prints any long wait, and says when a provider failed. A category that doesn't exist is an error, not an empty result. Report failures; don't hide them.
    - Never edit `candidates.json` by hand. To change it, run the search again. Duplicates of the same photo are folded into one candidate (`alsoAt`).
 
 4. **Look and score.**
-   - **Look at the previews as numbered sheets:** `node $S/preview_grid.mjs $P --png` writes `research/grid-NN.png` (20 photos each) and `research/grid-legend.txt` (number → candidate id, size, licence, title). Read the sheets with the Read tool, and the legend for the ids. `--only <id,id>` makes a sheet of a shortlist.
+   - **Look at the previews as numbered sheets:** `node $S/preview_grid.mjs $P --png` writes `research/grid-NN.png` (20 photos each) and `research/grid-legend.txt` (number → candidate id, size, licence, title). Read the sheets with the Read tool, and the legend for the ids. `--only <id,id>` makes a separate shortlist sheet (`pick-NN.png`, `pick-legend.txt`); the full sheets keep their numbers.
    - **Look at every shortlisted photo larger** before choosing it: open its `imageUrl` copy or download, then `sips -Z 1600 <file> --out <scratch>` to see it whole, and `sips -c <h> <w> --cropOffset <y> <x> <file> --out <scratch>` to see a part at 100% (signs, faces, logos, plates, watermarks).
    - Reject anything on the rejection lists (`image-evaluation.md`, `industry-authenticity.md`).
    - **Score on the industry scheme:** education, industry, quality, discipline, composition, culture and distinctiveness, 1–10 each (`industry-authenticity.md`). Record each photo's `discipline`, its `credibility` notes, and any `context` you verified on its own page (event, venue, athlete), with that page as `context.source`. Never guess an event or a rider.
@@ -115,7 +118,8 @@ The scripts are in `.claude/skills/mathlete-visual-researcher/scripts/`, and the
 7. **Validate:** `node $S/validate_images.mjs $P`.
    - It reads each file's real format, completeness, size and metadata, checks for duplicates and gives the 16:9 crop.
    - **Look at every downloaded photo** at full size. Previews can hide watermarks, blur, text, logos and damage.
-   - Replace any that fail.
+   - **If some fail on a rate limit,** run it again with `--retry-failed`: good files are kept as they are. It prints each file as it finishes, and any wait the server asks for. Download one pack at a time, since Wikimedia limits several at once.
+   - Replace any that still fail.
 
 8. **Build:** `node $S/create_photo_pack.mjs $P`.
    - **It refuses** when:
@@ -162,6 +166,9 @@ The scripts are in `.claude/skills/mathlete-visual-researcher/scripts/`, and the
 - `candidate` is an id from `research/candidates.json`, or a unique start of one (`ov:4e13a057`). A reference may instead give its fields directly, when it came from web search.
 - A reference that is a candidate can correct it with `"override": { … }`: for example `{ "licenseRaw": "copyright" }` when its page now says All rights reserved.
 - `creditTitle` (images and hero) gives the photo's title for its credit line when the source's title is a file name or a long caption; untitled photos are credited "Untitled photo".
+- `brands` on each image: the logos a viewer can read, or `[]`. The README lists them, because a photo licence doesn't clear trademarks.
+- `override` on an image or hero, only when two official pages disagree on the credit or licence: `{ "creator": "…", "licenseRaw": "by 2.0", "source": "https://…", "why": "…" }`. It can only make the licence stricter.
+- The build warns when a photo is already in another pack. Keep it only on purpose, and say so.
 - Optional on each image, for the variety check: `people` (how many), `airborne` (true when a rider is in the air), `viewpoint` ("overhead", "close-up", "wide" …). Set `"jumps": true` on the pack when its lesson is about jumps, so up to three airborne photos are allowed (from different angles). The build warns on too many airborne photos, more than three with people, too few viewpoints, or every photo in one discipline.
 - Image files are numbered in the order of `images`. Hero options that aren't in `images` are downloaded as `00-hero-<name>` (first choice) and `00-hero-alt<rank>-<name>`.
 

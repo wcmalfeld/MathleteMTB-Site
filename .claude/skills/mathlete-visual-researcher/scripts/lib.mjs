@@ -33,7 +33,7 @@ const L = {
 export function licence(raw, version = '', url = '') {
   let s = String(raw || '').trim().toLowerCase().replace(/^cc[- ]/, '').replace(/\s+/g, ' ');
   let v = String(version || '').trim();
-  const m = s.match(/^(by(?:[- ](?:nc|sa|nd))*)[ -]?(\d\.\d)?(?: [a-z-]+)?$/);  // "by-sa 3.0", "by 2.0 de"
+  const m = s.match(/^(by(?:[- ](?:nc|sa|nd))*)[ -]?(\d\.\d)?(?: ([a-z-]+))?$/);  // "by-sa 3.0", "by 2.0 de" (a country's own version)
   let code;
   if (/^(public domain|pd|pd-us.*|pd-usgov.*)$/.test(s)) code = 'pd';
   else if (/^(pdm|public domain mark.*)$/.test(s)) code = 'pdm';
@@ -47,8 +47,9 @@ export function licence(raw, version = '', url = '') {
   else code = 'unknown';
   if (!L[code]) code = 'unknown';
   const D = L[code];
-  const name = /^by/.test(code) ? `${D.name} ${v || ''}`.trim() : D.name;
-  const lurl = url || D.url || (/^by/.test(code) && v ? CC(code) + v + '/' : '');
+  const port = /^by/.test(code) && m && m[3] && v ? m[3] : '';
+  const name = /^by/.test(code) ? `${D.name} ${v || ''}${port ? ' ' + port.toUpperCase() : ''}`.trim() : D.name;
+  const lurl = url || D.url || (/^by/.test(code) && v ? CC(code) + v + '/' + (port ? port + '/' : '') : '');
   return { code, version: v, name, url: lurl, commercial: D.commercial, attribution: D.attribution, shareAlike: D.shareAlike, derivatives: D.derivatives, note: D.note || '' };
 }
 
@@ -73,8 +74,18 @@ export function creditLine(c) {
 // A photographer's name as a credit: no markup, no "(contact me if…)" notes, no addresses.
 export function cleanCreator(s) {
   let t = stripHtml(String(s || '').replace(/<br\s*\/?>/gi, '\n').split(/\s*[\n|]\s*/).find(x => stripHtml(x)) || '').replace(/\((?=[^)]*(contact|issue|e-?mail|@|https?:|www\.|please))[^)]*\)/gi, '').replace(/\b(if there is an issue|please contact|contact me)\b.*$/i, '');
+  t = t.replace(/^(photo(graph)?s?( taken)? by|©)\s*:?\s*/i, '');
   t = t.split(/\s*[\n|]\s*/)[0].replace(/[\s,;:–-]+$/, '').trim();
   return shortTitle(t, 80);
+}
+
+// A candidate by its id, a unique start of it, or the id of a duplicate that was folded into it (alsoAt).
+export function findCandidate(list, id) {
+  if (!id) return undefined;
+  const exact = list.find(c => c.id === id) || list.find(c => (c.alsoAt || []).some(a => a.split(' ')[0] === id));
+  if (exact) return exact;
+  const hits = list.filter(c => c.id.startsWith(id));
+  return hits.length === 1 ? hits[0] : undefined;
 }
 
 // The local date (YYYY-MM-DD), not UTC: a run at 7:30 pm is dated today.
@@ -177,19 +188,23 @@ export const photoKey = c => (flickrId(c) ? 'flickr:' + flickrId(c) : urlKey(c.o
 // Wikimedia Commons' live record for one file (by page id or title): licence, author, original URL and size.
 export async function commonsInfo({ pageid, title }) {
   const u = new URL('https://commons.wikimedia.org/w/api.php');
-  u.search = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|size|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|UsageTerms|Restrictions', ...(pageid ? { pageids: String(pageid) } : { titles: title }) });
+  u.search = new URLSearchParams({ action: 'query', format: 'json', prop: 'imageinfo', iiprop: 'url|size|user|extmetadata', iiextmetadatafilter: 'LicenseShortName|LicenseUrl|Artist|UsageTerms|Restrictions', ...(pageid ? { pageids: String(pageid) } : { titles: title }) });
   const d = await getJson(u.href);
   const p = Object.values(d.query?.pages || {})[0];
   if (!p || p.missing !== undefined || !p.imageinfo) throw new Error('no such file on Wikimedia Commons');
   const ii = p.imageinfo[0], m = ii.extmetadata || {}, val = k => stripHtml(m[k]?.value);
   return { pageid: p.pageid, title: p.title, url: bareUrl(ii.url), width: ii.width, height: ii.height, page: ii.descriptionurl,
-    licence: licence(val('LicenseShortName') || val('UsageTerms'), '', val('LicenseUrl')), creator: cleanCreator(m.Artist?.value), restrictions: val('Restrictions') };
+    licence: licence(val('LicenseShortName') || val('UsageTerms'), '', val('LicenseUrl')), creator: cleanCreator(m.Artist?.value), uploader: ii.user || '', restrictions: val('Restrictions') };
 }
 
 // ---------------------------------------------------------------- HTTP
 const wait = ms => new Promise(r => setTimeout(r, ms));
+// How long to wait before the next try: what the server asks for (Retry-After, seconds), and at least 4, 8, 16 … s.
+export const retryWait = (retryAfter, k) => Math.max((Number(retryAfter) || 0) * 1000, 4000 * 2 ** k);
 // Fetch with a timeout and retries on rate limits and server busy errors. Returns the Response, or throws with the reason.
-export async function get(url, { tries = 4, timeout = 30000, accept } = {}) {
+// A server that asks for a longer wait than `maxWait` ends the attempt at once (asking sooner only prolongs the limit).
+// Waits of 10 s or more are announced on stderr, so a slow run never looks hung.
+export async function get(url, { tries = 4, timeout = 30000, accept, maxWait = 120000 } = {}) {
   let last = '';
   for (let k = 0; k < tries; k++) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), timeout);
@@ -199,11 +214,14 @@ export async function get(url, { tries = 4, timeout = 30000, accept } = {}) {
       const busy = r.status === 429 || r.status === 503 || /too-busy|ratelimit/i.test(r.headers.get('mediawiki-api-error') || '');
       if (!busy) return r;
       last = `HTTP ${r.status}${r.headers.get('mediawiki-api-error') ? ' ' + r.headers.get('mediawiki-api-error') : ''}`;
-      const ra = Number(r.headers.get('retry-after')) || 0;
-      await wait(Math.max(ra * 1000, 4000 * 2 ** k));
+      const ms = retryWait(r.headers.get('retry-after'), k), host = new URL(url).hostname;
+      if (k === tries - 1) break;
+      if (ms > maxWait) { last += `, and ${host} asks for a ${Math.round(ms / 1000)} s wait: try again later`; tries = k + 1; break; }
+      if (ms >= 10000) console.error(`  waiting ${Math.round(ms / 1000)} s: ${host} answered ${last}`);
+      await wait(ms);
     } catch (e) { clearTimeout(t); last = e.name === 'AbortError' ? 'timed out' : e.message; await wait(2000 * 2 ** k); }
   }
-  throw new Error(`gave up after ${tries} tries: ${last} (${url.slice(0, 120)})`);
+  throw new Error(`gave up after ${tries} ${tries === 1 ? 'try' : 'tries'}: ${last} (${url.slice(0, 120)})`);
 }
 export async function getJson(url, o) {
   const r = await get(url, { ...o, accept: 'application/json' });

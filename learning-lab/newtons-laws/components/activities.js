@@ -8,7 +8,7 @@ import { pickForces } from './forces.js';
 import { riderSide, arrow } from './visuals.js';
 import { createGraph } from '../../lesson-kit/graph.js';
 import { createForceLab } from './forcelab.js';
-import { QUESTIONS, SCENARIOS, ROCK_GARDEN } from '../logic/lesson.js?v=2';
+import { QUESTIONS, SCENARIOS, ROCK_GARDEN } from '../logic/lesson.js?v=3';
 import { acceleration, forceLab, fmt, signed } from '../logic/physics.js';
 
 const card = (title, ...kids) => el('section', { class: 'ls-card ls-activity' }, el('p', { class: 'ls-kicker' }, 'Try it'), el('h3', { class: 'ls-h3' }, title), ...kids);
