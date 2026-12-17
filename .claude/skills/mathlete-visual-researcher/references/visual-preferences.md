@@ -21,6 +21,7 @@ A single choice is a data point, not a rule. A preference becomes a pattern only
 | 2026-12-16 | Frame by Frame (lab) | Placed the recommended photos 02, 03, 05, 06, 08 and 09 | "add your picks to the lab" |
 | 2026-12-16 | Runoff | Placed the recommended photos 01, 02, 04 and 05, and the recommended cover: two riders in a hand-built berm (Leslie Kehmeier, wm:161727423). Reverses the lab's earlier "no photos" | "add your picks to both labs and use those covers" |
 | 2026-12-16 | Newton's Laws | Placed the recommended photos 01 to 05, and the recommended cover: the Mégavalanche mass start (Downhill911, wm:12035355) | "add your picks to both labs and use those covers" |
+| 2026-12-16 | Newton's Laws | Cover replaced: the mass start on snow read as too tame. Now a no-hander at Crankworx Rotorua (XPinger, wm:93041524). Covers should be core: NZ freeride, slopestyle, dirt jumps | "we need a better photo for the cover of newtons laws of motion. Have it be more core MTB culture. Think new zealand freeride or dirt jumping." |
 
 ## Preferred photographers, events and styles
 

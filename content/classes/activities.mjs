@@ -1831,8 +1831,8 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/newtons-laws/',
-    cover: 'assets/photos/Physics/newtons-laws/cover-mass-start.jpg',   // the Mégavalanche mass start on snow (owner 2026-12-16)
-    coverCredit: ['Photo: “Megavalanche 2010 Huez” by Downhill911, CC BY-SA 3.0, cropped', 'https://commons.wikimedia.org/wiki/File:Megavalanche-2010-Huez.jpg'],
+    cover: 'assets/photos/Physics/newtons-laws/cover-no-hands.jpg',   // no-hander at Crankworx Rotorua, NZ (owner asked for core NZ freeride, 2026-12-16)
+    coverCredit: ['Photo: “Crankworx Rotorua 2018 - No Hands” by XPinger (Chris Sutton), CC BY-SA 2.0, cropped', 'https://commons.wikimedia.org/wiki/File:Crankworx_Rotorua_2018_-_No_Hands.jpg'],
     image: null,
     home: 'phys1.newtons-laws',
     summary: 'Seven short sections on forces, inertia, F = ma and action-reaction, with free-body diagrams you build yourself, the MTB Force Lab, a knowledge check and a climbing challenge.',
