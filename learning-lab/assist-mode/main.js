@@ -11,6 +11,7 @@
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Physics → Rotational Dynamics.
 import { mount } from './assist-mode.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'assist-mode';
 const MP = window.MathleteProgress || null;
@@ -54,7 +55,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('assist-mode'), { ...acct,
+const start = acct => mount(document.getElementById('assist-mode'), { ...acct, onPage: videoSpaces('assist-mode'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Rotational Dynamics', href: '../../classes/physics/rotational-dynamics/' }, { label: 'Assist Mode' }]

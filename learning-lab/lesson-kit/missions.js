@@ -10,7 +10,8 @@
 //     backLink: { href, label },     // "Exit": where the student came from
 //     courseLink: { href, label },   // "← Algebra 2"
 //     onAttempt(record), onProgress(summary), onComplete(summary),
-//     onReset() })                 // after a Fresh start (fresh-start.js): the host starts a new session
+//     onReset(),                   // after a Fresh start (fresh-start.js): the host starts a new session
+//     onPage({ route, main }) })   // after each page is drawn: the host may add its own elements to it
 //   With hash routing, each page shown is announced on document as 'mathlete:place'
 //   { lab, title, route, label } (route null after a Fresh start), so a host page can
 //   offer "continue where you left off". The kit itself stores nothing for it.
@@ -424,6 +425,7 @@ export function mountMissions(target, L, opts = {}) {
     root.classList.toggle('ms-is-open', r === 'start');
     clear(main).appendChild(page(r));
     drawMeter(); drawLevel();
+    call(opts.onPage, { route: r, main });
     if (focus) { const h = main.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } root.scrollIntoView({ block: 'start' }); }
   }
   function rerender() { const y = typeof window !== 'undefined' ? window.scrollY : 0; show(route, false); if (typeof window !== 'undefined') window.scrollTo(0, y); }

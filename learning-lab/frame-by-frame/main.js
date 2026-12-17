@@ -10,6 +10,7 @@
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Physics → Motion in One Dimension.
 import { mount } from './frame-by-frame.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'frame-by-frame';
 const MP = window.MathleteProgress || null;
@@ -53,7 +54,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('frame-by-frame'), { ...acct,
+const start = acct => mount(document.getElementById('frame-by-frame'), { ...acct, onPage: videoSpaces('frame-by-frame'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Motion in One Dimension', href: '../../classes/physics/kinematics/' }, { label: 'Frame by Frame' }]

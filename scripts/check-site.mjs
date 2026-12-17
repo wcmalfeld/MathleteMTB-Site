@@ -964,6 +964,20 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   check('Intro to Physics branch map links only labs that exist', Object.keys(LIVE).length > 0 && deadLive.length === 0, deadLive.join(', '));
 }
 
+// ---- Video spaces (docs/VIDEO-SPACES.md): every Physics unit has a place for the owner's rider videos ----
+{
+  const { SPACES } = await import('../learning-lab/video-spaces/spaces.js');
+  const { PHYSICS_COURSES } = await import('../content/classes/physics.mjs');
+  const bare = PHYSICS_COURSES[0].units.filter(u => !SPACES.some(s => s.unit === u.slug)).map(u => u.slug);
+  check('Video spaces: every Physics unit has at least one', bare.length === 0, bare.join(', '));
+  const labs = [...new Set(SPACES.filter(s => s.lab).map(s => s.lab))];
+  const unwired = labs.filter(l => !read(`learning-lab/${l}/main.js`).includes(`onPage: videoSpaces('${l}')`) || !read(`learning-lab/${l}/index.html`).includes('../video-spaces/video-spaces.css'));
+  check('Video spaces: every lab with spaces shows them', labs.length > 0 && unwired.length === 0, unwired.join(', '));
+  const gone = SPACES.filter(s => s.topic && !read(`classes/physics/${s.topic.slice(6)}/index.html`).includes(`data-video-space="${s.id}"`)).map(s => s.id);
+  check('Video spaces: every topic page with a space has it', gone.length === 0, gone.join(', '));
+  check('Video spaces: the page never builds HTML from strings, and the filming place is removed before an upload', !/innerHTML|insertAdjacentHTML/.test(read('learning-lab/video-spaces/video-spaces.js')) && /info = scrub\(bytes\)/.test(read('learning-lab/video-spaces/video-spaces.js')));
+}
+
 // ---- Classes (generated from content/classes/ by scripts/build-classes.mjs) ----
 {
   const { loadClasses } = await import('../content/classes/model.mjs');

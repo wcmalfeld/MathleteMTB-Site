@@ -10,6 +10,7 @@
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Physics → Specific Heat.
 import { mount } from './hot-rotor.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'hot-rotor';
 const MP = window.MathleteProgress || null;
@@ -53,7 +54,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('hot-rotor'), { ...acct,
+const start = acct => mount(document.getElementById('hot-rotor'), { ...acct, onPage: videoSpaces('hot-rotor'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Specific Heat', href: '../../classes/physics/specific-heat/' }, { label: 'Hot Rotor' }]

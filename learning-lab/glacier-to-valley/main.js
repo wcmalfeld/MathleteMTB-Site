@@ -10,6 +10,7 @@
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Physics → Fluids.
 import { mount } from './glacier-to-valley.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'glacier-to-valley';
 const MP = window.MathleteProgress || null;
@@ -53,7 +54,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('glacier-to-valley'), { ...acct,
+const start = acct => mount(document.getElementById('glacier-to-valley'), { ...acct, onPage: videoSpaces('glacier-to-valley'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Fluids', href: '../../classes/physics/fluids/' }, { label: 'Glacier to Valley' }]

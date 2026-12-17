@@ -10,6 +10,7 @@
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Physics → Springs and Simple Harmonic Motion.
 import { mount } from './good-vibrations.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'good-vibrations';
 const MP = window.MathleteProgress || null;
@@ -53,7 +54,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('good-vibrations'), { ...acct,
+const start = acct => mount(document.getElementById('good-vibrations'), { ...acct, onPage: videoSpaces('good-vibrations'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Springs and Simple Harmonic Motion', href: '../../classes/physics/oscillations/' }, { label: 'Good Vibrations' }]

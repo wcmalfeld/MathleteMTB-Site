@@ -8,6 +8,7 @@
 //  - The back link goes to the page it came from (?from=classes/...), or to
 //    Trail Physics, Module 7.
 import { mount } from './newtons-laws.js?v=2';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
@@ -46,6 +47,6 @@ function backLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('newtons-laws'), { ...acct, onAttempt, onComplete, onReset, backLink: backLink() });
+const start = acct => mount(document.getElementById('newtons-laws'), { ...acct, onPage: videoSpaces('newtons-laws'), onAttempt, onComplete, onReset, backLink: backLink() });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['newtons-laws']) : Promise.resolve({})).then(start, () => start({}));

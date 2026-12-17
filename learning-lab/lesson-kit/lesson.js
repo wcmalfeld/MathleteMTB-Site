@@ -6,7 +6,8 @@
 //
 //   import { mountLesson } from '../lesson-kit/lesson.js';
 //   mountLesson(element, LESSON, { studentId, storage, routing, backLink,
-//                                  onAttempt, onProgress, onComplete, onReset })
+//                                  onAttempt, onProgress, onComplete, onReset,
+//                                  onPage({ route, main }) })   // after each page is drawn: the host may add to it
 //
 // LESSON = {
 //   id, title, eventPrefix,             // e.g. 'my-lesson', 'My Lesson', 'mylesson'
@@ -204,6 +205,7 @@ export function mountLesson(target, L, opts = {}) {
     if (r !== 'start') progress.visit(r);
     clear(main).appendChild(r === 'start' ? overview() : sectionPage(SECTIONS.find(s => s.id === r)));
     drawChrome();
+    if (opts.onPage) { try { opts.onPage({ route: r, main }); } catch (e) { if (typeof console !== 'undefined') console.warn('[' + L.id + ']', e); } }
     if (focus) { const h = main.querySelector('h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } root.scrollIntoView({ block: 'start' }); }
   }
   const parse = h => { const a = String(h || '').replace(/^#/, ''); return ROUTES.includes(a) ? a : 'start'; };

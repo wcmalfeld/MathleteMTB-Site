@@ -1,0 +1,32 @@
+/* Video spaces (docs/VIDEO-SPACES.md): used on the dark lab pages and topic pages, so it brings its own colours. */
+.vs { box-sizing: border-box; margin: 20px 0; padding: 20px; border: 1px solid rgba(255, 255, 255, .16); background: #171E1A; color: #E8ECEA; font: 400 1rem/1.55 Arimo, Arial, sans-serif; }
+.vs[hidden] { display: none; }
+.vs *, .vs *::before, .vs *::after { box-sizing: border-box; }
+.vs--empty { border: 2px dashed rgba(255, 255, 255, .38); }
+.vs p { margin: 0 0 10px; color: inherit; max-width: 68ch; }
+.vs .vs-kicker { font-size: .8rem; letter-spacing: .06em; color: #47DD2C; margin-bottom: 6px; }
+.vs .vs-title { margin: 0 0 8px; font: 700 1.3rem/1.25 Arimo, Arial, sans-serif; color: #fff; }
+.vs .vs-small { font-size: .9rem; color: #BCC5C0; margin: 0 0 6px; }
+.vs .vs-figure { margin: 14px 0 0; max-width: 860px; }
+.vs .vs-figure--tall { max-width: 360px; }
+.vs .vs-video { display: block; width: 100%; height: auto; background: #000; }
+.vs figcaption { margin-top: 10px; }
+.vs .vs-speeds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .9rem; color: #BCC5C0; }
+.vs button { min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .38); background: transparent; color: #fff; font: 700 .95rem/1.2 Arimo, Arial, sans-serif; cursor: pointer; }
+.vs button:hover { border-color: #fff; }
+.vs button:disabled { opacity: .55; cursor: default; }
+.vs .vs-speed[aria-pressed="true"], .vs .vs-btn--main { background: #ECEFE7; border-color: #ECEFE7; color: #0C100E; }
+.vs .vs-btn--main:hover { background: #47DD2C; border-color: #47DD2C; }
+.vs :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.vs summary { cursor: pointer; padding: 6px 0; }
+.vs .vs-admin { margin-top: 14px; }
+.vs .vs-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.vs .vs-form { display: grid; gap: 14px; max-width: 620px; margin-top: 10px; }
+.vs .vs-field label { display: block; margin-bottom: 4px; font-weight: 700; }
+.vs .vs-field input, .vs .vs-field textarea { width: 100%; padding: 10px; border: 1px solid rgba(255, 255, 255, .38); background: #0F1316; color: #fff; font: 400 1rem/1.4 Arimo, Arial, sans-serif; }
+.vs .vs-field .vs-small { margin: 4px 0 0; }
+.vs .vs-check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+.vs .vs-check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #47DD2C; }
+.vs .vs-status { min-height: 1.5em; margin: 0; }
+@media (max-width: 480px) { .vs { padding: 16px; } }
+@media print { .vs { display: none !important; } }

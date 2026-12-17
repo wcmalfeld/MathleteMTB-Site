@@ -97,6 +97,7 @@ Offline unit suites are safe to run. **Don't run the live-Supabase suites unprom
   - `plot.js` (graphs)
 - **Answers are computed, never typed in.** Every answer, graph and statistic derives from the lab's model, and tests recompute the spec's numbers.
 - **Kit independence:** the kit must not mention any lab by name (check-site).
+- **Physics labs** have spaces for the owner's rider videos, at least one per unit (`docs/VIDEO-SPACES.md`).
 - **Answer recording:** `questionId` is `'<gameId>:<kind>'`, and ids are lowercase.
 
 The detailed build recipe is in `.claude/skills/implement-mathlete-lesson/SKILL.md`. The pedagogy is in `curriculum/teaching-framework.md`.

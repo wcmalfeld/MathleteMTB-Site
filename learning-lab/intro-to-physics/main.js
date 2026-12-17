@@ -9,6 +9,7 @@
 //  - The back link goes to the page it came from (?from=classes/...), or to
 //    Trail Physics, Module 1.
 import { mount } from './intro-to-physics.js?v=16';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
@@ -46,6 +47,6 @@ function backLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('intro-to-physics'), { ...acct, onAttempt, onComplete, onReset, backLink: backLink() });
+const start = acct => mount(document.getElementById('intro-to-physics'), { ...acct, onPage: videoSpaces('intro-to-physics'), onAttempt, onComplete, onReset, backLink: backLink() });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['intro-to-physics']) : Promise.resolve({})).then(start, () => start({}));
