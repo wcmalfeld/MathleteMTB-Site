@@ -98,6 +98,12 @@ body.mwb-on .mtx-host { bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !i
    to <body>, at z-index 1000: lift it above the layer and the scratch window, below the calculator. */
 body.mwb-on .excalidraw-modal-container { z-index: 2147481800; }
 
+/* ---- Printing: the whiteboard is a screen tool. Its buttons, the open board, the scratch window
+   and the board's dialogs never print over a lesson's printable page. */
+@media print {
+  .mwb, body.mwb-on .excalidraw-modal-container { display: none !important; }
+}
+
 /* ---- the layer: full screen, above the lesson, below the calculator (2147482000+) */
 .mwb-layer {
   position: fixed; inset: 0; z-index: 2147481000;
