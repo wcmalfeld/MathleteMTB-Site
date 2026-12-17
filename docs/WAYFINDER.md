@@ -95,6 +95,37 @@ No other kit file changed. The kit-coupling check now also forbids "wayfinder" a
 - **Screen readers:** the lab's own text goes through `voice()`, and every question carries `speak` (`speakNotation`), so a screen reader hears "angle P", "root 2" and "squared".
 - **The signs:** they're drawn as plain outlines, with no sign faces, colours or legends.
 
+## The photos (added 2026-12-16)
+
+Six photos of real trails and signs in other places sit beside the drawings. They're in `assets/photos/Geometry/wayfinder/`, and `components/photos.js` holds each one's description, caption and credit.
+
+| Where | Photo | Credit and licence |
+|---|---|---|
+| Opening | Singletrack at Sandy Ridge, Oregon | Bureau of Land Management (mypubliclands), CC BY 2.0 |
+| Lesson 1, first card | Trailhead post at Hartman Rocks, Colorado: a five-sided sign above square symbol signs | Jeffrey Beall, CC BY 4.0 |
+| Lesson 3, first card | Rectangular TRAIL CROSSING sign, Alabama | LakeMartinVoice, CC BY 2.0 |
+| Lesson 4, first card | STOP sign on a trail gate, Red Deer, Alberta | kevinmklerks, CC BY 2.0 |
+| Lesson 4, YIELD card | Point-down triangular trail-courtesy sign | Virginia State Parks staff, CC BY 2.0 |
+| Lesson 5, first card | Trailhead map board, Egan Crest Trail System, Nevada | BLM Nevada, public domain |
+
+- **The owner's request:** the owner chose these photos from free-to-use options. The owner's own photo pack held only links to photos on other sites, with no reuse rights, so none of those was used.
+- **Licences:** each licence was checked on the photo's own Flickr or Wikimedia Commons page on 2026-12-16.
+  - The credits are listed under References, with links (`board.credits`).
+  - The References note adds `PHOTO_NOTE`: the photos are real, shown for context, and none is the Basin Loop.
+  - Each caption names the real place.
+- **Preparing the files:**
+  - Each file was re-saved through a browser canvas, which strips EXIF and location data, and each is under 400 KB.
+  - The map board is cropped above its emergency phone numbers.
+  - The board itself has old bullet holes, which can be seen.
+- **Questions and numbers:** no question, answer or number changed.
+- **Printing:** the photos are hidden when printing, so the sign schedule stays one page.
+- **Checks:** check-site verifies the photos:
+  - they exist, at the path `photos.js` resolves to
+  - each is under 400 KB with no EXIF block
+  - each has its description, caption and credit
+  - each is on the opening or its lesson
+  - the References carry the credits
+
 ## Setup SQL
 
 Re-run in the Supabase SQL Editor:

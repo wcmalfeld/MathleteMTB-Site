@@ -26,6 +26,7 @@ import { an, An, NETWORK, SIGNS, OCT, TRAP, SLASH, SLASH_FACTS as SF, DIAMOND, P
 import { signFigure, signTable, symbolsFigure, trapFigure, trapTable, kiteFigure, slashFigure, rectFigure, rhombusFigure, diamondFigure, octagonFigure, yieldFigure, kioskFigure, loopFigure,
   shapeSorter, trapStretcher, gridBuilder, diagonalTester, cornerCutter, polygonFan, loopWalker, notes, voice } from './components/labs.js';
 import { openingArt, signSchedule } from './components/sheet.js';
+import { photo, photoCredits, PHOTO_NOTE } from './components/photos.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
 import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dream-line-project/components/labs.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
@@ -76,7 +77,7 @@ function quadsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'wf-q-1', 'Lesson 1 · the sign shapes', 'Sort the sign set', objectives(ctx, ['Classify quadrilaterals by their sides, angles and parallel sides', 'Use the quadrilateral family tree', 'Use the properties of trapezoids and kites']),
-      Pa(HOOKS.quads), signFigure(), signTable(), el('p', { class: 'ls-small wf-facts' }, voice(SIGN_FACTS)), notes(CLASSROOM_NOTE, TRAPEZOID_NOTE), wb(ctx, 'family')),
+      Pa(HOOKS.quads), photo('trailhead'), signFigure(), signTable(), el('p', { class: 'ls-small wf-facts' }, voice(SIGN_FACTS)), notes(CLASSROOM_NOTE, TRAPEZOID_NOTE), wb(ctx, 'family')),
     act(ctx, 'wf-q-2', 'Activity', 'The shape sorter', el('p', { class: 'ls-small wf-facts' }, voice(SYMBOL_FACTS)), symbolsFigure(), notes(RATING_NOTE),
       predict(ctx, 'same', { prompt: 'The blue square and the black diamond: same shape, or different?', options: [{ id: 'same', text: 'Same', right: true }, { id: 'different', text: 'Different', right: false }, { id: 'size', text: 'Depends on the size', right: false }],
         reveal: () => [sim('Shape sorter', shapeSorter(ctx)), ctx.note('key', 'turning doesn’t change a shape', 'The black diamond is the blue square turned 45°: four equal sides and four right angles. Both sit in square, rectangle, rhombus and parallelogram.'),
@@ -120,7 +121,7 @@ function rectanglesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'wf-r-1', 'Lesson 3 · the blanks', 'One tape, two measurements', objectives(ctx, ['Use the properties of rectangles', 'Use the properties of rhombuses', 'Use the properties of squares']),
-      Pa(HOOKS.rectangles), wb(ctx, 'rectangle'),
+      Pa(HOOKS.rectangles), photo('crossing'), wb(ctx, 'rectangle'),
       explain('Worked example: the Trail Crossing plaque', [`Its diagonal is √(${SIGNS.plaque.w}² + ${SIGNS.plaque.h}²) = √${SIGNS.plaque.w ** 2 + SIGNS.plaque.h ** 2} = ${RT(PLAQUE.diag)} in.`, `A true blank has both diagonals at ${r2(PLAQUE.diag.value).toFixed(2)} in. If one is 21.5 and the other 21.8, the corners aren’t square, even if the opposite sides measure ${SIGNS.plaque.w} and ${SIGNS.plaque.h}.`], 'One tape, two measurements.'),
       Qs(ctx, ['rr-plaque-diag', 'rr-board-diag', 'rr-rect-half', 'rr-blank-check', 'rr-rect-algebra'])),
     act(ctx, 'wf-r-2', 'Activity', 'The diagonal tester', wb(ctx, 'square'), diamondFigure(), notes(RATING_NOTE),
@@ -140,13 +141,13 @@ function regularPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'wf-g-1', 'Lesson 4 · the octagon', 'Cut a STOP sign from a square', objectives(ctx, ['Name polygons and tell when one is regular', 'Find the angles of a regular polygon', 'Find the area of a regular polygon']),
-      Pa(HOOKS.regular), wb(ctx, 'names'), Qs(ctx, ['rp-name', 'rp-regular']), wb(ctx, 'angles'), sim('Polygon fan', polygonFan(ctx)), Qs(ctx, ['rp-interior', 'rp-central'])),
+      Pa(HOOKS.regular), photo('stop'), wb(ctx, 'names'), Qs(ctx, ['rp-name', 'rp-regular']), wb(ctx, 'angles'), sim('Polygon fan', polygonFan(ctx)), Qs(ctx, ['rp-interior', 'rp-central'])),
     act(ctx, 'wf-g-2', 'Worked example', 'The corner cutter', wb(ctx, 'area'),
       predict(ctx, 'thirds', { prompt: `To make an octagon from ${an(OCT.width)} ${OCT.width} in square, do you cut 6 in corners (thirds)?`, options: [{ id: 'yes', text: 'Yes', right: false }, { id: 'less', text: 'Less than 6', right: true }, { id: 'more', text: 'More than 6', right: false }],
         reveal: () => [explain('Worked example: the STOP octagon', [`Cut corners with legs x, so each cut edge is x√2, and 2x + x√2 = ${OCT.width}. That gives x = ${AB(OCT.corner)} in and the side s ≈ ${r2(OCT.side.value).toFixed(2)} in. Thirds (6 in) would leave a 6 in flat and ${an(r2(6 * Math.SQRT2).toFixed(2))} ${r2(6 * Math.SQRT2).toFixed(2)} in cut, so the sides wouldn’t be equal.`,
           `The apothem is ${OCT.apothem} in, and the area is ½ × ${r2(OCT.perimeter.value).toFixed(2)} × ${OCT.apothem} ≈ ${r2(OCT.area.value).toFixed(2)} in².`, `Check: ${OCT.width ** 2} − 4 × ½ × ${r2(OCT.corner.value).toFixed(2)}² ≈ ${r2(OCT.area.value).toFixed(2)}.`, `Each interior angle is 6 × 180 ÷ 8 = ${S(OCT.interior)}°.`], 'The sign shop cuts 5.27 in corners, not 6.'),
           sim('Corner cutter', cornerCutter(ctx)), Qs(ctx, ['rp-corner', 'rp-side', 'rp-apothem', 'rp-area', 'rp-area-check'])] })),
-    act(ctx, 'wf-g-3', 'Other regular signs', 'The YIELD triangle and the kiosk roof', Qs(ctx, ['rp-yield-area', 'rp-hex-area'])),
+    act(ctx, 'wf-g-3', 'Other regular signs', 'The YIELD triangle and the kiosk roof', photo('courtesy'), Qs(ctx, ['rp-yield-area', 'rp-hex-area'])),
     kc(ctx, 'wf-g-4', ['kc-rp-1', 'kc-rp-2', 'kc-rp-3']),
     act(ctx, 'wf-g-5', 'Independent practice', 'New sign faces', practiceBox()),
     badgeNote(ctx, 'regular')
@@ -160,7 +161,7 @@ function anglesPage(ctx) {
   const given = LOOP.corners.slice(0, 4), got = given.reduce((s, v) => s + v, 0);
   const out = [
     act(ctx, 'wf-a-1', 'Lesson 5 · the loop', 'Ride it on the map', objectives(ctx, ['Find the interior angle sum of a polygon', 'Use the exterior angle sum', 'Find the number of sides from an angle']),
-      Pa(HOOKS.angles), wb(ctx, 'interior'),
+      Pa(HOOKS.angles), photo('map'), wb(ctx, 'interior'),
       explain('Worked example: the loop', [`A pentagon’s interior angles add to (5 − 2) × 180 = ${interiorSum(5)}°. Four corners read ${given.join('°, ')}°, so the fifth is ${interiorSum(5)} − ${got} = ${LOOP.corners[4]}°.`, `The turns are ${LOOP.turns.join('°, ')}°, which add to 360°.`], 'Every turn is to the right, and the rider ends up facing the way they started.'),
       loopFigure({ turns: true }), Qs(ctx, ['ie-sum-pent', 'ie-sum-hex', 'ie-missing'])),
     act(ctx, 'wf-a-2', 'Activity', 'The loop walker', wb(ctx, 'exterior'),
@@ -200,7 +201,7 @@ export function slipCounts(P) {
   return out;
 }
 const MODES = [['sorter', 'Shape sorter'], ['stretcher', 'Trapezoid stretcher'], ['grid', 'Grid builder'], ['tester', 'Diagonal tester'], ['cutter', 'Corner cutter'], ['fan', 'Polygon fan'], ['walker', 'Loop walker']];
-const opening = () => el('div', null, openingArt(), el('p', { class: 'ls-small wf-facts' }, voice(SIGN_FACTS)), el('div', { class: 'wf-notes wf-open-notes' }, [FICTION_NOTE, GUIDANCE_NOTE, RATING_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small wf-note' }, t))));
+const opening = () => el('div', null, photo('opening'), openingArt(), el('p', { class: 'ls-small wf-facts' }, voice(SIGN_FACTS)), el('div', { class: 'wf-notes wf-open-notes' }, [FICTION_NOTE, GUIDANCE_NOTE, RATING_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small wf-note' }, t))));
 const FINAL_BY_LESSON = [['Lesson 1', 'Quadrilaterals', ['f-classify', 'f-trapezoid']], ['Lesson 2', 'Parallelograms', ['f-parallelogram', 'f-coordinate']], ['Lesson 3', 'Rectangles and rhombuses', ['f-rectangle', 'f-rhombus']],
   ['Lesson 4', 'Regular polygons', ['f-regular-angle', 'f-regular-area']], ['Lesson 5', 'Interior and exterior angles', ['f-interior-sum', 'f-find-n']]];
 
@@ -217,7 +218,7 @@ export const LAB = {
     art: opening
   },
   board: { title: 'The sign set', hook: 'Five lessons, one trail network. Each lesson earns a badge; all five unlock the final, Wayfinding Certified.',
-    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
+    extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
   extension: { kicker: 'Your sign schedule', title: 'Basin Loop sign schedule', blurb: 'One printable page from your saved work: the signs and their key measurements, the slash marker’s proof, the loop’s corners and turns, and your explanation.', hook: 'The page you hand to the trail association.', page: ctx => [ctx.card(null, null, signSchedule(ctx, certificate(ctx.progress)))] },
   final: {
