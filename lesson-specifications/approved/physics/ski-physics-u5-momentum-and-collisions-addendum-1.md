@@ -2,10 +2,13 @@
 slug: ski-physics-u5-momentum-and-collisions
 sport: ski
 stage: spec
-status: draft
+status: approved
+approved_by: owner
 previous: lesson-specifications/approved/physics/ski-physics-u5-momentum-and-collisions.md
 written: 2026-12-16
 fixes: review finding B1 (blocker), and records N6 (already applied)
+approved_on: 2026-12-17
+approval_note: 'Approved in chat (Gate B): "I approve on both", in answer to "Do you also approve the Soft Landings addendum?". Approved as written; open question 1 keeps the drafted wording, and open question 2 (new numbers for the guided items) is not taken up.'
 ---
 
 # Spec addendum 1: Soft Landings, the same-momentum question

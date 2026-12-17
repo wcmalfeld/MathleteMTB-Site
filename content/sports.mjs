@@ -21,7 +21,8 @@
 //   courses     the Classes courses this sport offers, by course id: the
 //               default sport offers them all (null); another sport gets
 //               its own pages at <home>classes/ for the ones listed
-//               (scripts/build-classes.mjs, spec D3 and D8)
+//               (scripts/build-classes.mjs, spec D3 and D8), listed in
+//               this order
 //
 // Order matters: the first sport is the default (activities without a
 // `sport`, hooks given as a plain string, course copy at the top level of
@@ -34,7 +35,7 @@ export const SPORTS = [
     catalog: 'Math and physics through trails, jumps, bikes and racing.', courses: null },
   { id: 'ski', name: 'Skiing', brand: 'Mathlete Ski', status: 'available', home: 'ski/',
     hookHeading: 'The skiing connection', hookLabel: 'Ski hook',
-    catalog: 'Math and physics on the mountain: slopes, snow, speed and air.', courses: ['alg1', 'alg2', 'geo', 'precalc', 'phys1'] },
+    catalog: 'Math and physics on the mountain: slopes, snow, speed and air.', courses: ['phys1', 'alg1', 'alg2', 'geo', 'precalc'] },
   { id: 'surf', name: 'Surfing', brand: 'Mathlete Surf', status: 'coming_soon', home: null,
     hookHeading: 'The surfing connection', hookLabel: 'Surf hook',
     catalog: 'Waves, tides and boards.', courses: [] },

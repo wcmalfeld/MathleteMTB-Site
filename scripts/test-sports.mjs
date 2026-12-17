@@ -63,7 +63,7 @@ const { sportView, render } = await import('./build-classes.mjs');
 const mtbV = sportView('mtb', model), skiV = sportView('ski', model);
 const alg1 = model.courses.find(c => c.id === 'alg1'), geo = model.courses.find(c => c.id === 'geo');
 const slope = model.topics.find(t => t.id === 'alg1.slope-and-rate-of-change');
-ok('MTB offers every course at classes/… (the four math courses, Physics and Statistics); Ski offers all but Statistics', mtbV.courses.length === 6 && mtbV.courses.some(c => c.id === 'stats') && !Object.keys(render()).some(p => p.startsWith('ski/classes/statistics/')) && same(skiV.courses.map(c => c.id), ['alg1', 'alg2', 'geo', 'precalc', 'phys1']));
+ok('MTB offers every course at classes/… (the four math courses, Physics and Statistics); Ski offers all but Statistics, Physics first (its own order in sports.mjs)', mtbV.courses.length === 6 && mtbV.courses.some(c => c.id === 'stats') && !Object.keys(render()).some(p => p.startsWith('ski/classes/statistics/')) && same(skiV.courses.map(c => c.id), ['phys1', 'alg1', 'alg2', 'geo', 'precalc']));
 ok('MTB hrefs are unchanged', mtbV.courseHref(alg1) === 'classes/algebra-1/' && mtbV.topicHref(slope) === 'classes/algebra-1/slope-and-rate-of-change/' && mtbV.classes === 'classes/');
 ok('Ski hrefs are under ski/classes/', skiV.classes === 'ski/classes/' && skiV.courseHref(alg1) === 'ski/classes/algebra-1/' && skiV.topicHref(slope) === 'ski/classes/algebra-1/slope-and-rate-of-change/');
 ok('Ski’s Physics is under ski/classes/', skiV.courseHref(model.courses.find(c => c.id === 'phys1')) === 'ski/classes/physics/');

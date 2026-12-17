@@ -157,3 +157,8 @@ Each unit goes through the four gates: brief → owner approves the concept → 
 - **Tier A (conference):** ISSW 2018 paper O18.4 on avalanche transceivers: https://arc.lib.montana.edu/snow-science/objects/ISSW2018_O18.4.pdf
 - **Lead only (conference abstract, to verify):** Wu Q. et al., "Lift mechanics of downhill skiing and snowboarding", APS DFD 2005: https://meetings-archive.aps.org/dfd/2005/am/11
 - **Tier C (orientation only, never a fact source):** *The Conversation* on freestyle tricks (2022), Backcountry Magazine on rocker and planing.
+
+**Gate B, 2026-12-17:** all 11 specs and the Soft Landings addendum were approved ("I approve on both"), with the five cross-unit fixes, and moved to `lesson-specifications/approved/physics/`. A sixth fix was found afterwards: Unit 10's haul rope now uses Unit 7's 120 kN. Every spec's answer script was re-run after its fix, all with 0 failed (U1 1047, U10 2403, U11 1022, U12 588). The shared numbers are in `curriculum/ski-research/cinder-peak.md`. Builds are next, one at a time and started by the owner.
+
+**Cover and order, 2026-12-17:** the Ski Physics cover is now the owner's sunburst photo (`assets/classes/ski-physics-cover-sunburst.jpg`, with the logo), replacing the halfpipe one. Physics is listed first on Mathlete Ski: a sport's `courses` list in `content/sports.mjs` now sets the order of its course cards.
+

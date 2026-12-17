@@ -74,7 +74,7 @@ export function sportView(sport, model) {
     courseActs: c => new Set(c.units.flatMap(u => u.topics.flatMap(t => own(t).map(a => a.id)))),
     crumbRoot: main ? [{ label: 'Courses', href: 'classes/' }] : [{ label: s.brand, href: s.home }, { label: 'Courses', href: pre + 'classes/' }],
     depth: main ? 0 : s.home.split('/').filter(Boolean).length,
-    ...(() => { const l = main ? { courses: model.courses.filter(offers), topicById: model.topicById } : localize(model.courses.filter(offers), sport); return { courses: l.courses, topicById: l.topicById }; })()
+    ...(() => { const l = main ? { courses: model.courses.filter(offers), topicById: model.topicById } : localize(model.courses.filter(offers).sort((a, b) => s.courses.indexOf(a.id) - s.courses.indexOf(b.id)), sport); return { courses: l.courses, topicById: l.topicById }; })()
   };
 }
 // The sports with their own Classes pages (besides the default).
