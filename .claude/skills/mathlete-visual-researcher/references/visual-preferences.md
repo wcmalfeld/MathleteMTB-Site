@@ -31,3 +31,4 @@ So far: Damien Guiot (freeride, Vosges), Antoine Lamielle (FMB World Tour slopes
 
 - Three Center Line photos and the Panel Point hero are already in packs. A course reuses a photo only on purpose (`photo-packs/library/production-assets.csv` lists everything already packed).
 - Jumps: Center Line's three hero options are all airborne riders. The next pack's cover should look for another kind of moment (building, racing, a feature, a landscape) unless its lesson is about jumps.
+| 2026-12-17 | Ski Physics (course cover) | Chose pack hero 00: an inverted skier above the Whistler superpipe, World Skiing Invitational 2010 (Patrick Hui, CC BY 2.0, wm:22547623), cropped 3:2 with the Mathlete Ski logo, like MTB's cover. Event banners (Kokanee, TELUS, göt2b) and a K2 ski graphic are visible; the owner took the most core shot over the clean powder alternative | "use the halfpipe photo as the cover" |
