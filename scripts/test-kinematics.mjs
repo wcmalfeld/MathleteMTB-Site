@@ -56,6 +56,17 @@ const td = K.touchdownOnLine(4, 4.9, 9.8, -0.5, 2);
 ok('touchdownOnLine: the point is on the path and on y = m(x − x₀), at the later root', td && near(td.y, -0.5 * (td.x - 2), 1e-9) && near(td.x, 4 * td.t) && near(td.y, 4.9 * td.t - 4.9 * td.t * td.t) && td.t > 1);
 ok('touchdownOnLine with a flat line through the lip is the ordinary range', (t => near(t.x, K.range(4, 4.9)))(K.touchdownOnLine(4, 4.9, 9.8, 0, 0)));
 
+// touchdownOnProfile: a ground of straight pieces (a deck, a slope, a level run-out)
+const RADk = Math.PI / 180, slopeEnd = 5 + 3.5 / Math.tan(27 * RADk);
+const PROF = [{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: slopeEnd, y: -3.5 }, { x: Infinity, y: -3.5 }];
+const onPath = (vx, vy, r) => near(r.x, vx * r.t, 1e-9) && near(r.y, vy * r.t - 4.9 * r.t * r.t, 1e-9);
+const onPiece = (r, P) => { const p = P[r.seg], q = P[r.seg + 1], m = isFinite(q.x) ? (q.y - p.y) / (q.x - p.x) : 0; return near(r.y, p.y + m * (r.x - p.x), 1e-9) && r.x >= p.x - 1e-9 && r.x <= q.x + 1e-9; };
+ok('touchdownOnProfile: a flat profile through the launch point gives the range', (r => r && r.seg === 0 && near(r.x, K.range(4, 4.9)))(K.touchdownOnProfile(4, 4.9, 9.8, [{ x: 0, y: 0 }, { x: Infinity, y: 0 }])));
+ok('touchdownOnProfile: one sloping piece equals touchdownOnLine', [[4, 4.9], [6, 2], [9, 3]].every(([vx, vy]) => { const a = K.touchdownOnProfile(vx, vy, 9.8, [{ x: 0, y: 0 }, { x: 2, y: 0 }, { x: 1e6, y: -0.5 * (1e6 - 2) }]), b = K.touchdownOnLine(vx, vy, 9.8, -0.5, 2); return a && b && (a.seg === 1 ? near(a.t, b.t, 1e-9) && near(a.x, b.x, 1e-9) : a.x <= 2); }));
+ok('touchdownOnProfile: a deck-slope-flat profile lands on each piece (slow, middle, fast), on the path and on the piece', [[6, 0], [9.6, 1], [11, 2]].every(([v, seg]) => { const L2 = K.launch(v, 18), r = K.touchdownOnProfile(L2.vx, L2.vy, 9.8, PROF); return r && r.seg === seg && onPath(L2.vx, L2.vy, r) && onPiece(r, PROF); }));
+ok('touchdownOnProfile: a profile entirely above the path returns null', K.touchdownOnProfile(3, 1, 9.8, [{ x: 0, y: 5 }, { x: Infinity, y: 5 }]) === null);
+const vtx = (() => { const vx = 4, vy = 4.9, t = K.airtime(vy) ; return K.touchdownOnProfile(vx, vy, 9.8, [{ x: 0, y: 0 }, { x: vx * t, y: 0 }, { x: vx * t + 5, y: -2 }]); })();
+ok('touchdownOnProfile: a touchdown exactly on a vertex is reported once, on the earlier piece', vtx && vtx.seg === 0 && near(vtx.x, K.range(4, 4.9), 1e-9));
 const src = readFileSync(new URL('../learning-lab/lesson-kit/kinematics.js', import.meta.url), 'utf8');
 ok('kinematics.js is pure (no DOM, no eval)', !/document\.|window\.|\beval\(|new Function/.test(src));
 

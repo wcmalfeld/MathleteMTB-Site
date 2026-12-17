@@ -5,12 +5,12 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 4 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 9 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
 | 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab | — |
-| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | — |
+| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | Landing Zone |
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
 | 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
@@ -134,7 +134,8 @@ Position, distance and displacement, speed and velocity, and average and instant
 
 **Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Frame Count (`#frames`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Landing Zone (`learning-lab/landing-zone/`) (home topic) → Lesson 1: Speed Trap (`#trap`)
 
 ### Motion Graphs
 
@@ -154,7 +155,8 @@ Position-time, velocity-time and acceleration-time graphs: their slopes, their a
 
 **Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 2: The Graphs (`#graphs`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Landing Zone (`learning-lab/landing-zone/`) → Lesson 2: Lap Graphs (`#graphs`)
 
 ### Constant Acceleration and Free Fall
 
@@ -174,7 +176,8 @@ The constant-acceleration equations, stopping distances, and free fall with g = 
 
 **Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 3: Speed Up, Slow Down (`#brakes`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Landing Zone (`learning-lab/landing-zone/`) → Lesson 3: Inrun to Run-out (`#inrun`)
 
 ### Vectors
 
@@ -195,7 +198,8 @@ Quantities with a size and a direction: components, adding vectors, and finding 
 **Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 4: Arrows (`#vectors`)
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Landing Zone (`learning-lab/landing-zone/`) → Lesson 4: Arrows at the Lip (`#arrows`)
 
 ### Projectile Motion
 
@@ -217,7 +221,8 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 **Covered by (MTB):**
 - Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 5: Air Time (`#air`)
 - Jump Lab (`learning-lab/jump-lab/`) (home topic)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Landing Zone (`learning-lab/landing-zone/`) → Lesson 5: Landing Zones (`#zones`)
 
 ## Unit 3: Forces and Newton’s Laws
 

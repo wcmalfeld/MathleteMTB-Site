@@ -619,6 +619,9 @@ const GOOD_VIBRATIONS = Object.fromEntries(Object.entries(gvKinds()).map(([q, id
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
 const SOFT_LANDINGS = Object.fromEntries(Object.entries(sflKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sflSkill))]]));
+// Landing Zone (Mathlete Ski, Physics Unit 2, Kinematics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/landing-zone/logic/questions.js).
+import { questionKinds as lznKinds, skillOf as lznSkill } from '../../learning-lab/landing-zone/logic/questions.js';
+const LANDING_ZONE = Object.fromEntries(Object.entries(lznKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(lznSkill))]]));
 
 // Trailhead Count (Statistics Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/trailhead-count/logic/questions.js).
 import { questionKinds as thcKinds, skillOf as thcSkill } from '../../learning-lab/trailhead-count/logic/questions.js';
@@ -1280,6 +1283,37 @@ export const ACTIVITIES = [
       'phys1.center-of-mass': { route: 'spin', label: 'Lesson 4: Spin Check' }
     },
     tracking: { gameId: 'soft-landings', questions: SOFT_LANDINGS }
+  },
+  {
+    id: 'landing-zone',
+    title: 'Landing Zone',
+    type: 'lab',
+    status: 'live',
+    sport: 'ski',
+    access: 'public',
+    route: 'learning-lab/landing-zone/',
+    image: null,
+    home: 'phys1.kinematics',
+    summary: 'Tabletop 4: as the line analyst for a fictional terrain-park crew, read the speed trap at the lip, graph a lap, carry the speed from the inrun up the takeoff ramp and onto the run-out, draw the velocity arrows, and predict whether each start pole lands on the deck, the landing slope or the flat bottom. Ends with a printable Line Sheet.',
+    objectives: [
+      'Tell distance from displacement, find average and instantaneous velocity from a speed trap, and give accelerations their signs in a chosen frame',
+      'Read velocity and acceleration from x–t and v–t graphs, and find a distance from the area under v–t',
+      'Use the constant-acceleration equations for a two-stage run, a stopping distance and free fall',
+      'Split, add and subtract vectors, and find a resultant’s size and direction',
+      'Predict a drag-free flight off an 18° lip: airtime, peak and where it lands'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (5 lessons)',
+    parts: ['5 lessons', 'Trap bench', 'Graph bench', 'Inrun bench', 'Equation picker', 'Vector board', 'Zone bench', 'Line Analyst (15)', 'Line Sheet'],
+    skills: [...new Set(Object.values(LANDING_ZONE).flat())],
+    stages: {
+      'phys1.kinematics': { route: 'trap', label: 'Lesson 1: Speed Trap' },
+      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: Lap Graphs' },
+      'phys1.accelerated-motion': { route: 'inrun', label: 'Lesson 3: Inrun to Run-out' },
+      'phys1.vectors': { route: 'arrows', label: 'Lesson 4: Arrows at the Lip' },
+      'phys1.projectile-motion': { route: 'zones', label: 'Lesson 5: Landing Zones' }
+    },
+    tracking: { gameId: 'landing-zone', questions: LANDING_ZONE }
   },
 
   // ---------- Geometry ----------

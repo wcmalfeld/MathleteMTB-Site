@@ -1,0 +1,219 @@
+/* ============================================================
+   Landing Zone (Mathlete Ski, Physics, Kinematics): the crew hut at a
+   fictional terrain park, with Tabletop 4 drawn side on and to scale.
+   Dark Mathlete Lab ground with the Ski ice-blue accent (as Lift Line,
+   Carve Lab and body.lab--ski); the drawings sit on a bright snow sheet.
+   Loaded after the lesson kit, its mission-shell styles, the Dream Line
+   styles (workbench, badges, tutor panel) and Map the Line's (tables).
+   Everything is scoped under .lzn.
+   Nothing relies on colour alone: the positive direction is a labelled "+"
+   arrow, negative values carry "−", legs are dashed and labelled, the
+   ghost bars are dashed, the chord is dotted and the tangent dashed, and
+   the zone strip's slope settings are hatched as well as shaded.
+   ============================================================ */
+/* The text font may not have −, ², Δ, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Landing Zone Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+221A, U+2248, U+2192, U+2260, U+2080-2089;
+}
+.lzn {
+  --f-body: 'Landing Zone Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Landing Zone Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1519; --panel: #141C21; --card: #19232A; --deep: #0A0F12;
+  --ink: #EAF0F2; --soft: #A3B3BA; --text: #CFD9DD;
+  --rule: rgba(234, 240, 242, 0.14); --rule-soft: rgba(234, 240, 242, 0.07);
+  --ice: #8EC5E0; --ice-deep: #5FA8CC; --gold: #E8BC4E; --paper: #EEF3F6; --snow: #DCE8EF; --line: #101A20; --hi: #B4410C; --sky: #1D5C8C; --rock: #6E7F8A;
+  background: var(--bg);
+}
+.lzn .ls-logo span { color: var(--ice); }
+
+/* ---------- shared bits ---------- */
+.lzn .lzn-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--ice); background: rgba(142, 197, 224, 0.07); }
+.lzn .lzn-notes p, .lzn .lzn-note { margin: 4px 0; overflow-wrap: anywhere; }
+.lzn .lzn-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.lzn .lzn-facts, .lzn .lzn-recap { margin: 10px 0 0; }
+.lzn .lzn-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.lzn .lzn-desc { margin-top: 8px; }
+.lzn .lzn-fig { margin: 8px 0; max-width: 760px; }
+.lzn .lzn-tool, .lzn .lzn-live, .lzn .lzn-view, .lzn .lzn-stack { min-width: 0; }
+.lzn .lzn-tool { display: grid; gap: 10px; }
+.lzn .lzn-view { display: grid; gap: 10px; overflow-x: auto; }
+.lzn .lzn-stack { display: grid; gap: 8px; }
+.lzn .lzn-stack svg { max-width: 100%; height: auto; }
+.lzn .lzn-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.lzn .lzn-table td, .lzn .lzn-table th { overflow-wrap: anywhere; }
+
+/* readouts and controls */
+.lzn .lzn-readout { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 0; }
+.lzn .lzn-readout > div { padding: 8px 10px; background: var(--deep); border: 1px solid rgba(142, 197, 224, 0.3); border-radius: 8px; min-width: 0; }
+.lzn .lzn-readout dt { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--ice); }
+.lzn .lzn-readout dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.lzn .lzn-steps, .lzn .lzn-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lzn .lzn-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.lzn .lzn-ctl-grid--4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+.lzn .lzn-toggle[aria-pressed="true"] { background: rgba(142, 197, 224, 0.18); border-color: var(--ice); color: var(--ink); }
+.lzn .lzn-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.lzn .lzn-sliderbox { display: grid; grid-template-columns: 1fr 6.5em; gap: 8px; align-items: center; }
+.lzn .lzn-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lzn .lzn-box { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.lzn .lzn-box { width: 100%; font-family: var(--f-mono); }
+.lzn .lzn-box:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+/* the kit's quantity boxes, in this lab */
+.lzn .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.lzn .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.lzn .ls-top .ls-back, .lzn .ls-skip, .lzn .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.lzn .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.lzn .ls-range { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.lzn .lzn-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.lzn .lzn-draw--strip, .lzn .lzn-draw--bars { max-width: 640px; }
+.lzn .lzn-draw--vec { max-width: 460px; }
+.lzn .lzn-bg { fill: var(--paper); }
+.lzn .lzn-draw text { fill: var(--line); font-family: var(--f-mono); }
+.lzn .lzn-svg-small { font-size: 11px; }
+.lzn .lzn-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.lzn .lzn-mid { text-anchor: middle; }
+.lzn .lzn-end { text-anchor: end; }
+.lzn .lzn-ground { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.lzn .lzn-deck { fill: rgba(154, 107, 63, 0.35); stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-path { fill: none; stroke: var(--sky); stroke-width: 2; stroke-dasharray: 6 5; }
+.lzn .lzn-track { stroke: var(--line); stroke-width: 2; }
+.lzn .lzn-tick { stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-axis { stroke: rgba(16, 26, 32, 0.45); stroke-width: 1; }
+.lzn .lzn-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.lzn .lzn-arrow polygon { fill: var(--line); }
+.lzn .lzn-arrow--plus line { stroke: var(--sky); stroke-width: 2; }
+.lzn .lzn-arrow--plus polygon { fill: var(--sky); }
+.lzn .lzn-arrow--v line { stroke: var(--hi); stroke-width: 3; }
+.lzn .lzn-arrow--v polygon { fill: var(--hi); }
+.lzn .lzn-arrow--sum line { stroke: var(--line); stroke-width: 3.5; stroke-dasharray: 9 4; }
+.lzn .lzn-leg { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.lzn .lzn-bar { fill: rgba(194, 65, 12, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-bar--ghost { fill: none; stroke-dasharray: 6 4; }
+/* the graphs (plot.js on the dark ground) */
+
+/* ---------- opening art ---------- */
+.lzn .lzn-open-fig { margin: 0; }
+.lzn .lzn-open-fig figcaption { margin-top: 6px; }
+.lzn .lzn-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(142, 197, 224, 0.35); border-radius: 6px; }
+.lzn .lzn-open-notes { margin-top: 12px; }
+
+/* ---------- the Run Report ---------- */
+.lzn .lzn-ls, .lzn .lzn-ls * { min-width: 0; }
+.lzn .lzn-ls section { margin: 14px 0; }
+.lzn .lzn-ls > .lzn-noprint { margin-bottom: 18px; }
+.lzn .lzn-ls-jump { margin: 10px 0; }
+.lzn .lzn-ls-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.lzn .lzn-ls-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+/* Line Sheet rows: the label wraps, the answer keeps room for a value with its unit (a long label never squeezes the answer to one letter a line). */
+.lzn .lzn-table th { white-space: normal; }
+.lzn .lzn-table td { min-width: 7.5em; }
+.lzn .lzn-ls--engineer .lzn-ls-grid { grid-template-columns: 1fr; }
+.lzn .lzn-ls-note { margin: 8px 0; }
+.lzn .lzn-ls-note-h { margin: 0; font-weight: 600; }
+.lzn .lzn-sources a { overflow-wrap: anywhere; }
+
+
+
+/* ---------- this lab's drawings ---------- */
+.lzn .lzn-toggle, .lzn .lzn-preset { min-height: 44px; min-width: 44px; }
+.lzn .lzn-live { min-height: 0; }
+.lzn .lzn-draw--full, .lzn .lzn-draw--jump { max-width: 760px; }
+.lzn .lzn-draw--ramp { max-width: 520px; }
+.lzn .lzn-draw--drop { max-width: 360px; }
+.lzn .lzn-snow { fill: var(--snow); }
+.lzn .lzn-path--hi { stroke-width: 3; stroke-dasharray: none; }
+.lzn .lzn-touch { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-pole { stroke: var(--line); stroke-width: 2; }
+.lzn .lzn-pole--hi { stroke: var(--hi); stroke-width: 3.5; }
+.lzn .lzn-gate { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.lzn .lzn-dim { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.lzn .lzn-dot { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-ball { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.lzn .lzn-strobe { fill: var(--sky); stroke: var(--line); stroke-width: 1; }
+.lzn .lzn-proj { stroke: rgba(16, 26, 32, 0.35); stroke-width: 1; stroke-dasharray: 2 3; }
+.lzn .lzn-proj-axis { stroke: var(--line); stroke-width: 1.5; }
+.lzn .lzn-proj-dot { fill: var(--line); }
+.lzn .lzn-filmer { stroke: var(--sky); stroke-width: 3; stroke-dasharray: 8 4; }
+.lzn .lzn-row { stroke: rgba(16, 26, 32, 0.15); stroke-width: 1; }
+.lzn .lzn-grid { stroke: rgba(16, 26, 32, 0.14); stroke-width: 1; }
+.lzn .lzn-grid--major { stroke: rgba(16, 26, 32, 0.32); }
+.lzn .lzn-arrow--t line { stroke: var(--sky); stroke-width: 3; }
+.lzn .lzn-arrow--t polygon { fill: var(--sky); }
+.lzn .lzn-arrow--time line { stroke: var(--rock); stroke-width: 1.5; }
+.lzn .lzn-arrow--time polygon { fill: var(--rock); }
+.lzn .lzn-cell { fill: none; stroke: var(--line); stroke-width: 1; }
+.lzn .lzn-cell--slope { fill: rgba(29, 92, 140, 0.45); stroke-width: 2; stroke-dasharray: 3 2; }
+.lzn .lzn-pointer { fill: var(--hi); stroke: var(--line); }
+/* the graphs (plot.js on the dark ground) */
+.lzn .ms-line.lzn-l-x, .lzn .ms-line.lzn-l-v, .lzn .ms-line.lzn-l-a { stroke: var(--ice); stroke-width: 2.5; }
+.lzn .ms-line.lzn-l-tan { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 8 5; }
+.lzn .ms-line.lzn-l-chord { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 4; }
+.lzn .ms-mark.lzn-m-tan { fill: var(--gold); }
+.lzn .ms-mark.lzn-m-chord { fill: var(--ink); }
+.lzn .ms-vline.lzn-cursor { stroke: var(--gold); stroke-width: 1.5; }
+.lzn .ms-hline.lzn-zero { stroke: var(--soft); stroke-width: 1; }
+.lzn .ms-poly.lzn-p-pos { fill: rgba(142, 197, 224, 0.3); stroke: var(--ice); stroke-width: 1; }
+.lzn .ms-poly.lzn-p-alt { fill: rgba(232, 188, 78, 0.22); stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+/* the equation picker */
+.lzn .lzn-fieldset { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; margin: 0; min-width: 0; }
+.lzn .lzn-select { min-height: 44px; max-width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.lzn .lzn-select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lzn .lzn-check { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; }
+.lzn .lzn-check input { width: 20px; height: 20px; }
+.lzn .lzn-pick { margin: 8px 0 0; padding: 8px 10px; background: var(--deep); border-radius: 6px; font-family: var(--f-mono); }
+/* The three levels: the Engineer bench and the level panels. */
+.lzn .lzn-bench > summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: pointer; }
+.lzn .lzn-bench[open] > summary { margin-bottom: 8px; }
+.lzn .lzn-tag-engineer { border-color: var(--gold); color: var(--gold); }
+.lzn .lzn-plain { margin: 10px 16px; padding-left: 18px; }
+.lzn .lzn-plain li + li { margin-top: 4px; }
+.lzn .ms-level-block .ls-small { margin: 6px 16px 12px; }
+.lzn .lzn-eng-list { margin: 8px 0; padding-left: 18px; }
+/* the Line Sheet */
+.lzn .lzn-ls-top-notes { margin: 6px 0 10px; }
+.lzn .lzn-ls--engineer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--rule); }
+
+@media (max-width: 640px) {
+  .lzn .lzn-svg-small { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lzn .lzn-draw *, .lzn .lzn-stack * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the jump across the top with disclaimers 1, 2 and 3, five blocks in two columns, then the written answers and the sources; the Engineer page prints on its own page. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .lzn .ls-top, .lzn .ms-crumbs, .lzn .ls-section-foot, .lzn .lzn-noprint, .lzn .ms-mission > .ls-section-head, .lzn .ls-skip, .lzn .lzn-bench, .lzn .ms-level-block { display: none; }
+  .lzn .lzn-ls--engineer { break-before: page; page-break-before: always; margin: 0; padding: 0; border: 0; }
+  .lzn, .lzn .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .lzn, .lzn .ls-wrap, .lzn .ls-main, .lzn .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .lzn .lzn-ls, .lzn .lzn-ls h2, .lzn .lzn-ls h3, .lzn .lzn-ls p, .lzn .lzn-ls b, .lzn .lzn-ls span, .lzn .lzn-ls th, .lzn .lzn-ls td, .lzn .lzn-ls a, .lzn .lzn-ls li, .lzn .lzn-ls .ls-kicker, .lzn .lzn-ls .ls-small { color: #000 !important; }
+  .lzn .lzn-ls h2 { font-size: 13pt; margin: 0 0 2px; }
+  .lzn .lzn-ls h3 { font-size: 9.5pt; margin: 2px 0; }
+  .lzn .lzn-ls p, .lzn .lzn-ls th, .lzn .lzn-ls td, .lzn .lzn-ls li { font-size: 7.5pt; line-height: 1.15; }
+  .lzn .lzn-ls section { margin: 3px 0 0; break-inside: avoid; }
+  .lzn .lzn-ls-jump { margin: 2px 0; }
+  .lzn .lzn-ls-jump .lzn-draw { max-height: 1.3in; width: auto; margin: 0 auto; background: #fff; }
+  .lzn .lzn-ls .lzn-bg { fill: #fff; }
+  .lzn .lzn-ls .lzn-snow { fill: #eee; }
+  .lzn .lzn-ls-grid { grid-template-columns: 1fr 1fr; gap: 0.06in 0.18in; }
+  .lzn .lzn-ls--engineer .lzn-ls-grid { grid-template-columns: 1fr; }
+  .lzn .lzn-ls-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .lzn .lzn-ls .ms-line { stroke: #000 !important; }
+  .lzn .lzn-ls .ls-small, .lzn .lzn-ls .ls-kicker { font-size: 7pt; }
+  .lzn .lzn-ls .ls-table-wrap { overflow: visible; }
+  .lzn .lzn-ls .ls-table th, .lzn .lzn-ls .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .lzn .lzn-ls .ls-table td *, .lzn .lzn-ls .ls-table th * { font-size: inherit; }
+  .lzn .lzn-ls-notes { columns: 2; column-gap: 0.18in; }
+  .lzn .lzn-ls-notes h3 { column-span: all; }
+  .lzn .lzn-ls-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen). */
+  .lzn .lzn-ls .lzn-written { font-size: 7pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .lzn .lzn-ls .lzn-sources li { margin: 0; font-size: 6.5pt; }
+  .lzn .lzn-ls .lzn-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
+  .lzn .lzn-ls .lzn-notes p { font-size: 6.5pt; line-height: 1.12; margin: 0 0 2px; }
+}

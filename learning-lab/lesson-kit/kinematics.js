@@ -22,6 +22,12 @@
 //   position(vx, vy, t, g)             { x, y };  velocity(vx, vy, t, g)  { x, y }
 //   touchdownOnLine(vx, vy, g, m, x0)  where the path meets the line y = m(x − x0) (a landing slope from x0): the
 //                                      quadratic's larger root → { t, x, y }, or null if they never meet
+//   touchdownOnProfile(vx, vy, g, points)  the first touchdown on a ground profile of straight pieces: points is a
+//                                      polyline [{ x, y }, …] in order of x from the launch point's x (the last point
+//                                      may have x = Infinity: a level run-out). For each piece it solves
+//                                      ½g t² + (m vx − vy) t + (y_p − m x_p) = 0 and keeps roots with t > 0 whose
+//                                      x = vx t lies on the piece → the earliest { t, x, y, seg } (seg: the piece's
+//                                      index; a touchdown on a vertex is reported once, on the earlier piece), or null
 
 export const G = 9.8;
 
@@ -117,4 +123,21 @@ export function touchdownOnLine(vx, vy, g, m, x0) {
   const t = (-B + Math.sqrt(disc)) / (2 * A);
   if (!(t > 0)) return null;
   return { t, ...position(vx, vy, t, g) };
+}
+export function touchdownOnProfile(vx, vy, g, points) {
+  let best = null;
+  for (let i = 0; i < points.length - 1; i++) {
+    const p = points[i], q = points[i + 1];
+    const m = isFinite(q.x) ? (q.y - p.y) / (q.x - p.x) : 0;
+    // vy t − g t²/2 = p.y + m(vx t − p.x)  →  (g/2) t² + (m vx − vy) t + (p.y − m p.x) = 0
+    const A = g / 2, B = m * vx - vy, C = p.y - m * p.x, disc = B * B - 4 * A * C;
+    if (disc < 0) continue;
+    for (const t of [(-B - Math.sqrt(disc)) / (2 * A), (-B + Math.sqrt(disc)) / (2 * A)]) {
+      if (!(t > 1e-9)) continue;
+      const x = vx * t;
+      if (x < p.x - 1e-9 || x > q.x + 1e-9) continue;
+      if (!best || t < best.t - 1e-12) best = { t, x, y: vy * t - g * t * t / 2, seg: i };
+    }
+  }
+  return best;
 }

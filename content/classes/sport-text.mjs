@@ -65,6 +65,7 @@ export const SPORT_TEXT = {
     'phys1.introduction-to-physics.systems': 'Describe a skier and their skis as a physical system of interacting parts',
     'phys1.introduction-to-physics.physics-of-the-bike': 'Name the physics each piece of ski equipment depends on',
     'phys1.introduction-to-physics.branches': 'Name the main branches of physics and connect each to skiing',
+    'phys1.accelerated-motion.multi-stage': 'Solve a motion in stages, such as speeding up down an inrun and then slowing on a run-out, where one stage’s final speed is the next stage’s starting speed',   // Landing Zone spec B8 (approved 2026-12-17)
     'phys1.projectile-motion.predict-landing': 'Predict where a skier lands, including on a sloped landing',
     'phys1.newtons-laws.third-law': 'Identify action-reaction pairs, such as ski and snow',
     'phys1.free-body-diagrams.free-body': 'Draw a free-body diagram for a skier',

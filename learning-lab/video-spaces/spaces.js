@@ -43,6 +43,15 @@ export const SPACES = [
     ['air', 3, 'fbf-p-3', 'Meeting the landing', 'How closely does the bike’s direction match the slope where it lands?', 'Side on, at the landing: a rider touching down on the downslope.'],
     ['engineer', 1, 'fbf-e-1', 'A full run, start to stop', 'Split the run into stages. In which ones is the acceleration constant, or close to it?', 'One continuous shot of a full run: roll-in, jump, landing and braking to a stop.']
   ]),
+  // Landing Zone (Mathlete Ski): the first spaces in a Ski lab. The owner films their own skiers, in ordinary riding they already do.
+  ...lab('kinematics', 'landing-zone', [
+    ['trap', 1, 'lzn-t-1', 'Average over a short stretch', 'Pick two marks on the snow. How long does the skier take between them?', 'Side on, camera still: a skier gliding past two marks a measured distance apart.'],
+    ['graphs', 1, 'lzn-g-1', 'A lap you can graph', 'Where is the skier speeding up, steady and slowing down?', 'One continuous side-on shot of a skier on a gentle run-out from glide to stop.'],
+    ['inrun', 1, 'lzn-c-1', 'Speeding up, then slowing down', 'Where does the speed grow, and where does it shrink?', 'Side on: a skier on an inrun, then slowing to a stop on the flat.'],
+    ['arrows', 1, 'lzn-v-1', 'Where the velocity points', 'Freeze at the lip. Which way does the velocity arrow point?', 'Side on, close up: a skier leaving the lip of a small jump.'],
+    ['zones', 1, 'lzn-z-1', 'Across and up, separately', 'Watch only the forward motion, then only the up-and-down. Which changes in the air?', 'Side on, camera still: a whole small jump from takeoff to landing, full arc in frame.'],
+    ['challenge', 1, 'lzn-e-1', 'One run, start to stop', 'Split the run into stages. Where is the acceleration constant, or close to it?', 'One continuous shot: start, inrun, jump, landing and run-out stop.']
+  ]),
   ...lab('forces-and-newtons-laws', 'newtons-laws', [
     ['forces', 1, null, 'Pushes and pulls on a rider', 'Name everything that touches the bike and rider. What else pulls on them without touching?', 'A rider rolling, braking and turning in one shot.'],
     ['second-law', 1, null, 'Same rider, harder push', 'Which start has the greater acceleration? What did the rider change?', 'Side on: two starts from the same line, one gentle and one at full effort.'],

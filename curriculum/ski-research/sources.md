@@ -15,3 +15,15 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 
 - [F1–F10: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://arxiv.org/abs/1611.04448)
 - [F11–F15: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
+
+## Landing Zone
+
+- [F1–F9: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering](https://link.springer.com/article/10.1007/s12283-015-0182-6/fulltext.html)
+- [F10–F15: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://ar5iv.labs.arxiv.org/html/1611.04448)
+- [F16–F17: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
+- [Careers: Terrain Park Crew (one employer’s listing)](https://recruiting.paylocity.com/recruiting/jobs/Details/383834)
+- [Careers: O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
+- [Careers: O*NET 19-2012.00, Physicists](https://www.onetonline.org/link/summary/19-2012.00)
+- [K5, K6: FIS, Jumping Hills Construction Norm 2018 (Engineer material only)](https://assets.fis-ski.com/f/252177/5ba64e29f2/construction-norm-2018-2.pdf)
+- [K8: FIS, Jumping hill inspection report template (Engineer material only)](https://assets.fis-ski.com/f/252177/x/8566a20741/ddmmyy_place_hs_inspection-report.docx)
+- [K9: FIS Official Results, World Cup Bischofshofen, 6 Jan 2018 (Engineer material only)](https://assets.fis-ski.com/f/252177/c2d7f6dfe2/2018jp3066rl.pdf)
