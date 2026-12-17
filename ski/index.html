@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20">
-<link rel="stylesheet" href="css/lab.css?v=22">
+<link rel="stylesheet" href="css/lab.css?v=23">
+<link rel="stylesheet" href="css/carousel.css?v=7">
 <link rel="stylesheet" href="css/classes.css?v=11">
 </head>
 <body class="lab lab--ski">
@@ -57,14 +58,26 @@
      content/tool-details/. Until a ski tool is live, the grid shows the
      tools in development. Everything outside the markers is hand-edited.
      ============================================================ -->
-<header class="page-head lab-head lab-home-head" id="top">
+<header class="page-head lab-head lab-home-head lab-home-head--center lab-home-head--video lab-home-head--photo" id="top">
+  <!-- The hero photo: the owner's photo of a skier on a rail (assets/photos/Ski/mathleteSkiMain.JPG, owner 2026-12-16),
+       as web copies without metadata in assets/ski/. It's decorative; the scrim from the MTB home's video hero keeps the logo readable. -->
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-photo" src="assets/ski/hero-1920.jpg" srcset="assets/ski/hero-960.jpg 960w, assets/ski/hero-1920.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
+  </div>
   <svg class="contour-field" viewBox="0 0 1100 420" preserveAspectRatio="none" aria-hidden="true">
     <path d="M-20,60 C 180,20 320,100 500,60 C 680,20 820,90 1120,50" fill="none" stroke-opacity="0.08" stroke-width="1"/>
     <path d="M-20,190 C 220,150 340,220 540,180 C 720,145 880,210 1120,175" fill="none" stroke-opacity="0.22" stroke-width="1"/>
     <path d="M-20,330 C 260,300 380,360 580,325 C 760,295 920,345 1120,310" fill="none" stroke-opacity="0.06" stroke-width="1"/>
   </svg>
   <div class="wrap">
-    <h1 class="lab-home-title"><img class="hero-logo" src="assets/mathlete-ski-logo.png" alt="Mathlete Ski" width="1400" height="290"></h1>
+    <div class="hero-brand">
+      <div class="hero-id">
+        <!-- The owner's Mathlete Ski wordmark (assets/photos/Ski/Mathlete SKI Athletic Wordmark.png, 2026-12-16), made like the
+             MTB logo: black made transparent, a thin black outline added, trimmed and sized to 1400 px. -->
+        <h1 class="lab-home-title"><img class="hero-logo" src="assets/mathlete-ski-logo.png?v=2" alt="Mathlete Ski" width="1400" height="303"></h1>
+        <p class="hero-slogan">Math. Applied to Your Passion.</p>
+      </div>
+    </div>
     <div class="hero-actions">
       <a class="button" href="ski/#tools" data-track="lab_cta_ski_hero">See the tools</a>
       <a class="read-link hero-link" href="ski/classes/" data-track="lab_cta_ski_courses">Courses <span aria-hidden="true">&rarr;</span></a>
