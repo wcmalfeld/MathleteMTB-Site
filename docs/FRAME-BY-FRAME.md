@@ -88,6 +88,24 @@ Built from `lesson-specifications/approved/physics/physics-u2-kinematics-addendu
 - **Model:** the "Engineer level" section of `logic/model.js` derives every new number (Clip 02 and Clip 03 givens included). The new misconception codes (29) form an eighth slip group, "engineer".
 - **Kit:** `missions.js` gained levels (`LAB.levels`, `ctx.level()`, `ctx.levelBlock()`) and optional missions (`optional: true`); see `LESSON-KIT.md`. The shared tutor panel (`dream-line-project/components/shared.js`) gained an optional `groupOf` for ids outside any mission.
 
+## The photos (2026-12-16)
+
+The owner chose six photos and a new unit cover from the Frame by Frame photo pack ("add your picks to the lab and use that cover"). This changes the spec's B5, which said "No photos".
+
+| Where | Photo | Credit |
+|---|---|---|
+| Lesson 1, Frame Count | one racer, two moments (a pair) | Luigi Mengato, CC BY 2.0 |
+| Lesson 2, The Graphs | a jump line in Innsbruck | Simon Legner, CC BY-SA 4.0 |
+| Lesson 3, The braking bench | a racer up on the front wheel | _morgado, CC BY 2.0 |
+| Lesson 4, Arrows | a rider leaving a wooden lip | _morgado, CC BY 2.0 |
+| Lesson 5, Air Time | a side-on slopestyle gap | Antoine Lamielle, CC BY-SA 4.0 |
+| Unit 2 card on the Physics page | two riders upside down over one gap | Antoine Lamielle, CC BY-SA 4.0 |
+
+- **Code:** `components/photos.js`. Credits are under References on the lesson board, and on the unit card for the cover (`coverCredit` in `activities.mjs`).
+- **Files:** `assets/photos/Physics/frame-by-frame/`, cropped, resized and stripped of metadata. The crops leave out the spectators (Lessons 1 and 5), a sponsor banner (Lesson 3) and the Gore-Tex name on a flag (cover; the flag's tip still shows). A small Gore-Tex flag remains in Lesson 5's photo.
+- **Honesty:** the photos are labelled real, not Copperline or Clip 01, and nothing is measured from them. They don't print on the Run Report.
+- The old cover (`assets/photos/Physics/frame-by-frame-air.jpg`, the owner's photo) is kept but no longer used.
+
 ## Setup SQL
 
 The owner re-runs `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabase/rewards.sql`. After Addendum 1, only `supabase/curriculum.sql` changed (33 new question kinds).

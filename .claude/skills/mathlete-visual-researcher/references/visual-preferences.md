@@ -17,6 +17,8 @@ A single choice is a data point, not a rule. A preference becomes a pattern only
 | 2026-12-16 | Center Line (lab) | Placed photo 4 (frame in a builder's jig) and photo 6 (part-built steel frame) | The owner picked both from the pack |
 | 2026-12-16 | Center Line (hero) | Turned down the US Marine Corps desert trail rider as the cover | "I want it to be more freeridey, more core and steeze" |
 | 2026-12-16 | Center Line (hero) | Chose Damien Guiot's photo of Thomas Genon no-handed over big Vosges dirt jumps, **accepting the photographer's small watermark** | "Sure, that works": a one-off exception to the no-watermark rule, not a pattern |
+| 2026-12-16 | Frame by Frame (cover) | Chose the recommended cover: two slopestyle riders upside down over one gap (Antoine Lamielle, wm:66988817) | "use that cover" |
+| 2026-12-16 | Frame by Frame (lab) | Placed the recommended photos 02, 03, 05, 06, 08 and 09 | "add your picks to the lab" |
 
 ## Preferred photographers, events and styles
 

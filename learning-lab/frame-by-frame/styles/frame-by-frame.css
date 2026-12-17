@@ -160,7 +160,12 @@
 .fbf .ms-level-block .ls-small { margin: 6px 16px 12px; }
 .fbf .fbf-rr-pages > .fbf-rr + .fbf-rr { margin-top: 32px; padding-top: 24px; border-top: 1px dashed var(--rule); }
 .fbf .fbf-eng-list { margin: 8px 0; padding-left: 18px; }
+/* Photos (components/photos.js) */
+.fbf .fbf-photo { max-width: 720px; margin: 14px 0; }
+.fbf .fbf-pair { max-width: 720px; margin: 14px 0; }
+.fbf .fbf-pair-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 @media print {
+  .fbf .ms-photo { display: none; }
   .fbf .ls-top, .fbf .ms-crumbs, .fbf .ls-section-foot, .fbf .fbf-noprint, .fbf .ms-mission > .ls-section-head, .fbf .ls-skip { display: none; }
   .fbf, .fbf .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
   .fbf, .fbf .ls-wrap, .fbf .ls-main, .fbf .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }

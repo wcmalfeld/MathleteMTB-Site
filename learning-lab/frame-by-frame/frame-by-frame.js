@@ -28,6 +28,7 @@ import { CREW, FICTION_NOTE, PHYSICS_NOTE, MODEL_NOTE, FILM_NOTE, TRACKER_FACT, 
   FPS, GATES, GATE_T, GATE_FRAMES, V_TOP, DROP, RUN, DROPIN, RUN_IN, S_TAKE, T_TAKE, sAt, STOP, RAMP, RUN_VEC, START_TO_LIP, TAKEOFF, V_OUT, T_UP, AIR_T, PEAK, RANGE, KNUCKLE, GLOVE, GLOVE_T, G_CLIP, G, mag, below, N, Q as qt } from './logic/model.js';
 import { frameScrubber, graphBench, brakingBench, dropTool, equationPicker, vectorBoard, airFrames, jumpLabCard, notes, voice, FIGS } from './components/labs.js';
 import { openingArt, runReport } from './components/sheet.js';
+import { photo, cornerPair, photoCredits, PHOTO_NOTE } from './components/photos.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
 import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dream-line-project/components/labs.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
@@ -135,7 +136,7 @@ function framesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-m-1', 'Lesson 1 · frame count', 'Frame Count', objectives(ctx, ['Tell distance from displacement, and speed from velocity, on the clip’s run-out', 'Turn frame counts into time and calculate an average speed or velocity', 'Estimate the velocity at one instant from frames close on either side of it', 'Calculate an acceleration, including a negative one when the rider brakes', 'Choose a positive direction and give each velocity and acceleration its sign']),
-      plainWords(ctx, 'frames'), Pa(HOOKS.frames), facts(TRACKER_FACT), notes(FILM_NOTE), facts(PHONE_FACT), units(ctx), wb(ctx, 'frames'), wb(ctx, 'position')),
+      plainWords(ctx, 'frames'), Pa(HOOKS.frames), facts(TRACKER_FACT), notes(FILM_NOTE), facts(PHONE_FACT), cornerPair(), units(ctx), wb(ctx, 'frames'), wb(ctx, 'position')),
     act(ctx, 'fbf-m-2', 'Activity', 'The frame scrubber', wb(ctx, 'velocity'),
       predict(ctx, 'inst', { prompt: `Between frames 240 and 480 (1.0 s to 2.0 s) the rider covers ${N(sAt(2) - sAt(1))} m. At frame 480 itself, is the rider going faster than, slower than, or the same as ${N(sAt(2) - sAt(1))} m/s?`,
         options: [{ id: 'faster', text: 'Faster', right: true }, { id: 'slower', text: 'Slower', right: false }, { id: 'same', text: 'The same', right: false }],
@@ -159,7 +160,7 @@ function graphsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-g-1', 'Lesson 2 · the graphs', 'The Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, including a tangent’s slope', 'Read velocity and acceleration from a velocity–time graph', 'Find a displacement from the area under a velocity–time graph', 'Pick or sketch the matching x–t, v–t and a–t graphs for a stretch of the run']),
-      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), recap('Recap from Algebra 1: ', '../slope-lab/', 'Map the Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
+      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), photo('line'), recap('Recap from Algebra 1: ', '../slope-lab/', 'Map the Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
     act(ctx, 'fbf-g-2', 'Activity', 'The graph bench',
       predict(ctx, 'areas', { prompt: `On the v–t graph, the drop-in is a sloped line and the run-in is level. They last ${N(DROP.t)} s and ${N(RUN.t)} s. Did the rider cover more ground on the drop-in, on the run-in, or the same on each?`,
         options: [{ id: 'drop', text: 'The drop-in', right: false }, { id: 'run', text: 'The run-in', right: false }, { id: 'same', text: 'The same', right: true }],
@@ -184,7 +185,7 @@ function brakesPage(ctx) {
   const out = [
     act(ctx, 'fbf-c-1', 'Lesson 3 · speed up, slow down', 'Speed Up, Slow Down', objectives(ctx, ['Choose the constant-acceleration equation that fits what you know and what you’re asked', 'Calculate a stopping distance, and explain why doubling the speed quadruples it', 'Solve free-fall problems with g = 9.8 m/s², and measure g from the clip’s frames', 'Solve a two-stage run by carrying the speed from one stage to the next']),
       plainWords(ctx, 'brakes'), Pa(HOOKS.brakes), wb(ctx, 'equations'), sim('Equation picker', equationPicker(ctx)), Qs(ctx, ['c-choose', 'c-dropin-v', 'c-dropin-x'])),
-    act(ctx, 'fbf-c-2', 'Activity', 'The braking bench', wb(ctx, 'stopping'),
+    act(ctx, 'fbf-c-2', 'Activity', 'The braking bench', photo('brake'), wb(ctx, 'stopping'),
       predict(ctx, 'double', { prompt: `The rider stops in ${N(STOP.dx)} m from ${N(V_TOP)} m/s. With the same brakes, how far from ${N(2 * V_TOP)} m/s?`,
         options: [15, 22.5, 30, 60].map(d => ({ id: 'd' + d, text: `${N(d)} m`, right: Math.abs(d - 4 * STOP.dx) < 1e-9 })),
         reveal: () => [explain('Worked example: the stop', [`Given: v₀ = ${N(V_TOP)} m/s, v = 0, a = ${N(STOP.a)} m/s² (positive is forward).`, 'Wanted: Δx. No time is given, so use v² = v₀² + 2aΔx.',
@@ -209,7 +210,7 @@ function vectorsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-v-1', 'Lesson 4 · arrows', 'Arrows', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into horizontal and vertical components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and direction']),
-      plainWords(ctx, 'vectors'), Pa(HOOKS.vectors), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), wb(ctx, 'components')),
+      plainWords(ctx, 'vectors'), Pa(HOOKS.vectors), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), photo('takeoff'), wb(ctx, 'components')),
     act(ctx, 'fbf-v-2', 'Activity', 'The vector board',
       predict(ctx, 'straight', { prompt: `The rider rode ${N(DROPIN.dx)} m down the drop-in and ${N(RUN_IN)} m along the run-in. Is the straight-line distance from the start to the lip ${N(S_TAKE)} m, less, or more?`,
         options: [{ id: 'same', text: `${N(S_TAKE)} m`, right: false }, { id: 'less', text: 'Less', right: true }, { id: 'more', text: 'More', right: false }],
@@ -240,7 +241,7 @@ function airPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-p-1', 'Lesson 5 · air time', 'Air Time', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in Jump Lab', 'Explain how takeoff speed and angle change the airtime and range']),
-      plainWords(ctx, 'air'), Pa(HOOKS.air), jumpProfile(), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
+      plainWords(ctx, 'air'), Pa(HOOKS.air), photo('gap'), jumpProfile(), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
     act(ctx, 'fbf-p-2', 'Activity', 'The air frames',
       predict(ctx, 'gaps', { prompt: 'In the air, the frames show the rider’s x every 48 frames. Do the gaps between those positions grow, shrink or stay the same?',
         options: [{ id: 'grow', text: 'Grow', right: false }, { id: 'shrink', text: 'Shrink', right: false }, { id: 'same', text: 'Stay the same', right: true }],
@@ -338,7 +339,7 @@ export const LAB = {
     art: opening
   },
   board: { title: 'The editing bench', hook: 'Five lessons, one clip. Each lesson earns a badge; all five unlock the final, Ride-Data Analyst. The Engineer benches and Clip 03 are optional, for the Lead Analyst badge.',
-    extra: ctx => el('div', null, engineerCard(ctx), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission', groupOf: engineerGroup })), refsNote: FICTION_NOTE, refs: REFS },
+    extra: ctx => el('div', null, engineerCard(ctx), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission', groupOf: engineerGroup })), refsNote: FICTION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   levels: LEVELS,
   levelsNote: 'The lessons, their badges and the final are the same at every level. The level only changes which extra panels start open: “In plain words” at Explore, “Go deeper” and the Engineer bench at Engineer. Switch any time with the Level buttons at the top.',
   missions: [...MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })), { ...CHALLENGE, hook: HOOKS.engineer }],

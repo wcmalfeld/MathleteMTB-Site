@@ -15,6 +15,7 @@
 //
 // cover: a photo for the unit card on the course page (optional; one the lab
 //        already shows). Without one, the card shows the lab's name.
+// coverCredit: [text, url], shown on the card when the photo's licence asks for credit.
 //
 // tracking: how the activity reports student attempts (optional).
 //   gameId:    the game id used with js/progress.js
@@ -1561,7 +1562,8 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/frame-by-frame/',
-    cover: 'assets/photos/Physics/frame-by-frame-air.jpg',   // the owner's photo: a rider in the air over a dirt jump line, mountains behind
+    cover: 'assets/photos/Physics/frame-by-frame/cover-two-riders.jpg',   // two slopestyle riders upside down over one gap (owner 2026-12-16)
+    coverCredit: ['Photo: “2017-07 Natural Games Slopestyle 13” by Antoine Lamielle, CC BY-SA 4.0, cropped', 'https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_13.jpg'],
     image: null,
     home: 'phys1.kinematics',
     leadsOn: ['phys1.projectile-motion'],

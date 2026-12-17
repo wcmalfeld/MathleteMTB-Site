@@ -338,7 +338,8 @@ function unitCard(c, u, v) {
             <a class="button" href="${esc(open(main))}">${main.type === 'lesson' ? 'Start the lesson' : 'Launch ' + (main.type === 'lab' ? 'lab' : 'activity')} <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> ${esc(main.title)}</span></a>${also.length ? `
             <p class="cls-ucard-also">${also.join(' &middot; ')}</p>` : ''}
           </div>
-          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary>${topicLinks}</details>
+          <details class="cls-ucard-more"><summary>What you’ll learn in this unit</summary>${topicLinks}</details>${main.cover && main.coverCredit ? `
+          <p class="cls-ucard-also"><a href="${esc(main.coverCredit[1])}">${esc(main.coverCredit[0])}</a></p>` : ''}
         </div>
       </li>`;
 }
