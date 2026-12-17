@@ -61,7 +61,15 @@ const recap = (t, href, label) => el('p', { class: 'ls-small lzn-recap' }, t, el
 // A short written answer. Saving it refreshes the page's live parts (a bench's status, the Lead Line Analyst note).
 const write = (ctx, id) => {
   const w = writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
-  const ta = w.querySelector && w.querySelector('textarea');
+  const ta = w.querySelector && w.querySelector('textarea'), sample = w.querySelector && w.querySelector('details');
+  // The sample opens only once the student has saved an answer of their own (spec A7: "shown after submitting").
+  if (sample) {
+    const wait = el('p', { class: 'ls-small lzn-sample-wait' }, 'Save your own answer first; then a sample response appears here to compare with.');
+    sample.before(wait);
+    const gate = () => { const saved = String(ctx.progress.written(id) || '').trim() !== ''; sample.hidden = !saved; wait.hidden = saved; if (!saved) sample.open = false; };
+    gate();
+    if (ta) ta.addEventListener('change', gate);
+  }
   if (ta) ta.addEventListener('change', () => ctx.refresh());
   return w;
 };
@@ -105,7 +113,7 @@ const LEVEL_TEXT = {
     words: 'projectile, takeoff, no pop, airtime, peak, knuckle, deck, landing slope, flat bottom, touchdown',
     deeper: [['The window’s edges.', `The low edge is where the lip-height range equals the deck: v² sin 36° ÷ g = ${N(DECK)} m. The high edge is where the path passes through the bottom of the slope: put x = ${N(SLOPE_END)} m and y = −${N(DROP)} m into F3’s y(x) and solve for v.`],
       ['Run it backwards.', 'From a peak time on the 50 frames-per-second camera, v_y = g × t_peak, then v = v_y ÷ sin 18°.'],
-      ['When the model breaks.', 'Drag pushes against the velocity: it slows vₓ, lowers the peak and makes the way down steeper than the way up. Researchers ignore it “at about the 10 % level” for jumps under about 12 m (F2), but ski-jumping hills are designed with “air resistance and lift coefficients” (K5). The brief’s drag-free check of a World Cup takeoff lands about 54 m down the hill; that round’s real jumps went 97.5–132.5 m (K9).'],
+      ['When the model breaks.', 'Drag pushes against the velocity: it slows vₓ, lowers the peak and makes the way down steeper than the way up. Researchers ignore it “at about the 10 % level” for jumps under about 12 m (F2), but ski-jumping hills are designed with “air resistance and lift coefficients” (K5). Our own drag-free check of a World Cup takeoff lands about 54 m down the hill; that round’s real jumps went 97.5–132.5 m (K9).'],
       ['', 'This is physics, not advice on speed or on building jumps.']]
   }
 };

@@ -43,6 +43,16 @@ const toggle = (label, on, onChange) => { const b = button(label, () => { on = !
 const speedNote = () => notes(SPEED_NOTE);
 const cos = d => Math.cos(d * RAD), sin = d => Math.sin(d * RAD);
 // An SVG arrow from (x1, y1) to (x2, y2) in screen units, with a drawn head.
+// A drawing's frame. On a phone the drawing keeps a minimum width (styles: .lzn-draw-frame) so its labels stay
+// readable, and the frame scrolls sideways; it takes keyboard focus (to scroll with the arrow keys) only while it overflows.
+function frame(drawing) {
+  const f = el('div', { class: 'lzn-draw-frame' }, drawing);
+  const fit = () => { const over = f.scrollWidth > f.clientWidth + 1;
+    if (over) { f.tabIndex = 0; f.setAttribute('role', 'region'); f.setAttribute('aria-label', 'Drawing: scroll sideways to see all of it'); }
+    else { f.removeAttribute('tabindex'); f.removeAttribute('role'); f.removeAttribute('aria-label'); } };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(fit).observe(f);
+  return f;
+}
 function arrow(x1, y1, x2, y2, cls, head = 9) {
   const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
   if (L < 1) return svg('g');
@@ -86,7 +96,7 @@ export function tabletopArt(o = {}) {
     kids.push(svg('line', { x1: X(p.x), y1: Y(p.y), x2: X(p.x), y2: Y(p.y) - 16, class: 'lzn-pole' + (o.pole === d ? ' lzn-pole--hi' : '') }), svg('text', { x: X(p.x), y: Y(p.y) - 20, class: 'lzn-svg-small lzn-mid' }, `${d} m`)); }
   // the speed trap: two gates 1.00 m apart, the second at the lip
   for (const g of [GATE1, { x: 0, y: 0 }]) if (inWin(g)) kids.push(svg('line', { x1: X(g.x), y1: Y(g.y), x2: X(g.x), y2: Y(g.y) - (w === 'ramp' ? 46 : 14), class: 'lzn-gate' }));
-  if (w === 'ramp') { kids.push(svg('text', { x: (X(GATE1.x) + X(0)) / 2, y: Y(0) - 52, class: 'lzn-svg-label lzn-mid' }, `gates ${S(TRAP)} m apart`)); label({ x: 0, y: 0 }, 'lip (gate 2)', 10, 4, ''); label(GATE1, 'gate 1', -8, 18, 'lzn-end'); label({ x: FOOT.x, y: FOOT.y }, 'foot of the ramp', 0, 20); label({ x: FOOT.x / 2 - 0.4, y: FOOT.y / 2 }, `takeoff ramp ${TH}°`, -6, 26, 'lzn-end'); }
+  if (w === 'ramp') { kids.push(svg('text', { x: (X(GATE1.x) + X(0)) / 2, y: Y(0) - 52, class: 'lzn-svg-label lzn-mid' }, `gates ${S(TRAP)} m apart`)); label({ x: 0, y: 0 }, 'lip (gate 2)', 10, -10, ''); label(GATE1, 'gate 1', 10, 24, ''); label({ x: FOOT.x, y: FOOT.y }, 'foot of the ramp', 0, 20); label({ x: FOOT.x / 2 - 0.4, y: FOOT.y / 2 }, `takeoff ramp ${TH}°`, 8, 34, ''); }
   else {
     label({ x: (TOP.x + FOOT.x) / 2, y: (TOP.y + FOOT.y) / 2 }, `inrun ${TH}°`, -10, 22, 'lzn-end');
     label({ x: 0, y: 0 }, 'lip', 0, -24);
@@ -105,7 +115,7 @@ export function tabletopArt(o = {}) {
   if (o.extra) kids.push(...o.extra(X, Y, V));
   if (o.dot) kids.push(svg('circle', { cx: X(o.dot.x), cy: Y(o.dot.y) - 5, r: 6, class: 'lzn-dot' }));
   if (o.plus !== false) kids.push(...(o.plusArrows ? o.plusArrows(X, Y, V) : [plusArrow(V.W - 110, 28, 'right', '+ across'), plusArrow(V.W - 28, 66, 'up', '+ up')]));
-  return svg('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'lzn-draw lzn-draw--' + w, role: 'img', 'aria-label': say(o.label || defaultSaid(w)) }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'lzn-draw lzn-draw--' + w, role: 'img', 'aria-label': say(o.label || defaultSaid(w)) }, kids));
 }
 const defaultSaid = w => w === 'ramp'
   ? `Close-up of ${CREW.jump}’s takeoff ramp, side on: ${S(RAMP)} m of snow rising at ${TH}° from the foot of the inrun to the lip. The speed trap’s two gates stand on its last metre: gate 1 is ${S(TRAP)} m before the lip, gate 2 is at the lip.`
@@ -143,7 +153,7 @@ const TAN3 = (p => [[2, p.x - p.v], [4, p.x + p.v]])(INRUN20.at(3));   // g-tang
 const inrunDesc = `The 20 m pole run’s inrun, positions measured along the snow from the pole: from rest, the skier speeds up steadily for ${S(RUNS[20].tIn)} s and reaches the foot of the takeoff ramp ${POLES[2]} m from the pole.`;
 const cornerRows = M => table(['Piece', 'Starts', 'Ends'], M.segments.map(s => [s.name || 'piece', `t = ${S(R(s.t0, 3))} s, v = ${S(R(s.v0, 3))} m/s`, `t = ${S(R(s.t1, 3))} s, v = ${S(R(s.v1, 3))} m/s`]), 'Where each straight piece of the v–t graph starts and ends');
 export const FIGS = {
-  trap: () => el('figure', { class: 'lzn-fig' }, tabletopArt({ win: 'ramp', plus: true, plusArrows: (X, Y, V) => [plusArrow(40, V.H - 30, TH, '+ direction of travel')] })),
+  trap: () => el('figure', { class: 'lzn-fig' }, tabletopArt({ win: 'ramp', plus: true, plusArrows: (X, Y, V) => [plusArrow(V.W / 2 - 30, V.H - 30, TH, '+ direction of travel')] })),
   frame: () => el('figure', { class: 'lzn-fig' }, tabletopArt({ pole: 25, plusArrows: (X, Y) => [plusArrow(X(FOOT.x) - 10, Y(FOOT.y) - 60, 180 - TH, '+ uphill', 60), svg('text', { x: X(FOOT.x), y: Y(FOOT.y) + 34, class: 'lzn-svg-label lzn-mid' }, '0 (the foot)'), svg('text', { x: X(poleAt(25).x), y: Y(poleAt(25).y) - 36, class: 'lzn-svg-label lzn-mid' }, '+25.0 m')],
     label: `${CREW.jump}’s inrun measured uphill from its foot: the foot is 0 and the 25 m pole is at +25.0 m. Positive is uphill, so anything moving down the inrun has a negative velocity.` })),
   xt: () => plotFig({ ...motionPlots(INRUN20, { xName: 'position from the pole x (m)' }).xt, xStep: 0.5, yStep: 1 }, inrunDesc + ' The x–t graph is a curve that gets steeper.',
@@ -154,7 +164,7 @@ export const FIGS = {
   'vt-start': () => { const M = motion([{ dur: 3.8, a: 9.5 / 3.8, name: 'inrun' }]); return plotFig(motionPlots(M).vt, 'A test run from an unknown start: its v–t line rises in a straight line from 0 to 9.5 m/s in 3.8 s, at the foot of the takeoff ramp.', cornerRows(M)); },
   'vt-sheet': def => { const { v, t } = def.sheetVals, M = motion([{ dur: t, a: -v / t, name: 'run-out' }], { v0: v }); return plotFig(motionPlots(M).vt, `A run-out: the v–t line falls in a straight line from ${S(v)} m/s to 0 in ${S(t)} s.`, cornerRows(M)); },
   'inrun-arrow': () => vectorSvg([{ v: fromPolar(25, -TH), label: 'inrun', legs: true }], { grid: 5, label: `The inrun from the 25 m pole as an arrow: 25.0 m along the snow at ${TH}° below horizontal, with its dashed across and down legs.` }),
-  'pole-lip': () => vectorSvg([{ v: fromPolar(25, -TH), label: 'inrun', legs: true }, { v: fromPolar(RAMP, TH), from: fromPolar(25, -TH), label: 'ramp', legs: true }, { v: disp(25), label: 'pole to lip', cls: 'lzn-arrow--sum' }], { grid: 5, label: `Tip to tail: the inrun arrow (25.0 m at ${TH}° below horizontal), then the ramp arrow (${S(RAMP)} m at ${TH}° above). The sum runs straight from the 25 m pole to the lip.` }),
+  'pole-lip': () => vectorSvg([{ v: fromPolar(25, -TH), label: 'inrun', legs: true, below: true }, { v: fromPolar(RAMP, TH), from: fromPolar(25, -TH), label: 'ramp', legs: true }, { v: disp(25), label: 'pole to lip', cls: 'lzn-arrow--sum' }], { grid: 5, label: `Tip to tail: the inrun arrow (25.0 m at ${TH}° below horizontal), then the ramp arrow (${S(RAMP)} m at ${TH}° above). The sum runs straight from the 25 m pole to the lip.` }),
   'foot-lip': () => vectorSvg([{ v: footVel(25), label: 'at the foot', legs: true }, { v: lipVel(25), label: 'at the lip', legs: true }], { grid: 2, label: `The design run’s velocity at the foot (down the inrun, ${TH}° below horizontal) and at the lip (up the ramp, ${TH}° above), drawn from one point with dashed legs.` }),
   touch: () => { const t = vec(sig3(RUNS[25].vT.x), sig3(RUNS[25].vT.y)); return vectorSvg([{ v: t, label: 'touchdown velocity', legs: true }], { grid: 2, label: `The design run’s touchdown velocity as an arrow: ${S(t.x)} m/s across and ${S(-t.y)} m/s down, with dashed legs.` }); },
   jump: () => el('figure', { class: 'lzn-fig' }, tabletopArt({ win: 'jump', poles: false })),
@@ -170,7 +180,7 @@ function filmerStrip() {
   STRIP_T.forEach((t, i) => kids.push(svg('line', { x1: X(lo), y1: rowY(i), x2: X(hi), y2: rowY(i), class: 'lzn-row' }), svg('circle', { cx: X(rel(t)), cy: rowY(i), r: 5, class: 'lzn-dot' })));
   kids.push(svg('text', { x: 10, y: rowY(0) + 4, class: 'lzn-svg-small' }, 'first'), svg('text', { x: 10, y: rowY(STRIP_T.length - 1) + 4, class: 'lzn-svg-small' }, 'later'), arrow(40, rowY(1), 40, rowY(STRIP_T.length - 2), 'lzn-arrow--time', 7),
     plusArrow(W - 110, H - 12, 'right', '+ ahead of the filmer'));
-  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--strip', role: 'img', 'aria-label': `The filmer’s view of the run-out, one row per equal time step, earliest at the top. The filmer stays on the centre line. The skier’s dot starts level with the filmer, moves ahead while faster than the filmer, stops moving ahead, then drifts back and passes behind.` }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--strip', role: 'img', 'aria-label': `The filmer’s view of the run-out, one row per equal time step, earliest at the top. The filmer stays on the centre line. The skier’s dot starts level with the filmer, moves ahead while faster than the filmer, stops moving ahead, then drifts back and passes behind.` }, kids));
 }
 export function trapBench(ctx) {
   const st = recall(ctx, 'trap', { pole: 25, uphill: false, filmer: false });
@@ -178,7 +188,8 @@ export function trapBench(ctx) {
   let raf = null;
   function scene(s) {   // s: metres along the snow from the pole
     const d = st.pole, p = alongSnow(d, s), onRamp = s > d, dir = onRamp ? TH : -TH, sign = st.uphill ? (onRamp ? '+' : '−') : '+';
-    const extra = (X, Y) => { const x = X(p.x), y = Y(p.y) - 5, L = 40; const dx = L * cos(dir), dy = -L * sin(dir); return [arrow(x, y - 12, x + dx, y - 12 + dy, 'lzn-arrow--v', 8), svg('text', { x: x + dx + 6, y: y - 16 + dy, class: 'lzn-svg-label' }, `v ${sign === '+' ? '> 0' : '< 0'}`)]; };
+    // On the inrun the arrow and its label go under the snow line, clear of the pole labels above it.
+    const extra = (X, Y) => { const x = X(p.x), y = Y(p.y) - 5, L = 40, off = onRamp ? -12 : 30; const dx = L * cos(dir), dy = -L * sin(dir); return [arrow(x, y + off, x + dx, y + off + dy, 'lzn-arrow--v', 8), svg('text', { x: x + dx + 6, y: y + off - 4 + dy + (onRamp ? 0 : 20), class: 'lzn-svg-label' }, `v ${sign === '+' ? '> 0' : '< 0'}`)]; };
     const plus = (X, Y, V) => st.uphill
       ? [plusArrow(X(FOOT.x) - 8, Y(FOOT.y) - 58, 180 - TH, '+ uphill (zero at the foot)', 56), svg('text', { x: X(FOOT.x), y: Y(FOOT.y) + 32, class: 'lzn-svg-label lzn-mid' }, '0')]
       : [plusArrow(X(poleAt(30).x) + 6, Y(poleAt(30).y) + 104, -TH, '+ direction of travel', 56)];
@@ -253,7 +264,7 @@ function speedBars(cur, ghost) {
     if (cur[k] > 0) kids.push(svg('rect', { x: X(0), y, width: X(cur[k]) - X(0), height: 20, class: 'lzn-bar' }));
   }
   kids.push(svg('text', { x: W - 16, y: H - 2, class: 'lzn-svg-small lzn-end' }, 'grid: 1 m/s'));
-  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--bars', role: 'img', 'aria-label': `Two speed bars on a grid: the speed at the foot of the ramp and, below it, the speed at the lip.${ghost ? ' Thinner dashed bars show the run before.' : ''} The lip bar is always shorter than the foot bar.` }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--bars', role: 'img', 'aria-label': `Two speed bars on a grid: the speed at the foot of the ramp and, below it, the speed at the lip.${ghost ? ' Thinner dashed bars show the run before.' : ''} The lip bar is always shorter than the foot bar.` }, kids));
 }
 function stopBars(v) {
   const d = stoppingDistance(v, A_OUT), d2 = stoppingDistance(2 * v, A_OUT), W = 640, H = 120, pad = 110, max = stoppingDistance(28, A_OUT), X = x => pad + x / max * (W - pad - 20);
@@ -262,7 +273,7 @@ function stopBars(v) {
   kids.push(svg('text', { x: 10, y: 38, class: 'lzn-svg-small' }, 'this speed'), svg('rect', { x: X(0), y: 24, width: X(d) - X(0), height: 22, class: 'lzn-bar' }),
     svg('text', { x: 10, y: 80, class: 'lzn-svg-small' }, 'twice as fast'), svg('rect', { x: X(0), y: 66, width: X(d2) - X(0), height: 22, class: 'lzn-bar lzn-bar--ghost' }),
     svg('text', { x: W - 16, y: H - 4, class: 'lzn-svg-small lzn-end' }, 'grid: 5 m'), plusArrow(pad, H - 4, 'right', '+ forward', 36));
-  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--bars', role: 'img', 'aria-label': 'Stopping distance on the run-out as a bar on a 5 m grid, with a dashed ghost bar for twice the entry speed: the ghost is four times as long.' }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--bars', role: 'img', 'aria-label': 'Stopping distance on the run-out as a bar on a 5 m grid, with a dashed ghost bar for twice the entry speed: the ghost is four times as long.' }, kids));
 }
 const DROP_T = range(0, 0.8, 0.1);
 function dropSvg(strobe) {
@@ -273,7 +284,7 @@ function dropSvg(strobe) {
   if (strobe) DROP_T.forEach(t => { const y = 0.5 * G * t * t; if (y <= SIDE_H) kids.push(svg('circle', { cx: x, cy: Y(y), r: 5, class: 'lzn-strobe' })); });
   else kids.push(svg('circle', { cx: x, cy: Y(0), r: 7, class: 'lzn-ball' }));
   kids.push(plusArrow(W - 60, 80, 'up', '+ up'));
-  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--drop', role: 'img', 'aria-label': strobe ? `A snowball dropped from the side of the deck, ${S(SIDE_H)} m above the run-out snow, shown every 0.1 s: the gaps between the dots grow 1 : 3 : 5 : 7.` : `A snowball at the side of the deck, ${S(SIDE_H)} m above the run-out snow.` }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--drop', role: 'img', 'aria-label': strobe ? `A snowball dropped from the side of the deck, ${S(SIDE_H)} m above the run-out snow, shown every 0.1 s: the gaps between the dots grow 1 : 3 : 5 : 7.` : `A snowball at the side of the deck, ${S(SIDE_H)} m above the run-out snow.` }, kids));
 }
 export function inrunBench(ctx) {
   const st = recall(ctx, 'inrun', { d: 20, prev: null, v: 9, drop: false });
@@ -318,7 +329,7 @@ export function equationPicker(ctx) {
 }
 
 // ================================================================ Lesson 4: the vector board
-// arrows: [{ v, label, legs, from, cls }] drawn to one scale on a grid with + axes. No arrow prints a component, size or angle (B3).
+// arrows: [{ v, label, legs, from, cls, below }] (below: the label goes under the arrow, clear of a sum drawn just above it) drawn to one scale on a grid with + axes. No arrow prints a component, size or angle (B3).
 export function vectorSvg(arrows, o = {}) {
   const pts = [[0, 0]]; for (const a of arrows) { const f = a.from || vec(0, 0); pts.push([f.x, f.y], [f.x + a.v.x, f.y + a.v.y]); }
   const g = o.grid || 1, xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
@@ -331,10 +342,10 @@ export function vectorSvg(arrows, o = {}) {
   for (const a of arrows) {
     const f = a.from || vec(0, 0), x1p = V.X(f.x), y1p = V.Y(f.y), x2p = V.X(f.x + a.v.x), y2p = V.Y(f.y + a.v.y);
     if (a.legs) kids.push(svg('line', { x1: x1p, y1: y1p, x2: x2p, y2: y1p, class: 'lzn-leg' }), svg('line', { x1: x2p, y1: y1p, x2: x2p, y2: y2p, class: 'lzn-leg' }));
-    kids.push(arrow(x1p, y1p, x2p, y2p, a.cls || 'lzn-arrow--v'), svg('text', { x: (x1p + x2p) / 2 + 6, y: (y1p + y2p) / 2 - 8, class: 'lzn-svg-label' }, a.label));
+    kids.push(arrow(x1p, y1p, x2p, y2p, a.cls || 'lzn-arrow--v'), svg('text', { x: (x1p + x2p) / 2 + (a.below ? -10 : 6), y: (y1p + y2p) / 2 + (a.below ? 24 : -8), class: 'lzn-svg-label' + (a.below ? ' lzn-end' : '') }, a.label));
   }
   kids.push(svg('text', { x: 10, y: V.H - 8, class: 'lzn-svg-small' }, `grid: ${g} ${o.unit || (g >= 5 ? 'm' : 'm/s')}`), plusArrow(V.W - 100, V.H - 14, 'right', '+ across'), plusArrow(V.W - 22, V.H - 20, 'up', '+ up'));
-  return svg('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'lzn-draw lzn-draw--vec', role: 'img', 'aria-label': say(o.label || arrows.map(a => a.label).join(', ')) }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'lzn-draw lzn-draw--vec', role: 'img', 'aria-label': say(o.label || arrows.map(a => a.label).join(', ')) }, kids));
 }
 export function vectorBoard(ctx) {
   const st = recall(ctx, 'board', { set: 'path', tip: false, dv: false });
@@ -343,7 +354,7 @@ export function vectorBoard(ctx) {
     let drawing, said;
     if (st.set === 'path') {
       const inrun = fromPolar(25, -TH), ramp = fromPolar(RAMP, TH);
-      const arrows = st.tip ? [{ v: inrun, label: 'inrun', legs: true }, { v: ramp, from: inrun, label: 'ramp', legs: true }, { v: disp(25), label: 'sum: pole to lip', cls: 'lzn-arrow--sum' }]
+      const arrows = st.tip ? [{ v: inrun, label: 'inrun', legs: true, below: true }, { v: ramp, from: inrun, label: 'ramp', legs: true }, { v: disp(25), label: 'sum: pole to lip', cls: 'lzn-arrow--sum' }]
         : [{ v: inrun, label: 'inrun', legs: true }, { v: ramp, label: 'ramp', legs: true }];
       said = st.tip ? `The 25 m pole run: the inrun arrow (25.0 m down at ${TH}°), then the ramp arrow (${S(RAMP)} m up at ${TH}°) tip to tail, and their sum, straight from the pole to the lip. The sum is shorter than the two arrows together.`
         : `The 25 m pole run’s two displacements, drawn from one point: the inrun (25.0 m at ${TH}° below horizontal) and the ramp (${S(RAMP)} m at ${TH}° above), each with dashed legs.`;
@@ -377,7 +388,7 @@ function speedStrip(v) {
   kids.push(svg('text', { x: pad, y: 12, class: 'lzn-svg-small' }, 'slower'), svg('text', { x: W - pad, y: 12, class: 'lzn-svg-small lzn-end' }, 'faster'));
   kids.push(svg('polygon', { points: `${X(v)},40 ${X(v) - 7},52 ${X(v) + 7},52`, class: 'lzn-pointer' }));
   kids.push(svg('text', { x: W / 2, y: H - 4, class: 'lzn-svg-small lzn-mid' }, 'shaded (hatched): settings that land on the landing slope'));
-  return svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--strip', role: 'img', 'aria-label': 'The lip-speed settings from slowest to fastest, with the ones that land on the landing slope shaded as a narrow band in the middle; the pointer marks the current setting.' }, kids);
+  return frame(svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'lzn-draw lzn-draw--strip', role: 'img', 'aria-label': 'The lip-speed settings from slowest to fastest, with the ones that land on the landing slope shaded as a narrow band in the middle; the pointer marks the current setting.' }, kids));
 }
 export function zoneBench(ctx) {
   const st = recall(ctx, 'zones', { v: 9, pole: null });
@@ -390,7 +401,7 @@ export function zoneBench(ctx) {
       k.push(svg('line', { x1: X(-3.5), y1: axY, x2: X(17), y2: axY, class: 'lzn-proj-axis' }), svg('line', { x1: axX, y1: Y(2.2), x2: axX, y2: Y(-DROP - 0.9), class: 'lzn-proj-axis' }));
       for (const p of dots) k.push(svg('line', { x1: X(p.x), y1: Y(p.y), x2: X(p.x), y2: axY, class: 'lzn-proj' }), svg('line', { x1: X(p.x), y1: Y(p.y), x2: axX, y2: Y(p.y), class: 'lzn-proj' }),
         svg('circle', { cx: X(p.x), cy: axY, r: 3, class: 'lzn-proj-dot' }), svg('circle', { cx: axX, cy: Y(p.y), r: 3, class: 'lzn-proj-dot' }), svg('circle', { cx: X(p.x), cy: Y(p.y), r: 4.5, class: 'lzn-strobe' }));
-      k.push(svg('text', { x: X(16.8), y: axY - 6, class: 'lzn-svg-small lzn-end' }, 'across, every 0.10 s'), svg('text', { x: axX + 6, y: Y(2.1), class: 'lzn-svg-small' }, 'up and down'));
+      k.push(svg('text', { x: X(16.8), y: axY + 15, class: 'lzn-svg-small lzn-end' }, 'across, every 0.10 s'), svg('text', { x: axX + 6, y: Y(2.1), class: 'lzn-svg-small' }, 'up and down'));
       return k;
     };
     put(out, tabletopArt({ win: 'jump', poles: false, runs: [{ vx: r.vx, vy: r.vy, t: r.t, x: r.x, y: r.y, hi: true }], extra,

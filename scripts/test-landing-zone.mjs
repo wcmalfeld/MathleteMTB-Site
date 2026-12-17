@@ -168,6 +168,12 @@ const A7bad = Object.entries(QQ).filter(([id, q]) => { const a = A7[id], s = spe
 const core = Q.SPEC_ITEMS.filter(i => i.core), bench = Q.SPEC_ITEMS.filter(i => i.bench), chal = Q.SPEC_ITEMS.filter(i => i.challenge);
 ok(`A7’s items: 83 core, 21 bench and 9 challenge (7 written), and every graded item’s skill, level and type are its A7 row’s (${Object.keys(A7).length} rows read)`, core.length === 83 && bench.length === 21 && chal.length === 9 && Q.SPEC_ITEMS.filter(i => i.type === 'written').length === 7 && A7bad.length === 0 && Object.keys(A7).length === 113,
   [core.length, bench.length, chal.length, Object.keys(A7).length, A7bad.map(([id]) => id)]);
+{ // Review F1: a sample answer explains the method and quotes no computed key (a non-whole number within 1% of any graded answer).
+  const keys = Object.entries(Q.QUESTIONS).filter(([, q]) => typeof q.answer === 'number' && Math.abs(q.answer) > 1e-9).map(([id, q]) => [id, Math.abs(q.answer)]);
+  const leaks = Object.entries(Q.WRITTEN).flatMap(([wid, w]) => [...w.sample.matchAll(/\d+(?:\.\d+)?/g)].map(m => +m[0]).filter(x => !Number.isInteger(x))
+    .flatMap(x => keys.filter(([, a]) => Math.abs(x - a) <= 0.01 * a).map(([id]) => `${wid}: ${x} ≈ ${id}`)));
+  ok('No written sample quotes a computed answer (review F1)', leaks.length === 0, leaks);
+}
 ok('The 7 written items are in WRITTEN with their A7 skills, a sample and the rubric', Q.SPEC_ITEMS.filter(i => i.type === 'written').every(i => Q.WRITTEN[i.id] && Q.WRITTEN[i.id].sample && Q.WRITTEN[i.id].rubric && Q.WRITTEN[i.id].skills.join() === (i.L >= 5 && i.skill === 'components' ? 'launch-components' : i.skill)));
 // Keys: each lab key is the spec item's (computed from the values its prompt shows), and within the window of the exact model value (A7, A10.2).
 const keyBad = Q.SPEC_ITEMS.filter(i => i.type === 'quantity' || i.type === 'number').filter(i => !near(QQ[i.id].answer, i.ans, 1e-12) || (i.exact !== undefined && i.exact !== null && !inWin(i.exact, i.ans)));

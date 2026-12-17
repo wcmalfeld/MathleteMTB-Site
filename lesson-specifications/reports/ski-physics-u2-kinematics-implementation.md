@@ -112,3 +112,18 @@ Decisions within the spec's latitude:
 - **Re-run in the Supabase SQL Editor:** `supabase/curriculum.sql`, `supabase/catalog.sql`, `supabase/rewards.sql`, `supabase/mistakes.sql`.
 - **Commit when you're ready.** Nothing is committed or staged. The working tree also holds the earlier, uncommitted Ski Physics cover and course-order change.
 - **Next step:** `review-mathlete-lesson ski-physics-u2-kinematics`.
+
+## 8. Review fixes (2026-12-17)
+
+The review (`ski-physics-u2-kinematics-review.md`) found NEEDS REVISION. The approved fixes F1 (written samples gated until an answer is saved, and reworded to quote no computed answer), F2 (drawings readable at phone width) and N1 ("brief" wording) were applied. That report's "Fixes applied after review" section has the details and the re-run checks.
+
+Files modified:
+- `learning-lab/landing-zone/landing-zone.js`
+- `learning-lab/landing-zone/logic/questions.js`
+- `learning-lab/landing-zone/components/labs.js`
+- `learning-lab/landing-zone/styles/landing-zone.css`
+- `scripts/test-landing-zone.mjs`
+- `docs/LANDING-ZONE.md`
+
+No SQL changes: question ids, kinds and mistake codes are unchanged.
+

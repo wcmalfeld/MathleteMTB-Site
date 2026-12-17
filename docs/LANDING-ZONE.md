@@ -47,11 +47,15 @@ The lab's model (`logic/model.js`) builds Tabletop 4 on the kit's `kinematics.js
   - the workbench cards, guided practice and a knowledge check;
   - independent practice (fresh sheets);
   - an optional Engineer bench (open at Engineer);
-  - a written reflection;
+  - a written reflection. Its sample response opens only after the student saves an answer of their own, and the sample explains the method without quoting any computed answer (review F1);
   - the badge card.
 - **Engineer challenge, Test Run 7:** eight graded parts and a note to Marlo. It's optional and needs the note.
 - **Final, Line Analyst:** 15 items (three per lesson) over four rounds, A to D. The pass mark is 12, on the first try.
 - **Line Sheet:** one Letter page built from saved answers, plus an Engineer page that prints second once Engineer work is saved.
+
+## Phone width
+
+On screens 640 px wide or less, each drawing keeps a minimum width (540 px for the jump, 460 px for the bars, strips and vector board, 380 px for the ramp), so its labels stay at 9 px or more. The drawing's frame scrolls sideways, and takes keyboard focus only while it overflows (review F2). Small labels have a halo so they stay readable where they cross a line.
 
 ## Kit changes
 
@@ -73,6 +77,6 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.
 
 ## Tests
 
-- `node scripts/test-landing-zone.mjs`: 59 checks.
+- `node scripts/test-landing-zone.mjs`: 60 checks, including one that no written sample quotes a computed answer.
 - `node scripts/check-site.mjs`.
 - `node scripts/test-kinematics.mjs`.

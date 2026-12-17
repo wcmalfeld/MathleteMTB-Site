@@ -74,7 +74,7 @@
 .lzn .lzn-draw--vec { max-width: 460px; }
 .lzn .lzn-bg { fill: var(--paper); }
 .lzn .lzn-draw text { fill: var(--line); font-family: var(--f-mono); }
-.lzn .lzn-svg-small { font-size: 11px; }
+.lzn .lzn-svg-small { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
 .lzn .lzn-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
 .lzn .lzn-mid { text-anchor: middle; }
 .lzn .lzn-end { text-anchor: end; }
@@ -178,8 +178,16 @@
 .lzn .lzn-ls-top-notes { margin: 6px 0 10px; }
 .lzn .lzn-ls--engineer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--rule); }
 
+/* A drawing's frame: on a phone the drawing keeps a minimum width so its labels stay readable (about 9 px), and the frame scrolls sideways. */
+.lzn .lzn-draw-frame { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.lzn .lzn-draw-frame:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 640px) {
   .lzn .lzn-svg-small { font-size: 13px; }
+}
+@media screen and (max-width: 640px) {
+  .lzn .lzn-draw--full, .lzn .lzn-draw--jump { min-width: 540px; }
+  .lzn .lzn-draw--ramp { min-width: 380px; }
+  .lzn .lzn-draw--bars, .lzn .lzn-draw--strip, .lzn .lzn-draw--vec { min-width: 460px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lzn .lzn-draw *, .lzn .lzn-stack * { transition: none; animation: none; }
@@ -187,6 +195,7 @@
 /* One Letter page in black (spec A9): the jump across the top with disclaimers 1, 2 and 3, five blocks in two columns, then the written answers and the sources; the Engineer page prints on its own page. */
 @page { size: letter; margin: 0.35in; }
 @media print {
+  .lzn .lzn-draw-frame { overflow: visible; }
   .lzn .ls-top, .lzn .ms-crumbs, .lzn .ls-section-foot, .lzn .lzn-noprint, .lzn .ms-mission > .ls-section-head, .lzn .ls-skip, .lzn .lzn-bench, .lzn .ms-level-block { display: none; }
   .lzn .lzn-ls--engineer { break-before: page; page-break-before: always; margin: 0; padding: 0; border: 0; }
   .lzn, .lzn .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
