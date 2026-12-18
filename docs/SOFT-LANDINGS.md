@@ -64,6 +64,22 @@ Each has its kind words and examples, and displays as kg·m/s, N·s, N or J. `sc
 - `scripts/test-sports.mjs`: its "Lift Line is the only Ski lab" checks now cover each Ski lab and its unit.
 - `curriculum/ski-research/used-concepts.md`: a Soft Landings row.
 
+## Spec addendum 1 (review B1, built 2026-12-17)
+
+Lesson 1's written question `mo-write` used to say that, of two skiers with the same momentum, the heavier one is harder to stop in a short distance. That's false: the same momentum needs the same impulse, but KE = p² ÷ 2m, so the lighter, faster skier carries more energy and needs more distance for the same push. The addendum (`lesson-specifications/approved/physics/ski-physics-u5-momentum-and-collisions-addendum-1.md`) rewrites the question:
+
+- **The prompt** asks why stopping each skier takes the same impulse, while the lighter, faster one needs more room (a longer run-out or a deeper pad) for the same push.
+- **The sample answer** gives 3600 J against 2400 J at 600 kg·m/s each, and 1.5 times as far to stop. Every number is computed in `logic/questions.js` from `ke()` and `momentum()`. The cat-track sentence is gone.
+- **Three hints**, the spec's wording. The shared written-answer card (`dream-line-project/components/labs.js`) has no hints, so this lab's `write` wrapper in `soft-landings.js` adds a "Get a hint" button that shows them one at a time, above the sample.
+- `cm-line` hint 2 (review N6) was already built; the addendum makes it the spec's wording.
+
+## Review 2 fixes (2026-12-17)
+
+- **Written samples** open only after the student saves an answer of their own (as in Landing Zone).
+- **Lesson 1 order:** `mo-ke`, `mo-ke-light`, `mo-compare`, so `mo-compare`'s solution no longer answers the next question (spec A7, addendum 1 §6).
+- **Drawings:** label halos; "knuckle" below the deck; run speed labels higher; the run-out label drawn after the arrows; all three spin traces drawn from the start.
+- **Sources:** the OpenStax 8.1–8.6 section links.
+
 ## Setup SQL
 
 Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.sql`, `supabase/rewards.sql`.
@@ -75,7 +91,7 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.
   - `logic/model.js`, `logic/questions.js`, `logic/workbench.js`
   - `components/labs.js`, `components/sheet.js`
   - `styles/soft-landings.css`
-- **Unit tests:** `node scripts/test-soft-landings.mjs`, 168 checks:
+- **Unit tests:** `node scripts/test-soft-landings.mjs`, 191 checks (178 before Spec addendum 1, 186 before the review 2 fixes):
   - the model and the A5 table, plus all 52 A10 number items, with the shown-value keys
   - every item against A7
   - choices, practice pools, final rounds, signs and units, slips, curriculum, rewards, disclaimers, wiring and number display

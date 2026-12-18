@@ -75,7 +75,7 @@
 .sfl .sfl-draw--vec { max-width: 460px; }
 .sfl .sfl-bg { fill: var(--paper); }
 .sfl .sfl-draw text { fill: var(--line); font-family: var(--f-mono); }
-.sfl .sfl-svg-small { font-size: 11px; }
+.sfl .sfl-svg-small { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }   /* a halo keeps labels readable where a path crosses them (review 2, N1) */
 .sfl .sfl-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
 .sfl .sfl-mid { text-anchor: middle; }
 .sfl .sfl-end { text-anchor: end; }

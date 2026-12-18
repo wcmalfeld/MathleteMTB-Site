@@ -34,7 +34,14 @@ export const REFS = [
   ['F1–F10: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)', 'https://arxiv.org/abs/1611.04448'],
   ['F11–F15: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909'],
   ['F16: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering 18(4) (as cited in the F11 source)', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909'],
-  ['OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions', 'https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions']
+  ['OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions', 'https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions'],
+  // A11: the chapter's section links (review 2, N3; each checked 2026-12-17)
+  ['OpenStax College Physics 2e, 8.1 Linear Momentum and Force', 'https://openstax.org/books/college-physics-2e/pages/8-1-linear-momentum-and-force'],
+  ['OpenStax College Physics 2e, 8.2 Impulse', 'https://openstax.org/books/college-physics-2e/pages/8-2-impulse'],
+  ['OpenStax College Physics 2e, 8.3 Conservation of Momentum', 'https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum'],
+  ['OpenStax College Physics 2e, 8.4 Elastic Collisions in One Dimension', 'https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension'],
+  ['OpenStax College Physics 2e, 8.5 Inelastic Collisions in One Dimension', 'https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension'],
+  ['OpenStax College Physics 2e, 8.6 Collisions of Point Masses in Two Dimensions', 'https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions']
 ];
 
 // ---------------------------------------------------------------- the given values (A5)

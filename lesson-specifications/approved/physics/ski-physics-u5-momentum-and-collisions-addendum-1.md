@@ -80,6 +80,10 @@ p 600 600 KE 3600 2400 ratio 1.5 M 75
 - The Landing Report prints the new prompt (no code change expected).
 - **Acceptance:** `test-soft-landings`, check-site and the offline suites pass. A re-review of B1 changes the verdict from FAIL.
 
+## 6. Recorded after review 2 (2026-12-17): the order of `mo-ke-light` and `mo-compare`
+
+Review 2 (`lesson-specifications/reports/ski-physics-u5-momentum-and-collisions-review-2.md`, finding I2) found that `mo-compare`'s solution, "½·50·12² = 3600 J > ½·75·8² = 2400 J", appears as soon as it's answered, just before `mo-ke-light` asks for the same 3600 J. The owner approved the fix on 2026-12-17 ("I approve"): **A7 now lists `mo-ke-light` before `mo-compare`**, and the lab asks them in that order. The student works out 3600 J first, and `mo-compare`'s solution then confirms it. No wording or number changes.
+
 ## Open questions for the owner (Gate B)
 
 1. **The wording.** "more room (a longer run-out or a deeper pad)" keeps the snow-park setting without giving any safety advice. Is that wording OK?

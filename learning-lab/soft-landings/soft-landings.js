@@ -53,7 +53,36 @@ const voiceAll = x => (typeof x === 'string' ? voice(x) : Array.isArray(x) ? x.m
 const wb = (ctx, key) => workbench(ctx, voiceAll(WORKBENCH[key]));
 const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title), steps.map(voice), voice(meaning));
 const facts = t => el('p', { class: 'ls-small sfl-facts' }, voice(t));
-const write = (ctx, id) => writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
+const write = (ctx, id) => {
+  const w = writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
+  const hs = WRITTEN[id].hints || [];
+  // Spec addendum 1: a written question may carry progressive hints (the shared card has none), shown one at a time before the sample.
+  if (hs.length && w.querySelector) {
+    let n = 0;
+    const list = el('ol', { class: 'ls-hints', 'aria-label': 'Hints', 'aria-live': 'polite' });
+    const btn = el('button', { type: 'button', class: 'ls-btn ls-btn--quiet' }, 'Get a hint');
+    btn.addEventListener('click', () => {
+      if (n >= hs.length) return;
+      list.appendChild(el('li', null, el('b', null, `Hint ${n + 1}: `), hs[n]));
+      n++;
+      btn.textContent = n >= hs.length ? 'No more hints' : `Next hint (${hs.length - n} left)`;
+      btn.disabled = n >= hs.length;
+    });
+    const sample = w.querySelector('details');
+    const box = el('div', { class: 'sfl-written-hints' }, el('div', { class: 'ls-actions' }, btn), list);
+    if (sample) sample.before(box); else w.appendChild(box);
+  }
+  // The sample opens only once the student has saved an answer of their own (spec A7: "shown after submitting"; review 2, I1).
+  const ta = w.querySelector && w.querySelector('textarea'), sample = w.querySelector && w.querySelector('details');
+  if (sample) {
+    const waitNote = el('p', { class: 'ls-small sfl-sample-wait' }, 'Save your own answer first; then a sample response appears here to compare with.');
+    sample.before(waitNote);
+    const gate = () => { const saved = String(ctx.progress.written(id) || '').trim() !== ''; sample.hidden = !saved; waitNote.hidden = saved; if (!saved) sample.open = false; };
+    gate();
+    if (ta) ta.addEventListener('change', gate);
+  }
+  return w;
+};
 const units = ctx => ctx.note('info', 'answers have units', 'Type every number with its unit, like 750 kg·m/s, 837 N or 216 J. Any unit of the right kind works (N·s and kg·m/s are the same; 1.2 kN is 1200 N). Give three significant figures when the answer isn’t exact; it’s accepted within 1%.');
 const safety = () => notes(SAFETY_NOTE);
 const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right }));
@@ -74,7 +103,7 @@ function momentumPage(ctx) {
             `Momentum: p = ${M} × 10.0 = ${qt(P10, 'kg·m/s')}, ${TAKEOFF_DEG}° above horizontal.`, `Components: across ${N(P10)} cos ${TAKEOFF_DEG}° ≈ ${qt(P10 * Math.cos(TAKEOFF_DEG * RAD), 'kg·m/s')}; up ${N(P10)} sin ${TAKEOFF_DEG}° ≈ ${qt(P10 * Math.sin(TAKEOFF_DEG * RAD), 'kg·m/s')}.`],
             `In the air nothing pushes across, so the across part stays ${N(P10 * Math.cos(TAKEOFF_DEG * RAD))} kg·m/s all the way to the snow. Gravity’s impulse changes only the up-and-down part.`),
           Qs(ctx, ['mo-p', 'mo-px', 'mo-py', 'mo-land'])] })),
-    act(ctx, 'sfl-mo-3', 'Activity', 'Impulse, and momentum vs energy', wb(ctx, 'impulse'), Qs(ctx, ['mo-j', 'mo-j-v', 'mo-dp']), wb(ctx, 'energy'), Qs(ctx, ['mo-ke', 'mo-compare', 'mo-ke-light']), write(ctx, 'mo-write')),
+    act(ctx, 'sfl-mo-3', 'Activity', 'Impulse, and momentum vs energy', wb(ctx, 'impulse'), Qs(ctx, ['mo-j', 'mo-j-v', 'mo-dp']), wb(ctx, 'energy'), Qs(ctx, ['mo-ke', 'mo-ke-light', 'mo-compare']), write(ctx, 'mo-write')),
     kc(ctx, 'sfl-mo-4', ['kc-mo-1', 'kc-mo-2', 'kc-mo-3', 'kc-mo-4']),
     act(ctx, 'sfl-mo-5', 'Independent practice', 'New skier', practiceBox()),
     badgeNote(ctx, 'momentum')

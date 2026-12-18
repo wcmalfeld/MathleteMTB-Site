@@ -73,18 +73,19 @@ export function tabletopArt(o = {}) {
     svg('text', { x: X(-1.4), y: Y(KICK_Y) + 16, class: 'sfl-svg-small sfl-mid' }, `kicker ${TAKEOFF_DEG}°`),
     svg('text', { x: X(0), y: Y(0) - 8, class: 'sfl-svg-small sfl-mid' }, 'lip'),
     svg('text', { x: X(DECK / 2), y: Y(0) + 16, class: 'sfl-svg-small sfl-mid' }, `deck ${DECK} m`),
-    svg('text', { x: X(DECK) + 4, y: Y(0) - 8, class: 'sfl-svg-small' }, 'knuckle'),
-    svg('text', { x: X((DECK + SLOPE_END) / 2) - 12, y: Y(-DROP / 2) + 16, class: 'sfl-svg-small sfl-end' }, `landing slope ${SLOPE_DEG}°`),
-    svg('text', { x: X(X_END) - 6, y: Y(-DROP) + 22, class: 'sfl-svg-small sfl-end' }, `run-out, ${DROP} m below the lip`)];
+    svg('text', { x: X(DECK) - 4, y: Y(0) + 16, class: 'sfl-svg-small sfl-end' }, 'knuckle'),   // below the deck, clear of the flight paths (review 2, N1)
+    svg('text', { x: X((DECK + SLOPE_END) / 2) - 12, y: Y(-DROP / 2) + 16, class: 'sfl-svg-small sfl-end' }, `landing slope ${SLOPE_DEG}°`)];
+  const runOutLabel = svg('text', { x: X(X_END) - 6, y: Y(-DROP) + 22, class: 'sfl-svg-small sfl-end' }, `run-out, ${DROP} m below the lip`);
   // the crew's gear sled on the run-out
   const sx = 15.6;
   kids.push(svg('rect', { x: X(sx), y: Y(-DROP + 0.45), width: X(sx + 1.3) - X(sx), height: Y(-DROP) - Y(-DROP + 0.45), rx: 3, class: 'sfl-sled' }), svg('text', { x: X(sx + 0.65), y: Y(-DROP + 0.45) - 5, class: 'sfl-svg-small sfl-mid' }, 'gear sled'));
   for (const r of o.runs || []) {
     const pts = []; for (let k = 0; k <= 40; k++) { const p = position(r.vx, r.vy, r.t * k / 40); pts.push(`${X(p.x)},${Y(p.y)}`); }
     kids.push(svg('polyline', { points: pts.join(' '), class: 'sfl-path' + (r.hi ? ' sfl-path--hi' : '') }), svg('circle', { cx: X(r.x), cy: Y(r.y), r: r.hi ? 6 : 4.5, class: 'sfl-touch' }));
-    if (r.label) kids.push(svg('text', { x: X(r.x), y: Y(r.y) - 10, class: 'sfl-svg-label sfl-mid' }, r.label));
+    if (r.label) kids.push(svg('text', { x: X(r.x), y: Y(r.y) - 30, class: 'sfl-svg-label sfl-mid' }, r.label));   // higher above the touchdown: the steep incoming path is well left by then (review 2, N1)
   }
   if (o.arrows) kids.push(...o.arrows(X, Y));
+  kids.push(runOutLabel);   // drawn after the arrows, so its halo stays readable where a touchdown arrow crosses it (review 2, N1)
   kids.push(plusArrow(V.W - 120, 26, 'right', '+ across'), plusArrow(V.W - 30, 66, 'up', '+ up'));
   const runsSaid = (o.runs || []).map(r => `${r.label || 'the run'} lands ${ZONE[r.zone]} at x = ${S(r.x)} m`).join('; ');
   return svg('svg', { viewBox: `0 0 ${V.W} ${V.H}`, class: 'sfl-draw sfl-draw--park', role: 'img', 'aria-label': say(o.label || `${CREW.jump} at ${CREW.park}, side on: a ${TAKEOFF_DEG}° kicker, a flat deck ${DECK} m long at lip height to the knuckle, a ${SLOPE_DEG}° landing slope dropping ${DROP} m, then the flat run-out with the crew’s gear sled. ${runsSaid ? 'Dashed paths: ' + runsSaid + '.' : ''} Positive is across (down the line) and up.`) }, kids);
@@ -286,6 +287,7 @@ export function bumpTable(ctx) {
 
 // ================================================================ Lesson 4: the spin strobe and the balance beam
 const MOVES = { straight: 'Straight air', spin: '360', grab: 'Grab' };
+const ALL_MOVES = Object.keys(MOVES);   // B3: every trace stays drawn from the start (review 2, N2)
 // A stick figure about its center of mass (cx, cy), tilted by ang degrees; fold (0–1) pulls the skis up and the body
 // down a little. turn (degrees) is a spin about the vertical axis, the way a skier's 360 goes: seen side on, the figure
 // stays upright, the skis shorten to end-on and back, and a nose mark shows which way the skier faces (I2).
@@ -319,7 +321,7 @@ export function spinStrobe(ctx) {
   function draw() {
     if (!st.seen.includes(st.move)) st.seen = [...st.seen, st.move];
     const B = RUNS.B;
-    put(out, strobe(st.seen, st.move), readout([['Doing', MOVES[st.move]], ['Center of mass path', 'the same parabola in every move'], ['Touchdown', `x = ${S(B.x)} m, ${ZONE[B.zone]}`], ['Traces drawn', st.seen.map(m => MOVES[m]).join(', ')]]),
+    put(out, strobe(ALL_MOVES, st.move), readout([['Doing', MOVES[st.move]], ['Center of mass path', 'the same parabola in every move'], ['Touchdown', `x = ${S(B.x)} m, ${ZONE[B.zone]}`], ['Traces drawn', ALL_MOVES.map(m => MOVES[m]).join(', ')]]),
       el('p', { class: 'ls-small' }, 'Traces: straight air solid, 360 dashed, grab dotted. Where they overlap, they’re the same path.'));
     msg.textContent = say(`${MOVES[st.move]}: the center of mass follows the same parabola and lands at x = ${S(B.x)} m, the same as before.`);
     remember(ctx, 'spin', st);

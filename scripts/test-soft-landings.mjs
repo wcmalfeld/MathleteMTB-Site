@@ -330,7 +330,7 @@ ok('The landing bench reads every zone, EFH, impulse and force from the model’
 ok('The benches’ sliders match B3 (7–13 step 0.5; 7.0–13.0 step 0.1; 0.10–0.40 step 0.05; 50–90 kg, 10–30 kg, 1.0–4.0 m/s, 0–3 m/s north)', /label: 'Takeoff speed', min: 7, max: 13, step: 0\.5/.test(labs) && /label: 'Takeoff speed', min: 7, max: 13, step: 0\.1/.test(labs) && /min: 0\.1, max: 0\.4, step: 0\.05/.test(labs) && /label: 'Skier mass', min: 50, max: 90/.test(labs) && /label: 'Sled mass', min: 10, max: 30/.test(labs) && /min: 1, max: 4, step: 0\.1/.test(labs) && /min: 0, max: 3, step: 0\.5/.test(labs));
 ok('Run presets A, B and C sit on the landing bench’s 0.1 m/s grid; the momentum presets on its 0.5 m/s grid', Object.values(M.SPEEDS).every(v => near(v * 10, Math.round(v * 10))) && [10, 8].every(v => near(v * 2, Math.round(v * 2))));
 ok('The EFH bar shows the 0.5 m (F4) and 1.5 m (F9) lines, each labelled with its source', M.DESIGN_EFH === 0.5 && M.LEGS_EFH === 1.5 && /\(F4\)/.test(labs) && /\(F9\)/.test(labs));
-ok('REFS name the two research sources, F16 and OpenStax chapter 8', M.REFS.length === 4 && /arxiv\.org\/abs\/1611\.04448/.test(M.REFS[0][1]) && /PMC7745909/.test(M.REFS[1][1]) && /F16/.test(M.REFS[2][0]) && /OpenStax/.test(M.REFS[3][0]) && /Ch\. 8/.test(M.REFS[3][0]));
+ok('REFS name the two research sources, F16 and OpenStax chapter 8, with its six section links (review 2, N3)', M.REFS.length === 10 && [1, 2, 3, 4, 5, 6].every(n => new RegExp(`pages/8-${n}-`).test(M.REFS[3 + n][1]) && new RegExp(`OpenStax College Physics 2e, 8\\.${n} `).test(M.REFS[3 + n][0])) && /arxiv\.org\/abs\/1611\.04448/.test(M.REFS[0][1]) && /PMC7745909/.test(M.REFS[1][1]) && /F16/.test(M.REFS[2][0]) && /OpenStax/.test(M.REFS[3][0]) && /Ch\. 8/.test(M.REFS[3][0]));
 ok('Numbers shown on the benches never use e-notation (1470 N, not 1.47e+3 N), and keep three significant figures below 1000', M.N(1470.345678) === '1470' && M.N(15571.23456) === '15600' && M.N(6.1) === '6.1' && M.N(0.59671) === '0.597' && M.N(-1234.56789) === '−1230' && [8, 9, 10, 11, 12, 13].every(v => { const r = M.run(v); return [r.J / 0.25 + M.M * 9.8, r.J / 0.1 + M.M * 9.8, 0.5 * M.M * v * v].every(x => !/e/.test(M.N(x))); }), [M.N(1470.345678), M.N(15571.23456), M.N(-1234.56789)]);
 
 // ---- Review fixes (review 2026-12-11: I1, I2, N1, N2, N4, N6)
@@ -350,6 +350,33 @@ ok('Numbers shown on the benches never use e-notation (1470 N, not 1.47e+3 N), a
   ok('I1d: the spin strobe’s readout, announcement and description give no peak height or time (cm-peak, cm-peak-t)', !/B\.peak|B\.tPeak/.test(labs.slice(labs.indexOf('function strobe('), labs.indexOf('function beamSvg('))) && /the same parabola in every move/.test(labs));
   ok('I2: a 360 turns about the vertical axis (upright figure, skis foreshortened, a nose mark), not in the picture plane', /turn = move === 'spin' \? 360 \* f : 0/.test(labs) && /const ang = -8 \+ 16 \* f,/.test(labs) && /Math\.abs\(Math\.cos\(t\)\)/.test(labs) && !/move === 'spin' \? 360 \* f : -8/.test(labs));
   ok('N4: the along-the-snow arrow is drawn just above the surface', /arrow\(x \+ ox, y \+ oy, aEnd\[0\] \+ ox, aEnd\[1\] \+ oy, 'sfl-arrow--along'\)/.test(labs));
+}
+
+// ---------------------------------------------------------------- Spec addendum 1 (review B1): the same-momentum question
+{
+  const w = Q.WRITTEN['mo-write'];
+  const ratio = M.ke(50, 12) / M.ke(M.M, 8);
+  ok('B1: mo-write no longer says the heavier skier is harder to stop in a short distance', !/heavier one (is )?harder to stop|harder to stop in a short distance/.test(w.prompt), w.prompt);
+  ok('B1: mo-write asks why the same impulse stops both, but the lighter, faster one needs more room', /same impulse/.test(w.prompt) && /lighter, faster one needs more room \(a longer run-out or a deeper pad\)/.test(w.prompt));
+  ok('B1: the same momentum (600 kg·m/s), KE 3600 J and 2400 J, ratio 1.5, all computed', M.momentum(50, 12) === 600 && M.momentum(M.M, 8) === 600 && M.ke(50, 12) === 3600 && M.ke(M.M, 8) === 2400 && near(ratio, 1.5), [M.ke(50, 12), M.ke(M.M, 8), ratio]);
+  ok('B1: the sample gives 3600 J, 2400 J, 600 kg·m/s and 1.5 times as far', /3600 J against 2400 J at 600 kg·m\/s each/.test(w.sample) && /needs 1\.5 times as far to stop/.test(w.sample), w.sample);
+  ok('B1: the cat-track sentence and the “same speed” switch are gone', !/cat track/i.test(w.sample) && !/at the same speed/.test(w.sample));
+  ok('B1: three progressive hints, the spec’s wording', Array.isArray(w.hints) && w.hints.length === 3 && /push × time; work is push × distance/.test(w.hints[1]) && /which number gets squared/.test(w.hints[2]), w.hints);
+  ok('B1: the sample’s numbers are computed in the source, not typed', (() => { const src = readFileSync(new URL('../learning-lab/soft-landings/logic/questions.js', import.meta.url), 'utf8'); const line = src.slice(src.indexOf("'mo-write'"), src.indexOf("'im-write'")); return /\$\{N\(ke\(50, 12\) \/ ke\(M, 8\)\)\}/.test(line) && !/3600|2400|1\.5 times/.test(line); })());
+  ok('B1: the lab shows a written question’s hints one at a time (Get a hint)', /WRITTEN\[id\]\.hints/.test(readFileSync(new URL('../learning-lab/soft-landings/soft-landings.js', import.meta.url), 'utf8')));
+}
+
+// ---------------------------------------------------------------- Review 2 fixes (2026-12-17)
+{
+  const lab2 = readFileSync(new URL('../learning-lab/soft-landings/soft-landings.js', import.meta.url), 'utf8');
+  const labs2 = readFileSync(new URL('../learning-lab/soft-landings/components/labs.js', import.meta.url), 'utf8');
+  const css2 = readFileSync(new URL('../learning-lab/soft-landings/styles/soft-landings.css', import.meta.url), 'utf8');
+  ok('I1: a written sample is hidden behind a "save your own answer first" note until a non-blank answer is saved', /Save your own answer first; then a sample response appears here to compare with\./.test(lab2) && /String\(ctx\.progress\.written\(id\) \|\| ''\)\.trim\(\) !== ''/.test(lab2) && /sample\.hidden = !saved/.test(lab2));
+  const g1 = Q.MISSIONS[0].graded;
+  ok('I2: Lesson 1 asks mo-ke-light before mo-compare, on the page and in the graded order', g1.indexOf('mo-ke-light') === g1.indexOf('mo-ke') + 1 && g1.indexOf('mo-compare') === g1.indexOf('mo-ke-light') + 1 && /\['mo-ke', 'mo-ke-light', 'mo-compare'\]/.test(lab2), g1);
+  ok('I2: no question before mo-ke-light in Lesson 1 shows 3600 J in its hints or solution', g1.slice(0, g1.indexOf('mo-ke-light')).every(id => !/3600 J/.test([Q.QUESTIONS[id].solution, ...(Q.QUESTIONS[id].hints || [])].join(' '))));
+  ok('N1: the knuckle label sits below the deck, run labels higher above the touchdown, small labels have a halo', /y: Y\(0\) \+ 16, class: 'sfl-svg-small sfl-end' \}, 'knuckle'\)/.test(labs2) && /x: X\(r\.x\), y: Y\(r\.y\) - 30, class: 'sfl-svg-label sfl-mid'/.test(labs2) && /\.sfl \.sfl-svg-small \{ font-size: 11px; paint-order: stroke; stroke: var\(--paper\)/.test(css2));
+  ok('N2: the spin strobe draws all three traces from the start', /strobe\(ALL_MOVES, st\.move\)/.test(labs2) && /const ALL_MOVES = Object\.keys\(MOVES\)/.test(labs2));
 }
 
 console.log(`\n${pass}/${pass + fail} passed`);
