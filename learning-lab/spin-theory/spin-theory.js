@@ -57,16 +57,22 @@ const voiceAll = x => (typeof x === 'string' ? voice(x) : Array.isArray(x) ? x.m
 const wb = (ctx, key) => workbench(ctx, voiceAll(WORKBENCH[key]));
 const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title), steps.map(voice), voice(meaning));
 const facts = t => el('p', { class: 'ls-small spt-facts' }, voice(t));
-const write = (ctx, id) => {
+// The sample opens only once the student has saved an answer of their own (A7: "A model answer is shown after submitting")
+// and has answered the lesson's questions whose numbers the sample uses (review F3), so it never gives an answer away.
+const write = (ctx, id, needs = []) => {
   const w = writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
-  // The sample opens only once the student has saved an answer of their own (A7: "A model answer is shown after submitting").
   const ta = w.querySelector && w.querySelector('textarea'), sample = w.querySelector && w.querySelector('details');
   if (sample) {
-    const waitNote = el('p', { class: 'ls-small spt-sample-wait' }, 'Save your own answer first; then a sample response appears here to compare with.');
+    const waitNote = el('p', { class: 'ls-small spt-sample-wait' });
     sample.before(waitNote);
-    const gate = () => { const saved = String(ctx.progress.written(id) || '').trim() !== ''; sample.hidden = !saved; waitNote.hidden = saved; if (!saved) sample.open = false; };
+    const gate = () => {
+      const saved = String(ctx.progress.written(id) || '').trim() !== '', done = needs.every(q => answered(ctx.progress, q)), ok = saved && done;
+      sample.hidden = !ok; waitNote.hidden = ok; if (!ok) sample.open = false;
+      waitNote.textContent = !done ? 'Answer this lesson’s questions and save your own answer; then a sample response appears here to compare with.' : 'Save your own answer first; then a sample response appears here to compare with.';
+    };
     gate();
     if (ta) ta.addEventListener('change', gate);
+    w.append(ctx.live(() => { gate(); return el('span'); }));
   }
   return w;
 };
@@ -74,6 +80,22 @@ const units = ctx => ctx.note('info', 'answers have units', 'Type every quantity
 const park = () => notes(PARK_NOTE);
 const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right }));
 const answered = (P, id) => { const r = P.question(id); return !!(r && (r.correct || r.revealed)); };
+// gate(ctx, ids, wait, ...kids): kids stay hidden until every id is answered (right, or its solution shown), so a
+// later card or item never shows an earlier item's answer before it is asked (review F1, F4).
+function gate(ctx, ids, wait, ...kids) {
+  const box = el('div', { class: 'spt-gated' }, ...kids);
+  const note = ctx.live(() => { const ok = ids.every(id => answered(ctx.progress, id)); box.hidden = !ok; return ok ? el('span') : el('p', { class: 'ls-small spt-wait' }, wait); });
+  return el('div', null, note, box);
+}
+// seq(ctx, items): question ids and other elements in order; each question appears once the one before it is
+// answered, so a follow-up that restates an earlier answer is never on screen beside it (review F2).
+const NEXT = 'Answer the question above to see the next one.';
+function seq(ctx, items, after = null) {
+  if (!items.length) return [];
+  if (after) return [gate(ctx, [after], NEXT, ...seq(ctx, items))];
+  const [h, ...t] = items;
+  return typeof h === 'string' ? [Q(ctx, h), ...seq(ctx, t, h)] : [h, ...seq(ctx, t, null)];
+}
 
 // ================================================================ Lesson 1: Spin Count
 function spinPage(ctx) {
@@ -90,10 +112,10 @@ function spinPage(ctx) {
         reveal: () => [sim('Spin counter', spinCounter(ctx, compare)),
           explain('Worked example: a 720 in 1.6 s', ['720° = 2 turns = 4π ≈ 12.6 rad.', `Average rate: 2 ÷ 1.6 = ${qt(WORKED.rev, 'rev/s')} = ${qt(WORKED.rad, 'rad/s')} = ${qt(WORKED.rpm, 'rpm')}.`],
             'The whole flight is spent turning, so this is the least it averages.'),
-          Qs(ctx, ['sc-revs', 'sc-rad', 'sc-180', 'sc-rate', 'sc-deg-s', 'sc-rad-s', 'sc-rpm']), notes(STUDY_NOTE), Qs(ctx, ['sc-1440', 'sc-compare', 'sc-360-time'])] })),
+          ...seq(ctx, ['sc-revs', 'sc-rad', 'sc-180', 'sc-rate', 'sc-deg-s', 'sc-rad-s', 'sc-rpm', notes(STUDY_NOTE), 'sc-1440', 'sc-compare', 'sc-360-time'])] })),
     act(ctx, 'spt-sc-3', 'Activity', 'In the Lift Room: the bullwheel', facts(LIFT_FACT), notes(LIFT_NOTE), wb(ctx, 'rope'),
       explain('Worked example: a smaller bullwheel', ['Given: 4.4 m across (r = 2.2 m, inside F13’s range), the rope at 4.0 m/s.', `ω = 4.0 ÷ 2.2 ≈ ${qt(WORKED.bw, 'rad/s')} ≈ ${qt(WORKED.bwRpm, 'rpm')}.`], 'A big wheel turns slowly even when the rope is fast.'),
-      Qs(ctx, ['sc-bull-omega', 'sc-bull-rpm', 'sc-rope-turn']), wb(ctx, 'alpha'), Qs(ctx, ['sc-alpha', 'sc-alpha-a', 'sc-alpha-t']), write(ctx, 'sc-write')),
+      ...seq(ctx, ['sc-bull-omega', 'sc-bull-rpm', 'sc-rope-turn', wb(ctx, 'alpha'), 'sc-alpha', 'sc-alpha-a', 'sc-alpha-t', write(ctx, 'sc-write', ['sc-rate', 'sc-rpm', 'sc-bull-rpm', 'sc-rope-turn'])])),
     kc(ctx, 'spt-sc-4', ['kc-sc-1', 'kc-sc-2', 'kc-sc-3', 'kc-sc-4']),
     act(ctx, 'spt-sc-5', 'Independent practice', 'Spin table', notes(COACH_NOTE), practiceBox()),
     badgeNote(ctx, 'spin')
@@ -110,11 +132,11 @@ function torquePage(ctx) {
     act(ctx, 'spt-pp-2', 'Activity', 'The pole bench and the pry bar',
       predict(ctx, 'half', { prompt: 'The same straight-down push on a pole leaning 30° from vertical, compared with the pole at right angles to the push. The torque is…',
         options: opts([['half', 'Half', true], ['same', 'The same'], ['zero', 'Zero']]),
-        reveal: () => [sim('Pole bench and pry bar', poleBench(ctx)), ctx.note('key', 'only the part across the pole', 'sin 30° = ½: at 30° only half as much of the push points across the pole, so the torque is half the most it can be.'),
+        reveal: () => [sim('Pole bench and pry bar', poleBench(ctx)), ctx.note('key', 'only the part across the pole', 'Only the part of the push across the pole turns it: F sin θ, where θ is the angle between the pole and the push. Try leaning the pole on the bench.'),
           explain('Worked example: a different push', ['Given: 120 N at right angles to a pole, hand 1.10 m from the tip.', `Torque: 1.10 × 120 × sin 90° = ${qt(WORKED.t90, 'N·m')}.`, `At 45°: 1.10 × 120 × sin 45° ≈ ${qt(WORKED.t45, 'N·m')}.`,
             `A lever: a 1.00 m effort arm and a 0.25 m load arm give MA = ${WORKED.ma.toFixed(2)}: a 100 N push lifts 400 N, and the hand moves 4 times as far.`], 'Only the part of a push across the lever turns it; a long arm multiplies force and costs distance.'),
-          Qs(ctx, ['pp-90', 'pp-zero', 'pp-30', 'pp-60', 'pp-shape', 'pp-force'])] })),
-    act(ctx, 'spt-pp-3', 'Activity', 'In the Lift Room: Sol’s pry bar', wb(ctx, 'ma'), notes(LIFT_NOTE), Qs(ctx, ['pp-ma-def', 'pp-ma', 'pp-ma-out', 'pp-ma-in', 'pp-ma-dist']), write(ctx, 'pp-write')),
+          ...seq(ctx, ['pp-90', 'pp-zero', 'pp-30', 'pp-60', 'pp-shape', 'pp-force'])] })),
+    act(ctx, 'spt-pp-3', 'Activity', 'In the Lift Room: Sol’s pry bar', wb(ctx, 'ma'), notes(LIFT_NOTE), ...seq(ctx, ['pp-ma-def', 'pp-ma', 'pp-ma-out', 'pp-ma-in', 'pp-ma-dist', write(ctx, 'pp-write', ['pp-zero', 'pp-ma'])])),
     kc(ctx, 'spt-pp-4', ['kc-pp-1', 'kc-pp-2', 'kc-pp-3']),
     act(ctx, 'spt-pp-5', 'Independent practice', 'Torque table', practiceBox()),
     badgeNote(ctx, 'torque')
@@ -131,14 +153,15 @@ function drivePage(ctx) {
     act(ctx, 'spt-ld-2', 'Activity', 'The drive bench',
       predict(ctx, 'swap', { prompt: `Keep the motor’s speed and swap the ${RATIO} : 1 gearbox for a 60 : 1. The rope will…`,
         options: opts([['up', 'Speed up', true], ['down', 'Slow down'], ['same', 'Stay the same']]),
-        reveal: () => [sim('Drive bench', driveBench(ctx)), ctx.note('key', 'less reduction, faster bullwheel', 'With the motor at the same rpm, a smaller ratio slows the bullwheel down less, so the rope speeds up. Try it on the bench: the motor’s torque bar grows too.'),
+        reveal: () => [sim('Drive bench', driveBench(ctx)), ctx.note('key', 'less reduction, faster bullwheel', 'With the motor at the same rpm, a smaller ratio slows the bullwheel down less, so the rope speeds up. Try it on the bench, and watch the motor’s torque bar as you change the ratio.'),
           explain('Worked example: a different drive', ['Given: a 4.4 m bullwheel (r = 2.2 m) with the rope at 4.0 m/s, an 80 : 1 gearbox at 95% (model), and a 200 kW demand (model).',
             `Bullwheel: ω = 4.0 ÷ 2.2 ≈ ${qt(WORKED.bw, 'rad/s')} ≈ ${qt(WORKED.bwRpm, 'rpm')}. Motor: ${N(WORKED.bwRpm)} × 80 ≈ ${qt(WORKED.motor, 'rpm')}.`,
             `Pull: 200 000 ÷ 4.0 = ${qt(WORKED.pull / 1000, 'kN')}. Bullwheel torque: ${N(WORKED.pull / 1000)} × 2.2 = ${qt(WORKED.tau / 1000, 'kN·m')}.`, `Motor torque: ${N(WORKED.tau)} ÷ (80 × 0.95) ≈ ${qt(WORKED.mt, 'N·m')}.`],
             'The gearbox lets a motor with about 1/76 of the torque turn the bullwheel.'),
-          Qs(ctx, ['ld-ratio', 'ld-motor-rpm', 'ld-motor-omega', 'ld-chain', 'ld-pull', 'ld-bw-torque', 'ld-power-check'])] })),
-    act(ctx, 'spt-ld-3', 'Activity', 'Losses, and choosing a drive', wb(ctx, 'losses'), Qs(ctx, ['ld-motor-ideal', 'ld-motor-t', 'ld-motor-p']), wb(ctx, 'choose'), Qs(ctx, ['ld-60', 'ld-60-rpm', 'ld-trade', 'ld-direct']), write(ctx, 'ld-write')),
-    act(ctx, 'spt-ld-4', 'Activity', 'The Drive Sheet', ctx.para('One row per drive. For the sheet’s rope speed and demand, fill in the motor’s rpm and torque. Each row’s bars appear once both its cells are answered.'), driveSheet(ctx)),
+          ...seq(ctx, ['ld-ratio', 'ld-motor-rpm', 'ld-motor-omega', 'ld-chain', 'ld-pull', 'ld-bw-torque', 'ld-power-check'])] })),
+    act(ctx, 'spt-ld-3', 'Activity', 'Losses, and choosing a drive', gate(ctx, ['ld-power-check'], 'Lock in your prediction and answer the drive bench questions above; then this activity opens.',
+      wb(ctx, 'losses'), ...seq(ctx, ['ld-motor-ideal', 'ld-motor-t', 'ld-motor-p', wb(ctx, 'choose'), 'ld-60', 'ld-60-rpm', 'ld-trade', 'ld-direct', write(ctx, 'ld-write', ['ld-motor-rpm', 'ld-bw-torque', 'ld-motor-t', 'ld-motor-p'])]))),
+    act(ctx, 'spt-ld-4', 'Activity', 'The Drive Sheet', ctx.para('One row per drive. For the sheet’s rope speed and demand, fill in the motor’s rpm and torque. Each row’s bars appear once both its cells are right (or shown after two tries).'), driveSheet(ctx), notes(MODEL_NOTE)),
     kc(ctx, 'spt-ld-5', ['kc-ld-1', 'kc-ld-2', 'kc-ld-3']),
     act(ctx, 'spt-ld-6', 'Independent practice', 'Motor table', practiceBox()),
     badgeNote(ctx, 'drive')
@@ -159,8 +182,8 @@ function balancePage(ctx) {
           explain('Worked examples: different numbers', [`A smaller bullwheel: r = 2.2 m, tight side 150 kN, slack side 100 kN (model): τ_drive = 50 × 2.2 = ${qt(WORKED.drive, 'kN·m')}; the frame holds 250 kN.`,
             `A lighter skier (model): 60 kg, contacts 1.40 m apart, center of mass 0.60 m ahead of the tail contact: N_front = 60 × 9.8 × 0.60 ÷ 1.40 = ${qt(WORKED.front, 'N')}.`, 'Tipping: ℓ = 0.80 m, H = 1.00 m on flat snow: a/g = 0.800.'],
             'Στ = 0 about a sensible point gives each unknown in one step.'),
-          Qs(ctx, ['bl-cond', 'bl-drive', 'bl-frame', 'bl-weight', 'bl-front', 'bl-tail', 'bl-lean', 'bl-unload']), notes(STANCE_NOTE), Qs(ctx, ['bl-po-flat', 'bl-po-a', 'bl-po-20', 'bl-po-30'])] }),
-      write(ctx, 'bl-write')),
+          ...seq(ctx, ['bl-cond', 'bl-drive', 'bl-frame', 'bl-weight', 'bl-front', 'bl-tail', 'bl-lean', 'bl-unload', notes(STANCE_NOTE), 'bl-po-flat', 'bl-po-a', 'bl-po-20', 'bl-po-30'])] }),
+      write(ctx, 'bl-write', ['bl-po-flat', 'bl-po-20', 'bl-po-30', 'bl-drive'])),
     kc(ctx, 'spt-bl-3', ['kc-bl-1', 'kc-bl-2', 'kc-bl-3']),
     act(ctx, 'spt-bl-4', 'Independent practice', 'Load table', notes(STANCE_NOTE), practiceBox()),
     badgeNote(ctx, 'balance')
@@ -182,8 +205,9 @@ function inertiaPage(ctx) {
             explain('Worked example: a different ski and a different spin', [`A longer, heavier model ski: 2.2 kg, 1.80 m, its middle 0.20 m from the axis. I_middle = 2.2 × 1.80² ÷ 12 ≈ ${qt(WORKED.rod, 'kg·m²')}; + 2.2 × 0.20² = 0.088, so ≈ ${qt(WORKED.par, 'kg·m²')}.`,
               `A spin: 3.0 kg·m² at 1.2 rev/s pulls in to 2.0 kg·m²: L = 3.0 × 2π × 1.2 ≈ ${qt(WORKED.L, 'kg·m²/s')}; new rate 1.2 × 3.0 ÷ 2.0 = ${qt(WORKED.f, 'rev/s')}.`],
               'The ski’s moment of inertia is mostly its length (L² ÷ 12); the offset adds a little.'),
-            notes(SKI_NOTE), Qs(ctx, ['in-axis', 'in-rod', 'in-par', 'in-pair', 'in-wide', 'in-l', 'in-pull', 'in-noski', 'in-ke-wide', 'in-ke-in'])] })] })),
-    act(ctx, 'spt-in-3', 'Activity', 'Claims, and a flip', claimCards(), Qs(ctx, ['in-ke-why', 'in-claim']), notes(STUDY_NOTE), Qs(ctx, ['in-f10']), sim('Flip card', flipCard(ctx)), Qs(ctx, ['in-flip', 'in-flip-ke']), write(ctx, 'in-write')),
+            notes(SKI_NOTE), ...seq(ctx, ['in-axis', 'in-rod', 'in-par', 'in-pair', 'in-wide', 'in-l', 'in-pull', 'in-noski', 'in-ke-wide', 'in-ke-in'])] })] })),
+    act(ctx, 'spt-in-3', 'Activity', 'Claims, and a flip', gate(ctx, ['in-ke-in'], 'Lock in both predictions and answer the spin bench questions above; then this activity opens.',
+      ...seq(ctx, ['in-ke-why', 'in-claim', notes(STUDY_NOTE), 'in-f10', wb(ctx, 'claims'), claimCards(), sim('Flip card', flipCard(ctx)), 'in-flip', 'in-flip-ke', write(ctx, 'in-write', ['in-pull', 'in-noski'])]))),
     kc(ctx, 'spt-in-4', ['kc-in-1', 'kc-in-2', 'kc-in-3']),
     act(ctx, 'spt-in-5', 'Independent practice', 'Pull-in table', notes(COACH_NOTE), practiceBox()),
     badgeNote(ctx, 'inertia')
@@ -232,7 +256,7 @@ export const LAB = {
     lede: 'Count the spin. Push the pole. Open the drive. Find the balance. Pull in.',
     body: `${CREW.lead}, the crew lead at ${CREW.park}, has one question for you, the crew’s new spin analyst: “A skier gets about two seconds in the air. How fast do they have to turn to finish a 1080? Why do they spin faster when they pull their arms in, and slower with skis on? And what does all that turning have in common with the chairlift that carried them up?” ${CREW.lift}, the lift maintenance lead, opens the Park Chair’s drive station for the second half. Five lessons, then the ${CREW.sheet}.`,
     enter: 'Open the spin clip →', back: 'Back to the spin clip →',
-    meta: 'Five lessons (about 3½ hours with the final and the Spin Sheet) · a final with four rounds · the Spin Sheet · progress saves on this device',
+    meta: 'Five lessons (about 4½ hours with the final and the Spin Sheet) · a final with four rounds · the Spin Sheet · progress saves on this device',
     art: opening
   },
   board: { title: 'The crew hut', hook: 'Five lessons, two places: the big-air kicker and the Lift Room. Each lesson earns a badge; all five unlock the final, Spin Analyst.',
@@ -248,7 +272,7 @@ export const LAB = {
     doneLede: `You counted the spin, pushed the pole, opened the drive, found the balance and pulled in. Careers that use this: lift technicians, mechanical engineers and coaches (see the Spin Sheet).`,
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
     page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Spin Analyst' }); return [
-      el('p', { class: 'ms-brief' }, Fq.brief), notes(COACH_NOTE, LIFT_NOTE),
+      el('p', { class: 'ms-brief' }, Fq.brief), notes(COACH_NOTE, LIFT_NOTE, SKI_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Spin Sheet →'))
     ]; }

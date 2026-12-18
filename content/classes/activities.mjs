@@ -1306,7 +1306,7 @@ export const ACTIVITIES = [
       'Use moment of inertia, rotational kinetic energy and conservation of angular momentum in a spin'
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
-    minutes: '3½ hours (5 lessons)',
+    minutes: '4½ hours (5 lessons)',
     parts: ['5 lessons', 'Spin counter', 'Pole bench', 'Lift Room', 'Drive Sheet', 'Balance bench', 'Spin bench', 'Spin Analyst (15)', 'Spin Sheet'],
     skills: [...new Set(Object.values(SPIN_THEORY).flat())],
     stages: {

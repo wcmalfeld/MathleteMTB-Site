@@ -39,7 +39,9 @@ const recall = (ctx, key, dflt) => { try { const v = ctx.progress.getData(key, n
 const preset = (label, onClick) => button(label, onClick, 'ls-btn--quiet spt-preset');
 export const toggle = (label, on, onChange) => { const b = button(label, () => { on = !on; b.setAttribute('aria-pressed', String(on)); onChange(on); }, 'ls-btn--quiet spt-toggle', { 'aria-pressed': String(!!on) }); return b; };
 const txt = (x, y, t, cls = 'spt-svg-small') => svg('text', { x, y, class: cls }, t);
-const box = (W, H, cls, label, kids) => svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'spt-draw ' + cls, role: 'img', 'aria-label': say(label) }, svg('rect', { x: 0, y: 0, width: W, height: H, class: 'spt-bg' }), ...kids);
+// Each drawing sits in a wrapper that scrolls sideways on a phone, so a wide drawing keeps readable labels (review F9).
+const WIDE = /\bspt-draw--(wheel|bar|bars|balance|chain|side|fbd|flip)\b/;   // the drawings given a minimum width on a phone (CSS)
+const box = (W, H, cls, label, kids) => el('div', { class: 'spt-draw-wrap' + (WIDE.test(cls) ? ' spt-draw-wrap--wide' : '') }, svg('svg', { viewBox: `0 0 ${W} ${H}`, class: 'spt-draw ' + cls, role: 'img', 'aria-label': say(label) }, svg('rect', { x: 0, y: 0, width: W, height: H, class: 'spt-bg' }), ...kids));
 // An SVG arrow from (x1, y1) to (x2, y2) in screen units, with a drawn head.
 export function arrow(x1, y1, x2, y2, cls, head = 9) {
   const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
@@ -282,7 +284,10 @@ export function balanceBench(ctx) {
   const sD = slider({ label: 'Drive torque (no numbers)', min: 0.5, max: 1.5, step: 0.05, value: st.drive, format: v => (Math.abs(v - 1) < 0.025 ? 'balances the rope' : v > 1 ? 'more than the rope’s' : 'less than the rope’s'), onInput: v => { st.drive = v; remember(ctx, 'balance', st); draw(); msg.textContent = STATE_WORD[stateOf(v)]; } });
   const sB = slider({ label: 'Lean: center of mass ahead of the tail contact', min: -0.2, max: 1.6, step: 0.05, value: st.b, unit: 'm', format: v => v.toFixed(2), onInput: v => { st.b = v; remember(ctx, 'balance', st); draw(); } });
   const sS = slider({ label: 'Slope, facing downhill', min: 0, max: 30, step: 5, value: st.deg, unit: '°', onInput: v => { st.deg = v; remember(ctx, 'balance', st); draw(); } });
-  const sA = slider({ label: 'Slowing (model)', min: 0, max: 1, step: 0.05, value: st.a, unit: 'g', format: v => v.toFixed(2), onInput: v => { st.a = v; remember(ctx, 'balance', st); draw(); } });
+  // In words until bl-po-flat is answered, so the slider can't be read for that answer (B3; review F5).
+  const flatDone = () => { const r = ctx.progress.question('bl-po-flat'); return !!(r && (r.correct || r.revealed)); };
+  const slowWord = v => (v <= 0 ? 'none' : v < 0.35 ? 'gentle' : v < 0.7 ? 'firm' : 'hard');
+  const sA = slider({ label: 'Slowing (model)', min: 0, max: 1, step: 0.05, value: st.a, format: v => (flatDone() ? v.toFixed(2) + ' g' : slowWord(v)), onInput: v => { st.a = v; remember(ctx, 'balance', st); draw(); } });
   const go = (b, deg, a, m2) => { st.b = b; st.deg = deg; st.a = a; sB.set(b); sS.set(deg); sA.set(a); remember(ctx, 'balance', st); draw(); msg.textContent = m2; };
   draw();
   put(out, tool('Bullwheel balance', el('h4', { class: 'spt-h4' }, 'The bullwheel'), el('p', { class: 'ls-small' }, voice('The Park Chair’s rope: tight side 180 kN, slack side 120 kN (model values; Lesson 3 found the torque they need).')), sD.node,
@@ -337,7 +342,7 @@ export function flipCard(ctx) {
   const t = toggle('Tuck', st.tuck, on => { st.tuck = on; remember(ctx, 'flip', st); draw(); msg.textContent = on ? 'Tuck.' : 'Layout.'; });
   draw();
   return tool('Flip card', el('h4', { class: 'spt-h4' }, 'The flip card'), el('p', { class: 'ls-small' }, voice(FLIP_FACT)), el('div', { class: 'ls-actions' }, t), pic,
-    el('p', { class: 'ls-small' }, voice(`Model aerialist: ${F_LAYOUT} kg·m² laid out with skis, flipping at ${FLIP_RATE} rev/s; a tuck is about ${TUCK} of the layout’s moment of inertia (F6).`)), notes(STUDY_NOTE, COACH_NOTE), msg);
+    el('p', { class: 'ls-small' }, voice(`Model aerialist: ${F_LAYOUT} kg·m² laid out with skis, flipping at ${FLIP_RATE} rev/s; a tuck is about ${TUCK} of the layout’s moment of inertia (F6).`)), notes(STUDY_NOTE, COACH_NOTE, MODEL_NOTE), msg);
 }
 export function claimCards() {
   const card = (claim, said) => el('details', { class: 'ms-explain spt-claim' }, el('summary', null, voice(claim)), ...said.map(s => el('p', { class: 'ls-small' }, voice(s))));

@@ -126,7 +126,8 @@ function arrange(qs, salt = '') {
 }
 // The item shapes the spec's A7 table uses: q (a number with a unit, or a plain number when unit is null), ch (a choice).
 const q = (skill, level, prompt, v, unit, traps, hints, solution, extra = {}) => (unit ? qty : num)(v, ...(unit ? [unit] : []), { ideas: [skill], level: LV[level], prompt, traps, hints, solution, ...extra });
-const ch = (skill, level, prompt, right, wrongs, hints, solution, code) => choice(prompt, right, wrongs.map(w => [w, code]), { ideas: [skill], level: LV[level], hints, solution });
+// A wrong option is [text, feedback]: its own message naming that option's mistake (review F13), with the item's A8 code.
+const ch = (skill, level, prompt, right, wrongs, hints, solution, code) => choice(prompt, right, wrongs.map(w => (Array.isArray(w) ? [w[0], code, w[1]] : [w, code])), { ideas: [skill], level: LV[level], hints, solution });
 
 // ---------------------------------------------------------------- ideas = the unit's 19 skills (spec A2)
 export const TOPICS = {
@@ -166,7 +167,7 @@ const L1 = {
   'sc-180': q('angle-units', 'Foundation', 'The skiers in one landing study each jumped 180s (F11). A 180, in radians?', degToRad(180), null,
     [tr(0.5, 'revs-for-radians', 'That’s half a turn, in turns. In radians a half turn is π.'), tr(180, 'same-value', 'That’s degrees. Multiply by π/180.')],
     H3('Half a turn.', 'A full turn is 2π rad.', 'Half of 2π.'), `180° = π ≈ ${N(Math.PI)} rad.`),
-  'sc-rate': q('angular-speed', 'Foundation', `${CREW.first} films the crew’s test skier spinning a 1080 off the big-air kicker. Airtime is ${AIR.toFixed(1)} s (freeskiers’ air time was “just below 2 seconds” in one study, F11). If the whole airtime is spent spinning (A3), what is the average spin rate in rev/s?`, degToRev(1080) / AIR, 'rev/s',
+  'sc-rate': q('angular-speed', 'Foundation', `${CREW.first} films the crew’s test skier spinning a 1080 off the big-air kicker. Airtime is ${AIR.toFixed(1)} s (freeskiers’ air time was “just below 2 seconds” in one study, F11). If the whole airtime is spent spinning (a model assumption), what is the average spin rate in rev/s?`, degToRev(1080) / AIR, 'rev/s',
     [tr(1080 / AIR, 'deg-for-rev', 'That’s degrees per second. Turns first: 1080 ÷ 360.'), tr(AIR / 3, 'inverted-rate', 'Rate = turns ÷ time, not time ÷ turns.'), tr(3, 'forgot-time', 'That’s the turns. Divide by the airtime.')],
     H3('How many turns?', 'Rate = turns ÷ time.', '3 ÷ 2.0.'), `1080° = 3 rev; 3 ÷ 2.0 s = ${Q(degToRev(1080) / AIR, 'rev/s')}.`),
   'sc-deg-s': q('angular-speed', 'Foundation', 'That spin rate in degrees per second?', 1080 / AIR, null,
@@ -183,7 +184,7 @@ const L1 = {
     H3('1440° = 4 turns.', 'Turns ÷ time, then ×2π.', '4 ÷ 2.58 × 2π.'), `4 ÷ 2.58 ≈ ${N(4 / 2.58)} rev/s; × 2π ≈ ${Q(spinRate(1440, 2.58), 'rad/s')}.`),
   'sc-compare': ch('angular-speed', 'Challenge', 'In the same study (F9), backside 720s had a mean flight time of 2.33 s and 1800s 2.64 s. Averaged over the flight, the 1800’s spin rate compared with the 720’s is…',
     'about 2.2 times as fast: 2.5 times the rotation in only about 13% more time',
-    ['2.5 times as fast: the rotation is 2.5 times bigger', 'about the same: both are in the air for about 2.5 s', 'slower: it’s in the air longer'],
+    [['2.5 times as fast: the rotation is 2.5 times bigger', 'The 1800 is also in the air longer: divide each rotation by its own flight time.'], ['about the same: both are in the air for about 2.5 s', 'Similar times, but very different rotations: find each rate, turns ÷ time.'], ['slower: it’s in the air longer', 'Only about 13% longer, for 2.5 times the rotation: find each rate, turns ÷ time.']],
     H3('Find each rate: turns ÷ time.', '720: 2 ÷ 2.33. 1800: 5 ÷ 2.64.', 'Divide one by the other.'), `2 ÷ 2.33 ≈ ${N(r720)} rev/s; 5 ÷ 2.64 ≈ ${N(r1800)} rev/s; ${N(r1800)} ÷ ${N(r720)} ≈ ${(r1800 / r720).toFixed(1)}.`, 'forgot-time'),
   'sc-360-time': q('angular-speed', 'Application', 'At the 1080’s average 1.5 rev/s, how long does one full turn take?', 1 / 1.5, 's',
     [tr(1.5, 'inverted-rate', 'That’s the rate. Time per turn = 1 ÷ rate.'), tr(AIR, 'same-value', 'That’s the whole airtime, for three turns.')],
@@ -197,7 +198,7 @@ const L1 = {
   'sc-rope-turn': q('linear-angular', 'Application', 'How far does the rope move for one full turn of the bullwheel?', Math.PI * D_BW, 'm',
     [tr(Math.PI * RBW, 'radius-for-circumference', 'Circumference is 2πr (or πd), not πr.'), tr(TAU * D_BW, 'diameter-for-radius', 'That’s 2π × the diameter. Use 2π × 2.5 m.')],
     H3('One turn moves the rope one circumference.', 'C = πd.', 'π × 5.0.'), `π × 5.0 ≈ ${Q(Math.PI * D_BW, 'm')}.`),
-  'sc-alpha': q('angular-acceleration', 'Foundation', `${CREW.sol} Varga starts the lift: the bullwheel goes from rest to 2.00 rad/s in ${RAMP} s (a model start-up, A9). Its angular acceleration?`, angularAccel(OMEGA_BW, RAMP), 'rad/s²',
+  'sc-alpha': q('angular-acceleration', 'Foundation', `${CREW.sol} Varga starts the lift: the bullwheel goes from rest to 2.00 rad/s in ${RAMP} s (a model start-up). Its angular acceleration?`, angularAccel(OMEGA_BW, RAMP), 'rad/s²',
     [tr(OMEGA_BW * RAMP, 'multiplied', 'α = Δω ÷ Δt.'), tr(RAMP / OMEGA_BW, 'inverted-rate', 'Change in ω ÷ time, not time ÷ change.'), tr(V / RAMP, 'linear-for-angular', 'That’s the rope’s change in speed. Use ω.')],
     H3('α = Δω ÷ Δt.', 'Δω = 2.00 − 0.', '2.00 ÷ 10.'), `2.00 ÷ 10 = ${Q(angularAccel(OMEGA_BW, RAMP), 'rad/s²')}.`),
   'sc-alpha-a': q('angular-acceleration', 'Application', 'During that start-up, what is the rope’s acceleration?', angularAccel(OMEGA_BW, RAMP) * RBW, 'm/s²',
@@ -207,15 +208,15 @@ const L1 = {
     [tr(OMEGA_BW * RAMP_SOFT, 'multiplied', 'Δt = Δω ÷ α.'), tr(RAMP_SOFT / OMEGA_BW, 'inverted-rate', 'Δt = Δω ÷ α, not α ÷ Δω.')],
     H3('α = Δω ÷ Δt.', 'Rearrange: Δt = Δω ÷ α.', '2.00 ÷ 0.125.'), `2.00 ÷ 0.125 = ${Q(OMEGA_BW / RAMP_SOFT, 's')}.`),
   'kc-sc-1': q('angular-speed', 'Foundation', '60 rpm, in rad/s?', rpmToRadPerS(60), 'rad/s', [tr(1, 'rev-for-rad', 'That’s rev/s. ×2π.'), tr(60 * TAU, 'forgot-60', 'rpm is per minute: ÷60.')], H3('rpm ÷ 60 = rev/s.', 'rev/s × 2π = rad/s.', '60 × 2π ÷ 60.'), `60 × 2π ÷ 60 ≈ ${Q(rpmToRadPerS(60), 'rad/s')}.`),
-  'kc-sc-2': q('linear-angular', 'Foundation', 'A pulley of radius 2.0 m turns at 1.5 rad/s. The rope’s speed?', 1.5 * 2.0, 'm/s', [tr(1.5 / 2, 'inverted-rate', 'v = ωr.')], H3('v = ωr.', '1.5 × 2.0.', 'm/s.'), `1.5 × 2.0 = ${Q(3, 'm/s')}.`),
-  'kc-sc-3': q('angular-acceleration', 'Foundation', 'From rest to 3.0 rad/s in 6.0 s. α?', angularAccel(3, 6), 'rad/s²', [tr(18, 'multiplied', 'α = Δω ÷ Δt.')], H3('α = Δω ÷ Δt.', '3.0 ÷ 6.0.', 'rad/s².'), `3.0 ÷ 6.0 = ${Q(0.5, 'rad/s²')}.`),
-  'kc-sc-4': ch('angle-units', 'Foundation', 'A 720 is…', '2 turns, or 4π rad', ['720 rad', '2π rad', '2 rad'], H3('One turn = 360°.', '720° = 2 turns.', 'One turn = 2π rad.'), 'One turn = 360° = 2π rad; 720° = 2 turns = 4π rad.', 'revs-for-radians')
+  'kc-sc-2': q('linear-angular', 'Foundation', 'A pulley of radius 2.0 m turns at 1.5 rad/s. The rope’s speed?', 1.5 * 2.0, 'm/s', [tr(1.5 / 2, 'inverted-rate', 'v = ωr.')], H3('v = ωr.', 'ω = 1.5 rad/s and r = 2.0 m.', '1.5 × 2.0, in m/s.'), `1.5 × 2.0 = ${Q(3, 'm/s')}.`),
+  'kc-sc-3': q('angular-acceleration', 'Foundation', 'From rest to 3.0 rad/s in 6.0 s. α?', angularAccel(3, 6), 'rad/s²', [tr(18, 'multiplied', 'α = Δω ÷ Δt.')], H3('α = Δω ÷ Δt.', 'Δω = 3.0 − 0 rad/s and Δt = 6.0 s.', '3.0 ÷ 6.0, in rad/s².'), `3.0 ÷ 6.0 = ${Q(0.5, 'rad/s²')}.`),
+  'kc-sc-4': ch('angle-units', 'Foundation', 'A 720 is…', '2 turns, or 4π rad', [['720 rad', 'That’s the degrees with a radian label. 1 turn = 360° = 2π rad.'], ['2π rad', '2π rad is one turn; a 720 is two.'], ['2 rad', '2 is the number of turns; each turn is 2π rad.']], H3('One turn = 360°.', '720° = 2 turns.', 'One turn = 2π rad.'), 'One turn = 360° = 2π rad; 720° = 2 turns = 4π rad.', 'revs-for-radians')
 };
 export const SC_IDS = ['p-sc-rate'];
 export function spinPractice(n) {
   const [d, t] = pick(P_SC, n, 11), w = spinRate(d, t);
   return arrange({
-    brief: `Spin table: a new spin, ${an(d)} ${d} in ${t.toFixed(1)} s of airtime (a model; the whole airtime spent turning, A3).`,
+    brief: `Spin table: a new spin, ${an(d)} ${d} in ${t.toFixed(1)} s of airtime (a model; the whole airtime spent turning).`,
     sheet: { spin: [d, t] },
     'p-sc-rate': qty(w, 'rad/s', { ideas: ['angular-speed'], level: 'beginner', prompt: `${An(d)} ${d}° spin fills an airtime of ${t.toFixed(1)} s. Average angular velocity, in rad/s?`,
       traps: [tr(degToRev(d) / t, 'rev-for-rad'), tr(d / t, 'deg-for-rad')], hints: H3(`${d}° = ${N(degToRev(d))} turns.`, 'Turns ÷ time gives rev/s.', '× 2π for rad/s.'), solution: `${d} × π ÷ 180 ÷ ${t.toFixed(1)} ≈ ${Q(w, 'rad/s')}.` })
@@ -227,7 +228,7 @@ const L2 = {
   'pp-90': q('torque', 'Foundation', `On the flat by the kicker, the crew’s test skier pushes ${POLE_F} N (a model value) at right angles to a pole, with their hand ${POLE_R.toFixed(2)} m from the pole’s tip in the snow (model). The torque about the tip?`, torque(POLE_R, POLE_F, 90), 'N·m',
     [tr(POLE_F / POLE_R, 'divided', 'Multiply r and F.'), tr(120 * POLE_F, 'cm-not-m', 'Put the lever arm in metres: 1.20 m.')],
     H3('τ = rF sin θ.', 'At right angles, sin 90° = 1.', '1.20 × 150.'), `1.20 m × 150 N = ${Q(torque(POLE_R, POLE_F, 90), 'N·m')}.`),
-  'pp-zero': ch('crank-torque', 'Foundation', 'The pole stands straight up and the push is straight down along it. The torque about the tip is…', 'zero: the push points straight through the tip', ['the most it can be', 'half of 180 N·m', '180 N·m, the same as before'],
+  'pp-zero': ch('crank-torque', 'Foundation', 'The pole stands straight up and the push is straight down along it. The torque about the tip is…', 'zero: the push points straight through the tip', [['the most it can be', 'The most comes when the push is at right angles to the pole. Here it points along it.'], ['half of 180 N·m', 'Here the angle between the pole and the push is 0°, and sin 0° = 0.'], ['180 N·m, the same as before', 'The push is the same size, but not the same direction: only the part across the pole turns it.']],
     H3('What is the angle between the pole and the push?', 'sin 0° = 0.', 'The push has no part across the pole.'), 'θ = 0°, so τ = rF sin 0° = 0.', 'ignored-angle'),
   'pp-30': q('crank-torque', 'Application', 'Now the pole leans 30° from vertical and the same 150 N push is straight down, so the angle between pole and push is 30° (as drawn). The torque about the tip?', torque(POLE_R, POLE_F, 30), 'N·m',
     [tr(torque(POLE_R, POLE_F, 90), 'ignored-angle', 'Only the part of the push across the pole turns it.'), tr(POLE_R * POLE_F * Math.cos(30 * RAD), 'cos-for-sin', 'Use sin θ, with θ between the pole and the push.')],
@@ -235,12 +236,12 @@ const L2 = {
   'pp-60': q('crank-torque', 'Application', 'The pole leans further, 60° from vertical, with the same straight-down push. The torque?', torque(POLE_R, POLE_F, 60), 'N·m',
     [tr(torque(POLE_R, POLE_F, 30), 'cos-for-sin', 'Use sin 60°, not cos 60°.'), tr(torque(POLE_R, POLE_F, 90), 'ignored-angle', 'Only the part across the pole turns it.')],
     H3('Same formula.', 'sin 60° ≈ 0.866.', '180 × 0.866.'), `1.20 × 150 × sin 60° ≈ ${Q(torque(POLE_R, POLE_F, 60), 'N·m')}.`, { fig: 'pole', lean: 60 }),
-  'pp-shape': ch('crank-torque', 'Application', 'Same push, straight down. As the angle between the pole and the push grows from 0° to 90°, the torque about the tip…', 'grows, and is biggest at 90°', ['shrinks, and is biggest at 0°', 'stays the same: the push hasn’t changed', 'is biggest at 45°'],
+  'pp-shape': ch('crank-torque', 'Application', 'Same push, straight down. As the angle between the pole and the push grows from 0° to 90°, the torque about the tip…', 'grows, and is biggest at 90°', [['shrinks, and is biggest at 0°', 'At 0° the push points along the pole: sin 0° = 0, no torque.'], ['stays the same: the push hasn’t changed', 'The push’s size is the same, but the part across the pole, F sin θ, changes.'], ['is biggest at 45°', 'sin θ keeps rising all the way to 90°.']],
     H3('τ = rF sin θ.', 'How does sin θ change from 0° to 90°?', 'sin 0° = 0, sin 90° = 1.'), 'sin θ rises from 0 to 1, so τ rises from 0 to rF.', 'ignored-angle'),
   'pp-force': q('torque', 'Application', 'What push at right angles, with the hand 0.90 m from the tip, gives the same 180 N·m?', 180 / 0.9, 'N',
     [tr(180 * 0.9, 'multiplied', 'F = τ ÷ r.'), tr(POLE_F, 'same-arm', 'The lever arm is shorter, so it takes more push.')],
     H3('τ = rF, so F = τ ÷ r.', '180 ÷ 0.90.', 'More than 150 N.'), `180 ÷ 0.90 = ${Q(180 / 0.9, 'N')}.`),
-  'pp-ma-def': ch('mechanical-advantage', 'Foundation', 'A lever’s mechanical advantage is…', 'the force it puts out ÷ the force put in', ['the force put in ÷ the force it puts out', 'the effort arm + the load arm', 'the torque at the pivot'],
+  'pp-ma-def': ch('mechanical-advantage', 'Foundation', 'A lever’s mechanical advantage is…', 'the force it puts out ÷ the force put in', [['the force put in ÷ the force it puts out', 'That’s the ratio upside down: a lever that multiplies force has an MA bigger than 1.'], ['the effort arm + the load arm', 'A ratio divides one thing by another; it doesn’t add.'], ['the torque at the pivot', 'MA compares two forces, not a torque.']],
     H3('MA compares two forces.', 'Bigger than 1 means the lever multiplies force.', 'Output ÷ input.'), 'MA = output force ÷ input force (for a lever, effort arm ÷ load arm).', 'ratio-upside-down'),
   'pp-ma': q('mechanical-advantage', 'Foundation', `In the Lift Room, ${CREW.sol} lifts a steel cover plate with a pry bar: their hand is ${BAR_E.toFixed(2)} m from the pivot and the plate is ${BAR_L.toFixed(2)} m from it on the other side (model values). The mechanical advantage (effort arm ÷ load arm)?`, leverMA(BAR_E, BAR_L), null,
     [tr(BAR_L / BAR_E, 'ratio-upside-down', 'Effort arm ÷ load arm: the long arm on top.'), tr(BAR_E + BAR_L, 'added-arms', 'Divide the arms, don’t add them.')],
@@ -254,7 +255,7 @@ const L2 = {
   'pp-ma-dist': q('mechanical-advantage', 'Challenge', `To lift the plate 2.0 cm, how far must ${CREW.sol}’s hand move?`, 2.0 * leverMA(BAR_E, BAR_L), 'cm',
     [tr(2.0 / 8, 'divided', 'The hand moves further than the load: × MA.'), tr(2.0, 'same-value', 'The long arm moves 8 times as far as the short one.')],
     H3('Force goes up 8×; distance…', 'The hand travels 8 times as far.', '2.0 × 8.'), `2.0 × 8 = ${Q(2.0 * leverMA(BAR_E, BAR_L), 'cm')}: a bigger force costs a longer push.`),
-  'kc-pp-1': q('torque', 'Foundation', '200 N at right angles, 0.50 m from the pivot. τ?', torque(0.5, 200), 'N·m', [tr(400, 'divided', 'Multiply r and F.')], H3('τ = rF.', '0.50 × 200.', 'N·m.'), `0.50 × 200 = ${Q(100, 'N·m')}.`),
+  'kc-pp-1': q('torque', 'Foundation', '200 N at right angles, 0.50 m from the pivot. τ?', torque(0.5, 200), 'N·m', [tr(400, 'divided', 'Multiply r and F.')], H3('τ = rF at right angles.', 'r = 0.50 m and F = 200 N.', '0.50 × 200, in N·m.'), `0.50 × 200 = ${Q(100, 'N·m')}.`),
   'kc-pp-2': q('crank-torque', 'Foundation', '100 N at 30° to a 1.0 m lever. τ?', torque(1, 100, 30), 'N·m', [tr(100, 'ignored-angle', 'Only the part across the lever turns it.'), tr(100 * Math.cos(30 * RAD), 'cos-for-sin', 'Use sin θ.')], H3('τ = rF sin θ.', 'sin 30° = 0.5.', '1.0 × 100 × 0.5.'), `1.0 × 100 × sin 30° = ${Q(torque(1, 100, 30), 'N·m')}.`),
   'kc-pp-3': q('mechanical-advantage', 'Foundation', 'A lever with a 0.90 m effort arm and a 0.30 m load arm. MA?', leverMA(0.9, 0.3), null, [tr(1 / 3, 'ratio-upside-down', 'Effort arm ÷ load arm.')], H3('MA = effort arm ÷ load arm.', '0.90 ÷ 0.30.', 'Bigger than 1.'), `0.90 ÷ 0.30 = ${leverMA(0.9, 0.3).toFixed(2)}.`)
 };
@@ -277,7 +278,7 @@ const L3 = {
   'ld-ratio': q('gear-ratio', 'Foundation', `On a test drive, ${CREW.sol} measures the motor at 1,719 rpm while the bullwheel turns at 19.1 rpm. The gearbox’s ratio (motor turns per bullwheel turn)?`, 1719 / 19.1, null,
     [tr(19.1 / 1719, 'ratio-upside-down', 'Motor rpm ÷ bullwheel rpm: the fast side on top.'), tr(1719 - 19.1, 'subtracted', 'A ratio divides.')],
     H3('Ratio = input rpm ÷ output rpm.', '1719 ÷ 19.1.', 'About 90.'), `1719 ÷ 19.1 = ${N(1719 / 19.1)}, a 90 : 1 gearbox.`),
-  'ld-motor-rpm': q('drivetrain', 'Foundation', `The Park Chair’s gearbox is ${RATIO} : 1 (a model ratio, A5). With the bullwheel at 19.1 rpm, how fast does the motor turn?`, 19.1 * RATIO, 'rpm',
+  'ld-motor-rpm': q('drivetrain', 'Foundation', `The Park Chair’s gearbox is ${RATIO} : 1 (a model ratio). With the bullwheel at 19.1 rpm, how fast does the motor turn?`, 19.1 * RATIO, 'rpm',
     [tr(19.1 / RATIO, 'ratio-upside-down', 'The motor is the fast side: × 75.'), tr(19.1, 'same-value', 'That’s the bullwheel.')],
     H3('The motor turns 75 times per bullwheel turn.', '19.1 × 75.', 'About 1,400 rpm.'), `19.1 × 75 ≈ ${Q(19.1 * RATIO, 'rpm')} (${C(MOTOR_RPM)} from the unrounded 19.10).`),
   'ld-motor-omega': q('angular-velocity', 'Foundation', 'The motor’s angular velocity, in rad/s? (The bullwheel turns at 2.00 rad/s.)', MOTOR_W, 'rad/s',
@@ -286,18 +287,18 @@ const L3 = {
   'ld-chain': q('drivetrain', 'Application', 'Another model drive: the motor turns at 1,500 rpm through a 75 : 1 gearbox, on a bullwheel of radius 2.5 m. The rope’s speed?', rpmToRadPerS(1500 / RATIO) * RBW, 'm/s',
     [tr(1500 / RATIO / 60 * RBW, 'forgot-2pi', 'rev/s × 2πr, not × r.'), tr(rpmToRadPerS(1500 / RATIO) * D_BW, 'diameter-for-radius', 'v = ωr with r = 2.5 m.'), tr(rpmToRadPerS(1500) * RBW, 'forgot-gearbox', 'The gearbox slows the bullwheel: ÷ 75 first.')],
     H3('Bullwheel rpm = 1500 ÷ 75.', 'To rad/s: × 2π ÷ 60.', 'v = ωr.'), `1500 ÷ 75 = 20 rpm = ${N(rpmToRadPerS(20))} rad/s; × 2.5 ≈ ${Q(rpmToRadPerS(20) * RBW, 'm/s')}.`),
-  'ld-pull': q('wheel-torque', 'Foundation', `The drive delivers ${LOAD / 1000} kW to the rope (a model demand, A6) at ${V.toFixed(1)} m/s. Power = pull difference × speed. The pull difference between the rope’s two sides?`, PULL / 1000, 'kN',
+  'ld-pull': q('wheel-torque', 'Foundation', `The drive delivers ${LOAD / 1000} kW to the rope (a model demand) at ${V.toFixed(1)} m/s. Power = pull difference × speed. The pull difference between the rope’s two sides?`, PULL / 1000, 'kN',
     [tr(LOAD * V / 1000, 'multiplied', 'P = ΔT × v, so ΔT = P ÷ v.'), tr(V / LOAD * 1000, 'inverted-rate', 'ΔT = P ÷ v, not v ÷ P.')],
     H3('P = ΔT × v.', 'ΔT = P ÷ v.', '300 000 W ÷ 5.0 m/s.'), `300 000 ÷ 5.0 = 60 000 N = ${Q(PULL / 1000, 'kN')}.`),
   'ld-bw-torque': q('wheel-torque', 'Application', 'That 60.0 kN acts at the bullwheel’s 2.5 m radius. The torque at the bullwheel?', TAU_BW / 1000, 'kN·m',
     [tr(60 / RBW, 'divided', 'τ = rF.'), tr(60 * D_BW, 'diameter-for-radius', 'Use the radius, 2.5 m.')],
-    H3('τ = rF.', '2.5 × 60.0.', 'In kN·m.'), `2.5 m × 60.0 kN = ${Q(TAU_BW / 1000, 'kN·m')} (inside the 144–630 kN·m range of one maker’s gearless drives, F15).`),
+    H3('τ = rF.', 'r = 2.5 m and F = 60.0 kN.', '2.5 × 60.0, in kN·m.'), `2.5 m × 60.0 kN = ${Q(TAU_BW / 1000, 'kN·m')} (inside the 144–630 kN·m range of one maker’s gearless drives, F15).`),
   'ld-power-check': q('angular-velocity', 'Application', 'Check with P = τω: 150 kN·m at 2.00 rad/s?', powerFromTorque(TAU_BW, OMEGA_BW) / 1000, 'kW',
     [tr(150 / 2, 'divided', 'P = τω: multiply.'), tr(150 * 19.1, 'rpm-for-rad', 'ω must be in rad/s.')],
-    H3('P = τω.', '150 000 × 2.00.', 'In W, then kW.'), `150 000 × 2.00 = 300 000 W = ${Q(powerFromTorque(TAU_BW, OMEGA_BW) / 1000, 'kW')}: the same as the demand.`),
+    H3('P = τω, with τ in N·m and ω in rad/s.', 'τ = 150 000 N·m and ω = 2.00 rad/s.', '150 000 × 2.00 W, then in kW.'), `150 000 × 2.00 = 300 000 W = ${Q(powerFromTorque(TAU_BW, OMEGA_BW) / 1000, 'kW')}: the same as the demand.`),
   'ld-motor-ideal': q('gear-ratio', 'Application', 'If the 75 : 1 gearbox lost nothing, what torque would the motor need for 150 kN·m at the bullwheel?', TAU_BW / RATIO, 'N·m',
     [tr(TAU_BW * RATIO, 'multiplied', 'The gearbox multiplies the motor’s torque, so the motor needs less: ÷ 75.'), tr(TAU_BW, 'same-value', 'That’s the bullwheel’s torque.')],
-    H3('Torque out = torque in × ratio.', 'Torque in = 150 000 ÷ 75.', 'In N·m.'), `150 000 ÷ 75 = ${Q(TAU_BW / RATIO, 'N·m')}.`),
+    H3('Torque out = torque in × ratio.', 'So torque in = torque out ÷ ratio.', '150 000 ÷ 75, in N·m.'), `150 000 ÷ 75 = ${Q(TAU_BW / RATIO, 'N·m')}.`),
   'ld-motor-t': q('wheel-torque', 'Challenge', `The planetary gearbox is ${EFF * 100}% efficient (a published figure, F13). What torque must the motor give?`, MOTOR_T, 'N·m',
     [tr(TAU_BW / RATIO * EFF, 'efficiency-wrong-way', 'Losses mean the motor must give more, not less: ÷ 0.95.'), tr(TAU_BW / RATIO, 'forgot-efficiency', 'Add the 5% lost in the gearbox: ÷ 0.95.')],
     H3('Only 95% of the motor’s torque × 75 arrives.', 'τ_motor × 75 × 0.95 = 150 000.', '150 000 ÷ (75 × 0.95).'), `150 000 ÷ 71.25 ≈ ${Q(MOTOR_T, 'N·m')} (${C(MOTOR_T)}).`),
@@ -312,15 +313,15 @@ const L3 = {
     H3('Motor rpm = bullwheel rpm × ratio.', '19.1 × 60.', 'Slower than 1,432.'), `19.10 × 60 ≈ ${Q(RPM60, 'rpm')} (${C(RPM60)}).`),
   'ld-trade': ch('gear-choice', 'Challenge', 'Keep the motor at 1,432 rpm, but swap the 75 : 1 gearbox for a 60 : 1. For the same pull on the rope, the rope…',
     'runs 1.25 times as fast (6.25 m/s), and the motor must give 1.25 times the torque',
-    ['runs 1.25 times as fast, and the motor needs less torque', 'runs slower, and the motor needs less torque', 'runs at the same speed: the motor sets it'],
+    [['runs 1.25 times as fast, and the motor needs less torque', 'Right about the speed. But a smaller ratio multiplies the motor’s torque less, so the motor must give more.'], ['runs slower, and the motor needs less torque', 'A smaller ratio slows the bullwheel down less: bullwheel rpm = motor rpm ÷ ratio.'], ['runs at the same speed: the motor sets it', 'The motor sets its own rpm, but the gearbox divides it: bullwheel rpm = motor rpm ÷ ratio.']],
     H3('The bullwheel turns at motor rpm ÷ ratio.', '75 ÷ 60 = 1.25.', 'Torque at the motor = bullwheel torque ÷ (ratio × 0.95).'), `Bullwheel 1432 ÷ 60 ≈ ${N(MOTOR_RPM / 60)} rpm, 1.25 × as fast, so ${N(rpmToRadPerS(MOTOR_RPM / 60) * RBW)} m/s; motor torque ∝ 1 ÷ ratio, so 1.25 ×.`, 'ratio-upside-down'),
   'ld-direct': ch('gear-choice', 'Application', 'Some lift drives have no gearbox: the motor’s shaft “is connected directly to the sheave” (F14), and one maker’s range runs “from 144 to 630 kNm” (F15). For the Park Chair’s 150 kN·m at 5.0 m/s, such a motor must…',
     'turn at the bullwheel’s 19.1 rpm and give all 150 kN·m itself',
-    ['turn at 1,432 rpm and give 2,105 N·m', 'turn at 19.1 rpm and give 2,105 N·m', 'turn at 1,432 rpm and give 150 kN·m'],
+    [['turn at 1,432 rpm and give 2,105 N·m', 'Those are the geared motor’s numbers. With no gearbox, nothing changes the rpm or the torque between motor and bullwheel.'], ['turn at 19.1 rpm and give 2,105 N·m', 'With no gearbox, nothing multiplies the motor’s torque.'], ['turn at 1,432 rpm and give 150 kN·m', 'With no gearbox, the motor turns with the bullwheel.']],
     H3('No gearbox: ratio 1 : 1.', 'The motor turns with the bullwheel.', 'So it carries the bullwheel’s whole torque.'), 'With no gearbox the motor turns at the bullwheel’s rate and supplies its torque: a slow, high-torque motor.', 'forgot-gearbox'),
   'kc-ld-1': q('gear-ratio', 'Foundation', 'A 50 : 1 gearbox, motor at 1,000 rpm. The output’s rpm?', 1000 / 50, 'rpm', [tr(50000, 'ratio-upside-down', 'The output is the slow side: ÷ 50.')], H3('The output is the slow side.', 'Output rpm = input rpm ÷ ratio.', '1000 ÷ 50.'), `1000 ÷ 50 = ${Q(20, 'rpm')}.`),
-  'kc-ld-2': q('angular-velocity', 'Foundation', '500 N·m at 100 rad/s. Power?', powerFromTorque(500, 100) / 1000, 'kW', [tr(5, 'divided', 'P = τω: multiply.')], H3('P = τω.', '500 × 100.', 'W, then kW.'), `500 × 100 = 50 000 W = ${Q(50, 'kW')}.`),
-  'kc-ld-3': q('wheel-torque', 'Foundation', 'A 40 kN pull difference on a pulley of radius 2.0 m. Torque?', 40 * 2.0, 'kN·m', [tr(20, 'divided', 'τ = rF.')], H3('τ = r × ΔT.', '2.0 × 40.', 'kN·m.'), `2.0 × 40 = ${Q(80, 'kN·m')}.`)
+  'kc-ld-2': q('angular-velocity', 'Foundation', '500 N·m at 100 rad/s. Power?', powerFromTorque(500, 100) / 1000, 'kW', [tr(5, 'divided', 'P = τω: multiply.')], H3('P = τω.', 'τ = 500 N·m and ω = 100 rad/s.', '500 × 100 W, then in kW.'), `500 × 100 = 50 000 W = ${Q(50, 'kW')}.`),
+  'kc-ld-3': q('wheel-torque', 'Foundation', 'A 40 kN pull difference on a pulley of radius 2.0 m. Torque?', 40 * 2.0, 'kN·m', [tr(20, 'divided', 'τ = rF.')], H3('τ = r × ΔT.', 'r = 2.0 m and ΔT = 40 kN.', '2.0 × 40, in kN·m.'), `2.0 × 40 = ${Q(80, 'kN·m')}.`)
 };
 export const LD_IDS = ['p-ld-motor'];
 export function drivePractice(n) {
@@ -338,15 +339,23 @@ export function driveCells(v, P, n) {
   const row = driveRow(v, P, n), geared = n > 1;
   const rpmTraps = geared ? [tr(row.bwRpm / n, 'ratio-upside-down'), tr(v / RBW * n, 'rad-for-rev')] : [tr(v / RBW, 'rad-for-rev')];
   const tTraps = geared ? [tr(row.bwTorque / n, 'forgot-efficiency'), tr(row.bwTorque / n * EFF, 'efficiency-wrong-way'), tr(row.bwTorque * n, 'ratio-upside-down')] : [tr(row.bwTorque / RATIO, 'forgot-gearbox', 'No gearbox: the motor gives the bullwheel’s whole torque.')];
+  // Three hints and a worked solution per cell (review F6), with the sheet's own numbers.
+  const w = v / RBW, kw = Math.round(P / 1000), pull = pulleyPull(P, v);
+  const rpmHints = geared ? H3('Bullwheel ω = v ÷ r, in rad/s; × 60 ÷ 2π gives rpm.', `${v.toFixed(1)} ÷ 2.5 = ${N(w)} rad/s ≈ ${N(row.bwRpm)} rpm.`, `The motor is the fast side: × ${n}.`)
+    : H3('Bullwheel ω = v ÷ r, in rad/s; × 60 ÷ 2π gives rpm.', `${v.toFixed(1)} ÷ 2.5 = ${N(w)} rad/s.`, 'No gearbox: the motor turns with the bullwheel, so × 60 ÷ 2π.');
+  const rpmSol = geared ? `${N(w)} rad/s = ${N(row.bwRpm)} rpm at the bullwheel; × ${n} ≈ ${Q(row.rpm, 'rpm')}.` : `${N(w)} × 60 ÷ 2π ≈ ${Q(row.rpm, 'rpm')}: the motor turns with the bullwheel.`;
+  const tHints = geared ? H3('Pull difference = P ÷ v; bullwheel torque = pull × r.', `${kw} kW ÷ ${v.toFixed(1)} m/s ≈ ${N(pull / 1000)} kN; × 2.5 m ≈ ${N(row.bwTorque / 1000)} kN·m.`, `The motor gives the bullwheel’s torque ÷ (${n} × 0.95).`)
+    : H3('Pull difference = P ÷ v; bullwheel torque = pull × r.', `${kw} kW ÷ ${v.toFixed(1)} m/s ≈ ${N(pull / 1000)} kN.`, 'No gearbox, no loss: the motor gives the bullwheel’s whole torque, pull × 2.5 m.');
+  const tSol = geared ? `${N(row.bwTorque)} N·m ÷ (${n} × 0.95) ≈ ${Q(row.torque, 'N·m')}.` : `${N(pull / 1000)} kN × 2.5 m ≈ ${Q(row.torque / 1000, 'kN·m')}, all from the motor.`;
   return {
-    'drive-rpm': qty(row.rpm, 'rpm', { ideas: ['drivetrain', 'gear-choice'], traps: rpmTraps, prompt: `${driveName(n)}: the motor’s rpm` }),
-    'drive-torque': qty(row.torque, 'N·m', { ideas: ['wheel-torque', 'gear-choice'], traps: tTraps, prompt: `${driveName(n)}: the motor’s torque` })
+    'drive-rpm': qty(row.rpm, 'rpm', { ideas: ['drivetrain', 'gear-choice'], traps: rpmTraps, prompt: `${driveName(n)}: the motor’s rpm`, hints: rpmHints, solution: rpmSol }),
+    'drive-torque': qty(row.torque, 'N·m', { ideas: ['wheel-torque', 'gear-choice'], traps: tTraps, prompt: `${driveName(n)}: the motor’s torque`, hints: tHints, solution: tSol })
   };
 }
 
 // ================================================================ Lesson 4: Balance Point
 const L4 = {
-  'bl-cond': ch('equilibrium-conditions', 'Foundation', 'The bullwheel turns at a steady 2.00 rad/s. Which is true?', 'ΣF = 0 and Στ = 0: it isn’t speeding up, slowing down or moving off', ['Στ = 0, but ΣF isn’t zero', 'ΣF = 0, but Στ isn’t zero: it’s turning', 'neither: it’s moving, so nothing balances'],
+  'bl-cond': ch('equilibrium-conditions', 'Foundation', 'The bullwheel turns at a steady 2.00 rad/s. Which is true?', 'ΣF = 0 and Στ = 0: it isn’t speeding up, slowing down or moving off', [['Στ = 0, but ΣF isn’t zero', 'The axle stays put, so the forces balance too: ΣF = 0.'], ['ΣF = 0, but Στ isn’t zero: it’s turning', 'Turning at a steady rate needs no net torque: Στ = 0.'], ['neither: it’s moving, so nothing balances', 'Steady motion means no acceleration of either kind: both sums are zero.']],
     H3('Steady means no angular acceleration.', 'Turning at a steady rate needs no net torque.', 'The axle stays put: no net force.'), 'Equilibrium means no acceleration of either kind; a steady spin is rotational equilibrium.', 'turning-not-balanced'),
   'bl-drive': q('equilibrium-conditions', 'Application', `In a quieter hour the rope’s tight side pulls ${QUIET.tight} kN and its slack side ${QUIET.slack} kN (model values) at r = 2.5 m. What drive torque keeps the bullwheel turning steadily?`, pulleyTorque(QUIET.tight, QUIET.slack, RBW), 'kN·m',
     [tr((QUIET.tight + QUIET.slack) * RBW, 'added-tensions', 'The two sides pull opposite ways round the axle: subtract.'), tr(40 / RBW, 'divided', 'τ = r × ΔT.')],
@@ -365,21 +374,21 @@ const L4 = {
   'bl-lean': q('equilibrium-conditions', 'Application', 'The skier leans back until their center of mass is only 0.30 m ahead of the tail contact. The front contact’s load now?', frontLoad(M, 0.30, BASE), 'N',
     [tr(rearLoad(M, 0.30, BASE), 'swapped-ends', 'That’s the tail’s share.'), tr(frontLoad(M, B, BASE), 'same-value', 'The center of mass moved: recompute.')],
     H3('Same torque balance.', '735 × 0.30 ÷ 1.50.', 'Smaller than before.'), `735 × 0.30 ÷ 1.50 = ${Q(frontLoad(M, 0.30, BASE), 'N')}.`),
-  'bl-unload': ch('equilibrium-conditions', 'Challenge', 'Leaning further back, when does the front contact’s load reach zero?', 'when the center of mass is straight above the tail contact; any further and the torques can’t balance', ['when the center of mass is above the boots', 'never: the front always carries half', 'when the skier’s weight has halved'],
+  'bl-unload': ch('equilibrium-conditions', 'Challenge', 'Leaning further back, when does the front contact’s load reach zero?', 'when the center of mass is straight above the tail contact; any further and the torques can’t balance', [['when the center of mass is above the boots', 'N_front = W × b ÷ 1.50, with b measured ahead of the tail contact. When is that zero?'], ['never: the front always carries half', 'The share depends on where the center of mass is: N_front = W × b ÷ 1.50.'], ['when the skier’s weight has halved', 'Leaning doesn’t change the weight; it changes b.']],
     H3('N_front = W × b ÷ 1.50.', 'When is that zero?', 'b = 0.'), 'N_front ∝ b, which is zero when the center of mass is over the tail contact; past it, nothing can balance the weight’s torque.', 'whole-weight'),
   'bl-po-flat': q('pitch-over', 'Application', `On flat snow the skis slow hard (a model). The center of mass is ℓ = ${ELL.toFixed(2)} m behind the front contact and H = ${H.toFixed(2)} m up. The hardest deceleration before the skier tips forward, as a fraction of g (a/g = ℓ ÷ H)?`, ELL / H, null,
     [tr(H / ELL, 'inverted-ratio', 'ℓ ÷ H, not H ÷ ℓ.'), tr(B / H, 'wrong-end-distance', 'Tipping forward pivots about the front contact: use the 0.80 m to it.')],
     H3('Torques about the front contact.', 'Tips when ma × H > mg × ℓ.', '0.80 ÷ 0.94.'), `0.80 ÷ 0.94 ≈ ${N(ELL / H)} g.`),
   'bl-po-a': q('pitch-over', 'Application', 'That limit in m/s²?', ELL / H * G, 'm/s²',
-    [tr(ELL / H, 'g-for-ms2', 'That’s in g. × 9.8.')], H3('a = (a/g) × g.', '0.851 × 9.8.', 'm/s².'), `0.851 × 9.8 ≈ ${Q(ELL / H * G, 'm/s²')}.`),
+    [tr(ELL / H, 'g-for-ms2', 'That’s in g. × 9.8.')], H3('a = (a/g) × g.', 'a/g = 0.851 and g = 9.8 m/s².', '0.851 × 9.8, in m/s².'), `0.851 × 9.8 ≈ ${Q(ELL / H * G, 'm/s²')}.`),
   'bl-po-20': q('pitch-over', 'Challenge', 'On a 20° slope, facing downhill, gravity’s pull along the slope adds to the tipping: a/g = (ℓ/H) cos θ − sin θ. The limit now?', pitchOverLimitDeg(ELL, H, 20), null,
     [tr(ELL / H, 'ignored-slope', 'The slope changes it: × cos θ, − sin θ.'), tr(ELL / H * Math.cos(20 * RAD) + Math.sin(20 * RAD), 'slope-added', 'Downhill, gravity helps tip you: subtract sin θ.')],
     H3('(ℓ/H) cos θ − sin θ.', '0.851 × cos 20° − sin 20°.', '0.800 − 0.342.'), `0.851 × 0.940 − 0.342 ≈ ${N(pitchOverLimitDeg(ELL, H, 20))} g.`),
-  'bl-po-30': q('pitch-over', 'Challenge', 'On 30° (the angle of Tabletop 3’s landing, from Soft Landings)?', pitchOverLimitDeg(ELL, H, 30), null,
+  'bl-po-30': q('pitch-over', 'Challenge', 'On a 30° slope, facing downhill?', pitchOverLimitDeg(ELL, H, 30), null,
     [tr(ELL / H, 'ignored-slope', 'Include the slope.'), tr(ELL / H * Math.cos(30 * RAD) + 0.5, 'slope-added', 'Subtract sin θ.')],
     H3('Same formula.', '0.851 × cos 30° − 0.5.', 'Smaller than on 20°.'), `0.851 × 0.866 − 0.5 ≈ ${N(pitchOverLimitDeg(ELL, H, 30))} g.`),
   'kc-bl-1': q('weight-distribution', 'Foundation', 'An 80 kg skier (model), contacts 1.50 m apart, center of mass 0.60 m ahead of the tail contact. Front load?', frontLoad(80, 0.6, 1.5), 'N', [tr(rearLoad(80, 0.6, 1.5), 'swapped-ends', 'That’s the tail.')], H3('W = mg.', 'N_front = W × b ÷ base.', '80 × 9.8 × 0.60 ÷ 1.50.'), `80 × 9.8 × 0.60 ÷ 1.50 ≈ ${Q(frontLoad(80, 0.6, 1.5), 'N')}.`),
-  'kc-bl-2': q('pitch-over', 'Foundation', 'ℓ = 0.70 m, H = 1.00 m, flat snow. Tip-forward limit, in g?', 0.7 / 1.0, null, [tr(1 / 0.7, 'inverted-ratio', 'ℓ ÷ H.')], H3('a/g = ℓ ÷ H.', '0.70 ÷ 1.00.', 'A fraction of g.'), '0.70 ÷ 1.00 = 0.700.'),
+  'kc-bl-2': q('pitch-over', 'Foundation', 'ℓ = 0.70 m, H = 1.00 m, flat snow. Tip-forward limit, in g?', 0.7 / 1.0, null, [tr(1 / 0.7, 'inverted-ratio', 'ℓ ÷ H.')], H3('a/g = ℓ ÷ H.', 'ℓ = 0.70 m and H = 1.00 m.', '0.70 ÷ 1.00.'), '0.70 ÷ 1.00 = 0.700.'),
   'kc-bl-3': q('equilibrium-conditions', 'Foundation', 'Tight side 100 kN, slack side 70 kN, r = 2.0 m. Steady drive torque?', pulleyTorque(100, 70, 2.0), 'kN·m', [tr(340, 'added-tensions', 'Subtract the two sides.')], H3('Στ = 0.', '(T_tight − T_slack) × r.', '(100 − 70) × 2.0.'), `(100 − 70) × 2.0 = ${Q(60, 'kN·m')}.`)
 };
 export const BL_IDS = ['p-bl-front'];
@@ -395,7 +404,7 @@ export function balancePractice(n) {
 
 // ================================================================ Lesson 5: Spin Lab
 const L5 = {
-  'in-axis': ch('moment-of-inertia', 'Foundation', 'A 360 and a back flip turn about different axes. Which is right?', 'a 360 turns about the vertical axis, head to feet; a back flip turns about the side-to-side axis', ['both turn about the side-to-side axis', 'a 360 turns about the side-to-side axis; a flip about the vertical one', 'both turn about the vertical axis'],
+  'in-axis': ch('moment-of-inertia', 'Foundation', 'A 360 and a back flip turn about different axes. Which is right?', 'a 360 turns about the vertical axis, head to feet; a back flip turns about the side-to-side axis', [['both turn about the side-to-side axis', 'In a 360 the skier stays upright and turns round: that’s the vertical axis.'], ['a 360 turns about the side-to-side axis; a flip about the vertical one', 'The axes are swapped: a flip goes head over heels.'], ['both turn about the vertical axis', 'A flip goes head over heels: that isn’t the vertical axis.']],
     H3('Picture a 360 from above.', 'The skier stays upright and turns round.', 'A flip goes head over heels.'), 'A 360 is a flat spin about the vertical axis; a flip turns head over heels about the side-to-side axis.', 'wrong-axis'),
   'in-rod': q('moment-of-inertia', 'Foundation', `A model ski: ${SKI.L.toFixed(2)} m long and ${SKI.m.toFixed(1)} kg, treated as a uniform rod spinning about its middle: I = mL² ÷ 12. Its moment of inertia?`, SKI_MID, 'kg·m²',
     [tr(SKI.m * SKI.L * SKI.L, 'forgot-twelfth', 'A rod about its middle is mL² ÷ 12.'), tr(SKI.m * SKI.L * SKI.L / 3, 'end-axis', 'mL² ÷ 3 is a rod about its end. The ski turns about its middle.'), tr(SKI.m * SKI.L / 12, 'not-squared', 'Square the length.')],
@@ -405,13 +414,13 @@ const L5 = {
     H3('I = I_middle + md².', 'md² = 2.0 × 0.15².', '0.482 + 0.045.'), `0.482 + 2.0 × 0.0225 ≈ ${Q(SKI_AXIS, 'kg·m²')}.`),
   'in-pair': q('moment-of-inertia', 'Application', `The skier’s body with arms in is ${BODY_IN} kg·m² about the spin axis (model). Body and both skis?`, I_IN, 'kg·m²',
     [tr(BODY_IN + SKI_AXIS, 'one-ski', 'Two skis.'), tr(BODY_IN, 'forgot-skis', 'Add the skis.')],
-    H3('Moments of inertia add.', '1.2 + 2 × 0.527.', 'kg·m².'), `1.2 + ${N(2 * SKI_AXIS)} ≈ ${Q(I_IN, 'kg·m²')}.`),
-  'in-wide': ch('moment-of-inertia', 'Foundation', `With arms out wide, the body is ${BODY_WIDE} kg·m² (model) instead of ${BODY_IN}. With the same twisting push, which spins up more easily?`, 'arms in: less mass far from the axis, a smaller I', ['arms out: the arms help push', 'the same: the mass hasn’t changed', 'arms out: a bigger I spins faster'],
+    H3('Moments of inertia add.', 'The body and two skis: 1.2 + 2 × 0.527.', '1.2 + 1.054.'), `1.2 + ${N(2 * SKI_AXIS)} ≈ ${Q(I_IN, 'kg·m²')}.`),
+  'in-wide': ch('moment-of-inertia', 'Foundation', `With arms out wide, the body is ${BODY_WIDE} kg·m² (model) instead of ${BODY_IN}. With the same twisting push, which spins up more easily?`, 'arms in: less mass far from the axis, a smaller I', [['arms out: the arms help push', 'The twisting push is the same. What changes is I: mass far from the axis counts with r².'], ['the same: the mass hasn’t changed', 'The mass is the same, but where it sits isn’t: mass far from the axis counts more.'], ['arms out: a bigger I spins faster', 'α = τ ÷ I: a bigger I spins up more slowly.']],
     H3('α = τ ÷ I.', 'Which has the smaller I?', 'Mass far from the axis counts more (r²).'), 'Same torque, smaller I, bigger α: arms in.', 'mass-not-distribution'),
   'in-l': q('angular-momentum', 'Foundation', 'Arms wide with skis, I = 3.85 kg·m² (2.8 + 1.05, model). The skier leaves the kicker spinning 1.0 rev/s (model). Angular momentum?', 3.85 * TAU, 'kg·m²/s',
     [tr(3.85, 'rev-for-rad', 'L = Iω with ω in rad/s: 1.0 rev/s = 2π rad/s.'), tr(0.5 * 3.85 * TAU * TAU, 'energy-for-L', 'That’s ½Iω², an energy. L = Iω.')],
     H3('L = Iω.', 'ω = 2π rad/s.', '3.85 × 2π.'), `3.85 × 6.28 ≈ ${Q(3.85 * TAU, 'kg·m²/s')}.`),
-  'in-pull': q('angular-momentum', 'Application', 'In the air they pull their arms in: I = 2.25 kg·m². No outside torque acts (A2). New spin rate, in rev/s?', 1.0 * 3.85 / 2.25, 'rev/s',
+  'in-pull': q('angular-momentum', 'Application', 'In the air they pull their arms in: I = 2.25 kg·m². No outside torque acts in the air (a model assumption). New spin rate, in rev/s?', 1.0 * 3.85 / 2.25, 'rev/s',
     [tr(2.25 / 3.85, 'inverse-flipped', 'Smaller I, bigger ω: × 3.85 ÷ 2.25.'), tr(1.0, 'same-value', 'L stays the same, not ω.')],
     H3('L stays the same.', '3.85 × 1.0 = 2.25 × f.', 'f = 3.85 ÷ 2.25.'), `3.85 ÷ 2.25 ≈ ${Q(3.85 / 2.25, 'rev/s')}.`),
   'in-noski': q('angular-momentum', 'Challenge', 'The same angular momentum (3.85 kg·m² × 1.0 rev/s), arms in, but with no skis: I = 1.2 kg·m². Spin rate?', 3.85 / 1.2, 'rev/s',
@@ -423,11 +432,11 @@ const L5 = {
   'in-ke-in': q('rotational-energy', 'Application', 'Arms in: I = 2.25 kg·m² at 1.71 rev/s. Spin energy?', rotationalKE(2.25, TAU * 1.71), 'J',
     [tr(rotationalKE(3.85, TAU), 'same-value', 'That’s arms wide. Recompute with the new I and ω.'), tr(2.25 * (TAU * 1.71) ** 2, 'forgot-half', 'KE = ½Iω².')],
     H3('ω = 1.71 × 2π.', '½ × 2.25 × ω².', 'More than 76 J.'), `ω ≈ ${N(TAU * 1.71)} rad/s; ½ × 2.25 × ${N((TAU * 1.71) ** 2)} ≈ ${Q(rotationalKE(2.25, TAU * 1.71), 'J')}.`),
-  'in-ke-why': ch('bike-stability', 'Application', 'The spin energy rose from 76 J to 130 J, and nothing outside pushed the skier round. Where did the extra energy come from?', 'the skier’s muscles: pulling the arms in against the spin does work', ['the snow, at takeoff', 'gravity, during the fall', 'nowhere: energy can’t rise, so one number is wrong'],
+  'in-ke-why': ch('bike-stability', 'Application', 'The spin energy rose from 76 J to 130 J, and nothing outside pushed the skier round. Where did the extra energy come from?', 'the skier’s muscles: pulling the arms in against the spin does work', [['the snow, at takeoff', 'The energy rose in the air, after takeoff.'], ['gravity, during the fall', 'Gravity acts at the center of mass, so it doesn’t twist the skier about the spin axis.'], ['nowhere: energy can’t rise, so one number is wrong', 'L is conserved here; spin energy isn’t. Something inside the skier did work.']],
     H3('L stayed the same; did KE?', 'Something inside the skier did work.', 'Pulling in takes effort.'), 'Angular momentum is conserved, but the skier’s arms do work pulling in, so the rotational energy rises.', 'energy-conserved-spin'),
-  'in-claim': ch('bike-stability', 'Application', 'Claim: “Pulling the arms in pushes the skier round faster, like a pole push.” Is it supported?', 'no: the pull is inside the skier, so there is no outside torque; L stays the same, and a smaller I means a faster spin', ['yes: the arms push on the body and turn it faster', 'yes: pulling in adds angular momentum', 'no: pulling in has no effect on the spin'],
+  'in-claim': ch('bike-stability', 'Application', 'Claim: “Pulling the arms in pushes the skier round faster, like a pole push.” Is it supported?', 'no: the pull is inside the skier, so there is no outside torque; L stays the same, and a smaller I means a faster spin', [['yes: the arms push on the body and turn it faster', 'Forces inside the skier can’t change L. Ask what changes instead.'], ['yes: pulling in adds angular momentum', 'Only an outside torque changes L, and the pull is inside the skier.'], ['no: pulling in has no effect on the spin', 'L stays the same, but I doesn’t: L = Iω.']],
     H3('What would change L?', 'Only an outside torque.', 'L = Iω with L fixed.'), 'Internal forces can’t change L; I falls, so ω rises.', 'internal-torque'),
-  'in-f10': ch('bike-stability', 'Challenge', 'One study found that elite snowboarders’ moment of inertia during takeoff was larger for harder tricks (F10: “Contrary to conventional expectations”). Does that contradict “pull in to spin faster”?', 'no: L = Iω, so turning with a larger I at takeoff carries more angular momentum into the air; pulling in afterwards turns it into a faster spin', ['yes: a bigger I always means a slower spin', 'yes: the study shows the tuck rule is wrong', 'no: moment of inertia doesn’t matter in a spin'],
+  'in-f10': ch('bike-stability', 'Challenge', 'One study found that elite snowboarders’ moment of inertia during takeoff was larger for harder tricks (F10: “Contrary to conventional expectations”). Does that contradict “pull in to spin faster”?', 'no: L = Iω, so turning with a larger I at takeoff carries more angular momentum into the air; pulling in afterwards turns it into a faster spin', [['yes: a bigger I always means a slower spin', 'Only for the same L. When was I measured?'], ['yes: the study shows the tuck rule is wrong', 'The study measured takeoff, not the air. What does a large I at takeoff give the skier?'], ['no: moment of inertia doesn’t matter in a spin', 'L = Iω: I matters for both L and the spin rate.']],
     H3('When was I measured?', 'At takeoff, not in the air.', 'What does a large I at takeoff give the skier to take into the air?'), 'The study measured takeoff, not flight; more L at takeoff, then a smaller I in the air, gives a faster spin. (This is one physics explanation consistent with L = Iω; the study measured only the takeoff.)', 'inverse-flipped'),
   'in-flip': q('angular-momentum', 'Application', `Aerialists flip (F1). In a flip, about the side-to-side axis, a tuck’s moment of inertia is about ${TUCK} of a layout’s (median, F6: gymnasts and divers, no skis). A model aerialist laid out with skis (${F_LAYOUT} kg·m², model) flips at ${FLIP_RATE} rev/s and tucks. New flip rate?`, FLIP_RATE / TUCK, 'rev/s',
     [tr(FLIP_RATE * TUCK, 'inverse-flipped', 'Smaller I, faster flip: ÷ 0.46.'), tr(FLIP_RATE, 'same-value', 'L is conserved, not the rate.')],
@@ -436,7 +445,7 @@ const L5 = {
     [tr(FLIP_KE0, 'same-value', 'That’s the layout. Use the tuck’s I and rate.'), tr(I_TUCK * (TAU * 1.63) ** 2, 'forgot-half', 'KE = ½Iω².')],
     H3('ω = 1.63 × 2π.', '½ × 5.52 × ω².', 'More than the layout’s 133 J.'), `ω ≈ ${N(TAU * 1.63)} rad/s; ½ × 5.52 × ${N((TAU * 1.63) ** 2)} ≈ ${Q(rotationalKE(I_TUCK, TAU * 1.63), 'J')} (${N(rotationalKE(I_TUCK, TAU * FLIP_TUCK))} J from the unrounded rate; the layout had ${N(FLIP_KE0)} J).`),
   'kc-in-1': q('moment-of-inertia', 'Foundation', 'A 1.0 kg rod, 1.2 m long, about its middle. I?', rodInertia(1, 1.2), 'kg·m²', [tr(1.44, 'forgot-twelfth', 'mL² ÷ 12.'), tr(0.48, 'end-axis', 'About its middle: ÷ 12, not ÷ 3.')], H3('I = mL² ÷ 12.', '1.0 × 1.2².', '÷ 12.'), `1.0 × 1.44 ÷ 12 = ${Q(rodInertia(1, 1.2), 'kg·m²')}.`),
-  'kc-in-2': q('rotational-energy', 'Foundation', 'I = 2.0 kg·m² at 3.0 rad/s. KE_rot?', rotationalKE(2, 3), 'J', [tr(18, 'forgot-half', 'KE = ½Iω².')], H3('KE = ½Iω².', '½ × 2.0 × 3.0².', 'J.'), `½ × 2.0 × 9.0 = ${Q(9, 'J')}.`),
+  'kc-in-2': q('rotational-energy', 'Foundation', 'I = 2.0 kg·m² at 3.0 rad/s. KE_rot?', rotationalKE(2, 3), 'J', [tr(18, 'forgot-half', 'KE = ½Iω².')], H3('KE = ½Iω².', 'I = 2.0 kg·m² and ω = 3.0 rad/s.', '½ × 2.0 × 3.0², in J.'), `½ × 2.0 × 9.0 = ${Q(9, 'J')}.`),
   'kc-in-3': q('angular-momentum', 'Foundation', 'Spinning 1.0 rev/s at 4.0 kg·m², pulls in to 2.0 kg·m². New rate?', tuckRate(1, 4, 2), 'rev/s', [tr(0.5, 'inverse-flipped', 'Smaller I, faster spin.')], H3('L stays the same.', '4.0 × 1.0 = 2.0 × f.', 'f = 4.0 ÷ 2.0.'), `1.0 × 4.0 ÷ 2.0 = ${Q(2, 'rev/s')}.`)
 };
 export const IN_IDS = ['p-in-pull'];
@@ -468,11 +477,11 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'spin', n: 1, title: 'Spin Count', short: 'Spin Count', minutes: '35', focus: 'Rotational Motion', badge: 'Rev Counter', blurb: 'A 1080 in degrees, turns and radians; its average spin rate in rev/s, rad/s and rpm; the Park Chair’s bullwheel and rope, v = ωr; and the lift’s start-up, α = Δω ÷ Δt.', graded: Object.keys(L1) },
+  { id: 'spin', n: 1, title: 'Spin Count', short: 'Spin Count', minutes: '50', focus: 'Rotational Motion', badge: 'Rev Counter', blurb: 'A 1080 in degrees, turns and radians; its average spin rate in rev/s, rad/s and rpm; the Park Chair’s bullwheel and rope, v = ωr; and the lift’s start-up, α = Δω ÷ Δt.', graded: Object.keys(L1) },
   { id: 'torque', n: 2, title: 'Pole Plant', short: 'Pole Plant', minutes: '35', focus: 'Torque and Levers', badge: 'Lever Hand', blurb: 'A push on a pole planted in the snow, τ = rF sin θ, why the angle matters, and Sol’s pry bar: mechanical advantage and what it costs in distance.', graded: Object.keys(L2) },
-  { id: 'drive', n: 3, title: 'Lift Room', short: 'Lift Room', minutes: '45', focus: 'Gearboxes and Lift Drives', badge: 'Drive Reader', blurb: 'The Park Chair’s drive station: gear ratio, motor to rope, the rope’s pull and the bullwheel’s torque, P = τω, losses, and geared or gearless. Plus the Drive Sheet.', graded: Object.keys(L3) },
+  { id: 'drive', n: 3, title: 'Lift Room', short: 'Lift Room', minutes: '65', focus: 'Gearboxes and Lift Drives', badge: 'Drive Reader', blurb: 'The Park Chair’s drive station: gear ratio, motor to rope, the rope’s pull and the bullwheel’s torque, P = τω, losses, and geared or gearless. Plus the Drive Sheet.', graded: Object.keys(L3) },
   { id: 'balance', n: 4, title: 'Balance Point', short: 'Balance Point', minutes: '35', focus: 'Static Equilibrium', badge: 'Balance Keeper', blurb: 'ΣF = 0 and Στ = 0 for a bullwheel turning steadily and a model skier standing still, how the weight is shared, and the hardest slowdown before tipping forward.', graded: Object.keys(L4) },
-  { id: 'inertia', n: 5, title: 'Spin Lab', short: 'Spin Lab', minutes: '35', focus: 'Rotational Inertia and Angular Momentum', badge: 'Spin Theorist', blurb: 'A ski’s moment of inertia, the skier’s with arms wide and in, L = Iω, why pulling in speeds a spin and skis slow it, spin energy, and an aerialist’s flip.', graded: Object.keys(L5) }
+  { id: 'inertia', n: 5, title: 'Spin Lab', short: 'Spin Lab', minutes: '50', focus: 'Rotational Inertia and Angular Momentum', badge: 'Spin Theorist', blurb: 'A ski’s moment of inertia, the skier’s with arms wide and in, L = Iω, why pulling in speeds a spin and skis slow it, spin energy, and an aerialist’s flip.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

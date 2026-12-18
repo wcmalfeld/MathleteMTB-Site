@@ -4,8 +4,10 @@
 // Park Chair's 2.5 m-radius bullwheel. Each cell is graded with the kit's
 // quantity checker (±1%, any unit of the right kind) and recorded through the
 // lab's progress as drive-rpm and drive-torque, keyed by sheet and drive, so a
-// new sheet counts as new questions. A row's bars (no numbers) fill in only
-// after both its cells are answered (B3). The first sheet is a quieter morning
+// new sheet counts as new questions. Each cell has three hints, and its worked
+// solution can be shown only after two tries or all three hints (review F6).
+// A row's bars (no numbers) fill in only once both its cells are right or
+// shown that way (B3). The first sheet is a quieter morning
 // (4.5 m/s, 250 kW, model); "New sheet" steps through 4.0–6.0 m/s and
 // 200–400 kW, never the guided items' 5.0 m/s and 300 kW. Filling a whole
 // sheet sets "driveDone", which Lesson 3's badge needs (A9).
@@ -23,13 +25,14 @@ export const driveKey = (s, n) => `${sheetKey(s)}:${n}`;
 export const driveDone = P => !!P.getData('driveDone', false);
 export const driveSheets = P => P.getData('driveSheets', []);
 const current = P => { const s = P.getData('driveSheet', null); return s && isFinite(s.v) && isFinite(s.P) ? s : DRIVE_FIRST; };
-const rowDone = (P, s, n) => DRIVE_CELLS.every(c => { const r = P.question(c, driveKey(s, n)); return r && (r.attempts > 0 || r.revealed || r.correct); });
+const rowDone = (P, s, n) => DRIVE_CELLS.every(c => { const r = P.question(c, driveKey(s, n)); return !!(r && (r.revealed || r.correct)); });
 export const sheetDone = (P, s) => DRIVES.every(n => rowDone(P, s, n));
 const RPMMAX = driveRow(6, 400e3, 90).rpm;
 
 export function driveSheet(ctx) {
   const P = ctx.progress, out = el('div', { class: 'spt-sheet' });
   let focusId = null;
+  const hintsUsed = {};   // per cell, on this visit
   function draw() {
     const s = current(P), maxRow = DRIVES.map(n => driveRow(s.v, s.P, n));
     const rows = DRIVES.map((n, i) => {
@@ -37,7 +40,11 @@ export function driveSheet(ctx) {
       const tds = DRIVE_CELLS.map(c => {
         const spec = cells[c], rec = P.question(c, key), fid = `spt-${c}-${n}`, ok = rec && rec.correct, shown = rec && rec.revealed;
         const input = el('input', { id: fid, type: 'text', inputmode: 'text', class: 'ls-input spt-cell', value: rec && rec.answer ? rec.answer : '', autocomplete: 'off', spellcheck: 'false', 'aria-describedby': fid + '-fb', ...(ok || shown ? { readonly: 'readonly' } : {}) });
-        const fb = el('p', { id: fid + '-fb', class: 'ls-small spt-fb', 'aria-live': 'polite' }, ok ? '✓ right' : shown ? voice(`Answer: ${spec.show}`) : rec && rec.attempts ? (rec.lastMsg ? voice('✕ ' + rec.lastMsg) : '✕ not yet') : '');
+        const fb = el('p', { id: fid + '-fb', class: 'ls-small spt-fb', 'aria-live': 'polite' }, ok ? '✓ right' : shown ? voice(`Answer: ${spec.solution}`) : rec && rec.attempts ? (rec.lastMsg ? voice('✕ ' + rec.lastMsg) : '✕ not yet') : '');
+        const hk = key + ':' + c, used = hintsUsed[hk] || 0, tries = rec ? rec.attempts || 0 : 0;
+        const hintList = used && !ok && !shown ? el('ol', { class: 'ls-small spt-cell-hints' }, spec.hints.slice(0, used).map(h => el('li', null, voice(h)))) : null;
+        const hintBtn = ok || shown || used >= spec.hints.length ? null : button(used ? `Another hint (${used + 1} of 3)` : 'Hint', () => { hintsUsed[hk] = used + 1; focusId = fid; draw(); }, 'ls-btn--quiet spt-check', { 'aria-label': `Hint for ${driveName(n)}: ${HEAD[c][0]}` });
+        const showBtn = ok || shown || !(tries >= 2 || used >= spec.hints.length) ? null : button('Show the solution', () => { P.reveal(c, key); finish(s); focusId = fid; draw(); }, 'ls-btn--quiet spt-check', { 'aria-label': `Show the solution for ${driveName(n)}: ${HEAD[c][0]}` });
         const check = () => {
           if (ok || shown) return;
           const r = checkQuantity(spec, input.value);
@@ -49,13 +56,13 @@ export function driveSheet(ctx) {
         };
         input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
         return el('td', { class: ok ? 'is-ok' : shown ? 'is-shown' : rec && rec.attempts ? 'is-no' : '' }, el('label', { class: 'ls-sr', for: fid }, `${driveName(n)}: ${HEAD[c][0]}`), input,
-          ok || shown ? null : button('Check', check, 'ls-btn--quiet spt-check', { 'aria-label': `Check ${driveName(n)}: ${HEAD[c][0]}` }), fb);
+          ok || shown ? null : button('Check', check, 'ls-btn--quiet spt-check', { 'aria-label': `Check ${driveName(n)}: ${HEAD[c][0]}` }), hintBtn, showBtn, fb, hintList);
       });
       const done = rowDone(P, s, n), row = maxRow[i];
       const barsCell = done ? el('div', { class: 'spt-rowbars', role: 'img', 'aria-label': `${driveName(n)}: the motor’s rpm and torque as bars with no numbers (torque on a log scale).` },
         el('span', { class: 'spt-minibar' }, el('span', { class: 'spt-minibar-fill', style: `width:${Math.max(2, row.rpm / RPMMAX * 100).toFixed(1)}%` })), el('span', { class: 'ls-small' }, 'rpm'),
         el('span', { class: 'spt-minibar' }, el('span', { class: 'spt-minibar-fill spt-minibar-fill--torque', style: `width:${Math.max(2, logFrac(row.torque) * 100).toFixed(1)}%` })), el('span', { class: 'ls-small' }, 'torque (log)'))
-        : el('span', { class: 'ls-small' }, 'Answer both cells to fill this row’s bars.');
+        : el('span', { class: 'ls-small' }, 'Get both cells right (or see their solutions) to fill this row’s bars.');
       return el('tr', null, el('th', { scope: 'row', class: 'spt-sticky' }, el('b', null, driveName(n)), el('span', { class: 'ls-small spt-sub' }, n === 1 ? 'no gearbox, no loss' : 'gearbox at 95%')), ...tds, el('td', { class: 'spt-after' }, barsCell));
     });
     const firstRight = DRIVES.reduce((a, n) => a + DRIVE_CELLS.filter(c => { const r = P.question(c, driveKey(s, n)); return r && r.firstTry === true && !r.revealed; }).length, 0);
@@ -67,8 +74,8 @@ export function driveSheet(ctx) {
         el('thead', null, el('tr', null, el('th', { scope: 'col', class: 'spt-sticky' }, 'Drive'), DRIVE_CELLS.map(c => el('th', { scope: 'col' }, HEAD[c][0], el('span', { class: 'spt-sub ls-small' }, voice(HEAD[c][1])))), el('th', { scope: 'col' }, 'Bars (no numbers)'))),
         el('tbody', null, rows))),
       el('p', { class: 'ls-small' }, `${firstRight} of ${DRIVES.length * DRIVE_CELLS.length} right on the first try on this sheet.`),
-      el('div', { class: 'ls-actions' }, all ? null : button('Show the answers I haven’t got', () => { DRIVES.forEach(n => DRIVE_CELLS.forEach(c => { const r = P.question(c, driveKey(s, n)); if (!r || !r.correct) P.reveal(c, driveKey(s, n)); })); finish(s); draw(); }, 'ls-btn--quiet'),
-        all ? button('New sheet', () => { const k = seen.length; const next = pick(DRIVE_SPACE, k + 1, 7); P.setData('driveSheet', next); draw(); }, 'ls-btn--primary') : el('span', { class: 'ls-small' }, 'Fill in every cell for a new sheet.')),
+      el('div', { class: 'ls-actions' },
+        all ? button('New sheet', () => { const k = seen.length; const next = pick(DRIVE_SPACE, k + 1, 7); P.setData('driveSheet', next); draw(); }, 'ls-btn--primary') : el('span', { class: 'ls-small' }, 'Fill in every cell for a new sheet. A cell’s solution can be shown after two tries or all three hints.')),
       driveDone(P) ? el('p', { class: 'ls-small spt-done' }, '✓ One Drive Sheet filled in: that counts toward the Drive Reader badge.') : null,
       modelLine(), notes(LIFT_NOTE));
     if (focusId) { const f = out.querySelector('#' + focusId); if (f) f.focus(); focusId = null; }

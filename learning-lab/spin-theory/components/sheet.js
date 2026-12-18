@@ -54,9 +54,9 @@ export function spinSheet(ctx, cert) {
       block('Balance', [row('Bullwheel drive torque (165 / 125 kN)', A('bl-drive')), row('Frame force', A('bl-frame')), row('Test skier', given(`${M} kg with skis and boots`)), row('Front contact', A('bl-front')), row('Tail contact', A('bl-tail')),
         row('Tip-forward limit, flat', A('bl-po-flat')), row('… facing down 20°', A('bl-po-20')), row('… facing down 30°', A('bl-po-30'))], small(STANCE_NOTE)),
       block('The Spin Lab', [row('One ski about its middle', A('in-rod')), row('… about the spin axis', A('in-par')), row('Skier with skis, arms in', A('in-pair')), row('Pull-in: new rate', A('in-pull')), row('Same L, no skis', A('in-noski')),
-        row('Spin energy, arms wide', A('in-ke-wide')), row('… arms in', A('in-ke-in')), row('Aerialist’s tuck: flip rate', A('in-flip'))], small(SKI_NOTE))),
+        row('Spin energy, arms wide', A('in-ke-wide')), row('… arms in', A('in-ke-in')), row('Aerialist’s tuck: flip rate', A('in-flip'))], small(SKI_NOTE), small(STUDY_NOTE))),
     el('section', { class: 'spt-ss-notes' }, el('h3', { class: 'ls-h3' }, 'The analyst’s notes (your words)'),
       Object.keys(WRITTEN).map(id => el('div', { class: 'spt-ss-note-item' }, el('p', { class: 'ls-small spt-ss-note-h' }, WRITTEN[id].label), el('p', { class: 'ls-p spt-written' }, P.written(id) || el('span', { class: 'ls-small' }, 'Not written yet.'))))),
     el('section', { class: 'spt-ss-careers' }, el('h3', { class: 'ls-h3' }, 'Careers that use this'), el('ul', { class: 'ls-small' }, CAREERS.map(([t, d]) => el('li', null, el('b', null, t + ': '), d)))),
-    el('section', { class: 'spt-sources' }, el('h3', { class: 'ls-h3' }, 'Sources (F1–F17)'), el('ul', { class: 'ls-small' }, REFS.map(([t, u]) => el('li', null, t, ': ', el('a', { href: u, rel: 'noopener', target: '_blank' }, u))))));
+    el('section', { class: 'spt-sources' }, el('h3', { class: 'ls-h3' }, 'Sources'), el('ul', { class: 'ls-small' }, REFS.map(([t, u]) => el('li', null, t, ': ', el('a', { href: u, rel: 'noopener', target: '_blank' }, u))))));
 }

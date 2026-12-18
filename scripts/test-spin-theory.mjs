@@ -36,6 +36,8 @@ const read = p => readFileSync(new URL(p, base), 'utf8');
 const rootRead = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const g = 9.8, PI = Math.PI, RAD = PI / 180, sin = d => Math.sin(d * RAD), cos = d => Math.cos(d * RAD);
 const win = a => Math.max(0.01, Math.abs(a) * 0.01);
+// every number in a text (thousands commas allowed)
+const nums = text => [...String(text).matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m => Number(m[0].replace(/,(?=\d{3})/g, ''))).filter(x => isFinite(x));
 const inWin = (x, a) => Math.abs(x - a) <= win(a) + 1e-12;
 const sig3 = x => Number(Number(x).toPrecision(3));
 const plain = t => String(t).replace(/[‘’]/g, "'");
@@ -73,6 +75,9 @@ for (const l of SPEC.split('\n')) {
   const m = /^\| `([a-z0-9-]+)` \| ([a-z-]+) \| (\w+) \| (\w+) \| (.*?) \| (.*?) \| (.*?) \| (.*?) \| (.*) \|$/.exec(l);
   if (m && !rows[m[1]]) rows[m[1]] = { skill: m[2], level: m[3], type: m[4], prompt: m[5], answer: m[6], traps: m[9] };
 }
+// Spec addendum 1 (2026-12-17) replaces the prompts of six A7 rows (review F11, N6).
+const ADD1 = rootRead('lesson-specifications/approved/physics/ski-physics-u7-rotation-torque-and-mechanical-advantage-addendum-1.md');
+for (const l of ADD1.split('\n')) { const m = /^\| `([a-z0-9-]+)` \| ([a-z-]+) \| (\w+) \| (\w+) \| (.*?) \| (.*?) \| as A7 \| as A7 \| as A7 \|$/.exec(l); if (m && rows[m[1]]) rows[m[1]].prompt = m[5]; }
 const QQ = Q.QUESTIONS;
 const codes = new Set([...Object.keys(Q.MISCONCEPTIONS), ...Object.keys(Q.KIT_CODES)]);
 const grouped = new Set(Object.values(Q.SLIP_GROUPS).flatMap(gp => gp.codes));
@@ -200,7 +205,11 @@ const sheets = [M.DRIVE_FIRST, ...M.DRIVE_SPACE];
 ok('The Drive Sheet space: 24 sheets, none the Park Chair’s own 5.0 m/s at 300 kW, and the first is 4.5 m/s at 250 kW', M.DRIVE_SPACE.length === 24 && !M.DRIVE_SPACE.some(s => s.v === 5 && s.P === 300e3) && M.DRIVE_FIRST.v === 4.5 && M.DRIVE_FIRST.P === 250e3);
 for (const { v, P } of sheets) for (const n of M.DRIVES) {
   const cells = Q.driveCells(v, P, n), eff = n === 1 ? 1 : 0.95, rpm = v / 2.5 * 60 / (2 * PI) * n, tq = P / v * 2.5 / (n * eff);
-  for (const id of Q.DRIVE_CELLS) checkQuestion(`${id}@${v}:${P}:${n}`, { ...cells[id], id, hints: ['a', 'b', 'c'], solution: 's' });
+  for (const id of Q.DRIVE_CELLS) {
+    checkQuestion(`${id}@${v}:${P}:${n}`, { ...cells[id], id });
+    // Hints 1 and 2 never state the cell's answer (review F6)
+    if (cells[id].hints.slice(0, 2).some(h => nums(h).some(x => inWin(x, cells[id].answer)))) bad.push([`${id}@${v}:${P}:${n}`, 'hint gives the answer']);
+  }
   if (!near(cells['drive-rpm'].answer, rpm, 1e-9 * rpm) || !near(cells['drive-torque'].answer, tq, 1e-9 * tq)) dBad.push([v, P, n]);
 }
 ok('Every Drive Sheet cell (25 sheets × 5 drives × 2) matches this file’s formula, gearless with no gearbox loss', dBad.length === 0, dBad);
@@ -328,6 +337,41 @@ ok('Five video spaces, one per lesson, after spt-sc-1, spt-pp-1, spt-ld-1, spt-b
 // Missions (A9)
 ok('Five missions with the spec’s badges, and the drive mission needs a finished Drive Sheet', Q.MISSIONS.map(m => m.badge).join() === 'Rev Counter,Lever Hand,Drive Reader,Balance Keeper,Spin Theorist'
   && /requires/.test(read('spin-theory.js')) && /driveDone/.test(read('spin-theory.js')));
+
+// ---- Review fixes (review 2026-12-17; spec addendum 1) ----
+const D = await import(new URL('components/drive.js', base));
+// Same numbers, different quantities: 90 rpm vs pp-30's 90 N·m and ld-ratio's 90; 150 kN·m vs pp-ma-in's 150 N; ld-write's 19.1 rpm is Lesson 1's, already answered.
+// 150 rad/s (ld-motor-omega) vs 150 kN·m; 300 kW is the given demand (ld-power-check gives it back); bl-write's 180 kN rope pull vs pp-90's 180 N·m.
+const GIVEN_SAMPLE = new Set(['sc-write>pp-30', 'sc-write>ld-ratio', 'ld-write>pp-ma-in', 'ld-write>sc-bull-rpm', 'ld-write>ld-motor-omega', 'ld-write>ld-power-check', 'bl-write>pp-90']);
+const main = read('spin-theory.js'), drv = read('components/drive.js'), benches = read('components/labs.js');
+ok('F1: the Lesson 3 “Losses” activity waits for ld-power-check, and Lesson 5’s claims activity waits for in-ke-in',
+  /'spt-ld-3'[^\n]*gate\(ctx, \['ld-power-check'\]/.test(main) && /'spt-in-3'[^\n]*gate\(ctx, \['in-ke-in'\]/.test(main));
+ok('F2: guided questions are shown one at a time (seq), never as a plain list', !/\bQs\(ctx, \['(sc|pp|ld|bl|in)-/.test(main) && (main.match(/\.\.\.seq\(ctx, \[/g) || []).length >= 9);
+const needs = Object.fromEntries([...main.matchAll(/write\(ctx, '([a-z-]+)', \[([^\]]*)\]\)/g)].map(m => [m[1], [...m[2].matchAll(/'([a-z0-9-]+)'/g)].map(x => x[1])]));
+const sampleBad = [];
+for (const [wid, w] of Object.entries(Q.WRITTEN)) {
+  if (!needs[wid]) { sampleBad.push([wid, 'no needs list']); continue; }
+  // every number in the sample that is a lesson item's answer belongs to an item the sample waits for (or an item seq puts before the box)
+  for (const x of nums(w.sample)) for (const [id, q] of Object.entries(QQ)) if ((q.type === 'quantity' || q.type === 'number') && !id.startsWith('kc-') && inWin(x, q.answer) && x !== 0 && !needs[wid].includes(id) && !GIVEN_SAMPLE.has(wid + '>' + id)) sampleBad.push([wid, x, id]);
+}
+ok('F3: every written box’s sample waits for the items whose answers it quotes', sampleBad.length === 0, sampleBad.slice(0, 6));
+ok('F4, F7: the claims card and the “Weighing claims” workbench come after in-claim and in-f10', /'in-claim', notes\(STUDY_NOTE\), 'in-f10', wb\(ctx, 'claims'\), claimCards\(\)/.test(main));
+ok('F5: the balance bench’s slowing slider is in words until bl-po-flat is answered', /flatDone\(\) \? v\.toFixed\(2\) \+ ' g' : slowWord\(v\)/.test(benches) && !/label: 'Slowing \(model\)'[^\n]*unit: 'g'/.test(benches));
+const fakeP = rec => ({ question: () => rec });
+ok('F6: a Drive Sheet row counts only when its cells are right or their solutions shown (an attempt alone isn’t enough), and the reveal-all button is gone',
+  !D.sheetDone(fakeP({ attempts: 1, correct: false }), M.DRIVE_FIRST) && D.sheetDone(fakeP({ attempts: 2, revealed: true }), M.DRIVE_FIRST) && D.sheetDone(fakeP({ attempts: 1, correct: true }), M.DRIVE_FIRST)
+    && !/Show the answers I haven/.test(drv) && /tries >= 2 \|\| used >= spec\.hints\.length/.test(drv));
+const studentText = [...Object.values(QQ).flatMap(q => [q.prompt, q.solution, ...(q.hints || []), ...(q.options || []).flatMap(o => [o.text, o.feedback])]),
+  ...Object.values(Q.WRITTEN).flatMap(w => [w.prompt, w.sample]), JSON.stringify(WORKBENCH), ...allPrompts].filter(Boolean).join('\n');
+ok('F11: no spec codes (A1–A10) in anything a student reads', !/\(A\d+\)|, A\d+\)|\bA\d+\)/.test(studentText), (studentText.match(/.{30}\(?A\d+\).{0,10}/) || [])[0]);
+const unitOnly = Object.entries(QQ).filter(([, q]) => q.hints && /^(in )?(w, then )?(m\/s²?|rad\/s²?|n·m|kn·m|j|kg·m²|rpm|kw|a fraction of g)\.?$/i.test(q.hints[2].trim())).map(([id]) => id);
+ok('F10: no third hint is only a unit', unitOnly.length === 0, unitOnly);
+const optFb = Object.entries(QQ).filter(([, q]) => q.type === 'choice').filter(([, q]) => { const f = q.options.filter(o => !o.correct).map(o => o.feedback); return f.some(x => !x) || new Set(f).size !== f.length; }).map(([id]) => id);
+ok('F13: every wrong option of every lesson choice item has its own feedback', optFb.length === 0, optFb);
+ok('N3, N4: the final shows disclaimer 4, the Spin Sheet’s Spin Lab block disclaimer 5, and the flip card and Drive Sheet disclaimer 8',
+  /notes\(COACH_NOTE, LIFT_NOTE, SKI_NOTE\)/.test(main) && /small\(SKI_NOTE\), small\(STUDY_NOTE\)/.test(read('components/sheet.js')) && /notes\(STUDY_NOTE, COACH_NOTE, MODEL_NOTE\)/.test(benches) && /driveSheet\(ctx\), notes\(MODEL_NOTE\)/.test(main));
+ok('N6: no lesson item refers to Tabletop 3', !Object.values(QQ).some(q => /Tabletop/.test(q.prompt)));
+ok('F12: lesson times 50, 35, 65, 35, 50 minutes', Q.MISSIONS.map(m => m.minutes).join() === '50,35,65,35,50');
 
 console.log(`\nSpin Theory: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

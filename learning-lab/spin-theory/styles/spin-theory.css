@@ -171,7 +171,17 @@
 
 @media (max-width: 640px) {
   .spt .spt-svg-small { font-size: 13px; }
+  /* Wide drawings keep a minimum width and scroll sideways inside their wrapper, so labels stay readable (review F9). */
+  .spt .spt-draw-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; contain: inline-size; max-width: 100%; }
+  .spt .spt-draw-wrap .spt-draw { touch-action: pan-x pan-y; }
+  .spt .spt-draw--wheel, .spt .spt-draw--bar, .spt .spt-draw--balance { min-width: 560px; }
+  .spt .spt-draw--chain, .spt .spt-draw--side { min-width: 600px; }
+  .spt .spt-draw--fbd, .spt .spt-draw--flip { min-width: 480px; }
+  .spt .spt-draw--bars { min-width: 500px; }
+  .spt .spt-draw-wrap--wide::after { content: '↔ Swipe to see the whole drawing'; display: block; position: sticky; left: 0; padding: 4px 2px 0; font-size: 12px; color: var(--muted, #9aa); }
 }
+.spt .spt-cell-hints { margin: 4px 0 0; padding-left: 1.4em; }
+.spt .spt-gated[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .spt .spt-draw * { transition: none; animation: none; }
 }
