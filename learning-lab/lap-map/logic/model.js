@@ -11,10 +11,10 @@ import { Frac, show } from '../../lesson-kit/frac.js';
 import { slopeBetween, slopeKind } from '../../lesson-kit/line.js';
 import { midpoint, dist2, isParallel, quadName } from '../../lesson-kit/polygons.js';
 import { sqrtExact, surdText, bySides, byAnglesSq } from '../../lesson-kit/triangles.js';
-import { distance, endpoint, perpSlope, lineThrough, lineText, pointSlopeText, ascii, perpBisector, sameLine, onLine, translate, placeAtOrigin, classifyBySlopes } from '../../lesson-kit/coords.js';
+import { distance, endpoint, perpSlope, lineThrough, lineText, pointSlopeText, ascii, perpBisector, sameLine, onLine, translate, placeAtOrigin, classifyBySlopes, quadProblem } from '../../lesson-kit/coords.js';
 
 export { Frac, slopeBetween, slopeKind, midpoint, dist2, isParallel, quadName, sqrtExact, surdText, bySides, byAnglesSq,
-  distance, endpoint, perpSlope, lineThrough, lineText, pointSlopeText, ascii, perpBisector, sameLine, onLine, translate, placeAtOrigin, classifyBySlopes };
+  distance, endpoint, perpSlope, lineThrough, lineText, pointSlopeText, ascii, perpBisector, sameLine, onLine, translate, placeAtOrigin, classifyBySlopes, quadProblem };
 export const F = x => (x instanceof Frac ? x : Frac.of(x));
 // Numbers the way the lab writes them: thousands with commas, a minus sign is "−", fractions stay fractions.
 export const S = x => {
@@ -46,21 +46,21 @@ export const OFFICIALS_NOTE = 'Every placement on this map is checked by the rac
 export const COORDS_LABEL = 'Fictional map coordinates on a local grid, in metres.';
 
 // ---------------------------------------------------------------- what's real (A4, from the brief; quoted word for word)
-export const GRID_FACT = 'Map grids are “two sets of straight, parallel lines, uniformly spaced, each set perpendicular to the other”. On the UTM grid, “coordinates are measured north and east in meters”, and on USGS 7.5-minute maps “the UTM grid lines are indicated at intervals of 1,000 meters”. A point’s easting is the value of the nearest grid line west of it plus its distance east of that line: the fact sheet’s own example is the point at 357,800 E, 4,276,750 N. (USGS Fact Sheet 077-01, F1–F4)';
-export const ARROW_FACT = '“An arrow is located 10 m before each junction, at the junction and 10 m after the junction to confirm that the correct route has been followed.” (UCI Cycling Regulations, Part 4, F9)';
-export const START_FACT = 'At UCI World Championships and World Cups the start zone must “be at least 8 metres wide for at least 50 metres before the start line” and “at least 8 metres wide for at least 100 metres after the start line”. (UCI Cycling Regulations, Part 4, F10)';
-export const FINISH_FACT = 'At those events the finish zone must be “at least 8 metres wide for at least 80 metres”. (F11)';
-export const FEED_FACT = 'Feed zones must be on “flat or uphill sections which are slow and wide enough”, “long enough and reasonably evenly spaced around the course”, and the technical delegate, with the organiser, “decides on the distribution and location” of feed zones. (F12, F13)';
-export const XCC_FACT = 'For short track (XCC), “The distance of the course must not be more than 2 km”. (F7)';
-export const CROWD_FACT = 'A course “should use an attractive lay-out to encourage easy viewing for spectators”, and at World Championships and World Cups there must be “at least 6 crossing points for spectators”. (F6, F8)';
-export const WORLDS_FACT = 'At the 2024 UCI Mountain Bike World Championships in Pal Arinsal, Andorra, the XCO laps were 4.0 km: elite men rode 7 laps and elite women 6. There was “1 double Feed & Tech zone”, and elite riders carried a GPS tracker “for TV graphics purpose”. Named as context only. (F15)';
-export const CROSSING_FACT = 'A road design manual gives a 90° crossing as the way “to minimize the crossing distance”. It isn’t a race rule; the lab uses it only as the geometric reason its crossings are drawn perpendicular. (Texas DOT Roadway Design Manual §18.5.5, F17)';
-export const CAREERS = 'Careers: Cartographers and photogrammetrists “collect, analyze, and interpret geographic information to create and update maps” (median pay $81,390, May 2025, BLS). Surveying and mapping technicians “collect data and make maps of the Earth’s surface” (median pay $54,240, May 2025, BLS). In the race rules, the UCI technical delegate decides where the feed zones go, with the organiser (F13).';
+export const GRID_FACT = 'Map grids are “two sets of straight, parallel lines, uniformly spaced, each set perpendicular to the other”. On the UTM grid, “coordinates are measured north and east in meters”, and on USGS 7.5-minute maps “the UTM grid lines are indicated at intervals of 1,000 meters”. A point’s easting is the value of the nearest grid line west of it plus its distance east of that line: the fact sheet’s own example is the point at 357,800 E, 4,276,750 N. (USGS Fact Sheet 077-01)';
+export const ARROW_FACT = '“An arrow is located 10 m before each junction, at the junction and 10 m after the junction to confirm that the correct route has been followed.” (UCI Cycling Regulations, Part 4)';
+export const START_FACT = 'At UCI World Championships and World Cups the start zone must “be at least 8 metres wide for at least 50 metres before the start line” and “at least 8 metres wide for at least 100 metres after the start line”. (UCI Cycling Regulations, Part 4)';
+export const FINISH_FACT = 'At those events the finish zone must be “at least 8 metres wide for at least 80 metres”. (UCI Cycling Regulations, Part 4)';
+export const FEED_FACT = 'Feed zones must be on “flat or uphill sections which are slow and wide enough”, “long enough and reasonably evenly spaced around the course”, and the technical delegate, with the organiser, “decides on the distribution and location” of feed zones. (UCI Cycling Regulations, Part 4)';
+export const XCC_FACT = 'For short track (XCC), “The distance of the course must not be more than 2 km”. (UCI Cycling Regulations, Part 4)';
+export const CROWD_FACT = 'A course “should use an attractive lay-out to encourage easy viewing for spectators”, and at World Championships and World Cups there must be “at least 6 crossing points for spectators”. (UCI Cycling Regulations, Part 4)';
+export const WORLDS_FACT = 'At the 2024 UCI Mountain Bike World Championships in Pal Arinsal, Andorra, the XCO laps were 4.0 km: elite men rode 7 laps and elite women 6. There was “1 double Feed & Tech zone”, and elite riders carried a GPS tracker “for TV graphics purpose”. Named as context only. (Pal Arinsal 2024, Communiqué n°14)';
+export const CROSSING_FACT = 'A road design manual gives a 90° crossing as the way “to minimize the crossing distance”. It isn’t a race rule; the lab uses it only as the geometric reason its crossings are drawn perpendicular. (Texas DOT Roadway Design Manual §18.5.5)';
+export const CAREERS = 'Careers: Cartographers and photogrammetrists “collect, analyze, and interpret geographic information to create and update maps” (median pay $81,390, May 2025, BLS). Surveying and mapping technicians “collect data and make maps of the Earth’s surface” (median pay $54,240, May 2025, BLS). In the race rules, the UCI technical delegate decides where the feed zones go, with the organiser.';
 export const REFS = [
-  ['USGS Fact Sheet 077-01, The Universal Transverse Mercator (UTM) Grid (F1–F4)', 'https://pubs.usgs.gov/fs/2001/0077/report.pdf'],
-  ['UCI Cycling Regulations, Part 4: Mountain Bike, 2026 edition (F6–F13)', 'https://assets.ctfassets.net/761l7gh5x5an/6qYIYIddcAPjN248n7tVDI/952938d168fc58dff91242d076230446/4-MTB-20260101-E.pdf'],
-  ['2024 UCI Mountain Bike World Championships, Pal Arinsal: Communiqué n°14, XCO Race configuration (F15)', 'https://events.palarinsal.com/sites/default/files/2024-08/2024_UCI_MTB_WCH_Pal_Arinsal_C14_XCO_Race_Configuration.pdf'],
-  ['Texas Department of Transportation, Roadway Design Manual §18.5.5 (F17)', 'https://www.txdot.gov/manuals/des/rdw/chapter-18-bicycle-facilities-/18-5-intersections-and-crossings/18-5-5-mid-block-shared-use-path-crossings.html'],
+  ['USGS Fact Sheet 077-01, The Universal Transverse Mercator (UTM) Grid', 'https://pubs.usgs.gov/fs/2001/0077/report.pdf'],
+  ['UCI Cycling Regulations, Part 4: Mountain Bike, 2026 edition', 'https://assets.ctfassets.net/761l7gh5x5an/6qYIYIddcAPjN248n7tVDI/952938d168fc58dff91242d076230446/4-MTB-20260101-E.pdf'],
+  ['2024 UCI Mountain Bike World Championships, Pal Arinsal: Communiqué n°14, XCO Race configuration', 'https://events.palarinsal.com/sites/default/files/2024-08/2024_UCI_MTB_WCH_Pal_Arinsal_C14_XCO_Race_Configuration.pdf'],
+  ['Texas Department of Transportation, Roadway Design Manual §18.5.5', 'https://www.txdot.gov/manuals/des/rdw/chapter-18-bicycle-facilities-/18-5-intersections-and-crossings/18-5-5-mid-block-shared-use-path-crossings.html'],
   ['US Bureau of Labor Statistics, Cartographers and Photogrammetrists', 'https://www.bls.gov/ooh/architecture-and-engineering/cartographers-and-photogrammetrists.htm'],
   ['US Bureau of Labor Statistics, Surveying and Mapping Technicians', 'https://www.bls.gov/ooh/architecture-and-engineering/surveying-and-mapping-technicians.htm']
 ];

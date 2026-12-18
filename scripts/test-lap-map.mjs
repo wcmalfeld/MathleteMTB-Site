@@ -16,7 +16,7 @@ const kit = f => import(new URL('../learning-lab/lesson-kit/' + f, import.meta.u
 const V = await kit('validate.js'), EQ = await kit('equation.js'), CG = await kit('congruence.js');
 const M = await import(new URL('logic/model.js', base));
 const Q = await import(new URL('logic/questions.js', base));
-const { WORKBENCH } = await import(new URL('logic/workbench.js', base));
+const { WORKBENCH, CARD_RESULTS, CARD_OK } = await import(new URL('logic/workbench.js', base));
 const { LAB } = await import(new URL('lap-map.js', base));
 const { ACTIVITIES } = await import('../content/classes/activities.mjs');
 const { readFileSync } = await import('node:fs');
@@ -325,14 +325,31 @@ ok('98 question kinds: 69 checked lesson items, 5 written answers, 15 final, 9 p
   && Object.keys(kinds).filter(k => k.startsWith('f-')).length === 15 && Object.keys(kinds).filter(k => k.startsWith('p-')).length === 9 && Object.keys(kinds).every(k => /^[a-z0-9-]+$/.test(k)), Object.keys(kinds).length);
 const allIdeas = new Set(Object.values(kinds).flat()), skills = Object.values(Q.TOPICS).flat();
 ok('Every one of the 15 skills is practised, and each lesson’s skills are on the final', skills.length === 15 && skills.every(i => allIdeas.has(i)) && Object.values(Q.TOPICS).every(ids => Q.FINAL_IDS.some(f => kinds[f].some(i => ids.includes(i)))));
-ok('Five missions in story order with their badges (Lap Measured, Arrowed, On Heading, Crossings Drawn, Proved Square); graded ids are real items; every lesson item graded once',
-  LAB.missions.map(m => m.id).join() === 'lap,arrows,headings,crossings,start-box' && LAB.missions.map(m => m.badge).join() === 'Lap Measured,Arrowed,On Heading,Crossings Drawn,Proved Square'
+ok('Five missions in story order with their badges (Lap Measured, Arrowed, On Heading, Crossings Drawn, Box Proved); graded ids are real items; every lesson item graded once',
+  LAB.missions.map(m => m.id).join() === 'lap,arrows,headings,crossings,start-box' && LAB.missions.map(m => m.badge).join() === 'Lap Measured,Arrowed,On Heading,Crossings Drawn,Box Proved'
   && LAB.missions.every(m => m.graded.every(id => QQ[id])) && LAB.missions.flatMap(m => m.graded).length === 69 && new Set(LAB.missions.flatMap(m => m.graded)).size === 69, LAB.missions.map(m => [m.id, m.badge, m.graded.length]));
 ok('Every lesson item and written answer is shown on its lesson page (lap-map.js names each id)', (t => [...Object.keys(QQ), ...Object.keys(Q.WRITTEN)].every(id => t.includes(`'${id}'`)))(read('lap-map.js')));
 ok('The workbench has 15 cards, each with a simple and an advanced side', Object.keys(WORKBENCH).length === 15 && Object.values(WORKBENCH).every(w => w.simple && w.advanced));
+// Review I1: a card's example never shows a graded answer. Every graded answer (lessons, every practice sheet, every final round) against every card result.
+const gNums = [], gPts = new Set(), gLines = new Set(), gNames = new Set();
+const takeG = x => { if (!x || !x.type) return;
+  if (x.type === 'number') gNums.push(Number(x.answer));
+  if (x.type === 'fields') { if (x.fields.length === 2 && x.fields[0].id === 'x') gPts.add(x.answer.map(Number).join()); else x.fields.forEach(f => gNums.push(Number(f.answer))); }
+  if (x.type === 'line') gLines.add(x.exact);
+  if (x.type === 'choice') gNames.add(x.options.find(o => o.correct).text.toLowerCase()); };
+Object.values(QQ).forEach(takeG);
+for (const p of Object.values(Q.PRACTICE)) for (let n = 0; n < p.count; n++) { const X = p.questions(n); p.ids.forEach(id => takeG(X[id])); }
+for (let r = 1; r <= Q.FINAL_SETS.length; r++) { const X = Q.finalQuestions(r); Q.FINAL_IDS.forEach(id => takeG(X[id])); }
+const cardHits = [...CARD_RESULTS.nums.filter(v => gNums.some(g => near(g, v, 0.005))), ...CARD_RESULTS.points.filter(p => gPts.has(p.join())), ...CARD_RESULTS.lines.filter(l => gLines.has(l)),
+  // a single shape name ("rectangle") is every classifying card's vocabulary, so names are compared as whole verdicts (the triangle's "isosceles and obtuse"); the figures themselves are new (their points above)
+  ...CARD_RESULTS.names.filter(t => t.includes(',')).map(t => t.replace(', ', ' and ')).filter(t => gNames.has(t))];
+ok(`No workbench card’s result is a graded answer (${CARD_RESULTS.nums.length + CARD_RESULTS.points.length + CARD_RESULTS.lines.length + CARD_RESULTS.names.length} card results against ${gNums.length + gPts.size + gLines.size + gNames.size} graded answers)`, cardHits.length === 0 && gNums.length > 50 && gPts.size > 50, cardHits);
+ok('The cards’ paddock checks out: a rectangle, a right angle at C₂, shared diagonal midpoints, an equidistant bisector point, the crossing through its point', CARD_OK);
+ok('No card example uses a venue section, stake or crossing that a graded item asks about (the cards work in the fictional paddock)', Object.values(WORKBENCH).filter(w => w !== WORKBENCH.grid).every(w => /fictional/.test(w.simple.example) && !/\b(W[1-4]|E|J|K|M|P|Q|R|S|X₁)\b/.test(w.simple.example + ' ' + w.advanced.sub)),
+  Object.entries(WORKBENCH).filter(([k, w]) => k !== 'grid' && !/fictional/.test(w.simple.example)).map(([k]) => k));
 ok('LAB: root class lapmap, final “Venue Mapper”, extension Venue Map Sheet', /\blapmap\b/.test(LAB.rootClass) && LAB.final.title === 'Venue Mapper' && LAB.extension.title === 'Venue Map Sheet');
 ok('Speech: √ is read as words, ⟂ as “perpendicular to”, and no symbol is left for a screen reader', (s => !/[√⟂]/.test(s) && /square root/.test(s) && /perpendicular/.test(s))(Q.say('200√13 m, X₁ ⟂ the straight')), Q.say('200√13 m, X₁ ⟂ the straight'));
-ok('Every misconception code in A8 is named (62), and every slip group’s codes are real codes', Object.keys(Q.MISCONCEPTIONS).length >= 62 && Object.values(Q.MISCONCEPTIONS).every(m => typeof m === 'string' ? m.length > 5 : !!(m && (m.label || m.text || m.message)))
+ok('Every misconception code in A8 is named (61; real-grid-digits dropped, review N7), and every slip group’s codes are real codes', Object.keys(Q.MISCONCEPTIONS).length >= 61 && !('real-grid-digits' in Q.MISCONCEPTIONS) && Object.values(Q.MISCONCEPTIONS).every(m => typeof m === 'string' ? m.length > 5 : !!(m && (m.label || m.text || m.message)))
   && Object.values(Q.SLIP_GROUPS).every(g => g.codes.every(c => codes.has(c))), Object.keys(Q.MISCONCEPTIONS).length);
 const toolSrc = read('components/labs.js');
 ok('The five tools save their settings under grid, arrows, probe, cross and bench (the report’s “tools used”)', ['grid', 'arrows', 'probe', 'cross', 'bench'].every(k => toolSrc.includes(`P.getData('${k}'`) && toolSrc.includes(`P.setData('${k}'`)));
@@ -348,8 +365,8 @@ const B6 = ["The race organiser, its crew, the venue, the course and every map c
 ok('The four B6 disclaimers, word for word; DISCLAIMERS is strings 1–3', plain(M.FICTION_NOTE) === B6[0] && plain(M.MAP_NOTE) === B6[1] && plain(M.SAFETY_NOTE) === B6[2] && plain(M.MODEL_NOTE) === B6[3] && M.DISCLAIMERS.length === 3 && M.DISCLAIMERS.every((t, i) => plain(t) === B6[i]));
 ok('The officials note, word for word', M.OFFICIALS_NOTE === 'Every placement on this map is checked by the race officials before race day.');
 const labSrc = read('lap-map.js'), sheetSrc = read('components/sheet.js');
-ok('Strings 1–3 on the opening; all three and the officials note on the Venue Map Sheet; string 2 beside the lap total; string 4 beside the feed zone, the crossing tool, and the medical post and announcer’s line',
-  /const opening = [^\n]*\[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(labSrc) && /\[\.\.\.DISCLAIMERS, OFFICIALS_NOTE\]/.test(sheetSrc) && /Qs\(ctx, \['d-lap'\]\), notes\(MAP_NOTE\)/.test(labSrc)
+ok('Strings 1–3 on the opening; all four and the officials note on the Venue Map Sheet (review N2); string 2 beside the lap total; string 4 beside the feed zone, the crossing tool, and the medical post and announcer’s line',
+  /const opening = [^\n]*\[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(labSrc) && /\[\.\.\.DISCLAIMERS, MODEL_NOTE, OFFICIALS_NOTE\]/.test(sheetSrc) && /Qs\(ctx, \['d-lap'\]\), notes\(MAP_NOTE\)/.test(labSrc)
   && /Qs\(ctx, \['m-fz'\]\), notes\(MODEL_NOTE\)/.test(labSrc) && /crossingTool\(ctx\)\), notes\(MODEL_NOTE\)/.test(labSrc) && /'l-med', 'l-bis-2'\]\), notes\(MODEL_NOTE\)/.test(labSrc) && /notes\(MODEL_NOTE\)/.test(toolSrc));
 ok('No course-safety or course-design instructions in the questions (you should mark, how to lay out, we recommend)', !/\b(you should (mark|lay out|build|place)|how to (lay out|mark|build) a (real )?course|we recommend)\b/i.test(JSON.stringify(QQ)));
 ok('Sources: six references, all https', M.REFS.length === 6 && M.REFS.every(([t, u]) => t && /^https:\/\//.test(u)), M.REFS.map(r => r[1]));

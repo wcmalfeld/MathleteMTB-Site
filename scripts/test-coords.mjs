@@ -69,6 +69,12 @@ ok('classifyBySlopes: an axis-aligned rectangle (level and vertical sides) → r
 ok('classifyBySlopes: a rhombus that isn’t a square → parallelogram', C.classifyBySlopes([[0, 0], [3, 4], [8, 4], [5, 0]]) === 'parallelogram');
 ok('classifyBySlopes: one pair → trapezoid; none → none', C.classifyBySlopes([[0, 0], [10, 0], [7, 4], [2, 4]]) === 'trapezoid' && C.classifyBySlopes([[0, 0], [6, 1], [5, 5], [1, 3]]) === 'none');
 
+ok('quadProblem: a true four-sided figure → null (a tilted square, a trapezoid, a kite, a concave dart)', [quad, [[0, 0], [10, 0], [7, 4], [2, 4]], [[0, 0], [3, 4], [0, 10], [-3, 4]], [[0, 0], [4, 8], [0, 3], [-4, 8]]].every(q => C.quadProblem(q) === null));
+ok('quadProblem: four identical points or a repeated corner → repeated', C.quadProblem([[1, 1], [1, 1], [1, 1], [1, 1]]) === 'repeated' && C.quadProblem([[0, 0], [4, 0], [4, 3], [4, 0]]) === 'repeated');
+ok('quadProblem: three corners on one line → collinear (also all four on a line)', C.quadProblem([[0, 0], [2, 0], [4, 0], [2, 3]]) === 'collinear' && C.quadProblem([[0, 0], [1, 1], [2, 2], [3, 3]]) === 'collinear');
+ok('quadProblem: a bowtie order → crossed, either way round', C.quadProblem([[0, 0], [4, 0], [0, 3], [4, 3]]) === 'crossed' && C.quadProblem([[0, 0], [4, 3], [4, 0], [0, 3]]) === 'crossed');
+ok('quadProblem: exact with fractions and decimals', C.quadProblem([[new Frac(1, 2), 0], [4.5, 0], [4.5, 3], [new Frac(1, 2), 3]]) === null);
+
 // ---- the kit reads root answers ----
 ok('validate.js reads an exact root typed as 2√5, 2sqrt(5) or sqrt(20)', ['2√5', '2sqrt(5)', 'sqrt(20)'].every(t => Math.abs(V.parseNumber(t).value - Math.sqrt(20)) < 1e-12));
 

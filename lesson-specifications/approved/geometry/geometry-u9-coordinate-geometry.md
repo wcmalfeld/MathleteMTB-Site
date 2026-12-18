@@ -324,7 +324,7 @@ All 15 skills of the unit appear.
 
 ### Lesson 4: The Crossings (`geo.equations-of-lines`)
 
-1. **Hook:** "Marisol: 'The big events need at least six places where spectators can cross (F8). We draw ours straight across the course, perpendicular, because that's the shortest crossing (A6). Each one needs an equation for the map.'"
+1. **Hook** (reworded in Addendum 1)**:** "Marisol: 'The big events need at least six places where spectators can cross (F8). We draw ours straight across the course, perpendicular, because that's the shortest crossing (A6). Each one needs an equation for the map.'"
 2. **Objectives:** `write-line-equations`, `parallel-perpendicular-lines`, `perpendicular-bisectors`.
 3. **Concepts and explanations:**
    - **Equations of a line.**
@@ -392,7 +392,7 @@ All 15 skills of the unit appear.
 7. **Guided practice:** `c-place-1`, `c-place-2`, `c-slopes`, `c-product`, `c-sides`, `c-meets`, `c-proof`, `c-diag`, `c-midseg`, `c-tri`, `c-tri-2`, `c-quad`, `c-write` (A7).
 8. **Knowledge check:** `kc-c-1`, `kc-c-2`, `kc-c-3`.
 9. **Independent practice: "New pad"** (`p-c-class`): a quadrilateral built from a base side (60, 80), (80, 60), (50, 120) or (120, 50) as a square, rectangle, rhombus, parallelogram or kite; name it. 20 sheets.
-10. **Completion:** badge **Proved Square**.
+10. **Completion:** badge **Box Proved** (Addendum 1; it was "Proved Square").
 
 ## A7. Question bank (every question)
 
@@ -527,7 +527,7 @@ All 15 skills of the unit appear.
 
 | Code | Misconception | Where it shows up | Feedback that fixes it |
 |---|---|---|---|
-| `real-grid-digits` | Drops or misreads digits of a real-size coordinate | L1 (workbench and the grid reader) | "Subtract the full values; the grid line's value plus the distance past it (F4)." |
+| ~~`real-grid-digits`~~ (removed, Addendum 1) | Drops or misreads digits of a real-size coordinate | L1 (workbench and the grid reader) | "Subtract the full values; the grid line's value plus the distance past it (F4)." |
 | `added-legs` | Adds the legs instead of using Pythagoras | L1, L5, final | "The legs are a right triangle's sides: square, add, root." |
 | `no-root` | Gives d² (forgets the square root) | L1, final | "That's d². Take the square root." |
 | `no-square` | Takes the root of the sum of the changes, unsquared | final | "Square each change first." |
@@ -1250,7 +1250,7 @@ From the approved brief (`curriculum/mtb-research/geometry-u9-coordinate-geometr
 | Interactive | Controls (keyboard alternative) | Updates live | Computed from the model | Presets | Graded? | Reduced motion |
 |---|---|---|---|---|---|---|
 | L1 grid reader | two point pickers (waypoint list) or typed coordinates; "real-size" toggle; "Walk the lap" (step button) | the segment, its right triangle, the legs and their lengths, the hypotenuse; real and venue coordinates; the running total | `coords.distance`, the A2 translation | start straight, climb, descent, bottom straight, W1–W3 | no | the lap total appears side by side, with no tracing animation |
-| L2 arrow placer | junction picker; section picker; "Lose a stake" with x and y inputs; "Turn here" toggle; midpoint tool (two pickers) | the arrows, the steps (Δx, Δy), the midpoint and its check | `polygons.midpoint`, `coords.endpoint` | J, J₂, the start-line stakes, the box diagonals | the stake check is feedback only | no animation |
+| L2 arrow placer | junction picker; section picker (dropped, Addendum 1); "Lose a stake" with x and y inputs; "Turn here" toggle; midpoint tool (two pickers) | the arrows, the steps (Δx, Δy), the midpoint and its check | `polygons.midpoint`, `coords.endpoint` | J, J₂, the start-line stakes, the box diagonals | the stake check is feedback only | no animation |
 | L3 slope probe | two point pickers; "Compare" (parallel / perpendicular); grade-picture toggle | the rise-and-run triangle, Δy ÷ Δx, the slope's kind, the matching sections highlighted with a pattern and a label | `line.slopeBetween`, `slopeKind` | the five lap sides, the cut-through | no | none |
 | L4 crossing tool | section picker; crossing-point slider (10 m steps, arrow keys); bisector mode (two pickers) and a probe slider along the bisector | the section's equation in both forms, the crossing and its equation, the product −1; the bisector, its equation, the probe's two distances | `coords.lineThrough`, `perpSlope`, `perpBisector`, `distance` | X₁–X₄, the announcer's line | no | the crossing jumps to each step |
 | L5 proof bench | figure picker; corner picker; "Slide to origin"; the facts table with "Pin to proof" buttons; classifier with four typed corners | the slid figure and its arrow; each side's slope and length; each diagonal's midpoint and length; the classifier's name and tests passed | `coords.placeAtOrigin`, `classifyBySlopes`, `polygons.quadName`, `triangles.bySides` / `byAnglesSq` | the start box, the finish zone, the pads, triangle W1W2W3 | no | the slide shows the end position, with no motion |
@@ -1344,3 +1344,22 @@ Strings 1–3 appear on the opening screen and on the Venue Map Sheet. Also:
 - **Nothing from the runner-up:** no trail network or flagging corridor.
 - **No trigonometry and no bearings in degrees:** directions are slopes.
 - No new XP system, no AI grading and no mastery claims.
+
+---
+
+## Addendum 1 (2026-12-18): review fixes
+
+**Approved by the owner on 2026-12-18** ("approve all fixes as recommended"), after the review `lesson-specifications/reports/geometry-u9-coordinate-geometry-review.md`. Where this addendum and the text above differ, this addendum governs.
+
+1. **Workbench examples (review I1).** The Math Workbench cards are not in A6, but their examples must never show a graded answer. They now work in the riders' paddock (fictional): a 290 m by 116 m rectangle C₁ (200, 400), C₂ (400, 610), C₃ (316, 690), C₄ (116, 480), heading 21/20; a tent pad V₁ (700, 800), V₂ (1000, 800), V₃ (850, 880); a spectator path through (300, 500) with slope 3/2; and two tents at (120, 300) and (360, 460). The grid card still reads B's coordinates, which no item asks for. The lessons' own worked examples (A6 item 6) are unchanged. B8 gains an acceptance criterion: **no card result equals any graded answer** in a lesson, any practice sheet or any final round (tested).
+2. **B3 arrow placer (review N1).** The section picker is dropped. The midpoint tool (any two points) and "Lose a stake" (typed x and y) cover the same discovery, and every L2 item is reachable. The arrow placer offers J, J₂, the lost-stake modes and the diagonals presets.
+3. **A9 sheet (review N2).** "The four disclaimers" stands: the sheet now prints strings 1–4 of B6, plus the officials note.
+4. **L4 hook (review N3).** It now reads: "Marisol: 'The big events need at least six places where spectators can cross. Fallow Ridge isn't a World Cup, so we start with four. We draw ours straight across the course, perpendicular, because that's the shortest crossing. Each one needs an equation for the map.'"
+5. **L5 badge (review N4).** It is now **Box Proved**, not "Proved Square": the lesson proves a rectangle and teaches that a rectangle isn't a square.
+6. **A8 (review N7).** `real-grid-digits` is removed: no graded item could produce it. The L1 common error ("dropping digits from the real values") stays in the workbench text. That leaves 61 codes.
+7. **Source tags (review N9).** Student-facing text shows no F# or A# ids. Each real fact names its source instead (for example "(UCI Cycling Regulations, Part 4)"), and the sheet's Sources list gives the links. The hooks in A6 are shown without their tags. The tags stay in this spec and in the code's comments, for tracing.
+8. **Build fixes, recorded for completeness (no spec change):**
+   - **N5:** the proof bench's classifier refuses a shape with repeated corners, three corners on one line or crossed sides, through the new kit function `quadProblem` in `lesson-kit/coords.js`.
+   - **N6:** in the final, "a rectangle" offered for a parallelogram is coded `wrong-class`, with feedback about the missing right angle.
+   - **N8:** the bench figures' corners are named Z₁–Z₄, G₁–G₄ and H₁–H₄, so no venue letter is reused.
+   - **N10:** the remaining typed numbers are computed from the model.

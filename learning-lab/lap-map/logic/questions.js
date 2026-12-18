@@ -102,7 +102,7 @@ export const OBJECTIVES = [
 
 // ---------------------------------------------------------------- misconceptions (spec A8)
 export const MISCONCEPTIONS = {
-  'real-grid-digits': 'Drops or misreads digits of a real-size coordinate', 'added-legs': 'Adds the legs instead of using Pythagoras', 'no-root': 'Gives d² (forgets the square root)',
+  'added-legs': 'Adds the legs instead of using Pythagoras', 'no-root': 'Gives d² (forgets the square root)',
   'no-square': 'Takes the root of the sum of the changes, unsquared', 'subtracted-legs': 'Subtracts the legs', 'added-coords': 'Adds coordinates instead of subtracting',
   'coords-not-change': 'Uses a point’s coordinates as the legs', 'swapped-coords': 'Mixes up x and y', 'one-line-only': 'Thinks the formula needs a shared grid line',
   'missed-side': 'Leaves a side out of a perimeter', 'half-perimeter': 'Adds only half the sides', 'area-not-perimeter': 'Gives the area', 'wrong-loop': 'Uses the XCO lap for the XCC loop',
@@ -128,7 +128,7 @@ export const MISCONCEPTIONS = {
 export const KIT_CODES = {};
 // The report's slip groups (spec B4).
 export const SLIP_GROUPS = {
-  distance: { label: 'Distances and roots', codes: ['real-grid-digits', 'added-legs', 'no-root', 'no-square', 'subtracted-legs', 'added-coords', 'coords-not-change', 'one-line-only', 'straight-is-ridden', 'cut-corners'] },
+  distance: { label: 'Distances and roots', codes: ['added-legs', 'no-root', 'no-square', 'subtracted-legs', 'added-coords', 'coords-not-change', 'one-line-only', 'straight-is-ridden', 'cut-corners'] },
   perimeter: { label: 'Perimeters', codes: ['missed-side', 'half-perimeter', 'area-not-perimeter', 'wrong-loop'] },
   midpoint: { label: 'Midpoints and endpoints', codes: ['half-difference', 'forgot-halve', 'swapped-coords', 'midpoint-not-endpoint', 'added-not-doubled', 'wrong-direction', 'bend-midpoint', 'arrows-not-10', 'too-strong', 'every-quad', 'side-not-diagonal'] },
   slope: { label: 'Slopes and signs', codes: ['run-over-rise', 'sign-slip', 'zero-undefined', 'no-divide', 'slope-is-steepness', 'sign'] },
@@ -147,7 +147,7 @@ const Fr = (a, b) => new Frac(a, b);
 // ================================================================ Lesson 1: The Lap
 const rW2 = real(W2), rW3 = real(W3), dW1W2 = distance(W1, W2), dW3W4 = distance(W3, W4), dW4B = distance(W4, B), dMB = distance(MED, B), dBL = distance(B, L);
 const L1 = {
-  'd-real': num(distance(rW2, rW3), { ideas: ['use-distance'], level: 'beginner', prompt: `On the real grid (F2–F4), W2 is at ${S(rW2[0])} E, ${S(rW2[1])} N and W3 at ${S(rW3[0])} E, ${S(rW3[1])} N. How far apart are they, in m?`,
+  'd-real': num(distance(rW2, rW3), { ideas: ['use-distance'], level: 'beginner', prompt: `On the real grid, W2 is at ${S(rW2[0])} E, ${S(rW2[1])} N and W3 at ${S(rW3[0])} E, ${S(rW3[1])} N. How far apart are they, in m?`,
     traps: [tr(addLegs(rW2, rW3), 'added-legs', 'You added the legs. They’re the sides of a right triangle: use Pythagoras.'), tr(d2(rW2, rW3), 'no-root', 'That’s d². Take the square root.')],
     hints: H('Subtract the eastings.', 'Subtract the northings; the sign won’t matter once you square it.', `√(${S(Math.abs(legs(rW2, rW3)[0]))}² + ${S(Math.abs(legs(rW2, rW3)[1]))}²).`),
     solution: `Δ = (${S(legs(rW2, rW3)[0])}, ${S(legs(rW2, rW3)[1])}). √(${S(legs(rW2, rW3)[0] ** 2)} + ${S(legs(rW2, rW3)[1] ** 2)}) = √${S(d2(rW2, rW3))} = ${DT(distance(rW2, rW3))} m.` }),
@@ -155,25 +155,25 @@ const L1 = {
     prompt: `Draw the right triangle under the climb, W1 ${PT(W1)} → W2 ${PT(W2)}, with its legs along the grid lines. How long is each leg, in m?`,
     combo: [[{ east: W1[0], north: W1[1] }, 'coords-not-change', 'Those are W1’s coordinates. The legs are the changes.'], [{ east: legs(W1, W2)[1], north: legs(W1, W2)[0] }, 'swapped-coords', `East is the change in x: ${W2[0]} − ${W1[0]}.`]],
     hints: H('The east leg is the change in x.', `${W2[0]} − ${W1[0]}.`, `The north leg is ${W2[1]} − ${W1[1]}.`),
-    solution: `${legs(W1, W2)[0]} m east and ${legs(W1, W2)[1]} m north. The grid lines are perpendicular (F1), so these are a right triangle’s legs.` }),
+    solution: `${legs(W1, W2)[0]} m east and ${legs(W1, W2)[1]} m north. The grid lines are perpendicular, so these are a right triangle’s legs.` }),
   'd-w1w2': num(dW1W2, { ideas: ['use-distance'], level: 'beginner', prompt: 'So how long is the climb W1 → W2 in a straight line, in m?',
     traps: [tr(addLegs(W1, W2), 'added-legs', 'Square the legs, add them, then take the root.'), tr(d2(W1, W2), 'no-root', 'That’s d². Take the square root.')],
     hints: H(`The legs are ${legs(W1, W2)[0]} and ${legs(W1, W2)[1]}.`, `${legs(W1, W2)[0]}² + ${legs(W1, W2)[1]}² = ${S(d2(W1, W2))}.`, 'Take the root.'), solution: `√${S(d2(W1, W2))} = ${DT(dW1W2)} m.` }),
-  'd-why': choice('Why can you use the distance formula on this map?', 'The grid lines are perpendicular (F1), so the changes in x and y are a right triangle’s legs and the distance is its hypotenuse.', [
+  'd-why': choice('Why can you use the distance formula on this map?', 'The grid lines are perpendicular, so the changes in x and y are a right triangle’s legs and the distance is its hypotenuse.', [
     ['The grid is in metres, so you add the changes in x and y.', 'added-legs', 'Adding the legs gives a path along the grid lines, not the straight line.'],
     ['A map distance is the distance you ride.', 'straight-is-ridden', 'The ridden distance is longer: the course bends and climbs.'],
     ['It only works for two points on the same grid line.', 'one-line-only', 'It works for any two points; on one line, one change is zero.']],
-    { ideas: ['distance-and-pythagoras'], hints: H('What shape do the two changes make?', 'What does F1 say about the grid lines?', 'Which theorem gives a hypotenuse?'), solution: 'Perpendicular grid lines make a right angle, and Pythagoras gives the hypotenuse.' }),
+    { ideas: ['distance-and-pythagoras'], hints: H('What shape do the two changes make?', 'What do the map-grid facts say about the grid lines?', 'Which theorem gives a hypotenuse?'), solution: 'Perpendicular grid lines make a right angle, and Pythagoras gives the hypotenuse.' }),
   'd-w3w4': num(dW3W4, { ideas: ['use-distance'], level: 'intermediate', prompt: `The descent from W3 ${PT(W3)} to W4 ${PT(W4)}: both changes are negative. The distance, in m?`,
     traps: [tr(addLegs(W3, W4), 'added-legs', 'Square the legs, add them, then take the root.'), tr(Math.abs(Math.abs(legs(W3, W4)[0]) - Math.abs(legs(W3, W4)[1])), 'subtracted-legs', 'Square the legs and add them, then take the root.')],
     hints: H(`Δx = ${W4[0]} − ${W3[0]} = ${S(legs(W3, W4)[0])}.`, `Δy = ${W4[1]} − ${W3[1]} = ${S(legs(W3, W4)[1])}.`, `Squares are positive: ${S(legs(W3, W4)[0] ** 2)} + ${S(legs(W3, W4)[1] ** 2)}.`), solution: `√${S(d2(W3, W4))} = ${DT(dW3W4)} m.` }),
   'd-w4b': num(dW4B, { ideas: ['use-distance'], level: 'beginner', prompt: `The bottom straight, W4 ${PT(W4)} → B ${PT(B)}. The distance, in m?`,
     traps: [tr(W4[0] + B[0], 'added-coords', `Subtract the x’s: ${W4[0]} − ${B[0]}.`)],
     hints: H('Look at the y’s.', 'Only x changes.', `${W4[0]} − ${B[0]}.`), solution: `${DT(dW4B)} m: one change is zero, so the distance is the other change.` }),
-  'd-lap': num(LAP_LEN, { ideas: ['perimeter-on-grid'], level: 'intermediate', prompt: 'The lap is B → W1 → W2 → W3 → W4 → B (A3). Its perimeter on the map, in m?',
+  'd-lap': num(LAP_LEN, { ideas: ['perimeter-on-grid'], level: 'intermediate', prompt: 'The lap is B → W1 → W2 → W3 → W4 → B. Its perimeter on the map, in m?',
     traps: [tr(LAP_LEN - SIDES[4].value, 'missed-side', `Count every side: the bottom straight back to B is ${S(SIDES[4].value)} m.`), tr(LAP_LEN - SIDES[0].value, 'missed-side', `Don’t forget the start straight, ${S(SIDES[0].value)} m.`)],
     hints: H('Five sides.', `${SIDES.slice(0, 4).map(s => S(s.value)).join(', ')}…`, `…and the bottom straight, ${S(SIDES[4].value)}.`), solution: `${SIDES.map(s => S(s.value)).join(' + ')} = ${S(LAP_LEN)} m.` }),
-  'd-xcc': num(XCC_LEN, { ideas: ['perimeter-on-grid'], level: 'intermediate', prompt: `The short-track (XCC) loop turns off at J ${PT(J)} and drops down the cut-through to K ${PT(K)}: B → W1 → J → K → B. Its map length, in m? (The UCI limit for XCC is 2 km, F7.)`,
+  'd-xcc': num(XCC_LEN, { ideas: ['perimeter-on-grid'], level: 'intermediate', prompt: `The short-track (XCC) loop turns off at J ${PT(J)} and drops down the cut-through to K ${PT(K)}: B → W1 → J → K → B. Its map length, in m? (The UCI limit for XCC is 2 km.)`,
     traps: [tr(XCC_LEN - distance(K, B).value, 'missed-side', 'Go all the way round: K back to B is a side too.'), tr(LAP_LEN, 'wrong-loop', 'That’s the XCO lap. The short track cuts down at J.')],
     hints: H(`B → W1 is ${S(SIDES[0].value)}.`, `W1 → J is half the climb: ${S(distance(W1, J).value)}.`, `J → K and K → B are both ${S(distance(J, K).value)}.`),
     solution: `${[B, W1, J, K].map((p, i, a) => S(distance(p, a[(i + 1) % 4]).value)).join(' + ')} = ${S(XCC_LEN)} m. The ridden loop is longer (map distances are straight lines), so the map length alone can’t prove the limit is met.` }),
@@ -185,14 +185,14 @@ const L1 = {
     hints: H(`Δ = (${legs(W1, W3).join(', ')}).`, `${S(legs(W1, W3)[0] ** 2)} + ${S(legs(W1, W3)[1] ** 2)} = ${S(d2(W1, W3))}.`, `√${S(d2(W1, W3))} = √(${S(N(W1W3.coef) ** 2)} × ${W1W3.rad}).`), solution: `${DT(W1W3)} m.` }),
   'd-longer': choice(`The map lap is ${S(LAP_LEN)} m. The lap a rider rides is…`, 'longer: it bends, climbs and descends.', [
     ['shorter: riders cut the corners.', 'cut-corners', 'The course is taped: the straight line is the shortest possible.'], ['the same: the map is to scale.', 'straight-is-ridden', 'The map shows straight lines; the ridden course bends and climbs, so it’s longer.']],
-    { ideas: ['perimeter-on-grid'], hints: H('What do straight lines leave out?', 'Is a curve longer or shorter than the straight line between its ends?', 'Read the map note beside the lap total.'), solution: 'Straight lines are the shortest way between points, and a climb is longer along the ground than on the map (A1, A3).' }),
+    { ideas: ['perimeter-on-grid'], hints: H('What do straight lines leave out?', 'Is a curve longer or shorter than the straight line between its ends?', 'Read the map note beside the lap total.'), solution: 'Straight lines are the shortest way between points, and a climb is longer along the ground than on the map.' }),
   'kc-d-1': num(dMB, { ideas: ['use-distance'], level: 'beginner', prompt: `The medical post M ${PT(MED)} to B ${PT(B)}, in m?`,
     traps: [tr(addLegs(MED, B), 'added-legs', 'Square the legs, add them, then take the root.')], hints: H(`Δ = (${legs(MED, B).map(S).join(', ')}).`, `${S(legs(MED, B)[0] ** 2)} + ${S(legs(MED, B)[1] ** 2)}.`, 'Root.'), solution: `√${S(d2(MED, B))} = ${DT(dMB)} m.` }),
   'kc-d-2': num(dMB.value + SIDES[0].value + distance(W1, MED).value, { ideas: ['perimeter-on-grid'], level: 'intermediate', prompt: `Triangle M ${PT(MED)}, B ${PT(B)}, W1 ${PT(W1)}. Its perimeter, in m?`,
     traps: [tr(dMB.value + SIDES[0].value, 'missed-side', 'Go all the way round: W1 back to M is a side too.')], hints: H(`MB = ${S(dMB.value)}.`, `BW1 = ${S(SIDES[0].value)}.`, 'W1M: same y.'),
     solution: `${S(dMB.value)} + ${S(SIDES[0].value)} + ${S(distance(W1, MED).value)} = ${S(dMB.value + SIDES[0].value + distance(W1, MED).value)} m.` }),
   'kc-d-3': num(dBL, { ideas: ['distance-and-pythagoras'], level: 'beginner', prompt: `From B ${PT(B)} to the start line’s centre L ${PT(L)}, the legs are ${legs(B, L)[0]} and ${legs(B, L)[1]}. How far, in m?`,
-    traps: [tr(addLegs(B, L), 'added-legs', 'Square the legs, add them, then take the root.')], hints: H('A right triangle.', `${legs(B, L)[0]}² + ${legs(B, L)[1]}².`, 'Root.'), solution: `√${S(d2(B, L))} = ${DT(dBL)} m: L is 50 m in, as F10 needs.` })
+    traps: [tr(addLegs(B, L), 'added-legs', 'Square the legs, add them, then take the root.')], hints: H('A right triangle.', `${legs(B, L)[0]}² + ${legs(B, L)[1]}².`, 'Root.'), solution: `√${S(d2(B, L))} = ${DT(dBL)} m: L is 50 m in, as the start-zone rule needs.` })
 };
 
 // ================================================================ Lesson 2: The Arrows
@@ -203,9 +203,9 @@ const MID_TRAPS = (a, b) => [tr(halfDiff(a, b), 'half-difference', 'That’s hal
 const END_TRAPS = (M, A) => [tr(midpoint(M, A), 'midpoint-not-endpoint', 'That’s halfway to the arrow. Go past the midpoint by the same step.'), tr(sums(M, A), 'added-not-doubled', 'Double the midpoint, then subtract the known end.')];
 const step = (from, to) => legs(from, to).map(S).join(', ');
 const L2 = {
-  'm-arrows': point(midpoint(ARROW_BEFORE, ARROW_AFTER), { ideas: ['find-midpoint'], level: 'beginner', prompt: `At junction J, the arrow before it is at ${PT(ARROW_BEFORE)} and the arrow after it at ${PT(ARROW_AFTER)} (F9). Where’s the midpoint of the arrows?`,
-    traps: MID_TRAPS(ARROW_BEFORE, ARROW_AFTER), hints: MH(ARROW_BEFORE, ARROW_AFTER), solution: `${PT(midpoint(ARROW_BEFORE, ARROW_AFTER))}: J itself, as the arrow rule makes it on a straight (A4).` }),
-  'm-fz': point(midpoint(W4, B), { ideas: ['find-midpoint'], level: 'beginner', prompt: `The double feed and tech zone goes halfway along the bottom straight, W4 ${PT(W4)} → B ${PT(B)} (A5; the crew’s survey marks it flat, fictional). Where?`,
+  'm-arrows': point(midpoint(ARROW_BEFORE, ARROW_AFTER), { ideas: ['find-midpoint'], level: 'beginner', prompt: `At junction J, the arrow before it is at ${PT(ARROW_BEFORE)} and the arrow after it at ${PT(ARROW_AFTER)}. Where’s the midpoint of the arrows?`,
+    traps: MID_TRAPS(ARROW_BEFORE, ARROW_AFTER), hints: MH(ARROW_BEFORE, ARROW_AFTER), solution: `${PT(midpoint(ARROW_BEFORE, ARROW_AFTER))}: J itself, as the arrow rule makes it on a straight.` }),
+  'm-fz': point(midpoint(W4, B), { ideas: ['find-midpoint'], level: 'beginner', prompt: `The double feed and tech zone goes halfway along the bottom straight, W4 ${PT(W4)} → B ${PT(B)} (the crew’s survey marks it flat, fictional). Where?`,
     traps: MID_TRAPS(W4, B), hints: H('Average the x’s.', `The y’s are both ${B[1]}.`, `(${W4[0]} + ${B[0]}) ÷ 2.`), solution: `${PT(midpoint(W4, B))}.` }),
   'm-diag': point(midpoint(BOX.P, BOX.R), { ideas: ['find-midpoint'], level: 'intermediate', prompt: `The start box’s diagonal from P ${PT(BOX.P)} to R ${PT(BOX.R)}. Its midpoint?`,
     traps: [...MID_TRAPS(BOX.P, BOX.R), tr([...midpoint(BOX.P, BOX.R)].reverse(), 'swapped-coords', 'x first: the average of the x’s.')], hints: MH(BOX.P, BOX.R), solution: `${PT(midpoint(BOX.P, BOX.R))}.` }),
@@ -218,7 +218,7 @@ const L2 = {
     traps: [...END_TRAPS(L, STAKE1), tr(endpoint(STAKE1, L), 'wrong-direction', 'Step away from the known stake, through L.')],
     hints: H('L is the midpoint of the stakes.', `The step from the stake to L is (${step(STAKE1, L)}).`, 'Again past L.'), solution: `${PT(endpoint(L, STAKE1))}. The stakes are ${S(distance(STAKE1, endpoint(L, STAKE1)).value)} m apart, the box’s width.` }),
   'm-bend': choice(`For the short track, the after-arrow is on the cut-through at ${PT(ARROW_XCC)}; the before-arrow is at ${PT(ARROW_BEFORE)}. Is J ${PT(J)} their midpoint?`,
-    `No: their midpoint is ${PT(midpoint(ARROW_BEFORE, ARROW_XCC))}. The route turns at J, so the midpoint rule only works on a straight (A4).`, [
+    `No: their midpoint is ${PT(midpoint(ARROW_BEFORE, ARROW_XCC))}. The route turns at J, so the midpoint rule only works on a straight.`, [
     ['Yes: a junction is always the midpoint of its arrows.', 'bend-midpoint', 'Only on a straight. Here the route turns down the cut-through.'], ['No: the arrows aren’t 10 m from J.', 'arrows-not-10', 'Both are 10 m from J: check with the distance formula.']],
     { ideas: ['midpoint-applications'], hints: H('Find their midpoint.', 'Is it J?', 'What’s different about this route at J?'), solution: `Both arrows are ${S(distance(ARROW_XCC, J).value)} m from J, but the route bends, so J isn’t halfway between them in a straight line.` }),
   'm-qs': point(midpoint(BOX.Q, BOX.S), { ideas: ['midpoint-applications'], level: 'intermediate', prompt: `The box’s other diagonal, Q ${PT(BOX.Q)} to S ${PT(BOX.S)}. Its midpoint?`,
@@ -250,13 +250,13 @@ const L3 = {
     { ideas: ['calculate-slope'], level: 'beginner', hints: H('What’s Δy?', `0 ÷ (${S(legs(W4, B)[0])}).`, 'A level line across the map.'), solution: `0 ÷ (${S(legs(W4, B)[0])}) = 0: due west.` }),
   's-vert': choice(`The cut-through J ${PT(J)} → K ${PT(K)}. Its slope?`, `${slopeText(m(J, K))}: it runs due south`, [['0', 'zero-undefined', '0 is for a level line. Here Δx = 0.'], [S(legs(J, K)[1]), 'no-divide', 'Divide Δy by Δx, if you can.']],
     { ideas: ['calculate-slope'], hints: H('What’s Δx?', 'You can’t divide by 0.', 'A north–south line.'), solution: 'Δx = 0, so the slope is undefined.' }),
-  's-grade': choice(`In Map the Line, slope was a trail’s grade. What does the start straight’s ${S(mBW1)} mean here?`, `It heads 4 m north for every 3 m east on the map; it says nothing about steepness.`, [
-    ['It climbs 4 m for every 3 m ridden: very steep.', 'slope-is-steepness', 'A map is a view from above: it can’t show height.'], ['It’s a 133% grade.', 'slope-is-steepness', 'A map is a view from above: its slope is a direction, not a grade.']],
+  's-grade': choice(`In Map the Line, slope was a trail’s grade. What does the start straight’s ${S(mBW1)} mean here?`, `It heads ${mBW1.n} m north for every ${mBW1.d} m east on the map; it says nothing about steepness.`, [
+    [`It climbs ${mBW1.n} m for every ${mBW1.d} m ridden: very steep.`, 'slope-is-steepness', 'A map is a view from above: it can’t show height.'], [`It’s a ${Math.round(100 * Number(mBW1))}% grade.`, 'slope-is-steepness', 'A map is a view from above: its slope is a direction, not a grade.']],
     { ideas: ['calculate-slope'], hints: H('What view is a map?', 'What view is a grade?', 'Same formula, different picture.'), solution: 'A map is a view from above, and its slope is a direction. A grade is a side view (Map the Line).' }),
   's-par': choice(`Find the slope of the descent W3 ${PT(W3)} → W4 ${PT(W4)}. Which section is it parallel to?`, 'The start straight B → W1', [
     ['The climb W1 → W2', 'wrong-parallel', `The climb is ${S(mW1W2)}.`], ['The descent W2 → W3', 'sign-slip', `${S(mW2W3)} isn’t ${S(mW3W4)}.`], ['None', 'sign-slip', 'Two negative changes make a positive slope.']],
     { ideas: ['parallel-perpendicular-slopes'], hints: H(`Δy = ${S(legs(W3, W4)[1])}, Δx = ${S(legs(W3, W4)[0])}.`, `Two negatives: ${S(mW3W4)}.`, 'Which slope matches?'), solution: `${S(mW3W4)}, the same as the start straight: parallel.` }),
-  's-perp': num(perpSlope(mW1W2), { unit: undefined, ideas: ['parallel-perpendicular-slopes'], level: 'beginner', prompt: `A spectator crossing must be perpendicular to the climb, slope ${S(mW1W2)} (A6). The crossing’s slope?`,
+  's-perp': num(perpSlope(mW1W2), { unit: undefined, ideas: ['parallel-perpendicular-slopes'], level: 'beginner', prompt: `A spectator crossing must be perpendicular to the climb, slope ${S(mW1W2)}. The crossing’s slope?`,
     traps: [tr(flip(mW1W2), 'reciprocal-only', 'Flip and change the sign.'), tr(mW1W2.neg(), 'negative-only', 'Change the sign and flip.')], hints: H('Flip it.', 'Change the sign.', 'Check: the product is −1.'), solution: `${S(perpSlope(mW1W2))}, since ${S(mW1W2)} × (${S(perpSlope(mW1W2))}) = −1.` }),
   's-right': choice(`At W2 the climb (slope ${S(mW1W2)}) meets the descent (slope ${S(mW2W3)}). Is W2 a right angle on the map?`, `Yes: ${S(mW1W2)} × (${S(mW2W3)}) = ${S(mW1W2.mul(mW2W3))}.`, [
     ['No: the slopes aren’t equal.', 'parallel-not-perp', 'Equal slopes would make them parallel.'], ['No: one slope is negative.', 'parallel-not-perp', 'Perpendicular slopes multiply to −1, so one is always negative.'], ['You can’t tell without a protractor.', 'needs-protractor', 'Slopes prove it without measuring.']],
@@ -280,10 +280,10 @@ const yAt = (Ln, x) => Ln.m.mul(x).add(Ln.b);
 const bSolve = (Ln, P) => `${S(P[1])} = ${S(Ln.m)} × ${S(P[0])} + b = ${S(Ln.m.mul(P[0]))} + b, so b = ${S(Ln.b)}`;
 const L4 = {
   'l-start-si': line(START_LINE, { ideas: ['write-line-equations'], level: 'beginner', form: 'slope-intercept', prompt: `The start straight has slope ${S(mBW1)} and passes through B ${PT(B)}. Its equation in slope-intercept form?`,
-    traps: [[lineThrough([0, START_LINE.b], flip(mBW1)), 'run-over-rise', 'The slope is north over east: 4/3.'], [{ m: mBW1, b: START_LINE.b.neg() }, 'intercept', 'Solve 100 = 200 + b carefully.']],
+    traps: [[lineThrough([0, START_LINE.b], flip(mBW1)), 'run-over-rise', `The slope is north over east: ${S(mBW1)}.`], [{ m: mBW1, b: START_LINE.b.neg() }, 'intercept', `Solve ${B[1]} = ${S(mBW1.mul(B[0]))} + b carefully.`]],
     hints: H(`y = ${S(mBW1)}x + b.`, `Put B in: ${B[1]} = ${S(mBW1)} × ${B[0]} + b.`, `${B[1]} = ${S(mBW1.mul(B[0]))} + b.`), solution: `b = ${S(START_LINE.b)}, so ${lineText(START_LINE)}.` }),
   'l-climb-ps': line(CLIMB_LINE, { ideas: ['write-line-equations'], level: 'beginner', form: 'point-slope', point: W1, prompt: `The climb has slope ${S(mW1W2)} and starts at W1 ${PT(W1)}. Write its equation in point-slope form, using W1.`,
-    traps: [[`y - ${W1[1]} = ${flip(mW1W2)}(x - ${W1[0]})`, 'run-over-rise', 'North over east: the climb’s slope is 3/4.'], [`y + ${W1[1]} = ${mW1W2}(x + ${W1[0]})`, 'point-slope-signs', 'Subtract the point’s coordinates.']],
+    traps: [[`y - ${W1[1]} = ${flip(mW1W2)}(x - ${W1[0]})`, 'run-over-rise', `North over east: the climb’s slope is ${S(mW1W2)}.`], [`y + ${W1[1]} = ${mW1W2}(x + ${W1[0]})`, 'point-slope-signs', 'Subtract the point’s coordinates.']],
     hints: H('y − y₁ = m(x − x₁).', `m = ${S(mW1W2)}.`, `(x₁, y₁) = ${PT(W1)}.`), solution: `${pointSlopeText(CLIMB_LINE, W1)} (the same line as ${lineText(CLIMB_LINE)}).` }),
   'l-w2w3': line(DESC1_LINE, { ideas: ['write-line-equations'], level: 'intermediate', form: 'slope-intercept', prompt: `The descent from W2 ${PT(W2)} to W3 ${PT(W3)}. Its equation in slope-intercept form?`,
     traps: [[{ m: mW2W3.neg(), b: DESC1_LINE.b }, 'sign', 'The descent heads south as it goes east: the slope is negative.'], [{ m: mW2W3, b: F(W2[1]) }, 'y-as-intercept', `${W2[1]} is W2’s y, not the value at x = 0.`]],
@@ -293,7 +293,7 @@ const L4 = {
   'l-par': line(lineThrough(W3, mBW1), { ideas: ['parallel-perpendicular-lines'], level: 'intermediate', form: 'slope-intercept', prompt: `A line through W3 ${PT(W3)}, parallel to the start straight (${lineText(START_LINE)})?`,
     traps: [[START_LINE, 'same-line', 'That’s the start straight. Move it to W3.'], [lineThrough(W3, perpSlope(mBW1)), 'perp-for-par', 'Parallel keeps the slope.']],
     hints: H('Parallel: the same slope.', `${W3[1]} = ${S(mBW1)} × ${W3[0]} + b.`, `${W3[1]} = ${S(mBW1.mul(W3[0]))} + b.`), solution: `${lineText(lineThrough(W3, mBW1))}. It passes through W4 too: it’s the descent’s line.` }),
-  'l-x1': line(X1_LINE, { ideas: ['parallel-perpendicular-lines'], level: 'intermediate', form: 'slope-intercept', prompt: `Crossing X₁ crosses the start straight at E ${PT(E)}, perpendicular to it (A6). Its equation?`,
+  'l-x1': line(X1_LINE, { ideas: ['parallel-perpendicular-lines'], level: 'intermediate', form: 'slope-intercept', prompt: `Crossing X₁ crosses the start straight at E ${PT(E)}, perpendicular to it. Its equation?`,
     traps: [[START_LINE, 'par-for-perp', 'That’s the straight itself. A crossing is perpendicular.'], [lineThrough(E, flip(mBW1)), 'reciprocal-only', 'Flip and change the sign.'], [{ m: X1_LINE.m, b: F(E[1]) }, 'y-as-intercept', `${E[1]} is E’s y, not the value at x = 0.`]],
     hints: H(`The straight’s slope is ${S(mBW1)}.`, `Perpendicular: ${S(X1_LINE.m)}.`, `${bSolve(X1_LINE, E).split(', so')[0]}.`), solution: `${bSolve(X1_LINE, E)}: ${lineText(X1_LINE)}.` }),
   'l-x2': line(X2_LINE, { ideas: ['parallel-perpendicular-lines'], level: 'advanced', form: 'slope-intercept', prompt: `Crossing X₂ at ${PT(X2P)} on the descent W2 → W3 (slope ${S(mW2W3)}). Its equation?`,
@@ -305,10 +305,10 @@ const L4 = {
   'l-bis-1': choice(`Which line is the perpendicular bisector of the start straight, B ${PT(B)} → W1 ${PT(W1)}?`, `${lineText(perpBisector(B, W1))}, which is X₁`, [
     [lineText(START_LINE), 'par-for-perp', 'That’s the straight itself.'], [lineText(lineThrough(B, perpSlope(mBW1))), 'not-midpoint', 'That’s the perpendicular through B. Use the midpoint.'], [lineText(lineThrough(E, flip(mBW1))), 'reciprocal-only', 'Flip and change the sign.']],
     { ideas: ['perpendicular-bisectors'], hints: H('The midpoint of B and W1.', `It’s E ${PT(E)}.`, 'Which perpendicular line goes through E?'), solution: `Perpendicular (${S(X1_LINE.m)}) and through the midpoint E, so crossing X₁ is the bisector.` }),
-  'l-med': num(yAt(X1_LINE, MED[0]), { ideas: ['perpendicular-bisectors'], level: 'intermediate', prompt: `The medical post M sits on X₁ at x = ${MED[0]}, so it’s the same distance from B and W1 (A7). Its y?`,
+  'l-med': num(yAt(X1_LINE, MED[0]), { ideas: ['perpendicular-bisectors'], level: 'intermediate', prompt: `The medical post M sits on X₁ at x = ${MED[0]}, so it’s the same distance from B and W1. Its y?`,
     traps: [tr(X1_LINE.m.neg().mul(MED[0]).add(X1_LINE.b), 'sign', `The slope is ${S(X1_LINE.m)}: ${S(X1_LINE.m)} × ${MED[0]} = ${S(X1_LINE.m.mul(MED[0]))}.`)],
     hints: H(`${lineText(X1_LINE)}.`, `x = ${MED[0]}.`, `${S(X1_LINE.m.mul(MED[0]))} + ${S(X1_LINE.b)}.`), solution: `y = ${S(yAt(X1_LINE, MED[0]))}. Check: MB = MW1 = ${S(distance(MED, B).value)} m.` }),
-  'l-bis-2': line(TOWER_LINE, { ideas: ['perpendicular-bisectors'], level: 'advanced', form: 'slope-intercept', prompt: `The announcer’s tower must be the same distance from the start line L ${PT(L)} and the finish line F ${PT(FL)} (A7). The line of possible spots?`,
+  'l-bis-2': line(TOWER_LINE, { ideas: ['perpendicular-bisectors'], level: 'advanced', form: 'slope-intercept', prompt: `The announcer’s tower must be the same distance from the start line L ${PT(L)} and the finish line F ${PT(FL)}. The line of possible spots?`,
     traps: [[lineThrough(L, m(L, FL)), 'par-for-perp', 'That’s the line through L and F. The bisector is perpendicular to it.'], [lineThrough(L, TOWER_LINE.m), 'not-midpoint', 'A bisector goes through the midpoint, not through L.']],
     hints: H(`The midpoint: ${PT(midpoint(L, FL))}.`, `LF’s slope is ${S(m(L, FL))}, so the perpendicular is ${S(TOWER_LINE.m)}.`, `${S(midpoint(L, FL)[1])} = ${S(TOWER_LINE.m.mul(midpoint(L, FL)[0]))} + b.`), solution: `${lineText(TOWER_LINE)}. The tower T ${PT(TOWER)} is on it.` }),
   'kc-l-1': line(CUT_LINE, { ideas: ['write-line-equations'], level: 'beginner', prompt: `The cut-through, J ${PT(J)} → K ${PT(K)}. Its equation?`,
@@ -329,12 +329,13 @@ export const PROOF_BANK = Object.values(REASONS);
 const COMMON = { [REASONS.lenPar]: ['length-for-slope', 'parallel comes from slopes, not lengths.'], [REASONS.oneRight]: ['not-enough', 'one right angle alone doesn’t make a rectangle: it has to be a parallelogram first.'], [REASONS.eqPerp]: ['parallel-not-perp', 'equal slopes make lines parallel, not perpendicular.'] };
 const prow = (statement, reason, extra = {}) => ({ statement, reason, blank: 'reason', traps: { ...COMMON, ...extra } });
 const slopeRS = m(r0, s0), slopePQ = m(p0, q0), slopeQR = m(q0, r0), slopeSP = m(s0, p0);
+const FL_ = distance(FIN[0], FIN[1]).value, FW_ = distance(FIN[1], FIN[2]).value;   // the finish zone's length and width (the c-place-2 wrong placements)
 const L5 = {
   'c-place-1': point(r0, { ideas: ['place-figures'], level: 'beginner', prompt: `Slide the start box so stake P ${PT(BOX.P)} sits at the origin: subtract ${PT(BOX.P)} from every stake. Where does R ${PT(BOX.R)} land?`,
     traps: [tr(shiftAdd(BOX.R, BOX.P), 'wrong-shift', 'Subtract P’s coordinates; don’t add them.'), tr([r0[0], BOX.R[1]], 'shifted-one', 'Shift the y too.'), tr([BOX.R[0], r0[1]], 'shifted-one', 'Shift the x too.')],
     hints: H(`${BOX.R[0]} − ${BOX.P[0]}.`, `${BOX.R[1]} − ${BOX.P[1]}.`, 'Write the point.'), solution: `${PT(r0)}. Q lands at ${PT(q0)} and S at ${PT(s0)}.` }),
-  'c-place-2': choice(`The finish zone is a rectangle ${S(distance(FIN[0], FIN[1]).value)} m along the bottom straight and ${S(distance(FIN[1], FIN[2]).value)} m wide (F11). Which placement keeps its size and shape?`,
-    placeAtOrigin(FIN).map(PT).join(', '), [['(0, 0), (80, 0), (80, 80), (0, 80)', 'skewed', 'The size changed.'], ['(0, 0), (8, 0), (8, 8), (0, 8)', 'skewed', 'The size changed.'], ['(0, 0), (80, 0), (88, 8), (8, 8)', 'skewed', 'The corners aren’t right angles any more.']],
+  'c-place-2': choice(`The finish zone is a rectangle ${S(distance(FIN[0], FIN[1]).value)} m along the bottom straight and ${S(distance(FIN[1], FIN[2]).value)} m wide. Which placement keeps its size and shape?`,
+    placeAtOrigin(FIN).map(PT).join(', '), [[[[0, 0], [FL_, 0], [FL_, FL_], [0, FL_]].map(PT).join(', '), 'skewed', 'The size changed.'], [[[0, 0], [FW_, 0], [FW_, FW_], [0, FW_]].map(PT).join(', '), 'skewed', 'The size changed.'], [[[0, 0], [FL_, 0], [FL_ + FW_, FW_], [FW_, FW_]].map(PT).join(', '), 'skewed', 'The corners aren’t right angles any more.']],
     { ideas: ['place-figures'], hints: H('Which has sides 80 and 8?', 'Which has right angles?', 'Both.'), solution: 'A corner at the origin, sides on the axes, 80 by 8.' }),
   'c-slopes': pair([['slope PQ', 'pq', slopePQ, [tr(flip(slopePQ), 'run-over-rise', 'North over east: Δy ÷ Δx.')]], ['slope QR', 'qr', slopeQR, [tr(slopeQR.neg(), 'sign-slip', `Δx is ${S(legs(q0, r0)[0])}: keep the sign.`)]]],
     { ideas: ['prove-with-coordinates'], level: 'beginner', prompt: `With P at the origin: P ${PT(p0)}, Q ${PT(q0)}, R ${PT(r0)}, S ${PT(s0)}. The slopes of PQ and QR?`,
@@ -344,7 +345,7 @@ const L5 = {
   'c-sides': pair([['PQ', 'pq', distance(p0, q0).value, [tr(addLegs(p0, q0), 'added-legs', 'Square the legs, add them, then take the root.')]], ['QR', 'qr', distance(q0, r0).value, [tr(addLegs(q0, r0), 'added-legs', 'Square the legs, add them, then take the root.')]]],
     { ideas: ['prove-with-coordinates'], level: 'intermediate', unit: 'm', prompt: 'The lengths of PQ and QR, in m?', hints: H(`PQ: √(${S(q0[0])}² + ${S(q0[1])}²).`, `QR: √(${S(Math.abs(legs(q0, r0)[0]))}² + ${S(legs(q0, r0)[1])}²).`, 'Both whole.'),
       solution: `PQ = ${S(distance(p0, q0).value)} m, QR = ${S(distance(q0, r0).value)} m.` }),
-  'c-meets': choice('World Championships and World Cups need a start zone at least 8 m wide for at least 50 m before the line and 100 m after it (F10). Does this box meet that, with the start line 50 m in?', `Yes: it’s ${S(BOX_W.value)} m wide and ${S(BOX_L.value)} m long.`, [
+  'c-meets': choice('World Championships and World Cups need a start zone at least 8 m wide for at least 50 m before the line and 100 m after it. Does this box meet that, with the start line 50 m in?', `Yes: it’s ${S(BOX_W.value)} m wide and ${S(BOX_L.value)} m long.`, [
     ['No: it must be exactly 8 m wide.', 'at-least', '“At least 8 m”: wider is fine.'], ['No: it needs 50 + 100 + 8 = 158 m.', 'added-width', 'The width isn’t a length along the course.'], ['You can’t tell, because the box is tilted.', 'tilt-matters', 'Lengths don’t change when a figure is turned or slid.']],
     { ideas: ['prove-with-coordinates'], hints: H('“At least” means…', '50 + 100 = ?', 'Tilting changes no length.'), solution: `${S(BOX_W.value)} ≥ 8 and ${S(BOX_L.value)} ≥ 50 + 100.` }),
   'c-proof': { type: 'proof', ideas: ['prove-with-coordinates'], level: 'advanced', prompt: 'Prove PQRS is a rectangle. Choose the reason for each row.', given: `P ${PT(p0)}, Q ${PT(q0)}, R ${PT(r0)}, S ${PT(s0)}.`, prove: 'PQRS is a rectangle.',
@@ -456,7 +457,7 @@ export const WRITTEN = {
   'l-write': { skills: ['perpendicular-bisectors'], label: 'Why X₁ is equidistant from B and W1 (Lesson 4)', prompt: `Explain why every point on X₁ is the same distance from B and W1. ${saved}`,
     sample: 'X₁ goes through E, the midpoint of B and W1, and it is perpendicular to BW1. Take any point on X₁ and join it to B and to W1. The two right triangles share the leg along X₁ and have equal legs EB and EW1, so their hypotenuses are equal: the point is the same distance from B and W1.' },
   'c-write': { skills: ['prove-with-coordinates'], label: 'The start-box proof (Lesson 5)', prompt: `Write the start-box proof in your own words, as you’d explain it to the race officials. ${saved}`,
-    sample: 'I slid the box so P is at (0, 0), which keeps every length and slope. PQ and RS both have slope 4/3, and QR and SP both have slope −3/4, so both pairs of opposite sides are parallel: a parallelogram. 4/3 × (−3/4) = −1, so the corner at Q is a right angle, which makes it a rectangle. It is 150 m long and 10 m wide, so it is at least 8 m wide for 50 m before the line and 100 m after it, as the rules ask.' }
+    sample: `I slid the box so P is at (0, 0), which keeps every length and slope. PQ and RS both have slope ${S(m(BOX.P, BOX.Q))}, and QR and SP both have slope ${S(m(BOX.Q, BOX.R))}, so both pairs of opposite sides are parallel: a parallelogram. ${S(m(BOX.P, BOX.Q))} × (${S(m(BOX.Q, BOX.R))}) = ${S(m(BOX.P, BOX.Q).mul(m(BOX.Q, BOX.R)))}, so the corner at Q is a right angle, which makes it a rectangle. It is ${S(BOX_L.value)} m long and ${S(BOX_W.value)} m wide, so it is at least 8 m wide for 50 m before the line and 100 m after it, as the rules ask.` }
 };
 export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.skills]));
 
@@ -466,7 +467,7 @@ export const MISSIONS = [
   { id: 'arrows', n: 2, title: 'The Arrows', short: 'The Arrows', minutes: '30', focus: 'Midpoint Formula', badge: 'Arrowed', blurb: 'Place the junction arrows, find a lost stake from its partner, and see why the midpoint rule needs a straight.', graded: Object.keys(L2) },
   { id: 'headings', n: 3, title: 'The Headings', short: 'The Headings', minutes: '30', focus: 'Slope Review', badge: 'On Heading', blurb: 'Read each section’s heading as a slope, find the parallel and perpendicular ones, and classify shapes with slopes.', graded: Object.keys(L3) },
   { id: 'crossings', n: 4, title: 'The Crossings', short: 'The Crossings', minutes: '30', focus: 'Equations of Lines', badge: 'Crossings Drawn', blurb: 'Write each section’s equation, draw the spectator crossings perpendicular to the course, and place posts on perpendicular bisectors.', graded: Object.keys(L4) },
-  { id: 'start-box', n: 5, title: 'The Start Box', short: 'The Start Box', minutes: '30', focus: 'Coordinate Proofs', badge: 'Proved Square', blurb: 'Slide the start box to the origin, prove it’s a rectangle big enough for the rules, and classify shapes on the grid.', graded: Object.keys(L5) }
+  { id: 'start-box', n: 5, title: 'The Start Box', short: 'The Start Box', minutes: '30', focus: 'Coordinate Proofs', badge: 'Box Proved', blurb: 'Slide the start box to the origin, prove it’s a rectangle big enough for the rules, and classify shapes on the grid.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {
@@ -509,7 +510,8 @@ export function finalQuestions(roundNo) {
   const [a1, a2] = X.dist, loop = perimLoop(...X.perim), side = loop.map((p, i) => distance(p, loop[(i + 1) % 3]).value), [b1, b2] = X.pyth, [dx, dy] = legs(b1, b2);
   const [mA, mB] = X.mid, [jn, ar] = X.end, c = X.centre, [s1, s2] = X.slope, sm = V['f-s-slope'], pEnd = shiftAdd(PERP_FROM, X.perp), ps = m(PERP_FROM, pEnd);
   const [siP, [sn, sd]] = X.si, siM = Fr(sn, sd), [[gn, gd], [cn, cd], qP] = X.perpLine, given = { m: Fr(gn, gd), b: Fr(cn, cd) }, [e1, e2] = X.bis, [tA, tB, tC] = X.midseg;
-  const cls = V['f-s-class'], clsWrongs = Object.keys(CLASS_TEXT).filter(k => k !== cls).map(k => CLASS_RANK[k] > CLASS_RANK[cls] ? [CLASS_TEXT[k], 'too-many-pairs', 'Check every pair\u2019s slopes: claim only what they show.']
+  const cls = V['f-s-class'], clsWrongs = Object.keys(CLASS_TEXT).filter(k => k !== cls).map(k => cls === 'parallelogram' && k === 'rectangle' ? [CLASS_TEXT[k], 'wrong-class', 'Both pairs are parallel, but adjacent slopes don\u2019t multiply to \u22121: there\u2019s no right angle to claim.']
+    : CLASS_RANK[k] > CLASS_RANK[cls] ? [CLASS_TEXT[k], 'too-many-pairs', 'Check every pair\u2019s slopes: claim only what they show.']
     : cls === 'rectangle' && k === 'parallelogram' ? [CLASS_TEXT[k], 'slopes-no-angles', 'A product of \u22121 is a right angle.'] : [CLASS_TEXT[k], 'missed-parallel', 'Compare opposite sides\u2019 slopes.']);
   const pyth = `√(${sq(dx)} + ${sq(dy)})`;
   return arrange({

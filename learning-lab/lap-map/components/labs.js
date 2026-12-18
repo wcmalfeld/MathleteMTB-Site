@@ -16,7 +16,7 @@ import { el, svg, put, button, id as uid } from '../../lesson-kit/dom.js';
 import { slider, segs, status } from '../../lesson-kit/controls.js';
 import { say } from '../logic/questions.js';
 import { F, S, PT, DT, R2, num as N, eqPt, slopeText, slopeBetween, slopeKind, midpoint, dist2, quadName, bySides, byAnglesSq, distance, endpoint, perpSlope, lineThrough, lineText, pointSlopeText,
-  perpBisector, onLine, placeAtOrigin, classifyBySlopes, real, MODEL_NOTE, MAP_NOTE, COORDS_LABEL, POINTS, PT_OF, SECTIONS, SECTION_OF, LAP, SIDES, LAP_LEN, B, W1, W2, W3, W4, J, K, L, E, FL,
+  perpBisector, onLine, placeAtOrigin, classifyBySlopes, quadProblem, real, MODEL_NOTE, MAP_NOTE, COORDS_LABEL, POINTS, PT_OF, SECTIONS, SECTION_OF, LAP, SIDES, LAP_LEN, B, W1, W2, W3, W4, J, K, L, E, FL,
   ARROW_BEFORE, ARROW_AFTER, ARROW_XCC, J2, J2_AFTER, STAKE1, STAKE2, BOX, BOX_PTS, FIN, FZ, MED, TOWER, CROSSINGS, PAD_SQ, PAD_RH } from '../logic/model.js';
 
 // Notation a screen reader hears in words (spec B5): the symbols are hidden from it.
@@ -160,7 +160,7 @@ export function gridReader(ctx) {
 
 // ---------------------------------------------------------------- L2: the arrow placer
 const ARROW_MODES = {
-  J: { label: 'Junction J', centre: J, a: ARROW_BEFORE, b: ARROW_AFTER, names: ['before', 'J', 'after'], turnable: true, note: 'On the climb: the arrows sit 10 m either side of J along the straight (F9).' },
+  J: { label: 'Junction J', centre: J, a: ARROW_BEFORE, b: ARROW_AFTER, names: ['before', 'J', 'after'], turnable: true, note: 'On the climb: the arrows sit 10 m either side of J along the straight.' },
   J2: { label: 'Junction J₂', centre: J2, a: endpoint(J2, J2_AFTER), b: J2_AFTER, names: ['before', 'J₂', 'after'], note: 'On the descent W3 → W4.' },
   stakes: { label: 'Start-line stakes', centre: L, a: STAKE1, b: STAKE2, names: ['stake', 'L', 'stake'], note: 'The start line’s two end stakes, centred on L.' },
   diag: { label: 'Box diagonals', centre: midpoint(BOX.P, BOX.R), a: BOX.P, b: BOX.R, a2: BOX.Q, b2: BOX.S, names: ['P', 'centre', 'R'], note: 'The start box’s diagonals PR and QS.' }
@@ -178,7 +178,7 @@ export function arrowPlacer(ctx) {
     const s1 = [N(A.centre[0]) - N(A.a[0]), N(A.centre[1]) - N(A.a[1])], s2 = [N(b[0]) - N(A.centre[0]), N(b[1]) - N(A.centre[1])];
     put(out, tiles([[A.names[0], PT(A.a)], [A.names[1], PT(A.centre)], [A.names[2], st.lose ? 'hidden' : PT(b)], ['Step in', `(${S(s1[0])}, ${S(s1[1])})`], ['Step out', st.lose ? '?' : `(${S(s2[0])}, ${S(s2[1])})`],
       ['Midpoint of the ends', st.lose ? '?' : PT(mid), st.lose ? '' : atCentre ? 'is-on' : 'is-warn']]),
-      st.lose ? null : el('p', { class: 'ls-small' }, atCentre ? status(true, `The midpoint is ${A.names[1]}: the two steps are equal, so the ends line up through it.`, '') : status(false, '', `The midpoint ${PT(mid)} isn’t J: the route turns here, so the midpoint rule only works on a straight (A4).`)),
+      st.lose ? null : el('p', { class: 'ls-small' }, atCentre ? status(true, `The midpoint is ${A.names[1]}: the two steps are equal, so the ends line up through it.`, '') : status(false, '', `The midpoint ${PT(mid)} isn’t J: the route turns here, so the midpoint rule only works on a straight.`)),
       A.a2 ? el('p', { class: 'ls-small' }, `QS’s midpoint is ${PT(midpoint(A.a2, A.b2))} too: the diagonals bisect each other.`) : null);
     put(desc, description(`${A.note} ${A.names[0]} ${PT(A.a)}, ${A.names[1]} ${PT(A.centre)}${st.lose ? ', and the other end hidden' : `, ${A.names[2]} ${PT(b)}`}.${st.lose ? '' : ` The midpoint of the ends is ${PT(mid)}.`}`));
   }
@@ -291,9 +291,10 @@ export function crossingTool(ctx) {
 // ---------------------------------------------------------------- L5: the proof bench
 const FIGURES = {
   box: { label: 'The start box', pts: BOX_PTS, names: ['P', 'Q', 'R', 'S'] },
-  finish: { label: 'The finish zone', pts: FIN, names: ['A', 'B', 'C', 'D'] },
-  pad1: { label: 'Pad 1', pts: PAD_SQ, names: ['G', 'H', 'I', 'J'] },
-  pad2: { label: 'Pad 2', pts: PAD_RH, names: ['U', 'V', 'W', 'X'] },
+  // Corner names the venue map doesn't use (review N8): the venue's B, J, W and X stay the venue's.
+  finish: { label: 'The finish zone', pts: FIN, names: ['Z₁', 'Z₂', 'Z₃', 'Z₄'] },
+  pad1: { label: 'Pad 1', pts: PAD_SQ, names: ['G₁', 'G₂', 'G₃', 'G₄'] },
+  pad2: { label: 'Pad 2', pts: PAD_RH, names: ['H₁', 'H₂', 'H₃', 'H₄'] },
   tri: { label: 'Triangle W1 W2 W3', pts: [W1, W2, W3], names: ['W1', 'W2', 'W3'] }
 };
 function facts(pts, names) {
@@ -304,7 +305,12 @@ function facts(pts, names) {
     rows.push({ k: `diagonal ${s}`, slope: `midpoint ${PT(M)}`, len: DT(d), pin: `diagonal ${s}: midpoint ${PT(M)}, length ${DT(d)} m` }); }
   return rows;
 }
+// Why a typed shape can't be named (review N5): the kit's quadProblem, in words.
+export const PROBLEM_TEXT = { repeated: 'Two of those corners are the same point, so this isn’t a four-sided shape. Type four different corners.',
+  collinear: 'Three of those corners lie on one straight line, so this isn’t a four-sided shape. Move a corner off the line.',
+  crossed: 'Two of the sides cross each other: the corners aren’t in order round the shape. Type them in order, going round.' };
 export function verdict(pts) {
+  if (pts.length === 4 && quadProblem(pts)) return PROBLEM_TEXT[quadProblem(pts)];
   if (pts.length === 3) { const [a, b, c] = pts; return `${bySides(distance(a, b).value, distance(b, c).value, distance(c, a).value)}, ${byAnglesSq(dist2(a, b), dist2(b, c), dist2(c, a))}`; }
   const bySlope = classifyBySlopes(pts);
   return `slopes alone: ${bySlope === 'none' ? 'no parallel sides' : bySlope}; with lengths too: ${quadName(pts)}`;
@@ -324,7 +330,7 @@ function outward(pts, i) {
 export function proofBench(ctx) {
   const P = ctx.progress; let st = { fig: 'box', corner: 0, slid: false, pins: [], typed: '', ...(P.getData('bench', {}) || {}) };
   const save = () => P.setData('bench', st, true), pad = el('div', { class: 'lm-pad' }), out = el('div', { class: 'lm-live', 'aria-live': 'polite' }), desc = el('div'), pinsOut = el('div', { class: 'lm-live', 'aria-live': 'polite' }), clsOut = el('div', { class: 'lm-live', 'aria-live': 'polite' }), cornerBox = el('div', { class: 'lm-segbox' });
-  const input = el('input', { type: 'text', class: 'lm-input', value: st.typed, placeholder: '(0, 0) (90, 120) (82, 126) (−8, 6)', autocomplete: 'off' });
+  const input = el('input', { type: 'text', class: 'lm-input', value: st.typed, placeholder: '(0, 0) (40, 0) (40, 30) (0, 30)', autocomplete: 'off' });
   function drawPins() { put(pinsOut, st.pins.length ? el('div', null, el('ol', { class: 'lm-pins' }, st.pins.map(p => el('li', { class: 'ls-p' }, voice(p)))), button('Clear the proof notes', () => { st.pins = []; save(); keepFocus(drawPins); }, 'ls-btn--quiet', { 'data-fk': 'clear-pins' }))
     : el('p', { class: 'ls-small' }, 'Pin facts from the table to build your proof notes.')); }
   function draw() {
@@ -336,7 +342,8 @@ export function proofBench(ctx) {
       el('p', { class: 'ls-small' }, el('b', null, 'Verdict: '), verdict(shown)));
     put(desc, description(`${Fg.label}: ${shown.map((p, i) => `${Fg.names[i]} ${PT(p)}`).join(', ')}. ${st.slid ? `It was slid by (${S(-N(Fg.pts[corner][0]))}, ${S(-N(Fg.pts[corner][1]))}), which keeps every length and slope.` : ''}`));
   }
-  function drawCls() { const pts = parsePoints(st.typed); put(clsOut, pts.length === 4 ? tiles(tests(pts)) : el('p', { class: 'ls-small' }, st.typed ? 'Type exactly four corners, in order round the shape.' : 'Type four corners, like (0, 0) (90, 120) (82, 126) (−8, 6).')); }
+  function drawCls() { const pts = parsePoints(st.typed); const why = pts.length === 4 && quadProblem(pts);
+    put(clsOut, pts.length === 4 && !why ? tiles(tests(pts)) : el('p', { class: 'ls-small' }, why ? PROBLEM_TEXT[why] : st.typed ? 'Type exactly four corners, in order round the shape.' : 'Type four corners in order round the shape, like (0, 0) (40, 0) (40, 30) (0, 30).')); }
   function corners() { put(cornerBox, segsL('Corner to put at the origin', FIGURES[st.fig].names.map((n, i) => ({ label: n, value: i })), Math.min(st.corner, FIGURES[st.fig].pts.length - 1), v => { st.corner = v; save(); keepFocus(draw); })); }
   const fig = segsL('Figure', Object.entries(FIGURES).map(([k, v]) => ({ label: v.label, value: k })), st.fig, v => { st.fig = v; st.corner = 0; save(); keepFocus(() => { corners(); draw(); }); });
   const slide = toggle('Slide to origin', st.slid, () => { st.slid = !st.slid; slide.setAttribute('aria-pressed', String(st.slid)); save(); keepFocus(draw); });

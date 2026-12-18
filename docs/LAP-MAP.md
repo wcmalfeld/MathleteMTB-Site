@@ -30,12 +30,12 @@ Each lesson is a mission with its own route, opened from its Geometry topic page
 | Midpoint Formula | `#arrows` | 2: The Arrows | Arrowed | Arrow placer: J, J₂, the start-line stakes, the box diagonals; the steps in and out; "Turn here" (the short track: the ends' midpoint leaves J); "Lose a stake" with x and y checked by the midpoint; a midpoint tool with two pickers |
 | Slope Review | `#headings` | 3: The Headings | On Heading | Slope probe: presets (the five sides and the cut-through), two pickers, the rise-and-run triangle, Δy ÷ Δx and the slope's kind; "Compare" highlights parallel or perpendicular sections (thick, dash-dotted and labelled); a grade picture beside the map picture |
 | Equations of Lines | `#crossings` | 4: The Crossings | Crossings Drawn | Crossing tool: section picker, a 10 m-step slider, the section in both forms, the crossing's equation and the product −1; bisector mode with a probe slider showing both exact distances; presets X₁–X₄ and the announcer's line |
-| Coordinate Proofs | `#start-box` | 5: The Start Box | Proved Square | Proof bench: the start box, the finish zone, two pads and triangle W1W2W3; a corner picker and "Slide to origin" (the original dashed, the translation arrow); each side's slope and length and each diagonal's midpoint and length, with "Pin to proof"; a classifier for four typed corners |
+| Coordinate Proofs | `#start-box` | 5: The Start Box | Box Proved | Proof bench: the start box, the finish zone, two pads and triangle W1W2W3; a corner picker and "Slide to origin" (the original dashed, the translation arrow); each side's slope and length and each diagonal's midpoint and length, with "Pin to proof"; a classifier for four typed corners |
 
 **Each lesson runs in this order:**
 1. the hook (spec A6)
 2. objectives
-3. workbench cards (15 in all)
+3. workbench cards (15 in all). Their examples use the riders' paddock (fictional), never a graded item's numbers (review I1; tested)
 4. a prediction before the worked example and the tool
 5. questions with three hints, a solution and named traps (69 in all: number, point and pair, line, choice and one two-column proof)
 6. a written answer, saved for the Venue Map Sheet
@@ -45,7 +45,7 @@ Each lesson is a mission with its own route, opened from its Geometry topic page
 
 **The final, Venue Mapper,** unlocks with all five badges. It has 15 items (three per lesson) in four rounds with new numbers, and the pass mark is 12 right on the first try. Roots can be typed exactly (200√13) or as decimals. Lines asked in slope-intercept form must be in that form: the right line in another form is answered "right line, wrong form" and isn't counted. The calculator steps aside on the final, as on every mission-shell final.
 
-**The Venue Map Sheet** is one printable Letter page in black, filled only from saved answers (the stakes are labelled "given"). It has the venue map, the map's lengths, the arrows, the headings, the crossings and posts, the start box and its proof, the five written answers (each prints up to five lines), the sources, the three disclaimers and "Every placement on this map is checked by the race officials before race day."
+**The Venue Map Sheet** is one printable Letter page in black, filled only from saved answers (the stakes are labelled "given"). It has the venue map, the map's lengths, the arrows, the headings, the crossings and posts, the start box and its proof, the five written answers (each prints up to five lines), the sources, the four disclaimers and "Every placement on this map is checked by the race officials before race day."
 
 **The report** adds slips by kind (distances and roots, perimeters, midpoints and endpoints, slopes and signs, parallel and perpendicular, equations and intercepts, placing and proving, naming shapes), the crew's notes, and which of the five tools were used.
 
@@ -58,7 +58,7 @@ They appear word for word, and check-site enforces both the strings and where th
 4. This placement rule is the lab's model, not a UCI rule.
 
 **Where they appear:**
-- strings 1–3 on the opening and on the Venue Map Sheet (with the officials note)
+- strings 1–3 on the opening; all four on the Venue Map Sheet (with the officials note)
 - string 2 in Lesson 1 beside the lap total, and in the grid reader once the lap is walked
 - string 4 beside the feed zone (`m-fz`), the crossing tool (and inside it), and the medical post and announcer's line (`l-med`, `l-bis-2`)
 
@@ -74,8 +74,9 @@ There are no photos (the owner's choice at Gate B). The map is the lab's own SVG
 - `lineText(L)` and `pointSlopeText(L, P)`: text the kit's line checker accepts. Point-slope always writes the slope ("y − 3 = −1(x − 3)"), because the checker can't read "−(x − 3)".
 - `perpBisector`, `sameLine`, `onLine`, `translate`, `placeAtOrigin`
 - `classifyBySlopes(quad)`: 'rectangle', 'parallelogram', 'trapezoid' or 'none'
+- `quadProblem(quad)`: null for a true four-sided figure, or 'repeated', 'collinear' or 'crossed' (added after the review, N5; the proof bench's classifier refuses those shapes)
 
-It is tested by `scripts/test-coords.mjs` on neutral numbers (33 checks), and names no lab. No other kit file changed.
+It is tested by `scripts/test-coords.mjs` on neutral numbers (38 checks), and names no lab. No other kit file changed.
 
 `scripts/check-site.mjs`'s kit-coupling list now includes Lap Map's names (lap-map, lap map, fallow ridge, marisol quint, dev halloran, venue map sheet, venue mapper).
 
@@ -94,14 +95,14 @@ Re-run, in this order:
 - **The lesson pages and LAB config:** `lap-map.js`
 - **The model:** `logic/model.js` (the venue, the box, the crossings, the practice spaces and rounds A–D), `logic/questions.js` (every question, practice, the final, `questionKinds()`) and `logic/workbench.js`
 - **The components:** `components/labs.js` (the venue map and the five tools) and `components/sheet.js` (the opening art and the Venue Map Sheet)
-- **The tests:** `scripts/test-lap-map.mjs` (195 checks) and `scripts/test-coords.mjs` (33 checks)
+- **The tests:** `scripts/test-lap-map.mjs` (198 checks) and `scripts/test-coords.mjs` (38 checks)
 - **check-site:** a LABS entry and the Unit 9 block (disclaimers and their placement, topic links, Map the Line still second on Slope Review, Ski "Also in", the kit)
 
 ## Tests
 
 ```
-node scripts/test-lap-map.mjs    # 195/195
-node scripts/test-coords.mjs     # 33/33
+node scripts/test-lap-map.mjs    # 198/198
+node scripts/test-coords.mjs     # 38/38
 node scripts/check-site.mjs      # 946/946
 ```
 
@@ -113,3 +114,21 @@ The browser run-through (puppeteer-core in a scratchpad, local Chrome) passed 56
 - the final passing at 12 of 15, with the calculator hidden
 - the sheet's print on one Letter page three ways: filled, with a long answer, and blank
 - 390 px, with no sideways scroll and 44 px controls
+
+## Review fixes (2026-12-18)
+
+The review (`lesson-specifications/reports/geometry-u9-coordinate-geometry-review.md`) found NEEDS REVISION. The owner approved every fix, and spec Addendum 1 records them:
+- **I1:** the workbench examples moved to the fictional paddock, and a test checks that no card result is a graded answer.
+- **N5:** the classifier refuses degenerate shapes (`quadProblem`).
+- **N6:** the final's "rectangle" option for a parallelogram is now `wrong-class`.
+- **N8:** the bench corners are named Z₁–Z₄, G₁–G₄ and H₁–H₄.
+- **N10:** the remaining numbers are computed.
+- **N2:** the sheet prints all four disclaimers.
+- **N3:** the Lesson 4 hook has a new line.
+- **N4:** the badge is "Box Proved".
+- **N7:** `real-grid-digits` is removed, leaving 61 codes.
+- **N9:** no F# or A# ids are shown to students.
+- **N1:** the arrow placer has no section picker (approved).
+
+`supabase/mistakes.sql` was rebuilt without `real-grid-digits`.
+

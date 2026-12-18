@@ -558,11 +558,11 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
       "This placement rule is the lab's model, not a UCI rule.",
       'Every placement on this map is checked by the race officials before race day.'];
     check('Lap Map carries its disclaimers word for word (fiction and the UCI rules, straight-line map distances, coordinate geometry not course safety, the lab\'s placement model, officials check every placement)', lmB6.every(t => lmSrc.includes(t)));
-    check('Lap Map shows the disclaimers where the spec says: strings 1–3 on the opening and the Venue Map Sheet (with the officials note), string 2 beside the lap total (Lesson 1), string 4 beside the feed zone, the crossing tool and the medical post and announcer\'s line', (t => /const opening = [^\n]*\[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(t)
+    check('Lap Map shows the disclaimers where the spec says: strings 1–3 on the opening, all four on the Venue Map Sheet (with the officials note), string 2 beside the lap total (Lesson 1), string 4 beside the feed zone, the crossing tool and the medical post and announcer\'s line', (t => /const opening = [^\n]*\[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(t)
         && /function lapPage[\s\S]*?Qs\(ctx, \['d-lap'\]\), notes\(MAP_NOTE\)[\s\S]*?function arrowsPage/.test(t)
         && /function arrowsPage[\s\S]*?Qs\(ctx, \['m-fz'\]\), notes\(MODEL_NOTE\)[\s\S]*?function headingsPage/.test(t)
         && /function crossingsPage[\s\S]*?crossingTool\(ctx\)\), notes\(MODEL_NOTE\)[\s\S]*?'l-med', 'l-bis-2'\]\), notes\(MODEL_NOTE\)[\s\S]*?function startBoxPage/.test(t))(read(lmDir + 'lap-map.js'))
-      && /footer[^\n]*\[\.\.\.DISCLAIMERS, OFFICIALS_NOTE\]/.test(read(lmDir + 'components/sheet.js'))
+      && /footer[^\n]*\[\.\.\.DISCLAIMERS, MODEL_NOTE, OFFICIALS_NOTE\]/.test(read(lmDir + 'components/sheet.js'))
       && /DISCLAIMERS = \[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(read(lmDir + 'logic/model.js')));
     const lmTopics = [['distance-formula', 'lap'], ['midpoint-formula', 'arrows'], ['slope-review', 'headings'], ['equations-of-lines', 'crossings'], ['coordinate-proofs', 'start-box']];
     check('Each Geometry Unit 9 topic page opens Lap Map at its own lesson, listed first', lmTopics.every(([t, r]) => { const h = read('classes/geometry/' + t + '/index.html'), m = h.indexOf('<main'); return h.includes('lap-map/?from=classes%2Fgeometry%2F' + t + '%2F#' + r + '"') && h.indexOf('learning-lab/', m) === h.indexOf('learning-lab/lap-map/', m); }));

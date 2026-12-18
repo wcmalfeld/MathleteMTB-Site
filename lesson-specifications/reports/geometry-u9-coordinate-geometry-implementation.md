@@ -107,7 +107,7 @@ Every value in every tool is computed by the kit. No graded answer reads a drawn
 
 `private-content/build/teacher-lessons.json` was rewritten by the Teacher Curriculum build. It is git-ignored.
 
-**Already uncommitted before this step:**
+**Already uncommitted before this step** (all of it was later committed by the owner in 3c6288f1)**:**
 - the brief, `curriculum/mtb-research/geometry-u9-coordinate-geometry.md`
 - the approved spec
 - the Unit 4 lesson-plan reports

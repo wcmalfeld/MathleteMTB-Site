@@ -19,6 +19,9 @@
 //   placeAtOrigin(points, i = 0) -> the points slid so points[i] is at (0, 0)
 //   classifyBySlopes(quad)  -> 'rectangle' | 'parallelogram' | 'trapezoid' | 'none': what slopes alone prove
 //                              about [A, B, C, D] in order round the shape (no lengths, so never a square or rhombus)
+//   quadProblem(quad)       -> null for a true four-sided figure, else why not: 'repeated' (two corners the same),
+//                              'collinear' (three corners on one line) or 'crossed' (two sides cross: a bowtie);
+//                              check it before naming a typed shape
 import { Frac } from './frac.js';
 import { slopeBetween } from './line.js';
 import { midpoint, dist2, isParallel } from './polygons.js';
@@ -51,6 +54,17 @@ export const placeAtOrigin = (points, i = 0) => translate(points, [F(points[i][0
 
 // Perpendicular from slopes alone: product −1, or one level and one vertical.
 const perpendicular = (a, b) => (a === null ? b !== null && b.zero : b === null ? a.zero : a.mul(b).eq(-1));
+// The sign of the turn A → B → C: the cross product of AB and AC, exactly.
+const turn = (A, B, C) => { const v = F(B[0]).sub(F(A[0])).mul(F(C[1]).sub(F(A[1]))).sub(F(B[1]).sub(F(A[1])).mul(F(C[0]).sub(F(A[0])))); return v.zero ? 0 : v.n > 0 ? 1 : -1; };
+const crosses = (A, B, C, D) => turn(A, B, C) * turn(A, B, D) < 0 && turn(C, D, A) * turn(C, D, B) < 0;
+export function quadProblem(quad) {
+  const P = quad.map(p => [F(p[0]), F(p[1])]);
+  if (P.length !== 4) return 'count';
+  for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (P[i][0].eq(P[j][0]) && P[i][1].eq(P[j][1])) return 'repeated';
+  for (let i = 0; i < 4; i++) if (turn(P[i], P[(i + 1) % 4], P[(i + 2) % 4]) === 0) return 'collinear';
+  if (crosses(P[0], P[1], P[2], P[3]) || crosses(P[1], P[2], P[3], P[0])) return 'crossed';
+  return null;
+}
 export function classifyBySlopes(quad) {
   const [A, B, C, D] = quad;
   const p1 = isParallel(A, B, D, C), p2 = isParallel(B, C, A, D);

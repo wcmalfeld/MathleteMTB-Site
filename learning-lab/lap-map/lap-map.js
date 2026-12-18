@@ -23,7 +23,7 @@ import { mountMissions } from '../lesson-kit/missions.js';
 import { MISSIONS, QUESTIONS, PRACTICE, FINAL_IDS, PASS_MARK, FINAL_SETS, finalQuestions, questionKinds, IDEAS, REPORT_IDEAS, OBJECTIVES, MISCONCEPTIONS, KIT_CODES, SLIP_GROUPS, LEVEL_NAMES, WRITTEN } from './logic/questions.js';
 import { WORKBENCH } from './logic/workbench.js';
 import { CREW, FICTION_NOTE, MAP_NOTE, SAFETY_NOTE, MODEL_NOTE, DISCLAIMERS, GRID_FACT, ARROW_FACT, START_FACT, FINISH_FACT, FEED_FACT, XCC_FACT, CROWD_FACT, WORLDS_FACT, CROSSING_FACT, CAREERS, REFS,
-  S, PT, DT, real, B, W1, W2, W3, J, E, BOX, BOX_PLACED, ARROW_BEFORE, ARROW_AFTER, distance, midpoint, slopeBetween, perpSlope, lineText, pointSlopeText, X1_LINE, START_LINE } from './logic/model.js';
+  S, PT, DT, real, B, W1, W2, W3, W4, J, E, BOX, BOX_PLACED, BOX_W, ARROW_BEFORE, ARROW_AFTER, distance, dist2, midpoint, slopeBetween, perpSlope, lineText, pointSlopeText, X1_LINE, START_LINE } from './logic/model.js';
 import { gridReader, arrowPlacer, slopeProbe, crossingTool, proofBench, venueMap, notes, voice } from './components/labs.js';
 import { openingArt, venueMapSheet } from './components/sheet.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
@@ -67,10 +67,10 @@ function lapPage(ctx) {
     act(ctx, 'lm-l-2', 'Activity', 'The grid reader', wb(ctx, 'distance'),
       predict(ctx, 'lap', { prompt: `From B ${PT(B)} to W1 ${PT(W1)}, the map shows ${W1[0] - B[0]} m east and ${W1[1] - B[1]} m north. Is the straight-line distance more than ${W1[0] - B[0] + W1[1] - B[1]} m, exactly ${W1[0] - B[0] + W1[1] - B[1]} m, or less?`,
         options: [{ id: 'more', text: 'More', right: false }, { id: 'same', text: `Exactly ${W1[0] - B[0] + W1[1] - B[1]}`, right: false }, { id: 'less', text: 'Less', right: true }],
-        reveal: () => [explain('Worked example: the start straight, on the real grid', [`The real points: B is at ${S(rB[0])} E, ${S(rB[1])} N and W1 at ${S(rW1[0])} E, ${S(rW1[1])} N: the grid line’s value plus the distance past it (F4).`,
+        reveal: () => [explain('Worked example: the start straight, on the real grid', [`The real points: B is at ${S(rB[0])} E, ${S(rB[1])} N and W1 at ${S(rW1[0])} E, ${S(rW1[1])} N: the grid line’s value plus the distance past it.`,
           `The changes: ${S(rW1[0])} − ${S(rB[0])} = ${W1[0] - B[0]} m east, and ${S(rW1[1])} − ${S(rB[1])} = ${W1[1] - B[1]} m north. The same changes come from the local grid: (${W1[0]} − ${B[0]}, ${W1[1]} − ${B[1]}).`,
-          `The right triangle: the grid lines are perpendicular (F1), so the legs are ${W1[0] - B[0]} and ${W1[1] - B[1]}.`, `The distance: √(${W1[0] - B[0]}² + ${W1[1] - B[1]}²) = √(32,400 + 57,600) = √90,000 = ${DT(dBW1)} m.`],
-          'The start straight is 300 m on the map. From now on the map uses the short venue grid.'), sim('Grid reader', gridReader(ctx)),
+          `The right triangle: the grid lines are perpendicular, so the legs are ${W1[0] - B[0]} and ${W1[1] - B[1]}.`, `The distance: √(${W1[0] - B[0]}² + ${W1[1] - B[1]}²) = √(${S((W1[0] - B[0]) ** 2)} + ${S((W1[1] - B[1]) ** 2)}) = √${S(dist2(B, W1))} = ${DT(dBW1)} m.`],
+          `The start straight is ${DT(dBW1)} m on the map. From now on the map uses the short venue grid.`), sim('Grid reader', gridReader(ctx)),
           ctx.note('key', 'distance is Pythagoras', 'd = √((x₂ − x₁)² + (y₂ − y₁)²): the changes are the legs, the distance the hypotenuse.'), Qs(ctx, ['d-real', 'd-legs', 'd-w1w2', 'd-why', 'd-w3w4', 'd-w4b'])] })),
     act(ctx, 'lm-l-3', 'Activity', 'Walk the lap', facts(XCC_FACT), wb(ctx, 'perimeter'), recap('Recap from Unit 3: ', '../panel-point/', 'Panel Point, the Pythagorean theorem'), Qs(ctx, ['d-lap']), notes(MAP_NOTE), Qs(ctx, ['d-xcc', 'd-box', 'd-w1w3', 'd-longer']),
       write(ctx, 'd-write')),
@@ -88,11 +88,11 @@ function arrowsPage(ctx) {
     act(ctx, 'lm-a-1', 'Lesson 2 · the arrows', 'The arrows', objectives(ctx, ['Find the point halfway between two points on the map', 'Find a missing arrow (an endpoint) from the junction (the midpoint) and the other arrow', 'Use midpoints to place things on the course and to test whether diagonals bisect each other']),
       Pa(HOOKS.arrows), facts(ARROW_FACT), wb(ctx, 'midpoint')),
     act(ctx, 'lm-a-2', 'Activity', 'The arrow placer', wb(ctx, 'endpoint'),
-      predict(ctx, 'arrows', { prompt: `The before-arrow at J is at ${PT(ARROW_BEFORE)}. The after-arrow is 10 m past J, on the same straight. Will it be at ${PT(ARROW_AFTER)}, (566, 517) or ${PT(J)}?`,
-        options: [{ id: 'after', text: PT(ARROW_AFTER), right: true }, { id: 'half', text: '(566, 517)', right: false }, { id: 'j', text: PT(J), right: false }],
-        reveal: () => [explain('Worked example: junction J', ['The rule: on a straight, J is halfway between its arrows (F9, A4), and the short track turns off halfway up the climb.',
+      predict(ctx, 'arrows', { prompt: `The before-arrow at J is at ${PT(ARROW_BEFORE)}. The after-arrow is 10 m past J, on the same straight. Will it be at ${PT(ARROW_AFTER)}, ${PT(midpoint(ARROW_BEFORE, J))} or ${PT(J)}?`,
+        options: [{ id: 'after', text: PT(ARROW_AFTER), right: true }, { id: 'half', text: PT(midpoint(ARROW_BEFORE, J)), right: false }, { id: 'j', text: PT(J), right: false }],
+        reveal: () => [explain('Worked example: junction J', ['The rule: on a straight, J is halfway between its arrows, and the short track turns off halfway up the climb.',
           `Halfway up the climb: W1 ${PT(W1)} and W2 ${PT(W2)}: ((${W1[0]} + ${W2[0]}) ÷ 2, (${W1[1]} + ${W2[1]}) ÷ 2) = ${PT(midpoint(W1, W2))}.`,
-          `The arrows: the climb heads 8 m east and 6 m north per 10 m (its 4-3-5 shape), so the arrows are at (${J[0]} − 8, ${J[1]} − 6) = ${PT(ARROW_BEFORE)} and (${J[0]} + 8, ${J[1]} + 6) = ${PT(ARROW_AFTER)}.`,
+          `The arrows: the climb heads ${S(J[0] - ARROW_BEFORE[0])} m east and ${S(J[1] - ARROW_BEFORE[1])} m north per ${DT(distance(ARROW_BEFORE, J))} m (its 4-3-5 shape), so the arrows are at (${J[0]} − ${S(J[0] - ARROW_BEFORE[0])}, ${J[1]} − ${S(J[1] - ARROW_BEFORE[1])}) = ${PT(ARROW_BEFORE)} and (${J[0]} + ${S(ARROW_AFTER[0] - J[0])}, ${J[1]} + ${S(ARROW_AFTER[1] - J[1])}) = ${PT(ARROW_AFTER)}.`,
           `Check: the midpoint of the arrows is ((${ARROW_BEFORE[0]} + ${ARROW_AFTER[0]}) ÷ 2, (${ARROW_BEFORE[1]} + ${ARROW_AFTER[1]}) ÷ 2) = ${PT(midpoint(ARROW_BEFORE, ARROW_AFTER))}, which is J.`],
           'The crew stakes three arrows from one calculation.'), sim('Arrow placer', arrowPlacer(ctx)),
           ctx.note('key', 'endpoint = 2 × midpoint − the other end', 'Average for a midpoint; double the midpoint and subtract the known end for an endpoint. The midpoint rule needs a straight.'),
@@ -116,7 +116,7 @@ function headingsPage(ctx) {
         options: [{ id: 'pos', text: 'Positive', right: true }, { id: 'neg', text: 'Negative', right: false }, { id: 'zero', text: 'Zero', right: false }],
         reveal: () => [explain('Worked example: the corner at W2', [`The climb: W1 ${PT(W1)} → W2 ${PT(W2)}: ${W2[1] - W1[1]} ÷ ${W2[0] - W1[0]} = ${S(m1)}.`, `The descent: W2 ${PT(W2)} → W3 ${PT(W3)}: ${S(W3[1] - W2[1])} ÷ ${W3[0] - W2[0]} = ${S(m2)}.`,
           `The test: ${S(m1)} × (${S(m2)}) = ${S(m1.mul(m2))}, so the climb and the descent are perpendicular: W2 is a right angle on the map.`],
-          'A right-angle corner on the map can still be a curved turn on the ground. The map is the course’s skeleton (A3). And W3 → W4 is positive (4/3): both its changes are negative.'), sim('Slope probe', slopeProbe(ctx)),
+          `A right-angle corner on the map can still be a curved turn on the ground. The map is the course’s skeleton. And W3 → W4 is positive (${S(slopeBetween(W3, W4))}): both its changes are negative.`), sim('Slope probe', slopeProbe(ctx)),
           ctx.note('key', 'parallel: equal; perpendicular: product −1', 'Slope = Δy ÷ Δx. Level: 0. North–south: undefined. A level line and a north–south line are perpendicular too.'), Qs(ctx, ['s-bw1', 's-w2w3', 's-flat', 's-vert', 's-grade'])] })),
     act(ctx, 'lm-h-3', 'Activity', 'Parallel, perpendicular, and shapes', wb(ctx, 'classify'), Qs(ctx, ['s-par', 's-perp', 's-right', 's-class-1', 's-class-2']), write(ctx, 's-write')),
     kc(ctx, 'lm-h-4', ['kc-s-1', 'kc-s-2', 'kc-s-3']),
@@ -136,7 +136,7 @@ function crossingsPage(ctx) {
     act(ctx, 'lm-c-3', 'Activity', 'The crossing tool', wb(ctx, 'crossings'),
       predict(ctx, 'crossings', { prompt: `Crossing X₁ goes straight across the start straight at E. E is also the midpoint of B and W1. Is X₁ the same distance from B and W1 everywhere along it?`,
         options: [{ id: 'yes', text: 'Yes', right: true }, { id: 'only', text: 'Only at E', right: false }, { id: 'no', text: 'No', right: false }],
-        reveal: () => [explain('Worked example: crossing X₁', [`The start straight’s slope: ${S(mS)} (Lesson 3). A perpendicular crossing has slope ${S(perpSlope(mS))} (A6).`,
+        reveal: () => [explain('Worked example: crossing X₁', [`The start straight’s slope: ${S(mS)} (Lesson 3). A perpendicular crossing has slope ${S(perpSlope(mS))}.`,
           `Through E ${PT(E)}: ${E[1]} = ${S(perpSlope(mS))} × ${E[0]} + b = ${S(perpSlope(mS).mul(E[0]))} + b, so b = ${S(X1_LINE.b)}.`, `The equation: ${lineText(X1_LINE)}. Point-slope: ${pointSlopeText(X1_LINE, E)}.`],
           'E is the midpoint of B and W1, so X₁ is also their perpendicular bisector. The medical post goes on it.'), sim('Crossing tool', crossingTool(ctx)), notes(MODEL_NOTE),
           ctx.note('key', 'a crossing takes the negative reciprocal slope', 'Perpendicular slopes multiply to −1; the crossing at a level straight is x = (a number). Every point on a perpendicular bisector is the same distance from both ends.'),
@@ -156,11 +156,11 @@ function startBoxPage(ctx) {
     act(ctx, 'lm-s-1', 'Lesson 5 · the start box', 'The start box', objectives(ctx, ['Move a figure onto the grid with a corner at the origin, keeping its size and shape', 'Prove the start box is a rectangle of the right size, and prove the midsegment fact, with slopes, distances and midpoints', 'Classify triangles and quadrilaterals on the grid by their sides and angles']),
       Pa(HOOKS['start-box']), facts(START_FACT), facts(FINISH_FACT), recap('Recap from Unit 5: ', '../halfturn/', 'Halfturn, translations'), wb(ctx, 'place')),
     act(ctx, 'lm-s-2', 'Activity', 'The proof bench', wb(ctx, 'prove'),
-      predict(ctx, 'start-box', { prompt: 'The box is 10 m wide. Does the box meet the World Cup minimum (F10), or does a 10 m box fail because the rule says 8 m?',
+      predict(ctx, 'start-box', { prompt: `The box is ${S(BOX_W.value)} m wide. Does the box meet the World Cup minimum, or does a ${S(BOX_W.value)} m box fail because the rule says 8 m?`,
         options: [{ id: 'meets', text: 'Meets it', right: true }, { id: 'fails', text: 'Fails', right: false }, { id: 'cant', text: 'Can’t tell', right: false }],
         reveal: () => [explain('Worked example: placing the box', [`The stakes: P ${PT(BOX.P)}, Q ${PT(BOX.Q)}, R ${PT(BOX.R)}, S ${PT(BOX.S)}.`, `Slide P to the origin: subtract ${PT(BOX.P)} from each: ${BOX_PLACED.map((p, i) => `${'PQRS'[i]} ${PT(p)}`).join(', ')}.`,
           'Why it’s allowed: a translation keeps every length and slope (Unit 5), so anything proved about the slid box is true of the real one.'],
-          'The numbers are smaller, so the proof is easier to read on the Venue Map Sheet. And “at least 8 m” means a 10 m box meets it.'), sim('Proof bench', proofBench(ctx)),
+          `The numbers are smaller, so the proof is easier to read on the Venue Map Sheet. And “at least 8 m” means a ${S(BOX_W.value)} m box meets it.`), sim('Proof bench', proofBench(ctx)),
           ctx.note('key', 'compute the right facts, then say what they mean', 'Parallel: equal slopes. A right angle: slopes multiplying to −1. Size: the distance formula. A parallelogram with a right angle is a rectangle.'),
           Qs(ctx, ['c-place-1', 'c-place-2', 'c-slopes', 'c-product', 'c-sides', 'c-meets', 'c-proof', 'c-diag'])] })),
     act(ctx, 'lm-s-3', 'Activity', 'The midsegment and the pads', wb(ctx, 'classifyGrid'), Qs(ctx, ['c-midseg', 'c-tri', 'c-tri-2', 'c-quad']), write(ctx, 'c-write'), ctx.note('key', 'careers', CAREERS)),
@@ -183,11 +183,11 @@ const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) =
 const KINDS = questionKinds();
 // The hooks (spec A6, word for word).
 const HOOKS = {
-  lap: 'Marisol spreads the venue map on the tailgate. “At the Worlds in Andorra, a lap was 4.0 km and the elite men rode seven of them (F15). Ours is on this grid. Before anything else: how long is our lap, in straight lines?”',
-  arrows: 'Marisol: “The rules put an arrow 10 m before each junction, one at it and one 10 m after (F9). On a straight, that makes the junction exactly halfway between its arrows. So if a stake goes missing, we can find it.”',
+  lap: 'Marisol spreads the venue map on the tailgate. “At the Worlds in Andorra, a lap was 4.0 km and the elite men rode seven of them. Ours is on this grid. Before anything else: how long is our lap, in straight lines?”',
+  arrows: 'Marisol: “The rules put an arrow 10 m before each junction, one at it and one 10 m after. On a straight, that makes the junction exactly halfway between its arrows. So if a stake goes missing, we can find it.”',
   headings: 'Dev: “In Map the Line, slope was how steep a trail is: a side view. On this map it’s a direction: how far north a section goes for each metre east. Same formula, different picture.”',
-  crossings: 'Marisol: “The big events need at least six places where spectators can cross (F8). We draw ours straight across the course, perpendicular, because that’s the shortest crossing (A6). Each one needs an equation for the map.”',
-  'start-box': 'Dev hands over the start box’s four stakes: “The rules say at least 8 m wide, for 50 m before the line and 100 m after it (F10). Don’t tell me it looks right. Prove it’s a rectangle that big.”'
+  crossings: 'Marisol: “The big events need at least six places where spectators can cross. Fallow Ridge isn’t a World Cup, so we start with four. We draw ours straight across the course, perpendicular, because that’s the shortest crossing. Each one needs an equation for the map.”',
+  'start-box': 'Dev hands over the start box’s four stakes: “The rules say at least 8 m wide, for 50 m before the line and 100 m after it. Don’t tell me it looks right. Prove it’s a rectangle that big.”'
 };
 const PAGES = { lap: lapPage, arrows: arrowsPage, headings: headingsPage, crossings: crossingsPage, 'start-box': startBoxPage };
 const certificate = P => P.getData('certified', null);

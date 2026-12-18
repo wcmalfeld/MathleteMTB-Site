@@ -3,12 +3,12 @@
 // on it is recalculated; given values are labelled as given): the venue map,
 // the lap and the short-track loop, the arrows and the feed zone, the
 // headings, the crossings and posts, the start box and its proof, the
-// student's five written answers, the sources and the disclaimers. The print
+// student's five written answers, the sources and the four disclaimers (spec A9). The print
 // rules are in styles/lap-map.css. The map is the lab's own drawing; no
 // photo (the owner's choice at Gate B).
 
 import { el, button } from '../../lesson-kit/dom.js';
-import { CREW, DISCLAIMERS, OFFICIALS_NOTE, REFS, BOX, PT } from '../logic/model.js';
+import { CREW, DISCLAIMERS, MODEL_NOTE, OFFICIALS_NOTE, REFS, BOX, PT } from '../logic/model.js';
 import { WRITTEN } from '../logic/questions.js';
 import { mapSvg, voice } from './labs.js';
 
@@ -44,5 +44,5 @@ export function venueMapSheet(ctx, cert) {
     el('section', { class: 'lm-vms-notes' }, el('h3', { class: 'ls-h3' }, 'The crew’s notes (your words)'),
       Object.keys(WRITTEN).map(id => el('div', { class: 'lm-vms-note' }, el('p', { class: 'ls-small lm-vms-note-h' }, WRITTEN[id].label), el('p', { class: 'ls-p lm-written' }, P.written(id) || el('span', { class: 'ls-small' }, 'Not written yet.'))))),
     el('section', { class: 'lm-sources' }, el('h3', { class: 'ls-h3' }, 'Sources'), el('ul', { class: 'ls-small' }, REFS.slice(0, 4).map(([t, u]) => el('li', null, t, ': ', el('a', { href: u, rel: 'noopener', target: '_blank' }, u))))),
-    el('footer', { class: 'lm-notes' }, [...DISCLAIMERS, OFFICIALS_NOTE].map(t => el('p', { class: 'ls-small' }, voice(t)))));
+    el('footer', { class: 'lm-notes' }, [...DISCLAIMERS, MODEL_NOTE, OFFICIALS_NOTE].map(t => el('p', { class: 'ls-small' }, voice(t)))));
 }
