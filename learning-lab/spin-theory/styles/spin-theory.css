@@ -1,0 +1,203 @@
+/* ============================================================
+   Spin Theory (Mathlete Ski, Physics, Rotation, Torque, and Mechanical
+   Advantage): the crew hut at a fictional ski area, the big-air kicker and
+   the Park Chair's drive station. Dark Mathlete Lab ground with the Ski
+   ice-blue accent (as Soft Landings, Lift Line and body.lab--ski); the
+   drawings sit on a bright snow sheet. Loaded after the lesson kit, its
+   mission-shell styles, the Dream Line styles (workbench, badges, tutor
+   panel) and Map the Line's (tables). Everything is scoped under .spt.
+   Nothing relies on colour alone: arrows and bars are labelled in words, the
+   along-the-pole arrow is dashed and the across arrow solid, the slack-side
+   arrow is dashed, axes are dashed lines (or a dot, seen end-on), "tips
+   here" carries ⚠ and a ring, and arms in / wide carry ▸◂ / ◂▸.
+   ============================================================ */
+/* The text font may not have −, ², Δ, Σ, τ, ω, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Spin Theory Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+03A3, U+03C4, U+03C9, U+03B1, U+03B8, U+2113, U+221A, U+2248, U+2192, U+2260, U+2265, U+2080-2089;
+}
+.spt {
+  --f-body: 'Spin Theory Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Spin Theory Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1519; --panel: #141C21; --card: #19232A; --deep: #0A0F12;
+  --ink: #EAF0F2; --soft: #A3B3BA; --text: #CFD9DD;
+  --rule: rgba(234, 240, 242, 0.14); --rule-soft: rgba(234, 240, 242, 0.07);
+  --ice: #8EC5E0; --ice-deep: #5FA8CC; --gold: #E8BC4E; --paper: #EEF3F6; --snow: #DCE8EF; --line: #101A20; --hi: #B4410C; --sky: #1D5C8C; --rock: #6E7F8A;
+  background: var(--bg);
+}
+.spt .ls-logo span { color: var(--ice); }
+
+/* ---------- shared bits ---------- */
+.spt .spt-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--ice); background: rgba(142, 197, 224, 0.07); }
+.spt .spt-notes p, .spt .spt-note { margin: 4px 0; overflow-wrap: anywhere; }
+.spt .spt-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.spt .spt-facts { margin: 10px 0 0; }
+.spt .spt-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.spt .spt-desc { margin-top: 8px; }
+.spt .spt-fig { margin: 8px 0; max-width: 460px; }
+.spt .spt-wait { margin: 8px 0; color: var(--soft); }
+.spt .spt-tool, .spt .spt-live, .spt .spt-view { min-width: 0; }
+.spt .spt-tool { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+.spt .spt-view { display: grid; gap: 12px; }
+.spt .spt-h4 { margin: 0; font-size: 15px; color: var(--ice); }
+.spt .spt-controls { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.spt .spt-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.spt .spt-two > * { min-width: 0; }
+.spt .spt-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.spt .spt-table td, .spt .spt-table th { overflow-wrap: anywhere; }
+.spt .spt-claims { display: grid; gap: 6px; margin: 8px 0; }
+.spt .spt-claim summary { min-height: 44px; display: flex; align-items: center; }
+/* controls */
+.spt .spt-toggle, .spt .spt-preset, .spt .spt-check { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.spt .spt-toggle[aria-pressed="true"] { background: rgba(142, 197, 224, 0.18); border-color: var(--ice); color: var(--ink); }
+.spt .spt-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.spt .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.spt .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+.spt .ls-top .ls-back, .spt .ls-skip, .spt .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.spt .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.spt .ls-range { min-height: 44px; }
+.spt .ls-seg { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.spt .spt-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.spt .spt-draw--bars { max-width: 560px; }
+.spt .spt-draw--plan { max-width: 360px; }
+.spt .spt-draw--pole { max-width: 420px; }
+.spt .spt-draw--trace { max-width: 420px; }
+.spt .spt-draw--wheel { max-width: 620px; }
+.spt .spt-draw--chain { max-width: 680px; }
+.spt .spt-draw--fbd { max-width: 520px; }
+.spt .spt-draw--bar { max-width: 640px; }
+.spt .spt-draw--balance { max-width: 640px; }
+.spt .spt-draw--flip { max-width: 560px; }
+.spt .spt-draw--side { max-width: 700px; }
+.spt .spt-bg { fill: var(--paper); }
+.spt .spt-draw text { fill: var(--line); font-family: var(--f-mono); }
+.spt .spt-svg-small { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.spt .spt-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.spt .spt-mid { text-anchor: middle; }
+.spt .spt-end { text-anchor: end; }
+.spt .spt-snow { fill: var(--snow); stroke: var(--line); stroke-width: 2; }
+.spt .spt-snowline { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.spt .spt-axis-line { stroke: rgba(16, 26, 32, 0.55); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.spt .spt-axis-dot { fill: var(--line); }
+.spt .spt-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.spt .spt-arrow polygon { fill: var(--line); }
+.spt .spt-arrow--push line, .spt .spt-arrow--lift line { stroke: var(--hi); stroke-width: 3.5; }
+.spt .spt-arrow--push polygon, .spt .spt-arrow--lift polygon { fill: var(--hi); }
+.spt .spt-arrow--across line { stroke: var(--sky); stroke-width: 3; }
+.spt .spt-arrow--across polygon { fill: var(--sky); }
+.spt .spt-arrow--along line { stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.spt .spt-arrow--move line { stroke: var(--sky); stroke-width: 2; }
+.spt .spt-arrow--move polygon { fill: var(--sky); }
+.spt .spt-arrow--rate line { stroke: var(--sky); stroke-width: 2.5; }
+.spt .spt-arrow--rate polygon { fill: var(--sky); }
+.spt .spt-arrow--tight line { stroke: var(--line); stroke-width: 4; }
+.spt .spt-arrow--slack line { stroke: var(--line); stroke-width: 2.5; stroke-dasharray: 8 5; }
+.spt .spt-arrow--frame line { stroke: var(--hi); stroke-width: 3.5; }
+.spt .spt-arrow--frame polygon { fill: var(--hi); }
+.spt .spt-torque-arc { fill: none; stroke: var(--sky); stroke-width: 3; }
+.spt .spt-torque-head { fill: var(--sky); }
+.spt .spt-bar-track { fill: none; stroke: rgba(16, 26, 32, 0.25); stroke-width: 1; }
+.spt .spt-bar { fill: rgba(29, 92, 140, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.spt .spt-bar--torque { fill: rgba(194, 65, 12, 0.5); }
+.spt .spt-curve { fill: none; stroke: var(--sky); stroke-width: 2.5; }
+.spt .spt-marker { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+/* skiers */
+.spt .spt-limb { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; }
+.spt .spt-head { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.spt .spt-nose { fill: var(--line); }
+.spt .spt-nose-line { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.spt .spt-ski { stroke: var(--sky); stroke-width: 4; stroke-linecap: round; }
+.spt .spt-plan--ghost { opacity: 0.28; }
+.spt .spt-plan--last { opacity: 1; }
+.spt .spt-tuckball { fill: rgba(29, 92, 140, 0.18); stroke: var(--line); stroke-width: 1.5; }
+/* the bullwheel and the drive */
+.spt .spt-wheel-rim { fill: rgba(220, 232, 239, 0.6); stroke: var(--line); stroke-width: 4; }
+.spt .spt-spoke { stroke: var(--line); stroke-width: 3; }
+.spt .spt-spoke-end { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.spt .spt-rope { stroke: var(--rock); stroke-width: 3; }
+.spt .spt-box { fill: rgba(220, 232, 239, 0.8); stroke: var(--line); stroke-width: 2; }
+.spt .spt-box--gear { fill: rgba(232, 188, 78, 0.35); }
+.spt .spt-shaft { stroke: var(--line); stroke-width: 4; }
+.spt .spt-shaft--slow { stroke-width: 7; }
+/* the pole and the pry bar */
+.spt .spt-pole { stroke: var(--line); stroke-width: 4; stroke-linecap: round; }
+.spt .spt-hand { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.spt .spt-barline { stroke: var(--line); stroke-width: 6; stroke-linecap: round; }
+.spt .spt-pivot { fill: var(--line); }
+.spt .spt-plate { fill: var(--rock); stroke: var(--line); stroke-width: 1.5; }
+/* balance */
+.spt .spt-contact { fill: var(--line); }
+.spt .spt-com { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.spt .spt-dropline { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 5 4; }
+.spt .spt-tips-ring { fill: none; stroke: var(--hi); stroke-width: 3; }
+
+/* ---------- the Drive Sheet ---------- */
+.spt .spt-sheet { display: grid; gap: 8px; min-width: 0; }
+.spt .spt-scroll { overflow-x: auto; max-width: 100%; }
+.spt .spt-scroll:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.spt .spt-sticky { position: sticky; left: 0; z-index: 1; background: var(--panel); min-width: 7.5em; }
+.spt .spt-sub { display: block; color: var(--soft); font-weight: 400; }
+.spt .spt-drivesheet td { min-width: 10em; vertical-align: top; }
+.spt .spt-cell { min-height: 44px; width: 100%; min-width: 8em; max-width: 100%; box-sizing: border-box; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.spt .spt-cell:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.spt .spt-drivesheet td.is-ok .spt-cell { border-color: var(--ice); }
+.spt .spt-drivesheet td.is-no .spt-cell { border-color: var(--hi); border-style: dashed; }
+.spt .spt-drivesheet td.is-shown .spt-cell { opacity: 0.75; }
+.spt .spt-fb { margin: 4px 0 0; min-height: 1.2em; }
+.spt .spt-rowbars { display: grid; grid-template-columns: 1fr auto; gap: 4px 6px; align-items: center; min-width: 9em; }
+.spt .spt-minibar { display: block; height: 12px; border: 1px solid var(--rule); border-radius: 3px; }
+.spt .spt-minibar-fill { display: block; height: 100%; background: var(--ice-deep); }
+.spt .spt-minibar-fill--torque { background: repeating-linear-gradient(45deg, var(--hi), var(--hi) 3px, transparent 3px, transparent 6px); }
+.spt .spt-done { color: var(--ice); }
+
+/* ---------- opening art ---------- */
+.spt .spt-open-fig { margin: 0; }
+.spt .spt-open-fig figcaption { margin-top: 6px; }
+.spt .spt-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(142, 197, 224, 0.35); border-radius: 6px; }
+
+/* ---------- the Spin Sheet ---------- */
+.spt .spt-ss, .spt .spt-ss * { min-width: 0; }
+.spt .spt-ss section { margin: 14px 0; }
+.spt .spt-ss > .spt-noprint { margin-bottom: 18px; }
+.spt .spt-ss-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.spt .spt-ss-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.spt .spt-ss-note-item { margin: 8px 0; }
+.spt .spt-ss-note-h { margin: 0; font-weight: 600; }
+.spt .spt-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .spt .spt-svg-small { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spt .spt-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the question with disclaimers 1, 2 and 6, four blocks in two columns, then the written answers, careers and the sources. */
+@page { size: letter; margin: 0.3in; }
+@media print {
+  .spt .ls-top, .spt .ms-crumbs, .spt .ls-section-foot, .spt .spt-noprint, .spt .ms-mission > .ls-section-head, .spt .ls-skip, .spt .vs-space { display: none; }
+  .spt, .spt .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .spt, .spt .ls-wrap, .spt .ls-main, .spt .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .spt .spt-ss, .spt .spt-ss h2, .spt .spt-ss h3, .spt .spt-ss p, .spt .spt-ss b, .spt .spt-ss span, .spt .spt-ss th, .spt .spt-ss td, .spt .spt-ss a, .spt .spt-ss li, .spt .spt-ss caption, .spt .spt-ss .ls-kicker, .spt .spt-ss .ls-small { color: #000 !important; }
+  .spt .spt-ss h2 { font-size: 12pt; margin: 0 0 2px; }
+  .spt .spt-ss h3 { font-size: 9pt; margin: 1px 0; }
+  .spt .spt-ss p, .spt .spt-ss th, .spt .spt-ss td, .spt .spt-ss li, .spt .spt-ss caption { font-size: 7pt; line-height: 1.12; }
+  .spt .spt-ss section { margin: 2px 0 0; break-inside: avoid; }
+  .spt .spt-ss-grid { grid-template-columns: 1fr 1fr; gap: 0.05in 0.16in; }
+  .spt .spt-ss-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .spt .spt-ss .ls-small, .spt .spt-ss .ls-kicker { font-size: 6.5pt; }
+  .spt .spt-ss .ls-table-wrap { overflow: visible; }
+  .spt .spt-ss .ls-table th, .spt .spt-ss .ls-table td { padding: 0 5px 0 0; vertical-align: top; }
+  .spt .spt-ss .ls-table td *, .spt .spt-ss .ls-table th * { font-size: inherit; }
+  .spt .spt-ss-notes { columns: 2; column-gap: 0.16in; }
+  .spt .spt-ss-notes h3 { column-span: all; }
+  .spt .spt-ss-note-item { margin: 0 0 2px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to four whole lines, ending in … if longer (the full text stays on screen). */
+  .spt .spt-ss .spt-written { font-size: 6.5pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .spt .spt-ss .spt-sources ul { columns: 2; column-gap: 0.16in; }
+  .spt .spt-ss .spt-sources li { margin: 0; font-size: 5.5pt; line-height: 1.1; }
+  .spt .spt-ss .spt-ss-note, .spt .spt-ss .spt-ss-top-notes p { font-size: 6pt; line-height: 1.1; margin: 1px 0; }
+}

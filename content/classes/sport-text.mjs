@@ -81,6 +81,11 @@ export const SPORT_TEXT = {
     'phys1.rotational-dynamics.wheel-torque': 'Find the torque at the bullwheel and the pull on the cable',
     'phys1.rotational-dynamics.gear-choice': 'Choose a gear ratio for a lift drive and explain the trade-off between torque and speed',
     'phys1.rotational-inertia.bike-stability': 'Evaluate claims about why a skier spins faster when they pull their arms in',
+    // Spin Theory (Unit 7, spec B9, approved 2026-12-17)
+    'phys1.static-equilibrium.weight-distribution': 'Find how a skier’s weight is shared between the front and back of their skis',
+    'phys1.static-equilibrium.pitch-over': 'Find the hardest slowdown before a skier tips forward, and explain how slope changes it',
+    'phys1.rotational-inertia.moment-of-inertia': 'Explain moment of inertia and why mass far from the spin axis, such as skis, matters',
+    'phys1.rotational-inertia.rotational-energy': 'Calculate rotational kinetic energy, including a spinning skier’s',
     'phys1.fluids.brake-chain': 'Follow the force from the control lever to the blade through a snowcat’s hydraulic system',
     'phys1.thermodynamics.gas-law': 'Use the ideal gas law for compressed air or a sealed bottle carried up the mountain',
     'phys1.sound.doppler': 'Explain the Doppler effect for a skier or snowmobile passing by'

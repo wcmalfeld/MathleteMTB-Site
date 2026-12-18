@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 9 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 14 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
-| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | — |
+| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | Spin Theory |
 | 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | — |
 | 9 | Thermal Physics | 5 | Hot Rotor | — |
 | 10 | Oscillations, Waves, and Sound | 4 | Good Vibrations | — |
@@ -610,7 +610,8 @@ Angle, angular velocity and angular acceleration, rpm and cadence, and the link 
 
 **Covered by (MTB):**
 - Assist Mode (`learning-lab/assist-mode/`) → Lesson 1: Spin Rates (`#spin`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Spin Theory (`learning-lab/spin-theory/`) → Lesson 1: Spin Count (`#spin`)
 
 ### Torque and Levers
 
@@ -629,7 +630,8 @@ Torque from a force and a lever arm, levers and mechanical advantage, from crank
 
 **Covered by (MTB):**
 - Assist Mode (`learning-lab/assist-mode/`) → Lesson 2: Crank Torque (`#torque`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Spin Theory (`learning-lab/spin-theory/`) → Lesson 2: Pole Plant (`#torque`)
 
 ### Gears and Drivetrains
 
@@ -650,7 +652,8 @@ Gear ratios, how torque and speed trade through a drivetrain, and finding speed 
 
 **Covered by (MTB):**
 - Assist Mode (`learning-lab/assist-mode/`) (home topic) → Lesson 3: Test Loop (`#loop`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Spin Theory (`learning-lab/spin-theory/`) (home topic) → Lesson 3: Lift Room (`#drive`)
 
 ### Static Equilibrium
 
@@ -669,7 +672,8 @@ Balancing forces and torques, how weight shares between the wheels, and the over
 
 **Covered by (MTB):**
 - Assist Mode (`learning-lab/assist-mode/`) → Lesson 4: Tip Point (`#balance`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Spin Theory (`learning-lab/spin-theory/`) → Lesson 4: Balance Point (`#balance`)
 
 ### Rotational Inertia and Angular Momentum
 
@@ -689,7 +693,8 @@ Moment of inertia, rotational kinetic energy and rolling, and conservation of an
 
 **Covered by (MTB):**
 - Assist Mode (`learning-lab/assist-mode/`) → Lesson 5: Spinning Mass (`#inertia`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Spin Theory (`learning-lab/spin-theory/`) → Lesson 5: Spin Lab (`#inertia`)
 
 ## Unit 8: Fluids, Pressure, and Hydraulics
 

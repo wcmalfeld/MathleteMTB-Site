@@ -622,6 +622,9 @@ const SOFT_LANDINGS = Object.fromEntries(Object.entries(sflKinds()).map(([q, ide
 // Landing Zone (Mathlete Ski, Physics Unit 2, Kinematics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/landing-zone/logic/questions.js).
 import { questionKinds as lznKinds, skillOf as lznSkill } from '../../learning-lab/landing-zone/logic/questions.js';
 const LANDING_ZONE = Object.fromEntries(Object.entries(lznKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(lznSkill))]]));
+// Spin Theory (Mathlete Ski, Physics Unit 7, Rotation, Torque, and Mechanical Advantage): tracked ideas map to phys1.<topic>.<skill> (learning-lab/spin-theory/logic/questions.js).
+import { questionKinds as sptKinds, skillOf as sptSkill } from '../../learning-lab/spin-theory/logic/questions.js';
+const SPIN_THEORY = Object.fromEntries(Object.entries(sptKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sptSkill))]]));
 
 // Trailhead Count (Statistics Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/trailhead-count/logic/questions.js).
 import { questionKinds as thcKinds, skillOf as thcSkill } from '../../learning-lab/trailhead-count/logic/questions.js';
@@ -1283,6 +1286,37 @@ export const ACTIVITIES = [
       'phys1.center-of-mass': { route: 'spin', label: 'Lesson 4: Spin Check' }
     },
     tracking: { gameId: 'soft-landings', questions: SOFT_LANDINGS }
+  },
+  {
+    id: 'spin-theory',
+    title: 'Spin Theory',
+    type: 'lab',
+    status: 'live',
+    sport: 'ski',
+    access: 'public',
+    route: 'learning-lab/spin-theory/',
+    image: null,
+    home: 'phys1.rotational-dynamics',
+    summary: 'The crew hut at a fictional ski area: count a filmed 1080’s spin rate and a chairlift bullwheel’s turns, find the torque from a pole push, open the Park Chair’s drive station and fill in a Drive Sheet, balance a model skier on their skis, and see why pulling the arms in speeds up a spin. Ends with a printable Spin Sheet.',
+    objectives: [
+      'Convert between degrees, revolutions and radians, and find angular velocity, rpm, angular acceleration and a rope’s speed from a turning wheel',
+      'Calculate torque from a force, a lever arm and an angle, and the mechanical advantage of a lever',
+      'Follow a lift drive from motor to gearbox to bullwheel, and choose a gear ratio',
+      'Balance forces and torques to share a skier’s weight along the skis, and find the slowdown that tips them forward',
+      'Use moment of inertia, rotational kinetic energy and conservation of angular momentum in a spin'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3½ hours (5 lessons)',
+    parts: ['5 lessons', 'Spin counter', 'Pole bench', 'Lift Room', 'Drive Sheet', 'Balance bench', 'Spin bench', 'Spin Analyst (15)', 'Spin Sheet'],
+    skills: [...new Set(Object.values(SPIN_THEORY).flat())],
+    stages: {
+      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Spin Count' },
+      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Pole Plant' },
+      'phys1.rotational-dynamics': { route: 'drive', label: 'Lesson 3: Lift Room' },
+      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Balance Point' },
+      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spin Lab' }
+    },
+    tracking: { gameId: 'spin-theory', questions: SPIN_THEORY }
   },
   {
     id: 'landing-zone',

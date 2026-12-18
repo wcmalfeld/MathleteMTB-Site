@@ -84,6 +84,14 @@ export const SPACES = [
     ['balance', 1, 'asm-tp-1', 'Front wheel, back wheel', 'Where is the rider’s body when the front wheel starts to lift? Where is it when the wheel stays down?', 'Side on: a rider on a steep climb, sitting forward and then sitting back.'],
     ['inertia', 1, 'asm-sm-1', 'Slow to start, slow to stop', 'Does the wheel start at once, or build up speed? What would make it harder to spin up?', 'Close up: a wheel in a stand being spun up by hand, then left to slow down.']
   ]),
+  // Spin Theory (Mathlete Ski, spec B10): one per lesson.
+  ...lab('rotation-and-torque', 'spin-theory', [
+    ['spin', 1, 'spt-sc-1', 'Counting a spin', 'From takeoff to landing, how many times does the skier face the camera? About how long are they in the air?', 'From the side or behind, camera still: a freestyle skier’s spin off a park jump, filmed with the rider’s permission.'],
+    ['torque', 1, 'spt-pp-1', 'A pole push', 'When the pole is upright, does the push swing it? When it leans, which way does it swing?', 'Close up, side on: a skier pushing along on flat snow with their poles.'],
+    ['drive', 1, 'spt-ld-1', 'A bullwheel turning', 'Count the bullwheel’s turns in 30 seconds. How far does the rope move in one turn?', 'From a public area only: a chairlift’s bullwheel turning, with the rope in the shot.'],
+    ['balance', 1, 'spt-bl-1', 'Standing still on skis', 'Where is the skier’s body above their skis? Does anything move while they stand?', 'Side on: a skier standing still on flat snow, then shifting their weight forward and back.'],
+    ['inertia', 1, 'spt-in-1', 'Arms in, arms out', 'When do the arms come in? Does the spin speed up or slow down?', 'From above or side on: a person spinning on a swivel chair or a spin board, pulling their arms in and out.']
+  ]),
   ...lab('fluids-and-hydraulics', 'glacier-to-valley', [
     ['gate', 1, 'gtv-sg-1', 'The tire meets the ground', 'How does the patch touching the ground change when the rider’s weight is on it?', 'Very close up: a tire on hard ground as the rider sits down on the bike.'],
     ['squeeze', 1, 'gtv-sq-1', 'One finger stops a bike', 'How far does the lever move? How far do the pads move?', 'Close up on the lever and the caliper while the brake is squeezed slowly.'],

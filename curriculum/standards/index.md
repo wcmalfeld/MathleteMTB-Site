@@ -153,6 +153,20 @@ The standards and open-textbook sections each lab cites in its reference list (a
 ## Soft Landings
 
 - [OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions](https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions)
+- [OpenStax College Physics 2e, 8.1 Linear Momentum and Force](https://openstax.org/books/college-physics-2e/pages/8-1-linear-momentum-and-force)
+- [OpenStax College Physics 2e, 8.2 Impulse](https://openstax.org/books/college-physics-2e/pages/8-2-impulse)
+- [OpenStax College Physics 2e, 8.3 Conservation of Momentum](https://openstax.org/books/college-physics-2e/pages/8-3-conservation-of-momentum)
+- [OpenStax College Physics 2e, 8.4 Elastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-4-elastic-collisions-in-one-dimension)
+- [OpenStax College Physics 2e, 8.5 Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)
+- [OpenStax College Physics 2e, 8.6 Collisions of Point Masses in Two Dimensions](https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions)
+
+## Spin Theory
+
+- [OpenStax College Physics 2e, 9.2 The Second Condition for Equilibrium](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium)
+- [OpenStax College Physics 2e, 9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines)
+- [OpenStax College Physics 2e, 10.3 Dynamics of Rotational Motion: Rotational Inertia](https://openstax.org/books/college-physics-2e/pages/10-3-dynamics-of-rotational-motion-rotational-inertia)
+- [OpenStax College Physics 2e, 10.4 Rotational Kinetic Energy: Work and Energy Revisited](https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited)
+- [OpenStax College Physics 2e, 10.5 Angular Momentum and Its Conservation](https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation)
 
 ## Panel Point
 

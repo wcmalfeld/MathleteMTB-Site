@@ -1,7 +1,7 @@
 // Lesson kit: quantities, a number with its unit ("7.5 m/s", "−3.75 m/s^2",
 // "27 km/h", "18.4°", "6.10m", "0.4 s", "75 kg", "750 kg·m/s", "209 N·s",
 // "837 N", "216 J" (or N·m), "157 W" (or J/s), "2.38 W/kg", "70 000 N/m", "1.72 Hz" (or rev/s,
-// 103 rpm), "10.8 rad/s", "68 N·m" (a torque), "3.13 rad/s²", "0.12 kg·m²", "2.0 kg·m²/s",
+// 103 rpm), "10.8 rad/s", "68 N·m" or "150 kN·m" (a torque), "3.13 rad/s²", "0.12 kg·m²", "2.0 kg·m²/s",
 // "10.6 mph", "206 kPa" (or bar, psi, MPa, N/mm²), "32.7 cm²", "509 mm³" (or mL), "4.54 g/cm³" (or kg/m³)).
 // Physics answers carry their units:
 // a bare number is explained and not counted, a unit of the wrong kind (a
@@ -14,7 +14,7 @@
 //   unitOf(name)              -> { unit, kind, factor } | null   (a unit's kind and its factor to SI)
 //   checkQuantity(spec, raw)  -> { correct, code, message, value }
 //     spec: { answer, unit, kind?, tolerance?, traps?: [{ value, code, message }] }, answer and traps in spec.unit.
-//     kind: 'torque' marks an N·m key as a torque. N·m (also "N m", "Nm") is filed as an energy, so an energy key
+//     kind: 'torque' marks an N·m key as a torque. N·m (also "N m", "Nm", and kN·m, "kN m", "kNm") is filed as an energy, so an energy key
 //     takes it as before; a torque key takes it too, and a joule is wrong-unit for a torque.
 //     code: 'correct', 'empty', 'unreadable', 'no-unit' (none of these three count as a try),
 //           'wrong-unit' (a counted wrong answer), a trap's code, 'sign' or 'wrong'.
@@ -38,6 +38,7 @@ const UNITS = [
   ['j', 'energy', 1], ['kj', 'energy', 1000], ['mj', 'energy', 1e6],
   // a joule is a newton-metre ("N·m", "N m", "Nm"; no nanometres here), and a watt a joule per second
   ['n*m', 'energy', 1], ['n m', 'energy', 1], ['nm', 'energy', 1], ['j/s', 'power', 1],
+  ['kn*m', 'energy', 1000], ['kn m', 'energy', 1000], ['knm', 'energy', 1000],   // kN·m: a torque (or energy) in thousands of N·m
   // power, power per (body) mass, and a spring's stiffness ("w" is new, so no clash; "mm" on its own stays a length)
   ['w', 'power', 1], ['kw', 'power', 1000], ['watt', 'power', 1], ['watts', 'power', 1],
   ['w/kg', 'power per mass', 1], ['w*kg^-1', 'power per mass', 1], ['w kg^-1', 'power per mass', 1],
@@ -80,7 +81,7 @@ const UNITS = [
   ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1])
 ];
 // Units of two kinds: N·m is an energy (a joule) and also a torque. unitOf files them as energy; a torque key accepts them.
-const TORQUE_UNITS = new Set(['n*m', 'n m', 'nm']);
+const TORQUE_UNITS = new Set(['n*m', 'n m', 'nm', 'kn*m', 'kn m', 'knm']);
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
 export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity', 'torque', 'angular acceleration', 'moment of inertia', 'angular momentum', 'pressure', 'area', 'volume', 'density', 'specific heat', 'heat capacity'];
 export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity', torque: 'a torque', 'angular acceleration': 'an angular acceleration', 'moment of inertia': 'a moment of inertia', 'angular momentum': 'an angular momentum', pressure: 'a pressure', area: 'an area', volume: 'a volume', density: 'a density', 'specific heat': 'a specific heat', 'heat capacity': 'a heat capacity or entropy change (J/K)' };
@@ -148,7 +149,7 @@ export function checkQuantity(spec, raw) {
 }
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
-const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s', 'rad/s^2': 'rad/s²', 'kg*m^2': 'kg·m²', 'kg m^2': 'kg·m²', 'kg*m^2/s': 'kg·m²/s', 'kg m^2/s': 'kg·m²/s', mph: 'mph', rpm: 'rpm',
+const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'kn*m': 'kN·m', 'kn m': 'kN·m', knm: 'kN·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s', 'rad/s^2': 'rad/s²', 'kg*m^2': 'kg·m²', 'kg m^2': 'kg·m²', 'kg*m^2/s': 'kg·m²/s', 'kg m^2/s': 'kg·m²/s', mph: 'mph', rpm: 'rpm',
   pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;

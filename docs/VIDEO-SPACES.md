@@ -16,12 +16,13 @@ Places in the Physics course where the owner uploads clips of real riders showin
 
 ## Where they are
 
-64 spaces, listed in `learning-lab/video-spaces/spaces.js`:
+75 spaces, listed in `learning-lab/video-spaces/spaces.js`:
 - **Frame by Frame (Unit 2):** three in each lesson, after its first three teaching cards, and one in the Engineer challenge (16)
 - **The other units with a lab (1, 3–10):** one per lesson; in Units 1 and 3, one in each section without a video of its own
+- **Mathlete Ski:** Landing Zone (Unit 2, 6) and Spin Theory (Unit 7, one per lesson, 5)
 - **Units 11 and 12:** one on each topic page, until their labs are built. Then move them into the lab.
 
-A space's id is permanent: its video is stored under it. Mathlete Ski's own lab (Soft Landings) and topic pages have none.
+A space's id is permanent: its video is stored under it. Of Mathlete Ski's labs, Landing Zone (Unit 2) and Spin Theory (Unit 7, one per lesson) have spaces; Soft Landings and the Ski topic pages have none.
 
 ## How it works
 

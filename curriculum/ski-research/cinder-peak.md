@@ -46,6 +46,7 @@ These come from the approved briefs' assumptions. A spec may refine a value only
 | Park Chair rope tensions | tight side 180 kN, slack side 120 kN | U7 | U10 (haul rope) | U7 spec B11 |
 | Park Chair haul rope (waves) | 3.17 kg/m; a 100 m span between towers; model tension 120 kN (the slack side, from U7), so waves run at 194.6 m/s | U10 | — | U10 spec B9 (Gate B fix 2026-12-17) |
 | Park Chair motor (through 75 : 1) | 1432 rpm, 2105 N·m, 316 kW | U7 | U11 | U7 spec B11 |
+| The test skier | 75 kg with skis and boots, center of mass 0.94 m up (Soft Landings) | U5 | U7 (Spin Theory: two ski contacts 1.50 m apart, center of mass 0.70 m ahead of the tail contact; body 2.8 / 1.2 kg·m² arms wide / in; ski 2.0 kg, 1.70 m, 0.15 m off the spin axis) | U7 spec B11, A5 |
 | Park Chair full line and motor | 2 400 riders/h at 80 kg (with gear) up a 400 m rise = 209.1 kW lifting, inside U7's 300 kW bullwheel demand; the other 90.9 kW is line losses (model, same up or down); motor 95% efficient (model): 316 kW output, 332.6 kW electrical | U11 | U7 (the 300 kW it sits inside), U10 | U11 spec A5 (Gate B fix 2026-12-17) |
 | Snowmaking line, more points | a hydrant at 2,100 m, a booster at 2,050 m, the pond intake 4.0 m deep; new snow 70 kg/m³, machine snow 420 kg/m³ | U8 | U9 | U8 spec |
 | Barometers | 81.6 kPa at the pump house (1,800 m), 76.7 kPa at the top hydrant (2,300 m), from the kit's NASA model | U8 | U9 | U8 brief A-model; U9 spec S5 |

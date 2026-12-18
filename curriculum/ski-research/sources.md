@@ -16,6 +16,22 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [F1–F10: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://arxiv.org/abs/1611.04448)
 - [F11–F15: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
 
+## Spin Theory
+
+- [F1: FIS, Aerial Jump Code and Degree of Difficulty Chart (23.06.2023)](https://assets.fis-ski.com/f/252177/12a2c25de0/aerial-jump-code-and-degree-of-difficulty-chart_062023.pdf)
+- [F2–F4: FIS, Aerials 101 (context only)](https://www.fis-ski.com/freestyle/news/moguls-aerials-2025-26/aerials-101-understanding-aerials-and-aerials-mixed-team)
+- [F5: Yeadon (2013), J Biomech 46(5):1008–1013 (abstract)](https://pubmed.ncbi.nlm.nih.gov/23235111/)
+- [F6, F7: Mikl (2014), ISBS conference proceedings](https://ojs.ub.uni-konstanz.de/cpa/article/view/6056)
+- [F8–F10: Jiang et al. (2025), Applied Sciences 15(12):6618](https://www.mdpi.com/2076-3417/15/12/6618)
+- [F11: Löfquist & Björklund (2020), Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
+- [F13, F14: a ropeway maker’s drive page](https://www.leitner.com/en/products/ropeway-components/directdrive/)
+- [F15: a second maker’s data sheet](https://www.poma.net/wp-content/uploads/2023/04/DIRECTDRIVE-EN.pdf)
+- [F16: a lift maker’s detachable chairlifts page](https://bartholet.swiss/en/ropeway-systems/detachable-chairlifts/)
+- [F17: a resort’s lift page](https://www.plose.org/en/lift/sessellift-rossalmpfannspitze/)
+- [Careers: a resort’s lift technician listing](https://www.lutsen.com/employment/lift-technician-1)
+- [Careers: O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
+- [Careers: O*NET 27-2022.00, Coaches and Scouts](https://www.onetonline.org/link/summary/27-2022.00)
+
 ## Landing Zone
 
 - [F1–F9: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering](https://link.springer.com/article/10.1007/s12283-015-0182-6/fulltext.html)

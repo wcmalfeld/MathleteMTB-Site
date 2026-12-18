@@ -156,5 +156,13 @@ ok('Spelled-out unit names read like their symbols: joules, newtons, hertz, mill
   && Q.checkQuantity({ answer: 2.52, unit: 'm/s' }, '2.52 metres per second').correct && Q.checkQuantity({ answer: 0.397, unit: 's' }, '397 milliseconds').correct);
 ok('A spelled-out unit of the wrong kind is still wrong-unit ("4.5 newtons" for an energy)', Q.checkQuantity({ answer: 4.5, unit: 'J' }, '4.5 newtons').code === 'wrong-unit');
 
+// ---- kN·m (added for a lift's bullwheel torque) ----
+ok('kN·m, "kN m" and "kNm" are kN·m (filed as an energy, × 1000), and "kN" alone is still a force', ['kN·m', 'kN m', 'kNm', 'kn*m'].every(u => Q.unitOf(u) && Q.unitOf(u).kind === 'energy' && Q.unitOf(u).factor === 1000) && Q.unitOf('kN').kind === 'force' && Q.unitOf('Nm').factor === 1);
+const TQK = { answer: 150000, unit: 'N·m', kind: 'torque' };
+ok('A torque key in N·m accepts "150 kN·m", "150 kN m", "150 kNm" and "150000 N·m"', ['150 kN·m', '150 kN m', '150 kNm', '150000 N·m'].every(x => Q.checkQuantity(TQK, x).correct));
+ok('A torque key: "150 kJ" is wrong-unit ("Torque is in N·m, not joules."), "150 kN" is wrong-unit', Q.checkQuantity(TQK, '150 kJ').code === 'wrong-unit' && /Torque is in N·m, not joules/.test(Q.checkQuantity(TQK, '150 kJ').message) && Q.checkQuantity(TQK, '150 kN').code === 'wrong-unit');
+ok('A torque key in kN·m accepts "150 kN·m" and "150000 N·m"; quantityText shows kN·m', Q.checkQuantity({ answer: 150, unit: 'kN·m', kind: 'torque' }, '150 kN·m').correct && Q.checkQuantity({ answer: 150, unit: 'kN·m', kind: 'torque' }, '150000 N·m').correct && Q.quantityText(150, 'kN·m') === '150 kN·m');
+ok('An energy key still takes kN·m as kJ (as it takes N·m as J)', Q.checkQuantity({ answer: 2000, unit: 'J' }, '2 kN·m').correct);
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

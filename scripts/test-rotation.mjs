@@ -67,6 +67,15 @@ ok('A rolling ring has as much spin energy as straight-line energy (½Iω² = ½
 // ---- purity ----
 const src = readFileSync(new URL('../learning-lab/lesson-kit/rotation.js', import.meta.url), 'utf8');
 ok('rotation.js is pure: no DOM, no window or document', !/\b(document|window|innerHTML)\b/.test(src.replace(/^\/\/.*$/gm, '')));
+// ---- added for spins, rods, pulleys and gearboxes (A10.1's SCRATCH formulas, written out independently) ----
+ok('degToRev and degToRad: 1080° = 3 turns = 6π rad; 180° = π', R.degToRev(1080) === 3 && near(R.degToRad(1080), 6 * Math.PI) && near(R.degToRad(180), Math.PI));
+ok('spinRate: a 1080 in 2.0 s is 3π ≈ 9.42 rad/s; a 1440 in 2.58 s ≈ 9.74 rad/s', near(R.spinRate(1080, 2), 3 * Math.PI) && near(R.spinRate(1440, 2.58), 4 * 2 * Math.PI / 2.58));
+ok('rodInertia: a 2.0 kg, 1.70 m rod about its middle is 2 × 1.7² ÷ 12 ≈ 0.482 kg·m²', near(R.rodInertia(2, 1.7), 2 * 2.89 / 12));
+ok('parallelAxis: + m d² (0.15 m off the axis adds 0.045 kg·m²); d = 0 changes nothing', near(R.parallelAxis(R.rodInertia(2, 1.7), 2, 0.15), 2 * 2.89 / 12 + 0.045) && R.parallelAxis(0.3, 2, 0) === 0.3);
+ok('pulleyTorque: (180 − 120) kN × 2.5 m = 150 kN·m; equal tensions need no drive torque', near(R.pulleyTorque(180000, 120000, 2.5), 150000) && R.pulleyTorque(5, 5, 2) === 0);
+ok('pulleyPull: 300 kW at 5.0 m/s needs a 60 kN difference, and pulleyPull × v gives P back', near(R.pulleyPull(300000, 5), 60000) && near(R.pulleyPull(250000, 4.5) * 4.5, 250000));
+ok('gearboxIn: 150 kN·m through 75 : 1 is 2000 N·m ideal and 150000 ÷ 71.25 ≈ 2105 N·m at 95%', near(R.gearboxIn(150000, 75), 2000) && near(R.gearboxIn(150000, 75, 0.95), 150000 / 71.25));
+ok('pitchOverLimitDeg equals pitchOverLimit at the same slope (grade = 100 tan θ), and ℓ/H on the flat', [0, 10, 20, 30].every(d => near(R.pitchOverLimitDeg(0.8, 0.94, d), R.pitchOverLimit(0.8, 0.94, 100 * Math.tan(d * Math.PI / 180)), 1e-12)) && near(R.pitchOverLimitDeg(0.8, 0.94), 0.8 / 0.94));
 ok('rotation.js imports only the kit (kinematics.js)', [...src.matchAll(/from '([^']+)'/g)].every(m => m[1] === './kinematics.js'));
 
 console.log(`\nrotation.js: ${pass} passed, ${fail} failed`);
