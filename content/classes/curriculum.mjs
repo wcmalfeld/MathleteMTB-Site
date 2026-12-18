@@ -51,6 +51,9 @@ export const COURSES = [
         intro: 'Explore Algebra 1 through the world of mountain biking. Learn how equations, graphs, and mathematical relationships help explain speed, elevation, jumps, and trail design.'
       },
       ski: {
+        // The owner's own photo (assets/ski/milesHoriz.JPG), a skier carving through a burst of snow, with the Mathlete Ski logo top left like MTB's cover (owner 2026-12-17). No credit line, since it's the owner's.
+        cover: { src: 'assets/classes/ski-algebra-1-cover.jpg', width: 1200, height: 800,
+          alt: 'Algebra 1 cover: a skier in a pink jacket and black helmet carves a turn, throwing a wall of sunlit snow into the air, with another skier behind and the Mathlete Ski logo in the corner' },
         card: 'Explore equations, variables, functions, graphs and linear relationships through slope steepness, lift rides, snowfall, speed and race times on the mountain.',
         description: 'Learn the fundamentals of algebra through real-world skiing problems involving slopes, lifts, snow, speed and race timing.',
         intro: 'Explore Algebra 1 through the world of skiing. Learn how equations, graphs and mathematical relationships help explain lift rides, slope steepness, snowfall and race times.'
@@ -221,6 +224,9 @@ export const COURSES = [
         intro: 'Explore Algebra 2 through jump trajectories, suspension, speed and performance data: the same functions engineers and coaches use to describe how bikes and riders behave.'
       },
       ski: {
+        // The owner's own photo (assets/photos/Ski/carveLowVis.JPG), a skier carving out of thick fog, cropped to 3:2 with the Mathlete Ski logo top left over the trees (a soft shadow keeps it readable on the fog) (owner 2026-12-17). No credit line, since it's the owner's.
+        cover: { src: 'assets/classes/ski-algebra-2-cover.jpg', width: 1200, height: 800,
+          alt: 'Algebra 2 cover: in black and white, a skier leans into a carved turn on a groomed slope, almost lost in thick fog, with pine trees fading behind and the Mathlete Ski logo in the corner' },
         card: 'Explore advanced algebra, quadratic functions, polynomials, exponential relationships and modeling through jumps, snowpack, seasons, lift systems and race data.',
         description: 'Build on Algebra 1 through skiing: equations, functions, polynomials and the models that describe snow, lifts, jumps and racing.',
         intro: 'Explore Algebra 2 through jumps, snowpack, seasons and race data: the functions that describe how snow, skis and skiers change.'
