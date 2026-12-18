@@ -92,6 +92,13 @@ export const SPACES = [
     ['balance', 1, 'spt-bl-1', 'Standing still on skis', 'Where is the skier’s body above their skis? Does anything move while they stand?', 'Side on: a skier standing still on flat snow, then shifting their weight forward and back.'],
     ['inertia', 1, 'spt-in-1', 'Arms in, arms out', 'When do the arms come in? Does the spin speed up or slow down?', 'From above or side on: a person spinning on a swivel chair or a spin board, pulling their arms in and out.']
   ]),
+  // Float (Mathlete Ski, spec B4): one per lesson.
+  ...lab('fluids-and-hydraulics', 'float', [
+    ['air', 1, 'flt-ai-1', 'Boots and skis in soft snow', 'How deep do the boots sink compared with the skis, under the same person?', 'Standing still on soft snow beside a groomed run: a skier steps out of their skis, then back in. Filmed close and low, in a safe, open spot.'],
+    ['blade', 1, 'flt-bl-1', 'A blade going up', 'Which moves further: the cylinder rod or the edge of the blade?', 'A parked snowcat raising and lowering its blade, filmed by or with the grooming crew from a safe distance, engine running only as the crew directs.'],
+    ['line', 1, 'flt-ln-1', 'Snowmaking on the mountain', 'Where on this slope would the water in the line be at the highest pressure?', 'Snow guns running up a slope, filmed from a chairlift or a public area, never near a gun or hydrant.'],
+    ['squeeze', 1, 'flt-sq-1', 'Skis in deep snow', 'Watch the skis as the skier slows to a stop. What happens to how deep they sit?', 'A skier in deep snow, side on, gliding slowly to a stop on gentle terrain inside the resort boundary.']
+  ]),
   ...lab('fluids-and-hydraulics', 'glacier-to-valley', [
     ['gate', 1, 'gtv-sg-1', 'The tire meets the ground', 'How does the patch touching the ground change when the rider’s weight is on it?', 'Very close up: a tire on hard ground as the rider sits down on the bike.'],
     ['squeeze', 1, 'gtv-sq-1', 'One finger stops a bike', 'How far does the lever move? How far do the pads move?', 'Close up on the lever and the caliper while the brake is squeezed slowly.'],

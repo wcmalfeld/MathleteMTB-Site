@@ -1,0 +1,193 @@
+/* ============================================================
+   Float (Mathlete Ski, Physics, Fluids, Pressure, and Hydraulics): the Snow
+   Lab at a fictional ski area on a powder morning. Dark Mathlete Lab ground
+   with the Ski ice-blue accent (as Spin Theory, Soft Landings and
+   body.lab--ski); the drawings sit on a bright snow sheet. Loaded after the
+   lesson kit, its mission-shell styles, the Dream Line styles (workbench,
+   badges, tutor panel) and Map the Line's (tables). Everything is scoped
+   under .flt. Nothing relies on colour alone: bars and arrows carry words,
+   the weight arrow is solid and the lift arrows outlined, slow and fast are
+   worded, an iced nozzle carries ✕, ice squares are shaded and air white,
+   and the gauge dial is labelled.
+   ============================================================ */
+/* The text font may not have −, ², Δ, Σ, τ, ω, √, ≈ or → in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Float Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+0394, U+03C1, U+03C0, U+2080-2089, U+00B3, U+221A, U+2248, U+2192, U+2260, U+2265, U+2080-2089;
+}
+.flt {
+  --f-body: 'Float Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Float Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1519; --panel: #141C21; --card: #19232A; --deep: #0A0F12;
+  --ink: #EAF0F2; --soft: #A3B3BA; --text: #CFD9DD;
+  --rule: rgba(234, 240, 242, 0.14); --rule-soft: rgba(234, 240, 242, 0.07);
+  --ice: #8EC5E0; --ice-deep: #5FA8CC; --gold: #E8BC4E; --paper: #EEF3F6; --snow: #DCE8EF; --line: #101A20; --hi: #B4410C; --sky: #1D5C8C; --rock: #6E7F8A;
+  background: var(--bg);
+}
+.flt .ls-logo span { color: var(--ice); }
+
+/* ---------- shared bits ---------- */
+.flt .flt-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--ice); background: rgba(142, 197, 224, 0.07); }
+.flt .flt-notes p, .flt .flt-note { margin: 4px 0; overflow-wrap: anywhere; }
+.flt .flt-model { margin: 6px 0; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.flt .flt-facts { margin: 10px 0 0; }
+.flt .flt-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.flt .flt-desc { margin-top: 8px; }
+.flt .flt-wait { margin: 8px 0; color: var(--soft); }
+.flt .flt-tool, .flt .flt-live, .flt .flt-view { min-width: 0; }
+.flt .flt-tool { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+.flt .flt-view { display: grid; gap: 12px; }
+.flt .flt-h4 { margin: 0; font-size: 15px; color: var(--ice); }
+.flt .flt-controls { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.flt .flt-two { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.flt .flt-two > * { min-width: 0; }
+.flt .flt-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.flt .flt-table td, .flt .flt-table th { overflow-wrap: anywhere; }
+/* controls */
+.flt .flt-controls > .flt-toggle { align-self: end; justify-self: start; }
+.flt .flt-toggle, .flt .flt-preset, .flt .flt-check { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.flt .flt-toggle[aria-pressed="true"] { background: rgba(142, 197, 224, 0.18); border-color: var(--ice); color: var(--ink); }
+.flt .flt-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.flt .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.flt .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+.flt .ls-top .ls-back, .flt .ls-skip, .flt .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.flt .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.flt .ls-range { min-height: 44px; }
+.flt .ls-seg { min-height: 44px; }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.flt .flt-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.flt .flt-draw--bars { max-width: 560px; }
+.flt .flt-draw--foot { max-width: 460px; }
+.flt .flt-draw--core { max-width: 440px; }
+.flt .flt-draw--blade, .flt .flt-draw--strip, .flt .flt-draw--mountain, .flt .flt-draw--meters, .flt .flt-draw--nozzle, .flt .flt-draw--damper, .flt .flt-draw--snow, .flt .flt-draw--pond { max-width: 660px; }
+.flt .flt-plot { max-width: 660px; }
+.flt .flt-plot .ms-plot { width: 100%; height: auto; }
+.flt .flt-bg { fill: var(--paper); }
+.flt .flt-draw text { fill: var(--line); font-family: var(--f-mono); }
+.flt .flt-svg-small { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.flt .flt-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.flt .flt-end { text-anchor: end; }
+.flt .flt-grid { stroke: rgba(16, 26, 32, 0.14); stroke-width: 1; }
+.flt .flt-snow { fill: var(--snow); stroke: var(--line); stroke-width: 1.5; }
+.flt .flt-water { fill: rgba(29, 92, 140, 0.28); stroke: none; }
+.flt .flt-waterline { stroke: var(--sky); stroke-width: 2; stroke-dasharray: 8 5; }
+.flt .flt-ice { fill: rgba(220, 232, 239, 0.95); stroke: var(--line); stroke-width: 2; }
+.flt .flt-float { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.flt .flt-tether { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.flt .flt-outline { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 6 4; }
+.flt .flt-foot { fill: rgba(29, 92, 140, 0.35); stroke: var(--line); stroke-width: 2; }
+.flt .flt-foot--cat { fill: rgba(110, 127, 138, 0.45); }
+.flt .flt-sq { fill: #fff; stroke: rgba(16, 26, 32, 0.35); stroke-width: 1; }
+.flt .flt-sq--ice { fill: rgba(29, 92, 140, 0.55); }
+.flt .flt-band { fill: rgba(232, 188, 78, 0.28); stroke: rgba(16, 26, 32, 0.35); stroke-dasharray: 4 3; }
+.flt .flt-bar-track { fill: none; stroke: rgba(16, 26, 32, 0.25); stroke-width: 1; }
+.flt .flt-bar { fill: rgba(29, 92, 140, 0.55); stroke: var(--line); stroke-width: 1.5; }
+.flt .flt-bar--on { fill: rgba(29, 92, 140, 0.85); stroke-width: 2.5; }
+.flt .flt-bar--cat { fill: rgba(110, 127, 138, 0.6); }
+.flt .flt-bar--air { fill: rgba(232, 188, 78, 0.6); }
+.flt .flt-bar--blade { fill: rgba(180, 65, 12, 0.55); }
+.flt .flt-bar--force { fill: rgba(180, 65, 12, 0.6); }
+.flt .flt-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.flt .flt-arrow polygon { fill: var(--line); }
+.flt .flt-arrow--weight line { stroke: var(--line); stroke-width: 4; }
+.flt .flt-arrow--lift line, .flt .flt-arrow--push line { stroke: var(--hi); stroke-width: 3.5; }
+.flt .flt-arrow--lift polygon, .flt .flt-arrow--push polygon { fill: var(--hi); }
+.flt .flt-arrow--slow line { stroke: var(--sky); stroke-width: 2; stroke-dasharray: 6 4; }
+.flt .flt-arrow--slow polygon, .flt .flt-arrow--fast polygon { fill: var(--sky); }
+.flt .flt-arrow--fast line { stroke: var(--sky); stroke-width: 4; }
+.flt .flt-groundline { stroke: var(--line); stroke-width: 2; }
+.flt .flt-lever { stroke: var(--line); stroke-width: 5; stroke-linecap: round; }
+.flt .flt-knob { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.flt .flt-boxpart { fill: rgba(220, 232, 239, 0.9); stroke: var(--line); stroke-width: 2; }
+.flt .flt-cyl { fill: rgba(232, 188, 78, 0.22); stroke: var(--line); stroke-width: 2; }
+.flt .flt-piston { fill: var(--rock); stroke: var(--line); stroke-width: 1.5; }
+.flt .flt-rod { stroke: var(--line); stroke-width: 4; }
+.flt .flt-pipe { fill: none; stroke: var(--sky); stroke-width: 6; stroke-linecap: round; }
+.flt .flt-bladepart { fill: var(--rock); stroke: var(--line); stroke-width: 2; }
+.flt .flt-plevel { fill: rgba(232, 188, 78, 0.75); stroke: var(--line); stroke-width: 1; }
+.flt .flt-hydrant { fill: var(--hi); stroke: var(--line); stroke-width: 1; }
+.flt .flt-marker { fill: var(--gold); stroke: var(--line); stroke-width: 2; }
+.flt .flt-dial { fill: none; stroke: var(--line); stroke-width: 6; }
+.flt .flt-needle { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.flt .flt-axis-dot { fill: var(--line); }
+.flt .flt-curve { stroke: var(--sky); stroke-width: 2.5; fill: none; }
+.flt .flt-mark { fill: var(--gold); stroke: var(--line); }
+.flt .flt-hose { fill: rgba(110, 127, 138, 0.25); stroke: var(--line); stroke-width: 2; }
+.flt .flt-gunhead { fill: rgba(220, 232, 239, 0.9); stroke: var(--line); stroke-width: 2; }
+.flt .flt-nozzle { fill: var(--line); }
+.flt .flt-nozzle--shut { fill: #fff; stroke: var(--line); stroke-dasharray: 2 2; }
+.flt .flt-drop { fill: var(--sky); }
+.flt .flt-oil { fill: var(--gold); stroke: var(--line); stroke-width: 0.5; }
+.flt .flt-tube { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.flt .flt-tube-water { fill: rgba(29, 92, 140, 0.5); }
+.flt .flt-port { fill: var(--paper); stroke: var(--line); }
+.flt .flt-port--shut { fill: var(--line); }
+.flt .flt-pore { fill: #fff; stroke: var(--line); stroke-width: 1; }
+.flt .flt-skipart, .flt .flt-skiline { fill: var(--sky); stroke: var(--sky); stroke-width: 4; stroke-linecap: round; }
+.flt .flt-track { fill: var(--rock); stroke: var(--line); stroke-width: 2; }
+.flt .flt-catbody { fill: rgba(232, 188, 78, 0.55); stroke: var(--line); stroke-width: 2; }
+.flt .flt-limb { stroke: var(--line); stroke-width: 2.5; stroke-linecap: round; }
+.flt .flt-head { fill: var(--paper); stroke: var(--line); stroke-width: 2; }
+.flt .flt-pump { min-height: 44px; }
+.flt .flt-typed { min-height: 44px; max-width: 8em; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.flt .flt-typed-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.flt .flt-gated[hidden] { display: none; }
+
+/* ---------- opening art ---------- */
+.flt .flt-open-fig { margin: 0; }
+.flt .flt-open-fig figcaption { margin-top: 6px; }
+.flt .flt-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(142, 197, 224, 0.35); border-radius: 6px; }
+
+/* ---------- the Snow Lab Notebook ---------- */
+.flt .flt-nb, .flt .flt-nb * { min-width: 0; }
+.flt .flt-nb section { margin: 14px 0; }
+.flt .flt-nb > .flt-noprint { margin-bottom: 18px; }
+.flt .flt-nb-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.flt .flt-nb-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.flt .flt-nb-note-item { margin: 8px 0; }
+.flt .flt-nb-note-h { margin: 0; font-weight: 600; }
+.flt .flt-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .flt .flt-svg-small { font-size: 13px; }
+  /* Wide drawings keep a minimum width and scroll sideways inside their wrapper, so labels stay readable. */
+  .flt .flt-draw-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; contain: inline-size; max-width: 100%; }
+  .flt .flt-draw-wrap .flt-draw { touch-action: pan-x pan-y; }
+  .flt .flt-draw--blade, .flt .flt-draw--mountain, .flt .flt-draw--meters, .flt .flt-draw--nozzle, .flt .flt-draw--damper, .flt .flt-draw--snow, .flt .flt-draw--pond, .flt .flt-draw--strip { min-width: 560px; }
+  .flt .flt-draw--foot, .flt .flt-draw--bars { min-width: 480px; }
+  .flt .flt-draw-wrap--wide::after { content: '↔ Swipe to see the whole drawing'; display: block; position: sticky; left: 0; padding: 4px 2px 0; font-size: 12px; color: var(--muted, #9aa); }
+  .flt .flt-plot { overflow-x: auto; contain: inline-size; }
+  .flt .flt-plot .ms-plot { min-width: 520px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flt .flt-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the question with disclaimers 1, 6 and 7, four pages in two columns, then the written answers, careers and the sources. */
+@page { size: letter; margin: 0.3in; }
+@media print {
+  .flt .ls-top, .flt .ms-crumbs, .flt .ls-section-foot, .flt .flt-noprint, .flt .ms-mission > .ls-section-head, .flt .ls-skip, .flt .vs-space { display: none; }
+  .flt, .flt .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .flt, .flt .ls-wrap, .flt .ls-main, .flt .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .flt .flt-nb, .flt .flt-nb h2, .flt .flt-nb h3, .flt .flt-nb p, .flt .flt-nb b, .flt .flt-nb span, .flt .flt-nb th, .flt .flt-nb td, .flt .flt-nb a, .flt .flt-nb li, .flt .flt-nb caption, .flt .flt-nb .ls-kicker, .flt .flt-nb .ls-small { color: #000 !important; }
+  .flt .flt-nb h2 { font-size: 12pt; margin: 0 0 2px; }
+  .flt .flt-nb h3 { font-size: 9pt; margin: 1px 0; }
+  .flt .flt-nb p, .flt .flt-nb th, .flt .flt-nb td, .flt .flt-nb li, .flt .flt-nb caption { font-size: 7pt; line-height: 1.12; }
+  .flt .flt-nb section { margin: 2px 0 0; break-inside: avoid; }
+  .flt .flt-nb-grid { grid-template-columns: 1fr 1fr; gap: 0.05in 0.16in; }
+  .flt .flt-nb-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .flt .flt-nb .ls-small, .flt .flt-nb .ls-kicker { font-size: 6.5pt; }
+  .flt .flt-nb .ls-table-wrap { overflow: visible; }
+  .flt .flt-nb .ls-table th, .flt .flt-nb .ls-table td { padding: 0 5px 0 0; vertical-align: top; }
+  .flt .flt-nb .ls-table td *, .flt .flt-nb .ls-table th * { font-size: inherit; }
+  .flt .flt-nb-notes { columns: 2; column-gap: 0.16in; }
+  .flt .flt-nb-notes h3 { column-span: all; }
+  .flt .flt-nb-note-item { margin: 0 0 2px; break-inside: avoid; }
+  /* Four answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen). */
+  .flt .flt-nb .flt-written { font-size: 6.5pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .flt .flt-nb .flt-sources ul { columns: 2; column-gap: 0.16in; }
+  .flt .flt-nb .flt-sources li { margin: 0; font-size: 5.5pt; line-height: 1.1; }
+  .flt .flt-nb .flt-nb-note, .flt .flt-nb .flt-nb-top-notes p { font-size: 6pt; line-height: 1.1; margin: 1px 0; }
+}

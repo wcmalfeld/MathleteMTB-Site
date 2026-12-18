@@ -53,9 +53,11 @@ const UNITS = [
   ['kg*m^2', 'moment of inertia', 1], ['kg m^2', 'moment of inertia', 1], ['kgm^2', 'moment of inertia', 1],
   ['kg*m^2/s', 'angular momentum', 1], ['kg m^2/s', 'angular momentum', 1], ['kgm^2/s', 'angular momentum', 1], ['kg*m^2*s^-1', 'angular momentum', 1], ['kg m^2 s^-1', 'angular momentum', 1],
   // fluids: pressure (a pascal is a newton per square metre; a bar is 100 kPa, a psi 6.894 757 kPa, an atmosphere 101.325 kPa:
-  // NIST SP 811), area, volume (a millilitre is a cubic centimetre) and density. "mm" alone stays a length and "N/mm" a stiffness.
+  // NIST SP 811; a kgf/cm² 98.0665 kPa), area, volume (a millilitre is a cubic centimetre) and density. "mm" alone stays a length and "N/mm" a stiffness.
   ['pa', 'pressure', 1], ['kpa', 'pressure', 1000], ['mpa', 'pressure', 1e6], ['bar', 'pressure', 1e5], ['psi', 'pressure', 6894.757], ['atm', 'pressure', 101325],
   ['n/m^2', 'pressure', 1], ['n/mm^2', 'pressure', 1e6], ['n*m^-2', 'pressure', 1], ['n m^-2', 'pressure', 1],
+  // a kilogram-force per square centimetre ("ksc", as groomer guides write it) is 98.0665 kPa (NIST SP 811)
+  ['kgf/cm^2', 'pressure', 98066.5], ['ksc', 'pressure', 98066.5],
   ['m^2', 'area', 1], ['cm^2', 'area', 1e-4], ['mm^2', 'area', 1e-6], ['sq m', 'area', 1], ['sq cm', 'area', 1e-4], ['sq mm', 'area', 1e-6],
   ['m^3', 'volume', 1], ['cm^3', 'volume', 1e-6], ['cc', 'volume', 1e-6], ['mm^3', 'volume', 1e-9], ['ml', 'volume', 1e-6], ['l', 'volume', 1e-3], ['litre', 'volume', 1e-3], ['litres', 'volume', 1e-3], ['liter', 'volume', 1e-3], ['liters', 'volume', 1e-3],
   ['kg/m^3', 'density', 1], ['g/cm^3', 'density', 1000], ['g/cc', 'density', 1000], ['g/ml', 'density', 1000], ['kg/l', 'density', 1000], ['g/l', 'density', 1], ['kg*m^-3', 'density', 1], ['kg m^-3', 'density', 1],
@@ -150,7 +152,7 @@ export function checkQuantity(spec, raw) {
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
 const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'kn*m': 'kN·m', 'kn m': 'kN·m', knm: 'kN·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s', 'rad/s^2': 'rad/s²', 'kg*m^2': 'kg·m²', 'kg m^2': 'kg·m²', 'kg*m^2/s': 'kg·m²/s', 'kg m^2/s': 'kg·m²/s', mph: 'mph', rpm: 'rpm',
-  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K' };
+  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'kgf/cm^2': 'kgf/cm²', ksc: 'ksc', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).

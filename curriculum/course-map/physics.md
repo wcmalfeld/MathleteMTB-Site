@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 14 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 18 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
 | 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
 | 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | Spin Theory |
-| 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | — |
+| 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | Float |
 | 9 | Thermal Physics | 5 | Hot Rotor | — |
 | 10 | Oscillations, Waves, and Sound | 4 | Good Vibrations | — |
 | 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
@@ -716,7 +716,8 @@ Density, pressure as force over area, units of pressure, and gauge versus absolu
 
 **Covered by (MTB):**
 - Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 1: Start Gate (`#gate`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Float (`learning-lab/float/`) (home topic) → Lesson 1: Mostly Air (`#air`)
 
 ### Pascal’s Principle and Hydraulic Brakes
 
@@ -736,7 +737,8 @@ How a fluid passes pressure along, hydraulic force multiplication and its cost i
 
 **Covered by (MTB):**
 - Glacier to Valley (`learning-lab/glacier-to-valley/`) (home topic) → Lesson 2: The Squeeze (`#squeeze`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Float (`learning-lab/float/`) → Lesson 2: The Blade (`#blade`)
 
 ### Fluid Statics, Altitude, and Buoyancy
 
@@ -746,7 +748,7 @@ Pressure with depth and height, the atmosphere’s pressure at altitude, and buo
 
 **MTB hook:** Pump a tire at the bottom of the lift and check it at the top: the gauge reads higher, because the air around it has less pressure up there.
 
-**Ski hook:** Carry a sealed bottle up a lift and it puffs up: the air outside is at a lower pressure at the top of the mountain than at the base.
+**Ski hook:** Water in a snowmaking line loses about a bar of pressure for every 10 metres it climbs, while the air outside hardly changes. Pressure in a fluid depends on its density and depth.
 
 **Skills:**
 - `pressure-depth`: Use P = P₀ + ρgh
@@ -755,7 +757,8 @@ Pressure with depth and height, the atmosphere’s pressure at altitude, and buo
 
 **Covered by (MTB):**
 - Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 3: The Lift (`#lift`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Float (`learning-lab/float/`) → Lesson 3: The Line (`#line`)
 
 ### Fluid Flow and Damping
 
@@ -765,7 +768,7 @@ Continuity, viscosity, and why oil forced through a small port resists motion; a
 
 **MTB hook:** Inside a suspension damper, oil is squeezed through tiny ports. The smaller the port, the faster the oil must flow and the harder it resists.
 
-**Ski hook:** Oil squeezed through a small hole resists fast motion, which is how dampers calm vibrations in machines from lifts to snowcats.
+**Ski hook:** Water squeezed from a wide hose into tiny snow-gun nozzles comes out more than a hundred times faster. Flow speeds up where the opening narrows.
 
 **Skills:**
 - `continuity`: Use the continuity equation for steady flow
@@ -775,7 +778,8 @@ Continuity, viscosity, and why oil forced through a small port resists motion; a
 
 **Covered by (MTB):**
 - Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 4: The Fork (`#fork`)
-**Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
+**Covered by (Ski):**
+- Float (`learning-lab/float/`) → Lesson 4: The Squeeze (`#squeeze`)
 
 ## Unit 9: Thermal Physics
 

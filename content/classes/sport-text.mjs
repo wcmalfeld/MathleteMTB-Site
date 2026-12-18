@@ -86,6 +86,7 @@ export const SPORT_TEXT = {
     'phys1.static-equilibrium.pitch-over': 'Find the hardest slowdown before a skier tips forward, and explain how slope changes it',
     'phys1.rotational-inertia.moment-of-inertia': 'Explain moment of inertia and why mass far from the spin axis, such as skis, matters',
     'phys1.rotational-inertia.rotational-energy': 'Calculate rotational kinetic energy, including a spinning skier’s',
+    'phys1.fluids.pascal': 'Use Pascal’s principle to explain a snowcat’s hydraulic blade',
     'phys1.fluids.brake-chain': 'Follow the force from the control lever to the blade through a snowcat’s hydraulic system',
     'phys1.thermodynamics.gas-law': 'Use the ideal gas law for compressed air or a sealed bottle carried up the mountain',
     'phys1.sound.doppler': 'Explain the Doppler effect for a skier or snowmobile passing by'

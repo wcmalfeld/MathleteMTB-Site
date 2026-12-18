@@ -625,6 +625,9 @@ const LANDING_ZONE = Object.fromEntries(Object.entries(lznKinds()).map(([q, idea
 // Spin Theory (Mathlete Ski, Physics Unit 7, Rotation, Torque, and Mechanical Advantage): tracked ideas map to phys1.<topic>.<skill> (learning-lab/spin-theory/logic/questions.js).
 import { questionKinds as sptKinds, skillOf as sptSkill } from '../../learning-lab/spin-theory/logic/questions.js';
 const SPIN_THEORY = Object.fromEntries(Object.entries(sptKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(sptSkill))]]));
+// Float (Mathlete Ski, Physics Unit 8, Fluids, Pressure, and Hydraulics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/float/logic/questions.js).
+import { questionKinds as fltKinds, skillOf as fltSkill } from '../../learning-lab/float/logic/questions.js';
+const FLOAT = Object.fromEntries(Object.entries(fltKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(fltSkill))]]));
 
 // Trailhead Count (Statistics Unit 1): tracked ideas are the unit's skill ids themselves (learning-lab/trailhead-count/logic/questions.js).
 import { questionKinds as thcKinds, skillOf as thcSkill } from '../../learning-lab/trailhead-count/logic/questions.js';
@@ -1317,6 +1320,35 @@ export const ACTIVITIES = [
       'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spin Lab' }
     },
     tracking: { gameId: 'spin-theory', questions: SPIN_THEORY }
+  },
+  {
+    id: 'float',
+    title: 'Float',
+    type: 'lab',
+    status: 'live',
+    sport: 'ski',
+    access: 'public',
+    route: 'learning-lab/float/',
+    image: null,
+    home: 'phys1.pressure-and-density',
+    summary: 'The snow lab at a fictional ski area on a powder morning: weigh new snow and find how much of it is air, compare the pressure under boots, skis and a snowcat, raise the cat’s hydraulic blade, follow the snowmaking line up the mountain, and squeeze water through a snow gun’s nozzles. Ends with a printable Snow Lab Notebook.',
+    objectives: [
+      'Find snow’s density and how much of it is air, calculate pressure under boots, skis and a snowcat, and convert between pressure units and gauge and absolute pressure',
+      'Use Pascal’s principle to explain a snowcat’s hydraulic blade, and find its force multiplication and piston travel',
+      'Use P = P₀ + ρgh for a snowmaking line, find the air pressure at altitude, and use Archimedes’ principle',
+      'Use continuity for a snow gun’s nozzles, and explain viscosity, damping and why faster water has lower pressure'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '2¾ hours (4 lessons)',
+    parts: ['4 lessons', 'Footprint bench', 'Blade bench', 'Line bench', 'Nozzle bench', 'Damper bench', 'Snow view', 'Snow Lab Analyst (12)', 'Snow Lab Notebook'],
+    skills: [...new Set(Object.values(FLOAT).flat())],
+    stages: {
+      'phys1.pressure-and-density': { route: 'air', label: 'Lesson 1: Mostly Air' },
+      'phys1.fluids': { route: 'blade', label: 'Lesson 2: The Blade' },
+      'phys1.fluid-statics': { route: 'line', label: 'Lesson 3: The Line' },
+      'phys1.fluid-flow': { route: 'squeeze', label: 'Lesson 4: The Squeeze' }
+    },
+    tracking: { gameId: 'float', questions: FLOAT }
   },
   {
     id: 'landing-zone',

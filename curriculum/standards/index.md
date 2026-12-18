@@ -168,6 +168,15 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax College Physics 2e, 10.4 Rotational Kinetic Energy: Work and Energy Revisited](https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited)
 - [OpenStax College Physics 2e, 10.5 Angular Momentum and Its Conservation](https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation)
 
+## Float
+
+- [F16: OpenStax College Physics 2e, 11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)
+- [OpenStax College Physics 2e, Ch. 11: Fluid Statics](https://openstax.org/books/college-physics-2e/pages/11-introduction-to-fluid-statics)
+- [OpenStax §11.4 Variation of Pressure with Depth in a Fluid](https://openstax.org/books/college-physics-2e/pages/11-4-variation-of-pressure-with-depth-in-a-fluid)
+- [OpenStax §11.5 Pascal’s Principle](https://openstax.org/books/college-physics-2e/pages/11-5-pascals-principle)
+- [OpenStax §11.7 Archimedes’ Principle](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle)
+- [OpenStax Ch. 12: Fluid Dynamics (§12.1 continuity, §12.2 Bernoulli, §12.4 viscosity)](https://openstax.org/books/college-physics-2e/pages/12-introduction-to-fluid-dynamics-and-its-biological-and-medical-applications)
+
 ## Panel Point
 
 - [Common Core: High School Geometry, Congruence (HSG-CO)](https://www.thecorestandards.org/Math/Content/HSG/CO/)

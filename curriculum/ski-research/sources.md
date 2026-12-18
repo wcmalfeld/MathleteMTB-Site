@@ -32,6 +32,25 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [Careers: O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
 - [Careers: O*NET 27-2022.00, Coaches and Scouts](https://www.onetonline.org/link/summary/27-2022.00)
 
+## Float
+
+- [F1, F2: Wu, Igci, Andreopoulos & Weinbaum (2006), Med Sci Sports Exerc 38(6) (abstract)](https://pubmed.ncbi.nlm.nih.gov/16775556/)
+- [F3: APS Division of Fluid Dynamics 2005 abstract](https://meetings-archive.aps.org/dfd/2005/am/11)
+- [F4: Judson & Doesken (1999), Colorado Climate Center](https://mountainscholar.org/handle/10217/169849)
+- [F5: UBC ATSC 113, newly fallen snow density](https://www.eoas.ubc.ca/courses/atsc113/snow/met_concepts/07-met_concepts/07b-newly-fallen-snow-density/)
+- [F6: USGS, Water Density](https://www.usgs.gov/special-topics/water-science-school/science/water-density)
+- [F7: FAO T0713E](https://www.fao.org/4/T0713E/T0713E0c.htm)
+- [F8: a snow-gun maker’s technical data](https://www.bachler.ch/en/Snowmaking/SnoTek)
+- [F9: a second maker’s info sheet](https://www.technoalpin.com/fileadmin/user_upload/Pdf/SnowRamp_Info.pdf)
+- [F10: Cypress Mountain, Snowmaking](https://www.cypressmountain.com/snowmaking)
+- [F11: Sipapu, Snowmaking at Sipapu](https://www.sipapu.ski/snowmaking-at-sipapu/)
+- [F12: Guidelines for Snowmobile Trail Groomer Operator Training (IASA, FHWA; NYS Parks)](https://www.parks.ny.gov/documents/recreation/snowmobiles/SnowmobileTrailGroomerOperatorTraining.pdf)
+- [F13: a groomer maker’s data sheet](https://www.pistenbully.com/_Resources/Persistent/a/8/9/7/a89723a64173f56b81bc6583094a1aa75e5ff8ab/Datenblatt_PistenBully_600_EN_AWB.pdf)
+- [F14: NASA Glenn, Earth Atmosphere Model (metric)](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html)
+- [F15: NIST SP 811, Appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8)
+- [Careers: a resort’s snowmaker listing](https://www.coolworks.com/red-lodge-mountain/job-details/2067-snowmaker)
+- [Careers: a resort’s groomer / mechanic listing](https://coolworks.com/red-lodge-mountain/job-details/2054-groomer-mechanic)
+
 ## Landing Zone
 
 - [F1–F9: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering](https://link.springer.com/article/10.1007/s12283-015-0182-6/fulltext.html)

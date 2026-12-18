@@ -43,6 +43,14 @@ const B = F.brakeChain({ finger: 50, lever: 2, dMaster: 10, dCaliper: 20, perSid
 ok('brakeChain: 100 N push → ×4 per piston → 800 N clamp → 800 N friction → 80 N·m → 160 N → 3.2 m/s²',
   near(B.push, 100) && near(B.pistonForce, 400) && near(B.clamp, 800) && near(B.friction, 800) && near(B.torque, 80) && near(B.tireForce, 160) && near(B.decel, 3.2) && near(B.pressureMPa, 100 / F.circleArea(10)), B);
 ok('brakeChain with no mass gives no deceleration', F.brakeChain({ finger: 1, lever: 1, dMaster: 1, dCaliper: 1, mu: 1, rPad: 1, rTire: 1 }).decel === undefined);
+ok('KGF_CM2_KPA is 98.0665 (NIST SP 811)', F.KGF_CM2_KPA === 98.0665);
+ok('voidFraction: 70 in 917 kg/m³ leaves 92.4% not solid; a solid has none', near(F.voidFraction(70, 917), 1 - 70 / 917) && F.voidFraction(917, 917) === 0);
+ok('submergedFraction: ice 917 in water 1000 floats 91.7% under', near(F.submergedFraction(917, 1000), 0.917));
+ok('holdPressure: 14 700 N on two 80 mm pistons is 1.462 MPa, and one piston needs twice that', near(F.holdPressure(14700, 80, 2), 14700 / (2 * F.circleArea(80))) && near(F.holdPressure(14700, 80, 1), 2 * F.holdPressure(14700, 80, 2)));
+const HC = F.hydraulicChain({ input: 300, dIn: 25, dOut: 75, n: 2, stroke: 90 });
+ok('hydraulicChain agrees with hydraulicForce and pistonTravel, and force × travel is the same in and out', near(HC.forceEach, F.hydraulicForce(300, 25, 75)) && near(HC.forceTotal, 2 * HC.forceEach) && near(HC.advantage, 18) && near(HC.travelEach, F.pistonTravel(90, 25, 75, 2)) && near(HC.volume, F.circleArea(25) * 90) && near(300 * 90, HC.forceTotal * HC.travelEach) && near(HC.pressureMPa, 300 / F.circleArea(25)), HC);
+ok('holdPressure inverts hydraulicChain: the pressure that holds the chain’s total force is the chain’s pressure', near(F.holdPressure(HC.forceTotal, 75, 2), HC.pressureMPa));
+ok('hydraulicChain defaults: one output piston, no stroke', (c => c.forceTotal === c.forceEach && c.volume === 0 && c.travelEach === 0)(F.hydraulicChain({ input: 100, dIn: 10, dOut: 20 })));
 
 // ---- flow
 ok('continuitySpeed: 10 → 2 cm² at 1 m/s is 5 m/s; the flow rates match', near(F.continuitySpeed(10, 1, 2), 5) && near(F.flowRate(10, 1), F.flowRate(2, F.continuitySpeed(10, 1, 2))));
