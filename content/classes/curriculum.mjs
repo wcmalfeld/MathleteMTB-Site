@@ -576,17 +576,17 @@ export const COURSES = [
           'Straight-line distance between two points on a trail map grid.',
           ['use-distance: Find the distance between two points', 'distance-and-pythagoras: Connect the distance formula to the Pythagorean theorem', 'perimeter-on-grid: Find perimeters on a grid']),
         T('midpoint-formula', 'Midpoint Formula', 'The midpoint of a segment and finding an endpoint from a midpoint.',
-          'Where to put an aid station halfway along a straight section on the map.',
+          'Race rules put an arrow 10 m before and 10 m after each junction, so on a straight the junction is their midpoint.',
           ['find-midpoint: Find the midpoint of a segment', 'find-endpoint: Find an endpoint from a midpoint', 'midpoint-applications: Use midpoints in problems']),
         T('slope-review', 'Slope Review', 'Slope from two points, and slopes of parallel and perpendicular lines.',
           'Trail grade is slope: rise over run.',
           ['calculate-slope: Calculate slope from two points', 'parallel-perpendicular-slopes: Use slopes of parallel and perpendicular lines', 'classify-with-slope: Classify figures using slope'],
           { prereq: ['alg1.slope-and-rate-of-change'] }),
         T('equations-of-lines', 'Equations of Lines', 'Write equations of lines, including parallel and perpendicular lines.',
-          null,
+          'A spectator crossing drawn straight across a race course is a perpendicular line, and it has an equation on the map.',
           ['write-line-equations: Write equations in slope-intercept and point-slope form', 'parallel-perpendicular-lines: Write equations of parallel and perpendicular lines', 'perpendicular-bisectors: Find perpendicular bisectors']),
         T('coordinate-proofs', 'Coordinate Proofs', 'Prove geometric properties with coordinates.',
-          null,
+          'Four stakes mark a race’s start box. Their coordinates can prove it’s a rectangle big enough for the rules.',
           ['place-figures: Place figures on a coordinate plane', 'prove-with-coordinates: Prove properties using distance, midpoint and slope', 'classify-on-grid: Classify triangles and quadrilaterals on a grid'])
       ] }
     ]

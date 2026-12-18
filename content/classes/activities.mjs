@@ -591,6 +591,10 @@ const cycleQuestionSkills = Object.fromEntries(Object.entries(cycleKinds()).map(
 import { questionKinds as runoffKinds, skillOf as runoffSkill } from '../../learning-lab/runoff/logic/questions.js';
 const runoffQuestionSkills = Object.fromEntries(Object.entries(runoffKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(runoffSkill))]]));
 
+// Lap Map (Geometry Unit 9): tracked ideas are the unit's skill ids themselves (learning-lab/lap-map/logic/questions.js).
+import { questionKinds as lapMapKinds, skillOf as lapMapSkill } from '../../learning-lab/lap-map/logic/questions.js';
+const lapMapQuestionSkills = Object.fromEntries(Object.entries(lapMapKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(lapMapSkill))]]));
+
 // Frame by Frame (Physics Unit 2, Kinematics): tracked ideas map to phys1.<topic>.<skill> (learning-lab/frame-by-frame/logic/questions.js).
 import { questionKinds as fbfKinds, skillOf as fbfSkill } from '../../learning-lab/frame-by-frame/logic/questions.js';
 const FRAME_BY_FRAME = Object.fromEntries(Object.entries(fbfKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(fbfSkill))]]));
@@ -1594,6 +1598,37 @@ export const ACTIVITIES = [
       'geo.three-dimensional-geometry': { route: 'drawings', label: 'Lesson 5: The Drawings' }
     },
     tracking: { gameId: 'runoff', questions: runoffQuestionSkills }
+  },
+  {
+    id: 'lap-map',
+    title: 'Lap Map',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/lap-map/',
+    image: null,
+    home: 'geo.distance-formula',
+    leadsOn: ['geo.midpoint-formula', 'geo.slope-review', 'geo.equations-of-lines', 'geo.coordinate-proofs'],
+    summary: 'Race-Day Venue: map a fictional cross-country race venue on a grid. Measure the lap with the distance formula, place junction arrows with midpoints, read each section’s heading as a slope, write the equations of spectator crossings drawn perpendicular to the course, and prove the start box is a rectangle of the right size. Ends with a printable Venue Map Sheet.',
+    objectives: [
+      'Find distances between points on a grid with the distance formula, and connect it to the Pythagorean theorem',
+      'Find midpoints, and find a missing endpoint from a midpoint',
+      'Find slopes from two points and use them to spot parallel and perpendicular lines and classify figures',
+      'Write equations of lines, including parallel and perpendicular lines and perpendicular bisectors',
+      'Place figures on the coordinate plane and prove properties with distance, midpoint and slope'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '3 hours (5 lessons)',
+    parts: ['5 lessons', 'Grid reader', 'Arrow placer', 'Slope probe', 'Crossing tool', 'Proof bench', 'Venue Mapper (15)', 'Venue Map Sheet'],
+    skills: [...new Set(Object.values(lapMapQuestionSkills).flat())],
+    stages: {
+      'geo.distance-formula': { route: 'lap', label: 'Lesson 1: The Lap' },
+      'geo.midpoint-formula': { route: 'arrows', label: 'Lesson 2: The Arrows' },
+      'geo.slope-review': { route: 'headings', label: 'Lesson 3: The Headings' },
+      'geo.equations-of-lines': { route: 'crossings', label: 'Lesson 4: The Crossings' },
+      'geo.coordinate-proofs': { route: 'start-box', label: 'Lesson 5: The Start Box' }
+    },
+    tracking: { gameId: 'lap-map', questions: lapMapQuestionSkills }
   },
   {
     id: 'trailhead-count',

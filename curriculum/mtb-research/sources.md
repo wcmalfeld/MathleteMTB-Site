@@ -153,6 +153,15 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 19-4071.00, Forest and Conservation Technicians](https://www.onetonline.org/link/summary/19-4071.00)
 - [O*NET 45-4011.00, Forest and Conservation Workers](https://www.onetonline.org/link/summary/45-4011.00)
 
+## Lap Map
+
+- [USGS Fact Sheet 077-01, The Universal Transverse Mercator (UTM) Grid (F1–F4)](https://pubs.usgs.gov/fs/2001/0077/report.pdf)
+- [UCI Cycling Regulations, Part 4: Mountain Bike, 2026 edition (F6–F13)](https://assets.ctfassets.net/761l7gh5x5an/6qYIYIddcAPjN248n7tVDI/952938d168fc58dff91242d076230446/4-MTB-20260101-E.pdf)
+- [2024 UCI Mountain Bike World Championships, Pal Arinsal: Communiqué n°14, XCO Race configuration (F15)](https://events.palarinsal.com/sites/default/files/2024-08/2024_UCI_MTB_WCH_Pal_Arinsal_C14_XCO_Race_Configuration.pdf)
+- [Texas Department of Transportation, Roadway Design Manual §18.5.5 (F17)](https://www.txdot.gov/manuals/des/rdw/chapter-18-bicycle-facilities-/18-5-intersections-and-crossings/18-5-5-mid-block-shared-use-path-crossings.html)
+- [US Bureau of Labor Statistics, Cartographers and Photogrammetrists](https://www.bls.gov/ooh/architecture-and-engineering/cartographers-and-photogrammetrists.htm)
+- [US Bureau of Labor Statistics, Surveying and Mapping Technicians](https://www.bls.gov/ooh/architecture-and-engineering/surveying-and-mapping-technicians.htm)
+
 ## Trailhead Count
 
 - [Duluth Traverse 2021 Summer Visitor Profile, Parks & Trails Council of Minnesota (F1–F7)](https://duluthmn.gov/media/13011/duluth-traverse-visitor-profile-2021.pdf)

@@ -1,0 +1,166 @@
+/* ============================================================
+   Lap Map: Race-Day Venue (Mathlete MTB, Geometry, Coordinate Geometry): a
+   fictional XCO race venue on a map grid. Dark Mathlete Lab ground with the
+   green accent; the map sits on a light map sheet. Loaded after the lesson
+   kit, its mission-shell styles, the Dream Line styles (workbench, badges,
+   tutor panel) and Map the Line's (tables). Everything is scoped under
+   .lapmap.
+   Lines differ by dash, weight and label, never by colour alone: the lap is
+   solid and thick, the cut-through long-dashed, crossings short-dashed,
+   the chosen segment thick with its legs dotted, highlighted sections
+   thick and dash-dotted with a text label.
+   ============================================================ */
+/* The text font may not have √, ≈, ⟂, ∥, Δ, ², ₁, ₂ or − in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Lap Map Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+221A, U+2248, U+27C2, U+2225, U+0394, U+00B2, U+2081, U+2082, U+2083, U+2084, U+2192, U+2260, U+2212, U+00D7, U+00F7;
+}
+.lapmap {
+  --f-body: 'Lap Map Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Lap Map Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07); --tint: rgba(237, 239, 234, 0.05);
+  --orange: #47DD2C; --gold: #E8BC4E; --paper: #F4F1E8; --line: #23313A; --hi: #C2410C; --course: #1F5130; --water: #1D5C8C;
+  background: var(--bg);
+}
+.lapmap .ls-logo span { color: var(--orange); }
+
+/* ---------- shared bits ---------- */
+.lapmap .lm-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); margin: 10px 0; }
+.lapmap .lm-tile { padding: 10px 12px; background: var(--deep); border: 1px solid rgba(71, 221, 44, 0.3); border-radius: 8px; min-width: 0; }
+.lapmap .lm-tile.is-on { border-width: 2px; border-color: var(--orange); }
+.lapmap .lm-tile.is-warn { border: 2px dashed var(--gold); }
+.lapmap .lm-tile p { margin: 0; overflow-wrap: anywhere; }
+.lapmap .lm-tile-k { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.02em; text-transform: none; color: var(--orange); }   /* never upper-cased: d, Δx and x₁ keep their case */
+.lapmap .lm-tile-v { font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: break-word; }
+.lapmap .lm-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--orange); background: rgba(71, 221, 44, 0.07); }
+.lapmap .lm-note { margin: 4px 0; }
+.lapmap .lm-notes p { overflow-wrap: anywhere; }
+.lapmap .lm-facts { margin: 10px 0 0; }
+.lapmap .lm-recap { margin: 6px 0 0; }
+.lapmap .lm-sub { margin: 18px 0 4px; }
+.lapmap .lm-pair { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: center; justify-items: center; margin: 10px 0; }
+.lapmap .lm-pair > p { grid-column: 1 / -1; }
+.lapmap .lm-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.lapmap .lm-pad { display: block; max-width: 800px; margin: 8px 0; overflow-x: auto; }
+.lapmap .lm-desc { margin-top: 8px; }
+.lapmap .lm-live, .lapmap .lm-tool { min-width: 0; }
+.lapmap .lm-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.lapmap .lm-pickers { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; align-items: flex-end; }
+.lapmap .lm-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lapmap .lm-input { min-height: 44px; min-width: 120px; max-width: 100%; width: 100%; box-sizing: border-box; font: inherit; font-family: var(--f-mono); color: var(--ink); background: var(--deep); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 10px; }
+.lapmap .lm-input--n { width: 7em; min-width: 0; }
+.lapmap .lm-input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lapmap .lm-segbox { margin: 6px 0; }
+.lapmap .lm-seglabel { margin: 0 0 4px; color: var(--soft); }
+.lapmap .lm-pins { margin: 6px 0; padding-left: 22px; }
+.lapmap .lm-pin { min-height: 44px; }
+.lapmap [aria-pressed="true"] { outline: 2px solid var(--orange); outline-offset: 1px; font-weight: 700; }
+.lapmap .ls-seg { min-height: 44px; }
+.lapmap button:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Touch targets (B7): the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.lapmap .ls-top .ls-back, .lapmap .ls-skip, .lapmap .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.lapmap .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.lapmap .ls-range { min-height: 44px; }
+
+/* ---------- the map (a light map sheet) ---------- */
+.lapmap .lm-draw { display: block; width: 100%; max-width: 788px; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.lapmap .lm-draw--small { max-width: 240px; }
+.lapmap .lm-bg { fill: var(--paper); }
+.lapmap .lm-gridline { stroke: rgba(35, 49, 58, 0.2); stroke-width: 1; }
+.lapmap .lm-axis { stroke: rgba(35, 49, 58, 0.55); stroke-width: 1.5; }
+.lapmap .lm-axis-t { fill: #101A20; font-family: var(--f-mono); font-size: 12px; text-anchor: middle; }
+.lapmap .lm-t-end { text-anchor: end; }
+.lapmap .lm-t-start { text-anchor: start; }
+.lapmap .lm-t-mid { text-anchor: middle; }
+.lapmap .lm-north { fill: #101A20; }
+.lapmap .lm-lap { fill: rgba(31, 81, 48, 0.08); stroke: var(--course); stroke-width: 4; stroke-linejoin: round; }
+.lapmap .lm-cut { stroke: var(--course); stroke-width: 3; stroke-dasharray: 14 6; }
+.lapmap .lm-box { fill: rgba(232, 188, 78, 0.3); stroke: #101A20; stroke-width: 1.5; }
+.lapmap .lm-cross { stroke: #101A20; stroke-width: 2; stroke-dasharray: 4 3; }
+.lapmap .lm-pt { fill: var(--paper); stroke: #101A20; stroke-width: 2; }
+.lapmap .lm-pt.is-on { fill: #101A20; }
+.lapmap .lm-pt.is-mid { fill: var(--gold); stroke-width: 2.5; }
+.lapmap .lm-pt.is-centre { fill: var(--paper); stroke: var(--hi); stroke-width: 3; }
+.lapmap .lm-pt-t { fill: #101A20; font-family: var(--f-mono); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.lapmap .lm-small { font-size: 11px; }
+.lapmap .lm-arrowpt { fill: var(--hi); }
+.lapmap .lm-seg { stroke: #101A20; stroke-width: 3.5; stroke-linecap: round; }
+.lapmap .lm-leg { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 2 4; }
+.lapmap .lm-leg-t { fill: var(--hi); font-family: var(--f-mono); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.lapmap .lm-right { fill: none; stroke: var(--hi); stroke-width: 1.5; }
+.lapmap .lm-right--cross { stroke: #101A20; }
+.lapmap .lm-sec-t { fill: var(--course); font-family: var(--f-mono); font-size: 11px; font-style: italic; text-anchor: middle; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.lapmap .lm-hi { stroke: var(--water); stroke-width: 7; stroke-dasharray: 16 4 3 4; stroke-linecap: round; opacity: 0.85; }
+.lapmap .lm-hi-t { fill: var(--water); font-family: var(--f-mono); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.lapmap .lm-walk { stroke: var(--hi); stroke-width: 6; stroke-linecap: round; opacity: 0.7; }
+.lapmap .lm-line { stroke: var(--water); stroke-width: 2.5; stroke-dasharray: 10 5; }
+.lapmap .lm-line--cross { stroke-dasharray: 4 3; stroke-width: 3; }
+.lapmap .lm-line-t { fill: var(--water); font-family: var(--f-mono); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; }
+.lapmap .lm-shape { fill: rgba(232, 188, 78, 0.35); stroke: #101A20; stroke-width: 2.5; stroke-linejoin: round; }
+.lapmap .lm-ghost { fill: none; stroke: #101A20; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.lapmap .lm-move { stroke: var(--hi); stroke-width: 2; stroke-dasharray: 8 4; }
+.lapmap .lm-move-end { fill: var(--hi); }
+.lapmap .lm-profile { fill: none; stroke: var(--course); stroke-width: 4; stroke-linejoin: round; }
+
+/* ---------- opening art ---------- */
+.lapmap .lm-open-fig { margin: 0; }
+.lapmap .lm-open-fig figcaption { margin-top: 6px; }
+.lapmap .lm-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); border: 1px solid rgba(71, 221, 44, 0.35); border-radius: 6px; }
+.lapmap .lm-open-notes { margin-top: 12px; }
+
+/* ---------- the Venue Map Sheet ---------- */
+.lapmap .lm-vms, .lapmap .lm-vms * { min-width: 0; }
+.lapmap .lm-vms section { margin: 14px 0; }
+.lapmap .lm-vms > .lm-noprint { margin-bottom: 18px; }
+.lapmap .lm-vms td, .lapmap .lm-vms th { overflow-wrap: anywhere; }
+.lapmap .lm-vms-top { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; }
+.lapmap .lm-vms-map .lm-draw { max-width: 100%; }
+.lapmap .lm-vms-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.lapmap .lm-vms-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.lapmap .lm-vms-note { margin: 8px 0; }
+.lapmap .lm-vms-note-h { margin: 0; font-weight: 600; }
+.lapmap .lm-sources a { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .lapmap .lm-axis-t, .lapmap .lm-leg-t, .lapmap .lm-line-t, .lapmap .lm-hi-t { font-size: 15px; }
+  .lapmap .lm-pt-t { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lapmap .lm-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): the map beside three blocks, two more blocks, the written answers, the sources and the disclaimers. */
+@page { size: letter; margin: 0.35in; }
+@media print {
+  .lapmap .ls-top, .lapmap .ms-crumbs, .lapmap .ls-section-foot, .lapmap .lm-noprint, .lapmap .ms-mission > .ls-section-head, .lapmap .ls-skip { display: none; }
+  .lapmap, .lapmap .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .lapmap, .lapmap .ls-wrap, .lapmap .ls-main, .lapmap .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .lapmap .lm-vms, .lapmap .lm-vms h2, .lapmap .lm-vms h3, .lapmap .lm-vms p, .lapmap .lm-vms b, .lapmap .lm-vms span, .lapmap .lm-vms th, .lapmap .lm-vms td, .lapmap .lm-vms a, .lapmap .lm-vms li, .lapmap .lm-vms .ls-kicker, .lapmap .lm-vms .ls-small { color: #000 !important; }
+  .lapmap .lm-vms h2 { font-size: 14pt; margin: 0 0 2px; }
+  .lapmap .lm-vms h3 { font-size: 10pt; margin: 2px 0 2px; }
+  .lapmap .lm-vms p, .lapmap .lm-vms th, .lapmap .lm-vms td, .lapmap .lm-vms li { font-size: 8pt; line-height: 1.15; }
+  .lapmap .lm-vms section { margin: 4px 0 0; break-inside: avoid; }
+  .lapmap .lm-vms-top { grid-template-columns: 3.1in 1fr; gap: 0.15in; }
+  .lapmap .lm-vms-top .lm-vms-grid { grid-template-columns: 1fr; gap: 0.06in; }
+  .lapmap .lm-vms-grid { grid-template-columns: 1fr 1fr; gap: 0.1in 0.2in; }
+  .lapmap .lm-vms-block { background: none; border: 1px solid #000; padding: 3px 6px; break-inside: avoid; }
+  .lapmap .lm-vms .lm-draw { background: #fff; border: 1px solid #000; }
+  .lapmap .lm-vms .lm-bg { fill: #fff; }
+  .lapmap .lm-vms .lm-lap, .lapmap .lm-vms .lm-cut { stroke: #000; }
+  .lapmap .lm-vms .lm-box { fill: #ddd; }
+  .lapmap .lm-vms .ls-small, .lapmap .lm-vms .ls-kicker { font-size: 7.5pt; }
+  .lapmap .lm-vms .ls-table-wrap { overflow: visible; }
+  .lapmap .lm-vms .ls-table th, .lapmap .lm-vms .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .lapmap .lm-vms .ls-table td *, .lapmap .lm-vms .ls-table th * { font-size: inherit; }
+  .lapmap .lm-vms-notes { columns: 2; column-gap: 0.2in; }
+  .lapmap .lm-vms-notes h3 { column-span: all; }
+  .lapmap .lm-vms-note { margin: 0 0 3px; break-inside: avoid; }
+  /* Five answers share the page: each prints up to five whole lines, ending in … if longer (the full text stays on screen and in the report). */
+  .lapmap .lm-vms .lm-written { font-size: 7.5pt; line-height: 1.15; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .lapmap .lm-vms .lm-sources li { margin: 0; font-size: 7pt; }
+  .lapmap .lm-vms .lm-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 4px; }
+  .lapmap .lm-vms .lm-notes p { font-size: 7pt; line-height: 1.12; margin: 0 0 2px; }
+}

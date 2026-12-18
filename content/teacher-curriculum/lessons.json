@@ -3755,75 +3755,80 @@
  },
  {
   "id": "geo.properties-of-quadrilaterals",
-  "title": "The Shape of a Tabletop",
-  "hook": "Which quadrilateral is a jump?",
+  "title": "One Shape, Many Names",
+  "hook": "A square is a rectangle, a rhombus and a parallelogram all at once. Which name do you give it, and what does each name promise?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students classify quadrilaterals, explain how the types are related, and use the properties of trapezoids and kites, starting from the trapezoid profile of a tabletop jump.",
+  "summary": "Students sort quadrilaterals into a family tree and give each its most exact name, from its sides, angles and parallel sides or from its corners on a grid, then use the midsegment and angles of a trapezoid and the diagonals of a kite, ready for Lesson 1, Sorting the Sign Shapes, in the Wayfinder lab.",
   "standards": [
-   "HSG-CO.C.11",
-   "HSG-MG.A.1",
-   "HSG-GPE.B.7"
+   "5.G.B.3",
+   "5.G.B.4",
+   "HSG-GPE.B.4",
+   "HSG-MG.A.1"
   ],
   "image": null,
   "objectives": [
-   "Classify quadrilaterals by their sides, angles and parallel sides.",
-   "Explain how parallelograms, rectangles, rhombuses, squares, trapezoids and kites are related.",
-   "Use the trapezoid midsegment and isosceles trapezoid properties.",
-   "Use the properties of kites."
+   "Give a quadrilateral its most exact name (square, rectangle, rhombus, parallelogram, trapezoid, isosceles trapezoid or kite) from its sides, angles and parallel sides, including from its corners on a grid.",
+   "Explain how the families are related, and which properties a shape gets from the families above it.",
+   "Use a trapezoid’s midsegment and the angles along its legs, and an isosceles trapezoid’s equal base angles, legs and diagonals.",
+   "Use a kite’s diagonals: they cross at right angles, only one is cut in half, and the area is half their product."
   ],
-  "question": "How are all the four-sided shapes related, and which one is a tabletop jump?",
+  "question": "If a shape belongs to a family, what does it get for free?",
   "mtb": {
    "text": [
-    "A tabletop jump has a sloped takeoff, a flat deck and a sloped landing: its side view is an isosceles trapezoid (if both faces have the same slope). Builders design the deck and base lengths, and the midsegment tells them the width halfway up for the dirt estimate.",
-    "Many trail features are quadrilaterals: rectangular skills pads, parallelogram suspension linkages, kite-shaped gussets on frames."
+    "Real signs speak in shapes. The U.S. sign manual (the MUTCD) keeps the diamond for warnings, the rectangle (including the square) for regulatory, guide and warning signs, and the trapezoid for recreation guide signs. Trail-difficulty symbols use a circle, a square, and the same square turned on its corner.",
+    "In tonight’s lab, students design the signs for a fictional trail network and sort every sign into the quadrilateral family tree. The Basin Loop, its trail association and its markers are fictional; the sign shapes and off-road sign sizes follow the U.S. sign manual (the MUTCD)."
    ],
    "pairs": [
     [
-     "Isosceles trapezoid",
-     "Tabletop jump profile"
+     "A square turned on its corner",
+     "A warning “diamond”, or the black diamond next to the blue square."
     ],
     [
-     "Bases",
-     "Deck length and base length"
+     "An isosceles trapezoid",
+     "The side view of a tabletop jump (simplified), or a recreation guide sign."
     ],
     [
-     "Legs",
-     "Takeoff and landing faces"
-    ],
-    [
-     "Midsegment",
-     "Average width, used to estimate dirt"
+     "The midsegment",
+     "The width halfway up a trapezoid-shaped jump or sign."
     ]
    ]
   },
   "activity": {
-   "kind": "problem",
+   "kind": "classroom",
    "tool": null,
-   "title": "Design a Tabletop Jump",
-   "objective": "Model a tabletop jump as an isosceles trapezoid and compute its key measurements.",
+   "title": "Fold and test",
+   "objective": "Find, by folding and measuring, which quadrilaterals have a line of symmetry and what their diagonals do.",
    "materials": [
-    "Graph paper",
-    "Ruler and protractor",
-    "Calculator"
+    "Four paper shapes per pair, traced from the templates in the teacher notes onto 1 cm grid paper and cut out",
+    "Rulers",
+    "A table on the board: shape, fold lines, diagonals cut in half?, diagonals equal?, diagonals at right angles?"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wayfinder",
+   "minutes": 30,
+   "assign": "Do Lesson 1, Sorting the Sign Shapes, in Wayfinder, then its knowledge check and independent practice (new sign blanks), up to the Shape Sorter badge: about 30 minutes in all. The lesson ends with one written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the shape sorter drops each sign into the family tree and says which property is missing when it doesn’t fit; a length that is a square root can be typed exactly (as 3√11, or 3sqrt(11) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two or three, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: the Basin Loop is a fictional trail network, and you are designing its signs; a guide sign is a trapezoid-shaped sign that shows the way; the plaque is the small rectangle that goes under a warning sign; the warning diamond is a square sign hung with one corner down; the arrow marker is the network’s kite-shaped trail marker; the blue square and the black diamond are trail-difficulty symbols; a sign blank is a sign before it is printed; on the design grid, 1 unit is 1 inch, and in means inches; the overhang is how far the long base sticks out past the short one at each end; the MUTCD is the U.S. sign manual.",
+   "why": "Students sort a fictional trail network’s signs into the quadrilateral family tree, and use trapezoid and kite properties on its guide sign and arrow marker: today’s lesson on new shapes."
   }
  },
  {
   "id": "geo.parallelograms",
-  "title": "The Four-Bar Linkage",
-  "hook": "How does a suspension link keep its shape while it moves?",
+  "title": "Properties One Way, Proofs the Other",
+  "hook": "If a shape is a parallelogram, you know a lot about it. But which single fact is enough to prove that a shape is one?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students use the side, angle and diagonal properties of parallelograms, prove a quadrilateral is a parallelogram, check parallelograms on a coordinate grid, and model a moving four-bar linkage.",
+  "summary": "Students use a parallelogram’s sides, angles and diagonals, including in equations, learn the facts that prove a shape is a parallelogram and the ones that don’t, and test shapes on a grid with slopes and midpoints, ready for Lesson 2, The Slash Marker, in the Wayfinder lab.",
   "standards": [
    "HSG-CO.C.11",
    "HSG-GPE.B.4",
@@ -3831,241 +3836,255 @@
   ],
   "image": null,
   "objectives": [
-   "Use the properties of parallelograms to find sides, angles and diagonals.",
-   "Prove that a quadrilateral is a parallelogram.",
-   "Check whether a quadrilateral is a parallelogram on a coordinate grid.",
-   "Explain why a parallelogram linkage keeps opposite sides parallel as it moves."
+   "Use the properties of a parallelogram (opposite sides equal, opposite angles equal, consecutive angles adding to 180°, diagonals bisecting each other) to find sides, angles and diagonal pieces, including by solving an equation.",
+   "Decide whether a given fact proves that a quadrilateral is a parallelogram, and give a counterexample when it doesn’t.",
+   "Test a shape on a grid with slopes or with the midpoints of its diagonals, and find the fourth corner of a parallelogram.",
+   "Find a parallelogram’s area from its base and its height, not its slanted side."
   ],
-  "question": "What has to be true for four bars to always form a parallelogram?",
+  "question": "Which facts about a shape are enough to prove it is a parallelogram?",
   "mtb": {
    "text": [
-    "Many rear suspension designs are four-bar linkages: the front triangle, two links and the rear triangle pivot together. When opposite bars are equal, the linkage is a parallelogram and the rear piece moves up and down without tilting.",
-    "Real designs usually change the bar lengths slightly on purpose, so the shape changes as the suspension compresses; that tunes how the bike pedals and brakes."
+    "Parallelograms show up wherever a straight edge is slid sideways and stays parallel: a slanted stripe on a sign, a leaning panel, a ramp’s side seen at a slant.",
+    "In tonight’s lab, students design a slanted, parallelogram-shaped trail marker on a grid, prove that it really is a parallelogram, and find what went wrong with a draft that isn’t. The Basin Loop, its trail association and its markers are fictional; the sign shapes and off-road sign sizes follow the U.S. sign manual (the MUTCD)."
    ],
    "pairs": [
     [
-     "Parallelogram",
-     "A linkage with equal opposite bars"
+     "Equal slopes on opposite sides",
+     "The marker’s slanted edges run exactly parallel, so the stripe looks even."
     ],
     [
-     "Opposite sides stay parallel",
-     "The connecting bar doesn’t rotate"
+     "Diagonals with the same midpoint",
+     "A quick check that a drawn marker really is a parallelogram."
     ],
     [
-     "Consecutive angles supplementary",
-     "One pivot angle opens as its neighbour closes"
-    ],
-    [
-     "Diagonals bisect",
-     "A check builders can measure"
+     "Base times height",
+     "The paint or sheet needed for the marker, using its height, not its slanted edge."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Suspension Linkage Lab",
-   "objective": "Build and measure a parallelogram four-bar linkage to see which properties stay true as it moves.",
+   "title": "Frames that move",
+   "objective": "Find which parallelogram properties stay true as a frame leans, and what changes.",
    "materials": [
-    "Card strips: two 12 cm and two 8 cm per pair, plus one extra 10 cm strip",
-    "Paper fasteners",
-    "Protractor and ruler"
+    "Per pair: four card strips (two 15 cm and two 10 cm) with a hole 1 cm from each end, four paper fasteners, two lengths of string",
+    "Protractors and rulers"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wayfinder",
+   "minutes": 30,
+   "assign": "Do Lesson 2, The Slash Marker, in Wayfinder, then its knowledge check and independent practice (new marker drafts), up to the Slash Prover badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: to place a point on the design grid, tap where it goes (tap it again to remove it), or move with the arrow keys and press Enter; 1 unit on the grid is 1 inch; a length that is a square root can be typed exactly (as 3√11, or 3sqrt(11) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two or three, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: the slash marker is the fictional trail network’s slanted, parallelogram-shaped marker; a draft is a first try at a design that may need fixing; on the design grid, 1 unit is 1 inch.",
+   "why": "Students design a parallelogram-shaped marker on a grid, prove it is a parallelogram with slopes, lengths and midpoints, and find what went wrong with a draft: today’s lesson on a new shape."
   }
  },
  {
   "id": "geo.rectangles-and-rhombuses",
-  "title": "Square the Skills Area",
-  "hook": "How do builders know a corner is square?",
+  "title": "Square in Every Sense",
+  "hook": "Four sides can measure exactly right and the corners still be wrong. Two more measurements tell you for sure.",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students use the properties of rectangles, rhombuses and squares, especially their diagonals, and apply the “equal diagonals” check that builders use to lay out a square-cornered skills area.",
+  "summary": "Students use the diagonals of rectangles, rhombuses and squares: equal diagonals to test a rectangle, half-diagonals to find a rhombus’s side and area, and a square’s diagonal of side × √2 to hang a square on its corner, ready for Lesson 3, Square and True, in the Wayfinder lab.",
   "standards": [
    "HSG-CO.C.11",
-   "HSG-GPE.B.4",
-   "HSG-MG.A.3"
+   "8.G.B.7",
+   "7.G.B.6"
   ],
   "image": null,
   "objectives": [
-   "Use the properties of rectangles, including congruent diagonals.",
-   "Use the properties of rhombuses, including perpendicular diagonals that bisect the angles.",
-   "Use the properties of squares.",
-   "Decide which special parallelogram a quadrilateral is from its diagonals or coordinates."
+   "Use a rectangle’s equal diagonals to find a diagonal, the distance from a corner to the centre, and whether a shape with the right sides is a true rectangle.",
+   "Use a rhombus’s diagonals, which cross at right angles, bisect each other and bisect its corners, to find a side, an angle and the area.",
+   "Use a square’s diagonal, side × √2, including the height of a square hung on its corner.",
+   "Give the most exact name from a parallelogram’s diagonals: equal, perpendicular, or both."
   ],
-  "question": "How can measuring two diagonals tell you whether four corners are square?",
+  "question": "What do the diagonals tell you that the sides can’t?",
   "mtb": {
    "text": [
-    "Pump tracks, skills pads, bike-wash platforms and start ramps are laid out with string and pegs. Builders make sure corners are square by measuring the diagonals: equal diagonals mean a rectangle.",
-    "The same check works for a rectangular bike rack base or a wooden ramp deck."
+    "A sign blank should be a true rectangle. Measuring both diagonals is a quick test: if they match, the corners are right angles. Warning signs in the U.S. sign manual (the MUTCD) are diamonds: squares hung on their points.",
+    "In tonight’s lab, students check sign blanks for square, find how tall a warning diamond stands on its post, and work out a rhombus-shaped marker. The Basin Loop, its trail association and its markers are fictional; the sign shapes and off-road sign sizes follow the U.S. sign manual (the MUTCD)."
    ],
    "pairs": [
     [
-     "Congruent diagonals",
-     "A square-cornered skills pad"
+     "Equal diagonals",
+     "A blank, a frame or a taped-out area that is truly rectangular."
     ],
     [
-     "Perpendicular diagonals",
-     "A rhombus-shaped feature or gusset"
+     "A square’s diagonal, side × √2",
+     "How tall a diamond sign stands when hung on its point."
     ],
     [
-     "Square",
-     "A pad that’s square in both senses"
-    ],
-    [
-     "Coordinate check",
-     "Laying out from a site plan"
+     "A rhombus’s half-diagonals",
+     "The side of a diamond-shaped marker that isn’t square."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Lay Out the Skills Pad",
-   "objective": "Lay out a rectangle and use the diagonal check to make its corners square.",
+   "title": "Square the corners",
+   "objective": "Use the diagonals to test and fix a rectangle laid out on the floor.",
    "materials": [
-    "String and four pegs (outside) or masking tape (inside)",
-    "Tape measures",
-    "Recording sheet"
+    "Masking tape and a tape measure (or a 3 m string marked every 10 cm) per group",
+    "Floor space, about 3 m by 2 m per group",
+    "One pre-taped shape for the teacher: a parallelogram with sides 2 m and 1.5 m and diagonals of about 2.45 m and 2.56 m"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wayfinder",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Square and True, in Wayfinder, then its knowledge check and independent practice (new blanks), up to the Square and True badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: a length that is a square root can be typed exactly (as 3√11, or 3sqrt(11) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; one question asks for feet, so change inches to feet first (12 in = 1 ft); in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two or three, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: a blank is a sign before it is printed, cut from sheet; a true rectangle has four right angles, and an out-of-square one doesn’t; the plaque is the small rectangle under a warning sign, and the map board is the large rectangle at the trailhead; the warning diamond is a square sign hung on its point on a post; the rhombus marker is a diamond-shaped marker that isn’t square; the diagonal tester lets you change a shape and watch its diagonals; tags such as F7 point to the lab’s list of sources.",
+   "why": "Students check sign blanks for square with their diagonals, find how tall a warning diamond stands, and work out a rhombus-shaped marker: today’s lesson on new signs."
   }
  },
  {
   "id": "geo.regular-polygons",
-  "title": "The Chainring Polygon",
-  "hook": "Where do 32 teeth sit?",
+  "title": "Equal All the Way Round",
+  "hook": "A shape with every side equal can still be lopsided. What does it take to be regular, and how do you find the area of one?",
   "minutes": 50,
   "grade": null,
   "status": "published",
-  "summary": "Students name and classify polygons, find interior, exterior and central angles of regular polygons, and find their areas with the apothem, using a chainring as a regular polygon.",
+  "summary": "Students name polygons and decide which are regular, find the interior, exterior and central angles of a regular polygon, and find its area as half the perimeter times the apothem, including a regular octagon cut from a square, ready for Lesson 4, The STOP Octagon, in the Wayfinder lab.",
   "standards": [
-   "HSG-CO.A.3",
-   "HSG-MG.A.1",
-   "HSG-C.A.3"
+   "7.G.B.5",
+   "7.G.B.6",
+   "HSG-CO.D.13",
+   "HSG-MG.A.1"
   ],
   "image": null,
   "objectives": [
-   "Name polygons and classify them as regular or irregular, convex or concave.",
-   "Find the interior, exterior and central angles of a regular polygon.",
-   "Find the area of a regular polygon using $A = \\frac{1}{2}aP$.",
-   "Model a chainring as a regular polygon."
+   "Name a polygon from its number of sides (up to the dodecagon, and an n-gon in general), and decide whether it is regular: all sides equal and all angles equal.",
+   "Find each interior, exterior and central angle of a regular polygon, and explain why the exterior and central angles are both 360° ÷ n.",
+   "Find the area of a regular polygon as ½ × perimeter × apothem, getting the apothem from a special right triangle, from half the width, or as a given measurement.",
+   "Find the corner cut that turns a square into a regular octagon, and check the octagon’s area another way."
   ],
-  "question": "Why do the teeth of a chainring sit exactly at the corners of a regular polygon?",
+  "question": "Why does every regular polygon split into equal triangles from its centre, and what does that tell you?",
   "mtb": {
    "text": [
-    "A chainring’s teeth are evenly spaced around a circle, so they sit at the vertices of a regular polygon. The chain’s links, all the same length, sit on that polygon as the chain wraps.",
-    "The more teeth, the closer the polygon is to a circle. Engineers even talk about “chordal action”: the chain rising and falling slightly because it rides a polygon, not a true circle."
+    "Some sign shapes are reserved. The U.S. sign manual (the MUTCD) keeps the octagon for STOP and the downward-pointing equilateral triangle for YIELD, and signs for bicycles follow the same shape rules. Both are regular polygons.",
+    "In tonight’s lab, students cut a STOP sign from a square for the place where a fictional trail network meets the road, and find the areas of its other regular signs. The Basin Loop, its trail association and its markers are fictional; the sign shapes and off-road sign sizes follow the U.S. sign manual (the MUTCD)."
    ],
    "pairs": [
     [
-     "Regular $n$-gon",
-     "A chainring or cog with $n$ teeth"
+     "A regular octagon",
+     "The STOP sign where a trail meets a road."
     ],
     [
-     "Central angle",
-     "Angle between neighbouring teeth"
+     "An equilateral triangle",
+     "The YIELD sign, point down."
     ],
     [
-     "Side length",
-     "The chain pitch (12.7 mm, half an inch)"
-    ],
-    [
-     "More sides",
-     "A smoother, rounder ring"
-    ]
-   ]
-  },
-  "activity": {
-   "kind": "problem",
-   "tool": null,
-   "title": "Chainring Geometry",
-   "objective": "Model chainrings and cogs as regular polygons and compute their angles and perimeters.",
-   "materials": [
-    "A real chainring or cog (optional)",
-    "Calculator",
-    "Chain pitch: 12.7 mm"
-   ]
-  },
-  "counts": {
-   "stages": 5,
-   "guided": 4,
-   "practice": 9,
-   "exit": 4
-  }
- },
- {
-  "id": "geo.interior-and-exterior-angles",
-  "title": "Ride the Polygon Loop",
-  "hook": "How much do you turn on a full lap?",
-  "minutes": 50,
-  "grade": null,
-  "status": "published",
-  "summary": "Students derive the polygon interior angle sum $(n - 2) \\cdot 180°$ by splitting polygons into triangles, discover the 360° exterior angle sum by “riding” a loop, and find the number of sides from an angle measure.",
-  "standards": [
-   "HSG-CO.C.10",
-   "HSG-MG.A.1",
-   "8.G.A.5"
-  ],
-  "image": null,
-  "objectives": [
-   "Find the interior angle sum of any polygon using $(n - 2) \\cdot 180°$.",
-   "Use the fact that the exterior angles of a convex polygon add to 360°.",
-   "Find a missing angle in a polygon.",
-   "Find the number of sides of a regular polygon from an angle."
-  ],
-  "question": "Why does a rider always turn exactly 360° on one lap of any loop?",
-  "mtb": {
-   "text": [
-    "Ride a lap of any loop trail or pump track and you turn through one full circle in total, however many corners there are. Each corner’s turn is an exterior angle; together they make 360°.",
-    "Pump-track designers use this: if a loop has five berms of equal turn, each berm turns 72°."
-   ],
-   "pairs": [
-    [
-     "Exterior angle",
-     "How far you turn at a berm"
-    ],
-    [
-     "Exterior sum = 360°",
-     "One full rotation per lap"
-    ],
-    [
-     "Interior angle",
-     "The angle inside the loop at a corner"
-    ],
-    [
-     "Regular polygon loop",
-     "A loop with identical berms"
+     "½ × perimeter × apothem",
+     "How much sheet a sign face or a hexagonal pad needs."
     ]
    ]
   },
   "activity": {
    "kind": "classroom",
    "tool": null,
-   "title": "Design a Pump-Track Loop",
-   "objective": "Use the 360° exterior angle sum and the interior angle sum to design a polygon-shaped pump-track loop.",
+   "title": "Polygons in a circle",
+   "objective": "Draw a regular polygon from its central angle, and see its area as ½ × perimeter × apothem.",
    "materials": [
-    "Masking tape and a protractor (for the floor demo)",
-    "Grid paper",
-    "Calculator"
+    "A printed circle of radius 8 cm with its centre marked, one per pair",
+    "Protractors and rulers",
+    "Calculators"
    ]
   },
   "counts": {
-   "stages": 5,
+   "stages": 8,
    "guided": 4,
-   "practice": 9,
-   "exit": 4
+   "practice": 14,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wayfinder",
+   "minutes": 30,
+   "assign": "Do Lesson 4, The STOP Octagon, in Wayfinder, then its knowledge check and independent practice (new sign faces), up to the Octagon Expert badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: a length that is a square root can be typed exactly (as 3√11, or 3sqrt(11) without a √ key) or as a decimal to the nearest hundredth; a calculator is fine; one question asks for two angles, each in its own box; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two or three, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: the STOP octagon is cut from an 18 in square; flat to flat means straight across from one side to the opposite side; the corner cutter lets you set the size of the cut corners and shows the flat and the cut edge side by side; the polygon fan shows a regular polygon split into triangles from its centre; the YIELD triangle is an equilateral triangle, point down; the kiosk roof is a regular hexagon seen from above; a measured apothem is one given to you, not worked out; a sign face is the shape of a sign.",
+   "why": "Students cut a regular octagon from a square, find its angles and its area two ways, and use ½ × perimeter × apothem on two more regular signs: today’s lesson on new shapes and sizes."
+  }
+ },
+ {
+  "id": "geo.interior-and-exterior-angles",
+  "title": "One Full Turn",
+  "hook": "Ride once round any loop, with 4 corners or 40, and you turn through exactly one full turn. Why does the number of corners not matter?",
+  "minutes": 50,
+  "grade": null,
+  "status": "published",
+  "summary": "Students prove that a polygon’s interior angles add to (n − 2) × 180° and its turns add to 360°, find missing angles and solve angle equations, and find the number of sides from an angle or an angle sum, or show that no such polygon exists, ready for Lesson 5, Closing the Loop, in the Wayfinder lab.",
+  "standards": [
+   "HSG-CO.C.10",
+   "7.G.B.5"
+  ],
+  "image": null,
+  "objectives": [
+   "Explain why the interior angles of an n-sided polygon add to (n − 2) × 180°, and use it to find a missing angle, including in an equation.",
+   "Find a turn (exterior angle) as 180° minus the corner, and use the fact that the turns of any convex polygon add to 360°.",
+   "Find the number of sides of a regular polygon from an exterior angle, an interior angle or an angle sum, and recognise when no regular polygon has a given angle."
+  ],
+  "question": "Why do the corners of a polygon depend on how many it has, but its turns don’t?",
+  "mtb": {
+   "text": [
+    "A loop ridden in one direction always brings a rider back facing the way they started, so on a map with straight legs the turns add to one full turn, when every turn goes the same way. Real trails curve, so straight legs are a simplification of the map, not of the ride.",
+    "In tonight’s lab, students ride a fictional trail network’s loop on its trailhead map, corner by corner, and find how many sides a regular polygon has from its angles. The Basin Loop, its trail association and its markers are fictional; the sign shapes and off-road sign sizes follow the U.S. sign manual (the MUTCD)."
+   ],
+   "pairs": [
+    [
+     "An exterior angle",
+     "The turn a rider makes at a corner of the route."
+    ],
+    [
+     "The turns add to 360°",
+     "One lap of any loop, ridden one way, is one full turn."
+    ],
+    [
+     "n = 360 ÷ the turn",
+     "How many equal berms a loop with equal turns needs."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Measure your own loop",
+   "objective": "Measure every corner and every turn of a polygon you drew, and test the two sum facts.",
+   "materials": [
+    "Rulers and protractors",
+    "Plain paper",
+    "A table on the board: number of sides, corners total, (n − 2) × 180, turns total"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 14,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wayfinder",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Closing the Loop, in Wayfinder, then its knowledge check and independent practice (new loops), up to the Loop Closer badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The two review questions below open the unit review. How the lab works: one question has two boxes, x and the largest angle; one asks yes or no; in the answer boxes, type the number only (the unit is shown beside the box), fill in every box when a question has two or three, tick every right option when a question says to tick all, and use the hints before the solution. Words in the lab: the Basin Loop on the trailhead map is a fictional loop of five straight legs; a corner is an interior angle and a turn is an exterior angle; the loop walker moves a rider marker round the loop one leg at a time and keeps a running total of the turns; the Corners slider in the loop walker redraws a regular loop with more or fewer corners; a heptagon has 7 sides and a dodecagon 12.",
+   "why": "Students ride the trail network’s loop on its map, find a missing corner and a missing turn, and find how many sides a regular polygon has from its angles: today’s lesson on a new loop."
   }
  },
  {

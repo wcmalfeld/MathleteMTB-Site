@@ -5,7 +5,7 @@
 Discover how geometry explains shapes, angles, distances and three-dimensional objects, from first definitions to proof.
 
 - **Course id:** `geo` · **Pages:** `classes/geometry/` (MTB), `ski/classes/geometry/` (Ski)
-- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 39 of 43 · Ski 0 of 43
+- **Units:** 9 · **Topics:** 43 · **Topics with a live activity:** MTB 43 of 43 · Ski 0 of 43
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 | 6 | Similarity and Scale | 4 | Quad Sheet | — |
 | 7 | Circles | 5 | Wheel Bench | — |
 | 8 | Area and Volume | 5 | Runoff | — |
-| 9 | Coordinate Geometry | 5 | Map the Line | — |
+| 9 | Coordinate Geometry | 5 | Lap Map, Map the Line | — |
 
 ## Unit 1: Foundations of Geometry
 
@@ -732,7 +732,8 @@ d = √((x₂ − x₁)² + (y₂ − y₁)²), the Pythagorean theorem on a gri
 - `distance-and-pythagoras`: Connect the distance formula to the Pythagorean theorem
 - `perimeter-on-grid`: Find perimeters on a grid
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Lap Map (`learning-lab/lap-map/`) (home topic) → Lesson 1: The Lap (`#lap`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Midpoint Formula
@@ -741,7 +742,7 @@ d = √((x₂ − x₁)² + (y₂ − y₁)²), the Pythagorean theorem on a gri
 
 The midpoint of a segment and finding an endpoint from a midpoint.
 
-**MTB hook:** Where to put an aid station halfway along a straight section on the map.
+**MTB hook:** Race rules put an arrow 10 m before and 10 m after each junction, so on a straight the junction is their midpoint.
 
 **Ski hook:** The midpoint formula finds where to put a warming hut halfway between two lift stations on a map grid.
 
@@ -750,7 +751,8 @@ The midpoint of a segment and finding an endpoint from a midpoint.
 - `find-endpoint`: Find an endpoint from a midpoint
 - `midpoint-applications`: Use midpoints in problems
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Lap Map (`learning-lab/lap-map/`) → Lesson 2: The Arrows (`#arrows`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slope Review
@@ -769,6 +771,7 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 - `classify-with-slope`: Classify figures using slope
 
 **Covered by (MTB):**
+- Lap Map (`learning-lab/lap-map/`) → Lesson 3: The Headings (`#headings`)
 - Map the Line (`learning-lab/slope-lab/`) → Stage 3: Measure the Grade (`#grade`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
@@ -778,6 +781,8 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 
 Write equations of lines, including parallel and perpendicular lines.
 
+**MTB hook:** A spectator crossing drawn straight across a race course is a perpendicular line, and it has an equation on the map.
+
 **Ski hook:** A straight cat track across a trail map has an equation, and so does the lift it must cross.
 
 **Skills:**
@@ -785,7 +790,8 @@ Write equations of lines, including parallel and perpendicular lines.
 - `parallel-perpendicular-lines`: Write equations of parallel and perpendicular lines
 - `perpendicular-bisectors`: Find perpendicular bisectors
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Lap Map (`learning-lab/lap-map/`) → Lesson 4: The Crossings (`#crossings`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Coordinate Proofs
@@ -794,11 +800,14 @@ Write equations of lines, including parallel and perpendicular lines.
 
 Prove geometric properties with coordinates.
 
+**MTB hook:** Four stakes mark a race’s start box. Their coordinates can prove it’s a rectangle big enough for the rules.
+
 **Skills:**
 - `place-figures`: Place figures on a coordinate plane
 - `prove-with-coordinates`: Prove properties using distance, midpoint and slope
 - `classify-on-grid`: Classify triangles and quadrilaterals on a grid
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Lap Map (`learning-lab/lap-map/`) → Lesson 5: The Start Box (`#start-box`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
