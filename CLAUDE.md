@@ -70,7 +70,7 @@ Offline unit suites are safe to run. **Don't run the live-Supabase suites unprom
 ## Working rules
 
 - **Commits:** commit or push only when asked; don't stage files either.
-- **SQL:** the owner runs SQL in the Supabase SQL Editor. After changing curriculum, catalog or rewards, give the exact files to re-run (usually `supabase/curriculum.sql`, `catalog.sql`, `rewards.sql`).
+- **SQL:** after changing curriculum, catalog or rewards, give the exact files to re-run (usually `supabase/curriculum.sql`, `catalog.sql`, `rewards.sql`). Claude can run them with `psql` (`/opt/homebrew/opt/libpq/bin/psql`), reading the connection string from `~/.mathlete-db-url` (outside the repository; never print it, never copy it into the repo), but **only after the owner approves the named files in that conversation**. Run each file with `-v ON_ERROR_STOP=1 --single-transaction`, in order, stopping at the first error, then verify with read-only queries. Otherwise the owner runs them in the Supabase SQL Editor.
 - **Secrets:** never commit `private-content/` (answer keys), `.env`, or any key.
 - **Pronouns:** use they/them for anyone whose pronouns aren't stated.
 - **Privacy:** keep the owner's personal details out of the site, the specs and any external request.

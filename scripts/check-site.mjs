@@ -1739,7 +1739,7 @@ let files = [];
 try {
   files = execSync('git ls-files --cached --others --exclude-standard', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
 } catch { console.log('(git not available; skipping repository scan)'); }
-const textFiles = files.filter(f => !/\.(png|jpe?g|gif|webp|ico|pdf|woff2?|m4a|mp3|ogg|wav|flac)$/i.test(f) && existsSync(root + f));
+const textFiles = files.filter(f => !/\.(png|jpe?g|gif|webp|ico|pdf|woff2?|m4a|mp3|ogg|wav|flac)$/i.test(f) && existsSync(root + f) && statSync(root + f).isFile()); // a link to a folder (an installed skill) is listed as a file
 const leaks = [];
 for (const f of textFiles) {
   const s = readFileSync(root + f, 'utf8');
