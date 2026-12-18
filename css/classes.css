@@ -7,6 +7,26 @@
 .cls-head--topic .page-title { font-size: clamp(38px, 6vw, 76px); }
 .cls-head .hero-lede { max-width: 44rem; }
 
+/* ---------- Courses page: the sport's home hero behind the header (owner 2026-12-17) ----------
+   .hero-media, .hero-video and .hero-photo come from lab.css. The home's scrim is centred on its logo;
+   here the words sit on the left, so the scrim is darkest on the left and fades into the page below. */
+.cls-head--media { isolation: isolate; background: var(--lab-deep); border-bottom: 0; padding-bottom: 72px; }
+.cls-head--media .contour-field { display: none; }
+.cls-head--media .hero-media::after {
+  background:
+    linear-gradient(to right, rgba(13, 17, 15, 0.82) 0%, rgba(13, 17, 15, 0.62) 45%, rgba(13, 17, 15, 0.30) 100%),
+    linear-gradient(to bottom, rgba(13, 17, 15, 0.35) 0%, rgba(13, 17, 15, 0) 25%, rgba(13, 17, 15, 0) 70%, var(--bg) 100%);
+}
+.cls-head--media .eyebrow, .cls-head--media .page-title, .cls-head--media .hero-lede, .cls-head--media .cls-crumbs {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 2px 18px rgba(0, 0, 0, 0.7); }
+.cls-head--media .hero-lede { color: var(--ink); }
+.cls-head--media-ski .hero-photo { object-position: 72% 40%; }
+@media (max-width: 640px) {
+  .cls-head--media .hero-media::after { background:
+    linear-gradient(rgba(13, 17, 15, 0.66), rgba(13, 17, 15, 0.66)),
+    linear-gradient(to bottom, rgba(13, 17, 15, 0) 70%, var(--bg) 100%); }
+}
+
 /* ---------- breadcrumbs ---------- */
 .cls-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0 0 22px; padding: 0;
   font-family: var(--f-mono); font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; }
