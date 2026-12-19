@@ -1699,8 +1699,8 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/frame-by-frame/',
-    cover: 'assets/photos/Physics/frame-by-frame/cover-two-riders.jpg',   // two slopestyle riders upside down over one gap (owner 2026-12-16)
-    coverCredit: ['Photo: “2017-07 Natural Games Slopestyle 13” by Antoine Lamielle, CC BY-SA 4.0, cropped', 'https://commons.wikimedia.org/wiki/File:2017-07_Natural_Games_Slopestyle_13.jpg'],
+    cover: 'assets/photos/Physics/frame-by-frame/cover-la-meije.jpg',   // a rider silhouetted in the air off a rock ridge at sunset below La Meije, France (owner 2026-12-18; was cover-two-riders.jpg)
+    coverCredit: ['Photo: “VTT coucher de soleil sur la Meije” by Denis Sirac, CC BY 4.0, resized', 'https://commons.wikimedia.org/wiki/File:VTT_coucher_de_soleil_sur_la_Meije.jpg'],
     image: null,
     home: 'phys1.kinematics',
     leadsOn: ['phys1.projectile-motion'],

@@ -99,7 +99,7 @@ The owner chose six photos and a new unit cover from the Frame by Frame photo pa
 | Lesson 3, The braking bench | a World Cup racer scrubbing speed into a dirt turn (since 2026-12-18) | Hugo LUC, CC BY-SA 4.0 |
 | Lesson 4, Arrows | a rider leaving a wooden lip | _morgado, CC BY 2.0 |
 | Lesson 5, Air Time | a whole log-to-deck jump in a forest trail park, side on (since 2026-12-18) | US Air Force (public domain) |
-| Unit 2 card on the Physics page | two riders upside down over one gap | Antoine Lamielle, CC BY-SA 4.0 |
+| Unit 2 card on the Physics page | a rider silhouetted in the air off a rock ridge at sunset below La Meije (since 2026-12-18; was two slopestyle riders upside down) | Denis Sirac, CC BY 4.0 |
 
 - **Code:** `components/photos.js`. Credits are under References on the lesson board, and on the unit card for the cover (`coverCredit` in `activities.mjs`).
 - **Files:** `assets/photos/Physics/frame-by-frame/`, cropped, resized and stripped of metadata. The crops leave out the spectators (Lessons 1 and 5), a sponsor banner (Lesson 3) and the Gore-Tex name on a flag (cover; the flag's tip still shows). A small Gore-Tex flag remains in Lesson 5's photo.
