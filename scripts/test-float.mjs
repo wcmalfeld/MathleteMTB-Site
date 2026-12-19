@@ -301,7 +301,7 @@ ok('No groomer or snow-gun maker is named in anything a student sees: the text, 
 ok('Cypress Mountain and Sipapu appear only as the sources of their figures (LINE_FACT, and ln-720’s solution as A7 writes it)', !/Cypress|Sipapu/.test(noRefs.replace(/export const LINE_FACT = [^\n]*/, '').replace(/At Sipapu, mid-mountain pumps “boost water pressure to the upper mountain” \(F11\)/, '')));
 // Video spaces (B4)
 const { SPACES } = await import('../learning-lab/video-spaces/spaces.js');
-const vs = SPACES.filter(s => s.lab === 'float');
+const vs = SPACES.filter(s => s.lab === 'float' && s.route !== 'start');   // (and, since 2026-12-18, one on the opening page)
 ok('Four video spaces, one per lesson, after flt-ai-1, flt-bl-1, flt-ln-1, flt-sq-1, under fluids-and-hydraulics (B4)',
   vs.length === 4 && vs.map(s => s.after).join() === 'flt-ai-1,flt-bl-1,flt-ln-1,flt-sq-1' && vs.every(s => s.unit === 'fluids-and-hydraulics') && vs.every(s => main.includes(`'${s.after}'`)) && /videoSpaces\('float'\)/.test(read('main.js')));
 // Missions (A9)

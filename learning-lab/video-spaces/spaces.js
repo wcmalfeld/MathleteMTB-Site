@@ -115,7 +115,7 @@ export const courseSpace = (c, sport) => ({ id: `${pre(sport)}${c.id}.course`, t
   watch: `What in this shot could you measure, count or work out? Which unit of ${c.name} would help you do it?`,
   film: `A ${place(sport).doing} photo or short clip with several things to measure at once: a feature, its size, and a ${place(sport).person} moving on it.` });
 export const unitSpace = (c, u, sport, lab) => ({ id: `${pre(sport)}${c.id}.unit.${u.slug}`, title: `Unit ${u.number}: ${u.title}`,
-  watch: `Where can you see ${inSentence(u.title)} here? Point to it, then say what you would measure.`,
+  watch: `Where can you see ${inSentence(u.title)} here, and what would you measure to show it?`,
   film: `A ${place(sport).doing} photo or short clip where ${inSentence(u.title)} shows up${lab ? `, ideally the subject of ${lab}, this unit’s lab` : ''}.` });
 export const topicSpace = (t, sport, hook) => {
   const own = sport === 'mtb' ? TOPIC_SPACES.find(s => s.topic === t.id) : null;

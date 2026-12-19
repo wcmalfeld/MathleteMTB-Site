@@ -330,7 +330,7 @@ const brands = /leitner|poma\b|bartholet|doppelmayr|plose|lutsen|garaventa|\bFIS
 ok('No maker, resort, athlete or brand name appears in the lab outside the source list (B7.12)', !brands.test(noRefs) && !brands.test(read('index.html')), (noRefs.match(brands) || [])[0]);
 // Video spaces (B10)
 const { SPACES } = await import('../learning-lab/video-spaces/spaces.js');
-const vs = SPACES.filter(s => s.lab === 'spin-theory');
+const vs = SPACES.filter(s => s.lab === 'spin-theory' && s.route !== 'start');   // (and, since 2026-12-18, one on the opening page)
 ok('Five video spaces, one per lesson, after spt-sc-1, spt-pp-1, spt-ld-1, spt-bl-1, spt-in-1, under rotation-and-torque (B10)',
   vs.length === 5 && vs.map(s => s.id).join() === 'spin-theory.spin.1,spin-theory.torque.1,spin-theory.drive.1,spin-theory.balance.1,spin-theory.inertia.1' && vs.map(s => s.after).join() === 'spt-sc-1,spt-pp-1,spt-ld-1,spt-bl-1,spt-in-1' && vs.every(s => s.unit === 'rotation-and-torque')
     && vs.every(s => read('spin-theory.js').includes(`'${s.after}'`)));

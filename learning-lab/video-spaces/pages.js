@@ -31,5 +31,5 @@ export const PAGE_SPACES = [
   { id: 'site.our-story.1', file: 'our-story/index.html', kicker: 'Our story',
     title: 'From the story',
     watch: 'What part of the story does this show?',
-    film: 'A photo or clip that goes with the founder’s story: the riding, the places, the first lessons.' }
+    film: 'A photo or clip that goes with the story above: the riding, the places, the first lessons.' }
 ];

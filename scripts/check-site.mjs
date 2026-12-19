@@ -1082,18 +1082,38 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   }
 }
 
-// ---- Video spaces (docs/VIDEO-SPACES.md): every Physics unit has a place for the owner's rider videos ----
+// ---- Media spaces (docs/MEDIA-SPACES.md): the owner's photo and video spaces on every lab and the main pages ----
 {
-  const { SPACES } = await import('../learning-lab/video-spaces/spaces.js');
+  const { SPACES, LAB_FILES } = await import('../learning-lab/video-spaces/spaces.js');
   const { PHYSICS_COURSES } = await import('../content/classes/physics.mjs');
+  const { liveLabs, expectedRoutes, pageSlots, generatedPages, SINGLE_PAGE_LABS } = await import('./media-spaces-coverage.mjs');
+  const { render: renderMedia } = await import('./build-media-spaces.mjs');
   const bare = PHYSICS_COURSES[0].units.filter(u => !SPACES.some(s => s.unit === u.slug)).map(u => u.slug);
-  check('Video spaces: every Physics unit has at least one', bare.length === 0, bare.join(', '));
-  const labs = [...new Set(SPACES.filter(s => s.lab).map(s => s.lab))];
-  const unwired = labs.filter(l => !read(`learning-lab/${l}/main.js`).includes(`onPage: videoSpaces('${l}')`) || !read(`learning-lab/${l}/index.html`).includes('../video-spaces/video-spaces.css'));
-  check('Video spaces: every lab with spaces shows them', labs.length > 0 && unwired.length === 0, unwired.join(', '));
-  const gone = SPACES.filter(s => s.topic && !read(`classes/physics/${s.topic.slice(6)}/index.html`).includes(`data-video-space="${s.id}"`)).map(s => s.id);
-  check('Video spaces: every topic page with a space has it', gone.length === 0, gone.join(', '));
-  check('Video spaces: the page never builds HTML from strings, and the filming place is removed before an upload', !/innerHTML|insertAdjacentHTML/.test(read('learning-lab/video-spaces/video-spaces.js')) && /info = scrub\(bytes\)/.test(read('learning-lab/video-spaces/video-spaces.js')));
+  check('Media spaces: every Physics unit has at least one', bare.length === 0, bare.join(', '));
+  const labs = await liveLabs(), gaps = [];
+  for (const a of labs) {
+    const f = LAB_FILES.find(x => x.lab === a.id), have = new Set(f ? f.spaces.map(s => s.route) : []);
+    (await expectedRoutes(a.id)).filter(r => !have.has(r)).forEach(r => gaps.push(`${a.id}#${r}`));
+  }
+  check(`Media spaces: every live lab (${labs.length}) has one on its opening page and on every lesson`, gaps.length === 0, gaps.slice(0, 8).join(', '));
+  const unwired = labs.map(a => a.id).filter(l => SINGLE_PAGE_LABS.includes(l)
+    ? !read(`learning-lab/${l}/index.html`).includes('../video-spaces/page.js') || !read(`learning-lab/${l}/index.html`).includes(`data-video-space="${l}.page.1"`)
+    : !read(`learning-lab/${l}/main.js`).includes(`onPage: videoSpaces('${l}')`))
+    .concat(labs.map(a => a.id).filter(l => !read(`learning-lab/${l}/index.html`).includes('../video-spaces/video-spaces.css')));
+  check('Media spaces: every lab shows its spaces (main.js passes onPage, the page links the stylesheet)', unwired.length === 0, unwired.join(', '));
+  const stale = Object.entries(renderMedia()).filter(([f, html]) => read(f) !== html).map(([f]) => f);
+  check('Media spaces: home, About, Our Story and the single-page labs are up to date (node scripts/build-media-spaces.mjs)', stale.length === 0, stale.join(', '));
+  const pages = generatedPages(), slots = pageSlots(pages), withSlot = new Set(slots.map(s => s.file));
+  const topicPages = pages.filter(f => /^(ski\/)?classes\/[^/]+\/[^/]+\/index\.html$/.test(f) && read(f).includes('cls-head--topic'));
+  const coursePages = pages.filter(f => /^(ski\/)?classes\/[^/]+\/index\.html$/.test(f) && read(f).includes('cls-ucards'));
+  const tcPages = pages.filter(f => /^teacher-curriculum\/[^/]+\/[^/]+\/index\.html$/.test(f) && read(f).includes('data-lesson-plan'));
+  const missing = [...topicPages, ...coursePages, ...tcPages].filter(f => !withSlot.has(f));
+  const unitsShort = coursePages.filter(f => (read(f).match(/class="cls-ucard[ "]/g) || []).length !== slots.filter(s => s.file === f && s.id.includes('.unit.')).length);
+  check(`Media spaces: every Classes topic page (${topicPages.length}), course page and unit (${coursePages.length} courses), and Teacher Curriculum lesson page (${tcPages.length}) has one`, topicPages.length > 400 && tcPages.length > 0 && missing.length === 0 && unitsShort.length === 0, [...missing, ...unitsShort].slice(0, 6).join(', '));
+  const noLoader = [...withSlot].filter(f => !read(f).includes('learning-lab/video-spaces/page.js') || !read(f).includes('learning-lab/video-spaces/video-spaces.css'));
+  check('Media spaces: every page with a space loads the stylesheet and page.js', noLoader.length === 0, noLoader.slice(0, 5).join(', '));
+  const code = ['video-spaces.js', 'upload.js', 'page.js', 'photo.js', 'mp4.js'].map(f => read('learning-lab/video-spaces/' + f)).join('\n');
+  check('Media spaces: the code never builds HTML from strings; videos and photos are cleaned before an upload', !/innerHTML|insertAdjacentHTML/.test(code) && /info = scrub\(bytes\)/.test(code) && /hasMetadata\(clean\)/.test(code));
 }
 
 // ---- Classes (generated from content/classes/ by scripts/build-classes.mjs) ----

@@ -272,7 +272,7 @@ const D = ['This lesson is physics, not instruction or safety advice. Real terra
 ok('The four disclaimers, word for word; disclaimer 1 is Soft Landings’ SAFETY_NOTE', M.DISCLAIMERS.join('|') === D.join('|') && M.SAFETY_NOTE === SL.SAFETY_NOTE);
 ok('The model line beside every interactive', M.MODEL_LINE === 'Point skier · no air drag · no pop · constant acceleration on the snow · g = 9.8 m/s²' && (labs.match(/modelLine\(\)\)/g) || []).length >= 5);
 ok('No research claim without its source: every F- and K-fact names its F# or K#', [M.SHAPE_FACT, M.DRAG_FACT, M.DESIGN_FACT, M.GATES_FACT, M.CAMERA_FACT, M.LINE_FACT, M.LANDING_FACT, M.SCALE_FACT, M.FRICTION_FACT, M.K_FACTS].every(t => /\((F|K)\d+\)/.test(t)));
-ok('Video spaces: six, one per lesson and the challenge', (rootRead('learning-lab/video-spaces/spaces.js').match(/\['(trap|graphs|inrun|arrows|zones|challenge)', 1, 'lzn-/g) || []).length === 6);
+ok('Video spaces: six, one per lesson and the challenge', (rootRead('learning-lab/video-spaces/labs/landing-zone.js').match(/route: '(trap|graphs|inrun|arrows|zones|challenge)', n: 1, after: 'lzn-/g) || []).length === 6);
 
 console.log(`\nLanding Zone: ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);
