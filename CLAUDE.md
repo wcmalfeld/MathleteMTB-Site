@@ -49,6 +49,10 @@ Four skills, in order, with an owner approval between each. **`.claude/skills/RE
 
 Never skip a gate, and never call anything complete without the output of its checks.
 
+## Strategy (Mission Control)
+
+`.claude/agents/mathlete-mission-control.md` is the strategic agent: "what should we work on next", daily focus, feature evaluation, pilot readiness. It keeps its files in the git-ignored `private-content/strategy/` (north star, pilot readiness, roadmap, decision log, risks, dated reviews), because the repository is public. Brief: `product-specs/missionControl.md`.
+
 **Teacher lesson plans** (one 50-minute class lesson per topic, with the topic's lab as homework) have two more skills: `plan-mathlete-unit` (Gate P: the owner approves the drafts) and `review-mathlete-lesson-plans` (Gate Q: sign-off, then publish). The standard and its evidence are in `curriculum/lesson-plans/`. The plans are private (`private-content/lesson-plans/`), because they hold the answers. Find units with no lab yet in `curriculum/course-map/` (marked "nothing yet").
 
 ## Commands
