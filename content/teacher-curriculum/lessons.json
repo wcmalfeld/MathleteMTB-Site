@@ -4093,7 +4093,7 @@
   "hook": "Move a jump 6 m east and 4 m south on a bike-park plan. Does every point of it move the same way, and does anything about the jump change?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students slide points and shapes on a grid by a vector, write translations as rules, find a vector from two points with its length, add moves in a row and undo them, and move a set distance along a direction, ready for Lesson 1, Move the Caliper, in the Halfturn lab.",
   "standards": [
    "8.G.A.1",
@@ -4163,7 +4163,7 @@
   "hook": "Build a berm’s mirror image on the next turn and it curves the other way. What does a mirror keep, and what does it turn around?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students reflect points and shapes over the x-axis, the y-axis, y = x, y = −x and lines like y = b with their rules, name a mirror line from a point and its image, see what a reflection reverses (the way a shape faces, the lean of a slanted edge, a turning direction), and show that two mirrors through the origin make a rotation of twice the angle between them, ready for Lesson 2, The Other Side, in the Halfturn lab.",
   "standards": [
    "8.G.A.1",
@@ -4231,7 +4231,7 @@
   "hook": "A wheel turns a quarter of the way round. Where does the valve end up, and when does the wheel look exactly the same again?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students rotate points and shapes about the origin with the 90°, 180° and 270° rules, turn clockwise turns and turns past 360° into those, tell a rotation from a reflection, place a point at 60° with a 30-60-90 triangle, and find the turns that carry an evenly spaced pattern onto itself, ready for Lesson 3, Six Bolts Round, in the Halfturn lab.",
   "standards": [
    "8.G.A.3",
@@ -4300,7 +4300,7 @@
   "hook": "A trail map is printed bigger for the trailhead board. What grows by the scale factor, what grows by its square, and what doesn’t change at all?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students dilate points and shapes from the origin and from another centre, find scale factors as new ÷ old and their reciprocals, show that lengths change by k, areas by k² and angles not at all, and see why a design with one part held fixed is not an exact dilation, ready for Lesson 4, One Design, Three Sizes, in the Halfturn lab.",
   "standards": [
    "8.G.A.3",
@@ -4367,7 +4367,7 @@
   "hook": "Some designs look the same when you flip them, some only when you turn them, and some never do. Why would a part that only looks right turned one way need an arrow on it?",
   "minutes": 50,
   "grade": null,
-  "status": "review",
+  "status": "published",
   "summary": "Students find every line of symmetry with the fold test, find the order of rotational symmetry and its smallest turn, find the order of a design made of two evenly spaced patterns, and explain why a design with slanted features has no line of symmetry and needs a direction mark, ready for Lesson 5, Which Way It Turns, in the Halfturn lab.",
   "standards": [
    "4.G.A.3",
@@ -4406,11 +4406,12 @@
    "kind": "classroom",
    "tool": null,
    "title": "Design card sort",
-   "objective": "Find the lines of symmetry and the order of eight designs by folding and turning, and design a part to a symmetry brief.",
+   "objective": "Find the lines of symmetry and the order of five designs by folding and turning, then predict three more without folding.",
    "materials": [
-    "Eight printed design cards per pair: (A) a regular 12-sided polygon; (B) a pinwheel of 7 slanted blades; (C) a block capital S; (D) an isosceles triangle (not equilateral); (E) a ring of 13 identical symmetric cut-outs; (F) a part with 4 bolt holes and 10 symmetric cut-outs, lined up; (G) a three-armed swirl with curved, slanted arms; (H) a plus sign with four equal arms",
+    "Five printed design cards per pair, to fold and turn: (A) a pinwheel of 7 slanted blades; (B) a parallelogram with no right angles and unequal neighbouring sides; (C) an isosceles triangle (not equilateral); (D) a part with 4 bolt holes and 10 symmetric cut-outs, lined up; (E) a three-armed swirl with curved, slanted arms",
+    "The predict row, on the board or a slide: (F) a regular 12-sided polygon; (G) a ring of 13 identical symmetric cut-outs; (H) a plus sign with four equal arms",
     "Tracing paper and a small mirror (optional) per pair",
-    "A blank circle with 4 bolt holes marked, for the design"
+    "A blank circle with 4 bolt holes marked, for pairs who reach the design brief"
    ]
   },
   "counts": {

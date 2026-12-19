@@ -2,7 +2,10 @@
 course: geo
 unit: 5
 stage: lesson-plans
-status: draft            # draft → approved (Gate P) → review signed off (Gate Q)
+status: approved         # draft → approved (Gate P) → review signed off (Gate Q)
+approved_by: owner
+approved_on: 2026-12-18
+approval_note: "approve the Geometry Unit 5 plans, final as sixth night"
 written_on: 2026-12-18
 plans: private-content/lesson-plans/geo/u5-transformations.mjs   # git-ignored
 checks: private-content/lesson-plans/geo/checks/u5.mjs           # git-ignored
@@ -26,7 +29,7 @@ There are five format 2 plans, one per topic (`curriculum/lesson-plans/framework
 | 5.4 Dilations | "Same Shape, New Size": dilating from the origin, k from two lengths and the factor back, lengths × k and areas × k², what stays, other centres, lines through the centre, and why a design with a part held fixed isn't an exact dilation; a stretch-from-a-point activity | Halfturn Lesson 4, One Design, Three Sizes | about 30 |
 | 5.5 Symmetry | "Fold It, Turn It": lines of symmetry by the fold test, the order of rotational symmetry, two lined-up patterns (greatest common factor), and why a design with no line of symmetry needs an arrow; a design card sort and a design brief | Halfturn Lesson 5, Which Way It Turns | about 30 |
 
-The homework minutes come from the spec (A1: about 30 minutes per lesson). Each night is the lesson, its knowledge check and its independent practice, up to the badge. The lab's final (about 20 minutes) and its design sheet (about 10) are offered in 5.5's follow-up as optional unit-review homework, not set as a sixth night.
+The homework minutes come from the spec (A1: about 30 minutes per lesson). Each night is the lesson, its knowledge check and its independent practice, up to the badge. The lab's final (about 20 minutes) and its design sheet (about 10) are set as a sixth night in 5.5's follow-up (owner, Gate P, 2026-12-18): the unit's end-of-unit check.
 
 ## 2. Each topic
 
@@ -112,7 +115,7 @@ None found in Halfturn. The lab's numbers used to avoid overlap were read from i
 ## 5. Open questions for the owner
 
 1. **Report name.** The request named this file `geometry-u5-plans.md`; the skill and the Unit 4 report use `geo-u5-plans.md`, so that name was used.
-2. **The lab's final.** Halfturn's final (about 20 minutes) and design sheet (about 10) are offered in 5.5's follow-up as optional unit-review homework. Should they instead be a set sixth night?
+2. **The lab's final.** Halfturn's final (about 20 minutes) and design sheet (about 10) are offered in 5.5's follow-up as optional unit-review homework. Should they instead be a set sixth night? **Decided at Gate P (2026-12-18): a set sixth night.** 5.5's follow-up now sets the final and design sheet as night 6, the unit's end-of-unit check, to compare with the pilot's unit pre-check.
 3. **Badge shapes in 5.5.** The lab's symmetry lesson asks about badge shapes from Unit 4 (quadrilaterals and regular polygons). The class lesson uses other shapes on purpose, so those exact shapes are first met at home; the fold test and the "a long shape's diagonal isn't a mirror" slip are taught in class. Is that enough for the pilot class?
 4. **Standards.** 5.5 cites HSG-CO.A.3 for rotational order as well as lines of symmetry (the standard names the rotations and reflections that carry a shape onto itself), plus 4.G.A.3 as background.
 
