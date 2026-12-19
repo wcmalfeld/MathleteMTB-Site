@@ -1942,7 +1942,7 @@ export const ACTIVITIES = [
     status: 'live',
     access: 'public',
     route: 'learning-lab/intro-to-physics/',
-    cover: 'assets/photos/Physics/intro-gorge.jpg',   // the owner's photo (Jack_gorge.png, cropped 3:2-ish, owner 2026-12-18): a rider carving a big bowl berm at a dirt-jump spot; was intro-whip.jpg
+    cover: 'assets/photos/Physics/intro-gorge-wide.jpg',   // the owner's photo (jack_gorge2.png, whole frame, owner 2026-12-18): a rider carving a big bowl berm at a dirt-jump park, someone filming; was intro-whip.jpg
     image: null,
     home: 'phys1.introduction-to-physics',
     summary: 'Find the physics hiding on the trail, ride one run through seven physics lessons, then learn how physicists choose systems, build models and design experiments, and become a physics detective.',
