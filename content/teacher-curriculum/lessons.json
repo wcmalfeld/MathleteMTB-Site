@@ -4430,6 +4430,1274 @@
   }
  },
  {
+  "id": "geo.scale-factors",
+  "title": "Scale Factors",
+  "hook": "A map twice as big needs more than twice the paper, and a model twice as big needs far more than twice the material. How much more?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find the scale factor between two similar figures or two maps and its reciprocal, use perimeter × k, area × k² (including a map area turned into a ground area) and volume × k³, find k from a volume ratio, and explain why a model stretched in one direction only isn’t similar, ready for Lesson 4, Scale Factors, in the Similarity and Scale lab.",
+  "standards": [
+   "HSG-SRT.A.1",
+   "7.G.A.1",
+   "HSG-GMD.A.3",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the scale factor between two similar figures (new length ÷ old length) or two maps (old scale number ÷ new scale number), and its reciprocal for the way back.",
+   "Use perimeter × k and area × k², including a map area turned into a ground area in square feet and square miles.",
+   "Use volume × k³ for similar solids, find a triangular prism’s volume, find k from a volume ratio with a cube root, and turn a real height into a model height.",
+   "Explain why a model stretched in one direction only isn’t similar, and why its volume is multiplied by the stretch alone."
+  ],
+  "question": "When every length is multiplied by k, what happens to perimeters, areas and volumes, and why?",
+  "mtb": {
+   "text": [
+    "Relief-map makers say that in a raised relief map, elevation is exaggerated or scaled to make topography easier to see, that designers decide how much vertical exaggeration to apply, and that models may be CNC-milled or 3D-printed from elevation data (Whiteclouds, a relief-map maker). Tonight’s lab works out the paper for a bigger fictional trail map, the ground inside a loop, and the resin for a raised model of a fictional ridge at three sizes, and asks why an exaggerated model isn’t similar.",
+    "The Cinder Ridge Trail Alliance, its ridge, its trails and every distance in the lab are fictional, drawn in the style of a USGS 1:24,000 topographic map. The lab is about scale, not route choice: it gives no riding, navigation-safety or trail advice. The 2× vertical exaggeration in the lab is a design choice made for the lesson, not a standard."
+   ],
+   "pairs": [
+    [
+     "Area × k²",
+     "A map twice as wide and twice as tall needs four times the paper."
+    ],
+    [
+     "Volume × k³",
+     "A 3D-printed model twice as big each way needs eight times the material."
+    ],
+    [
+     "A one-direction stretch",
+     "A relief model with taller hills isn’t similar to the real ridge."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Build it bigger",
+   "objective": "Build a solid and its copies to see that volume grows by k³ and surface area by k², and that a one-direction stretch isn’t similar.",
+   "materials": [
+    "About 20 linking cubes per pair",
+    "A recording table on the board: copy, cubes, face squares"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "quad-sheet",
+   "minutes": 35,
+   "assign": "Do Lesson 4, Scale Factors, in the Similarity and Scale lab, then its knowledge check and independent practice, up to the lesson’s badge: about 35 minutes. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The two review questions below open the unit review. How the lab works: the sheet is the trail alliance’s planning map at 1:24,000; its grid is in map inches, with the corner O at the lower left; the print and resin bench shows the map window and a ridge piece side by side at k = ½, 1, 2 or 3, with each readout marked × k, × k² or × k³, and an “exaggerate heights” switch; one question asks for two or three written sentences for Mara, saved for your teacher and printed on the Unit 6 Report; in the answer boxes, type a number with or without commas (12,000 or 12000), and a unit after it is fine; give the exact value unless the question asks you to round (miles to the nearest 0.1, square miles to the nearest hundredth); type a point as two numbers, in the x box and the y box; and use the hints before the solution. Words in the lab: the relief model is a raised 3D model of Cinder Ridge made of resin; true scale means the same scale across and up; the ridge piece is modelled as a triangular prism; the desk copy is a smaller copy and the large copy a bigger one; the board is the flat base under the model; vertical exaggeration means the heights are stretched more than the lengths; the map window, the loop and the pocket map are from Lessons 1 to 3.",
+   "why": "Students work out the paper for the pocket map, the ground inside the loop, and the resin for a model of the ridge at three sizes, then explain in writing why an exaggerated model isn’t similar: today’s lesson on the map and model from this week."
+  }
+ },
+ {
+  "id": "geo.proportional-reasoning",
+  "title": "Proportional Reasoning",
+  "hook": "A trail crew plans a connector parallel to one side of a triangle of trails. Where does it meet the other trail, and how long is it?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students set up and solve proportions with matching quantities in matching places, use the triangle proportionality theorem (part to part) and the whole-side ratio for the parallel piece, decide with the converse whether a segment is parallel, and use proportions for a map’s accuracy limits, ready for Lesson 2, Proportional Reasoning, in the Similarity and Scale lab.",
+  "standards": [
+   "7.RP.A.2",
+   "7.RP.A.3",
+   "HSG-SRT.B.4",
+   "HSG-SRT.B.5",
+   "HSG-MG.A.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Set up a proportion with matching quantities in matching places (map over ground on both sides, in the same units) and solve it by cross-multiplying.",
+   "Use the triangle proportionality theorem: if SU ∥ QR, then PS/SQ = PU/UR (part to part), and find the parallel piece with the whole sides: SU/QR = PS/PQ.",
+   "Use the converse to decide whether a segment is parallel to a side of a triangle.",
+   "Use proportions in map problems: a map error turned into a ground distance, and an elevation limit of half the contour interval."
+  ],
+  "question": "When a line runs parallel to one side of a triangle, how does it cut the other two sides?",
+  "mtb": {
+   "text": [
+    "The USGS sets accuracy standards for its 1:24,000 maps, for where points are drawn and for elevations (half the contour interval). Tonight’s lab places a planned connector trail across a triangle of trails with the triangle proportionality theorem, and checks how far the fictional planning sheet can be trusted.",
+    "The Cinder Ridge Trail Alliance, its ridge, its trails and every distance in the lab are fictional, drawn in the style of a USGS 1:24,000 topographic map. The lab is about scale, not route choice: it gives no riding, navigation-safety or trail advice."
+   ],
+   "pairs": [
+    [
+     "A proportion",
+     "Map over ground, the same way round, for every trail on the map."
+    ],
+    [
+     "The triangle proportionality theorem",
+     "A connector parallel to one trail cuts the other two in the same ratio."
+    ],
+    [
+     "Half the contour interval",
+     "How far off an elevation on a map is allowed to be."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "The parallel cut",
+   "objective": "Measure a triangle cut by a line parallel to one side, and see that the two sides are cut in the same ratio, and that a slanted cut breaks it.",
+   "materials": [
+    "A sheet of lined paper per student",
+    "A ruler marked in millimetres",
+    "A calculator"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "quad-sheet",
+   "minutes": 35,
+   "assign": "Do Lesson 2, Proportional Reasoning, in the Similarity and Scale lab, then its knowledge check and independent practice, up to the lesson’s badge: about 35 minutes. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the sheet is the trail alliance’s planning map at 1:24,000; its grid is in map inches, with the corner O at the lower left; the connector planner slides S up Creek Climb with the arrow keys, redraws the connector and shows both ratios, and a tilt switch moves the connector off parallel; in the answer boxes, type a number with or without commas (12,000 or 12000), and a unit after it is fine; give the exact value unless the question asks you to round (miles to the nearest 0.1, square miles to the nearest hundredth); type a point as two numbers, in the x box and the y box; and use the hints before the solution. Words in the lab: the Middle Line is a planned connector from S on Creek Climb to U on Return Run, parallel to Ridge Traverse; PS, SQ, PU and UR are the pieces of the two trails it cuts; the accuracy standard is how far a point on the sheet may be off; the contour interval is the height between neighbouring contour lines; a forest road “runs off the sheet” when it is longer than the map; the trail names and P, Q and R are from Lesson 1.",
+   "why": "Students set up the proportions behind the planning sheet, place a planned connector with the triangle proportionality theorem, test a second connector with the converse, and check the sheet’s accuracy standard: today’s lesson on the trail triangle from last night."
+  }
+ },
+ {
+  "id": "geo.similar-figures",
+  "title": "Similar Figures",
+  "hook": "A pocket map is a bigger copy of a trail map. How can you prove every angle and every trail stayed true?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students describe a similarity transformation as a dilation from the origin followed by a translation (and see that the order matters), decide whether two triangles or two rectangles are similar by dividing every matching pair of sides, find missing sides and angles, and find the largest scale factor that fits one rectangle inside another without stretching, ready for Lesson 3, Similar Figures, in the Similarity and Scale lab.",
+  "standards": [
+   "HSG-SRT.A.1",
+   "HSG-SRT.A.2",
+   "HSG-SRT.A.3",
+   "HSG-SRT.B.5",
+   "8.G.A.4"
+  ],
+  "image": null,
+  "objectives": [
+   "Describe a similarity transformation as a dilation from the origin followed by a translation, find where a point goes, and explain why doing the steps in the other order gives a different place.",
+   "Decide whether two triangles are similar by sorting their sides and dividing every matching pair (or by AA), and whether two rectangles are similar by both side ratios.",
+   "Find a missing side of a similar figure from k = new ÷ old, and keep every angle the same.",
+   "Find the largest scale factor that fits a rectangle inside another without stretching, and explain why stretching by two different factors doesn’t give a similar figure."
+  ],
+  "question": "What has to stay the same when a figure changes size, and how can you prove it did?",
+  "mtb": {
+   "text": [
+    "A small map is easier to carry when it’s bigger and easier to read. Tonight’s lab enlarges a fictional planning sheet onto a page as a pocket map, proves the copy is similar to the sheet, and tests which other triangles of trails are similar to the main loop.",
+    "The Cinder Ridge Trail Alliance, its ridge, its trails and every distance in the lab are fictional, drawn in the style of a USGS 1:24,000 topographic map. The lab is about scale, not route choice: it gives no riding, navigation-safety or trail advice. The pocket map is an exact enlargement of the sheet, then moved onto the page. Real map-making also redraws and relabels."
+   ],
+   "pairs": [
+    [
+     "Dilate, then translate",
+     "Enlarge a map, then place it on the page."
+    ],
+    [
+     "Every angle the same",
+     "A bend in a trail is just as sharp on the bigger map."
+    ],
+    [
+     "The smaller of two factors",
+     "The biggest copy that still fits on the page without stretching."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Two partners, two orders",
+   "objective": "See that a dilation followed by a translation keeps the shape, that the order of the two steps changes where the copy lands, and that a stretch isn’t a similarity.",
+   "materials": [
+    "A centimetre grid sheet per pair, axes from 0 to 10, with triangle ABC: A(1, 1), B(3, 1), C(1, 4)",
+    "A ruler and a protractor per pair"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "quad-sheet",
+   "minutes": 35,
+   "assign": "Do Lesson 3, Similar Figures, in the Similarity and Scale lab, then its knowledge check and independent practice, up to the lesson’s badge: about 35 minutes. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the sheet is the trail alliance’s planning map at 1:24,000; its grid is in map inches, with the corner O at the lower left; the enlarger has a k slider and a move pad (arrow keys) that place the enlarged map on a page, with a “stretch to fill” button; the loop tester puts two triangles of trails side by side with their three ratios; in the answer boxes, type a number with or without commas (12,000 or 12000), and a unit after it is fine; give the exact value unless the question asks you to round (miles to the nearest 0.1, square miles to the nearest hundredth); type a point as two numbers, in the x box and the y box; and use the hints before the solution. Words in the lab: the pocket map is the sheet enlarged onto a Letter page (8.5 in by 11 in) for riders to carry; the map window is the sheet’s rectangle; the Knob Loop and the Spur Loop are two other triangles of trails; △PSU is the small triangle cut off by the Middle Line from Lesson 2; the trail names and P, Q and R are from Lesson 1.",
+   "why": "Students enlarge the planning sheet onto a page as a pocket map, prove the copy is the same shape, find what fits on the page, and test which loops are similar: today’s lesson on the map from the last two nights."
+  }
+ },
+ {
+  "id": "geo.scale-drawings",
+  "title": "Scale Drawings",
+  "hook": "A map scale like 1:36,000 is a ratio of lengths. Read it right, and a ruler on the map tells you how far the ride is.",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students read a map scale 1 : n as a ratio of lengths and rewrite it in feet per inch, turn map lengths into ground distances in feet and miles (a loop, and a straight diagonal by the Pythagorean theorem) and ground distances back into map lengths, and redraw a map at a bigger size, ready for Lesson 1, Scale Drawings, in the Similarity and Scale lab.",
+  "standards": [
+   "7.G.A.1",
+   "8.G.B.7",
+   "HSN-Q.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Read a map scale 1 : n as a ratio of lengths in the same unit, and write it in words as “1 in = ___ ft” by dividing n by 12.",
+   "Find a ground distance from a map length (multiply) and a map length from a ground distance (divide), in feet and in miles to the nearest 0.1, including a loop and a straight diagonal found with the Pythagorean theorem.",
+   "Redraw a map k times as big: every map length and every point measured from the corner O is multiplied by k, and the scale number is divided by k.",
+   "Decide which of two maps shows more detail, and explain why a bigger drawing has a smaller scale number."
+  ],
+  "question": "How can a few inches of paper tell you how many miles you’ll ride?",
+  "mtb": {
+   "text": [
+    "USGS 7.5-minute topographic maps of the 48 contiguous states and Hawaii are published at 1:24,000, and the USGS says the larger the map scale, the more detail shown. Its US Topo maps include trails. Tonight’s lab works from a fictional trail alliance’s planning sheet drawn in that style: students read its scale in feet, measure its trails and its loop, and redraw it bigger for a pocket map.",
+    "The Cinder Ridge Trail Alliance, its ridge, its trails and every distance in the lab are fictional, drawn in the style of a USGS 1:24,000 topographic map. The lab is about scale, not route choice: it gives no riding, navigation-safety or trail advice."
+   ],
+   "pairs": [
+    [
+     "Scale 1 : n",
+     "One inch of the map stands for n inches of trail."
+    ],
+    [
+     "Map to ground multiplies",
+     "A ruler on the map gives how far the ride is."
+    ],
+    [
+     "The Pythagorean theorem",
+     "A straight line between two points that aren’t lined up north–south or east–west."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "The desk map",
+   "objective": "Measure a scale drawing, turn its lengths into ground distances, and redraw it at a new scale.",
+   "materials": [
+    "A printed fictional park plan per pair, at 1:2,400 (1 in = 200 ft), with three paths: AB 6.0 in east, BC 2.5 in north at a right angle at B, and AC straight back",
+    "A ruler in inches and a sheet of grid paper per pair"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "quad-sheet",
+   "minutes": 35,
+   "assign": "Do Lesson 1, Scale Drawings, in the Similarity and Scale lab, then its knowledge check and independent practice, up to the lesson’s badge: about 35 minutes. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the sheet is the trail alliance’s planning map at 1:24,000; its grid is in map inches, with the corner O at the lower left; the map table measures a trail on the sheet and fills in the chain from map inches to ground inches, feet and miles, and its scale switch redraws the same trail at other scales; in the answer boxes, type a number with or without commas (12,000 or 12000), and a unit after it is fine; give the exact value unless the question asks you to round (miles to the nearest 0.1, square miles to the nearest hundredth); type a point as two numbers, in the x box and the y box; and use the hints before the solution. Words in the lab: Mara, the alliance’s map coordinator, sends the jobs; the trailhead P, Knob Junction Q and Ash Saddle R are points on the sheet; Creek Climb (P to Q, straight north), Ridge Traverse (Q to R, straight east) and Return Run (R straight back to P) are its trails, and the loop is all three in turn; the pocket map is a bigger copy of the sheet for riders to carry; a scale bar shows the scale as a picture.",
+   "why": "Students read a fictional trail alliance’s planning sheet in feet and miles, measure its trails and its loop, and redraw it bigger: today’s lesson on a real-style map."
+  }
+ },
+ {
+  "id": "geo.circumference",
+  "title": "Circumference",
+  "hook": "Roll a wheel one full turn along the ground. How far has it gone, and how could that distance tell you the wheel’s size?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find circumferences with C = πd = 2πr, exactly in terms of π and rounded at the end; find the outer diameter of a circle with a band round it; work back from a measured circumference (a rollout) to the diameter and radius; and use “one turn rolls one circumference” for distances, numbers of turns and a counter set to the wrong size, ready for Lesson 1, Circumference, in the Circles lab.",
+  "standards": [
+   "7.G.B.4",
+   "HSG-GMD.A.1",
+   "HSN-Q.A.1",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find a circumference from a diameter or a radius with C = πd = 2πr, exactly in terms of π and as a decimal rounded only at the end.",
+   "Find the outer diameter of a circle with a band of even thickness round it (inner diameter + 2 × thickness), and tell the inner circle from the outer one.",
+   "Work back from a measured circumference to the diameter (C ÷ π) and the radius (C ÷ 2π), including from a circumference written as a multiple of π.",
+   "Use “one turn rolls one circumference” to find a distance from a number of turns and a number of turns from a distance, with both lengths in the same unit first, and say what a counter shows when it is set to the wrong circumference.",
+   "Explain why C ÷ d is the same number, π, for every circle."
+  ],
+  "question": "Why does one number, π, connect the distance across every circle to the distance around it?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is set at a fictional bike shop’s wheel bench. A customer asks how big a “29-inch” wheel really is. Students rebuild two wheels’ real size from the rim and the tire, check one against a speed-sensor chart, work back from a measured rollout, and count the turns on a loop.",
+    "The bike shop in tonight’s lab, its two wheels, the loop, the work-stand and the step are fictional, a classroom example. The rim sizes it uses come from published tire guides (Michelin and Park Tool), and its chart value from a speed-sensor manual (Garmin), all named in the lab. It is geometry only, with no advice on wheels, tires or riding."
+   ],
+   "pairs": [
+    [
+     "C = πd",
+     "One turn of a wheel rolls the bike forward one circumference."
+    ],
+    [
+     "Outer diameter = inner + 2 × band",
+     "A tire adds its height at the top and the bottom of a wheel."
+    ],
+    [
+     "d = C ÷ π",
+     "Roll a wheel one turn and measure the distance to find its real size."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Roll and measure",
+   "objective": "Measure circumferences by rolling, compare them with the diameters, and find out why C ÷ d is close to the same number every time.",
+   "materials": [
+    "Per pair: three round objects of different sizes (a can, a roll of tape, a paper plate), a metre stick or measuring tape, a ruler, a marker",
+    "A recording table per pair: object, C (rolled), d (measured), C ÷ d, C ÷ π",
+    "Calculators with a π key"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wheel-bench",
+   "minutes": 30,
+   "assign": "Do Lesson 1, Circumference, in the Circles lab, then its knowledge check and its independent practice (new wheels and rollouts), up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: give each answer rounded as the question asks (to the nearest mm, 0.1, 10 or degree), or exactly in terms of π: type 12π, or 12 pi without a π key, and the lab reads its value; the unit is shown beside the box, so leave it out; use the π key, not 3.14, and round only at the end; a calculator is on every lesson page; and use the hints before the solution. The rollout bench sets a wheel from its rim and tire and rolls it one turn or many. Words in the lab: you are the bench technician at Kettle Gap Cycles, a fictional bike shop, and Ari Lindqvist is its head mechanic; a 29er and a 27.5 are two wheel sizes named in inches; the rim’s bead seat diameter is the rim’s real size, the circle where the tire sits; the tire height is how far the tire stands above the rim; a rollout is one turn rolled and measured; a speed sensor counts turns and multiplies them by the circumference it is set to (its setting); a loop is a ride that ends where it starts.",
+   "why": "Students rebuild two fictional wheels’ real size from the rim and the tire, work back from a rollout, and count turns and read a wrongly set sensor: today’s lesson on a new problem."
+  }
+ },
+ {
+  "id": "geo.area-of-circles",
+  "title": "Area of Circles",
+  "hook": "Cut a circle into thin slices and lay them head to tail. What shape do they make, and what does it tell you about the circle’s area?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students explain A = πr² by rearranging sectors into a near-rectangle, find circle areas exactly and rounded, find the area of a band between two circles as π(R² − r²), find sectors as a fraction of a circle or a band and work back to a sector’s angle, and compare two circles’ areas with the square of their radius ratio, ready for Lesson 4, Area of Circles, in the Circles lab.",
+  "standards": [
+   "7.G.B.4",
+   "HSG-GMD.A.1",
+   "HSG-C.B.5",
+   "HSG-MG.A.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the area of a circle from its radius or diameter with A = πr², exactly and rounded at the end, and explain the formula by rearranging sectors into a near-rectangle.",
+   "Find the area of a band (annulus) between two circles with the same centre as π(R² − r²), squaring each radius before subtracting.",
+   "Find the area of a sector as (angle ÷ 360) of its circle’s or band’s area, and work back from a sector’s area to its angle.",
+   "Compare the areas of two circles with the square of the ratio of their radii."
+  ],
+  "question": "Why does a circle’s area grow with the square of its radius, and how do you find the area of part of one?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab goes back to the fictional bike shop: the shop wants a graphic printed on a tire’s sidewall, the flat ring you see from the side between the rim and the tread. Students find each wheel’s side area, the band between the rim circle and the tire’s outside circle, and a sector of it for the graphic.",
+    "The bike shop in tonight’s lab, its two wheels, the loop, the work-stand and the step are fictional, a classroom example. The rim sizes it uses come from published tire guides (Michelin and Park Tool), and its chart value from a speed-sensor manual (Garmin), all named in the lab. It is geometry only, with no advice on wheels, tires or riding."
+   ],
+   "pairs": [
+    [
+     "A = πr²",
+     "The area of a wheel seen from the side."
+    ],
+    [
+     "Band = π(R² − r²)",
+     "The flat sidewall of a tire, between the rim circle and the tire’s outer edge."
+    ],
+    [
+     "Sector = (angle ÷ 360) × area",
+     "A graphic printed on part of the sidewall."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Slice and rearrange",
+   "objective": "Rearrange a circle into a near-rectangle and see why its area is πr².",
+   "materials": [
+    "Per pair: a paper circle of radius 7.5 cm with its centre marked, scissors, a ruler, glue or tape, a sheet to stick the pieces on"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wheel-bench",
+   "minutes": 30,
+   "assign": "Do Lesson 4, Area of Circles, in the Circles lab, then its knowledge check and its independent practice (new circles and sectors), up to the lesson’s badge: about 30 minutes in all. The lab numbers its lessons in its own order, so tonight’s lesson is not the next number along: follow the lesson name. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: give each answer rounded as the question asks (to the nearest mm, 0.1, 10 or degree), or exactly in terms of π: type 12π, or 12 pi without a π key, and the lab reads its value; the unit is shown beside the box, so leave it out; use the π key, not 3.14, and round only at the end; a calculator is on every lesson page; and use the hints before the solution. The graphic planner shades the sidewall band of either wheel and sweeps a sector of it in 15° steps (arrow keys work); its sector-strips view unrolls a disc into a near-rectangle. Words in the lab: the side view of a wheel is a circle; the rim circle is the circle where the rim meets the tire; the sidewall band is the flat ring of tire between the rim circle and the tire’s outer edge, seen from the side; a graphic is a printed design; the 29er and the 27.5 are the two wheels from Lesson 1, here measured in cm.",
+   "why": "Students find each fictional wheel’s side area, its sidewall band and a sector of the band for a graphic, then work back to a graphic’s angle: today’s lesson on a new object."
+  }
+ },
+ {
+  "id": "geo.arc-length",
+  "title": "Arc Length",
+  "hook": "A wheel turns part of the way round. How many degrees is that, how far along its edge, and how far has the bike rolled?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find arc measures in degrees from equal divisions of a circle (minor and major), find an arc’s length as (angle ÷ 360) × πd and see why it is proportional to the radius, use “the distance rolled is the arc that touched the ground”, and work back from an arc to its angle or its number of gaps, ready for Lesson 2, Arc Length, in the Circles lab.",
+  "standards": [
+   "HSG-C.B.5",
+   "HSG-C.A.2",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find arc measures in degrees from equal divisions of a circle (360 ÷ n per gap), for the minor arc and the major arc.",
+   "Find an arc’s length as (angle ÷ 360) × πd, exactly and rounded, and explain why the same angle gives a longer arc on a bigger circle.",
+   "Use “the distance rolled is the arc that touched the ground” to find how far a wheel rolls in part of a turn, and tell that arc from the straight line across.",
+   "Work backwards from an arc length to its angle (360 × arc ÷ circumference), and from an arc measure to a number of gaps."
+  ],
+  "question": "How do you measure part of a circle, in degrees and in length, and why are those two different?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is back at the fictional bike shop’s wheel bench, with a rim’s spoke holes evenly spaced round it. Students find the arc between neighbouring holes in degrees and in mm, and how far the bike rolls when the wheel turns part of the way round.",
+    "The bike shop in tonight’s lab, its two wheels, the loop, the work-stand and the step are fictional, a classroom example. The rim sizes it uses come from published tire guides (Michelin and Park Tool), and its chart value from a speed-sensor manual (Garmin), all named in the lab. It is geometry only, with no advice on wheels, tires or riding."
+   ],
+   "pairs": [
+    [
+     "360 ÷ n per gap",
+     "The angle between neighbouring spoke holes on a rim."
+    ],
+    [
+     "(angle ÷ 360) × πd",
+     "How far a wheel rolls in part of a turn."
+    ],
+    [
+     "360 × arc ÷ C",
+     "How far a wheel turns for a given distance."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "String the arc",
+   "objective": "Measure arcs with string on two circles, and see that arc length is a fraction of the circumference and grows with the radius.",
+   "materials": [
+    "Per pair: a printed sheet with two circles sharing a centre, 16 cm and 24 cm across, and 40 evenly spaced rays from the centre crossing both",
+    "String, a ruler, tape, a pencil"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wheel-bench",
+   "minutes": 30,
+   "assign": "Do Lesson 2, Arc Length, in the Circles lab, then its knowledge check and its independent practice (new arcs and rims), up to the lesson’s badge: about 30 minutes in all. The lab numbers its lessons in its own order, so tonight’s lesson is not the next number along: follow the lesson name. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: give each answer rounded as the question asks (to the nearest mm, 0.1, 10 or degree), or exactly in terms of π: type 12π, or 12 pi without a π key, and the lab reads its value; the unit is shown beside the box, so leave it out; use the π key, not 3.14, and round only at the end; a calculator is on every lesson page; and use the hints before the solution. The turning wheel turns a wheel one gap at a time (drag it or use the arrow keys) and shows the angle, the arc measures, the arc lengths and the distance rolled; a switch shows the same angle on the other wheel. Words in the lab: the rim has 32 spoke holes, evenly spaced and numbered 0 to 31 clockwise from the top; a gap is the arc between neighbouring holes; the holes sit on the rim circle (the bead seat circle from Lesson 1); the valve is the tire’s air valve, a point on the wheel; a logo along the rim is a printed strip that follows the circle; the 29er and the 27.5 are the two wheels from Lesson 1, whose circumferences you found.",
+   "why": "Students find the arcs between a fictional rim’s spoke holes in degrees and mm, how far the bike rolls in part of a turn, and work back to angles: today’s lesson on a new wheel."
+  }
+ },
+ {
+  "id": "geo.central-and-inscribed-angles",
+  "title": "Central and Inscribed Angles",
+  "hook": "Look at two points on a circle from its centre, then from a point on the circle itself. Do you see the same angle?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find central angles between evenly spaced points, use the inscribed angle theorem (half the arc away from the vertex, the same from every point on the far side, 90° on a diameter) and work back from an angle to its arc, find the angles of inscribed triangles and quadrilaterals (opposite angles add to 180°, and the test for whether a quadrilateral can be inscribed), and tell a regular polygon’s central angle from its interior angle, ready for Lesson 3, Central and Inscribed Angles, in the Circles lab.",
+  "standards": [
+   "HSG-C.A.2",
+   "HSG-C.A.3"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the central angle between two evenly spaced points on a circle and match it to its arc.",
+   "Use the inscribed angle theorem: an inscribed angle is half the arc it cuts off (the arc away from its vertex), every inscribed angle on the same arc is equal, and an angle on a diameter is 90°; and work back from an inscribed angle to its arc.",
+   "Find the angles of a triangle inscribed in a circle from its arcs, and use “opposite angles of an inscribed quadrilateral add to 180°” to find an angle or to test whether a quadrilateral can be inscribed.",
+   "Find the central angle and the interior angle of a regular polygon made by joining evenly spaced points, and tell the two apart."
+  ],
+  "question": "Why is an angle seen from the edge of a circle always half the angle seen from its centre?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab pins a paper template of a rim to the fictional bike shop’s bench, with its spoke holes numbered. Students read central angles from the hub, inscribed angles from one hole to two others, and the angles of triangles, quadrilaterals and a regular polygon made by joining holes.",
+    "The bike shop in tonight’s lab, its two wheels, the loop, the work-stand and the step are fictional, a classroom example. The rim sizes it uses come from published tire guides (Michelin and Park Tool), and its chart value from a speed-sensor manual (Garmin), all named in the lab. It is geometry only, with no advice on wheels, tires or riding."
+   ],
+   "pairs": [
+    [
+     "Central angle = arc",
+     "The angle at the hub between two spoke holes."
+    ],
+    [
+     "Inscribed angle = ½ arc",
+     "The angle at one spoke hole to two others."
+    ],
+    [
+     "Opposite angles add to 180°",
+     "A quadrilateral drawn through four holes of a rim."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Measure the theorem",
+   "objective": "Measure central and inscribed angles on the same arc, and the angles of an inscribed quadrilateral, to see the theorems hold.",
+   "materials": [
+    "Per pair: a printed circle (radius 8 cm) with 20 evenly spaced points numbered 0 to 19 clockwise from the top, and its centre marked",
+    "A ruler, a protractor and two coloured pencils"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wheel-bench",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Central and Inscribed Angles, in the Circles lab, then its knowledge check (four questions) and its independent practice (new arcs and quadrilaterals), up to the lesson’s badge: about 30 minutes in all. The lab numbers its lessons in its own order, so tonight’s lesson is not the next number along: follow the lesson name. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: give each answer rounded as the question asks (to the nearest mm, 0.1, 10 or degree), or exactly in terms of π: type 12π, or 12 pi without a π key, and the lab reads its value; the unit is shown beside the box, so leave it out; use the π key, not 3.14, and round only at the end; a calculator is on every lesson page; and use the hints before the solution; a yes-or-no question about a quadrilateral lists its angles in order round it. The rim template lets you pick a vertex hole and two other holes (or a quadrilateral) by keyboard or tap, and shows the arcs and angles; “slide the vertex” moves the vertex round the far side. Words in the lab: the rim template is a paper drawing of the rim with its 32 holes numbered 0 to 31 clockwise from the top; the hub is the centre; “the angle at hole A to holes B and C” means the vertex is at hole A, with its sides through holes B and C; “triangle A-B-C” and “quadrilateral A-B-C-D” join those holes in order; “the short way” means the minor arc.",
+   "why": "Students read central and inscribed angles between a fictional rim’s spoke holes, and the angles of shapes drawn through them: today’s lesson on a new template."
+  }
+ },
+ {
+  "id": "geo.tangents-and-secants",
+  "title": "Tangents and Secants",
+  "hook": "A wheel touches flat ground at just one point. What does that one point tell you about the wheel’s radius, and about lines that meet the circle from outside?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students use the tangent–radius right angle (the centre’s height above a tangent line, a circle in a corner, two tangents from a point and the 180° rule), find tangent lengths by the Pythagorean theorem and by tangent² = outside piece × whole secant, use crossing chords (a × b = c × d, and the half-chord at height h, x² = h(2r − h)), and find angles between crossing chords and between secants from outside, ready for Lesson 5, Tangents and Secants, in the Circles lab.",
+  "standards": [
+   "HSG-C.A.2",
+   "HSG-C.A.4",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Use the fact that a tangent is perpendicular to the radius at the point of contact: find the height of a circle’s centre above a tangent line, and the distance from a corner to the contact points of a circle touching two perpendicular lines.",
+   "Use equal tangent segments from an outside point, and “the angle between two tangents and the central angle between their contact points add to 180°”.",
+   "Find a tangent’s length from an outside point with the Pythagorean theorem, √(d² − r²), and with tangent² = outside piece × whole secant.",
+   "Use the crossing-chords rule a × b = c × d, including the half-chord at height h above the circle’s lowest point, x² = h(2r − h), and explain how x changes with r.",
+   "Find the angle between two chords crossing inside a circle (half the sum of the arcs) and between two secants from an outside point (half the difference)."
+  ],
+  "question": "What do the right angle at a tangent and the products of chord pieces let you measure that you can’t reach directly?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab ends the fictional bike shop’s jobs. Students put a wheel on the floor, lean the other against the shop wall, find tangents from a work-stand foot, and meet a perfect square step to see what “bigger wheels roll over obstacles more easily” means in numbers. A bike review site (BikeRadar) says 29-inch wheels “can roll over obstacles easier” because of the “angle of curve”; the lab measures that geometry only.",
+    "The bike shop in tonight’s lab, its two wheels, the loop, the work-stand and the step are fictional, a classroom example. The rim sizes it uses come from published tire guides (Michelin and Park Tool), and its chart value from a speed-sensor manual (Garmin), all named in the lab. It is geometry only, with no advice on wheels, tires or riding. The step is a geometry case, a perfect square step, not a trail feature."
+   ],
+   "pairs": [
+    [
+     "Tangent ⊥ radius",
+     "A wheel on flat ground has its hub straight above the contact point, one radius up."
+    ],
+    [
+     "Equal tangent segments",
+     "A wheel leaning in a corner touches the floor and the wall at the same distance from the corner."
+    ],
+    [
+     "x² = h(2r − h)",
+     "How far ahead of its contact point a wheel first touches the edge of a square step h high."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Measure the half-chord",
+   "objective": "Measure how far a level chord reaches at different heights in two circles, check x² = h(2r − h), and see how x changes with the radius.",
+   "materials": [
+    "Per pair: grid paper (1 cm squares), a compass, a sharp pencil, a ruler"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "wheel-bench",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Tangents and Secants, in the Circles lab, then its written note for the customer, its knowledge check and its independent practice (new tangents and chords), up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its written note for the customer, its knowledge check and its independent practice, up to the lesson’s badge. The two review questions below open the unit review. How the lab works: give each answer rounded as the question asks (to the nearest mm, 0.1, 10 or degree), or exactly in terms of π: type 12π, or 12 pi without a π key, and the lab reads its value; the unit is shown beside the box, so leave it out; use the π key, not 3.14, and round only at the end; a calculator is on every lesson page; and use the hints before the solution; the written note is two or three sentences, saved for your teacher (the lab says “tutor”) and printed on your Unit 7 Report. The ground, wall and ledge tool has three tabs: the ground (the radius and the tangent, with the right angle), the wall (the square of radii and tangent segments), and the ledge (a step-height stepper and a wheel picker, with the crossing chords drawn). Words in the lab: the hub is the wheel’s centre O; C is the point where the tire touches the floor; the shop wall and the floor meet at a corner; P is the foot of a work-stand, on the floor line; A and B are where a line from P through the hub crosses the tire; the ledge is a perfect square step of height h; x is how far ahead of C the step’s top edge is; “angle of curve” is a bike review site’s phrase that the lab turns into numbers; the rim template and its numbered holes are from the angles lesson.",
+   "why": "Students meet the floor, the shop wall, a work-stand and a square step with tangents, secants and crossing chords, then explain in writing what x² = h(2r − h) shows about a bigger wheel: today’s lesson on a new scene."
+  }
+ },
+ {
+  "id": "geo.area-of-two-dimensional-figures",
+  "title": "Area of Two-Dimensional Figures",
+  "hook": "A trail crew surveys a patch of ground with stakes and a tape. With no formula for the patch’s shape, how can they still find its area exactly?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find areas of triangles, parallelograms and trapezoids with a height square to the base, choose the right formula (including a semicircle from its diameter), and find the area of any polygon on a grid by boxing it in and subtracting the corner triangles, ready for Lesson 1, Area of Two-Dimensional Figures, in the Area and Volume lab.",
+  "standards": [
+   "6.G.A.1",
+   "HSG-MG.A.1",
+   "HSG-GPE.B.7"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the area of a triangle (½bh), a parallelogram (bh) and a trapezoid (½(a + b)h), using a height measured square to the base, never a slanted side.",
+   "Explain why a triangle is half of a parallelogram with the same base and height.",
+   "Name a shape first, then choose its formula, including a semicircle as half of πr² with r half the diameter.",
+   "Find the area of a polygon on a coordinate grid by boxing it in a rectangle and subtracting the right triangles at its corners, and check it by splitting when a side is level."
+  ],
+  "question": "How do you find the area of a shape you have no formula for?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is set on a drainage work day: you plan the quantities for a fictional volunteer trail crew fixing a trail that water is washing out. The US Forest Service’s Trail Construction and Maintenance Notebook warns that “running water erodes tread and support structures, and can even lead to loss of the trail itself”, and its standard drawings show a trail sliced straight across, so the dirt a crew digs out shows up as a flat shape with an area.",
+    "The lab’s volunteer trail crew, its crew leader, the trail and every number in it are fictional, a classroom example. The shapes and minimum sizes it uses come from the US Forest Service’s published standard trail drawings and its Trail Construction and Maintenance Notebook; Mathlete isn’t affiliated with the Forest Service. It is geometry only, not trail-building advice: real trail work needs the land manager’s permission and a trained crew leader."
+   ],
+   "pairs": [
+    [
+     "A height square to the base",
+     "The depth of a cut measured straight up from the trail’s flat surface, not along the sloping bank."
+    ],
+    [
+     "Box it in and subtract",
+     "A crew marks a patch with stakes; its area comes from the stakes alone."
+    ],
+    [
+     "Half of πr²",
+     "A semicircular scoop in a trail, measured across its straight edge."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Stake it out",
+   "objective": "Find the area of staked shapes on a grid two ways, and see when each way works.",
+   "materials": [
+    "A grid sheet per pair (x and y from −5 to 6) with three shapes: card A, a triangle (−3, −2), (3, −2), (1, 3); card B, a quadrilateral (−2, 1), (2, −3), (5, 0), (1, 4); card C, a pentagon (−4, 0), (0, −3), (4, 0), (2, 4), (−2, 4)",
+    "Coloured pencils for shading the corner pieces"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "runoff",
+   "minutes": 30,
+   "assign": "Open the Area and Volume lab at Lesson 1, Area of Two-Dimensional Figures. Do the lesson, its knowledge check and its independent practice (a new cross-section and new stakes), up to the lesson’s badge: about 30 minutes in all. The lesson has one short written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the survey grid is in feet; you place stakes by typing coordinates or tapping grid points; “Box it in” draws the box and its corner triangles, and “Show base and height” draws a height square to a base; in the answer boxes, type a number as a whole number, a decimal or a fraction; an answer with π can be typed exactly, as a number times π (with the π key, or as pi without one), or as a decimal to two places, and π ≈ 3.14 is close enough; an answer that mixes a number and π, or has a square root in it, goes in as a decimal to two places; the units are already beside the box, so type only the number; choose one option where options are given; and use the hints before the solution. Words in the lab: the Kestrel Fork Trail Crew is a fictional volunteer crew, and you are its quantity planner; Sol Marchetti is the crew leader; the Hollow Line is the fictional trail that water is washing out; the bench cut is the dirt dug out of a hillside to make a flat trail, and its cross-section is a triangle; the tread is the flat riding surface; the backslope is the bank cut above the tread, given as a ratio such as 1:1 (rise : run); survey stakes are marked points on the grid; a knick is a shallow semicircular scoop that lets water off the trail; the spillway apron is the area where water leaves, lined with riprap, which is loose rock that stops the ground washing away; a drain dip is a dip built across the trail to turn water off it.",
+   "why": "Students find the areas of a fictional crew’s cut, a semicircular scoop and staked patches with formulas and by boxing in: today’s lesson on a new work site."
+  }
+ },
+ {
+  "id": "geo.surface-area",
+  "title": "Surface Area",
+  "hook": "Before a crew wraps a pipe in fabric or covers a dome in turf, they need to know how much to cut. How do you measure the outside of a solid?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find surface areas as the area of a net: prisms and cylinders (leaving out faces that aren’t there), the lateral areas of pyramids and cones with a slant height from the Pythagorean theorem, and spheres and hemispheres, converting square units, ready for Lesson 2, Surface Area, in the Area and Volume lab.",
+  "standards": [
+   "7.G.B.6",
+   "6.G.A.4",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the surface area of a prism or a cylinder as the area of its net, counting only the faces that are there (open ends, an open top).",
+   "Unroll a cylinder’s curved side into a rectangle whose sides are the length and the circumference, πd.",
+   "Find a slant height with the Pythagorean theorem and use it for the lateral area of a square pyramid (4 × ½ × base edge × slant) or a cone (πrl).",
+   "Find the surface area of a sphere (4πr²) and of half of one (2πr² curved), and convert square units (1 ft² = 144 in²)."
+  ],
+  "question": "How do you measure the outside of a solid with a flat pattern?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is the crew’s second job: working out how much fabric wraps a pipe, how much liner fits a sloping pit, how big a tarp covers a gravel pile, and how much of a rock shows. Each is a surface area, and each is modelled as a simple solid. The Forest Service’s notebook says a culvert, a pipe that carries water under a trail, “should be at least 260 millimeters (9 inches) in diameter”.",
+    "The lab’s volunteer trail crew, its crew leader, the trail and every number in it are fictional, a classroom example. The shapes and minimum sizes it uses come from the US Forest Service’s published standard trail drawings and its Trail Construction and Maintenance Notebook; Mathlete isn’t affiliated with the Forest Service. It is geometry only, not trail-building advice: real trail work needs the land manager’s permission and a trained crew leader."
+   ],
+   "pairs": [
+    [
+     "A cylinder’s curved side unrolls into a rectangle",
+     "Protective tape wrapped once round a bike’s frame tube, with no overlap, is a rectangle as wide as the tube is round."
+    ],
+    [
+     "Only the faces that are there",
+     "A cover over a dome or a pile has no floor; a pipe has no ends."
+    ],
+    [
+     "The slant height",
+     "A cover lies along a sloping face, so its size uses the length along the slope, not the height."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Build a pyramid",
+   "objective": "Fold a square pyramid from its net and see that the slant height on its faces is longer than its height.",
+   "materials": [
+    "A printed net per pair: a square 8 cm on each side with an isosceles triangle on each edge, each triangle 8.5 cm tall from its base to its tip",
+    "Scissors, tape and a ruler per pair"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "runoff",
+   "minutes": 30,
+   "assign": "Do Lesson 2, Surface Area, in the Area and Volume lab, then its knowledge check and independent practice (a new pipe, pile and rock), up to the lesson’s badge: about 30 minutes in all. The lesson has one short written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: lengths are in feet and inches; the unroller flattens a solid into its net, with each piece’s area, and lets you switch faces off (open ends, an open top); for the pit and the pile it shows the right triangle the slant height comes from; in the answer boxes, type a number as a whole number, a decimal or a fraction; an answer with π can be typed exactly, as a number times π (with the π key, or as pi without one), or as a decimal to two places, and π ≈ 3.14 is close enough; an answer that mixes a number and π, or has a square root in it, goes in as a decimal to two places; the units are already beside the box, so type only the number; choose one option where options are given; and use the hints before the solution. Words in the lab: the Kestrel Fork Trail Crew is a fictional volunteer crew, and you are its quantity planner; Sol Marchetti is the crew leader; the Hollow Line is the fictional trail that water is washing out; the culvert is a pipe that carries water under the trail, open at both ends, and it goes in wrapped in fabric; the sump (settling sump) is a pit shaped like an upside-down square pyramid, lined with fabric but open at the top; the gravel pile is modelled as a cone, and a tarp covers its curved side; a riprap rock is modelled as a sphere; the spillway box is an open-top box lined with fabric; the water tank is a closed cylinder; freshly exposed ground is the flat tread and the sloping backslope left after digging.",
+   "why": "Students wrap a fictional crew’s pipe, line its pit, tarp its gravel pile and measure a rock’s surface, as nets and slant heights: today’s lesson on the work site."
+  }
+ },
+ {
+  "id": "geo.volume",
+  "title": "Volume",
+  "hook": "A truck is booked by the cubic yard. How much does a solid hold, and why does a cone hold exactly a third of its cylinder?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find volumes of prisms and cylinders as base area × length, of pyramids and cones as a third of that (shown by filling), and of spheres, and convert cubic units, ready for Lesson 3, Volume, in the Area and Volume lab.",
+  "standards": [
+   "HSG-GMD.A.1",
+   "HSG-GMD.A.3",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the volume of a prism or a cylinder as base area × length (V = Bh, and πr²h for a cylinder).",
+   "Find the volume of a pyramid or a cone as ⅓Bh, and explain the ⅓ with the filling argument.",
+   "Find the volume of a sphere, (4/3)πr³.",
+   "Convert cubic units (1 yd³ = 27 ft³, 1 ft³ = 1,728 in³) and compare volumes, including ones written with π."
+  ],
+  "question": "Why is a cone exactly a third of its cylinder?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is the crew’s third job: turning the dirt dug out, the water a pipe holds, a gravel pile, a pit and a rock into volumes, and into cubic yards, because, as the Forest Service notes, “the Standard Trail Plans are provided in United States customary units”. Working out material quantities is real work: O*NET lists that civil engineering technicians “calculate dimensions, square footage, profile and component specifications, and material quantities”.",
+    "The lab’s volunteer trail crew, its crew leader, the trail and every number in it are fictional, a classroom example. The shapes and minimum sizes it uses come from the US Forest Service’s published standard trail drawings and its Trail Construction and Maintenance Notebook; Mathlete isn’t affiliated with the Forest Service. It is geometry only, not trail-building advice: real trail work needs the land manager’s permission and a trained crew leader."
+   ],
+   "pairs": [
+    [
+     "Volume = cross-section × length",
+     "A dirt jump’s lip with the same side shape all the way across is a prism."
+    ],
+    [
+     "A cone is ⅓ of its cylinder",
+     "A pile of dirt or gravel, modelled as a cone, holds far less than the cylinder around it."
+    ],
+    [
+     "Cubic yards",
+     "Dirt and gravel are often ordered by the cubic yard: 27 ft³."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Three fills",
+   "objective": "Find by filling how many pyramids of rice fill the prism with the same base and height, and check it with the formulas.",
+   "materials": [
+    "Per pair: a paper square pyramid, open at its base, 8 cm along each base edge and 6 cm tall, and an open-top paper box 8 cm by 8 cm by 6 cm (printed nets, taped)",
+    "Uncooked rice in a cup, a ruler to level each fill, and a tray to catch spills"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "runoff",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Volume, in the Area and Volume lab, then its knowledge check and independent practice (a new stretch of trail, pile and rock), up to the lesson’s badge: about 30 minutes in all. The lesson has one short written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: lengths are in feet and inches, and volumes in cubic feet, cubic yards and cubic inches; the fill bench sets a radius (or base edge) and a height, shows a cone beside its cylinder (or a pyramid beside its prism), and “Fill” pours one into the other; its units panel converts ft³ to yd³ and in³ to ft³; in the answer boxes, type a number as a whole number, a decimal or a fraction; an answer with π can be typed exactly, as a number times π (with the π key, or as pi without one), or as a decimal to two places, and π ≈ 3.14 is close enough; an answer that mixes a number and π, or has a square root in it, goes in as a decimal to two places; the units are already beside the box, so type only the number; choose one option where options are given; and use the hints before the solution. Words in the lab: the Kestrel Fork Trail Crew is a fictional volunteer crew, and you are its quantity planner; Sol Marchetti is the crew leader; the Hollow Line is the fictional trail that water is washing out; the cut is the dirt dug out along the trail, with a triangle for its cross-section; a stretch is a length of trail; the culvert is a pipe under the trail; the gravel pile is modelled as a cone; the sump is a pit shaped like an upside-down square pyramid; a riprap rock is modelled as a sphere; the truck is booked by the cubic yard.",
+   "why": "Students turn a fictional crew’s cut, pipe, pile, pit and rocks into volumes and cubic yards: today’s lesson on the work site."
+  }
+ },
+ {
+  "id": "geo.composite-figures",
+  "title": "Composite Figures",
+  "hook": "The dirt that goes back round a pipe isn’t the trench, it’s the trench minus the pipe. When is a shape a sum, and when is it a difference?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find areas of composite shapes by splitting and adding, find what’s left by subtracting a region (areas, not radii), and find volumes of composite solids by adding solids, subtracting a hole, or multiplying a composite cross-section by a length, ready for Lesson 4, Composite Figures, in the Area and Volume lab.",
+  "standards": [
+   "6.G.A.1",
+   "HSG-GMD.A.3",
+   "HSG-MG.A.1"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the area of a composite shape by splitting it into shapes you know and adding their areas, with no piece missed or counted twice.",
+   "Find what’s left when a region is removed, as the whole minus the part, subtracting areas (π(R² − r²) for a ring), not radii.",
+   "Find the volume of a composite solid by adding simpler solids, or by subtracting a hole.",
+   "Find the volume of a solid with the same composite cross-section all the way along as that cross-section’s area × its length, and convert to cubic yards."
+  ],
+  "question": "When is a shape a sum of pieces, and when is it a difference?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is the crew’s fourth job: the dirt that goes back round a pipe in its trench (the trench minus the pipe), a dip in the trail built from three shapes, a pile made of two solids, and a pipe’s wall. The Forest Service’s standard drawings give the shapes and minimum sizes; the lab turns them into composite figures.",
+    "The lab’s volunteer trail crew, its crew leader, the trail and every number in it are fictional, a classroom example. The shapes and minimum sizes it uses come from the US Forest Service’s published standard trail drawings and its Trail Construction and Maintenance Notebook; Mathlete isn’t affiliated with the Forest Service. It is geometry only, not trail-building advice: real trail work needs the land manager’s permission and a trained crew leader."
+   ],
+   "pairs": [
+    [
+     "Whole minus the part removed",
+     "A ring-shaped part, such as a flat chainring blank, is a big circle minus its hole."
+    ],
+    [
+     "A composite cross-section × length",
+     "A half-round pump-track roller the same shape all the way across is a prism of its cross-section."
+    ],
+    [
+     "Split and add",
+     "A landing pad that is a rectangle with a rounded end is two pieces added."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Two ways",
+   "objective": "Find the area of composite shapes by adding pieces and by subtracting from a box, and catch overlaps and missing pieces.",
+   "materials": [
+    "Three shape cards per pair, drawn on centimetre grid paper: card A, a U-shape 9 cm wide and 7 cm tall with a 3 cm by 5 cm notch cut from the middle of its top; card B, a plus sign made of a 2 cm by 8 cm bar and an 8 cm by 2 cm bar crossing at their middles; card C, a 10 cm square with a quarter circle of radius 10 cm, centred at one corner, cut away",
+    "Coloured pencils"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "runoff",
+   "minutes": 30,
+   "assign": "Do Lesson 4, Composite Figures, in the Area and Volume lab, then its knowledge check and independent practice (a new trench and dip), up to the lesson’s badge: about 30 minutes in all. The lesson has one short written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: lengths are in feet and inches; the trench builder draws a pipe in its trench, end-on, shades the trench, the pipe’s circle and what’s left with their areas, and multiplies by a length; its second tab builds a dip’s side view from its three pieces; in the answer boxes, type a number as a whole number, a decimal or a fraction; an answer with π can be typed exactly, as a number times π (with the π key, or as pi without one), or as a decimal to two places, and π ≈ 3.14 is close enough; an answer that mixes a number and π, or has a square root in it, goes in as a decimal to two places; the units are already beside the box, so type only the number; choose one option where options are given; and use the hints before the solution. Words in the lab: the Kestrel Fork Trail Crew is a fictional volunteer crew, and you are its quantity planner; Sol Marchetti is the crew leader; the Hollow Line is the fictional trail that water is washing out; the culvert is a pipe that carries water under the trail; its trench is the ditch it sits in, and its end view (the trench seen end-on) is a trapezoid; bedding is the layer under the pipe; backfill is the dirt that goes back round the pipe; a drain dip is a dip built across the trail, whose profile (side view) is a ramp down, a flat bottom and a ramp up; a pile can be built from two solids; a pipe’s wall is the material between its outside and its inside.",
+   "why": "Students find a fictional crew’s backfill as a trench minus a pipe, a dip as three shapes added, a pile as two solids and a pipe’s wall as a ring: today’s lesson on the work site."
+  }
+ },
+ {
+  "id": "geo.three-dimensional-geometry",
+  "title": "Three-Dimensional Geometry",
+  "hook": "A builder’s drawing shows a solid as flat slices. How can a few flat views tell you exactly what a solid is?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students describe the cross-sections of solids from three rules (parallel to the base, through the axis or tip, at a slant), read a solid from two views, match nets to solids (including open ones and a cone’s sector), and name the solid a flat shape sweeps when spun round a line, ready for Lesson 5, Three-Dimensional Geometry, in the Area and Volume lab.",
+  "standards": [
+   "HSG-GMD.B.4",
+   "7.G.A.3",
+   "6.G.A.4"
+  ],
+  "image": null,
+  "objectives": [
+   "Describe the cross-section of a solid cut parallel to its base, through its axis or tip, or at a slant, and of a sphere cut anywhere.",
+   "Identify a solid from two views (an end view and a side view), and explain why one view isn’t enough.",
+   "Match a net to its solid, leaving out faces an open object doesn’t have, and describe a cone’s curved side as a sector whose radius is the slant height.",
+   "Name the solid a flat shape sweeps when it spins round a line, and see how moving the line changes it."
+  ],
+  "question": "How can flat pictures describe a solid exactly?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is the crew’s last job: reading the Forest Service’s standard drawings as slices. Its Typical Cross Section drawing slices a trail straight across, showing a “Full Bench Section”, a “Balanced Section” and a “Flat Section”; its culvert drawing shows a pipe end-on and from the side. The lab asks which slice, which net and which spin makes each of the crew’s solids.",
+    "The lab’s volunteer trail crew, its crew leader, the trail and every number in it are fictional, a classroom example. The shapes and minimum sizes it uses come from the US Forest Service’s published standard trail drawings and its Trail Construction and Maintenance Notebook; Mathlete isn’t affiliated with the Forest Service. It is geometry only, not trail-building advice: real trail work needs the land manager’s permission and a trained crew leader."
+   ],
+   "pairs": [
+    [
+     "A cross-section",
+     "A trail drawing sliced straight across shows the riding surface and the banks as one flat shape."
+    ],
+    [
+     "Two views",
+     "A part drawn end-on and from the side, as on a workshop drawing, pins down its shape."
+    ],
+    [
+     "A solid of revolution",
+     "A tyre is close to a torus: a circle spun round the axle."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Slice the cube",
+   "objective": "Make as many different cross-sections of a cube as you can with one flat cut each.",
+   "materials": [
+    "Per pair: modelling clay (enough for a 5 cm cube), dental floss or a plastic knife, and paper towels",
+    "A target list on the board: a square, a rectangle that isn’t a square, a triangle, and (stretch) a hexagon"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "runoff",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Three-Dimensional Geometry, in the Area and Volume lab, then its knowledge check and independent practice (a new slice, net or spin), up to the lesson’s badge: about 30 minutes in all. Most answers tonight are choices. The lesson has one short written answer, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The two review questions below open the unit review. How the lab works: the slicer picks a solid and a cut (across, along, through the tip, at a slant) and shows the slice; the spinner picks a flat shape and an axis and shows the solid it sweeps; the net matcher folds a net into its solid; in the answer boxes, type a number as a whole number, a decimal or a fraction; an answer with π can be typed exactly, as a number times π (with the π key, or as pi without one), or as a decimal to two places, and π ≈ 3.14 is close enough; an answer that mixes a number and π, or has a square root in it, goes in as a decimal to two places; the units are already beside the box, so type only the number; choose one option where options are given; and use the hints before the solution. Words in the lab: the Kestrel Fork Trail Crew is a fictional volunteer crew, and you are its quantity planner; Sol Marchetti is the crew leader; the Hollow Line is the fictional trail that water is washing out; the Forest Service drawings are standard plans for trails; the typical cross section slices the trail straight across; a culvert drawing’s end view is a slice across the pipe, and its elevation view a slice along it; the culvert is a pipe under the trail; the pile is modelled as a cone, the sump (a pit) as an upside-down square pyramid, a rock as a sphere, and the bench cut has a triangle for its cross-section; the spillway box is an open-top box liner; the tarp covers a pile’s curved side.",
+   "why": "Students read a fictional crew’s drawings as slices, match nets to its pipe, liners and tarp, and spin flat shapes into its solids: today’s lesson on the work site."
+  }
+ },
+ {
+  "id": "geo.distance-formula",
+  "title": "Distance Formula",
+  "hook": "Two riders radio the first-aid hut from different spots on a bike-park map. Which one is closer in a straight line, and how can the map tell you without a tape measure?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find the straight-line distance between two points on a grid as the hypotenuse of a right triangle, handle negative changes and roots, read long map coordinates, find perimeters on a grid, and say why a ridden path is longer than the map’s straight lines, ready for Lesson 1 (Distance Formula) of the Coordinate Geometry lab.",
+  "standards": [
+   "HSG-GPE.B.7",
+   "8.G.B.8"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the distance between two points on a grid with $d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$, including negative changes and a change of zero.",
+   "Explain the distance formula as the Pythagorean theorem: the changes in x and y are the legs of a right triangle along the grid lines, and the distance is its hypotenuse.",
+   "Give a distance that isn’t whole as a simplified root or a decimal.",
+   "Find the changes between two points written as long map coordinates (eastings and northings), and explain why subtracting a corner’s values keeps every distance.",
+   "Find the perimeter of a polygon from its corners, and explain why a path ridden through those corners is longer than the map perimeter."
+  ],
+  "question": "How can a grid tell you how far apart two points are, when the line between them follows no grid line?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is set at a fictional cross-country (XCO) race venue mapped on a grid in metres. Students measure each straight section of the lap with the distance formula and add them up. Real facts behind it: map grids are “two sets of straight, parallel lines, uniformly spaced, each set perpendicular to the other”, and on the UTM grid “coordinates are measured north and east in meters” (USGS Fact Sheet 077-01). At the 2024 UCI Mountain Bike World Championships in Pal Arinsal, Andorra, the XCO laps were 4.0 km.",
+    "In tonight’s lab the race organiser, its crew, the venue, the course and every map coordinate are fictional. The race rules it quotes are the UCI’s real ones (UCI Cycling Regulations, Part 4), and Mathlete isn’t affiliated with the UCI or any event. Map distances are straight lines on a flat grid, so a ridden course is longer. It is coordinate geometry practice, not guidance for designing or marking a safe course."
+   ],
+   "pairs": [
+    [
+     "The distance formula",
+     "The straight-line distance between two points on a trail map grid, such as two features of a fictional bike park."
+    ],
+    [
+     "Perimeter of a polygon",
+     "The map length of a lap made of straight sections."
+    ],
+    [
+     "A straight line is the shortest path",
+     "A ridden lap bends and climbs, so it is longer than its map length."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Grid walk",
+   "objective": "Find the sides and perimeter of a triangle on a grid, compare each straight side with the walk along the grid lines, and check a distance with a ruler.",
+   "materials": [
+    "A grid sheet per pair (1 cm squares) with the points P₁(−9, −2), P₂(−9, 10), P₃(7, −2) and S(−4, 3) marked",
+    "A ruler per pair",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "lap-map",
+   "minutes": 30,
+   "assign": "Do Lesson 1 (Distance Formula) in the Coordinate Geometry lab, then its knowledge check and independent practice, up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the lab’s map is a grid in metres, x metres east and y metres north, and every coordinate on it is fictional; the grid reader draws the right triangle under any two points and can “walk the lap” one side at a time; in the answer boxes, type a point as two numbers, in the x box and the y box; type a number exactly (a whole number, a fraction such as 5/2, or a root such as 3√5, or 3sqrt(5) without a √ key) or as a decimal to the nearest hundredth; and use the hints before the solution; one question asks for a written explanation. Words in the lab: you are the junior mapper on the course crew of Fallow Ridge Racing, a fictional race organiser; Marisol Quint, the course designer, and Dev Halloran, the mapping lead, are fictional crew; XCO is a cross-country race ridden in laps, and XCC is short track, a shorter loop that must be under 2 km; W1 to W4 are waypoints, the corners of the lap; a junction is where two routes split; the cut-through is a short straight that the short-track loop takes; E and N after a number mean metres east (easting) and metres north (northing) on the real map grid; the start box marks where riders line up; a marshal is a race helper out on the course.",
+   "why": "Students measure a fictional race lap’s straight sections on a map grid, the short-track loop and a box, and say why the ridden lap is longer: today’s lesson on a new map."
+  }
+ },
+ {
+  "id": "geo.midpoint-formula",
+  "title": "Midpoint Formula",
+  "hook": "A trail crew wants a water station exactly halfway between two trailheads. Where does it go, and if a stake goes missing, can the halfway point find it again?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find the midpoint of a segment by averaging, find a missing endpoint by taking the same step again, use the diagonals’ midpoints to find a centre and to test for a parallelogram, and see why the halfway point between two markers on a bend is off the path, ready for Lesson 2 (Midpoint Formula) of the Coordinate Geometry lab.",
+  "standards": [
+   "HSG-GPE.B.6",
+   "HSG-CO.C.11"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the midpoint of a segment by averaging the x-coordinates and averaging the y-coordinates.",
+   "Find a missing endpoint from the midpoint and the other end, by taking the same step again (other end = 2 × midpoint − known end), and check it.",
+   "Find the centre of a rectangle or parallelogram as the midpoint of a diagonal.",
+   "Use the diagonals’ midpoints to show that a quadrilateral is a parallelogram, and say what that does not show.",
+   "Explain why a point halfway between two markers is on the path only when the path is straight between them."
+  ],
+  "question": "How do you find the point exactly halfway, and when is “halfway” where you think it is?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab places direction arrows at the junctions of a fictional race course. The real rule behind it, from the UCI Cycling Regulations (Part 4): “An arrow is located 10 m before each junction, at the junction and 10 m after the junction to confirm that the correct route has been followed.” On a straight, the junction is then the midpoint of its two arrows. Placing a feed zone halfway along a straight is the lab’s own rule, not a UCI rule.",
+    "In tonight’s lab the race organiser, its crew, the venue, the course and every map coordinate are fictional. The race rules it quotes are the UCI’s real ones (UCI Cycling Regulations, Part 4), and Mathlete isn’t affiliated with the UCI or any event. Map distances are straight lines on a flat grid, so a ridden course is longer. It is coordinate geometry practice, not guidance for designing or marking a safe course."
+   ],
+   "pairs": [
+    [
+     "The midpoint",
+     "A water station or shade tent placed halfway between two features of a fictional bike park."
+    ],
+    [
+     "The endpoint from a midpoint",
+     "Finding a lost marker from the middle marker and the one still standing."
+    ],
+    [
+     "Halfway only on a straight",
+     "Where a trail turns, the point halfway between two markers is off the trail."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Diagonal test",
+   "objective": "Use the midpoints of the diagonals to decide which quadrilaterals are parallelograms, say what that does and doesn’t prove, and test the halfway rule on a turning path.",
+   "materials": [
+    "Four quadrilateral cards per pair, drawn on a grid with corners labelled: card 1 (−5, −2), (3, −4), (5, 2), (−3, 4); card 2 (0, 5), (4, 1), (0, −7), (−4, 1); card 3 (−4, −3), (4, −3), (2, 3), (−2, 3); card 4 (0, 0), (6, 3), (4, 7), (−2, 4)",
+    "A path card: a path heading north that turns east at (−2, −3), with markers 4 units either side of the corner along the path",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "lap-map",
+   "minutes": 30,
+   "assign": "Do Lesson 2 (Midpoint Formula) in the Coordinate Geometry lab, then its knowledge check and independent practice, up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the lab’s map is a grid in metres, x metres east and y metres north, and every coordinate on it is fictional; the arrow placer puts arrows 10 m either side of a junction, “Lose a stake” hides one for you to find, and “Turn here” shows what happens where the route turns; in the answer boxes, type a point as two numbers, in the x box and the y box; type a number exactly (a whole number, a fraction such as 5/2, or a root such as 3√5, or 3sqrt(5) without a √ key) or as a decimal to the nearest hundredth; and use the hints before the solution; one question asks for a written explanation. Words in the lab: a junction is where two routes split; the race rules put an arrow 10 m before each junction, one at it and one 10 m after; a stake is a post that marks a point on the ground; J and J₂ are junctions; the double feed and tech zone is where riders take food and get bike help (placing it halfway along a straight is the lab’s rule); the start box P Q R S is where riders line up; the announcer calls the race over loudspeakers; a water point is a drinks station.",
+   "why": "Students place a fictional race’s junction arrows and a feed zone with midpoints, find lost stakes from their partners, test a box’s diagonals, and see why the halfway rule fails on a bend: today’s lesson on a new map."
+  }
+ },
+ {
+  "id": "geo.slope-review",
+  "title": "Slope Review",
+  "hook": "A section on a trail map heads 6 north for every 4 east. Is it steep? And how can two numbers prove that two trails cross at a right angle?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find the slope between two points (including zero and undefined), read a map slope as a direction rather than a steepness, test lines for parallel (equal slopes) and perpendicular (product −1), and classify quadrilaterals and right triangles with slopes, ready for Lesson 3 (Slope Review) of the Coordinate Geometry lab.",
+  "standards": [
+   "HSG-GPE.B.5",
+   "HSG-GPE.B.4"
+  ],
+  "image": null,
+  "objectives": [
+   "Find the slope between two points as change in y ÷ change in x, keeping signs, and recognise slope 0 (level) and undefined (vertical).",
+   "Explain that a slope on a map, seen from above, is a direction and says nothing about how steep the ground is.",
+   "Decide from slopes whether two lines are parallel (equal slopes) or perpendicular (slopes multiply to −1, or one level and one vertical).",
+   "Classify a quadrilateral with slopes as a rectangle, a parallelogram, a trapezoid or none of these, and explain why slopes alone can’t show a square or a rhombus.",
+   "Show that a triangle is right-angled from the slopes of two of its sides."
+  ],
+  "question": "What can a slope tell you on a map, and what can’t it?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab reads each straight section of a fictional race course as a heading on the map: its slope, north over east. It finds the sections that run parallel, the corners that are right angles, and the shapes the course makes. In the Algebra 1 Linear Relationships lab, slope was a trail’s grade, seen from the side. On a map, seen from above, the same formula gives a direction instead.",
+    "In tonight’s lab the race organiser, its crew, the venue, the course and every map coordinate are fictional. The race rules it quotes are the UCI’s real ones (UCI Cycling Regulations, Part 4), and Mathlete isn’t affiliated with the UCI or any event. Map distances are straight lines on a flat grid, so a ridden course is longer. It is coordinate geometry practice, not guidance for designing or marking a safe course."
+   ],
+   "pairs": [
+    [
+     "Slope on a map",
+     "Which way a trail section heads: metres north for each metre east."
+    ],
+    [
+     "Product −1",
+     "Two trails on a map that cross at a right angle."
+    ],
+    [
+     "Slope is not steepness on a map",
+     "A section with a big map slope can be flat ground; steepness is a grade, seen from the side."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "Shape detective",
+   "objective": "Use slopes to decide what four quadrilaterals can be proved to be, and see what slopes can’t prove.",
+   "materials": [
+    "Four quadrilateral cards per pair, drawn on a grid with corners labelled in order: card A (0, 0), (3, 2), (1, 5), (−2, 3); card B (−4, 0), (2, 0), (4, 3), (−2, 3); card C (−3, −2), (3, −2), (1, 2), (−1, 2); card D (0, 0), (4, 1), (5, 5), (1, 3)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "lap-map",
+   "minutes": 30,
+   "assign": "Do Lesson 3 (Slope Review) in the Coordinate Geometry lab, then its knowledge check and independent practice, up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the lab’s map is a grid in metres, x metres east and y metres north, and every coordinate on it is fictional; the slope probe draws the rise-and-run triangle between any two points, and “Compare” lights up the sections with the same or the perpendicular slope; in the answer boxes, type a point as two numbers, in the x box and the y box; type a number exactly (a whole number, a fraction such as 5/2, or a root such as 3√5, or 3sqrt(5) without a √ key) or as a decimal to the nearest hundredth; and use the hints before the solution; one question asks for a written explanation. Words in the lab: a section’s heading is its slope on the map, north change ÷ east change; a grade is a trail’s steepness seen from the side, as in the Algebra 1 Linear Relationships lab; the climb and the descent are sections of the lap; the cut-through runs due south; the start box P Q R S is a box of four stakes where riders line up; a spectator crossing is a place where people walk across the course.",
+   "why": "Students read a fictional race course’s headings as slopes, find its parallel sections and right-angle corner, and classify the shapes it makes: today’s lesson on a new map."
+  }
+ },
+ {
+  "id": "geo.equations-of-lines",
+  "title": "Equations of Lines",
+  "hook": "A coach wants a cone the same distance from two posts. Where can it go, and can one equation describe every good spot?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students write a line in slope-intercept and point-slope form, including level and vertical lines, write lines parallel and perpendicular to a given line through a point, and write the perpendicular bisector of two points as the set of points equally far from both, ready for Lesson 4 (Equations of Lines) of the Coordinate Geometry lab.",
+  "standards": [
+   "HSG-GPE.B.5",
+   "HSG-CO.C.9",
+   "8.EE.B.6"
+  ],
+  "image": null,
+  "objectives": [
+   "Write the equation of a line from its slope and a point, or from two points, in slope-intercept form (y = mx + b) and in point-slope form (y − y₁ = m(x − x₁)).",
+   "Write level lines as y = a number and vertical lines as x = a number.",
+   "Write the line through a given point parallel to a given line (same slope) or perpendicular to it (negative reciprocal slope).",
+   "Write the perpendicular bisector of a segment, through its midpoint and perpendicular to it.",
+   "Explain why every point on a perpendicular bisector is the same distance from both ends, and use it to place a point equally far from two points."
+  ],
+  "question": "How do you write down a line, and which line holds every point that is equally far from two places?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab writes the equation of each straight section of a fictional race course and draws spectator crossings perpendicular to it. Real facts behind it: the UCI rules say a course “should use an attractive lay-out to encourage easy viewing for spectators”, and at World Championships and World Cups there must be “at least 6 crossing points for spectators”. A road design manual gives a 90° crossing as the way “to minimize the crossing distance”; the lab uses that only as the geometric reason for drawing its crossings perpendicular. Placing posts on perpendicular bisectors is the lab’s own rule.",
+    "In tonight’s lab the race organiser, its crew, the venue, the course and every map coordinate are fictional. The race rules it quotes are the UCI’s real ones (UCI Cycling Regulations, Part 4), and Mathlete isn’t affiliated with the UCI or any event. Map distances are straight lines on a flat grid, so a ridden course is longer. It is coordinate geometry practice, not guidance for designing or marking a safe course."
+   ],
+   "pairs": [
+    [
+     "The equation of a line",
+     "A straight trail section written on a fictional bike-park map."
+    ],
+    [
+     "A perpendicular line through a point",
+     "A fence or crossing at right angles to a trail, at a given spot."
+    ],
+    [
+     "The perpendicular bisector",
+     "Every spot equally far from two features, such as a first-aid tent between two jump take-offs."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "Equally far",
+   "objective": "Write a perpendicular bisector, test points on and off it, and see why a perpendicular through an end doesn’t work.",
+   "materials": [
+    "A grid sheet per pair with A(−5, −1) and B(3, 3) marked, and three candidate points: (1, −3), (0, 2) and (0, −1)",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "lap-map",
+   "minutes": 30,
+   "assign": "Do Lesson 4 (Equations of Lines) in the Coordinate Geometry lab, then its knowledge check and independent practice, up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the lesson’s badge. The next lesson’s review questions come from it. How the lab works: the lab’s map is a grid in metres, x metres east and y metres north, and every coordinate on it is fictional; the crossing tool shows a section’s equation in both forms and draws a crossing perpendicular to it, and its bisector mode draws the perpendicular bisector of two points; in the answer boxes, type a point as two numbers, in the x box and the y box; type a number exactly (a whole number, a fraction such as 5/2, or a root such as 3√5, or 3sqrt(5) without a √ key) or as a decimal to the nearest hundredth; and use the hints before the solution; type a line as an equation, such as y = 7/2x − 9 or x = 7 (type the minus sign as -); any equation of the right line counts, unless the question asks for a form; one question asks for a written explanation. Words in the lab: a spectator crossing is a place where people walk across the course, and X₁ to X₄ are the crossings, drawn perpendicular to the course; the medical post M and the announcer’s tower T are placed the same distance from two points (the lab’s rule); a marshal post is where a race helper stands; the bottom straight is level and the cut-through runs due south.",
+   "why": "Students write the equations of a fictional race course’s sections, draw its spectator crossings perpendicular to it, and place posts on perpendicular bisectors: today’s lesson on a new map."
+  }
+ },
+ {
+  "id": "geo.coordinate-proofs",
+  "title": "Coordinate Proofs",
+  "hook": "A crew stakes out a skills pad and says “it looks square”. How do four pairs of numbers prove it, or prove it isn’t?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students slide a figure so a corner is at the origin, prove that a quadrilateral is a rectangle (and of a given size) with slopes and distances, use the diagonals and the midsegment theorem in proofs, and classify triangles and quadrilaterals on a grid by their most exact name, ready for Lesson 5 (Coordinate Proofs) of the Coordinate Geometry lab.",
+  "standards": [
+   "HSG-GPE.B.4",
+   "HSG-CO.C.10",
+   "HSG-CO.C.11",
+   "HSG-GPE.B.7"
+  ],
+  "image": null,
+  "objectives": [
+   "Place a figure on the grid with a chosen corner at the origin by subtracting that corner’s coordinates from every corner, and explain why its size and shape don’t change.",
+   "Prove that a quadrilateral is a rectangle with slopes (both pairs of opposite sides parallel, and a right angle), and find its size with distances.",
+   "Prove that a parallelogram is a rectangle from equal diagonals, and prove the midsegment theorem for a given triangle with midpoints, slopes and distances.",
+   "Classify a triangle on a grid by its sides and by its angles (the longest side squared against the sum of the other two squares).",
+   "Give a quadrilateral its most exact name (square, rectangle, rhombus, parallelogram, kite or trapezoid) from slopes and lengths."
+  ],
+  "question": "How can coordinates prove what a shape is, instead of how it looks?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab proves that a fictional race’s start box, four stakes in the ground, is a rectangle big enough for the rules. The real rule behind it, from the UCI Cycling Regulations (Part 4): at World Championships and World Cups the start zone must “be at least 8 metres wide for at least 50 metres before the start line” and “at least 8 metres wide for at least 100 metres after the start line”. Drawing the start zone as a rectangle is the lab’s model.",
+    "In tonight’s lab the race organiser, its crew, the venue, the course and every map coordinate are fictional. The race rules it quotes are the UCI’s real ones (UCI Cycling Regulations, Part 4), and Mathlete isn’t affiliated with the UCI or any event. Map distances are straight lines on a flat grid, so a ridden course is longer. It is coordinate geometry practice, not guidance for designing or marking a safe course."
+   ],
+   "pairs": [
+    [
+     "Placing a figure at the origin",
+     "Shifting a staked-out pad onto small numbers, with nothing about it changing."
+    ],
+    [
+     "A coordinate proof",
+     "Showing from stake coordinates that a fictional pad is square, not just that it looks square."
+    ],
+    [
+     "“At least”",
+     "A builder’s minimum: a deck wider or longer than the minimum still meets it."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "problem",
+   "tool": null,
+   "title": "Proof relay",
+   "objective": "Place four quadrilaterals at the origin, compute their slopes and lengths, and give each its most exact name with reasons.",
+   "materials": [
+    "Four quadrilateral cards per pair, corners in order round the shape: card 1 (3, 2), (8, 3), (6, 13), (1, 12); card 2 (−1, 1), (3, 1), (5, 4), (1, 4); card 3 (0, −2), (2, 3), (0, 8), (−2, 3); card 4 (0, 0), (4, 1), (6, 6), (1, 4)",
+    "A reasons list per pair: equal slopes are parallel; both pairs of opposite sides parallel make a parallelogram; slopes that multiply to −1 are perpendicular; a parallelogram with a right angle is a rectangle; a parallelogram with four equal sides is a rhombus; two pairs of equal neighbouring sides and no parallel sides make a kite",
+    "Mini whiteboards"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "lap-map",
+   "minutes": 30,
+   "assign": "Do Lesson 5 (Coordinate Proofs) in the Coordinate Geometry lab, then its knowledge check and independent practice, up to the lesson’s badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice. The two review questions below open the unit review. How the lab works: the lab’s map is a grid in metres, x metres east and y metres north, and every coordinate on it is fictional; the proof bench slides any figure so a chosen corner is at the origin, fills in each side’s slope and length, and lets you pin rows into a two-column proof, and its classifier names any four corners you type; in the answer boxes, type a point as two numbers, in the x box and the y box; type a number exactly (a whole number, a fraction such as 5/2, or a root such as 3√5, or 3sqrt(5) without a √ key) or as a decimal to the nearest hundredth; and use the hints before the solution; one proof asks you to choose each row’s reason from a list; one question asks for a written explanation. Words in the lab: the start box is a rectangle of four stakes, P, Q, R and S, where riders line up, and the race rules say it must be at least 8 m wide for 50 m before the start line and 100 m after it; the finish zone is a box before the finish line; grandstand pads are fictional platforms for spectators; a midsegment joins the midpoints of two sides of a triangle; the race officials check the course before race day.",
+   "why": "Students place a fictional race’s start box at the origin, prove it is a rectangle big enough for the rules, use the diagonals and the midsegment theorem, and name new pads and triangles: today’s lesson on a new map."
+  }
+ },
+ {
   "id": "alg2.systems-of-equations",
   "title": "Systems of Equations",
   "hook": "Solving a jump and a landing ramp together",
