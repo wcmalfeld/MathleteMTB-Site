@@ -4088,6 +4088,347 @@
   }
  },
  {
+  "id": "geo.translations",
+  "title": "Same Move, Every Point",
+  "hook": "Move a jump 6 m east and 4 m south on a bike-park plan. Does every point of it move the same way, and does anything about the jump change?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students slide points and shapes on a grid by a vector, write translations as rules, find a vector from two points with its length, add moves in a row and undo them, and move a set distance along a direction, ready for Lesson 1, Move the Caliper, in the Halfturn lab.",
+  "standards": [
+   "8.G.A.1",
+   "8.G.A.3",
+   "HSG-CO.A.2",
+   "HSG-CO.A.4",
+   "HSG-CO.A.5"
+  ],
+  "image": null,
+  "objectives": [
+   "Translate a point or a shape on a grid by a vector ⟨a, b⟩, including negative parts, and name each image with a prime (A goes to A′).",
+   "Write a translation as a rule (x, y) → (x + a, y + b), and tell a translation from a rule that multiplies, swaps or changes a sign.",
+   "Find the vector from a point to its image (end minus start), its length with the Pythagorean theorem, the opposite vector that moves it back, and one vector for two moves in a row.",
+   "Move a point a given distance along a given direction by scaling a vector, and find how far the edge of a growing circle moves from the change in its diameter.",
+   "Explain what a translation keeps (lengths, angles, the slope of every side, the way the shape faces) and what it changes (the coordinates)."
+  ],
+  "question": "When every point moves the same way, what changes and what stays the same?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab is set in the design studio of Halfturn Components, a fictional maker of six-bolt disc brake rotors. A bigger rotor is a bigger circle, so the brake caliper has to slide out to meet its edge: the lab models that move as a translation. Real facts behind it: Park Tool names 140, 160, 180 and 203 mm as the main rotor sizes, and BikeRadar notes that a larger rotor may need new brake-mount spacers.",
+    "Halfturn Components, its H6 rotor and its drawings are fictional, a classroom example. The rotor sizes and mount spacing it uses follow published manufacturer documents. It is geometry only, not brake setup advice: brake work belongs with a qualified mechanic."
+   ],
+   "pairs": [
+    [
+     "A vector ⟨a, b⟩",
+     "How far a feature moves across and up on a plan, such as a jump moved on a fictional bike-park plan."
+    ],
+    [
+     "A translation keeps lengths",
+     "A part slid to a new position still fits: nothing about it has stretched."
+    ],
+    [
+     "Half the change in diameter",
+     "When a round part is made bigger around the same centre, its edge moves out by the change in radius."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Slide and check",
+   "objective": "Slide a shape by tracing, record its image, and find out what a translation keeps and how two slides combine.",
+   "materials": [
+    "A grid sheet per pair with quadrilateral PQRS: P(−6, −2), Q(−2, −3), R(−1, 1), S(−5, 2)",
+    "Tracing paper, a ruler and a protractor per pair",
+    "Two vector cards per pair: ⟨7, 3⟩ and ⟨−2, −6⟩"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "halfturn",
+   "minutes": 30,
+   "assign": "Do Lesson 1, Move the Caliper, in Halfturn, then its knowledge check and independent practice (new caliper moves), up to the Caliper Mover badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the design grid is in millimetres (1 unit = 1 mm) with the hub, the centre of the wheel, at O(0, 0); the caliper slide moves the caliper out for each rotor size, and the slot mover slides a slot with the arrow keys (Shift for 5 mm); a square root can be typed exactly (as 7√2, or 7sqrt(2) without a √ key) or as a decimal to the nearest hundredth; in the answer boxes, type a point as two numbers, in the x box and the y box, and a vector as its a (across) and b (up) parts; a fraction can be typed as a fraction or as a decimal to the nearest hundredth; tick every right option when a question says to tick all; and use the hints before the solution. Words in the lab: Halfturn Components is a fictional studio, and you are its junior designer; the H6 is its six-bolt brake rotor, a metal disc that turns with the wheel; H6-160, H6-180 and H6-203 are its sizes, each the rotor’s diameter in mm; the caliper is the brake part that grips the rotor near its edge; the post mount is the pair of bolt holes on the fork that hold the caliper, and U and L are its upper and lower bolts; the pad centre R is the middle of the rear caliper’s brake pad; the Sweep is one rotor design, and its slot is a cut-out with corners S1 to S4; a spacer is the part that moves a caliper out.",
+   "why": "Students slide a fictional brake caliper out to meet a bigger rotor’s edge, and slide a slot in the rotor, with vectors and rules: today’s lesson on a new drawing."
+  }
+ },
+ {
+  "id": "geo.reflections",
+  "title": "Mirror Image",
+  "hook": "Build a berm’s mirror image on the next turn and it curves the other way. What does a mirror keep, and what does it turn around?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students reflect points and shapes over the x-axis, the y-axis, y = x, y = −x and lines like y = b with their rules, name a mirror line from a point and its image, see what a reflection reverses (the way a shape faces, the lean of a slanted edge, a turning direction), and show that two mirrors through the origin make a rotation of twice the angle between them, ready for Lesson 2, The Other Side, in the Halfturn lab.",
+  "standards": [
+   "8.G.A.1",
+   "8.G.A.3",
+   "HSG-CO.A.4",
+   "HSG-CO.A.5",
+   "HSG-CO.B.6"
+  ],
+  "image": null,
+  "objectives": [
+   "Reflect a point or a shape over the x-axis, the y-axis, the line y = x and the line y = −x with their rules, and over a horizontal or vertical line such as y = b.",
+   "Name the mirror line from a point and its image, knowing that the mirror line is the perpendicular bisector of the segment from a point to its image.",
+   "Explain what a reflection keeps (lengths and angles) and what it reverses (the way a shape faces, the lean of a slanted edge, the direction of a turn).",
+   "Show that two reflections over lines through the origin make a rotation of twice the angle from the first line to the second, and that swapping the order reverses the turn."
+  ],
+  "question": "What does a mirror turn around, and what happens when you use two?",
+  "mtb": {
+   "text": [
+    "Tonight’s lab looks at the fictional Halfturn rotor from the other side of the bike, the way a mechanic might see it through the spokes. The lab models the view from the other side as a reflection, so the rotor’s slanted slots lean the other way. Turns in its drawings are counterclockwise unless a question says otherwise.",
+    "Halfturn Components, its H6 rotor and its drawings are fictional, a classroom example. The rotor sizes and mount spacing it uses follow published manufacturer documents. It is geometry only, not brake setup advice: brake work belongs with a qualified mechanic."
+   ],
+   "pairs": [
+    [
+     "A reflection over a vertical line",
+     "A berm and its mirror-image copy on the next turn of a fictional trail plan: the copy curves the other way."
+    ],
+    [
+     "A reflection reverses a turning direction",
+     "A wheel drawn turning counterclockwise turns clockwise in the drawing’s mirror image."
+    ],
+    [
+     "The lean of a slanted edge",
+     "A slanted cut-out in a part leans the other way in a mirror."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Fold, then fold again",
+   "objective": "Reflect a flag by folding, check that the fold is the perpendicular bisector, and find the turn that two folds through one point make.",
+   "materials": [
+    "A sheet per pair with point O marked and two lines through it, line 1 and line 2, with line 2 drawn 40° counterclockwise from line 1, and a small flag (a triangle on a stick) drawn near line 1",
+    "Tracing paper, a ruler and a protractor per pair"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "halfturn",
+   "minutes": 30,
+   "assign": "Do Lesson 2, The Other Side, in Halfturn, then its knowledge check and independent practice (new mirror checks), up to the Mirror Checker badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the design grid is in millimetres (1 unit = 1 mm) with the hub, the centre of the wheel, at O(0, 0); the mirror bench reflects the slot over a first mirror and then a second one, and the Flip the rotor button shows the rotor from its other side; a turn is given counterclockwise, from 0° to 359°; in the answer boxes, type a point as two numbers, in the x box and the y box, and a vector as its a (across) and b (up) parts; a fraction can be typed as a fraction or as a decimal to the nearest hundredth; tick every right option when a question says to tick all; and use the hints before the solution. Words in the lab: the other side means the rotor seen from the other side of the bike, which the lab draws as a reflection over the y-axis; the Sweep is a rotor design with slanted slots, and S1 to S4 are one slot’s corners; the Classic is a design with kite-shaped cut-outs; U and L are the caliper’s two mount bolts; a guide line is a line drawn on the design to help place things.",
+   "why": "Students see a fictional rotor from the other side of the bike as a reflection, use the four mirror rules on its slots and bolts, and combine two mirrors into a turn: today’s lesson on a new drawing."
+  }
+ },
+ {
+  "id": "geo.rotations",
+  "title": "Quarter Turns",
+  "hook": "A wheel turns a quarter of the way round. Where does the valve end up, and when does the wheel look exactly the same again?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students rotate points and shapes about the origin with the 90°, 180° and 270° rules, turn clockwise turns and turns past 360° into those, tell a rotation from a reflection, place a point at 60° with a 30-60-90 triangle, and find the turns that carry an evenly spaced pattern onto itself, ready for Lesson 3, Six Bolts Round, in the Halfturn lab.",
+  "standards": [
+   "8.G.A.3",
+   "HSG-CO.A.2",
+   "HSG-CO.A.3",
+   "HSG-CO.A.4",
+   "HSG-CO.A.5"
+  ],
+  "image": null,
+  "objectives": [
+   "Rotate a point or a shape about the origin by 90°, 180° and 270° counterclockwise with their rules, and turn a clockwise turn, or a turn of more than 360°, into one of these.",
+   "Explain why a rotation keeps every distance from the centre, every length and every angle, and tell a rotation’s rule from a reflection’s.",
+   "Find the coordinates of a point at 60° or 30° on a circle about the origin with a 30-60-90 triangle.",
+   "Find the turns that carry an evenly spaced pattern onto itself (360° ÷ n and its multiples), and the turn that steps to every other part."
+  ],
+  "question": "Which turns leave a pattern looking exactly the same?",
+  "mtb": {
+   "text": [
+    "A six-bolt disc rotor is held on by six bolts “laid out in a circle around the axle” (BikeRadar), and Park Tool describes tightening rotor bolts “in a star pattern, tightening every other bolt”. Tonight’s lab turns that bolt pattern on a drawing of the fictional Halfturn rotor: where each bolt goes, and which turns leave the rotor looking the same. It uses the geometry only.",
+    "Halfturn Components, its H6 rotor and its drawings are fictional, a classroom example. The rotor sizes and mount spacing it uses follow published manufacturer documents. It is geometry only, not brake setup advice: brake work belongs with a qualified mechanic."
+   ],
+   "pairs": [
+    [
+     "A rotation about the origin",
+     "A wheel drawn with its hub at the origin, turning."
+    ],
+    [
+     "360° ÷ n",
+     "The turn from one of n evenly spaced spokes, holes or bolts to the next."
+    ],
+    [
+     "Every other one",
+     "Skipping one each time: a turn of two steps."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Pin and turn",
+   "objective": "Turn a shape about the origin by hand to see the rules, and test which turns carry a pattern onto itself.",
+   "materials": [
+    "A coordinate grid per pair with triangle DEF: D(1, 3), E(4, 3), F(4, 6)",
+    "Tracing paper and a sharp pencil per pair",
+    "Three pattern cards per pair: (A) 8 arms round a centre, long and short in turn; (B) a 7-armed star; (C) a gear with 72 identical teeth"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 11,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "halfturn",
+   "minutes": 30,
+   "assign": "Do Lesson 3, Six Bolts Round, in Halfturn, then its knowledge check and independent practice (new quarter turns), up to the Bolt Circle badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the design grid is in millimetres (1 unit = 1 mm) with the hub, the centre of the wheel, at O(0, 0); turns are counterclockwise unless a question says otherwise; the turntable turns the rotor in 30° steps (buttons, or the arrow keys on the drawing) and lights up the parts that land on a match; the star pattern button steps through the bolts in tightening order; a square root can be typed exactly (as 7√2, or 7sqrt(2) without a √ key) or as a decimal to the nearest hundredth; in the answer boxes, type a point as two numbers, in the x box and the y box, and a vector as its a (across) and b (up) parts; a fraction can be typed as a fraction or as a decimal to the nearest hundredth; tick every right option when a question says to tick all; and use the hints before the solution. Words in the lab: the bolt pattern is the six bolt holes that hold the rotor to the hub, numbered 1 to 6 counterclockwise from bolt 1 on the positive x-axis; the bolt circle is the circle they sit on; the star pattern means tightening every other bolt; the Classic is a rotor design with six kite-shaped cut-outs, with corners K1 to K4; the Sweep is a design with twelve slanted slots, with corners S1 to S4; Center Lock is another way to fasten a rotor, with a lockring instead of bolts; Panel Point is the earlier lab on 30-60-90 triangles.",
+   "why": "Students turn a fictional rotor’s bolt pattern about the hub, place a bolt at 60° with a 30-60-90 triangle, and find which turns leave the rotor looking the same: today’s lesson on a new drawing."
+  }
+ },
+ {
+  "id": "geo.dilations",
+  "title": "Same Shape, New Size",
+  "hook": "A trail map is printed bigger for the trailhead board. What grows by the scale factor, what grows by its square, and what doesn’t change at all?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students dilate points and shapes from the origin and from another centre, find scale factors as new ÷ old and their reciprocals, show that lengths change by k, areas by k² and angles not at all, and see why a design with one part held fixed is not an exact dilation, ready for Lesson 4, One Design, Three Sizes, in the Halfturn lab.",
+  "standards": [
+   "8.G.A.3",
+   "8.G.A.4",
+   "HSG-SRT.A.1",
+   "HSG-CO.A.2"
+  ],
+  "image": null,
+  "objectives": [
+   "Dilate a point or a shape from the origin by a scale factor k with (x, y) → (kx, ky), and from another centre C with P′ = C + k(P − C).",
+   "Find a scale factor as new length ÷ old length, enlarging (k > 1) or reducing (0 < k < 1), as a fraction or a decimal, and its reciprocal for the way back.",
+   "Explain what a dilation keeps (angles, shape, the slope of every side, lines through the centre, the centre itself) and what it changes (lengths and distances from the centre by k, areas by k²).",
+   "Explain why a design scaled with one part held at its old size is not an exact dilation."
+  ],
+  "question": "When a shape grows from a centre, what grows, by how much, and what stays the same?",
+  "mtb": {
+   "text": [
+    "Park Tool names 140, 160, 180 and 203 mm as the main disc rotor sizes, the size being the rotor’s diameter. Tonight’s lab scales the fictional Halfturn rotor design up to three sizes from the hub, and asks what has to stay the same so the rotor still fits the same hub.",
+    "Halfturn Components, its H6 rotor and its drawings are fictional, a classroom example. The rotor sizes and mount spacing it uses follow published manufacturer documents. It is geometry only, not brake setup advice: brake work belongs with a qualified mechanic."
+   ],
+   "pairs": [
+    [
+     "A dilation from a centre",
+     "A fictional trail map enlarged from its centre for a trailhead board."
+    ],
+    [
+     "Area × k²",
+     "A map printed twice as wide needs four times the paper."
+    ],
+    [
+     "A part held fixed",
+     "A part made in several sizes whose mounting holes stay the same, so every size fits the same bike."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Stretch from a point",
+   "objective": "Dilate a shape from a centre by measuring, and find what happens to its sides, its angles and its area.",
+   "materials": [
+    "A centimetre grid sheet per pair with O marked at the origin and quadrilateral WXYZ: W(2, 0), X(5, 0), Y(5, 2), Z(2, 4)",
+    "A ruler and a protractor per pair"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 13,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "halfturn",
+   "minutes": 30,
+   "assign": "Do Lesson 4, One Design, Three Sizes, in Halfturn, then its knowledge check and independent practice (new sizes), up to the Size Shifter badge: about 30 minutes in all. One night: the lesson, its knowledge check and its independent practice, up to the badge. The next lesson’s review questions come from it. How the lab works: the design grid is in millimetres (1 unit = 1 mm) with the hub, the centre of the wheel, at O(0, 0); the size bench redraws the design for each rotor size, with a switch between “Halfturn’s way: bolt circle fixed” and “Dilate everything”, and a half-size print; a square root can be typed exactly (as 7√2, or 7sqrt(2) without a √ key) or as a decimal to the nearest hundredth; in the answer boxes, type a point as two numbers, in the x box and the y box, and a vector as its a (across) and b (up) parts; a fraction can be typed as a fraction or as a decimal to the nearest hundredth; tick every right option when a question says to tick all; and use the hints before the solution. Words in the lab: the H6-160, H6-180 and H6-203 are the rotor sizes, each a diameter in mm, so their radii are half of that; the Classic is the design with kite-shaped cut-outs, with corners K1 to K4; the bolt circle is the ring of six bolt holes that fits the hub; the spec sheet is the drawing printed for the catalogue; the H badge is the studio’s logo, a block letter H; the rear pad centre is from Lesson 1.",
+   "why": "Students scale a fictional rotor design up to three sizes from the hub, and decide what must stay the same so it still fits: today’s lesson on a new drawing."
+  }
+ },
+ {
+  "id": "geo.symmetry",
+  "title": "Fold It, Turn It",
+  "hook": "Some designs look the same when you flip them, some only when you turn them, and some never do. Why would a part that only looks right turned one way need an arrow on it?",
+  "minutes": 50,
+  "grade": null,
+  "status": "review",
+  "summary": "Students find every line of symmetry with the fold test, find the order of rotational symmetry and its smallest turn, find the order of a design made of two evenly spaced patterns, and explain why a design with slanted features has no line of symmetry and needs a direction mark, ready for Lesson 5, Which Way It Turns, in the Halfturn lab.",
+  "standards": [
+   "4.G.A.3",
+   "HSG-CO.A.3",
+   "HSG-CO.A.2"
+  ],
+  "image": null,
+  "objectives": [
+   "Find every line of symmetry of a shape or a pattern with the fold test, counting each line once, including lines that pass between features.",
+   "Find the order of rotational symmetry (how many turns in one full turn match the design, 360° included) and the smallest turn, and keep both apart from the number of lines.",
+   "Find the order of a design made of two evenly spaced patterns lined up with each other (the greatest common factor of their counts), and choose counts that keep a wanted order.",
+   "Explain why a design with slanted features has no line of symmetry, and why such a design needs a mark showing which way it goes."
+  ],
+  "question": "What does symmetry tell a designer about which way round a part can go?",
+  "mtb": {
+   "text": [
+    "Park Tool notes that “most rotor designs feature an arrow, which should match the rotation of the wheel.” Tonight’s lab uses symmetry to decide which of the fictional Halfturn rotor designs needs that arrow, and ends with a short written explanation for the studio’s marketing team.",
+    "Halfturn Components, its H6 rotor and its drawings are fictional, a classroom example. The rotor sizes and mount spacing it uses follow published manufacturer documents. It is geometry only, not brake setup advice: brake work belongs with a qualified mechanic."
+   ],
+   "pairs": [
+    [
+     "A line of symmetry",
+     "A design that looks the same flipped over, so it can go on either way round."
+    ],
+    [
+     "The order of rotational symmetry",
+     "How many positions a wheel part can be turned to and still look the same."
+    ],
+    [
+     "No line of symmetry",
+     "A part that is a different-looking design when flipped, so it needs a mark showing which way it goes."
+    ]
+   ]
+  },
+  "activity": {
+   "kind": "classroom",
+   "tool": null,
+   "title": "Design card sort",
+   "objective": "Find the lines of symmetry and the order of eight designs by folding and turning, and design a part to a symmetry brief.",
+   "materials": [
+    "Eight printed design cards per pair: (A) a regular 12-sided polygon; (B) a pinwheel of 7 slanted blades; (C) a block capital S; (D) an isosceles triangle (not equilateral); (E) a ring of 13 identical symmetric cut-outs; (F) a part with 4 bolt holes and 10 symmetric cut-outs, lined up; (G) a three-armed swirl with curved, slanted arms; (H) a plus sign with four equal arms",
+    "Tracing paper and a small mirror (optional) per pair",
+    "A blank circle with 4 bolt holes marked, for the design"
+   ]
+  },
+  "counts": {
+   "stages": 8,
+   "guided": 4,
+   "practice": 12,
+   "exit": 3
+  },
+  "format": 2,
+  "warmup": 4,
+  "homework": {
+   "lab": "halfturn",
+   "minutes": 30,
+   "assign": "Do Lesson 5, Which Way It Turns, in Halfturn, then its knowledge check and independent practice (new patterns), up to the Symmetry Setter badge: about 30 minutes in all. The lesson ends with one written answer, a short note to the studio’s marketing team, saved for your teacher or tutor. One night: the lesson, its knowledge check and its independent practice, up to the badge. The two review questions below open the unit review. How the lab works: the pattern designer sets the number of slots (3 to 24), their style (symmetric or slanted) and the six bolts on or off, and shows the lines, the order and whether an arrow is needed; in the answer boxes, type a point as two numbers, in the x box and the y box, and a vector as its a (across) and b (up) parts; a fraction can be typed as a fraction or as a decimal to the nearest hundredth; tick every right option when a question says to tick all; and use the hints before the solution. Words in the lab: the Classic is a rotor design with six symmetric cut-outs between the six bolts; the Sweep is a design with twelve slanted slots; the bolts are six evenly spaced holes; slot 1 lined up with bolt 1 means the two patterns both start at 0°; the H badge is the studio’s logo, a block capital H; the logo badge also comes in other shapes from Unit 4; marketing is the team that sells the rotor.",
+   "why": "Students count the lines and order of fictional rotor designs and badges, find the order when slots and bolts repeat different numbers of times, and decide which design keeps its arrow: today’s lesson on a new design."
+  }
+ },
+ {
   "id": "alg2.systems-of-equations",
   "title": "Where Does the Rider Land?",
   "hook": "Solving a jump and a landing ramp together",
