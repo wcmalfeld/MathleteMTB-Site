@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<!-- <base> makes every link below relative to the site root. -->
+<base href="../../">
+<title>Story Editor | Mathlete</title>
+<meta name="description" content="The private editor for the Our Story page.">
+<link rel="canonical" href="https://www.mathletemtb.com/admin/story/">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:site_name" content="Mathlete MTB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Story Editor | Mathlete">
+<meta property="og:description" content="The private editor for the Our Story page.">
+<meta property="og:url" content="https://www.mathletemtb.com/admin/story/">
+<meta property="og:image" content="https://www.mathletemtb.com/assets/photos/about/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Story Editor | Mathlete">
+<meta name="twitter:description" content="The private editor for the Our Story page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=20">
+<link rel="stylesheet" href="css/story.css?v=1">
+</head>
+<body class="se-page">
+<a class="skip-link" href="admin/story/#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a href="index.html" class="brand">Mathlete<span>.</span>MTB</a>
+    <ul class="nav-links">
+      <li><a href="classes/">Courses</a></li>
+      <li><a href="ski/">Ski</a></li>
+      <li><a href="tutoring.html"><span class="nav-long">Math </span>Coaching</a></li>
+      <li><a href="resources/">Resources</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li data-auth-show="member" hidden><a href="dashboard.html">My Dashboard</a></li>
+      <li data-auth-show="signed-in" hidden><a href="#" data-logout>Log out</a></li>
+      <li class="nav-login" data-auth-show="guest"><a href="login.html">Log in</a></li>
+    </ul>
+    <a class="nav-book" href="book.html" data-track="book_cta_nav">Book a Session</a>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+    <header class="se-head">
+      <h1>Story editor</h1>
+      <p>Write the Our Story page in your own words. Save drafts as often as you like; nothing appears on the site until you publish.</p>
+    </header>
+    <!-- Filled by js/story-edit.js. Only platform admins can read or change the story (supabase/story.sql). -->
+    <div id="editor"><p class="se-help">Loading the editor…</p></div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>&copy; 2026 Mathlete MTB LLC. All rights reserved.</span>
+    <span class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="login.html" data-auth-show="guest">Log in</a>
+    </span>
+  </div>
+</footer>
+
+<script src="js/tools-config.js?v=15" defer></script>
+<script src="js/supabase-config.js?v=7" defer></script>
+<script src="js/auth.js?v=9" defer></script>
+<script src="js/my-course.js?v=1" defer></script>
+<script src="js/site.js?v=8" defer></script>
+<script src="js/track.js?v=1" defer></script>
+<script src="js/story-common.js?v=1" defer></script>
+<script src="js/story-edit.js?v=1" defer></script>
+</body>
+</html>
