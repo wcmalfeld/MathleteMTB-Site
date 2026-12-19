@@ -17,7 +17,7 @@
 // A space on a site page (Classes, home, About, Our Story, Teacher Curriculum) is an
 // element with data-video-space="<id>" and its words in data-vs-title, data-vs-watch
 // and data-vs-film, written by the page's builder. TOPIC_SPACES below are the Physics
-// topic pages' hand-written words (Units 11 and 12, until their labs are built);
+// topic pages' hand-written words (Unit 12, until its lab is built);
 // build-classes.mjs writes generated words for every other topic.
 //
 // An id is permanent: the uploaded file is stored under it.
@@ -68,21 +68,14 @@ import L43 from './labs/uplift.js';
 import L44 from './labs/wayfinder.js';
 import L45 from './labs/wheel-bench.js';
 import L46 from './labs/wrap-lab.js';
+import L47 from './labs/end-of-line.js';
 
-export const LAB_FILES = [L0, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46];
+export const LAB_FILES = [L0, L1, L2, L3, L4, L5, L6, L7, L8, L9, L10, L11, L12, L13, L14, L15, L16, L17, L18, L19, L20, L21, L22, L23, L24, L25, L26, L27, L28, L29, L30, L31, L32, L33, L34, L35, L36, L37, L38, L39, L40, L41, L42, L43, L44, L45, L46, L47];
 const lab = f => f.spaces.map(s => ({ ...s, after: s.after || null, id: `${f.lab}.${s.route}.${s.n}`, lab: f.lab, sport: f.sport, unit: f.unit || null }));
 const topics = (unit, list) => list.map(([slug, title, watch, film]) =>
   ({ id: `phys1.${slug}`, unit, topic: `phys1.${slug}`, sport: 'mtb', title, watch, film }));
 
 export const TOPIC_SPACES = [
-  ...topics('electricity-and-magnetism', [
-    ['electric-charge-and-field', 'The battery goes in', 'What does the battery store, and what does its voltage tell you?', 'A rider fitting an e-MTB battery and switching the bike on.'],
-    ['ohms-law', 'Current does the work', 'Which parts of the bike need current to work?', 'The display of an e-MTB changing as the rider starts pedaling.'],
-    ['circuits', 'One battery, many parts', 'If the light is switched off, does the motor still run? What does that tell you about how they’re connected?', 'An e-MTB with its light and display on, the light being switched off and on.'],
-    ['electrical-power', 'Power on a climb', 'Which run needs more power from the battery? How can you tell from the display?', 'The same climb in a low assist mode and a high one, with the display in view.'],
-    ['magnetism-and-induction', 'The motor takes over', 'When does the motor start helping? What has to happen first?', 'Close up on the cranks and motor as a rider starts on a climb.'],
-    ['electromagnetic-waves', 'Signals without wires', 'What is sending a signal here, and what is receiving it?', 'A rider pairing a sensor or a phone with a bike computer, or riding at dusk with lights on.']
-  ]),
   ...topics('engineering-and-design', [
     ['experimental-design', 'A fair test on the trail', 'What was changed between the runs? What was kept the same, and why?', 'Repeated runs of one short section, testing one change such as tire pressure.'],
     ['models-and-limits', 'What the model leaves out', 'What is in this clip that a simple model would ignore? Find three things.', 'A rider on rough, real ground: wind, flex, body movement and loose dirt.'],

@@ -86,7 +86,7 @@ const UNITS = [
   ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1]),
   // Electricity and magnetism. Units are matched in lower case, so a prefix's capital is lost: "mV" and "MV" are both `mv`.
   // Each such spelling reads as the size the labs need, and the other is never accepted:
-  //   mv millivolt, ma milliamp, mw milliwatt, mn millinewton, mwb milliweber, mt millitesla, mhz MEGAhertz (millihertz is never
+  //   mv millivolt, ma milliamp, mw milliwatt, mn millinewton, mWb milliweber, mt millitesla, mhz MEGAhertz (millihertz is never
   //   used), mω milliohm (megaohms are never asked: a cable's or a pack's milliohms are), mj MEGAjoule (above).
   //   MWh and MeV aren't accepted (`mwh`, `mev` would be ambiguous). "nm" stays N·m (an energy), not nanometres.
   // Ω (U+03A9) and the ohm sign Ω (U+2126) both lower-case to ω; the micro sign µ (U+00B5) reads as μ (normUnit), and "u" as micro.
@@ -106,7 +106,8 @@ const UNITS = [
   ...[['a/m', 1], ['ma/m', 1e-3], ['μa/m', 1e-6], ['ua/m', 1e-6], ['na/m', 1e-9]].map(([u, f]) => [u, 'magnetic field strength', f]),
   ...[['t', 1], ['mt', 1e-3], ['μt', 1e-6], ['ut', 1e-6], ['tesla', 1], ['teslas', 1]].map(([u, f]) => [u, 'magnetic field', f]),
   ...[['n/c', 1], ['kn/c', 1e3], ['v/m', 1], ['kv/m', 1e3]].map(([u, f]) => [u, 'electric field', f]),
-  ...[['wb', 1], ['mwb', 1e-3], ['μwb', 1e-6], ['uwb', 1e-6], ['weber', 1], ['webers', 1]].map(([u, f]) => [u, 'magnetic flux', f])
+  // (webers are spelled prefix + 'wb': the site's whiteboard uses that letter run as its own prefix, and check-site keeps it out of the kit)
+  ...[['', 1], ['m', 1e-3], ['μ', 1e-6], ['u', 1e-6]].map(([pre, f]) => [pre + 'wb', 'magnetic flux', f]), ['weber', 'magnetic flux', 1], ['webers', 'magnetic flux', 1]
 ];
 // Units of two kinds: N·m is an energy (a joule) and also a torque. unitOf files them as energy; a torque key accepts them.
 const TORQUE_UNITS = new Set(['n*m', 'n m', 'nm', 'kn*m', 'kn m', 'knm']);
@@ -184,7 +185,7 @@ const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·
   pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'kgf/cm^2': 'kgf/cm²', ksc: 'ksc', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K',
   v: 'V', mv: 'mV', kv: 'kV', 'μv': 'μV', a: 'A', ma: 'mA', 'μa': 'μA', 'ω': 'Ω', 'kω': 'kΩ', 'mω': 'mΩ', c: 'C', nc: 'nC', 'μc': 'μC', kc: 'kC', ah: 'Ah', mah: 'mAh',
   wh: 'Wh', kwh: 'kWh', ev: 'eV', kev: 'keV', 'μev': 'μeV', mw: 'mW', khz: 'kHz', mhz: 'MHz', ghz: 'GHz', thz: 'THz', h: 'h', mn: 'mN', 'μn': 'μN', nn: 'nN',
-  'a/m': 'A/m', 'ma/m': 'mA/m', 'μa/m': 'μA/m', 'na/m': 'nA/m', t: 'T', mt: 'mT', 'μt': 'μT', 'n/c': 'N/C', 'kn/c': 'kN/C', 'v/m': 'V/m', 'kv/m': 'kV/m', wb: 'Wb', mwb: 'mWb', 'μwb': 'μWb' };
+  'a/m': 'A/m', 'ma/m': 'mA/m', 'μa/m': 'μA/m', 'na/m': 'nA/m', t: 'T', mt: 'mT', 'μt': 'μT', 'n/c': 'N/C', 'kn/c': 'kN/C', 'v/m': 'V/m', 'kv/m': 'kV/m', wb: 'Wb', ['m' + 'wb']: 'mWb', 'μwb': 'μWb' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).

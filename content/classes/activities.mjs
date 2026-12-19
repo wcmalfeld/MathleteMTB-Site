@@ -619,6 +619,9 @@ const HOT_ROTOR = Object.fromEntries(Object.entries(hrKinds()).map(([q, ideas]) 
 // Good Vibrations (Physics Unit 10, Oscillations, Waves, and Sound): tracked ideas map to phys1.<topic>.<skill> (learning-lab/good-vibrations/logic/questions.js).
 import { questionKinds as gvKinds, skillOf as gvSkill } from '../../learning-lab/good-vibrations/logic/questions.js';
 const GOOD_VIBRATIONS = Object.fromEntries(Object.entries(gvKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(gvSkill))]]));
+// Electricity and Magnetism (End of Line, Physics Unit 11): tracked ideas map to phys1.<topic>.<skill> (learning-lab/end-of-line/logic/questions.js).
+import { questionKinds as eolKinds, skillOf as eolSkill } from '../../learning-lab/end-of-line/logic/questions.js';
+const END_OF_LINE = Object.fromEntries(Object.entries(eolKinds()).map(([q, ideas]) => [q, [...new Set(ideas.map(eolSkill))]]));
 
 // Soft Landings (Mathlete Ski, Physics Unit 5, Momentum and Collisions): tracked ideas map to phys1.<topic>.<skill> (learning-lab/soft-landings/logic/questions.js).
 import { questionKinds as sflKinds, skillOf as sflSkill } from '../../learning-lab/soft-landings/logic/questions.js';
@@ -1934,6 +1937,39 @@ export const ACTIVITIES = [
       'phys1.sound': { route: 'buzz', label: 'Lesson 4: Sound' }
     },
     tracking: { gameId: 'good-vibrations', questions: GOOD_VIBRATIONS }
+  },
+  // Electricity and Magnetism (End of Line): the MTB lab for all six Electricity and Magnetism topics (spec B1); home topic phys1.electrical-power, so it's the Unit 11 card.
+  {
+    id: 'end-of-line',
+    title: 'Electricity and Magnetism',
+    type: 'lab',
+    status: 'live',
+    access: 'public',
+    route: 'learning-lab/end-of-line/',
+    image: null,
+    home: 'phys1.electrical-power',
+    summary: 'You are the electrical test engineer on a fictional e-MTB factory line, taking one bike through six stations before it ships. Find why charged powder wraps onto a grounded frame (Coulomb’s law and fields), why the main cable is short, thick and copper (Ohm’s law and resistivity), what 10S5P means for a battery pack (series, parallel and internal resistance), where the motor’s power goes on a climb and how far the pack lasts, how a wheel magnet, the motor and a generator use magnetism and induction (and whether the bike really recharges on the descent), and how the radio link, GPS and headlight share one spectrum. Optional Engineer benches and a bigger-pack challenge go further. Every company, person and pack figure is fictional or a model value.',
+    objectives: [
+      'Explain why charged powder is pulled to a grounded frame, and use Coulomb’s law, E = kQ/r² and ΔPE = qΔV',
+      'Find currents from charge and time, use V = IR, and use R = ρL/A to explain why the main cable is short, thick and copper',
+      'Solve series and parallel circuits, and find a battery pack’s voltage, capacity, energy, internal resistance and voltage under load',
+      'Use P = IV and P = I²R for the motor and its losses, convert watt-hours, and estimate range and the motor’s share of a climb',
+      'Find the field around a cable, turn wheel-magnet pulses into a speed, use the motor principle, Faraday’s and Lenz’s laws, and test the regeneration claim',
+      'Place the bike’s radio, GPS and headlight on the spectrum, use c = fλ and E = hf, and explain how each carries information or energy'
+    ],
+    difficulty: ['beginner', 'intermediate', 'advanced'],
+    minutes: '4 hours (6 lessons)',
+    parts: ['6 lessons', 'Paint bench', 'Harness bench', 'Pack builder', 'Power board', 'Motor and coil benches', 'Spectrum strip', 'Unit 11 Final (12)', 'Unit 11 Report', 'Engineer challenge (optional)'],
+    skills: [...new Set(Object.values(END_OF_LINE).flat())],
+    stages: {
+      'phys1.electric-charge-and-field': { route: 'paint', label: 'Lesson 1: Charge and Electric Fields' },
+      'phys1.ohms-law': { route: 'harness', label: 'Lesson 2: Current, Resistance, and Ohm’s Law' },
+      'phys1.circuits': { route: 'pack', label: 'Lesson 3: Series and Parallel Circuits' },
+      'phys1.electrical-power': { route: 'power', label: 'Lesson 4: Electrical Power and Energy' },
+      'phys1.magnetism-and-induction': { route: 'motor', label: 'Lesson 5: Magnetism, Motors, and Generators' },
+      'phys1.electromagnetic-waves': { route: 'radio', label: 'Lesson 6: Electromagnetic Waves and Light' }
+    },
+    tracking: { gameId: 'end-of-line', questions: END_OF_LINE }
   },
   {
     id: 'intro-to-physics',

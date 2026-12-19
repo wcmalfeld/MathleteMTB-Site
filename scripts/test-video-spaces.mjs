@@ -59,7 +59,7 @@ const src = {}, labSrc = id => src[id] || (src[id] = read(`learning-lab/${id}/${
 const lost = LAB_SPACES.filter(s => s.after && !labSrc(s.lab).includes(`'${s.after}'`)).map(s => s.id);
 check('Every card a space follows is in its lab', lost.length === 0, lost.join(', '));
 check('Frame by Frame keeps three spaces in each of its five lessons, one in the Engineer challenge and one on its opening page', ['frames', 'graphs', 'brakes', 'vectors', 'air'].every(r => spacesFor('frame-by-frame', r).length === 3) && spacesFor('frame-by-frame', 'engineer').length === 1 && spacesFor('frame-by-frame', 'start').length === 1);
-check('Spaces are found by id', spaceById('phys1.circuits').topic === 'phys1.circuits' && spaceById('wrap-lab.start.1').lab === 'wrap-lab' && spaceById('nope') === null);
+check('Spaces are found by id', spaceById('phys1.capstone').topic === 'phys1.capstone' && spaceById('wrap-lab.start.1').lab === 'wrap-lab' && spaceById('nope') === null);
 check('Titles go into sentences in lower case, keeping names', inSentence('Slope and Rate of Change') === 'slope and rate of change' && inSentence('Forces and Newton’s Laws') === 'forces and Newton’s laws' && inSentence('Pythagorean Theorem') === 'Pythagorean theorem');
 const h = slotHtml({ id: 'a.b', title: 'Tom & "Jerry" <b>', watch: 'Why?', film: 'x' });
 check('A page space’s words are escaped in its attributes', h.includes('data-vs-title="Tom &amp; &quot;Jerry&quot; &lt;b&gt;"') && !h.includes('<b>'));

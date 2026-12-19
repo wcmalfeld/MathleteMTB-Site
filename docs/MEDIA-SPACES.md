@@ -33,7 +33,7 @@ Places across the site where the owner uploads a real photo or a short video: a 
 | Home (3), About (3), Our Story (1) | 7 |
 
 - **Labs:** `learning-lab/video-spaces/labs/<lab id>.js`, one file per lab. A space's id is `<lab>.<route>.<n>`; `start` is a mission or lesson-kit lab's opening page. Jump Trajectory Lab and Berm Lab use their own section names (their first section is the opening page); Jump Lab and Gear Ratio Lab are single pages (`page`).
-- **Classes:** ids are the topic id (`alg1.slope-and-rate-of-change`), `<course>.unit.<unit>` and `<course>.course`; Mathlete Ski's start with `ski.` so the two sports never share a photo. Their words are written by `scripts/build-classes.mjs` from the titles (Physics Units 11 and 12 keep their hand-written ones in `spaces.js`).
+- **Classes:** ids are the topic id (`alg1.slope-and-rate-of-change`), `<course>.unit.<unit>` and `<course>.course`; Mathlete Ski's start with `ski.` so the two sports never share a photo. Their words are written by `scripts/build-classes.mjs` from the titles (Physics Unit 12 keeps its hand-written ones in `spaces.js`; Unit 11's moved into its lab, Electricity and Magnetism, on 2026-12-19).
 - **Teacher Curriculum:** `tc.<topic id>`, written by `scripts/build-teacher-curriculum.mjs` from the topic's title only, never from the plan, so no answer can reach the public page.
 - **Home, About, Our Story:** `learning-lab/video-spaces/pages.js`, written into the pages by `node scripts/build-media-spaces.mjs` (between `BUILD:media-space` markers).
 

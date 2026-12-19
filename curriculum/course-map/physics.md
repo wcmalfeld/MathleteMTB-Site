@@ -5,7 +5,7 @@
 An algebra-based high school physics course: kinematics, forces, energy, momentum, circular motion, rotation, fluids, thermal physics, oscillations and waves, electricity and magnetism, and engineering design.
 
 - **Course id:** `phys1` · **Pages:** `classes/physics/` (MTB), `ski/classes/physics/` (Ski)
-- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 43 of 55 · Ski 18 of 55
+- **Units:** 12 · **Topics:** 55 · **Topics with a live activity:** MTB 49 of 55 · Ski 18 of 55
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 8 | Fluids, Pressure, and Hydraulics | 4 | Fluids, Pressure, and Hydraulics | Fluids, Pressure, and Hydraulics |
 | 9 | Thermal Physics | 5 | Thermal Physics | — |
 | 10 | Oscillations, Waves, and Sound | 4 | Oscillations, Waves, and Sound | — |
-| 11 | Electricity and Magnetism | 6 | — | — |
+| 11 | Electricity and Magnetism | 6 | Electricity and Magnetism | — |
 | 12 | Engineering and Experimental Physics | 4 | — | — |
 
 ## Unit 1: Introduction to Physics and Measurement
@@ -980,7 +980,8 @@ Electric charge, Coulomb’s law, electric fields, and potential difference as e
 - `electric-field`: Describe an electric field with field lines
 - `potential-difference`: Describe voltage as energy per unit charge
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) → Lesson 1: Charge and Electric Fields (`#paint`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Current, Resistance, and Ohm’s Law
@@ -998,7 +999,8 @@ Current, resistance, Ohm’s law, and why wires heat up.
 - `ohms-law`: Use V = IR
 - `resistance`: Explain what makes resistance larger or smaller
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) → Lesson 2: Current, Resistance, and Ohm’s Law (`#harness`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Series and Parallel Circuits
@@ -1017,7 +1019,8 @@ Series and parallel rules, equivalent resistance, and how a battery pack combine
 - `equivalent-resistance`: Calculate equivalent resistance
 - `battery-pack`: Find a battery pack’s voltage and capacity from its cells
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) → Lesson 3: Series and Parallel Circuits (`#pack`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Electrical Power and Energy
@@ -1036,7 +1039,8 @@ Electrical power, energy in watt-hours, range estimates, and a motor’s power o
 - `range`: Estimate range from battery energy and energy use
 - `motor-climb`: Find the electrical power a motor needs for a climb, given an efficiency
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) (home topic) → Lesson 4: Electrical Power and Energy (`#power`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Magnetism, Motors, and Generators
@@ -1055,7 +1059,8 @@ Magnetic fields, the force on a current, how motors turn, electromagnetic induct
 - `induction`: Explain electromagnetic induction
 - `generators`: Explain how a generator or dynamo makes electricity
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) → Lesson 5: Magnetism, Motors, and Generators (`#motor`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Electromagnetic Waves and Light
@@ -1074,7 +1079,8 @@ The electromagnetic spectrum, wavelength and frequency of light and radio, and w
 - `wave-particle`: Describe when light acts as a wave and when as a particle
 - `em-devices`: Explain how a device uses electromagnetic waves to carry information or energy
 
-**Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
+**Covered by (MTB):**
+- Electricity and Magnetism (`learning-lab/end-of-line/`) → Lesson 6: Electromagnetic Waves and Light (`#radio`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 12: Engineering and Experimental Physics

@@ -1,0 +1,234 @@
+/* ============================================================
+   End of Line (Mathlete MTB, Physics, Unit 11: Electricity and Magnetism):
+   Tarnwell Cycles' e-MTB line (fictional). Dark Mathlete Lab ground with
+   the MTB accent; the drawings sit on a light sheet. Loaded after the
+   lesson kit, its mission-shell styles, the Dream Line styles (workbench,
+   badges, tutor panel) and Map the Line's (tables). Everything is scoped
+   under .eol. Nothing relies on colour alone: attract / repel, series /
+   parallel, information / energy and ✓ / ✗ are always written in words;
+   a locked reading carries a lock and the words "answer the question to
+   unlock this reading"; field lines carry arrowheads; the 25 km/h line is
+   dashed and labelled; the illustrative loss shapes are hatched.
+   ============================================================ */
+/* The text font may not have −, ², ³, Δ, Ω, μ, π, ρ, θ, ω, λ, ∥, ≈, →, ⏚ or ₀–₉ in every build: these come from a system math font. */
+@font-face {
+  font-family: 'Line Symbols';
+  src: local('STIX Two Math'), local('STIXTwoMath-Regular'), local('Cambria Math'), local('Apple Symbols'), local('Segoe UI Symbol'), local('DejaVu Sans');
+  unicode-range: U+2212, U+00B2, U+00B3, U+0394, U+03A9, U+03BC, U+03C0, U+03C1, U+03B8, U+03C9, U+03BB, U+2225, U+2248, U+2192, U+23DA, U+2080-2089, U+2070-207F, U+00B9, U+00B0, U+2715;
+}
+.eol {
+  --f-body: 'Line Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'Line Symbols', 'Arimo', 'Helvetica Neue', Helvetica, Arial, ui-monospace, Menlo, monospace;
+  font-family: var(--f-body);
+  --bg: #0F1316; --panel: #151B1F; --card: #1A2126; --deep: #0B0F12;
+  --ink: #EDEFEA; --soft: #A9B3B0; --text: #D3D9D6;
+  --rule: rgba(237, 239, 234, 0.14); --rule-soft: rgba(237, 239, 234, 0.07);
+  --accent: #47DD2C; --gold: #E8BC4E; --paper: #F4F1E8; --line: #101A20; --hi: #C2410C; --sky: #1D5C8C; --copper: #B4652A; --al: #8C9AA3;
+  background: var(--bg);
+}
+.eol .ls-logo span { color: var(--accent); }
+
+/* ---------- shared bits ---------- */
+.eol .eol-notes { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid var(--accent); background: rgba(71, 221, 44, 0.07); }
+.eol .eol-notes p, .eol .eol-note { margin: 4px 0; overflow-wrap: anywhere; }
+.eol .eol-model { margin: 6px 0 2px; padding: 6px 10px; border: 1px dashed var(--rule); border-radius: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--soft); }
+.eol .eol-facts, .eol .eol-recap { margin: 10px 0 0; }
+.eol .eol-written { overflow-wrap: anywhere; white-space: pre-wrap; }
+.eol .eol-desc { margin-top: 8px; }
+.eol .eol-fig { margin: 8px 0; max-width: 680px; }
+.eol .eol-tool, .eol .eol-view { min-width: 0; }
+.eol .eol-tool { display: grid; gap: 10px; }
+.eol .eol-view { display: grid; gap: 10px; }
+.eol .eol-hook { display: none; }
+.eol .eol-ctl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.eol .eol-ctl-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.eol .eol-toggle, .eol .eol-preset, .eol .eol-probe-btn { min-height: 44px; min-width: 44px; text-transform: none; letter-spacing: 0; }
+.eol .eol-toggle[aria-pressed="true"] { background: rgba(71, 221, 44, 0.18); border-color: var(--accent); color: var(--ink); }
+.eol .eol-toggle[aria-pressed="true"]::before { content: '✓ '; }
+.eol .eol-probe-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.eol .ls-quantity-input { font-family: var(--f-mono); min-height: 44px; max-width: 100%; }
+.eol .ls-quantity-hint { margin: 2px 0 4px; color: var(--soft); }
+/* Touch targets: the shell's top-bar links and the shared tutor checkbox, enlarged in this lab only. */
+.eol .ls-top .ls-back, .eol .ls-skip, .eol .ms-fresh { min-height: 44px; display: inline-flex; align-items: center; }
+.eol .dl-check { min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.eol .ls-range { min-height: 44px; }
+.eol .ls-seg { min-height: 44px; }
+.eol .ls-segs { flex-wrap: wrap; }
+.eol .eol-table caption { text-align: left; caption-side: bottom; padding-top: 6px; }
+.eol .eol-table td, .eol .eol-table th { overflow-wrap: anywhere; }
+.eol .eol-wait { margin: 10px 0; padding: 8px 12px; border: 1px dashed var(--rule); border-radius: 8px; color: var(--soft); }
+.eol .eol-sample-wait { margin: 4px 0; color: var(--soft); }
+.eol .eol-prefix { margin-top: 6px; }
+.eol .eol-careers a { color: var(--gold); overflow-wrap: anywhere; }
+
+/* readouts */
+.eol .eol-readout { display: grid; gap: 6px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin: 0; }
+.eol .eol-readout > div { padding: 8px 10px; background: var(--deep); border: 1px solid rgba(71, 221, 44, 0.3); border-radius: 8px; min-width: 0; }
+.eol .eol-readout > div.is-locked { border-style: dashed; border-color: var(--rule); }
+.eol .eol-readout dt { font-family: var(--f-mono); font-size: 12px; color: var(--accent); }
+.eol .eol-readout dd { margin: 2px 0 0; font-family: var(--f-mono); font-size: 16px; color: var(--ink); overflow-wrap: anywhere; }
+.eol .eol-readout .eol-lock { font-size: 13px; color: var(--soft); }
+
+/* ---------- the drawings (a light sheet) ---------- */
+.eol .eol-draw { display: block; width: 100%; height: auto; background: var(--paper); border-radius: 8px; touch-action: pan-y; }
+.eol .eol-bg { fill: var(--paper); }
+.eol .eol-draw text { fill: var(--line); font-family: var(--f-mono); }
+.eol .eol-svg-small { font-size: 11px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.eol .eol-svg-label { font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
+.eol .eol-svg-big { font-size: 26px; font-weight: 700; }
+.eol .eol-mid { text-anchor: middle; }
+.eol .eol-end { text-anchor: end; }
+.eol .eol-arrow line { stroke: var(--line); stroke-width: 2.5; }
+.eol .eol-arrow polygon { fill: var(--line); }
+.eol .eol-arrow--f line { stroke: var(--hi); stroke-width: 3.5; }
+.eol .eol-arrow--f polygon { fill: var(--hi); }
+.eol .eol-arrow--line line, .eol .eol-arrow--ring line { stroke: var(--sky); stroke-width: 1.5; }
+.eol .eol-arrow--line polygon, .eol .eol-arrow--ring polygon { fill: var(--sky); }
+.eol .eol-arrow--probe line, .eol .eol-arrow--needle line { stroke: var(--hi); stroke-width: 3; }
+.eol .eol-arrow--probe polygon, .eol .eol-arrow--needle polygon { fill: var(--hi); }
+.eol .eol-arrow--i line { stroke: var(--sky); stroke-width: 3; }
+.eol .eol-arrow--i polygon { fill: var(--sky); }
+.eol .eol-arrow--tot line { stroke: var(--line); stroke-width: 4; }
+.eol .eol-arrow--rider line { stroke: var(--sky); stroke-width: 3; stroke-dasharray: 7 4; }
+.eol .eol-arrow--rider polygon { fill: var(--sky); }
+.eol .eol-arrow--motor line { stroke: var(--hi); stroke-width: 3; }
+.eol .eol-arrow--motor polygon { fill: var(--hi); }
+.eol .eol-arrow--elec line { stroke: var(--copper); stroke-width: 3; stroke-dasharray: 2 4; }
+.eol .eol-arrow--elec polygon { fill: var(--copper); }
+.eol .eol-dim { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.eol .eol-grain { fill: #fff; stroke: var(--line); stroke-width: 2; }
+.eol .eol-grain.is-neg { fill: #DDE6EE; stroke-dasharray: 3 2; }
+.eol .eol-fieldline { fill: none; stroke: var(--sky); stroke-width: 1.3; opacity: 0.85; }
+.eol .eol-gun { fill: #CFCAB8; stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-tube { fill: #E6E1D2; stroke: var(--line); stroke-width: 2; }
+.eol .eol-probe { fill: var(--gold); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-wire { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.eol .eol-cable { fill: var(--copper); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-cable.is-al { fill: var(--al); }
+.eol .eol-glow { fill: #F59E0B; }
+.eol .eol-meter { fill: none; stroke: var(--line); stroke-width: 2; }
+.eol .eol-needle { stroke: var(--hi); stroke-width: 3; stroke-linecap: round; }
+.eol .eol-cell { fill: #E2DDCF; stroke: var(--line); stroke-width: 1.3; }
+.eol .eol-cell-cap { fill: var(--line); }
+.eol .eol-vbar { fill: rgba(29, 92, 140, 0.45); stroke: var(--line); stroke-width: 1.2; }
+.eol .eol-flow-motor { fill: rgba(29, 92, 140, 0.5); stroke: var(--line); }
+.eol .eol-flow-pack { fill: rgba(194, 65, 12, 0.7); stroke: var(--line); }
+.eol .eol-flow-cable { fill: rgba(232, 188, 78, 0.9); stroke: var(--line); stroke-dasharray: 3 2; }
+.eol .eol-ground { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.eol .eol-wheel, .eol .eol-wheel-big { fill: none; stroke: var(--line); stroke-width: 3; }
+.eol .eol-hub { fill: var(--line); }
+.eol .eol-spoke { stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-magnet-dot { fill: var(--hi); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-sensor { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-pulse { stroke: var(--line); stroke-width: 2.5; }
+.eol .eol-axis, .eol .eol-tick { stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-pointer { fill: var(--gold); stroke: var(--line); }
+.eol .eol-limit { stroke: var(--hi); stroke-width: 2.5; stroke-dasharray: 6 3; }
+.eol .eol-gauge { fill: rgba(71, 160, 44, 0.45); stroke: var(--line); stroke-width: 1.2; }
+.eol .eol-ring { fill: none; stroke: var(--sky); stroke-width: 1.3; }
+.eol .eol-cable-end { fill: var(--copper); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-dot { fill: var(--line); }
+.eol .eol-compass { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-magnet { fill: rgba(194, 65, 12, 0.35); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-magnet.is-s { fill: rgba(29, 92, 140, 0.35); }
+.eol .eol-coil { stroke: var(--copper); stroke-width: 6; stroke-linecap: round; }
+.eol .eol-coil-end { fill: #fff; stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-loop { fill: none; stroke: var(--copper); stroke-width: 2; }
+.eol .eol-gridline { stroke: rgba(16, 26, 32, 0.18); stroke-width: 1; }
+.eol .eol-trace { fill: none; stroke: var(--hi); stroke-width: 2.5; }
+.eol .eol-pack-outline { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.eol .eol-ceiling { fill: rgba(29, 92, 140, 0.5); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-loss { fill: rgba(194, 65, 12, 0.25); stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 2; }
+.eol .eol-conveyor { stroke: var(--line); stroke-width: 4; }
+.eol .eol-frame { fill: none; stroke: var(--line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.eol .eol-battery { fill: var(--sky); stroke: var(--line); stroke-width: 1.5; }
+.eol .eol-motor { fill: var(--copper); stroke: var(--line); stroke-width: 2; }
+/* the plots (plot.js on the dark ground) */
+.eol .ms-mark.eol-m-res { fill: var(--accent); }
+.eol .ms-mark.eol-m-lamp { fill: var(--gold); }
+.eol .ms-mark.eol-m-marker { fill: var(--ink); }
+.eol .ms-vline.eol-cursor { stroke: var(--gold); stroke-width: 2.5; }
+.eol .eol-band { fill: rgba(237, 239, 234, 0.04); stroke: rgba(237, 239, 234, 0.25); }
+.eol .eol-band--1, .eol .eol-band--3, .eol .eol-band--5 { fill: rgba(71, 221, 44, 0.08); }
+/* the radio check tiles */
+.eol .eol-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.eol .eol-tile { padding: 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); display: grid; gap: 8px; min-width: 0; }
+.eol .eol-tile-h { margin: 0; font-weight: 700; color: var(--ink); }
+.eol .eol-tile-res { margin: 0; }
+
+/* ---------- opening art ---------- */
+.eol .eol-open-fig { margin: 0; }
+.eol .eol-open-fig figcaption { margin-top: 6px; }
+.eol .eol-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); border: 1px solid rgba(71, 221, 44, 0.35); border-radius: 6px; }
+
+/* ---------- the three levels ---------- */
+.eol .eol-bench > summary { min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; cursor: pointer; }
+.eol .eol-bench[open] > summary { margin-bottom: 8px; }
+.eol .eol-tag-engineer { border-color: var(--gold); color: var(--gold); }
+.eol .eol-plain { margin: 10px 16px; padding-left: 18px; }
+.eol .eol-plain li + li { margin-top: 4px; }
+.eol .ms-level-block .ls-small { margin: 6px 16px 12px; }
+.eol .eol-eng-list { margin: 8px 0; padding-left: 18px; }
+
+/* ---------- the Unit 11 Report ---------- */
+.eol .eol-ls, .eol .eol-ls * { min-width: 0; }
+.eol .eol-ls section { margin: 14px 0; }
+.eol .eol-ls-bike { margin: 10px 0; max-width: 520px; }
+.eol .eol-ls-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.eol .eol-ls-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
+.eol .eol-table th { white-space: normal; }
+.eol .eol-ls .eol-table td { min-width: 7.5em; }
+.eol .eol-ls--engineer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--rule); }
+.eol .eol-ls--engineer .eol-ls-grid { grid-template-columns: 1fr; }
+.eol .eol-ls-note { margin: 8px 0; }
+.eol .eol-ls-note-h { margin: 0; font-weight: 600; }
+.eol .eol-sources a, .eol .eol-ls-careers a { overflow-wrap: anywhere; }
+.eol .eol-ls-top-notes { margin: 6px 0 10px; }
+
+/* A drawing's frame: on a phone the drawing keeps a minimum width so its labels stay readable (13 px or more), and the frame scrolls sideways. */
+.eol .eol-draw-frame { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
+.eol .eol-draw-frame:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 640px) {
+  .eol .eol-svg-small { font-size: 13px; }
+}
+@media screen and (max-width: 640px) {
+  .eol .eol-draw-frame > .eol-draw, .eol .eol-draw-frame > .ms-plot { min-width: 520px; }
+  .eol .eol-draw-frame > .eol-draw--cablefield { min-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eol .eol-draw * { transition: none; animation: none; }
+}
+/* One Letter page in black (spec A9): disclaimers 1–5 across the top, six blocks in two columns, then the written answers, careers and sources; the Engineer page prints on its own page. */
+@page { size: letter; margin: 0.35in; }
+.eol .eol-print-only { display: none; }
+@media print {
+  .eol .eol-draw-frame { overflow: visible; }
+  .eol .ls-top, .eol .ms-crumbs, .eol .ls-section-foot, .eol .eol-noprint, .eol .ms-mission > .ls-section-head, .eol .ls-skip, .eol .eol-bench, .eol .ms-level-block, .eol .vs-card, .eol .eol-ls-bike { display: none; }
+  .eol .eol-ls--engineer { break-before: page; page-break-before: always; margin: 0; padding: 0; border: 0; }
+  .eol, .eol .ls-card { background: #fff; color: #000; border: 0; padding: 0; margin: 0; box-shadow: none; }
+  .eol, .eol .ls-wrap, .eol .ls-main, .eol .ms-mission { min-height: 0; padding: 0; margin: 0; max-width: none; }
+  .eol .eol-ls, .eol .eol-ls h2, .eol .eol-ls h3, .eol .eol-ls p, .eol .eol-ls b, .eol .eol-ls span, .eol .eol-ls th, .eol .eol-ls td, .eol .eol-ls a, .eol .eol-ls li, .eol .eol-ls .ls-kicker, .eol .eol-ls .ls-small { color: #000 !important; }
+  .eol .eol-ls h2 { font-size: 12pt; margin: 0 0 2px; }
+  .eol .eol-ls h3 { font-size: 9pt; margin: 2px 0; }
+  .eol .eol-ls p, .eol .eol-ls th, .eol .eol-ls td, .eol .eol-ls li { font-size: 7pt; line-height: 1.12; }
+  .eol .eol-ls section { margin: 3px 0 0; break-inside: avoid; }
+  .eol .eol-ls-grid { grid-template-columns: 1fr 1fr; gap: 0.05in 0.16in; }
+  .eol .eol-ls--engineer .eol-ls-grid { grid-template-columns: 1fr; }
+  .eol .eol-ls-block { background: none; border: 1px solid #000; padding: 2px 5px; break-inside: avoid; }
+  .eol .eol-ls .ls-small, .eol .eol-ls .ls-kicker { font-size: 6.5pt; }
+  .eol .eol-ls .ls-table-wrap { overflow: visible; }
+  .eol .eol-ls .ls-table th, .eol .eol-ls .ls-table td { padding: 0 6px 0 0; vertical-align: top; }
+  .eol .eol-ls .ls-table td *, .eol .eol-ls .ls-table th * { font-size: inherit; }
+  .eol .eol-ls-notes { columns: 2; column-gap: 0.16in; }
+  .eol .eol-ls-notes h3 { column-span: all; }
+  .eol .eol-ls-note { margin: 0 0 2px; break-inside: avoid; }
+  /* Six answers share the page: each prints up to four whole lines, ending in … if longer (the full text stays on screen). */
+  .eol .eol-ls .eol-written { font-size: 6.5pt; line-height: 1.12; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+  .eol .eol-ls .eol-sources ul, .eol .eol-ls .eol-ls-careers ul { columns: 2; column-gap: 0.16in; margin: 0; padding-left: 12px; }
+  .eol .eol-ls .eol-sources ul { columns: 3; }
+  .eol .eol-ls .eol-sources .eol-url { display: none; }
+  .eol .eol-print-only { display: block; }
+  .eol .eol-ls .eol-sources li, .eol .eol-ls .eol-ls-careers li { margin: 0; font-size: 5.5pt; line-height: 1.08; break-inside: avoid; }
+  .eol .eol-ls .eol-notes { background: none; border-left: 2px solid #000; padding: 2px 0 2px 8px; margin-top: 3px; }
+  .eol .eol-ls .eol-notes p { font-size: 6pt; line-height: 1.1; margin: 0 0 2px; }
+}
