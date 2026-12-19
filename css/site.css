@@ -1670,3 +1670,21 @@ textarea.input { resize: vertical; min-height: 120px; line-height: 1.5; }
 .legal .prose li { margin-bottom: 0.5em; }
 .legal .prose a { color: var(--ink); }
 .legal .prose a:hover { color: var(--blaze); }
+.legal .prose ol { margin: 0 0 1.1em; padding-left: 1.4em; color: var(--text); font-family: var(--f-serif); }
+.legal .prose h3 { margin-top: 1.4em; }
+
+/* ---------- teacher guide: prints as a clean handout ---------- */
+@media print {
+  body.guide .site-nav, body.guide .footer, body.guide .skip-link, body.guide .contour-field { display: none !important; }
+  body.guide, body.guide main, body.guide .page-head, body.guide .section { background: #fff !important; color: #000 !important; }
+  body.guide .page-head { padding: 0 0 12px; }
+  body.guide .page-title { font-size: 28pt; color: #000 !important; }
+  body.guide :is(.eyebrow, .hero-lede, .label, .prose, .prose p, .prose li, .prose a, .prose h3) { color: #000 !important; }
+  body.guide .section { padding: 0; }
+  body.guide .legal .split + .split { margin-top: 18px; }
+  body.guide .legal .prose p, body.guide .legal .prose li { font-size: 11pt; line-height: 1.4; }
+  body.guide .split { display: block; }
+  body.guide .split-label { margin-bottom: 6px; }
+  body.guide .split-label, body.guide .prose h3 { break-after: avoid; }
+  body.guide .prose li { break-inside: avoid; }
+}
