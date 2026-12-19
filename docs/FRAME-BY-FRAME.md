@@ -94,17 +94,18 @@ The owner chose six photos and a new unit cover from the Frame by Frame photo pa
 
 | Where | Photo | Credit |
 |---|---|---|
-| Lesson 1, Frame Count | one racer, two moments (a pair) | Luigi Mengato, CC BY 2.0 |
+| Lesson 1, Frame Count | one rider twice over a forest jump, from a fixed camera (since 2026-12-18) | bjoern.gramm, CC BY 2.0 |
 | Lesson 2, The Graphs | a jump line in Innsbruck | Simon Legner, CC BY-SA 4.0 |
-| Lesson 3, The braking bench | a racer up on the front wheel | _morgado, CC BY 2.0 |
+| Lesson 3, The braking bench | a World Cup racer scrubbing speed into a dirt turn (since 2026-12-18) | Hugo LUC, CC BY-SA 4.0 |
 | Lesson 4, Arrows | a rider leaving a wooden lip | _morgado, CC BY 2.0 |
-| Lesson 5, Air Time | a side-on slopestyle gap | Antoine Lamielle, CC BY-SA 4.0 |
+| Lesson 5, Air Time | a whole log-to-deck jump in a forest trail park, side on (since 2026-12-18) | US Air Force (public domain) |
 | Unit 2 card on the Physics page | two riders upside down over one gap | Antoine Lamielle, CC BY-SA 4.0 |
 
 - **Code:** `components/photos.js`. Credits are under References on the lesson board, and on the unit card for the cover (`coverCredit` in `activities.mjs`).
 - **Files:** `assets/photos/Physics/frame-by-frame/`, cropped, resized and stripped of metadata. The crops leave out the spectators (Lessons 1 and 5), a sponsor banner (Lesson 3) and the Gore-Tex name on a flag (cover; the flag's tip still shows). A small Gore-Tex flag remains in Lesson 5's photo.
 - **Honesty:** the photos are labelled real, not Copperline or Clip 01, and nothing is measured from them. They don't print on the Run Report.
 - The old cover (`assets/photos/Physics/frame-by-frame-air.jpg`, the owner's photo) is kept but no longer used.
+- **2026-12-18, three photos replaced** from a second pack (`photo-packs/physics/frame-by-frame-v2/`, owner: "find the best photos for this unit and implement them"). Lesson 1's two-photo pair, where the camera turned between shots, became one fixed-camera image of a rider at two points on a jump. Lesson 3's front-wheel stop on pavement became real braking on dirt in a race. Lesson 5's gap, whose landing was barely in frame, became a whole jump with both decks. Lessons 2 and 4 and the cover are unchanged: the pack's pump-track photo was left out because its "own work" licence looked doubtful. Brands are visible on the Lesson 3 racer (Scott, Fox, Whoop); the Lesson 5 rider is a US service member, and nothing implies any endorsement. The files were re-encoded with no metadata.
 
 ## Setup SQL
 

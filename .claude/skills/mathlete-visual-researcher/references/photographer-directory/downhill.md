@@ -65,3 +65,12 @@ World Cup and national downhill racing, race paddocks, rock gardens. See `../pho
 - **Strong photos:**
   - https://www.flickr.com/photos/21993122@N05/6072863722 (in the Frame by Frame lab)
   - https://www.flickr.com/photos/21993122@N05/6072341963 (in the Frame by Frame lab)
+
+### Alen Milavec (Flickr account "Downhill Cerkno")
+- **Portfolio:** the Downhill Cerkno Flickr account. Its files were imported to Commons.
+- **Discipline:** downhill racing (Downhill Cerkno 2019, Slovenia)
+- **Style:** low angles from beside one jump, shooting many riders from the same spot (files 74–78), against sky and conifers
+- **Licensing (verified on Commons, 2026-12-18):** Flickr Public Domain Mark (PD-author-FlickrPDM).
+- **Strong photos:**
+  - https://commons.wikimedia.org/wiki/File:Alen_Milavec-77_(48760140216).jpg (Frame by Frame v2 hero alternative, 2026-12-18)
+- **Find more:** `search_images.mjs --q "Alen Milavec" --providers commons`

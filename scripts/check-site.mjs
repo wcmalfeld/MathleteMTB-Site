@@ -1067,7 +1067,7 @@ for (const page of ['coaching.html', 'riding-goals.html', 'training.html']) {
   const { sniff } = await import('../.claude/skills/mathlete-visual-researcher/scripts/lib.mjs').catch(() => ({}));
   const LIC = /CC BY(-SA)? \d\.0( AU)?, (cropped|resized)|public domain/;
   for (const X of [
-    { name: 'Frame by Frame', id: 'frame-by-frame', dir: 'Physics/frame-by-frame/', cover: 'cover-two-riders.jpg', by: 'Antoine Lamielle, CC BY-SA 4.0, cropped', n: 6, page: 'classes/physics/index.html', root: 'fbf', places: ['cornerPair()', "photo('line')", "photo('brake')", "photo('takeoff')", "photo('gap')"], real: /None is Copperline Bike Park or Clip 01, which are fictional/ },
+    { name: 'Frame by Frame', id: 'frame-by-frame', dir: 'Physics/frame-by-frame/', cover: 'cover-two-riders.jpg', by: 'Antoine Lamielle, CC BY-SA 4.0, cropped', n: 5, page: 'classes/physics/index.html', root: 'fbf', places: ["photo('sequence')", "photo('line')", "photo('brake')", "photo('takeoff')", "photo('gap')"], real: /None is Copperline Bike Park or Clip 01, which are fictional/ },
     { name: 'Runoff', id: 'runoff', dir: 'Geometry/runoff/', cover: 'cover-berm.jpg', by: 'Leslie Kehmeier, CC BY 2.0, cropped', n: 4, page: 'classes/geometry/index.html', root: 'ro', places: ["photo('bench')", "photo('jumps')", "photo('crew')", "photo('berm')"], real: /None is this lab’s fictional crew or trail/ },
     { name: 'Newton’s Laws', id: 'newtons-laws', dir: 'Physics/newtons-laws/', cover: 'cover-no-hands.jpg', by: 'XPinger (Chris Sutton), CC BY-SA 2.0, cropped', n: 5, page: 'classes/physics/index.html', src: 'logic/lesson.js', places: ['corner', 'roots', 'start', 'dirt', 'steep'].map(k => `{ t: 'visual', id: 'photo-${k}' }`) }
   ]) {

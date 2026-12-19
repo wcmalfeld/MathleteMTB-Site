@@ -13,3 +13,22 @@ Big natural terrain, drops, backcountry lines, freeride films. See `../photograp
   - https://commons.wikimedia.org/wiki/File:2_Avant_La_Nuit_(90321137).jpeg
   - https://commons.wikimedia.org/wiki/File:Avant_La_Nuit_(89631909).jpeg
 - **Find more:** `search_images.mjs --creator "Damien Guiot"`
+
+### Denis Sirac
+- **Portfolio:** not verified. Uploads his own work to Wikimedia Commons.
+- **Discipline:** freeride and big-mountain riding in the high Alps
+- **Style:** silhouettes at sunset against big cloud and open sky; no logos readable
+- **Events and places:** La Meije and the Écrins, France (2023)
+- **Licensing (verified on Commons, 2026-12-18):** own work, CC BY 4.0 (`{{self|cc-by-4.0}}`).
+- **Strong photos:**
+  - https://commons.wikimedia.org/wiki/File:VTT_coucher_de_soleil_sur_la_Meije.jpg (Frame by Frame v2 hero option, 2026-12-18)
+  - "VTT grand Glaiza" and "VTT Sommet Mortice Nord" (same set)
+- **Find more:** `search_images.mjs --uploader "Denis Sirac"`
+
+### bjoern.gramm (Flickr)
+- **Portfolio:** https://www.flickr.com/photos/40881767@N00
+- **Discipline:** freeride and dirt jumping, around Nuremberg, Germany (2008)
+- **Style:** fixed-camera sequence composites of one rider over a jump
+- **Licensing (verified on Flickr, 2026-12-18):** CC BY 2.0. The largest size is 1024 px; there is no Commons copy.
+- **Strong photos:**
+  - https://www.flickr.com/photos/40881767@N00/2521922849 "Freeride jump sequence" (Frame by Frame v2, Lesson 1)

@@ -28,7 +28,7 @@ import { CREW, FICTION_NOTE, PHYSICS_NOTE, MODEL_NOTE, FILM_NOTE, TRACKER_FACT, 
   FPS, GATES, GATE_T, GATE_FRAMES, V_TOP, DROP, RUN, DROPIN, RUN_IN, S_TAKE, T_TAKE, sAt, STOP, RAMP, RUN_VEC, START_TO_LIP, TAKEOFF, V_OUT, T_UP, AIR_T, PEAK, RANGE, KNUCKLE, GLOVE, GLOVE_T, G_CLIP, G, mag, below, N, Q as qt } from './logic/model.js';
 import { frameScrubber, graphBench, brakingBench, dropTool, equationPicker, vectorBoard, airFrames, jumpLabCard, notes, voice, FIGS } from './components/labs.js';
 import { openingArt, runReport } from './components/sheet.js';
-import { photo, cornerPair, photoCredits, PHOTO_NOTE } from './components/photos.js';
+import { photo, photoCredits, PHOTO_NOTE } from './components/photos.js';
 import { earnedBadges } from '../dream-line-project/components/park.js';
 import { workbench, predict, writtenResponse, tutorOf, afterRender } from '../dream-line-project/components/labs.js';
 import { tutorPanel as sharedTutorPanel, reportBlocks } from '../dream-line-project/components/shared.js';
@@ -136,7 +136,7 @@ function framesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-m-1', 'Lesson 1 · frame count', 'Frame Count', objectives(ctx, ['Tell distance from displacement, and speed from velocity, on the clip’s run-out', 'Turn frame counts into time and calculate an average speed or velocity', 'Estimate the velocity at one instant from frames close on either side of it', 'Calculate an acceleration, including a negative one when the rider brakes', 'Choose a positive direction and give each velocity and acceleration its sign']),
-      plainWords(ctx, 'frames'), Pa(HOOKS.frames), facts(TRACKER_FACT), notes(FILM_NOTE), facts(PHONE_FACT), cornerPair(), units(ctx), wb(ctx, 'frames'), wb(ctx, 'position')),
+      plainWords(ctx, 'frames'), Pa(HOOKS.frames), facts(TRACKER_FACT), notes(FILM_NOTE), facts(PHONE_FACT), photo('sequence'), units(ctx), wb(ctx, 'frames'), wb(ctx, 'position')),
     act(ctx, 'fbf-m-2', 'Activity', 'The frame scrubber', wb(ctx, 'velocity'),
       predict(ctx, 'inst', { prompt: `Between frames 240 and 480 (1.0 s to 2.0 s) the rider covers ${N(sAt(2) - sAt(1))} m. At frame 480 itself, is the rider going faster than, slower than, or the same as ${N(sAt(2) - sAt(1))} m/s?`,
         options: [{ id: 'faster', text: 'Faster', right: true }, { id: 'slower', text: 'Slower', right: false }, { id: 'same', text: 'The same', right: false }],
