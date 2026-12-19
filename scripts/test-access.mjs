@@ -83,7 +83,11 @@ async function main() {
   record('6d', 'Logged-out visitor cannot read members', !r.ok || (Array.isArray(r.data) && r.data.length === 0), `HTTP ${r.status}`);
   r = await call('POST', '/auth/v1/signup', { body: { email: `access-test-signup-${tag}@example.com`, password: pw() } });
   if (r.ok && r.data && (r.data.id || (r.data.user && r.data.user.id))) created.push(r.data.id || r.data.user.id);
-  record('6e', 'Public self sign-up is disabled', !r.ok, `HTTP ${r.status}`);
+  // Sign-up has been open on purpose since 2026-12-13 (docs/ACCOUNTS.md). What must hold:
+  // it never hands out a session before the email is confirmed (and once the captcha is
+  // on, a sign-up without one is refused outright). Private tools are checked in 8–9.
+  const gotSession = !!(r.data && (r.data.access_token || (r.data.session && r.data.session.access_token)));
+  record('6e', 'Sign-up gives no session until the email is confirmed (or is refused without a captcha)', !r.ok || !gotSession, `HTTP ${r.status}${gotSession ? ', got a session' : ''}`);
 
   // --- bad credentials ---
   r = await login(memberEmail, 'wrong-' + memberPw);
