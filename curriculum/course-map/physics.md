@@ -9,8 +9,8 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
-| 1 | Measuring the Mountain | 4 | Introduction to Physics, Banked Turns Lab | — |
-| 2 | Kinematics: The Science of Motion | 5 | Kinematics: The Science of Motion, Newton’s Laws of Motion, Projectile Motion Lab | Kinematics: The Science of Motion |
+| 1 | Introduction to Physics and Measurement | 4 | Introduction to Physics, Banked Turns Lab | — |
+| 2 | Kinematics | 5 | Kinematics, Newton’s Laws of Motion, Projectile Motion Lab | Kinematics |
 | 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Banked Turns Lab | — |
 | 4 | Work, Energy, and Power | 4 | Work, Energy, and Power | — |
 | 5 | Momentum, Impulse, and Collisions | 4 | Momentum, Impulse, and Collisions | Momentum, Impulse, and Collisions |
@@ -19,10 +19,10 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 | 8 | Fluids, Pressure, and Hydraulics | 4 | Fluids, Pressure, and Hydraulics | Fluids, Pressure, and Hydraulics |
 | 9 | Thermal Physics | 5 | Thermal Physics | — |
 | 10 | Oscillations, Waves, and Sound | 4 | Oscillations, Waves, and Sound | — |
-| 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
-| 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — | — |
+| 11 | Electricity and Magnetism | 6 | — | — |
+| 12 | Engineering and Experimental Physics | 4 | — | — |
 
-## Unit 1: Measuring the Mountain
+## Unit 1: Introduction to Physics and Measurement
 
 ### What Physics Is
 
@@ -113,7 +113,7 @@ Planning a fair test, repeating trials, graphing results and reading what a best
 **Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
-## Unit 2: Kinematics: The Science of Motion
+## Unit 2: Kinematics
 
 ### Motion in One Dimension
 
@@ -133,9 +133,9 @@ Position, distance and displacement, speed and velocity, and average and instant
 - `reference-frames`: Choose a coordinate system and sign convention for motion
 
 **Covered by (MTB):**
-- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Motion in One Dimension (`#frames`)
+- Kinematics (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Motion in One Dimension (`#frames`)
 **Covered by (Ski):**
-- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) (home topic) → Lesson 1: Motion in One Dimension (`#trap`)
+- Kinematics (`learning-lab/landing-zone/`) (home topic) → Lesson 1: Motion in One Dimension (`#trap`)
 
 ### Motion Graphs
 
@@ -154,9 +154,9 @@ Position-time, velocity-time and acceleration-time graphs: their slopes, their a
 - `sketch-graphs`: Sketch matching x-t, v-t and a-t graphs for a described motion
 
 **Covered by (MTB):**
-- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 2: Motion Graphs (`#graphs`)
+- Kinematics (`learning-lab/frame-by-frame/`) → Lesson 2: Motion Graphs (`#graphs`)
 **Covered by (Ski):**
-- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 2: Motion Graphs (`#graphs`)
+- Kinematics (`learning-lab/landing-zone/`) → Lesson 2: Motion Graphs (`#graphs`)
 
 ### Constant Acceleration and Free Fall
 
@@ -175,9 +175,9 @@ The constant-acceleration equations, stopping distances, and free fall with g = 
 - `multi-stage`: Solve a two-stage motion problem, such as rolling in and then braking
 
 **Covered by (MTB):**
-- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 3: Constant Acceleration and Free Fall (`#brakes`)
+- Kinematics (`learning-lab/frame-by-frame/`) → Lesson 3: Constant Acceleration and Free Fall (`#brakes`)
 **Covered by (Ski):**
-- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 3: Constant Acceleration and Free Fall (`#inrun`)
+- Kinematics (`learning-lab/landing-zone/`) → Lesson 3: Constant Acceleration and Free Fall (`#inrun`)
 
 ### Vectors
 
@@ -196,10 +196,10 @@ Quantities with a size and a direction: components, adding vectors, and finding 
 - `resultant`: Find a resultant’s magnitude and direction
 
 **Covered by (MTB):**
-- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 4: Vectors (`#vectors`)
+- Kinematics (`learning-lab/frame-by-frame/`) → Lesson 4: Vectors (`#vectors`)
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
 **Covered by (Ski):**
-- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 4: Vectors (`#arrows`)
+- Kinematics (`learning-lab/landing-zone/`) → Lesson 4: Vectors (`#arrows`)
 
 ### Projectile Motion
 
@@ -219,10 +219,10 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 - `launch-variables`: Explain how takeoff speed and angle change a trajectory
 
 **Covered by (MTB):**
-- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 5: Projectile Motion (`#air`)
+- Kinematics (`learning-lab/frame-by-frame/`) → Lesson 5: Projectile Motion (`#air`)
 - Projectile Motion Lab (`learning-lab/jump-lab/`) (home topic)
 **Covered by (Ski):**
-- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 5: Projectile Motion (`#zones`)
+- Kinematics (`learning-lab/landing-zone/`) → Lesson 5: Projectile Motion (`#zones`)
 
 ## Unit 3: Forces and Newton’s Laws
 
@@ -962,7 +962,7 @@ Sound as a pressure wave, pitch and frequency, the decibel scale, and the Dopple
 - Oscillations, Waves, and Sound (`learning-lab/good-vibrations/`) → Lesson 4: Sound (`#buzz`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
-## Unit 11: Electricity, Magnetism, and the E-MTB
+## Unit 11: Electricity and Magnetism
 
 ### Charge and Electric Fields
 
@@ -1077,7 +1077,7 @@ The electromagnetic spectrum, wavelength and frequency of light and radio, and w
 **Covered by (MTB):** nothing yet (a gap: a candidate for the next MTB lesson).
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
-## Unit 12: Engineering, Experimental Physics, and the Future of MTB
+## Unit 12: Engineering and Experimental Physics
 
 ### Experiments and Uncertainty
 

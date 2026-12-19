@@ -54,7 +54,7 @@ export const PHYSICS_COURSES = [
     concepts: ['Kinematics', 'Forces', 'Energy', 'Momentum', 'Circular motion', 'Rotation', 'Fluids', 'Heat', 'Waves', 'Electricity', 'Engineering'],
     units: [
       // ---------------------------------------------------------- 1
-      { slug: 'measuring-the-mountain', title: 'Measuring the Mountain', desc: 'How can we measure a ride well enough to reason about it?', topics: [
+      { slug: 'measuring-the-mountain', title: 'Introduction to Physics and Measurement', desc: 'How can we measure a ride well enough to reason about it?', topics: [
         T('introduction-to-physics', 'What Physics Is',
           'What physics studies, how scientists build models and laws, and why a bike and rider make a physical system.',
           'A mountain bike is a system of interacting parts: wheels that rotate, tires that grip, springs that compress, brakes that turn motion into heat. Each part is a way into physics.',
@@ -96,7 +96,7 @@ export const PHYSICS_COURSES = [
           { prereq: ['phys1.scientific-measurement'] })
       ] },
       // ---------------------------------------------------------- 2
-      { slug: 'kinematics', title: 'Kinematics: The Science of Motion', desc: 'What exactly happens to a rider’s position and speed, on the ground and in the air?', topics: [
+      { slug: 'kinematics', title: 'Kinematics', desc: 'What exactly happens to a rider’s position and speed, on the ground and in the air?', topics: [
         T('kinematics', 'Motion in One Dimension',
           'Position, distance and displacement, speed and velocity, and average and instantaneous velocity on a straight trail.',
           'Follow a rider along a straight trail: rolling in, holding speed, braking, stopping. Describing that motion precisely is where physics starts.',
@@ -436,7 +436,7 @@ export const PHYSICS_COURSES = [
           { prereq: ['phys1.waves'] })
       ] },
       // ---------------------------------------------------------- 11
-      { slug: 'electricity-and-magnetism', title: 'Electricity, Magnetism, and the E-MTB', desc: 'How do a battery and a motor carry a rider up a climb, and how do bike sensors talk?', topics: [
+      { slug: 'electricity-and-magnetism', title: 'Electricity and Magnetism', desc: 'How do a battery and a motor carry a rider up a climb, and how do bike sensors talk?', topics: [
         T('electric-charge-and-field', 'Charge and Electric Fields',
           'Electric charge, Coulomb’s law, electric fields, and potential difference as energy per charge.',
           'An e-MTB battery is a store of separated charge. Voltage measures how much energy each bit of charge carries out to the motor.',
@@ -486,7 +486,7 @@ export const PHYSICS_COURSES = [
           { prereq: ['phys1.waves', 'phys1.magnetism-and-induction'] })
       ] },
       // ---------------------------------------------------------- 12
-      { slug: 'engineering-and-design', title: 'Engineering, Experimental Physics, and the Future of MTB', desc: 'Can you use physics to make a real riding problem better, and prove it?', topics: [
+      { slug: 'engineering-and-design', title: 'Engineering and Experimental Physics', desc: 'Can you use physics to make a real riding problem better, and prove it?', topics: [
         T('experimental-design', 'Experiments and Uncertainty',
           'Controlled experiments, uncertainty in a calculated result, linearizing data, and evidence-based claims.',
           'Product claims say a part is faster, lighter or cooler. A well-designed experiment, with its uncertainty, is how you check.',

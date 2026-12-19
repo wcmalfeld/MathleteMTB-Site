@@ -1,6 +1,6 @@
 # Frame by Frame
 
-**Mathlete MTB · Physics · Unit 2: Kinematics: The Science of Motion** · `learning-lab/frame-by-frame/` · built 2026-12-08.
+**Mathlete MTB · Physics · Unit 2: Kinematics** · `learning-lab/frame-by-frame/` · built 2026-12-08.
 
 - **Spec:** `lesson-specifications/approved/physics/physics-u2-kinematics.md`
 - **Research brief:** `curriculum/mtb-research/physics-u2-kinematics.md`
@@ -120,7 +120,7 @@ The owner re-runs `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabas
 
 Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
 
-- Lab: Frame by Frame → **Kinematics: The Science of Motion** (Physics Unit 2)
+- Lab: Frame by Frame → **Kinematics** (Physics Unit 2)
 - Lessons (badge = lesson name): Frame Count (Timekeeper) → Motion in One Dimension; The Graphs (Graph Reader) → Motion Graphs; Speed Up, Slow Down (Brake Zone) → Constant Acceleration and Free Fall; Arrows (Vector Ace) → Vectors; Air Time (Airtime) → Projectile Motion
 - Optional Engineer badge: Lead Analyst → Unit 2 Challenge
 - Final: Ride-Data Analyst → Unit 2 Final

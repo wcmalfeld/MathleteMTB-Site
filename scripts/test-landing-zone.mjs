@@ -203,7 +203,7 @@ for (let r = 1; r <= 4; r++) { const X = Q.finalQuestions(r), row = A10F['ABCD'[
 ok('The final: 15 items, every round well formed, each answer A10’s value (rounds A–D), pass mark 12, first try', Q.FINAL_IDS.length === 15 && Q.PASS_MARK === 12 && Q.FINAL_SETS.length === 4 && fBad.length === 0, fBad.slice(0, 6));
 ok('Every Lesson 5 final speed lands on the deck', Q.ROUNDS.every(X => land(X['f-z-deck'][0]).seg === 0));
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql has the activity row and landing-zone.final with the 15 final ids', /\('landing-zone',\s+'Kinematics: The Science of Motion',/.test(rewards) && Q.FINAL_IDS.every(id => rewards.includes(`'landing-zone:${id}'`)) && /\('landing-zone\.final', 'landing-zone', '[^']*Unit 2 Final',/.test(rewards));
+ok('rewards.sql has the activity row and landing-zone.final with the 15 final ids', /\('landing-zone',\s+'Kinematics',/.test(rewards) && Q.FINAL_IDS.every(id => rewards.includes(`'landing-zone:${id}'`)) && /\('landing-zone\.final', 'landing-zone', '[^']*Unit 2 Final',/.test(rewards));
 
 // ---- 4. Mistake codes (A8) ----
 ok('A8’s 85 lab codes are named (plus the kit’s wrong-unit and sign), and every code is in a slip group', Object.keys(Q.MISCONCEPTIONS).filter(c => c !== 'wrong-unit').length === 85 && [...codes].filter(c => c !== 'sign').every(c => Object.values(Q.SLIP_GROUPS).some(G => G.codes.includes(c)) || c === 'sign'),
@@ -274,5 +274,5 @@ ok('The model line beside every interactive', M.MODEL_LINE === 'Point skier · n
 ok('No research claim without its source: every F- and K-fact names its F# or K#', [M.SHAPE_FACT, M.DRAG_FACT, M.DESIGN_FACT, M.GATES_FACT, M.CAMERA_FACT, M.LINE_FACT, M.LANDING_FACT, M.SCALE_FACT, M.FRICTION_FACT, M.K_FACTS].every(t => /\((F|K)\d+\)/.test(t)));
 ok('Video spaces: six, one per lesson and the challenge', (rootRead('learning-lab/video-spaces/labs/landing-zone.js').match(/route: '(trap|graphs|inrun|arrows|zones|challenge)', n: 1, after: 'lzn-/g) || []).length === 6);
 
-console.log(`\nKinematics: The Science of Motion (landing-zone): ${pass} passed, ${fail} failed.`);
+console.log(`\nKinematics (landing-zone): ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);

@@ -183,7 +183,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 49-3091.00 Bicycle Repairers (F13)](https://www.onetonline.org/link/summary/49-3091.00)
 - [O*NET 51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers (F14)](https://www.onetonline.org/link/summary/51-9061.00)
 
-## Kinematics: The Science of Motion
+## Kinematics
 
 - [F1, F2: Tracker video analysis and modeling tool, Open Source Physics](https://opensourcephysics.github.io/tracker-website/)
 - [F4: standard acceleration of gravity, NIST CODATA](https://physics.nist.gov/cgi-bin/cuu/Value?gn)

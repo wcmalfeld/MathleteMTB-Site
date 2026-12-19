@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Kinematics: The Science of Motion', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Kinematics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('landing-zone'), { ...acct, onPage: videoSpaces('landing-zone'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Motion in One Dimension', href: '../../ski/classes/physics/kinematics/' }, { label: 'Kinematics: The Science of Motion' }]
+  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Motion in One Dimension', href: '../../ski/classes/physics/kinematics/' }, { label: 'Kinematics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['landing-zone']) : Promise.resolve({})).then(start, () => start({}));

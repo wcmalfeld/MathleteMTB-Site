@@ -20,7 +20,7 @@ An honors-level high school statistics course: one- and two-variable data, colle
 | 8 | Inference for Proportions | 6 | — |
 | 9 | Inference for Means | 5 | — |
 | 10 | Chi-Square and Inference for Slope | 4 | — |
-| 11 | The Full Investigation | 3 | — |
+| 11 | Statistical Investigations | 3 | — |
 
 ## Unit 1: Exploring One-Variable Data
 
@@ -843,7 +843,7 @@ Match the question, the data and the design to a method.
 
 **Covered by:** nothing yet (a gap: a candidate for the next MTB lesson).
 
-## Unit 11: The Full Investigation
+## Unit 11: Statistical Investigations
 
 ### Reading Statistical Claims
 

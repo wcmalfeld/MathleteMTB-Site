@@ -73,7 +73,7 @@ ok('Ski’s Physics is under ski/classes/', skiV.courseHref(model.courses.find(c
   const st = sp.units.flatMap(u => u.topics).find(t => t.id === 'phys1.rotational-dynamics');
   const mt = model.topicById.get('phys1.rotational-dynamics');
   ok('Ski wording: a Ski topic has its own title and skill text, with the shared ids', st.title === 'Gearboxes and Lift Drives' && mt.title === 'Gears and Drivetrains' && st.id === mt.id && st.skills.map(k => k.id).join() === mt.skills.map(k => k.id).join() && st.skills[0].title !== mt.skills[0].title);
-  ok('Ski wording: the shared model (MTB pages, curriculum.sql) keeps the MTB wording', mp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity, Magnetism, and the E-MTB' && sp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity, Magnetism, and the Mountain');
+  ok('Ski wording: the shared model (MTB pages, curriculum.sql) keeps the MTB wording', mp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity and Magnetism' && sp.units.find(u => u.slug === 'electricity-and-magnetism').title === 'Electricity and Magnetism');
   ok('Ski wording: inside a Ski course, units and topics point at the Ski copies', st.unit.course === sp && st.course === sp && st.skills[0].topic === st);
   const bikey = /\b(bike|biking|rider|riding|trail|tire|pedal|MTB|berm|drivetrain|crank)\b/i;
   const left = sp.units.flatMap(u => [u.title + ' ' + (u.desc || ''), ...u.topics.flatMap(t => [t.title + ' ' + t.desc, ...t.skills.map(k => k.title)])]).filter(x => bikey.test(x));

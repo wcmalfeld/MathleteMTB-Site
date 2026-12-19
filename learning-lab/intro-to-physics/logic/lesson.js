@@ -182,7 +182,7 @@ export const DESIGN = {
 // (the course map in content/classes/physics.mjs); LIVE says where the live ones are.
 export const BRANCHES = [
   { id: 'mechanics', name: 'Mechanics', studies: 'Motion, forces and how objects behave.', mtb: ['Accelerating down a trail', 'Newton’s laws', 'Jump trajectories', 'Cornering', 'Momentum', 'Suspension'],
-    q: 'Why does a heavier rider need more force to speed up?', labs: [['frame-by-frame', 'Kinematics: The Science of Motion'], ['jump-lab', 'Projectile Motion Lab'], ['force-lab', 'Force Simulator'], ['berm-lab', 'Banked Turns Lab'], ['two-bodies', 'Momentum, Impulse, and Collisions']] },
+    q: 'Why does a heavier rider need more force to speed up?', labs: [['frame-by-frame', 'Kinematics'], ['jump-lab', 'Projectile Motion Lab'], ['force-lab', 'Force Simulator'], ['berm-lab', 'Banked Turns Lab'], ['two-bodies', 'Momentum, Impulse, and Collisions']] },
   { id: 'energy', name: 'Energy & thermodynamics', studies: 'Energy, work, power, heat, and how energy moves.', mtb: ['Descending a mountain', 'Climbing', 'Braking', 'Suspension energy', 'Heat from friction'],
     q: 'How many watts does it take to get up a climb?', labs: [['speed-without-pedals', 'Work, Energy, and Power'], ['hot-rotor', 'Thermal Physics']] },
   { id: 'rotation', name: 'Rotational mechanics', studies: 'Things that spin, and the forces and torques that turn them.', mtb: ['Wheels', 'Cranks and chainrings', 'Cassettes', 'Brake rotors', 'The drivetrain'],

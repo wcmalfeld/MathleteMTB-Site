@@ -242,7 +242,7 @@ ok('135 question kinds (102, plus addendum 1’s 31 Engineer items and 2 Enginee
 ok('Practice kinds map to the B4 skills', ['p-m-gate:average-velocity', 'p-m-acc:acceleration', 'p-g-area:area-displacement', 'p-c-stop:stopping-distance', 'p-c-fall:free-fall', 'p-v-comp:components', 'p-v-sum:resultant', 'p-p-flight:flight'].every(s => { const [k, sk] = s.split(':'); return A.tracking.questions[k].some(x => x.endsWith('.' + sk)); })
   && ['independence', 'predict-landing'].every(sk => A.tracking.questions['p-p-drop'].some(x => x.endsWith('.' + sk))) && A.tracking.questions['p-v-comp'][0] === 'phys1.vectors.components');
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql: the activity row and the final row with the 15 ids', /\('frame-by-frame', +'Kinematics: The Science of Motion', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('frame-by-frame.final', 'frame-by-frame', 'Kinematics: The Science of Motion: Unit 2 Final', array[" + Q.FINAL_IDS.map(i => "'frame-by-frame:" + i + "'").join(',') + '])'));
+ok('rewards.sql: the activity row and the final row with the 15 ids', /\('frame-by-frame', +'Kinematics', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('frame-by-frame.final', 'frame-by-frame', 'Kinematics: Unit 2 Final', array[" + Q.FINAL_IDS.map(i => "'frame-by-frame:" + i + "'").join(',') + '])'));
 
 // ---- 8. Disclaimers (B6), the Jump Lab card (B7.8) and Jump Lab at g = 9.8 (B7.7) ----
 const plain = t => t.replace(/[‘’]/g, "'");

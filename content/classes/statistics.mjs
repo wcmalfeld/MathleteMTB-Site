@@ -434,7 +434,7 @@ export const STATISTICS_COURSES = [
            'conditions-first: Decide whether a procedure’s conditions are met'])
       ] },
       // ---------------------------------------------------------- 11
-      { slug: 'full-investigation', title: 'The Full Investigation', desc: 'Can you take a question you care about all the way to an answer you’d defend?', topics: [
+      { slug: 'full-investigation', title: 'Statistical Investigations', desc: 'Can you take a question you care about all the way to an answer you’d defend?', topics: [
         T('evaluating-claims', 'Reading Statistical Claims',
           'Judge headlines, ads and studies by what they show and what they leave out.',
           '“Faster in our tests.” How many tests? Against what? Who was riding? The missing details decide how much the claim is worth.',

@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Kinematics: The Science of Motion', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Kinematics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('frame-by-frame'), { ...acct, onPage: videoSpaces('frame-by-frame'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Motion in One Dimension', href: '../../classes/physics/kinematics/' }, { label: 'Kinematics: The Science of Motion' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Motion in One Dimension', href: '../../classes/physics/kinematics/' }, { label: 'Kinematics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['frame-by-frame']) : Promise.resolve({})).then(start, () => start({}));

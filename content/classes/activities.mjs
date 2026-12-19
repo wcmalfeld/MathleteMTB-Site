@@ -1356,7 +1356,7 @@ export const ACTIVITIES = [
   },
   {
     id: 'landing-zone',
-    title: 'Kinematics: The Science of Motion',
+    title: 'Kinematics',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1694,7 +1694,7 @@ export const ACTIVITIES = [
   // so it is listed first there (spec B1); Jump Lab stays listed second.
   {
     id: 'frame-by-frame',
-    title: 'Kinematics: The Science of Motion',
+    title: 'Kinematics',
     type: 'lab',
     status: 'live',
     access: 'public',

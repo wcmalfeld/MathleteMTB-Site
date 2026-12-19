@@ -87,7 +87,7 @@ Owner rule: labs take their unit's title, lessons their topic's name, and badges
 
 | | Old | New |
 |---|---|---|
-| Lab | Landing Zone | Kinematics: The Science of Motion |
+| Lab | Landing Zone | Kinematics |
 | Lesson 1 (and badge) | Speed Trap (Trap Reader) | Motion in One Dimension |
 | Lesson 2 (and badge) | Lap Graphs (Lap Reader) | Motion Graphs |
 | Lesson 3 (and badge) | Inrun to Run-out (Two-Stage Solver) | Constant Acceleration and Free Fall |

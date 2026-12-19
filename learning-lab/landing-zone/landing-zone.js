@@ -357,7 +357,7 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Motion in One Dimension', ['f-t-trap', 'f
   ['Lesson 4', 'Vectors', ['f-v-comp', 'f-v-mag', 'f-v-angle']], ['Lesson 5', 'Projectile Motion', ['f-z-peak', 'f-z-air', 'f-z-deck']]];
 
 export const LAB = {
-  id: ID, title: 'Kinematics: The Science of Motion', eventPrefix: 'landing-zone', rootClass: 'lzn mtl dlp', noun: 'lab', brand: 'Ski',
+  id: ID, title: 'Kinematics', eventPrefix: 'landing-zone', rootClass: 'lzn mtl dlp', noun: 'lab', brand: 'Ski',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete Ski · Physics · Unit 2 · Kinematics',

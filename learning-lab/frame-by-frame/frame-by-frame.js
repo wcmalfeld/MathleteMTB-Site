@@ -327,7 +327,7 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Motion in One Dimension', ['f-m-gate', 'f
   ['Lesson 4', 'Vectors', ['f-v-comp', 'f-v-res', 'f-v-dir']], ['Lesson 5', 'Projectile Motion', ['f-p-air', 'f-p-range', 'f-p-drop']]];
 
 export const LAB = {
-  id: ID, title: 'Kinematics: The Science of Motion', eventPrefix: 'frame-by-frame', rootClass: 'fbf mtl dlp', noun: 'lab',
+  id: ID, title: 'Kinematics', eventPrefix: 'frame-by-frame', rootClass: 'fbf mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 2 · Kinematics',

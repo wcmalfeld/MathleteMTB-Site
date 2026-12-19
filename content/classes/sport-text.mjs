@@ -32,8 +32,8 @@ export const SPORT_TEXT = {
     'phys1.u.fluids-and-hydraulics': { desc: 'Why do wide skis float in deep snow, and how does a snowcat lift its blade?' },
     'phys1.u.thermal-physics': { desc: 'Where does all that speed go on a long run, and what warms the snow under a ski?' },
     'phys1.u.oscillations-waves-and-sound': { desc: 'Why do skis chatter, a lift cable sway, and a carved turn make a sound?' },
-    'phys1.u.electricity-and-magnetism': { title: 'Electricity, Magnetism, and the Mountain', desc: 'How do electric motors drive a chairlift, and how does an avalanche beacon’s radio signal travel?' },
-    'phys1.u.engineering-and-design': { title: 'Engineering, Experimental Physics, and the Future of Skiing', desc: 'Can you use physics to make a real skiing problem better, and prove it?' },
+    'phys1.u.electricity-and-magnetism': { title: 'Electricity and Magnetism', desc: 'How do electric motors drive a chairlift, and how does an avalanche beacon’s radio signal travel?' },
+    'phys1.u.engineering-and-design': { title: 'Engineering and Experimental Physics', desc: 'Can you use physics to make a real skiing problem better, and prove it?' },
 
     // Topics
     'phys1.introduction-to-physics': { desc: 'What physics studies, how scientists build models and laws, and why a skier and their skis make a physical system.' },

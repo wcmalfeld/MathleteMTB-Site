@@ -51,7 +51,7 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [Careers: a resort’s snowmaker listing](https://www.coolworks.com/red-lodge-mountain/job-details/2067-snowmaker)
 - [Careers: a resort’s groomer / mechanic listing](https://coolworks.com/red-lodge-mountain/job-details/2054-groomer-mechanic)
 
-## Kinematics: The Science of Motion
+## Kinematics
 
 - [F1–F9: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering](https://link.springer.com/article/10.1007/s12283-015-0182-6/fulltext.html)
 - [F10–F15: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://ar5iv.labs.arxiv.org/html/1611.04448)
