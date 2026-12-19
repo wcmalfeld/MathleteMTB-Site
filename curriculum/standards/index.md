@@ -4,7 +4,7 @@
 
 The standards and open-textbook sections each lab cites in its reference list (a lab’s `REFS`). Add or change them in the lab’s code and re-run the generator.
 
-## Map the Line
+## Linear Relationships
 
 - [Common Core: Grade 5 Geometry, graph points on the coordinate plane (5.G.A)](https://www.thecorestandards.org/Math/Content/5/G/)
 - [Common Core: Grade 7 Ratios and Proportional Relationships (7.RP.A.2)](https://www.thecorestandards.org/Math/Content/7/RP/)
@@ -12,14 +12,14 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [Common Core: Interpreting Functions, rate of change (HSF-IF.B.6)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [OpenStax Elementary Algebra 2e: Understand slope of a line](https://openstax.org/books/elementary-algebra-2e/pages/4-4-understand-slope-of-a-line)
 
-## Race-Day Workshop
+## Equations and Inequalities
 
 - [Common Core: Reasoning with equations and inequalities (HSA-REI)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [Common Core: Creating equations (HSA-CED)](https://www.thecorestandards.org/Math/Content/HSA/CED/)
 - [OpenStax: Other types of equations](https://openstax.org/books/college-algebra-corequisite-support/pages/2-6-other-types-of-equations)
 - [OpenStax: Linear and absolute value inequalities](https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-7-linear-inequalities-and-absolute-value-inequalities)
 
-## Ride Systems Lab
+## Functions
 
 - [Common Core: Interpreting Functions (HSF-IF)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [Common Core: Building Functions (HSF-BF)](https://www.thecorestandards.org/Math/Content/HSF/BF/)
@@ -29,7 +29,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Transformation of functions](https://openstax.org/books/algebra-and-trigonometry-2e/pages/3-5-transformation-of-functions)
 - [OpenStax: Inverse functions](https://openstax.org/books/algebra-and-trigonometry-2e/pages/3-7-inverse-functions)
 
-## Bike Park Blueprint Lab
+## Linear Systems and Matrices
 
 - [Common Core: Reasoning with Equations and Inequalities (HSA-REI, C.5–C.9)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [Common Core: Creating Equations (HSA-CED, A.2–A.3)](https://www.thecorestandards.org/Math/Content/HSA/CED/)
@@ -37,7 +37,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Solve systems of equations using matrices](https://openstax.org/books/intermediate-algebra/pages/4-5-solve-systems-of-equations-using-matrices)
 - [OpenStax: Matrices and matrix operations](https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-5-matrices-and-matrix-operations)
 
-## Trail Dynamics Lab
+## Quadratic Functions
 
 - [Common Core: Reasoning with Equations and Inequalities (HSA-REI.B.4, C.7)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [Common Core: Interpreting Functions (HSF-IF.C.7–9)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
@@ -45,7 +45,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Completing the square](https://openstax.org/books/intermediate-algebra-2e/pages/9-2-solve-quadratic-equations-by-completing-the-square)
 - [OpenStax: The quadratic formula](https://openstax.org/books/intermediate-algebra-2e/pages/9-3-solve-quadratic-equations-using-the-quadratic-formula)
 
-## Pump Track Profile Lab
+## Polynomial Functions
 
 - [Common Core: Arithmetic with Polynomials and Rational Expressions (HSA-APR.A.1, B.2–3, C.4–5)](https://www.thecorestandards.org/Math/Content/HSA/APR/)
 - [Common Core: Interpreting Functions (HSF-IF.B.4, C.7c)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
@@ -53,7 +53,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Graphs of polynomial functions](https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-3-graphs-of-polynomial-functions)
 - [OpenStax: Zeros of polynomial functions](https://openstax.org/books/algebra-and-trigonometry-2e/pages/5-5-zeros-of-polynomial-functions)
 
-## Enduro Route Intelligence Lab
+## Rational and Radical Functions
 
 - [Common Core: Arithmetic with Polynomials and Rational Expressions (HSA-APR.D.6–7)](https://www.thecorestandards.org/Math/Content/HSA/APR/)
 - [Common Core: Interpreting Functions (HSF-IF.B.5, C.7b, C.7d)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
@@ -61,21 +61,21 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: Use radicals in functions](https://openstax.org/books/intermediate-algebra-2e/pages/8-7-use-radicals-in-functions)
 - [OpenStax: Solve equations with square roots](https://openstax.org/books/elementary-algebra/pages/9-6-solve-equations-with-square-roots)
 
-## Cycle Count
+## Sequences and Series
 
 - [Common Core: Interpreting Functions (HSF-IF.A.3)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [Common Core: Building Functions (HSF-BF.A.2)](https://www.thecorestandards.org/Math/Content/HSF/BF/)
 - [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1, A.2)](https://www.thecorestandards.org/Math/Content/HSF/LE/)
 - [Common Core: Seeing Structure in Expressions (HSA-SSE.B.4)](https://www.thecorestandards.org/Math/Content/HSA/SSE/)
 
-## Suspension & Systems Lab
+## Exponential and Logarithmic Functions
 
 - [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1–4, B.5)](https://www.thecorestandards.org/Math/Content/HSF/LE/)
 - [Common Core: Building Functions (HSF-BF.A.2, B.3, B.5)](https://www.thecorestandards.org/Math/Content/HSF/BF/)
 - [OpenStax: Exponential and logarithmic models](https://openstax.org/books/college-algebra-2e/pages/6-7-exponential-and-logarithmic-models)
 - [OpenStax: Sound intensity and sound level](https://openstax.org/books/college-physics/pages/17-3-sound-intensity-and-sound-level)
 
-## Enduro Race Intelligence Lab
+## Probability and Statistics
 
 - [Common Core: Conditional Probability and the Rules of Probability (HSS-CP)](https://www.thecorestandards.org/Math/Content/HSS/CP/)
 - [Common Core: Making Inferences and Justifying Conclusions (HSS-IC)](https://www.thecorestandards.org/Math/Content/HSS/IC/)
@@ -84,7 +84,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax: A population proportion](https://openstax.org/books/introductory-statistics-2e/pages/8-3-a-population-proportion)
 - [OpenStax: Measures of the spread of the data](https://openstax.org/books/introductory-statistics/pages/2-7-measures-of-the-spread-of-the-data)
 
-## The Dream Line Project
+## Foundations of Algebra
 
 - [Common Core: Seeing Structure in Expressions (HSA-SSE.A.1)](https://www.thecorestandards.org/Math/Content/HSA/SSE/)
 - [Common Core: Expressions and Equations, grade 6 (6.EE.A: write, read and evaluate expressions)](https://www.thecorestandards.org/Math/Content/6/EE/)
@@ -92,7 +92,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Prealgebra 2e: Evaluate, simplify and translate expressions](https://openstax.org/books/prealgebra-2e/pages/2-1-use-the-language-of-algebra)
 - [OpenStax Elementary Algebra 2e: Properties of real numbers](https://openstax.org/books/elementary-algebra-2e/pages/1-10-properties-of-real-numbers)
 
-## The Dream Line Goes Pro
+## Solving Equations and Inequalities
 
 - [Common Core: Reasoning with Equations and Inequalities (HSA-REI.A, B)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [Common Core: Creating Equations, including rearranging formulas (HSA-CED.A.4)](https://www.thecorestandards.org/Math/Content/HSA/CED/)
@@ -100,7 +100,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Solve equations with variables and constants on both sides](https://openstax.org/books/elementary-algebra-2e/pages/2-3-solve-equations-with-variables-and-constants-on-both-sides)
 - [OpenStax Elementary Algebra 2e: Solve linear inequalities](https://openstax.org/books/elementary-algebra-2e/pages/2-7-solve-linear-inequalities)
 
-## Frame the Line
+## Linear Equations and Functions
 
 - [Common Core: Creating Equations, linear equations in two variables (HSA-CED.A.2)](https://www.thecorestandards.org/Math/Content/HSA/CED/)
 - [Common Core: Interpreting Functions, function notation, domain and range (HSF-IF.A.1, A.2, B.5)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
@@ -109,7 +109,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Use the slope-intercept form of an equation of a line](https://openstax.org/books/elementary-algebra-2e/pages/4-5-use-the-slope-intercept-form-of-an-equation-of-a-line)
 - [OpenStax Elementary Algebra 2e: Find the equation of a line](https://openstax.org/books/elementary-algebra-2e/pages/4-6-find-the-equation-of-a-line)
 
-## Uplift
+## Systems of Equations
 
 - [Common Core: Grade 8 Expressions and Equations, systems of linear equations (8.EE.C.8)](https://www.thecorestandards.org/Math/Content/8/EE/)
 - [Common Core: Reasoning with Equations and Inequalities, solving systems (HSA-REI.C.5, C.6, D.11)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
@@ -118,7 +118,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Solve systems of equations by substitution](https://openstax.org/books/elementary-algebra-2e/pages/5-2-solving-systems-of-equations-by-substitution)
 - [OpenStax Elementary Algebra 2e: Solve systems of equations by elimination](https://openstax.org/books/elementary-algebra-2e/pages/5-3-solve-systems-of-equations-by-elimination)
 
-## Project Evolve
+## Exponents and Exponential Relationships
 
 - [Common Core: Grade 8 Expressions and Equations, integer exponents and scientific notation (8.EE.A)](https://www.thecorestandards.org/Math/Content/8/EE/)
 - [Common Core: Linear, Quadratic and Exponential Models (HSF-LE.A.1, A.2, B.5)](https://www.thecorestandards.org/Math/Content/HSF/LE/)
@@ -126,7 +126,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Use multiplication properties of exponents](https://openstax.org/books/elementary-algebra-2e/pages/6-2-use-multiplication-properties-of-exponents)
 - [OpenStax Elementary Algebra 2e: Integer exponents and scientific notation](https://openstax.org/books/elementary-algebra-2e/pages/6-7-integer-exponents-and-scientific-notation)
 
-## Wrap Lab
+## Polynomials and Factoring
 
 - [Common Core: Arithmetic with Polynomials, add, subtract and multiply polynomials (HSA-APR.A.1)](https://www.thecorestandards.org/Math/Content/HSA/APR/)
 - [Common Core: Seeing Structure in Expressions, factoring and special patterns (HSA-SSE.A.2)](https://www.thecorestandards.org/Math/Content/HSA/SSE/)
@@ -134,23 +134,23 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax Elementary Algebra 2e: Multiply polynomials](https://openstax.org/books/elementary-algebra-2e/pages/6-3-multiply-polynomials)
 - [OpenStax Elementary Algebra 2e: Factor trinomials](https://openstax.org/books/elementary-algebra-2e/pages/7-3-factor-trinomials-of-the-form-ax2-bx-c)
 
-## The Split Report
+## Data and Statistics
 
 - [Common Core: Interpreting Categorical and Quantitative Data (HSS-ID.A.1–3, B.6, C.7–9)](https://www.thecorestandards.org/Math/Content/HSS/ID/)
 - [OpenStax Introductory Statistics 2e: Linear regression and correlation](https://openstax.org/books/introductory-statistics-2e/pages/12-introduction)
 
-## Pump Track Architect
+## Quadratic Equations and Functions
 
 - [Common Core: Interpreting Functions, key features and forms of quadratics (HSF-IF.B.4, C.7a, C.8a)](https://www.thecorestandards.org/Math/Content/HSF/IF/)
 - [Common Core: Reasoning with Equations, solving quadratics (HSA-REI.B.4)](https://www.thecorestandards.org/Math/Content/HSA/REI/)
 - [OpenStax Elementary Algebra 2e: Solve quadratic equations using the quadratic formula](https://openstax.org/books/elementary-algebra-2e/pages/10-3-solve-quadratic-equations-using-the-quadratic-formula)
 
-## Lift Line
+## Linear Relationships
 
 - [OpenStax Elementary Algebra 2e: Understand Slope of a Line](https://openstax.org/books/elementary-algebra-2e/pages/4-4-understand-slope-of-a-line)
 - [Common Core State Standards: Grade 6 Number System, Grade 7 Ratios, Grade 8 Expressions and Functions, High School Functions](https://www.thecorestandards.org/Math/Content/8/EE/)
 
-## Soft Landings
+## Momentum, Impulse, and Collisions
 
 - [OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions](https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions)
 - [OpenStax College Physics 2e, 8.1 Linear Momentum and Force](https://openstax.org/books/college-physics-2e/pages/8-1-linear-momentum-and-force)
@@ -160,7 +160,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax College Physics 2e, 8.5 Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)
 - [OpenStax College Physics 2e, 8.6 Collisions of Point Masses in Two Dimensions](https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions)
 
-## Spin Theory
+## Rotation, Torque, and Mechanical Advantage
 
 - [OpenStax College Physics 2e, 9.2 The Second Condition for Equilibrium](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium)
 - [OpenStax College Physics 2e, 9.5 Simple Machines](https://openstax.org/books/college-physics-2e/pages/9-5-simple-machines)
@@ -168,7 +168,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax College Physics 2e, 10.4 Rotational Kinetic Energy: Work and Energy Revisited](https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited)
 - [OpenStax College Physics 2e, 10.5 Angular Momentum and Its Conservation](https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation)
 
-## Float
+## Fluids, Pressure, and Hydraulics
 
 - [F16: OpenStax College Physics 2e, 11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)
 - [OpenStax College Physics 2e, Ch. 11: Fluid Statics](https://openstax.org/books/college-physics-2e/pages/11-introduction-to-fluid-statics)
@@ -177,30 +177,30 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §11.7 Archimedes’ Principle](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle)
 - [OpenStax Ch. 12: Fluid Dynamics (§12.1 continuity, §12.2 Bernoulli, §12.4 viscosity)](https://openstax.org/books/college-physics-2e/pages/12-introduction-to-fluid-dynamics-and-its-biological-and-medical-applications)
 
-## Panel Point
+## Triangles
 
 - [Common Core: High School Geometry, Congruence (HSG-CO)](https://www.thecorestandards.org/Math/Content/HSG/CO/)
 - [Common Core: High School Geometry, Similarity, Right Triangles and Trigonometry (HSG-SRT)](https://www.thecorestandards.org/Math/Content/HSG/SRT/)
 - [Common Core: Grade 8 Geometry (8.G)](https://www.thecorestandards.org/Math/Content/8/G/)
 - [Common Core: Grade 7 Geometry (7.G)](https://www.thecorestandards.org/Math/Content/7/G/)
 
-## Center Line
+## Reasoning and Proof
 
 - [Common Core: HSG-CO (congruence, proving theorems)](https://www.thecorestandards.org/Math/Content/HSG/CO/)
 - [Common Core: Standards for Mathematical Practice (MP3)](https://www.thecorestandards.org/Math/Practice/)
 
-## Frame by Frame
+## Kinematics: The Science of Motion
 
 - [OpenStax College Physics 2e, Ch. 2: One-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/2-introduction-to-one-dimensional-kinematics)
 - [OpenStax College Physics 2e, Ch. 3: Two-Dimensional Kinematics](https://openstax.org/books/college-physics-2e/pages/3-introduction-to-two-dimensional-kinematics)
 
-## Speed Without Pedals
+## Work, Energy, and Power
 
 - [F11: OpenStax College Physics 2e, §7.6 Conservation of Energy](https://openstax.org/books/college-physics-2e/pages/7-6-conservation-of-energy)
 - [F12: OpenStax College Physics 2e, §7.8 Work, Energy, and Power in Humans](https://openstax.org/books/college-physics-2e/pages/7-8-work-energy-and-power-in-humans)
 - [OpenStax College Physics 2e, Ch. 7: Work, Energy, and Energy Resources](https://openstax.org/books/college-physics-2e/pages/7-introduction-to-work-energy-and-energy-resources)
 
-## Two Bodies
+## Momentum, Impulse, and Collisions
 
 - [OpenStax College Physics 2e, Ch. 8: Linear Momentum and Collisions](https://openstax.org/books/college-physics-2e/pages/8-introduction-to-linear-momentum-and-collisions)
 - [OpenStax §8.1 Linear Momentum and Force](https://openstax.org/books/college-physics-2e/pages/8-1-linear-momentum-and-force)
@@ -210,7 +210,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §8.5 Inelastic Collisions in One Dimension](https://openstax.org/books/college-physics-2e/pages/8-5-inelastic-collisions-in-one-dimension)
 - [OpenStax §8.6 Collisions of Point Masses in Two Dimensions](https://openstax.org/books/college-physics-2e/pages/8-6-collisions-of-point-masses-in-two-dimensions)
 
-## Speed by Design
+## Circular Motion and Gravitation
 
 - [OpenStax College Physics 2e, Ch. 6: Uniform Circular Motion and Gravitation](https://openstax.org/books/college-physics-2e/pages/6-introduction-to-uniform-circular-motion-and-gravitation)
 - [OpenStax §6.1 Rotation Angle and Angular Velocity](https://openstax.org/books/college-physics-2e/pages/6-1-rotation-angle-and-angular-velocity)
@@ -218,7 +218,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §6.3 Centripetal Force](https://openstax.org/books/college-physics-2e/pages/6-3-centripetal-force)
 - [OpenStax §6.5 Newton’s Universal Law of Gravitation](https://openstax.org/books/college-physics-2e/pages/6-5-newtons-universal-law-of-gravitation)
 
-## Assist Mode
+## Rotation, Torque, and Mechanical Advantage
 
 - [OpenStax College Physics 2e, Ch. 9: Statics and Torque](https://openstax.org/books/college-physics-2e/pages/9-introduction-to-statics-and-torque)
 - [OpenStax §9.2 The Second Condition for Equilibrium](https://openstax.org/books/college-physics-2e/pages/9-2-the-second-condition-for-equilibrium)
@@ -227,7 +227,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §10.4 Rotational Kinetic Energy](https://openstax.org/books/college-physics-2e/pages/10-4-rotational-kinetic-energy-work-and-energy-revisited)
 - [OpenStax §10.5 Angular Momentum and Its Conservation](https://openstax.org/books/college-physics-2e/pages/10-5-angular-momentum-and-its-conservation)
 
-## Glacier to Valley
+## Fluids, Pressure, and Hydraulics
 
 - [F4: OpenStax College Physics 2e, §11.6 Gauge Pressure, Absolute Pressure, and Pressure Measurement](https://openstax.org/books/college-physics-2e/pages/11-6-gauge-pressure-absolute-pressure-and-pressure-measurement)
 - [OpenStax College Physics 2e, Ch. 11: Fluid Statics](https://openstax.org/books/college-physics-2e/pages/11-introduction-to-fluid-statics)
@@ -236,7 +236,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [OpenStax §11.7 Archimedes’ Principle](https://openstax.org/books/college-physics-2e/pages/11-7-archimedes-principle)
 - [OpenStax Ch. 12: Fluid Dynamics (§12.1 flow rate and continuity, §12.2 Bernoulli)](https://openstax.org/books/college-physics-2e/pages/12-introduction-to-fluid-dynamics-and-its-biological-and-medical-applications)
 
-## Hot Rotor
+## Thermal Physics
 
 - [F5: OpenStax College Physics 2e, §14.2 Temperature Change and Heat Capacity](https://openstax.org/books/college-physics-2e/pages/14-2-temperature-change-and-heat-capacity)
 - [F6: OpenStax College Physics 2e, §13.1 Temperature](https://openstax.org/books/college-physics-2e/pages/13-1-temperature)
@@ -249,7 +249,7 @@ The standards and open-textbook sections each lab cites in its reference list (a
 - [F15: OpenStax College Physics 2e, §15.3 Introduction to the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency)
 - [F16: OpenStax College Physics 2e, §15.6 Entropy and the Second Law of Thermodynamics](https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy)
 
-## Good Vibrations
+## Oscillations, Waves, and Sound
 
 - [F1: OpenStax College Physics 2e, §16.1 Hooke’s Law: Stress and Strain Revisited](https://openstax.org/books/college-physics-2e/pages/16-1-hookes-law-stress-and-strain-revisited)
 - [F2: OpenStax College Physics 2e, §16.2 Period and Frequency in Oscillations](https://openstax.org/books/college-physics-2e/pages/16-2-period-and-frequency-in-oscillations)

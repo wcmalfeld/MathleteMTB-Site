@@ -4,19 +4,19 @@
 
 The real-world sources each Mathlete Ski lab cites: events, guides, research, manufacturers’ public documents and career references. Every lab labels its own numbers as fictional or simplified where they are, and names these sources as context, never as affiliation. Research notes for new lessons go beside this file (see `README.md`).
 
-## Lift Line
+## Linear Relationships
 
 - [Sunday River: Signature Lifts (Jordan 8’s 4.5-minute ride)](https://www.sundayriver.com/the-mountain/signature-lifts)
 - [USDA Forest Service: a ski area’s Master Development Plan appendix (what planners record: slope length, vertical rise, percent grade)](https://www.fs.usda.gov/media/233337)
 - [O*NET OnLine 39-3091.00: Amusement and Recreation Attendants (sample title: Ski Lift Operator)](https://www.onetonline.org/link/summary/39-3091.00)
 - [Lutsen Mountains: Lift Technician job listing](https://www.lutsen.com/employment/lift-technician-1)
 
-## Soft Landings
+## Momentum, Impulse, and Collisions
 
 - [F1–F10: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://arxiv.org/abs/1611.04448)
 - [F11–F15: Löfquist & Björklund (2020), What Magnitude of Force is a Slopestyle Skier Exposed to When Landing a Big Air Jump?, Int J Exerc Sci 13(1)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7745909)
 
-## Spin Theory
+## Rotation, Torque, and Mechanical Advantage
 
 - [F1: FIS, Aerial Jump Code and Degree of Difficulty Chart (23.06.2023)](https://assets.fis-ski.com/f/252177/12a2c25de0/aerial-jump-code-and-degree-of-difficulty-chart_062023.pdf)
 - [F2–F4: FIS, Aerials 101 (context only)](https://www.fis-ski.com/freestyle/news/moguls-aerials-2025-26/aerials-101-understanding-aerials-and-aerials-mixed-team)
@@ -32,7 +32,7 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [Careers: O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
 - [Careers: O*NET 27-2022.00, Coaches and Scouts](https://www.onetonline.org/link/summary/27-2022.00)
 
-## Float
+## Fluids, Pressure, and Hydraulics
 
 - [F1, F2: Wu, Igci, Andreopoulos & Weinbaum (2006), Med Sci Sports Exerc 38(6) (abstract)](https://pubmed.ncbi.nlm.nih.gov/16775556/)
 - [F3: APS Division of Fluid Dynamics 2005 abstract](https://meetings-archive.aps.org/dfd/2005/am/11)
@@ -51,7 +51,7 @@ The real-world sources each Mathlete Ski lab cites: events, guides, research, ma
 - [Careers: a resort’s snowmaker listing](https://www.coolworks.com/red-lodge-mountain/job-details/2067-snowmaker)
 - [Careers: a resort’s groomer / mechanic listing](https://coolworks.com/red-lodge-mountain/job-details/2054-groomer-mechanic)
 
-## Landing Zone
+## Kinematics: The Science of Motion
 
 - [F1–F9: Levy, Hubbard, McNeil & Swedberg (2015), A design rationale for safer terrain park jumps that limit equivalent fall height, Sports Engineering](https://link.springer.com/article/10.1007/s12283-015-0182-6/fulltext.html)
 - [F10–F15: Petrone, Cognolato, McNeil & Hubbard, Designing, Building, Measuring and Testing a Constant Equivalent Fall Height Terrain Park Jump (arXiv:1611.04448)](https://ar5iv.labs.arxiv.org/html/1611.04448)

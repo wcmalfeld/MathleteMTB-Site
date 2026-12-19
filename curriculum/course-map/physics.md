@@ -9,16 +9,16 @@ An algebra-based high school physics course: kinematics, forces, energy, momentu
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
-| 1 | Measuring the Mountain | 4 | Introduction to Physics, Berm Lab | — |
-| 2 | Kinematics: The Science of Motion | 5 | Frame by Frame, Newton’s Laws of Motion, Jump Lab | Landing Zone |
-| 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Berm Lab | — |
-| 4 | Work, Energy, and Power | 4 | Speed Without Pedals | — |
-| 5 | Momentum, Impulse, and Collisions | 4 | Two Bodies | Soft Landings |
-| 6 | Circular Motion and Gravitation | 5 | Speed by Design, Berm Lab | — |
-| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Assist Mode | Spin Theory |
-| 8 | Fluids, Pressure, and Hydraulics | 4 | Glacier to Valley | Float |
-| 9 | Thermal Physics | 5 | Hot Rotor | — |
-| 10 | Oscillations, Waves, and Sound | 4 | Good Vibrations | — |
+| 1 | Measuring the Mountain | 4 | Introduction to Physics, Banked Turns Lab | — |
+| 2 | Kinematics: The Science of Motion | 5 | Kinematics: The Science of Motion, Newton’s Laws of Motion, Projectile Motion Lab | Kinematics: The Science of Motion |
+| 3 | Forces and Newton’s Laws | 5 | Newton’s Laws of Motion, Banked Turns Lab | — |
+| 4 | Work, Energy, and Power | 4 | Work, Energy, and Power | — |
+| 5 | Momentum, Impulse, and Collisions | 4 | Momentum, Impulse, and Collisions | Momentum, Impulse, and Collisions |
+| 6 | Circular Motion and Gravitation | 5 | Circular Motion and Gravitation, Banked Turns Lab | — |
+| 7 | Rotation, Torque, and Mechanical Advantage | 5 | Rotation, Torque, and Mechanical Advantage | Rotation, Torque, and Mechanical Advantage |
+| 8 | Fluids, Pressure, and Hydraulics | 4 | Fluids, Pressure, and Hydraulics | Fluids, Pressure, and Hydraulics |
+| 9 | Thermal Physics | 5 | Thermal Physics | — |
+| 10 | Oscillations, Waves, and Sound | 4 | Oscillations, Waves, and Sound | — |
 | 11 | Electricity, Magnetism, and the E-MTB | 6 | — | — |
 | 12 | Engineering, Experimental Physics, and the Future of MTB | 4 | — | — |
 
@@ -68,7 +68,7 @@ SI units, conversions, scientific notation, significant figures, accuracy and pr
 - `uncertainty`: Estimate a measurement’s uncertainty and percent uncertainty
 
 **Covered by (MTB):**
-- Berm Lab (`learning-lab/berm-lab/`)
+- Banked Turns Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### The Physicist’s Toolkit
@@ -90,7 +90,7 @@ The algebra, ratios, dimensional analysis and right-triangle trigonometry every 
 - `trail-grade`: Convert between a slope’s grade and its angle
 
 **Covered by (MTB):**
-- Berm Lab (`learning-lab/berm-lab/`)
+- Banked Turns Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Investigations and Data
@@ -133,9 +133,9 @@ Position, distance and displacement, speed and velocity, and average and instant
 - `reference-frames`: Choose a coordinate system and sign convention for motion
 
 **Covered by (MTB):**
-- Frame by Frame (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Frame Count (`#frames`)
+- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) (home topic) → Lesson 1: Motion in One Dimension (`#frames`)
 **Covered by (Ski):**
-- Landing Zone (`learning-lab/landing-zone/`) (home topic) → Lesson 1: Speed Trap (`#trap`)
+- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) (home topic) → Lesson 1: Motion in One Dimension (`#trap`)
 
 ### Motion Graphs
 
@@ -154,9 +154,9 @@ Position-time, velocity-time and acceleration-time graphs: their slopes, their a
 - `sketch-graphs`: Sketch matching x-t, v-t and a-t graphs for a described motion
 
 **Covered by (MTB):**
-- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 2: The Graphs (`#graphs`)
+- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 2: Motion Graphs (`#graphs`)
 **Covered by (Ski):**
-- Landing Zone (`learning-lab/landing-zone/`) → Lesson 2: Lap Graphs (`#graphs`)
+- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 2: Motion Graphs (`#graphs`)
 
 ### Constant Acceleration and Free Fall
 
@@ -175,9 +175,9 @@ The constant-acceleration equations, stopping distances, and free fall with g = 
 - `multi-stage`: Solve a two-stage motion problem, such as rolling in and then braking
 
 **Covered by (MTB):**
-- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 3: Speed Up, Slow Down (`#brakes`)
+- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 3: Constant Acceleration and Free Fall (`#brakes`)
 **Covered by (Ski):**
-- Landing Zone (`learning-lab/landing-zone/`) → Lesson 3: Inrun to Run-out (`#inrun`)
+- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 3: Constant Acceleration and Free Fall (`#inrun`)
 
 ### Vectors
 
@@ -196,10 +196,10 @@ Quantities with a size and a direction: components, adding vectors, and finding 
 - `resultant`: Find a resultant’s magnitude and direction
 
 **Covered by (MTB):**
-- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 4: Arrows (`#vectors`)
+- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 4: Vectors (`#vectors`)
 - Newton’s Laws of Motion (`learning-lab/newtons-laws/`)
 **Covered by (Ski):**
-- Landing Zone (`learning-lab/landing-zone/`) → Lesson 4: Arrows at the Lip (`#arrows`)
+- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 4: Vectors (`#arrows`)
 
 ### Projectile Motion
 
@@ -219,10 +219,10 @@ Motion in two dimensions: why horizontal and vertical motion are independent, an
 - `launch-variables`: Explain how takeoff speed and angle change a trajectory
 
 **Covered by (MTB):**
-- Frame by Frame (`learning-lab/frame-by-frame/`) → Lesson 5: Air Time (`#air`)
-- Jump Lab (`learning-lab/jump-lab/`) (home topic)
+- Kinematics: The Science of Motion (`learning-lab/frame-by-frame/`) → Lesson 5: Projectile Motion (`#air`)
+- Projectile Motion Lab (`learning-lab/jump-lab/`) (home topic)
 **Covered by (Ski):**
-- Landing Zone (`learning-lab/landing-zone/`) → Lesson 5: Landing Zones (`#zones`)
+- Kinematics: The Science of Motion (`learning-lab/landing-zone/`) → Lesson 5: Projectile Motion (`#zones`)
 
 ## Unit 3: Forces and Newton’s Laws
 
@@ -284,7 +284,7 @@ The normal force, static and kinetic friction, the coefficient of friction, and 
 - `braking-distance`: Calculate the shortest stopping distance friction allows on flat ground
 
 **Covered by (MTB):**
-- Berm Lab (`learning-lab/berm-lab/`)
+- Banked Turns Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slopes and Inclined Planes
@@ -344,7 +344,7 @@ Work done by a force, positive, negative and zero work, and how net work changes
 - `work-energy`: Use W_net = ΔKE to find a speed or a force
 
 **Covered by (MTB):**
-- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 1: Forces on a Roller (`#work`)
+- Work, Energy, and Power (`learning-lab/speed-without-pedals/`) → Lesson 1: Work and the Work–Energy Theorem (`#work`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Forms of Energy
@@ -363,7 +363,7 @@ Kinetic energy, gravitational potential energy and elastic potential energy, and
 - `elastic-energy`: Calculate the energy stored in a compressed spring
 
 **Covered by (MTB):**
-- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 2: Energy on the Line (`#energy`)
+- Work, Energy, and Power (`learning-lab/speed-without-pedals/`) → Lesson 2: Forms of Energy (`#energy`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conservation of Energy
@@ -383,7 +383,7 @@ Energy bar charts, systems, conservation of mechanical energy, and accounting fo
 - `pumping`: Explain how a rider’s legs add energy on a pump track without pedaling
 
 **Covered by (MTB):**
-- Speed Without Pedals (`learning-lab/speed-without-pedals/`) (home topic) → Lesson 3: The Ledger (`#ledger`)
+- Work, Energy, and Power (`learning-lab/speed-without-pedals/`) (home topic) → Lesson 3: Conservation of Energy (`#ledger`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Power and Efficiency
@@ -403,7 +403,7 @@ Power as the rate of doing work, watts and watts per kilogram, climbing power, a
 - `efficiency`: Calculate and interpret efficiency
 
 **Covered by (MTB):**
-- Speed Without Pedals (`learning-lab/speed-without-pedals/`) → Lesson 4: The Climb (`#climb`)
+- Work, Energy, and Power (`learning-lab/speed-without-pedals/`) → Lesson 4: Power and Efficiency (`#climb`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Momentum, Impulse, and Collisions
@@ -424,9 +424,9 @@ Momentum, impulse and the impulse-momentum theorem, and how momentum differs fro
 - `momentum-vs-energy`: Tell momentum and kinetic energy apart
 
 **Covered by (MTB):**
-- Two Bodies (`learning-lab/two-bodies/`) (home topic) → Lesson 1: Two Momenta (`#momentum`)
+- Momentum, Impulse, and Collisions (`learning-lab/two-bodies/`) (home topic) → Lesson 1: Momentum and Impulse (`#momentum`)
 **Covered by (Ski):**
-- Soft Landings (`learning-lab/soft-landings/`) (home topic) → Lesson 1: Moving Mass (`#momentum`)
+- Momentum, Impulse, and Collisions (`learning-lab/soft-landings/`) (home topic) → Lesson 1: Momentum and Impulse (`#momentum`)
 
 ### Impact Time and Force
 
@@ -445,9 +445,9 @@ Average force from a change in momentum, force-time graphs, and why a longer sto
 - `landing-slope`: Explain why landing on a downslope is softer than landing to flat
 
 **Covered by (MTB):**
-- Two Bodies (`learning-lab/two-bodies/`) → Lesson 2: Drop Test (`#landing`)
+- Momentum, Impulse, and Collisions (`learning-lab/two-bodies/`) → Lesson 2: Impact Time and Force (`#landing`)
 **Covered by (Ski):**
-- Soft Landings (`learning-lab/soft-landings/`) → Lesson 2: The Landing (`#landing`)
+- Momentum, Impulse, and Collisions (`learning-lab/soft-landings/`) → Lesson 2: Impact Time and Force (`#landing`)
 
 ### Conservation of Momentum
 
@@ -465,9 +465,9 @@ Isolated systems, conservation of momentum, elastic and inelastic collisions, an
 - `two-d`: Solve a simple two-dimensional collision by components
 
 **Covered by (MTB):**
-- Two Bodies (`learning-lab/two-bodies/`) → Lesson 3: Push and Pull (`#pull`)
+- Momentum, Impulse, and Collisions (`learning-lab/two-bodies/`) → Lesson 3: Conservation of Momentum (`#pull`)
 **Covered by (Ski):**
-- Soft Landings (`learning-lab/soft-landings/`) → Lesson 3: Run-out Bump (`#bump`)
+- Momentum, Impulse, and Collisions (`learning-lab/soft-landings/`) → Lesson 3: Conservation of Momentum (`#bump`)
 
 ### Center of Mass
 
@@ -485,9 +485,9 @@ The center of mass of a rider and bike, and why the system’s center of mass fo
 - `com-in-air`: Explain why moving your body in the air can’t change the path of the center of mass
 
 **Covered by (MTB):**
-- Two Bodies (`learning-lab/two-bodies/`) → Lesson 4: Clear the Box (`#box`)
+- Momentum, Impulse, and Collisions (`learning-lab/two-bodies/`) → Lesson 4: Center of Mass (`#box`)
 **Covered by (Ski):**
-- Soft Landings (`learning-lab/soft-landings/`) → Lesson 4: Spin Check (`#spin`)
+- Momentum, Impulse, and Collisions (`learning-lab/soft-landings/`) → Lesson 4: Center of Mass (`#spin`)
 
 ## Unit 6: Circular Motion and Gravitation
 
@@ -508,8 +508,8 @@ Period, frequency, angular speed, and centripetal acceleration pointing to the c
 - `speed-and-radius`: Explain how speed and radius change the demands of a corner
 
 **Covered by (MTB):**
-- Speed by Design (`learning-lab/speed-by-design/`) (home topic) → Lesson 1: The Turn as a Circle (`#circle`)
-- Berm Lab (`learning-lab/berm-lab/`) (home topic)
+- Circular Motion and Gravitation (`learning-lab/speed-by-design/`) (home topic) → Lesson 1: Uniform Circular Motion (`#circle`)
+- Banked Turns Lab (`learning-lab/berm-lab/`) (home topic)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Flat Turns and Friction
@@ -528,8 +528,8 @@ Where the inward force comes from on a flat corner, the fastest speed friction a
 - `lean-angle`: Find the lean angle a turn needs, tan θ = v²/(rg)
 
 **Covered by (MTB):**
-- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 2: Grip Limit (`#grip`)
-- Berm Lab (`learning-lab/berm-lab/`)
+- Circular Motion and Gravitation (`learning-lab/speed-by-design/`) → Lesson 2: Flat Turns and Friction (`#grip`)
+- Banked Turns Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Banked Turns and Berms
@@ -548,8 +548,8 @@ How a berm’s tilt lets the normal force push inward, the design speed of a ber
 - `off-design`: Explain what friction must do above and below the design speed
 
 **Covered by (MTB):**
-- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 3: Inslope and Berm (`#berm`)
-- Berm Lab (`learning-lab/berm-lab/`)
+- Circular Motion and Gravitation (`learning-lab/speed-by-design/`) → Lesson 3: Banked Turns and Berms (`#berm`)
+- Banked Turns Lab (`learning-lab/berm-lab/`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Crests and Compressions
@@ -568,7 +568,7 @@ Curved paths up and down: the normal force at the top of a crest and the bottom 
 - `leave-ground`: Find the speed at which a rider leaves the ground over a crest
 
 **Covered by (MTB):**
-- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 4: Over the Reversal (`#crest`)
+- Circular Motion and Gravitation (`learning-lab/speed-by-design/`) → Lesson 4: Crests and Compressions (`#crest`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Universal Gravitation
@@ -587,7 +587,7 @@ Newton’s law of universal gravitation, where g comes from, and gravity on othe
 - `inverse-square`: Explain the inverse-square relationship
 
 **Covered by (MTB):**
-- Speed by Design (`learning-lab/speed-by-design/`) → Lesson 5: The Same Trail on Mars (`#mars`)
+- Circular Motion and Gravitation (`learning-lab/speed-by-design/`) → Lesson 5: Universal Gravitation (`#mars`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Rotation, Torque, and Mechanical Advantage
@@ -609,9 +609,9 @@ Angle, angular velocity and angular acceleration, rpm and cadence, and the link 
 - `angular-acceleration`: Calculate angular acceleration
 
 **Covered by (MTB):**
-- Assist Mode (`learning-lab/assist-mode/`) → Lesson 1: Spin Rates (`#spin`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/assist-mode/`) → Lesson 1: Rotational Motion (`#spin`)
 **Covered by (Ski):**
-- Spin Theory (`learning-lab/spin-theory/`) → Lesson 1: Spin Count (`#spin`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/spin-theory/`) → Lesson 1: Rotational Motion (`#spin`)
 
 ### Torque and Levers
 
@@ -629,9 +629,9 @@ Torque from a force and a lever arm, levers and mechanical advantage, from crank
 - `mechanical-advantage`: Calculate a lever’s mechanical advantage
 
 **Covered by (MTB):**
-- Assist Mode (`learning-lab/assist-mode/`) → Lesson 2: Crank Torque (`#torque`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/assist-mode/`) → Lesson 2: Torque and Levers (`#torque`)
 **Covered by (Ski):**
-- Spin Theory (`learning-lab/spin-theory/`) → Lesson 2: Pole Plant (`#torque`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/spin-theory/`) → Lesson 2: Torque and Levers (`#torque`)
 
 ### Gears and Drivetrains
 
@@ -651,9 +651,9 @@ Gear ratios, how torque and speed trade through a drivetrain, and finding speed 
 - `angular-velocity`: Relate angular velocity, linear speed and radius
 
 **Covered by (MTB):**
-- Assist Mode (`learning-lab/assist-mode/`) (home topic) → Lesson 3: Test Loop (`#loop`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/assist-mode/`) (home topic) → Lesson 3: Gears and Drivetrains (`#loop`)
 **Covered by (Ski):**
-- Spin Theory (`learning-lab/spin-theory/`) (home topic) → Lesson 3: Lift Room (`#drive`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/spin-theory/`) (home topic) → Lesson 3: Gearboxes and Lift Drives (`#drive`)
 
 ### Static Equilibrium
 
@@ -671,9 +671,9 @@ Balancing forces and torques, how weight shares between the wheels, and the over
 - `pitch-over`: Find the hardest deceleration before pitching over, and explain how slope changes it
 
 **Covered by (MTB):**
-- Assist Mode (`learning-lab/assist-mode/`) → Lesson 4: Tip Point (`#balance`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/assist-mode/`) → Lesson 4: Static Equilibrium (`#balance`)
 **Covered by (Ski):**
-- Spin Theory (`learning-lab/spin-theory/`) → Lesson 4: Balance Point (`#balance`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/spin-theory/`) → Lesson 4: Static Equilibrium (`#balance`)
 
 ### Rotational Inertia and Angular Momentum
 
@@ -692,9 +692,9 @@ Moment of inertia, rotational kinetic energy and rolling, and conservation of an
 - `bike-stability`: Evaluate claims about why a moving bike stays upright
 
 **Covered by (MTB):**
-- Assist Mode (`learning-lab/assist-mode/`) → Lesson 5: Spinning Mass (`#inertia`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/assist-mode/`) → Lesson 5: Rotational Inertia and Angular Momentum (`#inertia`)
 **Covered by (Ski):**
-- Spin Theory (`learning-lab/spin-theory/`) → Lesson 5: Spin Lab (`#inertia`)
+- Rotation, Torque, and Mechanical Advantage (`learning-lab/spin-theory/`) → Lesson 5: Rotational Inertia and Angular Momentum (`#inertia`)
 
 ## Unit 8: Fluids, Pressure, and Hydraulics
 
@@ -715,9 +715,9 @@ Density, pressure as force over area, units of pressure, and gauge versus absolu
 - `gauge-absolute`: Tell gauge pressure from absolute pressure
 
 **Covered by (MTB):**
-- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 1: Start Gate (`#gate`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/glacier-to-valley/`) → Lesson 1: Density and Pressure (`#gate`)
 **Covered by (Ski):**
-- Float (`learning-lab/float/`) (home topic) → Lesson 1: Mostly Air (`#air`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/float/`) (home topic) → Lesson 1: Density and Pressure (`#air`)
 
 ### Pascal’s Principle and Hydraulic Brakes
 
@@ -736,9 +736,9 @@ How a fluid passes pressure along, hydraulic force multiplication and its cost i
 - `brake-chain`: Follow the force from lever to pads to tire through a whole brake
 
 **Covered by (MTB):**
-- Glacier to Valley (`learning-lab/glacier-to-valley/`) (home topic) → Lesson 2: The Squeeze (`#squeeze`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/glacier-to-valley/`) (home topic) → Lesson 2: Pascal’s Principle and Hydraulic Brakes (`#squeeze`)
 **Covered by (Ski):**
-- Float (`learning-lab/float/`) → Lesson 2: The Blade (`#blade`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/float/`) → Lesson 2: Pascal’s Principle and Hydraulics (`#blade`)
 
 ### Fluid Statics, Altitude, and Buoyancy
 
@@ -756,9 +756,9 @@ Pressure with depth and height, the atmosphere’s pressure at altitude, and buo
 - `buoyancy`: Use Archimedes’ principle to find a buoyant force
 
 **Covered by (MTB):**
-- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 3: The Lift (`#lift`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/glacier-to-valley/`) → Lesson 3: Fluid Statics, Altitude, and Buoyancy (`#lift`)
 **Covered by (Ski):**
-- Float (`learning-lab/float/`) → Lesson 3: The Line (`#line`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/float/`) → Lesson 3: Fluid Statics, Altitude, and Buoyancy (`#line`)
 
 ### Fluid Flow and Damping
 
@@ -777,9 +777,9 @@ Continuity, viscosity, and why oil forced through a small port resists motion; a
 - `bernoulli`: Describe Bernoulli’s principle qualitatively
 
 **Covered by (MTB):**
-- Glacier to Valley (`learning-lab/glacier-to-valley/`) → Lesson 4: The Fork (`#fork`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/glacier-to-valley/`) → Lesson 4: Fluid Flow and Damping (`#fork`)
 **Covered by (Ski):**
-- Float (`learning-lab/float/`) → Lesson 4: The Squeeze (`#squeeze`)
+- Fluids, Pressure, and Hydraulics (`learning-lab/float/`) → Lesson 4: Fluid Flow and Damping (`#squeeze`)
 
 ## Unit 9: Thermal Physics
 
@@ -799,7 +799,7 @@ Temperature, heat and internal energy, temperature scales, and thermal equilibri
 - `thermal-equilibrium`: Explain thermal equilibrium
 
 **Covered by (MTB):**
-- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 1: The Readout (`#readout`)
+- Thermal Physics (`learning-lab/hot-rotor/`) → Lesson 1: Temperature, Heat, and Thermal Energy (`#readout`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Specific Heat
@@ -818,7 +818,7 @@ Heating with Q = mcΔT, why small, light parts heat fast, and estimating a brake
 - `heat-capacity`: Compare how materials and masses heat up
 
 **Covered by (MTB):**
-- Hot Rotor (`learning-lab/hot-rotor/`) (home topic) → Lesson 2: One Hard Stop (`#stop`)
+- Thermal Physics (`learning-lab/hot-rotor/`) (home topic) → Lesson 2: Specific Heat (`#stop`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Heat Transfer
@@ -837,7 +837,7 @@ Conduction, convection and radiation, and how fins, surface area and airflow coo
 - `cooling-design`: Evaluate a cooling design using heat-transfer ideas
 
 **Covered by (MTB):**
-- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 3: Cool Down (`#cool`)
+- Thermal Physics (`learning-lab/hot-rotor/`) → Lesson 3: Heat Transfer (`#cool`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Gas Laws and the First Law
@@ -856,7 +856,7 @@ The ideal gas law for tires and air springs, internal energy, and the first law 
 - `first-law`: Apply the first law of thermodynamics with a stated sign convention
 
 **Covered by (MTB):**
-- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 4: Cold Start (`#cold`)
+- Thermal Physics (`learning-lab/hot-rotor/`) → Lesson 4: Gas Laws and the First Law (`#cold`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Efficiency and Entropy
@@ -875,7 +875,7 @@ Why heat flows from hot to cold, why no engine or body is 100% efficient, and an
 - `entropy`: Describe entropy as energy spreading out
 
 **Covered by (MTB):**
-- Hot Rotor (`learning-lab/hot-rotor/`) → Lesson 5: One Way Down (`#oneway`)
+- Thermal Physics (`learning-lab/hot-rotor/`) → Lesson 5: Efficiency and Entropy (`#oneway`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 10: Oscillations, Waves, and Sound
@@ -898,7 +898,7 @@ Hooke’s law, sag and spring rate, the period of a spring-mass system, and ener
 - `energy-in-shm`: Track spring and kinetic energy through an oscillation
 
 **Covered by (MTB):**
-- Good Vibrations (`learning-lab/good-vibrations/`) (home topic) → Lesson 1: Bounce (`#bounce`)
+- Oscillations, Waves, and Sound (`learning-lab/good-vibrations/`) (home topic) → Lesson 1: Springs and Simple Harmonic Motion (`#bounce`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Damping and Resonance
@@ -918,7 +918,7 @@ How damping ends an oscillation, under-, critical and over-damping, driving freq
 - `resonance`: Explain resonance and predict when it happens
 
 **Covered by (MTB):**
-- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 2: Bump Run (`#bumps`)
+- Oscillations, Waves, and Sound (`learning-lab/good-vibrations/`) → Lesson 2: Damping and Resonance (`#bumps`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Wave Properties
@@ -939,7 +939,7 @@ Transverse and longitudinal waves, wavelength, frequency and speed, superpositio
 - `standing-waves`: Describe standing waves and their nodes and antinodes
 
 **Covered by (MTB):**
-- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 3: Spoke Song (`#spokes`)
+- Oscillations, Waves, and Sound (`learning-lab/good-vibrations/`) → Lesson 3: Wave Properties (`#spokes`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Sound
@@ -959,7 +959,7 @@ Sound as a pressure wave, pitch and frequency, the decibel scale, and the Dopple
 - `doppler`: Explain the Doppler effect for a passing rider
 
 **Covered by (MTB):**
-- Good Vibrations (`learning-lab/good-vibrations/`) → Lesson 4: Freehub (`#buzz`)
+- Oscillations, Waves, and Sound (`learning-lab/good-vibrations/`) → Lesson 4: Sound (`#buzz`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 11: Electricity, Magnetism, and the E-MTB

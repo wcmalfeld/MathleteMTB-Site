@@ -8,12 +8,14 @@
 // reads instead of the code (docs/MISTAKES.md).
 //
 // Codes that carry no reason ('correct', 'wrong', 'empty', 'unreadable',
-// 'no-unit', 'other-unit', 'missed', 'ok') are never saved, so they have no name here.
-export const NO_REASON = ['correct', 'wrong', 'empty', 'unreadable', 'no-unit', 'other-unit', 'missed', 'ok'];
+// 'no-unit', 'missed', 'ok') are never saved, so they have no name here.
+export const NO_REASON = ['correct', 'wrong', 'empty', 'unreadable', 'no-unit', 'missed', 'ok'];
 
 export const KIT_MISTAKES = {
   'sign': 'A sign error',
   'wrong-unit': 'A unit of the wrong kind',
+  // quantity.js's `only` option: explained and never counted or saved (ask.js), so this name is only a fallback
+  'other-unit': 'Gave the answer in a unit other than the one asked for',
   'intercept': 'The right slope with the wrong intercept',
   'slope': 'The right intercept with the wrong slope',
   // Equations and inequalities, step by step (equation.js)

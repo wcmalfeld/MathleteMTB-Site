@@ -340,7 +340,7 @@ export const LAB = {
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Unit 3, Linear Relationships, where these equations become lines on a graph.', retryLabel: 'Retry certification',
+    nextUnit: 'Next in Algebra 1: Unit 3, Linear Relationships, where these equations become lines on a graph.', retryLabel: 'Retry the final',
     park: projectMini(ctx, { kicker: 'Your engineered park' }), buttons: { view: ['View my engineered park', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], project: { fromUnit1: PROJECT.fromUnit1, features: projectSummary(PROJECT.park).features, approved: P.getData('approved', null) }, rearranged: (P.getData('studio', { done: [] }).done || []).length }),

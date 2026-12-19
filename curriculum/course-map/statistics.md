@@ -10,7 +10,7 @@ An honors-level high school statistics course: one- and two-variable data, colle
 
 | # | Unit | Topics | MTB activities |
 |---|---|---|---|
-| 1 | Exploring One-Variable Data | 5 | Trailhead Count |
+| 1 | Exploring One-Variable Data | 5 | Exploring One-Variable Data |
 | 2 | Position and the Normal Distribution | 4 | — |
 | 3 | Exploring Two-Variable Data | 6 | — |
 | 4 | Collecting Data | 5 | — |
@@ -39,7 +39,7 @@ What makes a question statistical, who or what the data describe, and the two ki
 - `data-context`: Describe a data set’s context: who, what, when, where and how
 
 **Covered by:**
-- Trailhead Count (`learning-lab/trailhead-count/`) (home topic) → Lesson 1: The Log (`#log`)
+- Exploring One-Variable Data (`learning-lab/trailhead-count/`) (home topic) → Lesson 1: Statistical Questions and Variables (`#log`)
 
 ### Displaying Categorical Data
 
@@ -56,7 +56,7 @@ Frequency and relative frequency tables, bar charts, and how a graph can mislead
 - `misleading-graphs`: Find what makes a graph misleading and fix it
 
 **Covered by:**
-- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 2: Who’s Out There (`#who`)
+- Exploring One-Variable Data (`learning-lab/trailhead-count/`) → Lesson 2: Displaying Categorical Data (`#who`)
 
 ### Displaying Quantitative Data
 
@@ -73,7 +73,7 @@ Dot plots, stemplots, histograms and cumulative graphs, and describing what they
 - `describe-distribution`: Describe shape, center, spread and unusual features in context
 
 **Covered by:**
-- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 3: The Shape of a Season (`#shape`)
+- Exploring One-Variable Data (`learning-lab/trailhead-count/`) → Lesson 3: Displaying Quantitative Data (`#shape`)
 
 ### Measuring Center and Spread
 
@@ -91,7 +91,7 @@ Mean, median, range, interquartile range and standard deviation, and which pair 
 - `choose-measures`: Choose measures of center and spread that suit a distribution
 
 **Covered by:**
-- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 4: A Typical Day (`#typical`)
+- Exploring One-Variable Data (`learning-lab/trailhead-count/`) → Lesson 4: Measuring Center and Spread (`#typical`)
 
 ### Box Plots, Outliers and Comparing Groups
 
@@ -108,7 +108,7 @@ The five-number summary, the 1.5 × IQR rule, and comparing distributions in wor
 - `compare-groups`: Compare distributions in context: shape, center, spread and outliers
 
 **Covered by:**
-- Trailhead Count (`learning-lab/trailhead-count/`) → Lesson 5: Flag It, Then Find Out (`#flag`)
+- Exploring One-Variable Data (`learning-lab/trailhead-count/`) → Lesson 5: Box Plots, Outliers and Comparing Groups (`#flag`)
 
 ## Unit 2: Position and the Normal Distribution
 

@@ -255,7 +255,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Lesson',
       nextUnit: 'Next in Physics: Thermal Physics.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a lesson' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Lesson ${m.n}: ${m.short}`))),
-      revisitLabel: 'Lesson board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 8 Report', '#extension'] } })) },
+      revisitLabel: 'Lesson board', retryLabel: 'Retry the final', buttons: { view: ['View the Unit 8 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => { const v = P.getData(k, null); return v !== null && !(Array.isArray(v) && !v.length); }).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]

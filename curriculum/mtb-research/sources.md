@@ -4,39 +4,39 @@
 
 The real-world sources each Mathlete MTB lab cites: events, guides, research, manufacturers’ public documents and career references. Every lab labels its own numbers as fictional or simplified where they are, and names these sources as context, never as affiliation. Research notes for new lessons go beside this file (see `README.md`).
 
-## Race-Day Workshop
+## Equations and Inequalities
 
 - [FOX: FLOAT shock owner’s manual, setting sag](https://tech.ridefox.com/bike/owners-manuals/3172/sagsetup)
 - [REI: Mountain bike suspension basics](https://www.rei.com/learn/expert-advice/suspension.html)
 
-## Ride Systems Lab
+## Functions
 
 - [Cycling UK: How do you measure gears on a bike?](https://www.cyclinguk.org/cycle-magazine/how-do-you-measure-gears-bike)
 - [Wahoo: Tire size and wheel circumference](https://support.wahoofitness.com/hc/en-us/articles/26243161988882-Tire-Size-Wheel-Circumference-Chart)
 
-## Bike Park Blueprint Lab
+## Linear Systems and Matrices
 
 - [IMBA: Trail planning and design](https://www.imba.com/planning-design)
 
-## Trail Dynamics Lab
+## Quadratic Functions
 
 - [Fishtank Learning: Algebra 2 quadratics](https://www.fishtanklearning.org/curriculum/math/algebra-2/quadratics/)
 - [NZ Curriculum: Quadratics in context (braking and reaction distance)](https://newzealandcurriculum.tahurangi.education.govt.nz/quadratics-in-context/5637187368.p)
 - [British Cycling: Braking tips for cycling](https://www.britishcycling.org.uk/knowledge/bike-kit/get-started/article/20250911-Braking-tips-for-cycling-0)
 
-## Pump Track Profile Lab
+## Polynomial Functions
 
 - [Fishtank Learning: Algebra 2 polynomials](https://www.fishtanklearning.org/curriculum/math/algebra-2/polynomials/)
 - [UCI: Pump Track Guide (2023)](https://assets.ctfassets.net/761l7gh5x5an/6WXzcUVrAjo9Qhw8bVkWn9/1b766a45c1da9c521d3cec1fe606ee92/2023_UCI_Pump_Track_Guide.pdf)
 - [IMBA: Mountain bike trail development guidelines](https://fpr.vermont.gov/sites/fpr/files/doc_library/IMBA-MTB-Trail-Development-Guidelines-for-successfully-managing-the-process.pdf)
 
-## Enduro Route Intelligence Lab
+## Rational and Radical Functions
 
 - [Fishtank Learning: Algebra 2 rational and radical functions](https://www.fishtanklearning.org/curriculum/math/algebra-2/rational-and-radical-functions/)
 - [IMBA: Mountain bike trail development guidelines](https://fpr.vermont.gov/sites/fpr/files/doc_library/IMBA-MTB-Trail-Development-Guidelines-for-successfully-managing-the-process.pdf)
 - [IMBA: Trail Solutions](https://www.imba.com/sites/default/files/resource_1/IMBA_Trail%20Solutions%20Book.pdf)
 
-## Cycle Count
+## Sequences and Series
 
 - [Bosch eBike Systems: PowerTube / CompactTube (“For many years of service”, footnotes 3 and 4)](https://www.bosch-ebike.com/en/products/batteries/powertube-compacttube)
 - [Bosch eBike Systems: Your eBike Battery Guide (PDF, page 6)](https://www.bosch-ebike.com/fileadmin/EBC/Service/Downloads/Akku_Guide/Akku_Guide/Bosch-eBike-Akkuguide-EN-GB.pdf)
@@ -45,27 +45,27 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [Mishra et al., National Renewable Energy Laboratory: Analysis of Degradation in Residential Battery Energy Storage Systems for Rate-Based Use-Cases (PDF, pages 23 and 25)](https://www.osti.gov/pages/servlets/purl/1603260)
 - [O*NET OnLine: 49-3091.00 Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
 
-## Suspension & Systems Lab
+## Exponential and Logarithmic Functions
 
 - [Oregon State University: Damped harmonic motion](https://lipa.physics.oregonstate.edu/sec_damped.html)
 - [Fishtank Learning: Algebra 2 exponential modeling and logarithms](https://www.fishtanklearning.org/curriculum/math/algebra-2/exponential-modeling-and-logarithms/)
 - [RockShox: Suspension fine tuning](https://www.sram.com/en/rockshox/learn/suspension-fine-tuning)
 - [FOX: Coil shock owner’s manual (rebound damping)](https://tech.ridefox.com/bike/owners-manuals/2025-all-coil-shocks-dhx2-dhx-models)
 
-## Enduro Race Intelligence Lab
+## Probability and Statistics
 
 - [Fishtank Learning: Algebra 2 probability and statistical inference](https://www.fishtanklearning.org/curriculum/math/algebra-2/probability-and-statistical-inference/)
 - [Canadian Enduro League: series information (race format context)](https://canadianenduro.com/seriesinfo)
 
-## The Dream Line Goes Pro
+## Solving Equations and Inequalities
 
 - [FOX: suspension setup guides (always follow your own manufacturer’s guidance)](https://tech.ridefox.com/)
 
-## Project Evolve
+## Exponents and Exponential Relationships
 
 - [SRAM: Proving Grounds, how a suspension maker tests on rigs that replay recorded ride data (real-world context only; no affiliation)](https://sram.com/en/life/stories/zebs-proving-grounds)
 
-## The Split Report
+## Data and Statistics
 
 - [Gravity Lab: about and methodology (an independent project turning public downhill timing into sector updates and gap charts)](https://gravitylab.live/about)
 - [UCI Mountain Bike World Series: live timing](https://live.ucimtbworldseries.com/)
@@ -73,14 +73,14 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [Physiological characteristics and performance in elite enduro mountain biking (Journal of Science and Cycling)](https://jsc-journal.com/index.php/JSC/article/view/318)
 - [GPS-based evaluation of activity profiles in elite downhill mountain biking (Journal of Science and Cycling)](https://www.jsc-journal.com/index.php/JSC/article/view/31)
 
-## Pump Track Architect
+## Quadratic Equations and Functions
 
 - [Crankworx Rotorua: Pump Track Challenge](https://www.crankworx.com/rotorua/events/pump-track-challenge/)
 - [UCI Pump Track Guide (2023): pump tracks as continuous circuits of waves and berms](https://assets.ctfassets.net/761l7gh5x5an/6WXzcUVrAjo9Qhw8bVkWn9/1b766a45c1da9c521d3cec1fe606ee92/2023_UCI_Pump_Track_Guide.pdf)
 - [City of Pleasanton: Augustin Bernal Mountain Bike Trail construction drawings (a typical roller detail)](https://files.ceqanet.lci.ca.gov/278299-1/attachment/jefsUqh-imQCt8ayknPwjLGEH25ZAjhAfiCbRtkl6v7PNGR_BLmvrz9CmBmqDAuSg7agijmiZYuvrNOI0)
 - [Colorado Mountain Bike Association (COMBA): jobs, trail crew and leadership roles](https://www.comba.org/about-us/jobs)
 
-## Drawing Board
+## Foundations of Geometry
 
 - [BikeRadar: The ultimate guide to bike geometry and handling (F1, F3, F4, F5, F7)](https://www.bikeradar.com/mtb/gear/article/the-ultimate-guide-to-bike-geometry-and-handling-52778/)
 - [MBR: Mountain bike geometry explained in 9 measurements (F2, F6)](https://www.mbr.co.uk/how-to-2/tech-advice/mountain-bike-geometry-326498)
@@ -89,7 +89,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [U.S. Bureau of Labor Statistics: Mechanical Engineers](https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm)
 - [O*NET OnLine: Bicycle Repairers, 49-3091.00 (F9)](https://www.onetonline.org/link/summary/49-3091.00)
 
-## Panel Point
+## Triangles
 
 - [U.S. Forest Service: Trail Bridge Catalog (F1)](https://www.fs.usda.gov/eng/bridges/)
 - [U.S. Forest Service: Trail Bridge Catalog, Deck Truss (F2)](https://www.fs.usda.gov/eng/bridges/types/deck_truss.htm)
@@ -98,7 +98,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [U.S. Forest Service: Locating Your Trail Bridge for Longevity, 2010, Appendix B (F6)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm10232808/page12.htm)
 - [U.S. Bureau of Labor Statistics: Civil Engineers (F7)](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)
 
-## Wayfinder
+## Quadrilaterals and Polygons
 
 - [MUTCD 11th Edition, Chapter 2A, Table 2A-1 “Use of Sign Shapes” (FHWA)](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2a.pdf)
 - [MUTCD 11th Edition, Part 9: bicycle facilities, Table 9A-1 and sign placement (FHWA)](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part9.pdf)
@@ -111,7 +111,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [BLS Occupational Outlook Handbook: Graphic Designers](https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm)
 - [BLS Occupational Outlook Handbook: Civil Engineers](https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm)
 
-## Halfturn
+## Transformations
 
 - [SRAM, MTB & Road Disc Brake Caliper Mounting Specifications (Rev V, 2025)](https://www.sram.com/globalassets/document-hierarchy/frame-fit-specifications/aftermarket/disc-brake-caliper-mounting-specifications-for-road-and-mtb.pdf)
 - [Shimano, Disc brake mount adapter C-193](https://productinfo.shimano.com/en/compatibility/C-193)
@@ -120,7 +120,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
 - [BLS Occupational Outlook Handbook: Industrial Designers](https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm)
 
-## Quad Sheet
+## Similarity and Scale
 
 - [USGS FAQ: Why are USGS topographic maps called “quadrangles”?](https://www.usgs.gov/faqs/why-are-usgs-topographic-maps-called-quadrangles)
 - [USGS, Topographic Mapping (online edition, historical reference)](https://pubs.usgs.gov/gip/topomapping/topo.html)
@@ -129,7 +129,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [Whiteclouds, What Is a Raised Relief Map?](https://www.whiteclouds.com/what-is/what-is-a-raised-relief-map/)
 - [O*NET 17-1021.00, Cartographers and Photogrammetrists](https://www.onetonline.org/link/summary/17-1021.00)
 
-## Wheel Bench
+## Circles
 
 - [Michelin, Bike Tire Sizes explained: our complete guide](https://www.michelinman.com/bicycle/bicycle-tips-and-advice/bike-tire-basics/bike-tire-sizes)
 - [Park Tool, Tire, Wheel and Inner Tube Fit Standards](https://www.parktool.com/en-us/blog/repair-help/tire-wheel-and-inner-tube-fit-standards)
@@ -138,7 +138,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 49-3091.00, Bicycle Repairers](https://www.onetonline.org/link/summary/49-3091.00)
 - [O*NET 17-2141.00, Mechanical Engineers](https://www.onetonline.org/link/summary/17-2141.00)
 
-## Runoff
+## Area and Volume
 
 - [US Forest Service, Trail Construction and Maintenance Notebook: Surface Water Control (F1–F5)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page06.htm)
 - [US Forest Service, Trail Construction and Maintenance Notebook: Trail Foundation (F6–F8)](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page08.htm)
@@ -153,7 +153,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 19-4071.00, Forest and Conservation Technicians](https://www.onetonline.org/link/summary/19-4071.00)
 - [O*NET 45-4011.00, Forest and Conservation Workers](https://www.onetonline.org/link/summary/45-4011.00)
 
-## Lap Map
+## Coordinate Geometry
 
 - [USGS Fact Sheet 077-01, The Universal Transverse Mercator (UTM) Grid](https://pubs.usgs.gov/fs/2001/0077/report.pdf)
 - [UCI Cycling Regulations, Part 4: Mountain Bike, 2026 edition](https://assets.ctfassets.net/761l7gh5x5an/6qYIYIddcAPjN248n7tVDI/952938d168fc58dff91242d076230446/4-MTB-20260101-E.pdf)
@@ -162,7 +162,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [US Bureau of Labor Statistics, Cartographers and Photogrammetrists](https://www.bls.gov/ooh/architecture-and-engineering/cartographers-and-photogrammetrists.htm)
 - [US Bureau of Labor Statistics, Surveying and Mapping Technicians](https://www.bls.gov/ooh/architecture-and-engineering/surveying-and-mapping-technicians.htm)
 
-## Trailhead Count
+## Exploring One-Variable Data
 
 - [Duluth Traverse 2021 Summer Visitor Profile, Parks & Trails Council of Minnesota (F1–F7)](https://duluthmn.gov/media/13011/duluth-traverse-visitor-profile-2021.pdf)
 - [Quality Counts, Project Brief 1026, NITC at Portland State University (F8–F10)](https://ppms.trec.pdx.edu/media/project_files/1026_Project_Brief_-_Bike_Ped_Count_Data_Quality_XMlfpGN.pdf)
@@ -172,7 +172,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [Improving parks through data, Three Rivers Park District (careers)](https://www.threeriversparks.org/blog/improving-parks-through-data-my-experience-researcher-parks)
 - [O*NET 15-2041.00, Statisticians (careers)](https://www.onetonline.org/link/summary/15-2041.00)
 
-## Center Line
+## Reasoning and Proof
 
 - [FAI-2 Frame Alignment Indicator instructions, Park Tool (F1–F6)](https://www.parktool.com/assets/doc/product/FAI-2_instructions.pdf)
 - [Frame Alignment, Park Tool (F7, F8)](https://www.parktool.com/en-us/blog/repair-help/frame-alignment)
@@ -183,7 +183,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [O*NET 49-3091.00 Bicycle Repairers (F13)](https://www.onetonline.org/link/summary/49-3091.00)
 - [O*NET 51-9061.00 Inspectors, Testers, Sorters, Samplers, and Weighers (F14)](https://www.onetonline.org/link/summary/51-9061.00)
 
-## Frame by Frame
+## Kinematics: The Science of Motion
 
 - [F1, F2: Tracker video analysis and modeling tool, Open Source Physics](https://opensourcephysics.github.io/tracker-website/)
 - [F4: standard acceleration of gravity, NIST CODATA](https://physics.nist.gov/cgi-bin/cuu/Value?gn)
@@ -192,7 +192,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F11: Red Bull Rampage](https://www.redbull.com/us-en/events/red-bull-rampage)
 - [Careers: O*NET OnLine (27-4031.00, 19-2012.00, 17-2141.00)](https://www.onetonline.org/)
 
-## Speed Without Pedals
+## Work, Energy, and Power
 
 - [F1–F4, F15: UCI Pump Track Guide v2.0 (2023)](https://assets.ctfassets.net/761l7gh5x5an/6WXzcUVrAjo9Qhw8bVkWn9/1b766a45c1da9c521d3cec1fe606ee92/2023_UCI_Pump_Track_Guide.pdf)
 - [F5: Golembiewski et al., a two-mass model of pumping on a pump track (arXiv:2311.07251, preprint)](https://arxiv.org/abs/2311.07251)
@@ -204,12 +204,12 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F14: Steyn & Warnich (2014), rolling resistance on different terrain](https://repository.up.ac.za/handle/2263/42518)
 - [F16: a coil rear shock’s published stroke sizes (a manufacturer’s product page; the lab names no brand)](https://www.sram.com/en/rockshox/models/rs-dlxc-sel-b1)
 
-## Two Bodies
+## Momentum, Impulse, and Collisions
 
 - [F1–F8: P.J. Madigan & K.M. Barthels, “A two-dimensional kinematic analysis of a ‘bunny hop’ performed by a skilled mountain biker”, ISBS 1995](https://ojs.ub.uni-konstanz.de/cpa/article/view/2920)
 - [F9–F15: K.C. Phillips, M.A. Kilgas & R.L. Jensen, “The influence of drop height on ground reaction forces in mountain biking”, ISBS 2015, pp. 1157–1160](https://ojs.ub.uni-konstanz.de/cpa/article/view/6619)
 
-## Speed by Design
+## Circular Motion and Gravitation
 
 - [F1–F3, F9: California State Parks, Trails Handbook, Chapter 6, “Mountain Bike Trail Design”](https://www.parks.ca.gov/pages/1324/files/Chapter%206%20-%20Mountain%20Bike%20Trail%20Design.FINAL.02.04.19.pdf)
 - [F4, F5: USDA Forest Service, Trail Construction and Maintenance Notebook (0723-2806-MTDC), climbing turns and switchbacks](https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm07232806/page12.htm)
@@ -224,7 +224,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F16: NASA NSSDC, Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html)
 - [F17: NASA NSSDC, Mars Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html)
 
-## Assist Mode
+## Rotation, Torque, and Mechanical Advantage
 
 - [F1, F2: L. Mordfin, NBSIR 75-786, National Bureau of Standards (now NIST), 1975, §3 and §10.5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-786.pdf)
 - [F3: Meijaard, Papadopoulos, Ruina and Schwab, Proc. R. Soc. A 463 (2007), Table 1 (the benchmark bicycle)](https://doi.org/10.1098/rspa.2007.1857)
@@ -235,7 +235,7 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [R1: Regulation (EU) No 168/2013, Article 2(2)(h)](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013R0168)
 - [R3: 15 U.S.C. § 2085(b), “Low-speed electric bicycles”](https://www.law.cornell.edu/uscode/text/15/2085)
 
-## Glacier to Valley
+## Fluids, Pressure, and Hydraulics
 
 - [F1: Megavalanche, Alpe d’Huez tourist office (the race, as context)](https://www.alpedhuez.com/?p=51626)
 - [F2: BIKE magazine, Legendary MTB Tours, Part 12: the Mégavalanche route from Alpe d’Huez](https://www.bike-magazin.de/en/tours/france/legendary-mtb-tours-part-12-the-megavalanche-route-from-alpe-d-huez/)
@@ -246,14 +246,14 @@ The real-world sources each Mathlete MTB lab cites: events, guides, research, ma
 - [F12: K.H. Dijkman, Impact of bicycle tire parameter on the total rolling losses, MSc thesis, TU Delft, 2024 (abstract)](https://repository.tudelft.nl/record/uuid:7d45c36f-5df4-46bf-a526-b3f28a4a9fab)
 - [F14: L. Mordfin, NBSIR 75-786, National Bureau of Standards (now NIST), 1975, §10.5](https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-786.pdf)
 
-## Hot Rotor
+## Thermal Physics
 
 - [F1–F4: I. Feier, J. Way, R. Redfield, “Bicycle Disc Brake Thermal Performance: Combining Dynamometer Tests, Bicycle Experiments, and Modeling”, Proceedings 2020, 49(1), 100 (MDPI, CC BY 4.0)](https://doi.org/10.3390/proceedings2020049100)
 - [F9: 49 CFR 571.116 (FMVSS No. 116, Motor vehicle brake fluids), 2023 CFR, govinfo](https://www.govinfo.gov/content/pkg/CFR-2023-title49-vol6/xml/CFR-2023-title49-vol6-sec571-116.xml)
-- [F17: the race, Alpe d’Huez tourist office (as context, as in Glacier to Valley)](https://www.alpedhuez.com/?p=51626)
+- [F17: the race, Alpe d’Huez tourist office (as context, as in Unit 8)](https://www.alpedhuez.com/?p=51626)
 - [F17: NASA Glenn’s Earth Atmosphere Model](https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html)
 
-## Good Vibrations
+## Oscillations, Waves, and Sound
 
 - [F13, F14: P. W. Macdermid, P. W. Fink, S. R. Stannard, “Transference of 3D accelerations during cross country mountain biking”, Journal of Biomechanics 47(8):1829–1837 (2014), abstract on PubMed](https://pubmed.ncbi.nlm.nih.gov/24735505/)
 - [F15: F. Anderson, “How to set your suspension sag…”, BikeRadar, 20 Nov 2024 (the method only)](https://www.bikeradar.com/advice/workshop/how-to-set-your-suspension-sag)

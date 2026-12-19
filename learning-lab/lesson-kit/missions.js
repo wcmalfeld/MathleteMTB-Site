@@ -256,8 +256,9 @@ export function mountMissions(target, L, opts = {}) {
   const missionLabel = m => (m.optional ? m.label || 'Optional' : SWC + ' ' + m.n);
   function missionHead(m) {
     return el('header', { class: 'ls-section-head ms-mission-head' },
-      el('p', { class: 'ls-kicker' }, `${missionLabel(m)} · ${m.short} · about ${m.minutes} min`),
-      el('h1', { class: 'ls-h1' }, m.title), el('p', { class: 'ms-focus' }, m.focus), el('p', { class: 'ls-hook ms-brief' }, m.hook));
+      // A lesson named after its topic has the same short name, title and focus: show the name once.
+      el('p', { class: 'ls-kicker' }, `${missionLabel(m)} · ${m.short && m.short !== m.title ? m.short + ' · ' : ''}about ${m.minutes} min`),
+      el('h1', { class: 'ls-h1' }, m.title), m.focus && m.focus !== m.title ? el('p', { class: 'ms-focus' }, m.focus) : null, el('p', { class: 'ls-hook ms-brief' }, m.hook));
   }
   function missionFoot(m) {
     const st = el('p', { class: 'ls-section-status', 'aria-live': 'polite' });
@@ -297,7 +298,7 @@ export function mountMissions(target, L, opts = {}) {
       const st = missionState(m);
       return el('li', { class: 'ms-mcard' + (m.optional ? ' ms-mcard--optional' : '') + (st.complete ? ' is-done' : '') },
         el('p', { class: 'ms-mcard-n' }, m.optional ? missionLabel(m) + ' · optional' : SWC + ' ' + m.n), el('h2', { class: 'ms-mcard-h' }, m.short), el('p', { class: 'ms-mcard-t' }, m.blurb),
-        el('p', { class: 'ls-small' }, m.focus + ' · ' + m.minutes + ' min'),
+        el('p', { class: 'ls-small' }, (m.focus && m.focus !== m.short ? m.focus + ' · ' : '') + m.minutes + ' min'),
         el('p', { class: 'ms-mcard-status' }, st.complete ? '✓ Complete' : st.done ? `${st.done} of ${st.total} answered` : 'Not started'),
         el('a', { class: 'ls-btn ' + (st.complete ? 'ls-btn--quiet' : 'ls-btn--primary'), href: '#' + m.id }, st.complete ? 'Revisit' : st.done ? 'Continue' : 'Start', el('span', { class: 'ls-sr' }, ' ' + (m.optional ? missionLabel(m) : SW + ' ' + m.n))));
     };

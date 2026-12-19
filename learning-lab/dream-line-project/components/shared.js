@@ -19,7 +19,7 @@ export function tutorPanel(ctx, cfg) {
   const missionOf = id => cfg.missions.find(m => m.graded.includes(id) || (m.practice && m.practice.ids && m.practice.ids.includes(id)));
   const wrong = Object.entries(P.state.questions).filter(([, r]) => r.attempts > 0 && (!r.firstTry || !r.correct)).map(([k, r]) => {
     const id = k.split('|')[0], q = (cfg.questions || {})[id], m = missionOf(id), g = !m && cfg.groupOf ? cfg.groupOf(id) : null;   // groupOf(id) -> { href, label }: a lab's own groups (optional)
-    return el('li', null, m ? el('a', { href: '#' + m.id }, `${stage} ${m.n}`) : g ? el('a', { href: g.href }, g.label) : el('span', null, k.includes('|r') ? 'Certification' : 'Practice'), ': ', (q && q.prompt) || id,
+    return el('li', null, m ? el('a', { href: '#' + m.id }, `${stage} ${m.n}`) : g ? el('a', { href: g.href }, g.label) : el('span', null, k.includes('|r') ? 'Final' : 'Practice'), ': ', (q && q.prompt) || id,
       el('span', { class: 'ls-small' }, ` · ${r.attempts} attempt${r.attempts === 1 ? '' : 's'}${r.correct ? ', right in the end' : r.revealed ? ', solution shown' : ''}${r.answer ? ' · last answer “' + String(r.answer).slice(0, 80) + '”' : ''}`));
   });
   return el('details', { class: 'ls-card dl-tutor' }, el('summary', null, el('span', { class: 'dl-wb-tag' }, 'For tutors'), ' Tutor mode'),
@@ -56,7 +56,7 @@ export function objectiveRows(P, objectives, kinds) {
 export function reportBlocks(ctx, s, cfg) {
   const P = ctx.progress, rows = objectiveRows(P, cfg.objectives, cfg.kinds), recs = Object.entries(P.state.questions).filter(([, r]) => r.attempts > 0 || r.revealed);
   const indep = recs.filter(([, r]) => r.firstTry && !r.hints && !r.revealed).length, helped = recs.filter(([, r]) => r.correct && !r.revealed && (!r.firstTry || r.hints)).length, shown = recs.filter(([, r]) => r.revealed).length;
-  const review = recs.filter(([, r]) => r.revealed || r.attempts >= 3).slice(0, 10).map(([k]) => { const id = k.split('|')[0], qd = cfg.questions[id]; return qd ? qd.prompt : (k.includes('|r') ? 'Final certification: ' + id : 'Independent challenge: ' + id); });
+  const review = recs.filter(([, r]) => r.revealed || r.attempts >= 3).slice(0, 10).map(([k]) => { const id = k.split('|')[0], qd = cfg.questions[id]; return qd ? qd.prompt : (k.includes('|r') ? 'Final: ' + id : 'Independent challenge: ' + id); });
   const pr = predictionStats(P), cert = s.certification, stage = cfg.stageWord || 'Stage';
   const pct = (a, b) => (b ? Math.round(100 * a / b) + '%' : '—');
   return el('div', null,
@@ -64,7 +64,7 @@ export function reportBlocks(ctx, s, cfg) {
       el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table ms-report' }, el('thead', null, el('tr', null, ['Objective', 'Answered', 'Attempts', 'Independent (first try, no hints)', 'Right after help', 'Solutions shown'].map(h => el('th', { scope: 'col' }, h)))),
         el('tbody', null, rows.map(o => el('tr', null, el('th', { scope: 'row' }, o.name), el('td', { class: 'ms-mono' }, String(o.answered)), el('td', { class: 'ms-mono' }, String(o.attempts)), el('td', { class: 'ms-mono' }, o.answered ? `${o.firstTry} (${pct(o.firstTry, o.answered)})` : '—'), el('td', { class: 'ms-mono' }, String(o.help)), el('td', { class: 'ms-mono' }, String(o.revealed))))))),
       el('dl', { class: 'ms-stats' }, [['Answered independently', String(indep)], ['Right after hints or retries', String(helped)], ['Solutions shown', String(shown)], ['Predictions made', String(pr.made)], ['Predictions in range', pr.judged ? `${pr.right} of ${pr.judged}` : '—'],
-        ['Certification', cert ? `${cert.right} of ${cert.total}, ${cert.firstTry} independent` : s.unlocked ? 'unlocked' : 'locked']].map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
+        ['Final', cert ? `${cert.right} of ${cert.total}, ${cert.firstTry} independent` : s.unlocked ? 'unlocked' : 'locked']].map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
       el('p', { class: 'ls-small' }, 'Independent means right on the first try with no hints. Answers reached after hints, retries or a shown solution are practice with help, not demonstrated mastery, and a correct prediction is never counted as mastery.')),
     review.length ? ctx.card('For review', 'Questions needing more practice', el('ul', { class: 'ms-miscon' }, review.map(t => el('li', null, t)))) : null,
     s.practice.length ? ctx.card('Suggested next', 'Where to go next', el('ul', { class: 'ms-miscon' }, s.practice.map(i => { const m = cfg.missions.find(mm => mm.graded.some(id => (cfg.kinds[id] || []).includes(i))); return el('li', null, cfg.ideas[i], m ? [' · ', el('a', { href: '#' + m.id }, `revisit ${stage} ${m.n}: ${m.short}`)] : null); })),
@@ -72,6 +72,6 @@ export function reportBlocks(ctx, s, cfg) {
     cfg.park || null,
     el('div', { class: 'ls-actions dl-report-btns' },
       el('a', { class: 'ls-btn ls-btn--quiet', href: '#board' }, cfg.revisitLabel || 'Revisit a stage'),
-      s.unlocked ? button(cfg.retryLabel || 'Retry the certification', () => { P.setData('finalRound', P.getData('finalRound', 1) + (s.final.done ? 1 : 0)); location.hash = '#final'; }, 'ls-btn--quiet') : null,
+      s.unlocked ? button(cfg.retryLabel || 'Retry the final', () => { P.setData('finalRound', P.getData('finalRound', 1) + (s.final.done ? 1 : 0)); location.hash = '#final'; }, 'ls-btn--quiet') : null,
       el('a', { class: 'ls-btn ls-btn--primary', href: cfg.buttons.view[1] }, cfg.buttons.view[0])));
 }

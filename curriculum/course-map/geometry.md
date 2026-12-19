@@ -9,15 +9,15 @@ Discover how geometry explains shapes, angles, distances and three-dimensional o
 
 | # | Unit | Topics | MTB activities | Ski activities |
 |---|---|---|---|---|
-| 1 | Foundations of Geometry | 4 | Drawing Board | — |
-| 2 | Reasoning and Proof | 4 | Center Line | — |
-| 3 | Triangles | 6 | Panel Point | — |
-| 4 | Quadrilaterals and Polygons | 5 | Wayfinder | — |
-| 5 | Transformations | 5 | Halfturn | — |
-| 6 | Similarity and Scale | 4 | Quad Sheet | — |
-| 7 | Circles | 5 | Wheel Bench | — |
-| 8 | Area and Volume | 5 | Runoff | — |
-| 9 | Coordinate Geometry | 5 | Lap Map, Map the Line | — |
+| 1 | Foundations of Geometry | 4 | Foundations of Geometry | — |
+| 2 | Reasoning and Proof | 4 | Reasoning and Proof | — |
+| 3 | Triangles | 6 | Triangles | — |
+| 4 | Quadrilaterals and Polygons | 5 | Quadrilaterals and Polygons | — |
+| 5 | Transformations | 5 | Transformations | — |
+| 6 | Similarity and Scale | 4 | Similarity and Scale | — |
+| 7 | Circles | 5 | Circles | — |
+| 8 | Area and Volume | 5 | Area and Volume | — |
+| 9 | Coordinate Geometry | 5 | Coordinate Geometry, Linear Relationships | — |
 
 ## Unit 1: Foundations of Geometry
 
@@ -35,7 +35,7 @@ Use the undefined terms of geometry and the notation for naming figures.
 - `postulates`: Use basic postulates about points, lines and planes
 
 **Covered by (MTB):**
-- Drawing Board (`learning-lab/drawing-board/`) → Lesson 1: The Drawing Board (`#plane`)
+- Foundations of Geometry (`learning-lab/drawing-board/`) → Lesson 1: Points, Lines, and Planes (`#plane`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Segments and Angles
@@ -54,7 +54,7 @@ Measure and construct segments and angles; use the segment and angle addition po
 - `angle-addition`: Use the angle addition postulate
 
 **Covered by (MTB):**
-- Drawing Board (`learning-lab/drawing-board/`) (home topic) → Lesson 2: The Geometry Chart (`#chart`)
+- Foundations of Geometry (`learning-lab/drawing-board/`) (home topic) → Lesson 2: Segments and Angles (`#chart`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Angle Relationships
@@ -73,7 +73,7 @@ Complementary, supplementary, vertical and linear-pair angles.
 - `solve-angle-equations`: Write and solve equations from angle relationships
 
 **Covered by (MTB):**
-- Drawing Board (`learning-lab/drawing-board/`) → Lesson 3: Slacker by Degrees (`#angles`)
+- Foundations of Geometry (`learning-lab/drawing-board/`) → Lesson 3: Angle Relationships (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Parallel and Perpendicular Lines
@@ -90,7 +90,7 @@ Angles formed by a transversal, and conditions that make lines parallel or perpe
 - `perpendicular`: Use properties of perpendicular lines
 
 **Covered by (MTB):**
-- Drawing Board (`learning-lab/drawing-board/`) → Lesson 4: Parallel Lines, One Steering Axis (`#parallel`)
+- Foundations of Geometry (`learning-lab/drawing-board/`) → Lesson 4: Parallel and Perpendicular Lines (`#parallel`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 2: Reasoning and Proof
@@ -109,7 +109,7 @@ Inductive and deductive reasoning, and counterexamples.
 - `deductive`: Draw conclusions by deductive reasoning
 
 **Covered by (MTB):**
-- Center Line (`learning-lab/center-line/`) (home topic) → Lesson 1: The Log (`#log`)
+- Reasoning and Proof (`learning-lab/center-line/`) (home topic) → Lesson 1: Logical Reasoning (`#log`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Conditional Statements
@@ -126,7 +126,7 @@ If-then statements, their converse, inverse and contrapositive, and biconditiona
 - `truth-values`: Decide whether statements are true
 
 **Covered by (MTB):**
-- Center Line (`learning-lab/center-line/`) → Lesson 2: The Rules (`#rules`)
+- Reasoning and Proof (`learning-lab/center-line/`) → Lesson 2: Conditional Statements (`#rules`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Geometric Proofs
@@ -143,7 +143,7 @@ Write two-column and paragraph proofs using definitions, postulates and theorems
 - `paragraph-proofs`: Write paragraph proofs
 
 **Covered by (MTB):**
-- Center Line (`learning-lab/center-line/`) → Lesson 3: The Proof (`#proof`)
+- Reasoning and Proof (`learning-lab/center-line/`) → Lesson 3: Geometric Proofs (`#proof`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Congruence Statements
@@ -160,7 +160,7 @@ Write congruence statements and use corresponding parts.
 - `cpctc`: Use CPCTC in proofs
 
 **Covered by (MTB):**
-- Center Line (`learning-lab/center-line/`) → Lesson 4: The Mirror (`#mirror`)
+- Reasoning and Proof (`learning-lab/center-line/`) → Lesson 4: Congruence Statements (`#mirror`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 3: Triangles
@@ -181,7 +181,7 @@ Classify triangles by sides and by angles.
 - `triangle-inequality`: Use the triangle inequality
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) (home topic) → Lesson 1: The Cut List (`#classify`)
+- Triangles (`learning-lab/panel-point/`) (home topic) → Lesson 1: Triangle Classification (`#classify`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Angle Relationships
@@ -200,7 +200,7 @@ Angle sum and exterior angle theorems.
 - `isosceles-angles`: Use base angles of isosceles triangles
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) → Lesson 2: Reading the Angles (`#angles`)
+- Triangles (`learning-lab/panel-point/`) → Lesson 2: Triangle Angle Relationships (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Triangle Congruence
@@ -215,7 +215,7 @@ Prove triangles congruent with SSS, SAS, ASA, AAS and HL.
 - `use-congruence`: Use congruent triangles to find measures
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) → Lesson 3: Matching Panels (`#congruence`)
+- Triangles (`learning-lab/panel-point/`) → Lesson 3: Triangle Congruence (`#congruence`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Triangles
@@ -234,7 +234,7 @@ Prove triangles similar (AA, SAS~, SSS~) and use proportions.
 - `indirect-measurement`: Solve indirect-measurement problems
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) → Lesson 4: The Scale Model (`#similar`)
+- Triangles (`learning-lab/panel-point/`) → Lesson 4: Similar Triangles (`#similar`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Pythagorean Theorem
@@ -253,7 +253,7 @@ a² + b² = c² for right triangles, and its converse.
 - `pythagorean-applications`: Solve distance and length problems
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) → Lesson 5: Sizing the Diagonals (`#pythagoras`)
+- Triangles (`learning-lab/panel-point/`) → Lesson 5: Pythagorean Theorem (`#pythagoras`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Special Right Triangles
@@ -270,7 +270,7 @@ a² + b² = c² for right triangles, and its converse.
 - `special-applications`: Solve problems with special right triangles
 
 **Covered by (MTB):**
-- Panel Point (`learning-lab/panel-point/`) → Lesson 6: Special Panels (`#special`)
+- Triangles (`learning-lab/panel-point/`) → Lesson 6: Special Right Triangles (`#special`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 4: Quadrilaterals and Polygons
@@ -289,7 +289,7 @@ Classify quadrilaterals and use their properties.
 - `trapezoids-kites`: Use properties of trapezoids and kites
 
 **Covered by (MTB):**
-- Wayfinder (`learning-lab/wayfinder/`) (home topic) → Lesson 1: Sorting the Sign Shapes (`#quads`)
+- Quadrilaterals and Polygons (`learning-lab/wayfinder/`) (home topic) → Lesson 1: Properties of Quadrilaterals (`#quads`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Parallelograms
@@ -308,7 +308,7 @@ Properties of parallelograms and ways to prove a quadrilateral is one.
 - `coordinate-parallelograms`: Check parallelograms on a coordinate grid
 
 **Covered by (MTB):**
-- Wayfinder (`learning-lab/wayfinder/`) → Lesson 2: The Slash Marker (`#parallelograms`)
+- Quadrilaterals and Polygons (`learning-lab/wayfinder/`) → Lesson 2: Parallelograms (`#parallelograms`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rectangles and Rhombuses
@@ -325,7 +325,7 @@ Special parallelograms: rectangles, rhombuses and squares.
 - `square-properties`: Use properties of squares
 
 **Covered by (MTB):**
-- Wayfinder (`learning-lab/wayfinder/`) → Lesson 3: Square and True (`#rectangles`)
+- Quadrilaterals and Polygons (`learning-lab/wayfinder/`) → Lesson 3: Rectangles and Rhombuses (`#rectangles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Regular Polygons
@@ -344,7 +344,7 @@ Name polygons and find measures in regular polygons.
 - `regular-area`: Find the area of regular polygons
 
 **Covered by (MTB):**
-- Wayfinder (`learning-lab/wayfinder/`) → Lesson 4: The STOP Octagon (`#regular`)
+- Quadrilaterals and Polygons (`learning-lab/wayfinder/`) → Lesson 4: Regular Polygons (`#regular`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Interior and Exterior Angles
@@ -361,7 +361,7 @@ Polygon angle-sum theorems.
 - `find-n`: Find the number of sides from an angle measure
 
 **Covered by (MTB):**
-- Wayfinder (`learning-lab/wayfinder/`) → Lesson 5: Closing the Loop (`#angles`)
+- Quadrilaterals and Polygons (`learning-lab/wayfinder/`) → Lesson 5: Interior and Exterior Angles (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 5: Transformations
@@ -380,7 +380,7 @@ Slide figures with vectors and coordinate rules.
 - `vector-notation`: Describe translations with vectors
 
 **Covered by (MTB):**
-- Halfturn (`learning-lab/halfturn/`) (home topic) → Lesson 1: Move the Caliper (`#translate`)
+- Transformations (`learning-lab/halfturn/`) (home topic) → Lesson 1: Translations (`#translate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Reflections
@@ -397,7 +397,7 @@ Reflect figures over lines, including the axes and y = x.
 - `compose-reflections`: Compose reflections
 
 **Covered by (MTB):**
-- Halfturn (`learning-lab/halfturn/`) → Lesson 2: The Other Side (`#reflect`)
+- Transformations (`learning-lab/halfturn/`) → Lesson 2: Reflections (`#reflect`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Rotations
@@ -416,7 +416,7 @@ Rotate figures about a point.
 - `rotational-symmetry`: Find rotational symmetry
 
 **Covered by (MTB):**
-- Halfturn (`learning-lab/halfturn/`) → Lesson 3: Six Bolts Round (`#rotate`)
+- Transformations (`learning-lab/halfturn/`) → Lesson 3: Rotations (`#rotate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Dilations
@@ -433,7 +433,7 @@ Enlarge or reduce figures by a scale factor from a center.
 - `dilation-properties`: Explain what dilations preserve
 
 **Covered by (MTB):**
-- Halfturn (`learning-lab/halfturn/`) → Lesson 4: One Design, Three Sizes (`#dilate`)
+- Transformations (`learning-lab/halfturn/`) → Lesson 4: Dilations (`#dilate`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Symmetry
@@ -450,7 +450,7 @@ Line and rotational symmetry.
 - `symmetry-in-design`: Use symmetry in design
 
 **Covered by (MTB):**
-- Halfturn (`learning-lab/halfturn/`) → Lesson 5: Which Way It Turns (`#symmetry`)
+- Transformations (`learning-lab/halfturn/`) → Lesson 5: Symmetry (`#symmetry`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 6: Similarity and Scale
@@ -469,7 +469,7 @@ Use scale factors to relate similar figures and their perimeters, areas and volu
 - `volume-ratios`: Use ratios of volumes
 
 **Covered by (MTB):**
-- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 4: Paper and Resin (`#factors`)
+- Similarity and Scale (`learning-lab/quad-sheet/`) → Lesson 4: Scale Factors (`#factors`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Proportional Reasoning
@@ -486,7 +486,7 @@ Set up and solve proportions in geometric situations.
 - `proportion-applications`: Solve real-world proportion problems
 
 **Covered by (MTB):**
-- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 2: Set Up the Proportion (`#proportion`)
+- Similarity and Scale (`learning-lab/quad-sheet/`) → Lesson 2: Proportional Reasoning (`#proportion`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Similar Figures
@@ -503,7 +503,7 @@ Decide whether figures are similar and find missing measures.
 - `similarity-transformations`: Describe similarity transformations
 
 **Covered by (MTB):**
-- Quad Sheet (`learning-lab/quad-sheet/`) → Lesson 3: Same Shape, Bigger Map (`#similar`)
+- Similarity and Scale (`learning-lab/quad-sheet/`) → Lesson 3: Similar Figures (`#similar`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Scale Drawings
@@ -522,7 +522,7 @@ Read and make scale drawings and maps.
 - `map-distances`: Find distances on maps
 
 **Covered by (MTB):**
-- Quad Sheet (`learning-lab/quad-sheet/`) (home topic) → Lesson 1: Read the Sheet (`#scale`)
+- Similarity and Scale (`learning-lab/quad-sheet/`) (home topic) → Lesson 1: Scale Drawings (`#scale`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 7: Circles
@@ -543,7 +543,7 @@ C = πd: the distance around a circle.
 - `rolling-distance`: Solve rolling-distance problems
 
 **Covered by (MTB):**
-- Wheel Bench (`learning-lab/wheel-bench/`) (home topic) → Lesson 1: What “29” Means (`#circumference`)
+- Circles (`learning-lab/wheel-bench/`) (home topic) → Lesson 1: Circumference (`#circumference`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Area of Circles
@@ -560,7 +560,7 @@ A = πr² and areas of sectors.
 - `composite-circles`: Find areas of shapes made with circles
 
 **Covered by (MTB):**
-- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 4: The Sidewall Band (`#area`)
+- Circles (`learning-lab/wheel-bench/`) → Lesson 4: Area of Circles (`#area`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Arc Length
@@ -579,7 +579,7 @@ Find the length of part of a circle from its central angle.
 - `arc-applications`: Solve arc-length problems
 
 **Covered by (MTB):**
-- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 2: Part of a Turn (`#arcs`)
+- Circles (`learning-lab/wheel-bench/`) → Lesson 2: Arc Length (`#arcs`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Central and Inscribed Angles
@@ -596,7 +596,7 @@ Relationships between central angles, inscribed angles and their arcs.
 - `inscribed-polygons`: Use inscribed quadrilaterals and triangles
 
 **Covered by (MTB):**
-- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 3: Angles in the Rim (`#angles`)
+- Circles (`learning-lab/wheel-bench/`) → Lesson 3: Central and Inscribed Angles (`#angles`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Tangents and Secants
@@ -615,7 +615,7 @@ Properties of tangent lines and angles and segments formed by secants.
 - `secant-angles-segments`: Use angle and segment relationships for secants
 
 **Covered by (MTB):**
-- Wheel Bench (`learning-lab/wheel-bench/`) → Lesson 5: Ground, Wall and Ledge (`#tangents`)
+- Circles (`learning-lab/wheel-bench/`) → Lesson 5: Tangents and Secants (`#tangents`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 8: Area and Volume
@@ -636,7 +636,7 @@ Areas of triangles, quadrilaterals and other polygons.
 - `area-on-grid`: Find areas on a coordinate grid
 
 **Covered by (MTB):**
-- Runoff (`learning-lab/runoff/`) (home topic) → Lesson 1: The Cut (`#cut`)
+- Area and Volume (`learning-lab/runoff/`) (home topic) → Lesson 1: Area of Two-Dimensional Figures (`#cut`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Surface Area
@@ -655,7 +655,7 @@ Surface areas of prisms, cylinders, pyramids, cones and spheres.
 - `spheres`: Find surface areas of spheres
 
 **Covered by (MTB):**
-- Runoff (`learning-lab/runoff/`) → Lesson 2: The Wrap (`#wrap`)
+- Area and Volume (`learning-lab/runoff/`) → Lesson 2: Surface Area (`#wrap`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Volume
@@ -674,7 +674,7 @@ Volumes of prisms, cylinders, pyramids, cones and spheres.
 - `sphere-volume`: Find volumes of spheres
 
 **Covered by (MTB):**
-- Runoff (`learning-lab/runoff/`) → Lesson 3: The Haul (`#haul`)
+- Area and Volume (`learning-lab/runoff/`) → Lesson 3: Volume (`#haul`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Composite Figures
@@ -693,7 +693,7 @@ Break complicated shapes and solids into simpler ones.
 - `subtract-regions`: Subtract regions to find areas and volumes
 
 **Covered by (MTB):**
-- Runoff (`learning-lab/runoff/`) → Lesson 4: The Backfill (`#backfill`)
+- Area and Volume (`learning-lab/runoff/`) → Lesson 4: Composite Figures (`#backfill`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Three-Dimensional Geometry
@@ -712,7 +712,7 @@ Cross-sections, nets and solids of revolution.
 - `solids-of-revolution`: Identify solids of revolution
 
 **Covered by (MTB):**
-- Runoff (`learning-lab/runoff/`) → Lesson 5: The Drawings (`#drawings`)
+- Area and Volume (`learning-lab/runoff/`) → Lesson 5: Three-Dimensional Geometry (`#drawings`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ## Unit 9: Coordinate Geometry
@@ -733,7 +733,7 @@ d = √((x₂ − x₁)² + (y₂ − y₁)²), the Pythagorean theorem on a gri
 - `perimeter-on-grid`: Find perimeters on a grid
 
 **Covered by (MTB):**
-- Lap Map (`learning-lab/lap-map/`) (home topic) → Lesson 1: The Lap (`#lap`)
+- Coordinate Geometry (`learning-lab/lap-map/`) (home topic) → Lesson 1: Distance Formula (`#lap`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Midpoint Formula
@@ -752,7 +752,7 @@ The midpoint of a segment and finding an endpoint from a midpoint.
 - `midpoint-applications`: Use midpoints in problems
 
 **Covered by (MTB):**
-- Lap Map (`learning-lab/lap-map/`) → Lesson 2: The Arrows (`#arrows`)
+- Coordinate Geometry (`learning-lab/lap-map/`) → Lesson 2: Midpoint Formula (`#arrows`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Slope Review
@@ -771,8 +771,8 @@ Slope from two points, and slopes of parallel and perpendicular lines.
 - `classify-with-slope`: Classify figures using slope
 
 **Covered by (MTB):**
-- Lap Map (`learning-lab/lap-map/`) → Lesson 3: The Headings (`#headings`)
-- Map the Line (`learning-lab/slope-lab/`) → Stage 3: Measure the Grade (`#grade`)
+- Coordinate Geometry (`learning-lab/lap-map/`) → Lesson 3: Slope Review (`#headings`)
+- Linear Relationships (`learning-lab/slope-lab/`) → Stage 3: Slope and Rate of Change (`#grade`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Equations of Lines
@@ -791,7 +791,7 @@ Write equations of lines, including parallel and perpendicular lines.
 - `perpendicular-bisectors`: Find perpendicular bisectors
 
 **Covered by (MTB):**
-- Lap Map (`learning-lab/lap-map/`) → Lesson 4: The Crossings (`#crossings`)
+- Coordinate Geometry (`learning-lab/lap-map/`) → Lesson 4: Equations of Lines (`#crossings`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 
 ### Coordinate Proofs
@@ -808,6 +808,6 @@ Prove geometric properties with coordinates.
 - `classify-on-grid`: Classify triangles and quadrilaterals on a grid
 
 **Covered by (MTB):**
-- Lap Map (`learning-lab/lap-map/`) → Lesson 5: The Start Box (`#start-box`)
+- Coordinate Geometry (`learning-lab/lap-map/`) → Lesson 5: Coordinate Proofs (`#start-box`)
 **Covered by (Ski):** nothing yet (a gap: a candidate for the next Ski lesson).
 

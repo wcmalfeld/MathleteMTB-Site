@@ -160,7 +160,7 @@ function graphsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-g-1', 'Lesson 2 · motion graphs', 'Motion Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, including a tangent’s slope', 'Read velocity and acceleration from a velocity–time graph', 'Find a displacement from the area under a velocity–time graph', 'Pick or sketch the matching x–t, v–t and a–t graphs for a stretch of the run']),
-      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), photo('line'), recap('Recap from Algebra 1: ', '../slope-lab/', 'Map the Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
+      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), photo('line'), recap('Recap from Algebra 1: ', '../slope-lab/', 'Linear Relationships, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
     act(ctx, 'fbf-g-2', 'Activity', 'The graph bench',
       predict(ctx, 'areas', { prompt: `On the v–t graph, the drop-in is a sloped line and the run-in is level. They last ${N(DROP.t)} s and ${N(RUN.t)} s. Did the rider cover more ground on the drop-in, on the run-in, or the same on each?`,
         options: [{ id: 'drop', text: 'The drop-in', right: false }, { id: 'run', text: 'The run-in', right: false }, { id: 'same', text: 'The same', right: true }],
@@ -170,7 +170,7 @@ function graphsPage(ctx) {
           sim('Graph bench', graphBench(ctx)),
           ctx.note('key', 'slope down, area up', 'The slope of x–t is v; the slope of v–t is a. The area under v–t is the displacement.'), Qs(ctx, ['g-xt-shape', 'g-xt-slope', 'g-tangent', 'g-vt-read', 'g-vt-slope'])] })),
     goDeeper(ctx, 'graphs'),
-    act(ctx, 'fbf-g-3', 'Activity', 'Areas and matching graphs', wb(ctx, 'area'), recap('Recap from Geometry: ', '../runoff/#cut', 'Runoff, areas of triangles and rectangles'), Qs(ctx, ['g-area-dropin', 'g-area-total', 'g-area-runout']), wb(ctx, 'match'), Qs(ctx, ['g-at', 'g-sketch']), write(ctx, 'g-write')),
+    act(ctx, 'fbf-g-3', 'Activity', 'Areas and matching graphs', wb(ctx, 'area'), recap('Recap from Geometry: ', '../runoff/#cut', 'Area and Volume, areas of triangles and rectangles'), Qs(ctx, ['g-area-dropin', 'g-area-total', 'g-area-runout']), wb(ctx, 'match'), Qs(ctx, ['g-at', 'g-sketch']), write(ctx, 'g-write')),
     kc(ctx, 'fbf-g-4', ['kc-g-1', 'kc-g-2', 'kc-g-3']),
     act(ctx, 'fbf-g-5', 'Independent practice', 'New run graph', practiceBox()),
     bench(ctx, 'graphs'),
@@ -210,7 +210,7 @@ function vectorsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
     act(ctx, 'fbf-v-1', 'Lesson 4 · vectors', 'Vectors', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into horizontal and vertical components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and direction']),
-      plainWords(ctx, 'vectors'), Pa(HOOKS.vectors), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), photo('takeoff'), wb(ctx, 'components')),
+      plainWords(ctx, 'vectors'), Pa(HOOKS.vectors), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Triangles, right triangles and the Pythagorean theorem'), photo('takeoff'), wb(ctx, 'components')),
     act(ctx, 'fbf-v-2', 'Activity', 'The vector board',
       predict(ctx, 'straight', { prompt: `The rider rode ${N(DROPIN.dx)} m down the drop-in and ${N(RUN_IN)} m along the run-in. Is the straight-line distance from the start to the lip ${N(S_TAKE)} m, less, or more?`,
         options: [{ id: 'same', text: `${N(S_TAKE)} m`, right: false }, { id: 'less', text: 'Less', right: true }, { id: 'more', text: 'More', right: false }],
@@ -363,7 +363,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Forces and Newton’s Laws.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 2 Report', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the final', buttons: { view: ['View the Unit 2 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P),
     engineer: { benches: MISSIONS.filter(m => benchState(P, m.id).complete).length, challenge: challengeState(P).complete, leadAnalyst: leadAnalyst(P) } }),
