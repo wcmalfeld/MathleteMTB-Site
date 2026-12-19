@@ -2,10 +2,10 @@
 slug: physics-u12-engineering-and-experimental-physics
 sport: mtb
 stage: spec
-status: draft
-approved_by:
-approved_on:
-approval_note:
+status: approved
+approved_by: owner
+approved_on: 2026-12-18
+approval_note: "approve the Unit 12 spec for Engineering and Experimental Physics"
 previous: curriculum/mtb-research/physics-u12-engineering-and-experimental-physics.md
 lab_id: engineering-physics
 ---
