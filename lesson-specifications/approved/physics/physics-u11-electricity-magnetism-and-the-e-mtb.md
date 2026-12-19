@@ -2,10 +2,10 @@
 slug: physics-u11-electricity-magnetism-and-the-e-mtb
 sport: mtb
 stage: spec
-status: draft
-approved_by:
-approved_on:
-approval_note:
+status: approved
+approved_by: owner
+approved_on: 2026-12-18
+approval_note: 'Gate B in chat: "approve the End of Line spec for Physics Unit 11". Approved as written; the open questions keep their drafted defaults (Tarnwell Cycles, the T-36, Dele Okoro, Tomas Ferrand, the Sign-Off Sheet and badges; the brief''s model numbers with the 2.0 pC / 3.0 pC grains, and the new coil, back-emf and gun-tip values; the paint-shop opening and the speed-sensor card framed only as why the signal must be honest; three levels with the Engineer challenge; lesson-kit electric.js shared with the Ski Unit 11 plan, with mΩ accepted; home topic phys1.electrical-power; a 12-item final passing at 10). Video spaces: none of the six Unit 11 topic-page spaces held a video on 2026-12-18 (live count 0), so they move into the lab.'
 previous: curriculum/mtb-research/physics-u11-electricity-magnetism-and-the-e-mtb.md
 lab_id: end-of-line
 ---
