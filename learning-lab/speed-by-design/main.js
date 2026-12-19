@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Speed by Design', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Circular Motion and Gravitation', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('speed-by-design'), { ...acct, onPage: videoSpaces('speed-by-design'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Uniform Circular Motion', href: '../../classes/physics/uniform-circular-motion/' }, { label: 'Speed by Design' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Uniform Circular Motion', href: '../../classes/physics/uniform-circular-motion/' }, { label: 'Circular Motion and Gravitation' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['speed-by-design']) : Promise.resolve({})).then(start, () => start({}));

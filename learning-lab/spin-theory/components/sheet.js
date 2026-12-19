@@ -1,4 +1,4 @@
-// Spin Theory: the opening art and the Spin Sheet (spec A9). One printable
+// Spin Theory: the opening art and the Unit 7 Report (spec A9). One printable
 // Letter page in black, filled only from the student's saved answers (nothing
 // on it is recalculated; given values are labelled as given): the question,
 // the spin, the Lift Room (with the student's Drive Sheet), balance, the Spin
@@ -38,9 +38,9 @@ export function spinSheet(ctx, cert) {
   const P = ctx.progress, A = id => cell(saved(P, id)), sheets = savedSheets(P), last = sheets[sheets.length - 1];
   return el('article', { class: 'spt-ss' },
     el('div', { class: 'spt-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print the Spin Sheet', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 7 Report', () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.park} · spin analyst`), el('h2', { class: 'ls-h2' }, `${CREW.sheet}: a 1080 and the lift that carried the skier up`),
-      el('p', { class: 'ls-small' }, cert ? `Spin Analyst: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 7 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.'),
       el('p', { class: 'ls-small spt-ss-q' }, voice(`${CREW.first}’s question: a skier gets about two seconds in the air. How fast do they have to turn to finish a 1080? Why do they spin faster when they pull their arms in, and slower with skis on? And what does all that turning have in common with the chairlift that carried them up?`))),
     el('div', { class: 'spt-ss-top-notes' }, [PARK_NOTE, COACH_NOTE, FICTION_NOTE].map(small)),
     el('div', { class: 'spt-ss-grid' },
@@ -53,7 +53,7 @@ export function spinSheet(ctx, cert) {
         small(LIFT_NOTE)),
       block('Balance', [row('Bullwheel drive torque (165 / 125 kN)', A('bl-drive')), row('Frame force', A('bl-frame')), row('Test skier', given(`${M} kg with skis and boots`)), row('Front contact', A('bl-front')), row('Tail contact', A('bl-tail')),
         row('Tip-forward limit, flat', A('bl-po-flat')), row('… facing down 20°', A('bl-po-20')), row('… facing down 30°', A('bl-po-30'))], small(STANCE_NOTE)),
-      block('The Spin Lab', [row('One ski about its middle', A('in-rod')), row('… about the spin axis', A('in-par')), row('Skier with skis, arms in', A('in-pair')), row('Pull-in: new rate', A('in-pull')), row('Same L, no skis', A('in-noski')),
+      block('Rotational Inertia and Angular Momentum', [row('One ski about its middle', A('in-rod')), row('… about the spin axis', A('in-par')), row('Skier with skis, arms in', A('in-pair')), row('Pull-in: new rate', A('in-pull')), row('Same L, no skis', A('in-noski')),
         row('Spin energy, arms wide', A('in-ke-wide')), row('… arms in', A('in-ke-in')), row('Aerialist’s tuck: flip rate', A('in-flip'))], small(SKI_NOTE), small(STUDY_NOTE))),
     el('section', { class: 'spt-ss-notes' }, el('h3', { class: 'ls-h3' }, 'The analyst’s notes (your words)'),
       Object.keys(WRITTEN).map(id => el('div', { class: 'spt-ss-note-item' }, el('p', { class: 'ls-small spt-ss-note-h' }, WRITTEN[id].label), el('p', { class: 'ls-p spt-written' }, P.written(id) || el('span', { class: 'ls-small' }, 'Not written yet.'))))),

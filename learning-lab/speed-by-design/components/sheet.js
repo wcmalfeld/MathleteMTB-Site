@@ -51,7 +51,7 @@ export function lineReview(ctx, cert) {
     el('div', { class: 'sbd-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${STORY.first}’s plan file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.park} · physics analyst`), el('h2', { class: 'ls-h2' }, `${STORY.report}: what speed does each feature of ${STORY.trail} allow?`),
-      el('p', { class: 'ls-small' }, cert ? `Line Reviewer: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 6 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'sbd-lr-question' },
       el('p', { class: 'ls-p' }, voice(`${STORY.first} asked: “The handbooks say these turns and dips manage riders’ speed. I want the physics: what speed does each one actually allow, and why?” The rider and bike: ${MASS} kg, one point mass (model).`)),
       el('ol', { class: 'ls-small sbd-lr-features' }, FEATURES.map(([n, d]) => el('li', null, el('b', null, n), ': ', voice(d)))),

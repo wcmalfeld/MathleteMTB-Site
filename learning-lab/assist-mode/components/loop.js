@@ -283,7 +283,7 @@ export function testLoop(ctx) {
       el('p', { class: 'ls-small' }, 'Change exactly one thing: the chainring, or one section’s cog. Predict the new total time, then test it. A prediction within 5% of the model’s time counts as right.'),
       body,
       el('div', { class: 'asm-coach' }, el('p', { class: 'ls-kicker' }, 'The mechanic’s question'), el('p', { class: 'ls-p' }, voice(prompt)),
-        el('label', { for: aid, class: 'ls-small' }, 'Your answer (saved for your tutor and printed on the Assist Spec)'), ta,
+        el('label', { for: aid, class: 'ls-small' }, 'Your answer (saved for your tutor and printed on the Unit 7 Report)'), ta,
         el('p', { class: 'ls-kicker' }, 'Rubric · your tutor scores 0–5 each'), rubric),
       el('div', { class: 'ls-actions' }, button('Finish the round', () => { if (!S.tuned) return; S.answer = ta.value; if (ta.value) P.write('tl-mech', `${prompt}\n\n${ta.value}`); finishRound(); }, 'ls-btn--primary', S.tuned ? {} : { disabled: 'disabled', 'aria-disabled': 'true' }),
         S.tuned ? null : el('span', { class: 'ls-small' }, 'Test your one change first.')),
@@ -307,7 +307,7 @@ export function testLoop(ctx) {
     const rows = [['Accurate lab sheet', `${R.cellsRight} of ${R.cells} right on the first try`, R.lab, 35], ['Race result', R.gap < 0 ? `Beat ${X.rival.name} by ${mmss(-R.gap)}` : `${X.rival.name} won by ${mmss(R.gap)}`, R.race, 20],
       ['No walking', R.walk ? 'Every gear turned' : 'At least one section walked', R.walk, 10], ['Tune prediction', `Predicted ${mmss(S.tuned.pred)}, actual ${mmss(S.tuned.total)}`, R.tune, 15], ['Mechanic’s answer', 'Rubric total', R.mech, 20]];
     return el('section', { class: 'asm-panel' }, el('p', { class: 'ls-kicker' }, `${X.name} · results`), el('h3', { class: 'ls-h3' }, `${mn}: ${R.total} points`),
-      el('p', { class: 'ls-small' }, 'Gold 90, silver 75, bronze 60. ✓ Round complete: it counts toward the Loop Tuner badge.'),
+      el('p', { class: 'ls-small' }, 'Gold 90, silver 75, bronze 60. ✓ Round complete: it counts toward the Gears and Drivetrains badge.'),
       el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table asm-table' }, el('thead', null, el('tr', null, ['Category', 'Why', 'Points'].map(h => el('th', { scope: 'col' }, h)))),
         el('tbody', null, rows.map(([a, b, c, d]) => el('tr', null, el('th', { scope: 'row' }, a), el('td', { class: 'ls-small' }, b), el('td', { class: 'ms-mono' }, `${c} / ${d}`)))))),
       el('p', { class: 'ls-small' }, `Your best time on ${X.name}: `, el('b', { class: 'ms-mono' }, mmss(bests(P)[S.loop]))),

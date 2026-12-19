@@ -27,7 +27,7 @@ export { G, SPEED_OF_SOUND_20C, I0, springForce, springRate, staticCompression, 
   intensityFromDecibels, dopplerSource };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const STORY = { team: 'Halden Test Works', engineer: 'Noor Castell', first: 'Noor', rider: 'Teo', report: 'Test Sheet', final: 'Ride Tester' };
+export const STORY = { team: 'Halden Test Works', engineer: 'Noor Castell', first: 'Noor', rider: 'Teo', report: 'Unit 10 Report', final: 'Unit 10 Final' };
 // The disclaimers (spec B6, word for word, straight apostrophes).
 export const SETUP_NOTE = "Spring rates, sag, masses and hub figures here are model numbers for physics. They aren't recommended settings, and the lab gives no suspension or wheel setup advice.";
 export const MECHANIC_NOTE = "Never adjust a real fork, shock or wheel from this lab; that work belongs to a trained mechanic following the maker's instructions.";

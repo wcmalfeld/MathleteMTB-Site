@@ -42,7 +42,7 @@ export function batteryCard(ctx, cert) {
   const tbl = rows => el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table cc-table' }, el('thead', null, el('tr', null, ['Item', 'Your value', 'Where it came from'].map(h => el('th', { scope: 'col' }, h)))), el('tbody', null, rows)));
   return el('article', { class: 'cc-card' },
     el('header', null, el('p', { class: 'ls-kicker' }, `${COMPANY.name} · battery log`), el('h2', { class: 'ls-h2' }, COMPANY.card),
-      el('p', { class: 'ls-small' }, cert ? `Fleet Battery Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 8 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.'),
       el('p', { class: 'ls-small' }, `The guest battery (given): ${N(GUEST.F)} Wh, ${GUEST.d} Wh per lap; keeps ${N(100 * R)}% per block of 100 cycles in the model.`)),
     el('section', null, el('h3', { class: 'ls-h3' }, '1. Today’s ride'),
       tbl([row('Energy left after lap n', cell(saved(P, 'ar-explicit')), 'your rule, Lesson 1'), row('Recursive rule', cell(saved(P, 'ar-recursive')), 'your choice, Lesson 1'), row('Laps before the 20% reserve', cell(saved(P, 'ar-reserve')), 'your answer, Lesson 1')])),
@@ -57,5 +57,5 @@ export function batteryCard(ctx, cert) {
     el('section', null, el('h3', { class: 'ls-h3' }, '5. For Jo'),
       el('p', { class: 'ls-p cc-written' }, el('b', null, `What ${N(Math.round(kWh(M.lifeGeoWh)))} kWh means, and why ${N(M.ceilingWh / 1000)} kWh isn’t a forecast (your words): `), P.written('se-explain') || el('span', { class: 'ls-small' }, 'Not written yet (Lesson 3).'))),
     el('footer', { class: 'cc-notes' }, DISCLAIMERS.map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions cc-noprint' }, button('Print the Battery Life Card', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions cc-noprint' }, button('Print the Unit 8 Report', () => window.print(), 'ls-btn--primary')));
 }

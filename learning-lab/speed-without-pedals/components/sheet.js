@@ -32,7 +32,7 @@ export function energyLedger(ctx, cert) {
     el('div', { class: 'swp-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${CREW.first}’s board at the entrance.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${CREW.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.park} · track analyst`), el('h2', { class: 'ls-h2' }, `${CREW.report}: how does ${CREW.line} work?`),
-      el('p', { class: 'ls-small' }, cert ? `Line 2 Energy Analyst: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 4 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'swp-lr-track' }, lineArt({ label: `${CREW.line}, side on: the start deck, ${NROLL} rollers ${N(H)} m tall and ${L} m apart, and the climb trail. Heights drawn taller than lengths.` }),
       el('p', { class: 'ls-small swp-lr-rule' }, voice(RULE_LINE)),
       el('div', { class: 'swp-notes swp-lr-top-notes' }, [FICTION_NOTE, PHYSICS_NOTE].map(t => el('p', { class: 'ls-small' }, voice(t))))),

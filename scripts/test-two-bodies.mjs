@@ -274,7 +274,7 @@ const tq = A.tracking.questions, sk = (t, s) => 'phys1.' + t + '.' + s;
 ok('Practice kinds map to the B4 skills', tq['p-mo-p'].join() === sk('momentum-and-collisions', 'momentum') && tq['p-im-drop'].join() === sk('impulse-and-force', 'average-force') && tq['p-im-force'].join() === [sk('impulse-and-force', 'average-force'), sk('impulse-and-force', 'interaction-time')].join() && tq['p-co-recoil'].join() === sk('conservation-of-momentum', 'conservation') && tq['p-cm-two'].join() === sk('center-of-mass', 'find-com'),
   Object.fromEntries(Object.keys(counts).map(k => [k, tq[k]])));
 const rewards = rootRead('supabase/rewards.sql');
-ok('B7.9: rewards.sql has the activity row (in Speed Without Pedals’ form) and the final row with the 12 ids', /\('two-bodies', +'Two Bodies', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('two-bodies.final', 'two-bodies', 'Two Bodies: Two-Body Analyst', array[" + Q.FINAL_IDS.map(i => "'two-bodies:" + i + "'").join(',') + '])'));
+ok('B7.9: rewards.sql has the activity row (in the Unit 4 lab’s form) and the final row with the 12 ids', /\('two-bodies', +'Momentum, Impulse, and Collisions', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('two-bodies.final', 'two-bodies', 'Momentum, Impulse, and Collisions: Unit 5 Final', array[" + Q.FINAL_IDS.map(i => "'two-bodies:" + i + "'").join(',') + '])'));
 
 // ---- 9. Disclaimers (B6, B7.8) and no bench numbers (B3, B7.7) ----
 const plain = t => t.replace(/[‘’]/g, "'");
@@ -293,14 +293,14 @@ ok('B7.7: the benches print no number a question asks for (no readouts, no value
 ok('No real brand is presented as one of the lab’s', !/\b(Trek|Specialized|Santa Cruz|Giant|Canyon|Fox|RockShox|SRAM|Shimano|Red Bull|Ellsworth|Kenda)\b/.test(read('logic/model.js') + read('logic/questions.js') + lab + labs + sheet));
 
 // ---- 10. Wiring, the report (B7.10) and the kit (B7.11) ----
-ok('Four missions: momentum, landing, pull, box, with the spec’s badges', Q.MISSIONS.map(mi => mi.id).join() === 'momentum,landing,pull,box' && Q.MISSIONS.map(mi => mi.badge).join() === 'Momentum Mapper,Impact Reader,Pull Reconstructor,Box Clearer');
+ok('Four missions: momentum, landing, pull, box, with the spec’s badges', Q.MISSIONS.map(mi => mi.id).join() === 'momentum,landing,pull,box' && Q.MISSIONS.map(mi => mi.badge).join() === 'Momentum and Impulse,Impact Time and Force,Conservation of Momentum,Center of Mass');
 ok('Four written answers with samples, one per lesson', ['mo-write', 'im-write', 'co-write', 'cm-write'].every(k => Q.WRITTEN[k] && Q.WRITTEN[k].sample && Q.WRITTEN[k].label && Q.WRITTEN[k].prompt && lab.includes("write(ctx, '" + k + "')")));
 const wbKeys = [...lab.matchAll(/wb\(ctx, '([a-zA-Z-]+)'\)/g)].map(x => x[1]);
 ok('Every workbench card exists and the lessons open all 13', wbKeys.length === 13 && new Set(wbKeys).size === 13 && wbKeys.every(k => WORKBENCH[k] && WORKBENCH[k].simple && WORKBENCH[k].advanced) && Object.keys(WORKBENCH).every(k => wbKeys.includes(k)), wbKeys.filter(k => !WORKBENCH[k]));
 ok('Every lesson item appears once on its lesson page (and in its mission’s graded list)', Q.MISSIONS.every(mi => mi.graded.every(id => (lab.match(new RegExp("'" + id + "'", 'g')) || []).length === 1)) && Object.keys(QQ).every(id => Q.MISSIONS.some(mi => mi.graded.includes(id))));
 const reportIds = [...sheet.matchAll(/A\('([a-z0-9-]+)'\)/g)].map(x => x[1]);
 const A9_IDS = ['cm-rise', 'cm-clear', 'mo-p-rider', 'mo-p-bike', 'mo-p-total', 'mo-ke-bike', 'mo-ke-rider', 'im-dp', 'im-favg', 'im-ground', 'im-peak-x', 'im-perp', 'im-slope-x', 'co-rider-up', 'co-catch', 'co-ke-lost', 'co-2d-mag', 'co-2d-angle', 'cm-height', 'cm-tuck'];
-ok('B7.10: the Hop Report reads only saved answers (P.question / P.written), exactly A9’s 20 items, and prints on one Letter page', [...reportIds].sort().join() === [...A9_IDS].sort().join() && reportIds.every(id => QQ[id]) && !/QUESTIONS|logic\/model\.js'[^\n]*\b(momentum|ke|com|recoil)\b/.test(sheet) && /@page \{ size: letter/.test(read('styles/two-bodies.css')), reportIds);
+ok('B7.10: the Unit 5 Report reads only saved answers (P.question / P.written), exactly A9’s 20 items, and prints on one Letter page', [...reportIds].sort().join() === [...A9_IDS].sort().join() && reportIds.every(id => QQ[id]) && !/QUESTIONS|logic\/model\.js'[^\n]*\b(momentum|ke|com|recoil)\b/.test(sheet) && /@page \{ size: letter/.test(read('styles/two-bodies.css')), reportIds);
 ok('The kit modules this lab uses name no lab, and the kit is unchanged by it', ['quantity.js', 'kinematics.js', 'vec.js', 'plot.js', 'controls.js', 'missions.js'].every(f => !/two-bodies|two bodies|larch hill|tamsin|hop report/i.test(rootRead('learning-lab/lesson-kit/' + f))));
 ok('Only main.js talks to the site', !/MathleteProgress|MathleteAuth|supabase/.test(lab + labs + sheet + read('logic/model.js') + read('logic/questions.js')) && /MathleteProgress/.test(read('main.js')));
 ok('The back link accepts classes/…, ski/classes/… and teacher-curriculum/…, and defaults to Momentum and Impulse', /\^\(classes\|ski\\\/classes\|teacher-curriculum\)/.test(read('main.js')) && read('main.js').includes("'../../classes/physics/momentum-and-collisions/'"));
@@ -329,7 +329,7 @@ ok('Numbers shown never use e-notation', !/e/.test(M.N(0.000441)) && !/e/.test(Q
   for (let r = 1; r <= 4; r++) { const X = Q.finalQuestions(r); texts.push(...Q.FINAL_IDS.map(id => X[id].prompt)); }
   texts.push(...Object.values(QQ).map(q => q.prompt));
   ok('N1: “an 80 kg”, “an 18 kg”: no “a” before a number read with a vowel sound', !texts.some(t => /\b[Aa] (8\d*|1[18])\b/.test(t)) && M.an(80) === 'an' && M.an(18) === 'an' && M.an(75) === 'a' && M.an(12) === 'a');
-  ok('N2–N4, N7: the Hop Report cites F13 for the weight; the downslope graph labels the flat plates; the tuck can’t move the center of mass; cm-clear’s window is ±0.002 m',
+  ok('N2–N4, N7: the Unit 5 Report cites F13 for the weight; the downslope graph labels the flat plates; the tuck can’t move the center of mass; cm-clear’s window is ±0.002 m',
     /Study weight \(F13\)/.test(sheet) && /flat plates/.test(labs) && /The tuck can’t move the center of mass/.test(QQ['cm-tuck'].prompt) && QQ['cm-clear'].tolerance === 0.002);
   ok('N5: the prediction about the wheels comes before the strobe card’s answer, and the workbench doesn’t give it', !/bike can still rise higher/.test(read('logic/workbench.js')) && box.indexOf("'The hop strobe'") < box.indexOf("predict(ctx, 'wheels-higher'"));
   // N6: no second hint that is the whole calculation with only a unit left for the third.

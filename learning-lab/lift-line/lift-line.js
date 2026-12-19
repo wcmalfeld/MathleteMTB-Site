@@ -127,7 +127,7 @@ function signsPage(ctx) {
     act(ctx, 'll-s-2', 'Worked example', 'Why a tower has no slope',
       explain('Worked example: tower T5', [`From the ground (300, ${thousands(TOWERS[4].ground)}) to the top (300, ${thousands(TOWERS[4].top)})`, `Rise = ${TOWERS[4].top - TOWERS[4].ground}`, 'Run = 300 − 300 = 0', `${TOWERS[4].top - TOWERS[4].ground} ÷ 0 is undefined`], 'A vertical line has no “metres up per metre across”, because there is no “across”.'),
       Qs(ctx, ['sg-tower', 'sg-why']),
-      writtenResponse(ctx, 'sg-why-text', { prompt: 'Explain in your own words why the tower has no slope. (Saved for your tutor and printed on your proposal.)', sample: 'Slope is rise ÷ run. The tower has a rise of 15 but a run of 0, and you can’t divide by 0.' })),
+      writtenResponse(ctx, 'sg-why-text', { prompt: 'Explain in your own words why the tower has no slope. (Saved for your tutor and printed on your Unit 3 Report.)', sample: 'Slope is rise ÷ run. The tower has a rise of 15 but a run of 0, and you can’t divide by 0.' })),
     act(ctx, 'll-s-3', 'Activity', 'The sorting board', Pa('Classify each segment. Each choice shows the rise ÷ run working.'), sim('Sorting board', sortingBoard(ctx)), Q(ctx, 'sg-sort')),
     kc(ctx, 'll-s-4', ['kc-sg-1', 'kc-sg-2', 'kc-sg-3']),
     act(ctx, 'll-s-5', 'Independent practice', 'New segment sheet', practiceBox()),
@@ -205,35 +205,35 @@ const MODES = [['mapCursor', 'Map reader'], ['profileScale', 'Profile reader'], 
 const opening = () => el('div', null, openingArt(), el('div', { class: 'lift-notes lift-open-notes' }, [FICTION_NOTE + ' ' + AFFILIATION_NOTE, MODEL_NOTE, SAFETY_NOTE].map(t => el('p', { class: 'ls-small lift-note' }, t))));
 
 export const LAB = {
-  id: ID, title: 'Lift Line', eventPrefix: 'liftline', rootClass: 'lift mtl dlp', noun: 'lab', brand: 'Ski',
+  id: ID, title: 'Linear Relationships', eventPrefix: 'liftline', rootClass: 'lift mtl dlp', noun: 'lab', brand: 'Ski',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete Ski · Algebra 1 · Unit 3 · Linear Relationships',
-    lines: ['Lift Line:'], accent: 'Plan the Summit Express',
+    lines: ['Linear'], accent: 'Relationships',
     lede: 'Read the map. Survey the towers. Measure the slope. Move the skiers.',
     body: 'You’re the junior lift planner at Ptarmigan Ridge, presenting a new detachable quad chairlift, the Summit Express, to the mountain operations team. It rises 250 m over 600 m across. Six lessons take you from the mountain map to a one-page proposal: coordinates, plotting, slope and grade, positive and negative slope, a constant-speed ride and the lift’s capacity.',
     enter: 'Open the planning office →', back: 'Back to the planning office →',
-    meta: 'Six lessons (about 3½ hours in all) · a final with four rounds · the Summit Express proposal · progress saves on this device',
+    meta: 'Six lessons (about 3½ hours in all) · a final with four rounds · the Unit 3 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The planning office', hook: 'Six lessons, one lift. Each lesson earns a badge; all six unlock the final, Lift Planner Certification.',
+  board: { title: 'The planning office', hook: 'Six lessons, one lift. Each lesson earns a badge; all six unlock the Unit 3 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your proposal', title: 'Summit Express proposal', blurb: 'One printable page from your saved work: the profile you plotted, your slope and grade, the classified segments, your equations, a real lift you choose and your explanation.', hook: 'The page you hand to mountain operations.', page: ctx => [ctx.card(null, null, proposalSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 3 Report', blurb: 'One printable page from your saved work: the profile you plotted, your slope and grade, the classified segments, your equations, a real lift you choose and your explanation.', hook: 'The page you hand to mountain operations.', page: ctx => [ctx.card(null, null, proposalSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Lift Planner Certification', blurb: 'A new lift on your own: twelve questions, two from each lesson.',
+    title: 'Unit 3 Final', blurb: 'A new lift on your own: twelve questions, two from each lesson.',
     hook: 'Mountain operations sends another lift to check. Map, profile, slope, segments, the ride and the capacity: two questions from each lesson.',
-    lockedHook: 'Complete all six lessons to unlock the Lift Planner Certification.',
-    doneShort: 'Lift Planner Certified', doneTitle: 'Lift Planner Certified',
+    lockedHook: 'Complete all six lessons to unlock the Unit 3 Final.',
+    doneShort: 'Unit 3 Final passed', doneTitle: 'Unit 3 Final: passed',
     doneLede: 'You read the map and the profile, plotted and extended a survey, measured slope and grade, sorted every part of the trip, modelled the ride and worked out the capacity.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next lift.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Lift Planner Certification' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 3 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       card('Lessons 1 and 2', 'The map, the profile and the towers', A('f-quad'), A('f-scale'), A('f-plot'), A('f-pattern')),
       card('Lessons 3 and 4', 'Slope, grade and direction', A('f-slope'), A('f-grade'), A('f-classify'), A('f-sign')),
       card('Lessons 5 and 6', 'The ride and the capacity', A('f-linear'), A('f-notlinear'), A('f-k'), A('f-prop')),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Summit Express proposal →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 3 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -241,7 +241,7 @@ export const LAB = {
     ctx.card('Written work', 'Why a tower has no slope', el('p', { class: 'ls-p' }, ctx.progress.written('sg-why-text') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The six lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Algebra 1: Writing Linear Equations.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my proposal', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 3 Final', buttons: { view: ['View the Unit 3 Report', '#extension'] } })) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 6`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

@@ -167,5 +167,43 @@ ok('A torque key: "150 kJ" is wrong-unit ("Torque is in N·m, not joules."), "15
 ok('A torque key in kN·m accepts "150 kN·m" and "150000 N·m"; quantityText shows kN·m', Q.checkQuantity({ answer: 150, unit: 'kN·m', kind: 'torque' }, '150 kN·m').correct && Q.checkQuantity({ answer: 150, unit: 'kN·m', kind: 'torque' }, '150000 N·m').correct && Q.quantityText(150, 'kN·m') === '150 kN·m');
 ok('An energy key still takes kN·m as kJ (as it takes N·m as J)', Q.checkQuantity({ answer: 2000, unit: 'J' }, '2 kN·m').correct);
 
+// ---- electricity and magnetism (added for the Physics Unit 11 labs; electric.js's kinds) ----
+for (const [u, kind, f] of [['V', 'voltage', 1], ['mV', 'voltage', 1e-3], ['kV', 'voltage', 1e3], ['μV', 'voltage', 1e-6], ['uV', 'voltage', 1e-6], ['volts', 'voltage', 1],
+  ['A', 'current', 1], ['mA', 'current', 1e-3], ['μA', 'current', 1e-6], ['µA', 'current', 1e-6], ['amps', 'current', 1], ['ampere', 'current', 1],
+  ['Ω', 'resistance', 1], ['Ω', 'resistance', 1], ['kΩ', 'resistance', 1e3], ['mΩ', 'resistance', 1e-3], ['ohms', 'resistance', 1], ['milliohms', 'resistance', 1e-3],
+  ['C', 'charge', 1], ['nC', 'charge', 1e-9], ['μC', 'charge', 1e-6], ['kC', 'charge', 1e3], ['Ah', 'charge', 3600], ['mAh', 'charge', 3.6], ['coulombs', 'charge', 1],
+  ['Wh', 'energy', 3600], ['kWh', 'energy', 3.6e6], ['eV', 'energy', 1.60e-19], ['keV', 'energy', 1.60e-16], ['μeV', 'energy', 1.60e-25], ['electronvolts', 'energy', 1.60e-19],
+  ['mW', 'power', 1e-3], ['kHz', 'frequency', 1e3], ['MHz', 'frequency', 1e6], ['GHz', 'frequency', 1e9], ['THz', 'frequency', 1e12], ['h', 'time', 3600], ['hours', 'time', 3600],
+  ['mN', 'force', 1e-3], ['μN', 'force', 1e-6], ['nN', 'force', 1e-9], ['nanonewtons', 'force', 1e-9],
+  ['A/m', 'magnetic field strength', 1], ['nA/m', 'magnetic field strength', 1e-9], ['μA/m', 'magnetic field strength', 1e-6],
+  ['T', 'magnetic field', 1], ['mT', 'magnetic field', 1e-3], ['μT', 'magnetic field', 1e-6], ['uT', 'magnetic field', 1e-6], ['tesla', 'magnetic field', 1],
+  ['N/C', 'electric field', 1], ['kN/C', 'electric field', 1e3], ['V/m', 'electric field', 1], ['kV/m', 'electric field', 1e3],
+  ['Wb', 'magnetic flux', 1], ['mWb', 'magnetic flux', 1e-3], ['μWb', 'magnetic flux', 1e-6], ['webers', 'magnetic flux', 1]]) { const r = Q.unitOf(u); ok(`unitOf("${u}") is ${r && r.kind}, × ${f} to SI`, r && r.kind === kind && near(r.factor, f, f * 1e-12), r); }
+const accE = (spec, list) => list.every(x => Q.checkQuantity(spec, x).correct);
+ok('53.9 nN is 0.0539 μN', accE({ answer: 0.0539, unit: 'μN' }, ['53.9 nN']) && accE({ answer: 53.9, unit: 'nN' }, ['0.0539 μN', '5.39e-8 N']));
+ok('6.88 mΩ is 0.00688 Ω', accE({ answer: 0.00688, unit: 'Ω' }, ['6.88 mΩ', '6.88 milliohms']) && accE({ answer: 6.88, unit: 'mΩ' }, ['0.00688 Ω', '0.00688 ohm']));
+ok('75.6 kC is 75,600 C (and 21 Ah)', accE({ answer: 75600, unit: 'C' }, ['75.6 kC', '75,600 C', '75 600 C', '21 Ah']));
+ok('333 μT is 0.333 mT (and 333 µT with the micro sign, 333 uT)', accE({ answer: 0.333, unit: 'mT' }, ['333 μT', '333 µT', '333 uT', '3.33e-4 T']));
+ok('2.76 eV is 4.42 × 10⁻¹⁹ J', accE({ answer: 4.416e-19, unit: 'J', tolerance: 0.01 * 4.416e-19 }, ['2.76 eV']) && accE({ answer: 2.76, unit: 'eV' }, ['4.416e-19 J', '4.416 × 10^-19 J'.replace(' × 10^', 'e')]));
+ok('667 THz is 6.67 × 10¹⁴ Hz', accE({ answer: 667, unit: 'THz' }, ['6.67e14 Hz', '667 THz', '667 terahertz']));
+ok('500 mA is 0.5 A', accE({ answer: 0.5, unit: 'A' }, ['500 mA']) && accE({ answer: 500, unit: 'mA' }, ['0.5 A', '0.50 amps']));
+ok('"8.68 W" for a current is wrong-unit, with a current’s words', Q.checkQuantity({ answer: 8.68, unit: 'A' }, '8.68 W').code === 'wrong-unit' && /a current/.test(Q.checkQuantity({ answer: 8.68, unit: 'A' }, '8.68 W').message));
+const ONLY_C = { answer: 75600, unit: 'C', only: ['C', 'kC'] };
+ok('only: "21 Ah" for a C/kC-only key is other-unit ("Give it in C or kC."), and C and kC are accepted', Q.checkQuantity(ONLY_C, '21 Ah').code === 'other-unit' && Q.checkQuantity(ONLY_C, '21 Ah').message === 'Give it in C or kC.' && accE(ONLY_C, ['75600 C', '75.6 kC']));
+ok('only: a unit of the wrong kind is still wrong-unit, and a bare number still no-unit', Q.checkQuantity(ONLY_C, '75600 J').code === 'wrong-unit' && Q.checkQuantity(ONLY_C, '75600').code === 'no-unit');
+ok('only: one unit gives "Give it in kWh."', Q.checkQuantity({ answer: 7.56, unit: 'kWh', only: ['kWh'] }, '7560 Wh').message === 'Give it in kWh.');
+ok('ask.js treats other-unit as explained, not counted (like no-unit), and passes only through', (() => { const a = readFileSync(new URL('../learning-lab/lesson-kit/ask.js', import.meta.url), 'utf8'); return (a.match(/'other-unit'/g) || []).length >= 3 && /only: q\.only/.test(a); })());
+ok('mistakes.js names other-unit as carrying no reason', (await kit('mistakes.js')).NO_REASON.includes('other-unit'));
+ok('Lower case loses a prefix’s capital: mV, mA, mW, mN, mT, mΩ are milli; MHz is mega (no megavolt, megaohm, MWh or MeV)', ['mV', 'mA', 'mW', 'mN', 'mT', 'mΩ'].every(u => near(Q.unitOf(u).factor, 1e-3, 1e-15)) && Q.unitOf('MHz').factor === 1e6 && Q.unitOf('MWh') === null && Q.unitOf('MeV') === null);
+ok('"nm" is still N·m (an energy), "36 J/C" is still a heat capacity (wrong-unit for a voltage), "c" alone is a charge and °C a temperature', Q.unitOf('nm').kind === 'energy' && Q.checkQuantity({ answer: 36, unit: 'V' }, '36 J/C').code === 'wrong-unit' && Q.unitOf('C').kind === 'charge' && Q.unitOf('°C').kind === 'temperature');
+ok('The new kinds have words and examples (a magnetic field, e.g. 48 μT; a voltage, e.g. 6.0 V)', ['voltage', 'current', 'resistance', 'charge', 'magnetic field strength', 'magnetic field', 'electric field', 'magnetic flux'].every(k => Q.KINDS.includes(k) && Q.KIND_WORDS[k] && Q.KIND_EXAMPLES[k]) && Q.KIND_EXAMPLES['magnetic field'] === 'a magnetic field, e.g. 48 μT' && Q.KIND_EXAMPLES.voltage === 'a voltage, e.g. 6.0 V');
+ok('quantityText shows nN, mΩ, kC, μT, eV, μeV, THz, kWh, kN/C', Q.quantityText(53.94, 'nN') === '53.9 nN' && Q.quantityText(6.88, 'mΩ') === '6.88 mΩ' && Q.quantityText(75.6, 'kC') === '75.6 kC' && Q.quantityText(333.3, 'μT') === '333 μT' && Q.quantityText(2.76, 'eV') === '2.76 eV' && Q.quantityText(10.1, 'μeV') === '10.1 μeV' && Q.quantityText(666.7, 'THz') === '667 THz' && Q.quantityText(7.56, 'kWh') === '7.56 kWh' && Q.quantityText(26.97, 'kN/C') === '27.0 kN/C');
+{ // no spelling in the table resolves to two kinds
+  const src = readFileSync(new URL('../learning-lab/lesson-kit/quantity.js', import.meta.url), 'utf8'), seen = new Map(), two = [];
+  const units = [...src.matchAll(/\['([^']+)', '([a-z ]+)', [-\d.e/ ]+\]/g)].map(m => [m[1], m[2]]);
+  for (const [u, k] of units) { if (Q.unitOf(u) && Q.unitOf(u).kind !== k && !(k === 'energy' && Q.unitOf(u).kind === 'energy')) two.push([u, k, Q.unitOf(u).kind]); if (seen.has(u) && seen.get(u) !== k) two.push([u, seen.get(u), k]); seen.set(u, k); }
+  ok(`No spelling in the unit table resolves to two kinds (${units.length} listed with their kind)`, two.length === 0 && units.length > 100, two);
+}
+
 console.log(`\n${pass}/${pass + fail} passed`);
 process.exit(fail ? 1 : 0);

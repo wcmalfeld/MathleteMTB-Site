@@ -1,4 +1,4 @@
-// Media spaces in Float (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Fluids, Pressure, and Hydraulics (float, Ski) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'float', sport: 'ski', unit: 'fluids-and-hydraulics',
   spaces: [

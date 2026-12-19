@@ -115,3 +115,14 @@ node scripts/check-site.mjs                  # disclaimers, the shared engine, l
 ```
 
 The real-Chrome run-through passed **57/57**. It covered every tool and its feedback, the misconception traps, the five badges, a reload, passing at 10 of 12, the spec sheet, the report, the tutor panel, the topic page link, the Jump Trajectory Lab still loading, and phone width on every page.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topic's). Ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Pump Track Architect (Build the Flow) → **Quadratic Equations and Functions**
+- Lessons: Shape the Flow → Graphing Quadratics; Find the Flow → Vertex and Axis of Symmetry; Find the Landing Points → Factoring Quadratics (the curriculum's title for the solving-by-factoring topic; its focus line still reads "Solving Quadratics by Factoring"); The Precision Builder → Quadratic Formula; Build the Ultimate Pump Track → Applications of Quadratic Functions
+- Badges: Profile Shaper, Crest Finder, Trail Marker, Precision Builder, Pump Track Architect → the lesson's topic name
+- Final: Final Design Challenge → **Unit 8 Final** ("Certified Pump Track Architect" → "Unit 8 Final passed")
+- Report: Roller Design Specification → **Unit 8 Report**
+- Removed the "Pump Track Profile Lab tools" and "The Split Report" mentions (now "lab tools" and "Data and Statistics"). Kept as story: the design brief, the design studio, the opening lede.

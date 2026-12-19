@@ -41,9 +41,9 @@ export function knowYourWheel(ctx, cert) {
   const P = ctx.progress;
   return el('article', { class: 'tr-kyw' },
     el('div', { class: 'tr-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print Know Your Wheel', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 7 Report', () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${SHOP.name} · bench technician`), el('h2', { class: 'ls-h2' }, `${SHOP.card}: the 29er and the 27.5`),
-      el('p', { class: 'ls-small' }, cert ? `Wheel Bench Technician: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 7 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('div', { class: 'tr-kyw-cards' },
       wheelCard(P, W29, { d: 'cf-outer-d', c: 'cf-29', chart: 'cf-chart', gap: 'al-gap-len', band: 'ar-band', graphic: 'ar-sector-q', ledge: 'ts-ledge-x' }),
       wheelCard(P, W27, { d: 'cf-27-d', c: 'cf-27', band: 'ar-band-27', ledge: 'ts-ledge-27' })),

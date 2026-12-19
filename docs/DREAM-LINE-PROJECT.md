@@ -147,3 +147,12 @@ The real-Chrome run-through passed 57/57. It covered:
 - phone width on every page, and reduced motion
 
 Because the kit changed, all eight other mission labs and the two physics lessons were smoke-tested in Chrome and pass, and all their offline suites still pass.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId are unchanged; the student’s park (“My Dream Line Park”) keeps its story name.
+
+- Lab: The Dream Line Project → **Foundations of Algebra**
+- Stages (title, short name, badge and map landmark label): Create the Blueprint / Blueprint Designer → **Variables and Expressions**; Plan the Build / Build Planner → **Evaluating Expressions**; Organize the Materials / Materials Manager → **Order of Operations**; The Builder’s Math Toolkit / Master Shaper → **Properties of Real Numbers**
+- Final: Final Algebra Certification (“Certified park designer”) → **Unit 1 Final** (“Unit 1 Final passed”)
+- Report: The finished park blueprint → **Unit 1 Report**

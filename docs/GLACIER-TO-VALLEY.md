@@ -118,3 +118,13 @@ After pulling, re-run in the Supabase SQL Editor:
 - A second scratchpad run, after the review fixes: 12 checks. It covers the damper bar's direction, no clipped text or bars at the extreme settings, label size at 390 px, and the drawings' accessible names.
 
 The review (`lesson-specifications/reports/physics-u8-fluids-pressure-and-hydraulics-review.md`) and the fixes made after it are listed at the end of that report.
+
+## Naming (2026-12-18)
+
+Plain curriculum names (owner rule): display text only; ids, routes, question ids and the `glacier-to-valley` gameId are unchanged.
+
+- Lab: Glacier to Valley → **Fluids, Pressure, and Hydraulics** (Physics Unit 8)
+- Lessons and badges (each badge = its lesson's topic): Start Gate / Gauge Reader → **Density and Pressure**; The Squeeze / Force Multiplier → **Pascal’s Principle and Hydraulic Brakes**; The Lift / Summit Reader → **Fluid Statics, Altitude, and Buoyancy**; The Fork / Flow Tracer → **Fluid Flow and Damping**
+- Final: Glacier Mechanic → **Unit 8 Final**
+- Report: Pressure Sheet → **Unit 8 Report**
+- The story (Ardoise Racing, Sacha Vidal, Inès, the glacier-to-valley race) is unchanged; the report's link to Hot Rotor now reads "Thermal Physics".

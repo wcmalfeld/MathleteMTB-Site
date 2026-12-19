@@ -26,7 +26,7 @@ function onAttempt(r) {
     questionKey: r.key || undefined,
     // What Review My Mistakes shows: the question as asked, and its answer.
     // (Kept identical on every try: it identifies the question.)
-    questionSnapshot: { title: 'Jump Trajectory Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Graphing Quadratics Lab', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,

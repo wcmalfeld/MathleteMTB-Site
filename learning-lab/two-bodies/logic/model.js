@@ -20,7 +20,7 @@ import { quantityText } from '../../lesson-kit/quantity.js';
 export { G, fallSpeed, timeToPeak, peakHeight, vec, dot, mag };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const LAB_STORY = { lab: 'Larch Hill Ride Lab', lead: 'Tamsin Oduya', first: 'Tamsin', report: 'Hop Report', rider: 'the test rider' };
+export const LAB_STORY = { lab: 'Larch Hill Ride Lab', lead: 'Tamsin Oduya', first: 'Tamsin', report: 'Unit 5 Report', rider: 'the test rider' };
 // The disclaimers (spec B6, word for word).
 export const HOP_NOTE = 'This lab studies published measurements of a bunny hop and of drop-off landings. It isn’t a guide to doing either. Don’t try a hop, a drop or a landing because of a number here.';
 export const BIKE_NOTE = 'The study bikes’ suspension and tire details describe the research, not settings to copy.';

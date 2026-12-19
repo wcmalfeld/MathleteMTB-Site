@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Frame the Line', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Linear Equations and Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('frame-the-line'), { ...acct, onPage: videoSpaces('frame-the-line'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Writing Linear Equations', href: '../../classes/algebra-1/writing-linear-equations/' }, { label: 'Frame the Line' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Writing Linear Equations', href: '../../classes/algebra-1/writing-linear-equations/' }, { label: 'Linear Equations and Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['frame-the-line']) : Promise.resolve({})).then(start, () => start({}));

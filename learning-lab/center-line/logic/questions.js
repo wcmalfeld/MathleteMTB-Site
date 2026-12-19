@@ -453,10 +453,10 @@ export const WRITTEN_SKILLS = { 'lr-write': ['inductive', 'deductive'], 'cs-writ
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'log', n: 1, title: 'The Log', short: 'The Log', minutes: '30', focus: 'Logical Reasoning', badge: 'Counterexample', blurb: 'Keep the shop’s inspection log: make conjectures from the frames, find the one frame that breaks a pattern, and apply the gauge’s rules.', graded: Object.keys(L1) },
-  { id: 'rules', n: 2, title: 'The Rules', short: 'The Rules', minutes: '30', focus: 'Conditional Statements', badge: 'Contrapositive', blurb: 'Read the gauge’s instructions as if-then rules: their converses, inverses and contrapositives, checked against the log.', graded: Object.keys(L2) },
-  { id: 'proof', n: 3, title: 'The Proof', short: 'The Proof', minutes: '30', focus: 'Geometric Proofs', badge: 'QED', blurb: 'Prove why the shop measures from the middle of the hub, then prove where the center line runs, with a reason for every step.', graded: Object.keys(L3) },
-  { id: 'mirror', n: 4, title: 'The Mirror', short: 'The Mirror', minutes: '30', focus: 'Congruence Statements', badge: 'Mirror Match', blurb: 'Write the left and right rear triangles’ congruence, match every part, and use CPCTC.', graded: Object.keys(L4) }
+  { id: 'log', n: 1, title: 'Logical Reasoning', short: 'Logical Reasoning', minutes: '30', focus: 'Logical Reasoning', badge: 'Logical Reasoning', blurb: 'Keep the shop’s inspection log: make conjectures from the frames, find the one frame that breaks a pattern, and apply the gauge’s rules.', graded: Object.keys(L1) },
+  { id: 'rules', n: 2, title: 'Conditional Statements', short: 'Conditional Statements', minutes: '30', focus: 'Conditional Statements', badge: 'Conditional Statements', blurb: 'Read the gauge’s instructions as if-then rules: their converses, inverses and contrapositives, checked against the log.', graded: Object.keys(L2) },
+  { id: 'proof', n: 3, title: 'Geometric Proofs', short: 'Geometric Proofs', minutes: '30', focus: 'Geometric Proofs', badge: 'Geometric Proofs', blurb: 'Prove why the shop measures from the middle of the hub, then prove where the center line runs, with a reason for every step.', graded: Object.keys(L3) },
+  { id: 'mirror', n: 4, title: 'Congruence Statements', short: 'Congruence Statements', minutes: '30', focus: 'Congruence Statements', badge: 'Congruence Statements', blurb: 'Write the left and right rear triangles’ congruence, match every part, and use CPCTC.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

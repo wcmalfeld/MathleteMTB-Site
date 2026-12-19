@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Panel Point', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Triangles', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('panel-point'), { ...acct, onPage: videoSpaces('panel-point'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Triangle Classification', href: '../../classes/geometry/triangle-classification/' }, { label: 'Panel Point' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Triangle Classification', href: '../../classes/geometry/triangle-classification/' }, { label: 'Triangles' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['panel-point']) : Promise.resolve({})).then(start, () => start({}));

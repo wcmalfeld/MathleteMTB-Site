@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Assist Mode', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Rotation, Torque, and Mechanical Advantage', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('assist-mode'), { ...acct, onPage: videoSpaces('assist-mode'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Rotational Dynamics', href: '../../classes/physics/rotational-dynamics/' }, { label: 'Assist Mode' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Rotational Dynamics', href: '../../classes/physics/rotational-dynamics/' }, { label: 'Rotation, Torque, and Mechanical Advantage' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['assist-mode']) : Promise.resolve({})).then(start, () => start({}));

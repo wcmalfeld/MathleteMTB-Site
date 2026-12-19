@@ -136,3 +136,20 @@ The browser run-through (puppeteer-core in a scratchpad, local Chrome) passed 46
 - the final failing at 11 and passing at 12
 - the sheet's print on one Letter page, three ways: filled, with long answers, and blank
 - 390 px, with no sideways scroll and 44 px controls
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, the final and the report plain names. Display text only; ids, routes, question ids and the `runoff` folder are unchanged.
+
+| What | Old | New |
+|---|---|---|
+| Lab | Runoff: Drainage Day | Area and Volume |
+| Lesson 1 (and badge) | The Cut (Cut Sheet) | Area of Two-Dimensional Figures |
+| Lesson 2 (and badge) | The Wrap (Wrapped) | Surface Area |
+| Lesson 3 (and badge) | The Haul (Truckload) | Volume |
+| Lesson 4 (and badge) | The Backfill (Backfilled) | Composite Figures |
+| Lesson 5 (and badge) | The Drawings (Plan Reader) | Three-Dimensional Geometry |
+| Final | Drainage Planner | Unit 8 Final |
+| Report | Work-Day Sheet | Unit 8 Report |
+
+Kept as the setting: the Kestrel Fork Trail Crew, Sol Marchetti, the Hollow Line, the cut, culvert, haul and backfill as things in the story.

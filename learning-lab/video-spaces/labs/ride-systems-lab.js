@@ -1,4 +1,4 @@
-// Media spaces in Ride Systems Lab (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Functions (ride-systems-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'ride-systems-lab', sport: 'mtb',
   spaces: [

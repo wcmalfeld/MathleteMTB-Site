@@ -146,3 +146,13 @@ Re-run in the Supabase SQL Editor:
 - `node scripts/test-rotation.mjs`: 35/35. `node scripts/test-quantity.mjs`: 140/140.
 - `node scripts/check-site.mjs`: 766/766.
 - **Browser run-through:** a scratchpad puppeteer script with local Chrome. The results are in the implementation report.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
+
+- Lab: Assist Mode → **Rotation, Torque, and Mechanical Advantage** (Physics Unit 7)
+- Lessons (badge = lesson name): Spin Rates (Spin Counter) → Rotational Motion; Crank Torque (Torque Turner) → Torque and Levers; Test Loop (Loop Tuner) → Gears and Drivetrains; Tip Point (Tip Checker) → Static Equilibrium; Spinning Mass (Spin Keeper) → Rotational Inertia and Angular Momentum
+- The Test Loop (the timed gearing round inside Lesson 3) keeps its name: it's a tool, not a lesson.
+- Final: Assist Engineer → Unit 7 Final
+- Report: Assist Spec → Unit 7 Report

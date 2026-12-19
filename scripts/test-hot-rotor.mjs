@@ -391,7 +391,7 @@ ok('Every item’s skill is the spec’s', skillMiss.length === 0, skillMiss);
 const MISSION_OF = { rd: 'readout', sp: 'stop', ht: 'cool', gl: 'cold', fl: 'cold', en: 'oneway' };
 ok('Every lesson item belongs to its mission, and every mission lists only its own', L.MISSIONS.every(m => m.graded.every(id => MISSION_OF[id.replace(/^kc-/, '').split('-')[0]] === m.id)) && L.MISSIONS.flatMap(m => m.graded).length === labIds.length);
 ok('No mission id is one of the shell’s own routes, so each lesson opens at its route (readout, stop, cool, cold, oneway)', L.MISSIONS.every(m => !['start', 'board', 'missions', 'final', 'extension', 'report'].includes(m.id)) && L.MISSIONS.map(m => m.id).join() === 'readout,stop,cool,cold,oneway');
-ok('The badges are the spec’s: Scale Reader, Heat Counter, Cooling Designer, Gas Law Mechanic, One-Way Thinker', L.MISSIONS.map(m => m.badge).join('|') === 'Scale Reader|Heat Counter|Cooling Designer|Gas Law Mechanic|One-Way Thinker');
+ok('The badges are the lessons’ topic names (plain names, 2026-12-18)', L.MISSIONS.map(m => m.badge).join('|') === 'Temperature, Heat, and Thermal Energy|Specific Heat|Heat Transfer|Gas Laws and the First Law|Efficiency and Entropy');
 
 // ---- practice sheets: every sheet, matched by its inputs (the lab's spaces are the script's, in the same order)
 const SHEET_OF = { 'p-rd-convert': ['readout', Mo.P_RD, 'convert', 'number'], 'p-sp-stop': ['stop', Mo.P_SP, 'stop', 'number'], 'p-ht-steady': ['cool', Mo.P_HT, 'steady', 'number'], 'p-gl-gauge': ['cold', Mo.P_GL, 'gauge', 'pressure'], 'p-en-entropy': ['oneway', Mo.P_EN, 'entropy', 'heat capacity'] };
@@ -507,7 +507,7 @@ const hookRefs = [...hrSrc.matchAll(/HOOKS\.(\w+)/g)].map(m => m[1]);
 ok('Every HOOKS.<id> the lessons use names a mission, so each lesson shows its story hook', hookRefs.length === 5 && hookRefs.every(id => L.MISSIONS.some(m => m.id === id)), hookRefs);
 ok('No brand name in the lab (B7 #11)', !/\b(sram|shimano|magura|hope tech|tektro|hayes|trp|galfer|swissstop|fox|rockshox|dt ?swiss|michelin|maxxis|schwalbe|continental|garmin|wahoo|specialized|trek|giant|cannondale|santa cruz)\b/i.test(files));
 ok('The six disclaimers are the model’s constants, word for word (B6), and the DOT note too', Mo.DISCLAIMERS.length === 6 && [...Mo.DISCLAIMERS, Mo.DOT_NOTE].every(t => files.replace(/[‘’]/g, "'").includes(t)));
-ok('The Heat Sheet reads only saved answers that exist in the bank (A9)', [...readFileSync(new URL('components/sheet.js', base), 'utf8').matchAll(/A\('([a-z0-9-]+)'\)/g)].map(m => m[1]).every(id => QQ[id]));
+ok('The Unit 9 Report reads only saved answers that exist in the bank (A9)', [...readFileSync(new URL('components/sheet.js', base), 'utf8').matchAll(/A\('([a-z0-9-]+)'\)/g)].map(m => m[1]).every(id => QQ[id]));
 
 console.log(`\nChecks: ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);

@@ -39,11 +39,11 @@ const block = (title, rows, ...extra) => el('section', { class: 'flt-nb-block' }
 export function notebook(ctx, cert) {
   const P = ctx.progress, A = id => cell(saved(P, id));
   return el('article', { class: 'flt-nb' },
-    el('div', { class: 'flt-noprint ls-actions' }, button('Print the Notebook', () => window.print(), 'ls-btn')),
+    el('div', { class: 'flt-noprint ls-actions' }, button('Print the Unit 8 Report', () => window.print(), 'ls-btn')),
     el('p', { class: 'ls-kicker' }, `${CREW.resort} · ${CREW.notebook}`),
     el('h2', { class: 'ls-h2' }, 'Why does a skier stay near the top of snow that’s more than 90% air?'),
     el('div', { class: 'flt-nb-top-notes' }, small(SNOW_NOTE), small(SOURCE_NOTE), small(FICTION_NOTE)),
-    cert ? el('p', { class: 'ls-small' }, `Snow Lab Analyst: passed round ${cert.round || ''}, ${cert.right} of ${cert.total} right on the first try.`) : null,
+    cert ? el('p', { class: 'ls-small' }, `Unit 8 Final: passed round ${cert.round || ''}, ${cert.right} of ${cert.total} right on the first try.`) : null,
     el('div', { class: 'flt-nb-grid' },
       block('Page 1 · the snow', [row('New snow’s density', A('ai-core')), row('…% air', A('ai-air')), row('Machine snow’s density', A('ai-machine')), row('…% air', A('ai-machine-air')),
         row('Model skier, 784 N', given('80 kg with gear')), row('In boots', A('ai-boots')), row('On narrow skis', A('ai-skis')), row('On powder skis', A('ai-powder')), row('The snowcat', A('ai-cat')), row('…in psi', A('ai-psi')), row('…in kgf/cm²', A('ai-ksc'))], small(SIZE_NOTE)),

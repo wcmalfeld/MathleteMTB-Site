@@ -244,7 +244,7 @@ ok('Every final answer in the four rounds is the spec’s round table’s (to it
 ok('Every final item in every round is well formed', bad.length === 0, bad.slice(0, 8));
 ok('f-sq-bern’s right place differs in every round', new Set(bernRight).size === 4, bernRight);
 ok('The pass mark is 10 of 12, first try, and the final row in rewards.sql lists the 12 ids', Q.PASS_MARK === 10 && /firstTry: true/.test(read('float.js'))
-  && rootRead('supabase/rewards.sql').includes(`('float.final', 'float', 'Float: Snow Lab Analyst', array[${Q.FINAL_IDS.map(id => `'float:${id}'`).join(',')}])`));
+  && (r => new RegExp("\\('float\\.final', 'float', '[^']*Unit 8 Final', array\\[").test(r) && r.includes(`, array[${Q.FINAL_IDS.map(id => `'float:${id}'`).join(',')}])`))(rootRead('supabase/rewards.sql')));
 const sameKind = [];
 for (let r = 1; r <= 4; r++) { const F = Q.finalQuestions(r); const qs = Q.FINAL_IDS.map(id => F[id]).filter(x => x.type !== 'choice');
   for (let i = 0; i < qs.length; i++) for (let j = i + 1; j < qs.length; j++) if ((qs[i].unit || '') === (qs[j].unit || '') && (inWin(qs[i].answer, qs[j].answer) || inWin(qs[j].answer, qs[i].answer))) sameKind.push([r, qs[i].id, qs[j].id]); }
@@ -275,7 +275,7 @@ const ALL15 = Object.entries(Q.TOPICS).flatMap(([t, ids]) => ids.map(i => (t.sta
 const covered = new Set(Object.values(kinds).flat().map(Q.skillOf));
 ok('The unit’s 15 skills are all tracked by questionKinds()', ALL15.length === 15 && ALL15.every(s => covered.has(s)), ALL15.filter(s => !covered.has(s)));
 const act = ACTIVITIES.find(a => a.id === 'float');
-ok('activities.mjs: Float is a live Ski lab at phys1.pressure-and-density, maps every kind to its skills, and its four stages open the four routes',
+ok('activities.mjs: float is a live Ski lab at phys1.pressure-and-density, maps every kind to its skills, and its four stages open the four routes',
   act && act.sport === 'ski' && act.status === 'live' && act.home === 'phys1.pressure-and-density' && Object.keys(kinds).every(k => act.tracking.questions[k] && act.tracking.questions[k].length)
     && JSON.stringify(Object.values(act.stages).map(s => s.route)) === JSON.stringify(['air', 'blade', 'line', 'squeeze']) && ALL15.every(s => act.skills.includes(s)), act && Object.values(act.stages));
 ok('Question kinds: every lesson item, the four practice kinds and the 12 final ids, all lowercase (B4)',
@@ -305,7 +305,7 @@ const vs = SPACES.filter(s => s.lab === 'float' && s.route !== 'start');   // (a
 ok('Four video spaces, one per lesson, after flt-ai-1, flt-bl-1, flt-ln-1, flt-sq-1, under fluids-and-hydraulics (B4)',
   vs.length === 4 && vs.map(s => s.after).join() === 'flt-ai-1,flt-bl-1,flt-ln-1,flt-sq-1' && vs.every(s => s.unit === 'fluids-and-hydraulics') && vs.every(s => main.includes(`'${s.after}'`)) && /videoSpaces\('float'\)/.test(read('main.js')));
 // Missions (A9)
-ok('Four missions with the spec’s badges, and the final is Snow Lab Analyst', Q.MISSIONS.map(m => m.badge).join() === 'Snow Reader,Blade Raiser,Line Reader,Squeeze Tracer' && /title: 'Snow Lab Analyst'/.test(main));
+ok('Four missions with the spec’s badges, and the final is the Unit 8 Final', Q.MISSIONS.map(m => m.badge).join() === 'Density and Pressure,Pascal’s Principle and Hydraulics,Fluid Statics, Altitude, and Buoyancy,Fluid Flow and Damping' && /title: 'Unit 8 Final'/.test(main));
 // The patterns from earlier reviews: one item at a time, samples wait for their items and the saved answer
 ok('I1: each knowledge check and independent practice opens after the lesson’s last guided item', [['flt-ai-4', 'ai-abs'], ['flt-bl-4', 'bl-net'], ['flt-ln-4', 'ln-ice'], ['flt-sq-5', 'sq-air-snow']].every(([id, last]) => new RegExp(`kc\\(ctx, '${id}', \\[[^\\]]*\\], '${last}'\\)`).test(main))
   && ['ai-abs', 'bl-net', 'ln-ice', 'sq-air-snow'].every(last => new RegExp(`'Independent practice', '[^']+', gate\\(ctx, \\['${last}'\\], LATE`).test(main)) && /gate\(ctx, \[last\], LATE/.test(main));
@@ -325,5 +325,5 @@ ok('No spec reference codes (A1–A13) in anything a student reads', !/\(A\d+\)|
 ok('Lesson times 35 minutes each', Q.MISSIONS.map(m => m.minutes).join() === '35,35,35,35');
 ok('The kit names no lab: Float’s names are in check-site’s kit-coupling list', /learning-lab\\\/float\|float\\\.js\|snow lab notebook\|snow lab analyst\|tavi okafor\|juno arkell/.test(rootRead('scripts/check-site.mjs')));
 
-console.log(`\nFloat: ${pass} passed, ${fail} failed`);
+console.log(`\nFluids, Pressure, and Hydraulics (float): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

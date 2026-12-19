@@ -84,3 +84,9 @@ learning-lab/jump-trajectory-lab/
 node scripts/test-jump-lab.mjs      # model, forms, every generated problem, checking, progress
 node scripts/check-site.mjs         # isolation, curriculum placement, Classes up to date
 ```
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId `jump-trajectory-lab` are unchanged.
+
+- Lab: Jump Trajectory Lab → **Graphing Quadratics Lab** (it covers part of Algebra 1 Unit 8, so it is named by its topic). Its learning modules and six missions are tasks, not lessons, and keep their plain names.

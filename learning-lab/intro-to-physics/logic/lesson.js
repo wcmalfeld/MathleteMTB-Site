@@ -182,22 +182,22 @@ export const DESIGN = {
 // (the course map in content/classes/physics.mjs); LIVE says where the live ones are.
 export const BRANCHES = [
   { id: 'mechanics', name: 'Mechanics', studies: 'Motion, forces and how objects behave.', mtb: ['Accelerating down a trail', 'Newton’s laws', 'Jump trajectories', 'Cornering', 'Momentum', 'Suspension'],
-    q: 'Why does a heavier rider need more force to speed up?', labs: [['trail-speed-lab', 'Trail Speed Lab'], ['jump-lab', 'Jump Lab'], ['berm-lab', 'Berm Lab'], ['force-lab', 'MTB Force Lab'], ['impact-lab', 'MTB Impact Lab']] },
+    q: 'Why does a heavier rider need more force to speed up?', labs: [['frame-by-frame', 'Kinematics: The Science of Motion'], ['jump-lab', 'Projectile Motion Lab'], ['force-lab', 'Force Simulator'], ['berm-lab', 'Banked Turns Lab'], ['two-bodies', 'Momentum, Impulse, and Collisions']] },
   { id: 'energy', name: 'Energy & thermodynamics', studies: 'Energy, work, power, heat, and how energy moves.', mtb: ['Descending a mountain', 'Climbing', 'Braking', 'Suspension energy', 'Heat from friction'],
-    q: 'How many watts does it take to get up a climb?', labs: [['trail-energy-lab', 'Trail Energy Lab'], ['power-lab', 'MTB Power Lab'], ['brake-heat-lab', 'Brake Heat Lab']] },
+    q: 'How many watts does it take to get up a climb?', labs: [['speed-without-pedals', 'Work, Energy, and Power'], ['hot-rotor', 'Thermal Physics']] },
   { id: 'rotation', name: 'Rotational mechanics', studies: 'Things that spin, and the forces and torques that turn them.', mtb: ['Wheels', 'Cranks and chainrings', 'Cassettes', 'Brake rotors', 'The drivetrain'],
-    q: 'Why does an easy gear make climbing feel lighter but slower?', labs: [['wheel-gear-lab', 'Wheel & Gear Lab']] },
+    q: 'Why does an easy gear make climbing feel lighter but slower?', labs: [['assist-mode', 'Rotation, Torque, and Mechanical Advantage']] },
   { id: 'fluids', name: 'Fluid mechanics', studies: 'Liquids and gases: pressure and flow.', mtb: ['Hydraulic brakes', 'Suspension oil', 'Air springs', 'Tire pressure', 'Air resistance'],
-    q: 'How does a light squeeze on a lever stop a whole bike?', labs: [['hydraulic-brake-lab', 'Hydraulic Brake Lab']] },
+    q: 'How does a light squeeze on a lever stop a whole bike?', labs: [['glacier-to-valley', 'Fluids, Pressure, and Hydraulics']] },
   { id: 'waves', name: 'Waves & oscillations', studies: 'Repeating motion, vibration and waves.', mtb: ['Suspension bouncing', 'Vibration through the bike', 'Resonance', 'The sound of a bike'],
-    q: 'Why does a fork bounce back, and how fast?', labs: [['suspension-lab', 'Suspension Lab'], ['wave-lab', 'Vibration & Wave Lab']] },
+    q: 'Why does a fork bounce back, and how fast?', labs: [['good-vibrations', 'Oscillations, Waves, and Sound']] },
   { id: 'em', name: 'Electricity & magnetism', studies: 'Charges, circuits, magnetic fields and electromagnetism.', mtb: ['E-bike motors', 'Batteries', 'Speed sensors', 'Bike lights', 'Wireless bike computers'],
-    q: 'How does a magnet on a spoke measure your speed?', labs: [['ebike-battery-lab', 'E-Bike Battery Lab'], ['circuit-lab', 'Circuit Lab'], ['magnetic-motor-lab', 'Magnetic Motor Lab'], ['generator-lab', 'Generator Lab']] },
+    q: 'How does a magnet on a spoke measure your speed?', labs: [['em-lab', 'Electricity and Magnetism']] },
   { id: 'optics', name: 'Optics', studies: 'Light, and how it meets materials, lenses and eyes.', mtb: ['Eyewear', 'Bike lights', 'Reflectors', 'Lenses', 'Action cameras'],
-    q: 'Why do polarized lenses cut glare off a wet trail?', labs: [['light-lens-lab', 'Light & Lens Lab'], ['vision-lab', 'Vision Lab'], ['light-wave-lab', 'Light Wave Lab']] }
+    q: 'Why do polarized lenses cut glare off a wet trail?', labs: [['optics-lab', 'Light and Optics']] }
 ];
 // Live labs, relative to this lesson (check-site.mjs keeps this in step with physics.mjs).
-export const LIVE = { 'jump-lab': '../jump-lab/', 'berm-lab': '../berm-lab/', 'force-lab': '../newtons-laws/#force-lab' };
+export const LIVE = { 'frame-by-frame': '../frame-by-frame/', 'jump-lab': '../jump-lab/', 'force-lab': '../newtons-laws/#force-lab', 'berm-lab': '../berm-lab/', 'two-bodies': '../two-bodies/', 'speed-without-pedals': '../speed-without-pedals/', 'hot-rotor': '../hot-rotor/', 'assist-mode': '../assist-mode/', 'glacier-to-valley': '../glacier-to-valley/', 'good-vibrations': '../good-vibrations/' };
 
 // Physics Detective (PRD 11): pick at least one concept for each stage.
 export const DETECTIVE_STAGES = [
@@ -242,7 +242,7 @@ export const QUESTIONS = {
   // Section 4
   ...Object.fromEntries(Object.keys(SYSTEMS).map(id => [id, { type: 'system', ideas: ['systems'], prompt: SYSTEMS[id].question }])),
   'model-simplify': { type: 'multi', ideas: ['models'], prompt: 'Which factors did the simplified model leave out to make the jump easier to study?' },
-  'model-why': { type: 'choice', ideas: ['models'], prompt: 'Jump Lab ignores air resistance. Is that a mistake?',
+  'model-why': { type: 'choice', ideas: ['models'], prompt: 'The Projectile Motion Lab ignores air resistance. Is that a mistake?',
     options: [ch('a', 'Yes: a model should include everything', false, 'A model that includes everything is as complicated as the real world, and no easier to understand.', 'perfect-model'),
       ch('b', 'No: it’s a choice that makes the problem manageable, and we should know when it matters', true, 'Exactly: every model simplifies. The skill is knowing what was left out and when it starts to matter.'),
       ch('c', 'No: air resistance doesn’t exist on a bike', false, 'It does: you feel it on every fast descent. The model chooses to leave it out.')],
@@ -289,8 +289,8 @@ export const QUESTIONS = {
     options: [ch('a', 'Optics', false, 'Optics is about light.'), ch('b', 'Fluid mechanics', true, 'Hydraulic brakes push pressure through fluid.'), ch('c', 'Astronomy', false, 'Astronomy studies space.'), ch('d', 'Wave optics', false, 'That’s light as a wave.')],
     solution: 'Hydraulic brakes transmit pressure through brake fluid: fluid mechanics.' },
   // Final challenge
-  'detective-stages': { type: 'detective', ideas: ['phenomena', 'physics-of-the-bike'], prompt: 'Physics Detective: identify at least one physics concept at each stage of your ride.' },
-  'detective-writeup': { type: 'writeup', ideas: ['investigation', 'phenomena'], prompt: 'Physics Detective: identify, investigate, predict, explain and reflect.' }
+  'detective-stages': { type: 'detective', ideas: ['phenomena', 'physics-of-the-bike'], prompt: 'Final challenge: identify at least one physics concept at each stage of your ride.' },
+  'detective-writeup': { type: 'writeup', ideas: ['investigation', 'phenomena'], prompt: 'Final challenge: identify, investigate, predict, explain and reflect.' }
 };
 export const CHECK_IDS = Object.keys(QUESTIONS).filter(id => QUESTIONS[id].check);
 export function questionKinds() { return Object.fromEntries(Object.entries(QUESTIONS).map(([id, q]) => [id, q.ideas])); }
@@ -344,8 +344,8 @@ export const SECTIONS = [
       { t: 'law', name: 'Scientific model', text: 'A model is a simplified representation of a real system that helps explain or predict how it behaves.' },
       { t: 'cards', items: [
         { h: 'Visual', text: 'A trail map is a model of a real trail.' }, { h: 'Diagram', text: 'A free-body diagram shows the forces on a rider.' },
-        { h: 'Mathematical', text: 'An equation predicts how a rider speeds up.' }, { h: 'Computer', text: 'Jump Lab, Berm Lab and the MTB Force Lab are models you can run.' }] },
-      { t: 'p', text: 'The real world is complicated: a bike has flexing parts, changing forces and constant interactions. So physicists keep the variables that matter and make simplifying assumptions about the rest. Jump Lab treats you as a projectile after the lip: forward motion plus gravity, no air drag, no body movement. It doesn’t describe every detail of a real jump, but it explains the important relationships.' },
+        { h: 'Mathematical', text: 'An equation predicts how a rider speeds up.' }, { h: 'Computer', text: 'The Projectile Motion Lab, the Banked Turns Lab and the Force Simulator are models you can run.' }] },
+      { t: 'p', text: 'The real world is complicated: a bike has flexing parts, changing forces and constant interactions. So physicists keep the variables that matter and make simplifying assumptions about the rest. The Projectile Motion Lab treats you as a projectile after the lip: forward motion plus gravity, no air drag, no body movement. It doesn’t describe every detail of a real jump, but it explains the important relationships.' },
       { t: 'note', kind: 'key', title: 'Every model has limits', text: 'Ask of any model: what does it explain, what does it assume, what does it leave out, and when might it become less accurate?' },
       { t: 'activity', id: 'model-compare' },
       { t: 'ask', q: 'model-why' },
@@ -383,7 +383,7 @@ export const SECTIONS = [
       { t: 'ask', q: 'branch-match' },
       { t: 'p', text: 'And the language all of them share is mathematics. Equations let physicists describe a relationship precisely and predict what will happen. That’s where the next module, the Mathematics Review, picks up.' }
     ] },
-  { id: 'check', n: 7, title: 'Knowledge check and final challenge', navTitle: 'Check and challenge', minutes: 7, hook: 'Become a physics detective.',
+  { id: 'check', n: 7, title: 'Knowledge check and final challenge', navTitle: 'Check and challenge', minutes: 7, hook: 'Spot the physics in a whole ride.',
     graded: [...CHECK_IDS, 'detective-stages', 'detective-writeup'],
     blocks: [{ t: 'activity', id: 'knowledge-check' }, { t: 'activity', id: 'physics-detective' }, { t: 'activity', id: 'mastery' }] }
 ];
@@ -409,7 +409,7 @@ export function mastery(P) {
     { id: 'ride', label: 'The ride explored: all seven stages', met: P.done('ride-stages'), review: ['the-ride'] },
     { id: 'check', label: 'At least 70% on the knowledge check (right first try)', met: !!best && best.right / best.total >= PASS_CHECK,
       detail: best ? `Best: ${best.right} of ${best.total}` : 'Not finished yet', review: ['what-is-physics', 'systems-models', 'investigating'] },
-    { id: 'detective', label: 'The Physics Detective challenge complete', met: P.done('detective-stages') && P.done('detective-writeup'), review: ['the-ride'] }
+    { id: 'detective', label: 'The final challenge complete', met: P.done('detective-stages') && P.done('detective-writeup'), review: ['the-ride'] }
   ];
   return { mastered: criteria.every(c => c.met), criteria, best };
 }

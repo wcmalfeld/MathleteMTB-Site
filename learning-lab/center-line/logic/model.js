@@ -17,7 +17,7 @@ export const S = x => show(q(x)).replace(/^-/, '−');                      // e
 export const num = x => Number(q(x));
 
 // ---------------------------------------------------------------- the shop (fictional)
-export const SHOP = { name: 'Fennwick Cycle Works', mechanic: 'Rue Okonjo', role: 'inspection tech', report: 'Inspection Report' };
+export const SHOP = { name: 'Fennwick Cycle Works', mechanic: 'Rue Okonjo', role: 'inspection tech', report: 'Unit 2 Report' };
 
 // ---------------------------------------------------------------- disclaimers (spec B6, word for word)
 export const FICTION_NOTE = 'The shop, its frames and its inspection log are made up for this lab.';

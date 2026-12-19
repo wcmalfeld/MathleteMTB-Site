@@ -84,3 +84,17 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql` (the 83 `cycle-coun
 - **Wiring:** `content/classes/activities.mjs`, `content/classes/curriculum.mjs` (hooks), `supabase/rewards.sql`, `scripts/check-site.mjs`, `curriculum/mtb-research/used-concepts.md`.
 - **Generated:** `classes/` and `ski/classes/` (Algebra 2 pages), `index.html`, `supabase/curriculum.sql`, `supabase/catalog.sql`, `teacher-curriculum/algebra-2/index.html`, and the knowledge base's generated files.
 - **Tests:** `scripts/test-cycle-count.mjs` (53 checks).
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons and badges their topics' names). Ids, routes, question ids and the `cycle-count` event prefix are unchanged; the fictional Kestrel Ridge eMTB Tours and Jo Okafor stay as the setting.
+
+| Was | Now |
+|---|---|
+| Cycle Count: The Kestrel Ridge Battery Log | Sequences and Series |
+| Lesson 1: Lap by Lap (badge Lap Planner) | Lesson 1: Arithmetic Sequences (badge Arithmetic Sequences) |
+| Lesson 2: Hundreds of Charges (badge Fade Tracker) | Lesson 2: Geometric Sequences (badge Geometric Sequences) |
+| Lesson 3: Lifetime Energy (badge Lifetime Analyst) | Lesson 3: Series (badge Series) |
+| Lesson 4: The Fleet Log (badge Sigma Scribe) | Lesson 4: Summation Notation (badge Summation Notation) |
+| Final: Fleet Battery Certified | Unit 8 Final (done: “Unit 8 Final passed”) |
+| Battery Life Card | Unit 8 Report |

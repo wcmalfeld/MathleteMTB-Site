@@ -165,3 +165,13 @@ The real-Chrome run-through passed **39/39**. It covered:
 - phone width on every page
 
 After the kit change, the Unit 1 (57) and Unit 2 (46) run-throughs and the 10-lab smoke test were re-run, and all pass.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId `slope-lab` are unchanged.
+
+- Lab: Map the Line (the MTB Ride Data Lab) → **Linear Relationships**
+- Stages (title, short name and badge are now the topic name): Scout the Mountain / Trail Scout → **Coordinate Plane**; Plot Your Line / GPS Mapper → **Graphing Ordered Pairs**; Measure the Grade / Grade Analyst → **Slope and Rate of Change**; Read the Terrain / Terrain Reader → **Positive and Negative Slope**; Analyze Rider Data / Ride Data Analyst → **Linear Relationships**; Find Your Flow / Flow Master → **Proportional Relationships**
+- Final: The Ultimate Ride Analysis Challenge (“Certified ride analyst”) → **Unit 3 Final** (“Unit 3 Final passed”)
+- Report: The Ride Data Report → **Unit 3 Report**
+- “The original Slope Lab practice bank” → “The original slope practice bank”

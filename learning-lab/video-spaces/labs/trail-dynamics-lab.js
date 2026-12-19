@@ -1,4 +1,4 @@
-// Media spaces in Trail Dynamics Lab (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Quadratic Functions (trail-dynamics-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'trail-dynamics-lab', sport: 'mtb',
   spaces: [

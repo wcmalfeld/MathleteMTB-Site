@@ -146,3 +146,13 @@ After pulling, re-run these in the Supabase SQL Editor:
 ## After the review
 
 The review (`lesson-specifications/reports/physics-u9-thermal-physics-review.md`) found the cooling bench's speed control misleading (B1), along with four other important findings and 11 nits. All the fixes were approved on 2026-12-14 and applied. The spec changes are recorded as Addendum 1 in the spec, and the results are appended to the review.
+
+## Naming (2026-12-18)
+
+Plain curriculum names (owner rule): display text only; ids, routes, question ids and the `hot-rotor` gameId are unchanged.
+
+- Lab: Hot Rotor → **Thermal Physics** (Physics Unit 9)
+- Lessons and badges (each badge = its lesson's topic): The Readout / Scale Reader → **Temperature, Heat, and Thermal Energy**; One Hard Stop / Heat Counter → **Specific Heat**; Cool Down / Cooling Designer → **Heat Transfer**; Cold Start / Gas Law Mechanic → **Gas Laws and the First Law**; One Way Down / One-Way Thinker → **Efficiency and Entropy**
+- Final: Heat Mechanic → **Unit 9 Final**
+- Report: Heat Sheet → **Unit 9 Report**
+- References to "Glacier to Valley" in the lab now say "Unit 8". The story (Ardoise Racing, the same race) is unchanged.

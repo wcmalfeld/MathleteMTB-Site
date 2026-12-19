@@ -117,7 +117,7 @@ function rotatePage(ctx) {
         'After a quarter turn of the wheel, that slot corner is up near the top of the rotor.'), sim('Turntable', turntable(ctx)), notes(STAR_FACT, SETUP_NOTE), ctx.note('key', 'every 60°', 'The bolts repeat every 60°, the Sweep’s slots every 30°, and 90° matches neither.'),
           Qs(ctx, ['ro-quarter-bolt'])] })),
     act(ctx, 'ht-o-3', 'Activity', 'The bolt at 60° and the turn rules',
-      wb(ctx, 'bolt60'), el('p', { class: 'ls-small ht-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#special' }, 'Panel Point, 30-60-90 triangles'), '.'), boltTable(),
+      wb(ctx, 'bolt60'), el('p', { class: 'ls-small ht-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#special' }, 'Triangles, 30-60-90 triangles'), '.'), boltTable(),
       Qs(ctx, ['ro-b2', 'ro-rule-90', 'ro-rule-180', 'ro-rule-270', 'ro-classic', 'ro-star', 'ro-maps-onto', 'ro-sym-angle', 'ro-sweep-angle', 'ro-turns']), notes(CENTER_LOCK)),
     kc(ctx, 'ht-o-4', ['kc-ro-1', 'kc-ro-2', 'kc-ro-3']),
     act(ctx, 'ht-o-5', 'Independent practice', 'New quarter turns', practiceBox()),

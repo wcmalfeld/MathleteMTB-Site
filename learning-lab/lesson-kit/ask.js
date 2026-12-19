@@ -46,10 +46,10 @@ const spoken = (text, speak) => { const s = speak && typeof text === 'string' ? 
 const optText = (op, speak) => (op.said ? voiced(op.text, op.said) : el('span', null, spoken(op.text, speak)));
 const digitsFor = tol => (tol >= 1 ? 0 : tol >= 0.1 ? 1 : 2);
 
-// Several quantities: a box left empty, unreadable or without its unit is explained and nothing is counted.
+// Several quantities: a box left empty, unreadable, without its unit or in a unit it mustn't be typed in is explained and nothing is counted.
 function checkQuantities(fields, ans) {
   const each = fields.map(f => ({ id: f.id, label: f.label, ...checkQuantity(f, (ans || {})[f.id]) }));
-  const open = ['empty', 'no-unit', 'unreadable'].map(c => each.find(e => e.code === c)).find(Boolean);
+  const open = ['empty', 'no-unit', 'other-unit', 'unreadable'].map(c => each.find(e => e.code === c)).find(Boolean);
   if (open) return { correct: false, code: open.code, fields: each, message: open.code === 'empty' && each.length > 1 ? 'Fill in every box first, with its unit.' : (each.length > 1 ? open.label + ': ' : '') + open.message };
   const firstWrong = each.find(e => !e.correct);
   return { correct: !firstWrong, fields: each, code: firstWrong ? firstWrong.code : 'correct', message: firstWrong ? firstWrong.message : null };
@@ -154,8 +154,8 @@ export function ask(q, o) {
     lock = () => { input.readOnly = true; if (tiles) tiles.querySelectorAll('button').forEach(b => { b.disabled = true; }); };
     answerText = v => String(v || '').trim();
   } else if (q.type === 'quantity') {
-    // One box, or several (q.fields: [{ id, label, answer, unit, kind, traps, tolerance, expect, show }]), each a number with its unit (kind: 'torque' for an N·m torque).
-    const fields = q.fields || [{ id: 'v', label: q.label || 'Your answer, with its unit', answer: q.answer, unit: q.unit, kind: q.kind, traps: q.traps, tolerance: q.tolerance, expect: q.expect, show: q.show }];
+    // One box, or several (q.fields: [{ id, label, answer, unit, kind, traps, tolerance, expect, show, only }]), each a number with its unit (kind: 'torque' for an N·m torque; only: the units it must be typed in).
+    const fields = q.fields || [{ id: 'v', label: q.label || 'Your answer, with its unit', answer: q.answer, unit: q.unit, kind: q.kind, traps: q.traps, tolerance: q.tolerance, expect: q.expect, show: q.show, only: q.only }];
     const inputs = {}, grid = el('div', { class: 'ls-fields ls-quantities' });
     fields.forEach(f => {
       const iid = uid('q'), hid = uid('qh'), pid = uid('qp'), key = unitOf(f.unit);
@@ -173,7 +173,7 @@ export function ask(q, o) {
     lock = () => Object.values(inputs).forEach(i => { i.readOnly = true; });
     answerText = v => fields.map(f => (fields.length > 1 ? f.label + ': ' : '') + ((v[f.id] || '').trim() || '—')).join('; ');
     marks = res => (res.fields || []).forEach(f => {
-      const m = grid.querySelector(`[data-for="${f.id}"]`), open = ['empty', 'unreadable', 'no-unit'].includes(f.code);
+      const m = grid.querySelector(`[data-for="${f.id}"]`), open = ['empty', 'unreadable', 'no-unit', 'other-unit'].includes(f.code);
       m.textContent = open ? '' : f.correct ? '✓ right' : '✗ not yet';
       m.className = 'ls-mark ' + (f.correct ? 'is-right' : open ? '' : 'is-wrong');
       inputs[f.id].setAttribute('aria-invalid', f.correct || open ? 'false' : 'true');
@@ -273,7 +273,7 @@ export function ask(q, o) {
     const ans = read();
     const res = grade(ans);
     marks(res);
-    if (res.code === 'empty' || res.code === 'unreadable' || res.code === 'no-unit' || (res.fields && res.fields.some(f => f.code === 'unreadable'))) {
+    if (res.code === 'empty' || res.code === 'unreadable' || res.code === 'no-unit' || res.code === 'other-unit' || (res.fields && res.fields.some(f => f.code === 'unreadable'))) {
       return say('info', res.message || (res.fields || []).map(f => f.message).find(Boolean) || 'Fill in every answer first.');
     }
     if (res.fields && res.fields.some(f => f.code === 'empty')) return say('info', 'Fill in every box first.');

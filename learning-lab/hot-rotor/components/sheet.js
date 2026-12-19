@@ -44,7 +44,7 @@ export function heatSheet(ctx, cert) {
     el('div', { class: 'hr-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${STORY.first}’s race file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.team} · team mechanic`), el('h2', { class: 'ls-h2' }, `${STORY.report}: where the descent’s energy goes`),
-      el('p', { class: 'ls-small' }, cert ? `Heat Mechanic: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 9 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'hr-sp-question' },
       el('p', { class: 'ls-p' }, voice(`${STORY.first} asked: how hot does the rotor get on the way down, where does the heat go, what does the cold do to the tire, and could any of it come back? ${STORY.rider} and the bike: ${MASS} kg (model). Start ${H_TOP.toLocaleString('en-US')} m, finish ${H_VAL.toLocaleString('en-US')} m (F17).`)),
       el('p', { class: 'ls-small ms-mono' }, voice(`Front ring ${M_RING.toFixed(3)} kg of steel · front share ${Math.round(SPLIT * 100)}% · one stop from ${V_STOP} m/s · tire set to ${SET} kPa gauge in a ${T_TENT} °C tent (model values).`)),

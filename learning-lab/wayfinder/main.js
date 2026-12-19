@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Wayfinder', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Quadrilaterals and Polygons', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('wayfinder'), { ...acct, onPage: videoSpaces('wayfinder'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Properties of Quadrilaterals', href: '../../classes/geometry/properties-of-quadrilaterals/' }, { label: 'Wayfinder' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Properties of Quadrilaterals', href: '../../classes/geometry/properties-of-quadrilaterals/' }, { label: 'Quadrilaterals and Polygons' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['wayfinder']) : Promise.resolve({})).then(start, () => start({}));

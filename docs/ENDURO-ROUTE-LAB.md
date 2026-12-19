@@ -105,3 +105,17 @@ The real-Chrome run-through (38 checks) covered:
 - the report
 - reload
 - phone width on every page
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topics' names). Ids, routes, question ids and the `enduroroute` event prefix are unchanged.
+
+| Was | Now |
+|---|---|
+| Enduro Route Intelligence Lab | Rational and Radical Functions |
+| Mission 1: Beat the clock | Mission 1: Rational Equations |
+| Mission 2: The stage timing console | Mission 2: Rational Expressions, Graphs and Asymptotes |
+| Mission 3: Survey the line | Mission 3: Radical Equations |
+| Mission 4: Wheel geometry lab | Mission 4: Radical Functions |
+| The Final Route Analysis (done: “Enduro route analyst”) | Unit 6 Final (done: “Unit 6 Final passed”) |
+| Lab report | Unit 6 Report |

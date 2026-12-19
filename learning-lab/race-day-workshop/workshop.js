@@ -136,7 +136,7 @@ export const LAB = {
     lede: 'You’ve joined the technical crew for an upcoming enduro race. The rider is ready, the bike is almost dialed, and the stage is waiting.',
     body: 'But before the team heads out, there are a few problems to solve. Your job: use mathematics to get the team race-ready.',
     enter: 'Enter the workshop →', back: 'Back to the workshop →',
-    meta: '20–25 minutes · three missions and a final certification · progress saves on this device',
+    meta: '20–25 minutes · three missions and the Unit 1 Final · progress saves on this device',
     art: () => photoFigure({ src: PHOTO('enduro-rider.jpg'), alt: 'An enduro rider in a full-face helmet riding a rocky line through a pine forest', width: 1280, height: 852, hero: true })
   },
   board: {

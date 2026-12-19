@@ -53,8 +53,8 @@ const WRITTEN_IN_REPORT = [['audit-rec', 'Consistency recommendation'], ['scan-d
 export function analystReport(ctx, missions, cert) {
   const P = ctx.progress, got = earnedBadges(P, missions), nid = uid('an');
   const name = el('input', { class: 'ls-input', id: nid, maxlength: 60, value: P.getData('analyst', '') || '', placeholder: 'Your name' });
-  const who = el('span', null, (P.getData('analyst', '') || 'Race Intelligence Analyst'));
-  name.addEventListener('input', () => { who.textContent = name.value.trim() || 'Race Intelligence Analyst'; });
+  const who = el('span', null, (P.getData('analyst', '') || 'Team analyst'));
+  name.addEventListener('input', () => { who.textContent = name.value.trim() || 'Team analyst'; });
   name.addEventListener('change', () => P.setData('analyst', name.value.trim(), true));
   const SA = summary(RIDERS[0].times), SB = summary(RIDERS[1].times);
   const sec = (id, t, body) => el('section', { class: 'spr-rep-sec' + (got.has(id) ? '' : ' is-locked') }, el('p', { class: 'spr-rep-t' }, t), got.has(id) ? body : el('p', { class: 'ls-small' }, 'Complete this mission to add it to the report.'));
@@ -62,7 +62,7 @@ export function analystReport(ctx, missions, cert) {
   const brief = BRIEFING.map(([id, prompt]) => [prompt, wr(id)]).filter(([, t]) => t);
   const done = cert && cert.at ? new Date(cert.at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : null;
   return el('div', { class: 'spr-report' },
-    el('div', { class: 'spr-rep-head' }, el('p', { class: 'spr-team' }, TEAM.toUpperCase()), el('p', { class: 'spr-rep-h' }, 'RACE INTELLIGENCE REPORT'), el('p', { class: 'ls-small' }, 'Prepared by ', who, ` for ${DIRECTOR}.`)),
+    el('div', { class: 'spr-rep-head' }, el('p', { class: 'spr-team' }, TEAM.toUpperCase()), el('p', { class: 'spr-rep-h' }, 'UNIT 9 REPORT'), el('p', { class: 'ls-small' }, 'Prepared by ', who, ` for ${DIRECTOR}.`)),
     el('div', { class: 'ls-field spr-noprint' }, el('label', { for: nid }, 'Analyst name (saved on this device only)'), name),
     el('div', { class: 'spr-rep-grid' },
       sec('audit', 'Consistency comparison', el('div', null, tableEl([['Mean', N(SA.mean), N(SB.mean)], ['Median', N(SA.median), N(SB.median)], ['Range', N(SA.range), N(SB.range)], ['IQR', N(SA.iqr), N(SB.iqr)]], ['Seconds', 'Rider A', 'Rider B']),
@@ -78,9 +78,9 @@ export function analystReport(ctx, missions, cert) {
     brief.length || WRITTEN_IN_REPORT.some(([id]) => wr(id)) ? el('div', null, WRITTEN_IN_REPORT.filter(([id]) => wr(id)).map(([id, t]) => el('p', null, el('b', null, t + ': '), wr(id))),
       brief.length ? el('ol', { class: 'spr-rep-brief' }, brief.map(([p, t]) => el('li', null, el('b', null, p + ' '), t))) : null)
       : el('p', { class: 'ls-small' }, 'Your written answers and race briefing will appear here as you complete them.'),
-    el('div', { class: 'spr-cert' + (cert ? ' is-on' : '') }, el('p', { class: 'spr-cert-h' }, cert ? 'CERTIFIED RACE INTELLIGENCE ANALYST' : 'Certification not yet passed'),
-      el('p', null, el('b', null, 'Analyst: '), who), el('p', null, el('b', null, 'Module: '), 'The Split Report: MTB Race Intelligence Lab (Algebra 1, Data and Statistics)'),
-      done ? el('p', null, el('b', null, 'Completed: '), done) : null, cert ? el('p', null, el('b', null, 'Certification score: '), `${cert.right} of ${cert.total}`) : null,
+    el('div', { class: 'spr-cert' + (cert ? ' is-on' : '') }, el('p', { class: 'spr-cert-h' }, cert ? 'UNIT 9 FINAL PASSED' : 'Unit 9 Final not yet passed'),
+      el('p', null, el('b', null, 'Analyst: '), who), el('p', null, el('b', null, 'Module: '), 'Data and Statistics (Algebra 1, Unit 9)'),
+      done ? el('p', null, el('b', null, 'Completed: '), done) : null, cert ? el('p', null, el('b', null, 'Unit 9 Final score: '), `${cert.right} of ${cert.total}`) : null,
       el('ul', { class: 'spr-badges' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-earned' : '' }, (got.has(m.id) ? '★ ' : '☆ ') + m.badge)))),
     el('div', { class: 'ls-actions spr-noprint' }, button('Print or save as PDF', () => window.print(), 'ls-btn--primary')),
     el('p', { class: 'ls-small' }, DATA_NOTE), el('p', { class: 'ls-small' }, MODEL_NOTE));

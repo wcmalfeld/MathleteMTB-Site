@@ -139,3 +139,14 @@ From the retrospective review (`lesson-specifications/reports/project-evolve-rev
 - **Badges already earned are kept** (owner decision a): `LAB.migrate` (`keepEarlierBadges`) records stages complete under `LEGACY_STAGES` and their practice sheet, and `mission.kept` counts them.
 
 After it: re-run `supabase/curriculum.sql` (the new kinds' skills). `catalog.sql` and `rewards.sql` are unchanged.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topic's). Ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Project Evolve (the MTB Innovation Lab) → **Exponents and Exponential Relationships**
+- Stages: Prototype Design Lab → Exponent Rules; Engineering Test Lab → Scientific Notation; Product Launch → Exponential Growth; The Used Market → Exponential Decay (the dashboard's phase names follow)
+- Badges: Prototype Designer, Test Engineer, Product Launch Manager, Market Analyst → the stage's topic name
+- Final: MTB Product Innovation Certification → **Unit 6 Final** ("Certified MTB Product Innovation Engineer" → "Unit 6 Final passed")
+- Report: Product Lifecycle Report → **Unit 6 Report**
+- Kept as story: Northline Cycles, Project Switchback, the roles (product design engineer, test technician, …).

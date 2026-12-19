@@ -30,9 +30,9 @@ export function venueMapSheet(ctx, cert) {
   const P = ctx.progress, A = (id, unit) => cell(saved(P, id), unit), done = id => { const r = P.question(id); return r && r.correct ? 'proved' : r && r.attempts ? 'not yet complete' : 'not answered yet'; };
   return el('article', { class: 'lm-vms' },
     el('div', { class: 'lm-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print the Venue Map Sheet', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 9 Report', () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.org} · junior mapper`), el('h2', { class: 'ls-h2' }, `${CREW.sheet}: ${CREW.venue} ${CREW.race}`),
-      el('p', { class: 'ls-small' }, cert ? `Venue Mapper: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 9 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('div', { class: 'lm-vms-top' }, el('div', { class: 'lm-vms-map' }, mapSvg({ width: 420, label: 'The venue map, with the lap, the cut-through, the start box, the finish zone and the crossings.' })),
       el('div', { class: 'lm-vms-grid' },
         block('The map', [row('Map lap', A('d-lap', 'm')), row('Short-track loop', A('d-xcc', 'm')), row('Start box perimeter', A('d-box', 'm'))]),

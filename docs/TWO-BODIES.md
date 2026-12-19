@@ -163,3 +163,12 @@ Re-run these in the Supabase SQL Editor:
   - 390 px width (no sideways scroll, labelled controls, 44 px targets)
   - keyboard focus on the drop bench
   - the Hop Report printed to one Letter page
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
+
+- Lab: Two Bodies → **Momentum, Impulse, and Collisions** (Physics Unit 5)
+- Lessons (badge = lesson name): Two Momenta (Momentum Mapper) → Momentum and Impulse; Drop Test (Impact Reader) → Impact Time and Force; Push and Pull (Pull Reconstructor) → Conservation of Momentum; Clear the Box (Box Clearer) → Center of Mass
+- Final: Two-Body Analyst → Unit 5 Final
+- Report: Hop Report → Unit 5 Report

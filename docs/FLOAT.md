@@ -107,3 +107,17 @@ The review rated the lab FAIL (one blocker: rounded ski widths in the "New footp
 - The three Lesson 4 drawings are described in words.
 
 `test-float.mjs` reads the addendum.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name (the Ski wording where Mathlete Ski has its own), and badges, finals and reports plain names. Ids, routes, question ids, storage keys and window.Float are unchanged; the setting (the Snow Lab, Tavi's snowcat, Juno, the snowmaking line) is kept.
+
+| | Old | New |
+|---|---|---|
+| Lab | Float | Fluids, Pressure, and Hydraulics |
+| Lesson 1 (and badge) | Mostly Air (Snow Reader) | Density and Pressure |
+| Lesson 2 (and badge) | The Blade (Blade Raiser) | Pascal’s Principle and Hydraulics |
+| Lesson 3 (and badge) | The Line (Line Reader) | Fluid Statics, Altitude, and Buoyancy |
+| Lesson 4 (and badge) | The Squeeze (Squeeze Tracer) | Fluid Flow and Damping |
+| Final | Snow Lab Analyst | Unit 8 Final |
+| Report | Snow Lab Notebook | Unit 8 Report |

@@ -78,6 +78,9 @@ for (const l of SPEC.split('\n')) {
 // Spec addendum 1 (2026-12-17) replaces the prompts of six A7 rows (review F11, N6).
 const ADD1 = rootRead('lesson-specifications/approved/physics/ski-physics-u7-rotation-torque-and-mechanical-advantage-addendum-1.md');
 for (const l of ADD1.split('\n')) { const m = /^\| `([a-z0-9-]+)` \| ([a-z-]+) \| (\w+) \| (\w+) \| (.*?) \| (.*?) \| as A7 \| as A7 \| as A7 \|$/.exec(l); if (m && rows[m[1]]) rows[m[1]].prompt = m[5]; }
+// Plain curriculum names (owner, 2026-12-18): a prompt that named another lab by its old name now names it by its unit.
+const RENAMED = [['(Soft Landings’ model)', '(the Unit 5 lab’s model)']];
+for (const r of Object.values(rows)) for (const [a, b] of RENAMED) r.prompt = r.prompt.split(a).join(b);
 const QQ = Q.QUESTIONS;
 const codes = new Set([...Object.keys(Q.MISCONCEPTIONS), ...Object.keys(Q.KIT_CODES)]);
 const grouped = new Set(Object.values(Q.SLIP_GROUPS).flatMap(gp => gp.codes));
@@ -262,7 +265,7 @@ ok('Every final answer in the four rounds is A10.2’s (to its printed figures)'
 ok('Every final item in every round is well formed', bad.length === 0, bad.slice(0, 8));
 ok('f-ld-choice’s answer differs in every round (60, 75, 90, 50)', new Set(choices).size === 4 && choices.join() === '60,75,90,50', choices);
 ok('The pass mark is 12 of 15 and the final row in rewards.sql lists the 15 ids', Q.PASS_MARK === 12 && Q.FINAL_IDS.length === 15
-  && rootRead('supabase/rewards.sql').includes(`('spin-theory.final', 'spin-theory', 'Spin Theory: Spin Analyst', array[${Q.FINAL_IDS.map(id => `'spin-theory:${id}'`).join(',')}])`));
+  && (r => new RegExp("\\('spin-theory\\.final', 'spin-theory', '[^']*Unit 7 Final', array\\[").test(r) && r.includes(`, array[${Q.FINAL_IDS.map(id => `'spin-theory:${id}'`).join(',')}])`))(rootRead('supabase/rewards.sql')));
 const sameKind = [];
 for (let r = 1; r <= 4; r++) { const F = Q.finalQuestions(r); const qs = Q.FINAL_IDS.map(id => F[id]).filter(x => x.type !== 'choice');
   for (let i = 0; i < qs.length; i++) for (let j = i + 1; j < qs.length; j++) if ((qs[i].unit || '') === (qs[j].unit || '') && (inWin(qs[i].answer, qs[j].answer) || inWin(qs[j].answer, qs[i].answer))) sameKind.push([r, qs[i].id, qs[j].id]); }
@@ -306,7 +309,7 @@ const ALL19 = Object.entries(Q.TOPICS).flatMap(([t, ids]) => ids.map(i => t + '.
 const covered = new Set(Object.values(kinds).flat().map(Q.skillOf));
 ok('The unit’s 19 skills are all tracked by questionKinds()', ALL19.length === 19 && ALL19.every(s => covered.has(s)), ALL19.filter(s => !covered.has(s)));
 const act = ACTIVITIES.find(a => a.id === 'spin-theory');
-ok('activities.mjs: Spin Theory is a live Ski lab at phys1.rotational-dynamics, maps every kind to its skills, and its five stages open the five routes',
+ok('activities.mjs: spin-theory is a live Ski lab at phys1.rotational-dynamics, maps every kind to its skills, and its five stages open the five routes',
   act && act.sport === 'ski' && act.status === 'live' && act.home === 'phys1.rotational-dynamics' && Object.keys(kinds).every(k => act.tracking.questions[k] && act.tracking.questions[k].length)
     && JSON.stringify(Object.values(act.stages).map(s => s.route)) === JSON.stringify(['spin', 'torque', 'drive', 'balance', 'inertia']) && ALL19.every(s => act.skills.includes(s)));
 ok('Question kinds: every lesson item, the Drive Sheet’s two cells, the five practice kinds and the 15 final ids, all lowercase (B4)',
@@ -335,7 +338,7 @@ ok('Five video spaces, one per lesson, after spt-sc-1, spt-pp-1, spt-ld-1, spt-b
   vs.length === 5 && vs.map(s => s.id).join() === 'spin-theory.spin.1,spin-theory.torque.1,spin-theory.drive.1,spin-theory.balance.1,spin-theory.inertia.1' && vs.map(s => s.after).join() === 'spt-sc-1,spt-pp-1,spt-ld-1,spt-bl-1,spt-in-1' && vs.every(s => s.unit === 'rotation-and-torque')
     && vs.every(s => read('spin-theory.js').includes(`'${s.after}'`)));
 // Missions (A9)
-ok('Five missions with the spec’s badges, and the drive mission needs a finished Drive Sheet', Q.MISSIONS.map(m => m.badge).join() === 'Rev Counter,Lever Hand,Drive Reader,Balance Keeper,Spin Theorist'
+ok('Five missions with the spec’s badges, and the drive mission needs a finished Drive Sheet', Q.MISSIONS.map(m => m.badge).join() === 'Rotational Motion,Torque and Levers,Gearboxes and Lift Drives,Static Equilibrium,Rotational Inertia and Angular Momentum'
   && /requires/.test(read('spin-theory.js')) && /driveDone/.test(read('spin-theory.js')));
 
 // ---- Review fixes (review 2026-12-17; spec addendum 1) ----
@@ -373,5 +376,5 @@ ok('N3, N4: the final shows disclaimer 4, the Spin Sheet’s Spin Lab block disc
 ok('N6: no lesson item refers to Tabletop 3', !Object.values(QQ).some(q => /Tabletop/.test(q.prompt)));
 ok('F12: lesson times 50, 35, 65, 35, 50 minutes', Q.MISSIONS.map(m => m.minutes).join() === '50,35,65,35,50');
 
-console.log(`\nSpin Theory: ${pass} passed, ${fail} failed`);
+console.log(`\nRotation, Torque, and Mechanical Advantage (spin-theory): ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -388,10 +388,10 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'bounce', n: 1, title: 'Bounce', short: 'Bounce', minutes: '35', focus: 'Springs and Simple Harmonic Motion', badge: 'Spring Reader', blurb: 'The fork as a spring and a mass: Hooke’s law, the sag, the period of a bounce, its graphs and its energy.', graded: Object.keys(L1) },
-  { id: 'bumps', n: 2, title: 'Bump Run', short: 'Bump Run', minutes: '35', focus: 'Damping and Resonance', badge: 'Resonance Spotter', blurb: 'How a damper ends a bounce, the three kinds of damping, how often evenly spaced bumps push the fork, and the speed where they match it.', graded: Object.keys(L2) },
-  { id: 'spokes', n: 3, title: 'Spoke Song', short: 'Spoke Song', minutes: '35', focus: 'Wave Properties', badge: 'Wave Reader', blurb: 'Wave words, v = fλ, transverse and longitudinal waves, interference, and the standing waves that make a spoke ring.', graded: Object.keys(L3) },
-  { id: 'buzz', n: 4, title: 'Freehub', short: 'Freehub', minutes: '35', focus: 'Sound', badge: 'Sound Tracker', blurb: 'The freehub’s buzz: sound as a pressure wave, pitch from clicks, the decibel scale, and the Doppler shift as Teo rides past.', graded: Object.keys(L4) }
+  { id: 'bounce', n: 1, title: 'Springs and Simple Harmonic Motion', short: 'Springs and Simple Harmonic Motion', minutes: '35', focus: 'Springs and Simple Harmonic Motion', badge: 'Springs and Simple Harmonic Motion', blurb: 'The fork as a spring and a mass: Hooke’s law, the sag, the period of a bounce, its graphs and its energy.', graded: Object.keys(L1) },
+  { id: 'bumps', n: 2, title: 'Damping and Resonance', short: 'Damping and Resonance', minutes: '35', focus: 'Damping and Resonance', badge: 'Damping and Resonance', blurb: 'How a damper ends a bounce, the three kinds of damping, how often evenly spaced bumps push the fork, and the speed where they match it.', graded: Object.keys(L2) },
+  { id: 'spokes', n: 3, title: 'Wave Properties', short: 'Wave Properties', minutes: '35', focus: 'Wave Properties', badge: 'Wave Properties', blurb: 'Wave words, v = fλ, transverse and longitudinal waves, interference, and the standing waves that make a spoke ring.', graded: Object.keys(L3) },
+  { id: 'buzz', n: 4, title: 'Sound', short: 'Sound', minutes: '35', focus: 'Sound', badge: 'Sound', blurb: 'The freehub’s buzz: sound as a pressure wave, pitch from clicks, the decibel scale, and the Doppler shift as Teo rides past.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

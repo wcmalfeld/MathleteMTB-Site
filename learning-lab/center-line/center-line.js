@@ -57,13 +57,13 @@ function badgeNote(ctx, mid) {
 const voiceAll = x => (typeof x === 'string' ? voice(x) : Array.isArray(x) ? x.map(voiceAll) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'contextLabel' || k === 'title' ? v : voiceAll(v)])) : x);
 const wb = (ctx, key) => workbench(ctx, voiceAll(WORKBENCH[key]));
 const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(title, steps.map(voice), voice(meaning));
-const written = (ctx, id) => writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt + ' (Saved for your tutor and printed on the Inspection Report.)', sample: WRITTEN[id].sample });
+const written = (ctx, id) => writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt + ' (Saved for your tutor and printed on the Unit 2 Report.)', sample: WRITTEN[id].sample });
 
 // ================================================================ Lesson 1: The Log
 function logPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'cl-l-1', 'Lesson 1 · the log', 'The log', objectives(ctx, ['Make a conjecture from a pattern in the shop’s log, and say why a pattern alone doesn’t prove it', 'Find the one frame that disproves a conjecture', 'Apply a rule to a reading to reach a conclusion, and spot a conclusion that doesn’t follow']),
+    act(ctx, 'cl-l-1', 'Lesson 1 · logical reasoning', 'Logical Reasoning', objectives(ctx, ['Make a conjecture from a pattern in the shop’s log, and say why a pattern alone doesn’t prove it', 'Find the one frame that disproves a conjecture', 'Apply a rule to a reading to reach a conclusion, and spot a conclusion that doesn’t follow']),
       Pa(HOOKS.log), facts(FACTS.F1, FACTS.F3, FACTS.F4, FACTS.F5, FACTS.F8), wb(ctx, 'inductive'), logDetails(LOG.slice(0, 6), 'The log so far: frames 1–6', true), Qs(ctx, ['lr-pattern', 'lr-conj-1'])),
     act(ctx, 'cl-l-2', 'Activity', 'The log table', wb(ctx, 'counterexample'),
       predict(ctx, 'pattern', { prompt: 'Frames 1–6: every one that passed the gauge had parallel dropouts. Will frames 7–10 keep the pattern?', options: [{ id: 'yes', text: 'Yes, all four', right: false }, { id: 'break', text: 'At least one breaks it', right: true }, { id: 'tell', text: 'Can’t tell until we check', right: false }],
@@ -83,7 +83,7 @@ function logPage(ctx) {
 function rulesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), conv = form(S1, 'converse'), inv = form(S1, 'inverse'), con = form(S1, 'contrapositive');
   const out = [
-    act(ctx, 'cl-r-1', 'Lesson 2 · the rules', 'The rules', objectives(ctx, ['Rewrite a rule in if-then form and name its hypothesis and conclusion', 'Write the converse, inverse and contrapositive of a conditional, and join a true conditional and its true converse into a biconditional', 'Decide whether a conditional is true, and back up “false” with a counterexample']),
+    act(ctx, 'cl-r-1', 'Lesson 2 · conditional statements', 'Conditional Statements', objectives(ctx, ['Rewrite a rule in if-then form and name its hypothesis and conclusion', 'Write the converse, inverse and contrapositive of a conditional, and join a true conditional and its true converse into a biconditional', 'Decide whether a conditional is true, and back up “false” with a counterexample']),
       Pa(HOOKS.rules), facts(FACTS.F3, FACTS.F4, FACTS.F5, FACTS.F6, FACTS.F9), notes(AFFILIATION_NOTE, REPAIR_NOTE), wb(ctx, 'ifthen'), Qs(ctx, ['cs-hyp', 'cs-ifthen-1', 'cs-ifthen-2'])),
     act(ctx, 'cl-r-2', 'Activity', 'The statement builder', wb(ctx, 'forms'),
       predict(ctx, 's1', { prompt: `S1: “${sentence(S1)}” True or false in the log?`, options: [{ id: 't', text: 'True', right: false }, { id: 'f', text: 'False', right: true }, { id: 'c', text: 'Can’t tell', right: false }],
@@ -104,7 +104,7 @@ function rulesPage(ctx) {
 function proofPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'cl-p-1', 'Lesson 3 · the proof', 'The proof', objectives(ctx, ['Name the property of equality or congruence that justifies a step', 'Complete a two-column proof with a reason for every statement', 'Write the same argument as a paragraph proof, and tell a valid one from one that assumes what it proves']),
+    act(ctx, 'cl-p-1', 'Lesson 3 · geometric proofs', 'Geometric Proofs', objectives(ctx, ['Name the property of equality or congruence that justifies a step', 'Complete a two-column proof with a reason for every statement', 'Write the same argument as a paragraph proof, and tell a valid one from one that assumes what it proves']),
       Pa(HOOKS.proof), facts(FACTS.F11, FACTS.F12), el('figure', { class: 'cl-fig' }, hubSvg(135), el('figcaption', { class: 'ls-small' }, 'A 135 mm hub between the dropout faces L and R, and the center line through its midpoint M. Not to scale.')), notes(NUMBERS_NOTE),
       wb(ctx, 'properties'), Qs(ctx, ['gp-prop-1', 'gp-prop-2', 'gp-prop-3', 'gp-prop-4'])),
     act(ctx, 'cl-p-2', 'Activity', 'The proof bench', wb(ctx, 'twoColumn'),
@@ -126,7 +126,7 @@ function proofPage(ctx) {
 function mirrorPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'cl-m-1', 'Lesson 4 · the mirror', 'The mirror', objectives(ctx, ['Write a congruence statement with the vertices in matching order', 'Name the side or angle that corresponds to a given one', 'Use CPCTC in a proof and to find a missing measure']),
+    act(ctx, 'cl-m-1', 'Lesson 4 · congruence statements', 'Congruence Statements', objectives(ctx, ['Write a congruence statement with the vertices in matching order', 'Name the side or angle that corresponds to a given one', 'Use CPCTC in a proof and to find a missing measure']),
       Pa(HOOKS.mirror), photo('frame'), facts(FACTS.F7), wb(ctx, 'congruence'), Qs(ctx, ['cg-write', 'cg-write-2'])),
     act(ctx, 'cl-m-2', 'Activity', 'The mirror', wb(ctx, 'cpctc'),
       predict(ctx, 'mirror', { prompt: `On the left the stay meets the dropout at ${ANG.L}°. What will the matching angle on the right be?`, options: [{ id: 'same', text: `${ANG.L}°`, right: true }, { id: 'supp', text: `${180 - ANG.L}°`, right: false }, { id: 'tell', text: 'Can’t tell', right: false }, { id: 'sum', text: `180° − ${ANG.L}° − ${ANG.H}°`, right: false }],
@@ -173,33 +173,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Logical Reasoning', ['f-lr-conj', 'f-lr-c
 const withLog = def => (def && def.log && !def.figure ? { ...def, figure: () => logDetails(def.log) } : def);
 
 export const LAB = {
-  id: ID, title: 'Center Line', eventPrefix: 'center-line', rootClass: 'cl mtl dlp', noun: 'lab',
+  id: ID, title: 'Reasoning and Proof', eventPrefix: 'center-line', rootClass: 'cl mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 2 · Reasoning and Proof',
-    lines: ['Center Line:'], accent: 'The Alignment Table',
+    lines: ['Reasoning and Proof:'], accent: 'The Alignment Table',
     lede: 'Read the log. Read the rules. Prove the center. Match the mirror.',
     body: `You’re the ${SHOP.role} at ${SHOP.name}, a fictional bike shop with a frame-inspection table. Frames come in after a crash, a knock in shipping or a trade-in, and ${SHOP.mechanic}, the head mechanic, asks the same question each time: are the left and right sides of the rear triangle the same, and how do you know? Four lessons take you from the shop’s log to a proof, and you finish with an ${SHOP.report}.`,
     enter: 'Open the inspection table →', back: 'Back to the table →',
-    meta: 'Four lessons (about 2.5 hours with the final and the report) · a final with four rounds · the Inspection Report · progress saves on this device',
+    meta: 'Four lessons (about 2.5 hours with the final and the report) · a final with four rounds · the Unit 2 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The inspection table', hook: 'Four lessons, one frame and its log. Each lesson earns a badge; all four unlock the final, Alignment Inspector.',
+  board: { title: 'The inspection table', hook: 'Four lessons, one frame and its log. Each lesson earns a badge; all four unlock the Unit 2 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your report', title: 'Inspection Report', blurb: 'One printable page from your saved work: a frame’s reading and verdict, the rule and its contrapositive, the half-hub proof, the mirror and your paragraph proof, with the sources and disclaimers.', hook: 'The page Rue signs off.', page: ctx => [ctx.card(null, null, inspectionReport(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 2 Report', blurb: 'One printable page from your saved work: a frame’s reading and verdict, the rule and its contrapositive, the half-hub proof, the mirror and your paragraph proof, with the sources and disclaimers.', hook: 'The page Rue signs off.', page: ctx => [ctx.card(null, null, inspectionReport(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Alignment Inspector', blurb: 'A new batch from the inspection table on your own: twelve questions, three from each lesson. No calculator: every answer can be found by hand.',
+    title: 'Unit 2 Final', blurb: 'A new batch from the inspection table on your own: twelve questions, three from each lesson. No calculator: every answer can be found by hand.',
     hook: 'Rue hands over a new batch: five frames in a new log, new rules and a new pair of triangles. Three questions from each lesson.',
-    lockedHook: 'Complete all four lessons to unlock Alignment Inspector.',
-    doneShort: 'Alignment Inspector', doneTitle: 'Alignment Inspector',
+    lockedHook: 'Complete all four lessons to unlock the Unit 2 Final.',
+    doneShort: 'Unit 2 Final', doneTitle: 'Unit 2 Final passed',
     doneLede: 'You read the log, turned the gauge’s rules every way round, proved where the center line runs and matched the two sides part for part.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next batch.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Alignment Inspector' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 2 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), logDetails(Fq.round.frames, `Round ${Fq.round.id}: this round’s log (frames 1–5, fictional)`, true),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Inspection Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 2 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -207,7 +207,7 @@ export const LAB = {
     ctx.card('Written work', 'Your written answers', ...Object.entries(WRITTEN).map(([k, v]) => el('div', null, el('p', { class: 'ls-kicker' }, v.label), el('p', { class: 'ls-p cl-written' }, ctx.progress.written(k) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Triangles, where you prove triangles congruent.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Inspection Report', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 2 Final', buttons: { view: ['View the Unit 2 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: def => withLog(T2.hints ? def : { ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

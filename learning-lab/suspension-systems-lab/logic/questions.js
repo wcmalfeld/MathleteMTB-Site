@@ -317,11 +317,11 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...EXT }));
 export const MISSIONS = [
-  { id: 'bounce', n: 1, title: 'Tune the bounce', short: 'Tune the Bounce', minutes: '7–8', focus: 'Exponential decay · geometric sequences · transformations · base e · solving with ln',
+  { id: 'bounce', n: 1, title: 'Exponential Functions and Decay', short: 'Exponential Functions and Decay', minutes: '7–8', focus: 'Exponential decay · geometric sequences · transformations · base e · solving with ln',
     blurb: 'How fast does the shock’s remaining oscillation die away after a hit?', graded: Object.keys(M1) },
-  { id: 'grow', n: 2, title: 'Grow the ride', short: 'Grow the Ride', minutes: '5–6', focus: 'Exponential growth · linear vs exponential · time to a target',
+  { id: 'grow', n: 2, title: 'Exponential Growth', short: 'Exponential Growth', minutes: '5–6', focus: 'Exponential growth · linear vs exponential · time to a target',
     blurb: 'A trail festival’s registrations grow 20% a week. When do they hit 250?', graded: Object.keys(M2) },
-  { id: 'sound', n: 3, title: 'Decode the sound', short: 'Decode the Sound', minutes: '6–7', focus: 'Logarithms · decibels · log properties · change of base · log equations',
+  { id: 'sound', n: 3, title: 'Logarithms and Logarithmic Properties', short: 'Logarithms and Logarithmic Properties', minutes: '6–7', focus: 'Logarithms · decibels · log properties · change of base · log equations',
     blurb: 'Why do sound meters use decibels, and how do you turn a reading back into an intensity?', graded: Object.keys(M3) }
 ];
 export function questionKinds() {

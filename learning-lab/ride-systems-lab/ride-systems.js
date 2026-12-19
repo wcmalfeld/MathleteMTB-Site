@@ -155,19 +155,19 @@ const HOOKS = {
 const PAGES = { trail: trailPage, gearbox: gearboxPage, transform: transformPage, reverse: reversePage };
 
 export const LAB = {
-  id: ID, title: 'Ride Systems Lab', eventPrefix: 'ridesystems', rootClass: 'rsl', noun: 'lab',
+  id: ID, title: 'Functions', eventPrefix: 'ridesystems', rootClass: 'rsl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 2: Functions',
-    lines: ['The Ride', 'Systems'], accent: 'Lab',
+    lines: [], accent: 'Functions',
     lede: 'Every ride is a system of inputs, outputs, and relationships. Can you figure out how they all work?',
     body: 'You’ve joined a mountain bike performance engineering team. From analyzing elevation changes to calculating riding speed, your job is to use functions to understand what’s happening.',
     enter: 'Enter the lab →', back: 'Back to the lab →',
-    meta: '20–25 minutes · four missions and a final challenge · progress saves on this device',
+    meta: '20–25 minutes · four missions and the Unit 2 Final · progress saves on this device',
     art: () => openingArt(D)
   },
   board: {
-    title: 'Mission stations', hook: 'Four stations. Finish all four to unlock Engineer the Ride.',
+    title: 'Mission stations', hook: 'Four stations. Finish all four to unlock the Unit 2 Final.',
     refsNote: 'The trail profiles are simulated, not surveyed. The drivetrain is an idealized fixed-gear, no-slip model, and 2.30 m is an illustrative wheel circumference.',
     refs: REFS
   },
@@ -184,10 +184,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.trails.length, questions: finalQuestions,
-    title: 'Engineer the Ride', blurb: 'A new trail, a new drivetrain, a transformation and an inverse, on your own.',
+    title: 'Unit 2 Final', blurb: 'A new trail, a new drivetrain, a transformation and an inverse, on your own.',
     hook: 'You’ve modelled a trail, analyzed a drivetrain, transformed functions and worked backward. Now put it all together.',
-    lockedHook: 'Finish all four missions to unlock Engineer the Ride.',
-    doneShort: 'Ride systems engineer', doneTitle: 'Ride systems engineer',
+    lockedHook: 'Finish all four missions to unlock the Unit 2 Final.',
+    doneShort: 'Unit 2 Final passed', doneTitle: 'Unit 2 Final passed',
     doneLede: 'Congratulations! You’ve analyzed a trail profile, explored drivetrain relationships, transformed mathematical models, and worked backward through inverse functions.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with a new trail and drivetrain.`,
     page: ({ q, card, para: P_ }, F, key) => {
@@ -207,7 +207,7 @@ export const LAB = {
       ];
     }
   },
-  report: { kicker: 'Lab report' }
+  report: { kicker: 'Unit 2 Report' }
 };
 
 export function mount(target, opts = {}) { return mountMissions(target, LAB, opts); }

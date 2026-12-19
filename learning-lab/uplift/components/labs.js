@@ -266,7 +266,7 @@ export function hq(ctx, missions) {
     D ? el('div', { class: 'upl-hq-hero' }, destinationArt(D.id, true), el('p', { class: 'upl-hq-name' }, D.name.toUpperCase())) : el('p', { class: 'ls-small' }, 'Choose where your park is. It changes the scenery, not the maths.'),
     D ? el('details', { class: 'upl-edit' }, el('summary', null, 'Change destination'), picker) : picker,
     el('div', { class: 'upl-progress' }, el('p', { class: 'ls-kicker' }, 'Opening day progress'), el('div', { class: 'upl-prog-track', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': steps, 'aria-valuenow': doneN, 'aria-label': 'Opening day progress' }, el('span', { class: 'upl-prog-fill', style: `width:${100 * doneN / steps}%` })),
-      el('p', { class: 'ls-small' }, doneN === steps ? 'Every department is ready and you’re certified: open the mountain in the Opening Day Command Center.' : `${got.size} of ${missions.length} departments ready${certified ? ', certified' : ''}.`)),
+      el('p', { class: 'ls-small' }, doneN === steps ? 'Every department is ready and you’ve passed the Unit 5 Final: open the mountain in the Unit 5 Report.' : `${got.size} of ${missions.length} departments ready${certified ? ', Unit 5 Final passed' : ''}.`)),
     el('div', { class: 'upl-depts' }, DEPARTMENTS.map(d => deptCard(d, got.has(d.mission)))),
     el('p', { class: 'ls-small' }, PRICE_NOTE));
 }
@@ -305,7 +305,7 @@ export function commandCenter(ctx, missions, certified) {
     allOpen ? el('div', { class: 'upl-open', role: 'status' }, el('p', { class: 'upl-open-h' }, 'THE MOUNTAIN IS OPEN.'),
       el('p', null, 'The shuttle fleet is ready. The rental bikes are stocked. The workshop is prepared. The trail crews have everything they need.'),
       el('p', null, 'You’ve solved the systems, balanced the operation and gotten the mountain ready for riders.'),
-      certified ? el('p', { class: 'upl-cert' }, 'CERTIFIED BIKE PARK OPERATIONS DIRECTOR') : el('p', { class: 'ls-small' }, 'One more step: pass the Mountain Operations Certification.')) : null,
+      certified ? el('p', { class: 'upl-cert' }, 'UNIT 5 FINAL PASSED') : el('p', { class: 'ls-small' }, 'One more step: pass the Unit 5 Final.')) : null,
     el('ul', { class: 'dl-badges' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-earned' : '' }, (got.has(m.id) ? '★ ' : '☆ ') + m.badge))),
     el('p', { class: 'ls-small' }, PRICE_NOTE));
   if (got.has('shuttle')) drawPlan();

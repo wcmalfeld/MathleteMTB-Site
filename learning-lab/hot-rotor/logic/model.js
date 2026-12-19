@@ -24,7 +24,7 @@ export { G, nasaTemperature, nasaPressure, ABS_ZERO_C, SIGMA, R_GAS, SPECIFIC_HE
   conductionRate, radiationPower, convectionPower, steadyTemp, coolingRate, pressureAtFixedVolume, moles, firstLaw, efficiency, heatFromEfficiency, inputFromEfficiency, entropyChange };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const STORY = { team: 'Ardoise Racing', manager: 'Sacha Vidal', first: 'Sacha', rider: 'Inès', report: 'Heat Sheet' };
+export const STORY = { team: 'Ardoise Racing', manager: 'Sacha Vidal', first: 'Sacha', rider: 'Inès', report: 'Unit 9 Report' };
 // The disclaimers (spec B6, word for word, straight apostrophes).
 export const BRAKE_NOTE = "This lab works out where braking energy goes and how hot parts get. It isn't advice on how to brake or ride, and it never asks you to touch a brake after use.";
 export const SERVICE_NOTE = "Never open, bleed or adjust a real brake from this lab; brake service belongs to a trained mechanic following the maker's instructions.";
@@ -42,7 +42,7 @@ export const MODEL_LINES = {
   readout: 'Scales from OpenStax: K = °C + 273.15, °F = 1.8 × °C + 32 · the landmarks are the study’s (about 408 K and 550 K) and NASA’s model air at the start',
   stop: 'Model rider and bike 100 kg · front 60% · steel ring 0.100 kg (c = 452) · all braking heat into the ring at first (an upper estimate) · g = 9.8 m/s²',
   cool: 'Model cooling coefficient 0.8, 2.4, 4.0, 5.6 W/°C for airflow of 0, 5, 10, 15 m/s past the rotor · brake on: the front brake’s 60% of the steep section’s brake power at 10 m/s, held the same at every airflow (a model choice, to show what h does) · emissivity 0.50 · six arms, 60 mm² in all, 15 mm long',
-  lift: 'The tire sealed, 7.0 L, set to 180 kPa gauge in a 20 °C tent · absolute pressure ∝ kelvin temperature · NASA’s average-day air (Glacier to Valley)',
+  lift: 'The tire sealed, 7.0 L, set to 180 kPa gauge in a 20 °C tent · absolute pressure ∝ kelvin temperature · NASA’s average-day air (Unit 8)',
   oneway: 'Energy packets hop at random (a model of spreading) · the descent’s strip uses the steep section’s numbers · efficiencies are OpenStax’s representative values'
 };
 // What the model leaves out (spec A5), said beside the benches.
@@ -62,7 +62,7 @@ export const GAS_FACT = 'OpenStax: PV = nRT, R = 8.31 J/(mol·K). Its tire examp
 export const FIRST_LAW_FACT = 'OpenStax: ΔE_int = Q − W, where Q is positive for heat into the system and W is positive for work done by the system (F14).';
 export const EFF_FACT = 'OpenStax, Table 7.2 (representative values): cycling and climbing 20%; gasoline engine 30%; diesel engine 35%; electric motor 98%. Efficiency = W_out ÷ E_in (F12).';
 export const SECOND_LAW_FACT = 'OpenStax: heat transfer “occurs spontaneously from higher- to lower-temperature bodies but never spontaneously in the reverse direction” (F15). “Entropy is a measure of how much energy is not available to do work”; ΔS = Q/T (F16).';
-export const RACE_FACT = 'The race: a mass start at 3,330 m on the Sarenne glacier and a finish at Allemond, 700 m; NASA’s model temperature T = 15.04 − 0.00649h (°C, h in m) (F17, as in Glacier to Valley).';
+export const RACE_FACT = 'The race: a mass start at 3,330 m on the Sarenne glacier and a finish at Allemond, 700 m; NASA’s model temperature T = 15.04 − 0.00649h (°C, h in m) (F17, as in Unit 8).';
 
 // Sources (spec A11). The maker's page is described, not named (B7 #11).
 export const REFS = [
@@ -78,7 +78,7 @@ export const REFS = [
   ['F14: OpenStax College Physics 2e, §15.1 The First Law of Thermodynamics', 'https://openstax.org/books/college-physics-2e/pages/15-1-the-first-law-of-thermodynamics'],
   ['F15: OpenStax College Physics 2e, §15.3 Introduction to the Second Law of Thermodynamics', 'https://openstax.org/books/college-physics-2e/pages/15-3-introduction-to-the-second-law-of-thermodynamics-heat-engines-and-their-efficiency'],
   ['F16: OpenStax College Physics 2e, §15.6 Entropy and the Second Law of Thermodynamics', 'https://openstax.org/books/college-physics-2e/pages/15-6-entropy-and-the-second-law-of-thermodynamics-disorder-and-the-unavailability-of-energy'],
-  ['F17: the race, Alpe d’Huez tourist office (as context, as in Glacier to Valley)', 'https://www.alpedhuez.com/?p=51626'],
+  ['F17: the race, Alpe d’Huez tourist office (as context, as in Unit 8)', 'https://www.alpedhuez.com/?p=51626'],
   ['F17: NASA Glenn’s Earth Atmosphere Model', 'https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html']
 ];
 export const MAKER_REFS = ['F7: one maker’s floating 6-bolt rotor page (the two-part rotor, its mass and its “heat sink” claim)'];

@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Trail Dynamics Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Quadratic Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('trail-dynamics-lab'), { ...acct, onPage: videoSpaces('trail-dynamics-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Quadratic Functions', href: '../../classes/algebra-2/quadratic-graphs/' }, { label: 'Trail Dynamics Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Quadratic Graphs', href: '../../classes/algebra-2/quadratic-graphs/' }, { label: 'Quadratic Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['trail-dynamics-lab']) : Promise.resolve({})).then(start, () => start({}));

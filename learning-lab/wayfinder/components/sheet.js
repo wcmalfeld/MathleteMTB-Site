@@ -25,7 +25,7 @@ export function signSchedule(ctx, cert) {
   const sum = a => a.reduce((s, v) => s + v, 0);
   return el('article', { class: 'wf-sheet' },
     el('header', null, el('p', { class: 'ls-kicker' }, `${NETWORK.group} · sign schedule`), el('h2', { class: 'ls-h2' }, `${NETWORK.schedule}`),
-      el('p', { class: 'ls-small' }, cert ? `Wayfinding Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 4 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', null, el('h3', { class: 'ls-h3' }, '1. The signs'), el('figure', { class: 'wf-fig' }, signLineup(), el('figcaption', { class: 'ls-small' }, 'Plain outlines, not sign faces.')),
       tbl(['Sign', 'Shape (most exact name)', 'Size', 'Key measurement', 'Where it came from'], [
         row('STOP', 'regular octagon', `${OCT.width} in across (given)`, ['side ', cell(saved(P, 'rp-side'), ' in'), '; area ', cell(saved(P, 'rp-area'), ' in²')], 'your answers, Lesson 4'),
@@ -44,5 +44,5 @@ export function signSchedule(ctx, cert) {
     el('section', { class: 'wf-sheet-sym' }, el('h3', { class: 'ls-h3' }, '4. The square and the diamond'), symbolsFigure(),
       el('p', { class: 'ls-p' }, el('b', null, 'Are the blue square and the black diamond the same shape? (your words): '), P.written('qp-why') || el('span', { class: 'ls-small' }, 'Not written yet (Lesson 1).'))),
     el('footer', { class: 'wf-notes' }, DISCLAIMERS.map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions wf-noprint' }, button('Print the sign schedule', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions wf-noprint' }, button('Print the Unit 4 Report', () => window.print(), 'ls-btn--primary')));
 }

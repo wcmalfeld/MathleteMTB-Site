@@ -370,7 +370,7 @@ export const SECTIONS = [
       { t: 'ask', q: 'slope-components' },
       { t: 'activity', id: 'fbd-builder' }
     ] },
-  { id: 'force-lab', n: 6, title: 'The MTB Force Lab', minutes: 15, hook: 'Change the forces, then ride.',
+  { id: 'force-lab', n: 6, title: 'Force Simulator', minutes: 15, hook: 'Change the forces, then ride.',
     graded: ['lab-steady', 'lab-coast', 'lab-zero-climb', 'lab-accel', 'lab-mass', 'lab-pair'],
     blocks: [
       { t: 'p', text: 'Set the forces on the rider-bike system and ride. The free-body diagram, the numbers and the graphs all come from the same equations: F_net = F_traction − F_braking − F_resistance − mg sin θ, and a = F_net ÷ m.' },

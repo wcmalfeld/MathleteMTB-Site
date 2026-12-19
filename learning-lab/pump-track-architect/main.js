@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Pump Track Architect', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Quadratic Equations and Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('pump-track-architect'), { ...acct, onPage: videoSpaces('pump-track-architect'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Graphing Quadratics', href: '../../classes/algebra-1/graphing-quadratics/' }, { label: 'Pump Track Architect' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Graphing Quadratics', href: '../../classes/algebra-1/graphing-quadratics/' }, { label: 'Quadratic Equations and Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['pump-track-architect']) : Promise.resolve({})).then(start, () => start({}));

@@ -303,12 +303,12 @@ export function designStudio(ctx, missions) {
 export function blueprint(ctx, missions, certified) {
   const P = ctx.progress, D = studio(P), got = earnedBadges(P, missions), zones = new Set(D.zones), kid = uid('wk');
   const kit = el('input', { class: 'ls-input wrp-kit-in', id: kid, maxlength: 40, value: D.kit || '', placeholder: 'Name your kit' });
-  const head = el('p', { class: 'wrp-bp-h' }, `${(D.kit || 'CUSTOM MTB ARMOR').toUpperCase()} — BLUEPRINT`);
-  kit.addEventListener('input', () => { head.textContent = `${(kit.value.trim() || 'CUSTOM MTB ARMOR').toUpperCase()} — BLUEPRINT`; });
+  const head = el('p', { class: 'wrp-bp-h' }, `${(D.kit || 'CUSTOM MTB ARMOR').toUpperCase()} — UNIT 7 REPORT`);
+  kit.addEventListener('input', () => { head.textContent = `${(kit.value.trim() || 'CUSTOM MTB ARMOR').toUpperCase()} — UNIT 7 REPORT`; });
   kit.addEventListener('change', () => P.setData('studio', { ...studio(P), kit: kit.value.trim() }, true));
   const sel = ZONES.filter(z => zones.has(z.id)), total = sel.length ? polyOf(sel.map(z => `(${z.area})`).join(' + ')) : polyOf('0');
   const sx = 4, val = Number([...total].reduce((s, [k, c]) => s + Number(c) * Math.pow(sx, k ? Number(k.split(':')[1]) : 0), 0));
-  const line = (id, t, body) => el('section', { class: 'wrp-bp-sec' + (got.has(id) ? '' : ' is-locked') }, el('p', { class: 'wrp-bp-t' }, t), got.has(id) ? body : el('p', { class: 'ls-small' }, 'Complete this stage to add it to the blueprint.'));
+  const line = (id, t, body) => el('section', { class: 'wrp-bp-sec' + (got.has(id) ? '' : ' is-locked') }, el('p', { class: 'wrp-bp-t' }, t), got.has(id) ? body : el('p', { class: 'ls-small' }, 'Complete this stage to add it to the report.'));
   return el('div', { class: 'wrp-bp' }, head, el('div', { class: 'ls-field' }, el('label', { for: kid }, 'Kit name'), kit),
     el('div', { class: 'wrp-bp-art' }, frameSvg({ bike: D.bike, zones, palette: D.palette, pattern: D.pattern, finish: D.finish, name: D.name, label: 'Your finished frame protection design' })),
     tiles([['Bike', BIKES.find(b => b.id === D.bike).name], ['Design', `${PALETTES.find(p => p.id === D.palette).name}, ${D.finish}, ${PATTERNS.find(p => p.id === D.pattern).name.toLowerCase()}`], ['Coverage', sel.length ? sel.map(z => z.name).join(', ') : 'no zones yet']]),
@@ -320,7 +320,7 @@ export function blueprint(ctx, missions, certified) {
     el('p', { class: 'ls-kicker' }, 'Material summary'),
     el('p', null, sel.length ? `Combined modeled film: ${ptext(total)} design units². With x = ${sx} design units, that’s ${val} square design units.` : 'Cover some zones in the design studio to build the summary.'),
     el('ul', { class: 'dl-badges' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-earned' : '' }, (got.has(m.id) ? '★ ' : '☆ ') + m.badge))),
-    certified ? el('p', { class: 'wrp-cert' }, 'CERTIFIED MTB FRAME DESIGNER') : null,
+    certified ? el('p', { class: 'wrp-cert' }, 'UNIT 7 FINAL PASSED') : null,
     el('p', { class: 'ls-small' }, MODEL_NOTE));
 }
 export { coeffs as polyCoeffs };

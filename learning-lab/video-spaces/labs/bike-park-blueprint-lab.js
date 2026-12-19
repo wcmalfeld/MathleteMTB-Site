@@ -1,4 +1,4 @@
-// Media spaces in Bike Park Blueprint Lab (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Linear Systems and Matrices (bike-park-blueprint-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'bike-park-blueprint-lab', sport: 'mtb',
   spaces: [

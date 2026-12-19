@@ -63,3 +63,14 @@ Re-run `supabase/curriculum.sql` (the `lift-line:*` question kinds → skills), 
   - `sport.ski` in the catalog
   - the new kit modules
 - `scripts/test-sports.mjs`: four checks that described the pre-pilot state ("Ski has no activities yet") now describe the pilot.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topic's). Ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Lift Line (Plan the Summit Express) → **Linear Relationships** (Mathlete Ski, Algebra 1 Unit 3)
+- Lessons: Read the Mountain Map → Coordinate Plane; Survey the Towers → Graphing Ordered Pairs; How Steep Is the Line? → Slope and Rate of Change; Up, Down, Flat, Straight Up → Positive and Negative Slope; Constant Cable Speed → Linear Relationships; Riders per Minute → Proportional Relationships
+- Badges: Map Reader, Tower Surveyor, Grade Checker, Slope Sorter, Cable Pacer, Capacity Planner → the lesson's topic name
+- Final: Lift Planner Certification → **Unit 3 Final** ("Lift Planner Certified" → "Unit 3 Final passed")
+- Report: Summit Express proposal → **Unit 3 Report** (sheet heading "Unit 3 Report: the Summit Express")
+- Kept as story: Ptarmigan Ridge, the Summit Express, the junior lift planner role, and lesson text about "your proposal" to mountain operations.

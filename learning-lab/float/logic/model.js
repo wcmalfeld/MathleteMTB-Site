@@ -17,7 +17,7 @@ export { G, BAR_KPA, PSI_KPA, KGF_CM2_KPA, circleArea, pressure, density, voidFr
 // ---------------------------------------------------------------- the story (fictional; A1, A4)
 export const CREW = {
   resort: 'Cinder Peak', tavi: 'Tavi Okafor', juno: 'Juno Arkell', t: 'Tavi', j: 'Juno',
-  lab: 'the Snow Lab', Lab: 'The Snow Lab', notebook: 'Snow Lab Notebook', cat: 'Tavi’s snowcat'
+  lab: 'the Snow Lab', Lab: 'The Snow Lab', notebook: 'Unit 8 Report', cat: 'Tavi’s snowcat'
 };
 // The disclaimers (spec B6, word for word; the lab's curly apostrophes are matched as straight ones by check-site).
 export const SNOW_NOTE = 'This lab is about the physics of snow, not about whether any slope or snowpack is safe. Deep snow and avalanche terrain need qualified avalanche education; never use a calculation here to judge real snow.';

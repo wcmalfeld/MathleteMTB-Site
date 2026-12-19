@@ -4,7 +4,7 @@
 //    question "spin-theory:<id>" (registered by the generated curriculum
 //    SQL from content/classes/activities.mjs). Practice sheets and final
 //    rounds send a question key, so new numbers count as new questions.
-//    Passing Spin Analyst ends the session as completed. Signed out,
+//    Passing Unit 7 Final ends the session as completed. Signed out,
 //    nothing is sent and the lab works the same.
 //  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Spin Theory', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Rotation, Torque, and Mechanical Advantage', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('spin-theory'), { ...acct, onPage: videoSpaces('spin-theory'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Gearboxes and Lift Drives', href: '../../ski/classes/physics/rotational-dynamics/' }, { label: 'Spin Theory' }]
+  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Gearboxes and Lift Drives', href: '../../ski/classes/physics/rotational-dynamics/' }, { label: 'Rotation, Torque, and Mechanical Advantage' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['spin-theory']) : Promise.resolve({})).then(start, () => start({}));

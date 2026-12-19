@@ -119,3 +119,16 @@ The real-Chrome run-through (38 checks) covered:
 - reload
 - the true 390 px phone width on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit title, lessons their topic names, and badges, finals and reports plain names. Display text only; ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Bike Park Blueprint Lab → Linear Systems and Matrices (opening heading likewise)
+- Mission 1: The trail design puzzle → Systems of Equations
+- Mission 2: Build the entire park → Three-Variable Systems
+- Mission 3: The matrix workshop → Matrix Operations
+- Mission 4: The matrix solver → Applications of Matrices
+- Final: The Final Build Plan → Unit 3 Final (done label "Park designer certified" → "Unit 3 Final passed")
+- Report: Lab report → Unit 3 Report
+- Kept: the "Blueprint graph" tool and "Blueprint 1/2/3" diagrams (story, not the lab's name).

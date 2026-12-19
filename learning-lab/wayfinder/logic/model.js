@@ -58,7 +58,7 @@ export const REFS = [
 ];
 
 // ---------------------------------------------------------------- the network (A4, A5)
-export const NETWORK = { name: 'Basin Loop', group: 'Basin Loop trail association', schedule: 'Basin Loop sign schedule' };
+export const NETWORK = { name: 'Basin Loop', group: 'Basin Loop trail association', schedule: 'Unit 4 Report' };
 // The sign set (A5). Sizes in inches. Shapes F1; off-road sizes F3; the trapezoids and map board are classroom numbers (A3).
 export const SIGNS = {
   stop: { name: 'STOP', shape: 'regular octagon', width: 18, src: 'F1, F3, A1' },

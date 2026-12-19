@@ -114,3 +114,14 @@ The real-Chrome run-through passed **45/45**. It covered:
 - phone width on every page
 
 After the kit change, every lab's unit tests and the Project Evolve (49), Uplift (52), Frame the Line (49), Map the Line (39), Unit 1 (57), Unit 2 (46) and 10-lab browser runs all pass.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topic's). Ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Wrap Lab (the Custom MTB Frame Protection Studio) → **Polynomials and Factoring**
+- Stages: Design the Protection Kit → Adding and Subtracting Polynomials; Expand the Graphics → Multiplying Polynomials; Optimize the Cut Sheets → Factoring Expressions; Reverse Engineer the Panel → Factoring Quadratics
+- Badges: Pattern Designer, Graphics Expansion Specialist, Cut Sheet Optimizer, Master Pattern Engineer → the stage's topic name
+- Final: Custom Frame Designer Certification → **Unit 7 Final** ("Certified MTB Frame Designer" → "Unit 7 Final passed")
+- Report: Custom MTB Armor Blueprint → **Unit 7 Report**
+- Kept as story: TrailSkin Studio, its design studio, the customer's kit name.

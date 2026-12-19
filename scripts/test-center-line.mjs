@@ -229,7 +229,7 @@ Object.entries(ROUNDS).forEach(([r, R], i) => {
 ok('Each round uses a different hub (142, 110, 150, 100), all inside 100–160 mm (F9)', M.ROUNDS.map(r => r.hub).join() === '142,110,150,100' && M.ROUNDS.every(r => r.hub >= 100 && r.hub <= 160));
 
 // ============================================================ 7. the lab: missions, workbench, disclaimers, report
-ok('Four missions in order with their badges (Counterexample, Contrapositive, QED, Mirror Match)', LAB.missions.map(m => m.id).join() === 'log,rules,proof,mirror' && LAB.missions.map(m => m.badge).join() === 'Counterexample,Contrapositive,QED,Mirror Match');
+ok('Four missions in order; badges and titles are the topic names (naming 2026-12-18)', LAB.missions.map(m => m.id).join() === 'log,rules,proof,mirror' && LAB.missions.map(m => m.badge).join() === 'Logical Reasoning,Conditional Statements,Geometric Proofs,Congruence Statements' && LAB.missions.every(m => m.title === m.badge && m.short === m.badge));
 ok('Every mission has a practice set wired to its sheets (p-lr-log; p-cs-forms; p-gp-mid + p-gp-solve; p-cg-part + p-cg-cpctc)', LAB.missions.map(m => m.practice.ids.join('+')).join() === 'p-lr-log,p-cs-forms,p-gp-mid+p-gp-solve,p-cg-part+p-cg-cpctc' && LAB.missions.every(m => m.practice && m.practice.count > 0 && typeof m.practice.questions === 'function'));
 ok('The workbench has the eleven key-idea cards, each simple and advanced', ['inductive', 'counterexample', 'deductive', 'ifthen', 'forms', 'truth', 'properties', 'twoColumn', 'paragraph', 'congruence', 'cpctc'].every(k => WORKBENCH[k] && WORKBENCH[k].simple && WORKBENCH[k].advanced));
 const B6 = ['The shop, its frames and its inspection log are made up for this lab.',

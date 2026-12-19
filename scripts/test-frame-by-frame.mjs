@@ -242,7 +242,7 @@ ok('135 question kinds (102, plus addendum 1’s 31 Engineer items and 2 Enginee
 ok('Practice kinds map to the B4 skills', ['p-m-gate:average-velocity', 'p-m-acc:acceleration', 'p-g-area:area-displacement', 'p-c-stop:stopping-distance', 'p-c-fall:free-fall', 'p-v-comp:components', 'p-v-sum:resultant', 'p-p-flight:flight'].every(s => { const [k, sk] = s.split(':'); return A.tracking.questions[k].some(x => x.endsWith('.' + sk)); })
   && ['independence', 'predict-landing'].every(sk => A.tracking.questions['p-p-drop'].some(x => x.endsWith('.' + sk))) && A.tracking.questions['p-v-comp'][0] === 'phys1.vectors.components');
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql: the activity row and the final row with the 15 ids', rewards.includes("('frame-by-frame',      'Frame by Frame',                   'lab',    'phys1', 'session', 5, 0, 0)") && rewards.includes("('frame-by-frame.final', 'frame-by-frame', 'Frame by Frame: Ride-Data Analyst', array[" + Q.FINAL_IDS.map(i => "'frame-by-frame:" + i + "'").join(',') + '])'));
+ok('rewards.sql: the activity row and the final row with the 15 ids', /\('frame-by-frame', +'Kinematics: The Science of Motion', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('frame-by-frame.final', 'frame-by-frame', 'Kinematics: The Science of Motion: Unit 2 Final', array[" + Q.FINAL_IDS.map(i => "'frame-by-frame:" + i + "'").join(',') + '])'));
 
 // ---- 8. Disclaimers (B6), the Jump Lab card (B7.8) and Jump Lab at g = 9.8 (B7.7) ----
 const plain = t => t.replace(/[‘’]/g, "'");
@@ -376,10 +376,10 @@ ok('F1: N shows givens exact to 4 dp in full (1.225, 1.764, 14.0625, 7.056) and 
   ok('No question, kicker or page says Foundation, Application or Challenge as a level any more', !/'Foundation'|'Application'|'Challenge'/.test(src));
   const FB = await import(new URL('frame-by-frame.js', base));
   ok('The lab passes the levels to the shell and lists Clip 03 as an optional sixth mission, after Lesson 5', FB.LAB.levels === Q.LEVELS && FB.LAB.missions.map(m => m.id + (m.optional ? '*' : '')).join() === 'frames,graphs,brakes,vectors,air,engineer*');
-  // Lead Analyst, with a stand-in for the kit's progress.
+  // The Unit 2 Challenge badge (was Lead Analyst), with a stand-in for the kit's progress.
   const fake = (done, written) => ({ done: id => done.has(id), written: id => written[id] || '' });
   const all = new Set([...ENG, ...CH]);
-  ok('Lead Analyst: needs every bench item, e-p-drag, all 8 Clip 03 parts and the note; nothing less',
+  ok('Unit 2 Challenge badge: needs every bench item, e-p-drag, all 8 Clip 03 parts and the note; nothing less',
     FB.leadAnalyst(fake(all, { 'e-p-drag': 'x', 'ch-write': 'y' })) && !FB.leadAnalyst(fake(all, { 'e-p-drag': 'x' })) && !FB.leadAnalyst(fake(all, { 'ch-write': 'y' }))
     && !FB.leadAnalyst(fake(new Set([...all].filter(id => id !== 'e-c-quad')), { 'e-p-drag': 'x', 'ch-write': 'y' })) && FB.benchState(fake(new Set(Q.ENGINEER.frames), {}), 'frames').complete && !FB.benchState(fake(new Set(Q.ENGINEER.air), {}), 'air').complete);
   ok('B6: e-p-max and “Go deeper” in Lessons 4 and 5 say “This is physics, not advice on speed, angle or building jumps”; the reaction time is “a classroom number for this lab” in every item, figure and report',

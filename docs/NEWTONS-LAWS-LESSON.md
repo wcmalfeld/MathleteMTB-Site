@@ -122,3 +122,10 @@ The owner chose five photos and a unit cover from the Newton's Laws photo pack (
 - **Saved experiments across devices:** they're kept in one browser.
 - **Drag-and-drop vectors:** the PRD calls this a later enhancement; v1 uses
   tick-and-choose arrows.
+
+## Naming (2026-12-18)
+
+Plain curriculum names (owner rule): the lesson keeps its name, Newton’s Laws of Motion; ids (including the `force-lab` section id) are unchanged.
+
+- Section 6: "The MTB Force Lab" → **Force Simulator** (also in the page description and the final challenge's check button).
+- "Next up: Berm Lab" → "Next up: the Banked Turns Lab".

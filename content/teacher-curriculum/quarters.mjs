@@ -79,14 +79,14 @@ export const TEACHER_COURSES = [
 // any course lab that covers its topic, and the teacher pages take its name,
 // route and the topic's stage from the Classes data.
 export const TOOLS = {
-  'slope-lab':           { name: 'Map the Line', route: 'learning-lab/slope-lab/', kind: 'lab', returns: true },
-  'jump-trajectory-lab': { name: 'Jump Trajectory Lab', route: 'learning-lab/jump-trajectory-lab/', kind: 'lab', returns: true },
-  'jump-lab':            { name: 'Jump Lab', route: 'learning-lab/jump-lab/', kind: 'lab' },
-  'berm-lab':            { name: 'Berm Lab', route: 'learning-lab/berm-lab/', kind: 'lab' },
+  'slope-lab':           { name: 'Linear Relationships', route: 'learning-lab/slope-lab/', kind: 'lab', returns: true },
+  'jump-trajectory-lab': { name: 'Graphing Quadratics Lab', route: 'learning-lab/jump-trajectory-lab/', kind: 'lab', returns: true },
+  'jump-lab':            { name: 'Projectile Motion Lab', route: 'learning-lab/jump-lab/', kind: 'lab' },
+  'berm-lab':            { name: 'Banked Turns Lab', route: 'learning-lab/berm-lab/', kind: 'lab' },
   'gear-ratio-lab':      { name: 'Gear Ratio Lab', route: 'learning-lab/gear-ratio-lab/', kind: 'tool' },
-  'trail-builder':       { name: 'Trail Builder', route: 'learning-lab/trail-builder/', kind: 'tool' },
-  'strava-showdown':     { name: 'Strava Showdown', route: 'learning-lab/strava-showdown/', kind: 'tool' },
-  'carve-lab':           { name: 'Carve Lab', route: 'learning-lab/carve-lab/', kind: 'lab' }
+  'trail-builder':       { name: 'Mixed Math Practice', route: 'learning-lab/trail-builder/', kind: 'tool' },
+  'strava-showdown':     { name: 'Data Analysis Lab', route: 'learning-lab/strava-showdown/', kind: 'tool' },
+  'carve-lab':           { name: 'Circular Motion Lab', route: 'learning-lab/carve-lab/', kind: 'lab' }
 };
 
 // The four kinds of MTB activity a lesson can have (PRD section 7).

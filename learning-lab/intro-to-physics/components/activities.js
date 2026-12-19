@@ -390,7 +390,7 @@ function physicsDetective(ctx) {
   if (P.done('detective-writeup')) put(fb, el('p', { class: 'ip-saved' }, '✓ Saved. You can edit and save again any time.'));
   return el('section', { class: 'ls-final', 'aria-labelledby': 'pd-h' },
     el('p', { class: 'ls-kicker' }, 'Final challenge'),
-    el('h2', { class: 'ls-h2', id: 'pd-h' }, 'Become a physics detective'),
+    el('h2', { class: 'ls-h2', id: 'pd-h' }, 'Final challenge: the physics of one ride'),
     el('div', { class: 'ls-given' }, el('p', null, 'You’re riding down a trail. You speed up down a slope, carve a berm, launch off a jump, land, and brake before the next corner. Your mission: find the physics happening throughout your ride.')),
     el('h3', { class: 'ls-h3' }, 'Your ride, stage by stage'), stages, stageCheck,
     el('h3', { class: 'ls-h3' }, 'Your investigation'), el('p', { class: 'ls-small' }, 'Short answers are fine. Logical thinking counts more than physics vocabulary.'),

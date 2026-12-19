@@ -91,3 +91,15 @@ The real-Chrome run-through (29 checks) covered:
 - reload
 - phone width on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit title, lessons their topic names, and badges, finals and reports plain names. Display text only; ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Trail Dynamics Lab → Quadratic Functions (opening heading likewise; "the team’s Trail Dynamics Engineer" line reworded)
+- Mission 1: The brake zone lab → Quadratic Graphs
+- Mission 2: Rebuild the jump → Vertex Form
+- Mission 3: The landing analyzer → Completing the Square, Quadratic Formula and Complex Solutions
+- Final: The Final Course Analysis → Unit 4 Final (done label "Trail dynamics engineer" → "Unit 4 Final passed")
+- Report: Lab report → Unit 4 Report
+- Cross-reference: Jump Trajectory Lab → Graphing Quadratics Lab.

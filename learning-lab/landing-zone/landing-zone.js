@@ -171,7 +171,7 @@ function graphsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), r = RUNS[20];
   const out = [
     act(ctx, 'lzn-g-1', 'Lesson 2 · motion graphs', 'Motion Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, from a chord and from a tangent', 'Read velocity and acceleration from a velocity–time graph', 'Find a distance from the area under a velocity–time graph', 'Match the x–t, v–t and a–t graphs of one stretch of the lap']),
-      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), safety(), recap('Recap from Algebra 1: ', '../lift-line/', 'Lift Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
+      plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), safety(), recap('Recap from Algebra 1: ', '../lift-line/', 'Linear Relationships, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
     act(ctx, 'lzn-g-2', 'Activity', 'The graph bench',
       predict(ctx, 'areas', { prompt: `On v–t, the 20 m pole run’s inrun is a line from 0 up to ${N(r.vb)} m/s over ${N(r.tIn)} s. A slower run’s run-out is a line from ${N(V_OUT_SLOW)} m/s down to 0 over ${N(T_OUT_SLOW)} s. Which covers more ground?`,
         options: opts([['inrun', 'The inrun', true], ['runout', 'The run-out'], ['same', 'The same']]),
@@ -228,7 +228,7 @@ function arrowsPage(ctx) {
   const inrun = fromPolar(20, -TH), ramp = fromPolar(RAMP, TH), sum = add(inrun, ramp), sx = Number(N(sum.x)), sy = Number(N(sum.y).replace('−', '-'));
   const out = [
     act(ctx, 'lzn-v-1', 'Lesson 4 · vectors', 'Vectors', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into across and up-or-down components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and its direction from the horizontal']),
-      plainWords(ctx, 'arrows'), Pa(HOOKS.arrows), safety(), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), wb(ctx, 'components'), Qs(ctx, ['v-in-x', 'v-in-y'])),
+      plainWords(ctx, 'arrows'), Pa(HOOKS.arrows), safety(), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Triangles, right triangles and the Pythagorean theorem'), wb(ctx, 'components'), Qs(ctx, ['v-in-x', 'v-in-y'])),
     act(ctx, 'lzn-v-2', 'Activity', 'The vector board',
       predict(ctx, 'straight', { prompt: 'From the 25 m pole the skier skis 25.0 m down the inrun and 3.0 m up the ramp: 28.0 m in all. Is the straight line from the pole to the lip 28.0 m, shorter, or longer?',
         options: opts([['same', '28.0 m'], ['shorter', 'Shorter', true], ['longer', 'Longer']]),

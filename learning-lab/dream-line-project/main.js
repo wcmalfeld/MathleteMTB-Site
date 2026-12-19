@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('dream-line-project'), { ...acct, onPage: videoSpaces('dream-line-project'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Variables and Expressions', href: '../../classes/algebra-1/variables-and-expressions/' }, { label: 'The Dream Line Project' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Variables and Expressions', href: '../../classes/algebra-1/variables-and-expressions/' }, { label: 'Foundations of Algebra' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['dream-line-project']) : Promise.resolve({})).then(start, () => start({}));

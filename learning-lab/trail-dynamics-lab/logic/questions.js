@@ -453,11 +453,11 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...EXT }));
 export const MISSIONS = [
-  { id: 'brake', n: 1, title: 'The brake zone lab', short: 'Brake Zone Lab', minutes: '6–7', focus: 'Quadratic models · coefficients · solving in context',
+  { id: 'brake', n: 1, title: 'Quadratic Graphs', short: 'Quadratic Graphs', minutes: '6–7', focus: 'Quadratic models · coefficients · solving in context',
     blurb: 'Why does a little more speed need a lot more room to stop? Model it, then solve it backwards.', graded: Object.keys(M1) },
-  { id: 'jump', n: 2, title: 'Rebuild the jump', short: 'Rebuild the Jump', minutes: '6–7', focus: 'Standard, vertex and factored form · transformations · factoring',
+  { id: 'jump', n: 2, title: 'Vertex Form', short: 'Vertex Form', minutes: '6–7', focus: 'Standard, vertex and factored form · transformations · factoring',
     blurb: 'Reconstruct a jump’s equation three ways and tune its shape.', graded: Object.keys(M2) },
-  { id: 'landing', n: 3, title: 'The landing analyzer', short: 'Landing Analyzer', minutes: '7–8', focus: 'Square roots · completing the square · quadratic formula · discriminant · complex roots',
+  { id: 'landing', n: 3, title: 'Completing the Square, Quadratic Formula and Complex Solutions', short: 'Completing the Square, Quadratic Formula and Complex Solutions', minutes: '7–8', focus: 'Square roots · completing the square · quadratic formula · discriminant · complex roots',
     blurb: 'Where does the jump reach 2, 3, 4 or 5 m? The discriminant knows before you solve.', graded: Object.keys(M3) }
 ];
 export function questionKinds() {

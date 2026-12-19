@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Wheel Bench', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Circles', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('wheel-bench'), { ...acct, onPage: videoSpaces('wheel-bench'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Circumference', href: '../../classes/geometry/circumference/' }, { label: 'Wheel Bench' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Circumference', href: '../../classes/geometry/circumference/' }, { label: 'Circles' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['wheel-bench']) : Promise.resolve({})).then(start, () => start({}));

@@ -108,12 +108,12 @@ export function designStudio(ctx, missions) {
   drawC();
   const D = designOf(P), done = missions.filter(m => got.has(m.id)).length;
   return el('section', { class: 'pta-studio', 'aria-label': 'The design studio' },
-    el('p', { class: 'pta-brand' }, 'PUMP TRACK ARCHITECT'), el('p', { class: 'pta-sub' }, 'Build the flow. Design the curves. Master the math.'),
+    el('p', { class: 'pta-brand' }, 'QUADRATIC EQUATIONS AND FUNCTIONS'), el('p', { class: 'pta-sub' }, 'Build the flow. Design the curves. Master the math.'),
     trackArt(),
     el('div', { class: 'pta-studio-grid' },
       el('div', null, el('p', { class: 'ls-kicker' }, 'The design brief'), el('p', null, 'A raised, symmetric roller for a youth event track inspired by the Crankworx Pump Track Challenge: 12 ft long, 18 in tall, starting and ending at ground level.'),
         el('p', { class: 'ms-live-eq' }, standardForm(BASE.Q)), el('p', { class: 'ls-small' }, DIM_NOTE)),
-      el('div', null, el('p', { class: 'ls-kicker' }, `Lessons completed · ${done} of ${missions.length}`), el('ul', { class: 'pta-checklist' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-done' : '' }, (got.has(m.id) ? '✓ ' : '○ ') + `${m.n}. ${m.title} · ${m.focus}`))),
+      el('div', null, el('p', { class: 'ls-kicker' }, `Lessons completed · ${done} of ${missions.length}`), el('ul', { class: 'pta-checklist' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-done' : '' }, (got.has(m.id) ? '✓ ' : '○ ') + `${m.n}. ${m.title}`))),
         el('p', { class: 'ls-small' }, `Your saved design: ${D.L} ft × ${D.H * 12} in.`))),
     el('div', { class: 'pta-career' }, career, button('Next career', () => { k += 1; drawC(); }, 'ls-btn--quiet')),
     el('p', { class: 'ls-small' }, MODEL_NOTE), el('p', { class: 'ls-small' }, AFFILIATION_NOTE));
@@ -127,13 +127,13 @@ export function designSpec(ctx, missions, cert) {
   name.addEventListener('change', () => P.setData('designer-name', name.value.trim(), true));
   const z = zone(), r = roost(), when = cert && cert.at ? new Date(cert.at).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : null;
   return el('div', { class: 'pta-specsheet' },
-    el('div', { class: 'pta-spec-head' }, el('p', { class: 'pta-brand' }, 'ROLLER DESIGN SPECIFICATION'), el('p', { class: 'ls-small' }, 'Designer: ', who, ` · ${D.L} ft span, ${D.H * 12} in crest`)),
+    el('div', { class: 'pta-spec-head' }, el('p', { class: 'pta-brand' }, 'UNIT 8 REPORT'), el('p', { class: 'ls-small' }, 'Designer: ', who, ` · ${D.L} ft span, ${D.H * 12} in crest`)),
     el('div', { class: 'ls-field pta-noprint' }, el('label', { for: nid }, 'Designer name (saved on this device only)'), name),
     el('div', { class: 'ms-figure' }, rollerPlot({ f: R.Q.value, span: D.L, x: [-1, D.L + 1], y: [-0.25, Math.max(2, D.H + 0.5)], xStep: D.L > 14 ? 2 : 1, yStep: 0.25, yDigits: 2, vertex: [D.L / 2, D.H], axis: true, ints: [0, D.L], label: `Specified roller ${standardForm(R.Q)}` }).node),
     el('dl', { class: 'pta-spec' }, rows.map(([k, v]) => el('div', null, el('dt', null, k), el('dd', { class: 'ms-mono' }, v)))),
     el('section', { class: 'pta-spec-sec' + (got.has('build') ? '' : ' is-locked') }, el('p', { class: 'ls-kicker' }, 'Site plan and roost check'), got.has('build')
       ? el('p', null, `Construction zone: ${z.width} ft × ${z.length} ft = ${z.area} ft² from 60 ft of fence. Dirt roost r(t) = −16t² + 8t + 1: peak ${r.peak} ft at ${r.peakT} s, lands ≈ ${round(r.land, 3)} s.`) : el('p', { class: 'ls-small' }, 'Complete Lesson 5 to add the site plan.')),
-    el('div', { class: 'pta-cert' + (cert ? ' is-on' : '') }, el('p', { class: 'pta-cert-h' }, cert ? 'CERTIFIED PUMP TRACK ARCHITECT' : 'Final Design Challenge not yet passed'),
+    el('div', { class: 'pta-cert' + (cert ? ' is-on' : '') }, el('p', { class: 'pta-cert-h' }, cert ? 'UNIT 8 FINAL PASSED' : 'Unit 8 Final not yet passed'),
       when ? el('p', null, el('b', null, 'Completed: '), when) : null, cert ? el('p', null, el('b', null, 'Score: '), `${cert.right} of ${cert.total}`) : null,
       el('ul', { class: 'pta-checklist' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-done' : '' }, (got.has(m.id) ? '★ ' : '☆ ') + m.badge)))),
     el('div', { class: 'ls-actions pta-noprint' }, button('Print or save as PDF', () => window.print(), 'ls-btn--primary')),

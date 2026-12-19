@@ -62,7 +62,7 @@ const rB = real(B), rW1 = real(W1);
 function lapPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), dBW1 = distance(B, W1);
   const out = [
-    act(ctx, 'lm-l-1', 'Lesson 1 · the lap', 'The lap', objectives(ctx, ['Find the straight-line distance between two points on the map grid, including points with negative changes', 'Explain that the distance formula is the Pythagorean theorem on the grid’s right angles', 'Find the perimeter of a lap, a loop or a box from its corner points']),
+    act(ctx, 'lm-l-1', 'Lesson 1 · distance formula', 'Distance formula', objectives(ctx, ['Find the straight-line distance between two points on the map grid, including points with negative changes', 'Explain that the distance formula is the Pythagorean theorem on the grid’s right angles', 'Find the perimeter of a lap, a loop or a box from its corner points']),
       Pa(HOOKS.lap), facts(WORLDS_FACT), facts(GRID_FACT), venueMap(), wb(ctx, 'grid')),
     act(ctx, 'lm-l-2', 'Activity', 'The grid reader', wb(ctx, 'distance'),
       predict(ctx, 'lap', { prompt: `From B ${PT(B)} to W1 ${PT(W1)}, the map shows ${W1[0] - B[0]} m east and ${W1[1] - B[1]} m north. Is the straight-line distance more than ${W1[0] - B[0] + W1[1] - B[1]} m, exactly ${W1[0] - B[0] + W1[1] - B[1]} m, or less?`,
@@ -72,7 +72,7 @@ function lapPage(ctx) {
           `The right triangle: the grid lines are perpendicular, so the legs are ${W1[0] - B[0]} and ${W1[1] - B[1]}.`, `The distance: √(${W1[0] - B[0]}² + ${W1[1] - B[1]}²) = √(${S((W1[0] - B[0]) ** 2)} + ${S((W1[1] - B[1]) ** 2)}) = √${S(dist2(B, W1))} = ${DT(dBW1)} m.`],
           `The start straight is ${DT(dBW1)} m on the map. From now on the map uses the short venue grid.`), sim('Grid reader', gridReader(ctx)),
           ctx.note('key', 'distance is Pythagoras', 'd = √((x₂ − x₁)² + (y₂ − y₁)²): the changes are the legs, the distance the hypotenuse.'), Qs(ctx, ['d-real', 'd-legs', 'd-w1w2', 'd-why', 'd-w3w4', 'd-w4b'])] })),
-    act(ctx, 'lm-l-3', 'Activity', 'Walk the lap', facts(XCC_FACT), wb(ctx, 'perimeter'), recap('Recap from Unit 3: ', '../panel-point/', 'Panel Point, the Pythagorean theorem'), Qs(ctx, ['d-lap']), notes(MAP_NOTE), Qs(ctx, ['d-xcc', 'd-box', 'd-w1w3', 'd-longer']),
+    act(ctx, 'lm-l-3', 'Activity', 'Walk the lap', facts(XCC_FACT), wb(ctx, 'perimeter'), recap('Recap from Unit 3: ', '../panel-point/', 'Unit 3, Triangles: the Pythagorean theorem'), Qs(ctx, ['d-lap']), notes(MAP_NOTE), Qs(ctx, ['d-xcc', 'd-box', 'd-w1w3', 'd-longer']),
       write(ctx, 'd-write')),
     kc(ctx, 'lm-l-4', ['kc-d-1', 'kc-d-2', 'kc-d-3']),
     act(ctx, 'lm-l-5', 'Independent practice', 'New stake, new loop', practiceBox()),
@@ -85,7 +85,7 @@ function lapPage(ctx) {
 function arrowsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'lm-a-1', 'Lesson 2 · the arrows', 'The arrows', objectives(ctx, ['Find the point halfway between two points on the map', 'Find a missing arrow (an endpoint) from the junction (the midpoint) and the other arrow', 'Use midpoints to place things on the course and to test whether diagonals bisect each other']),
+    act(ctx, 'lm-a-1', 'Lesson 2 · midpoint formula', 'Midpoint formula', objectives(ctx, ['Find the point halfway between two points on the map', 'Find a missing arrow (an endpoint) from the junction (the midpoint) and the other arrow', 'Use midpoints to place things on the course and to test whether diagonals bisect each other']),
       Pa(HOOKS.arrows), facts(ARROW_FACT), wb(ctx, 'midpoint')),
     act(ctx, 'lm-a-2', 'Activity', 'The arrow placer', wb(ctx, 'endpoint'),
       predict(ctx, 'arrows', { prompt: `The before-arrow at J is at ${PT(ARROW_BEFORE)}. The after-arrow is 10 m past J, on the same straight. Will it be at ${PT(ARROW_AFTER)}, ${PT(midpoint(ARROW_BEFORE, J))} or ${PT(J)}?`,
@@ -109,8 +109,8 @@ function arrowsPage(ctx) {
 function headingsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), m1 = slopeBetween(W1, W2), m2 = slopeBetween(W2, W3);
   const out = [
-    act(ctx, 'lm-h-1', 'Lesson 3 · the headings', 'The headings', objectives(ctx, ['Find a straight section’s slope on the map (north over east), including zero and undefined', 'Tell from slopes whether two sections are parallel or perpendicular', 'Classify a shape on the map using slopes']),
-      Pa(HOOKS.headings), recap('Recap from Algebra 1: ', '../slope-lab/', 'Map the Line, slope as a trail’s grade'), wb(ctx, 'slope')),
+    act(ctx, 'lm-h-1', 'Lesson 3 · slope review', 'Slope review', objectives(ctx, ['Find a straight section’s slope on the map (north over east), including zero and undefined', 'Tell from slopes whether two sections are parallel or perpendicular', 'Classify a shape on the map using slopes']),
+      Pa(HOOKS.headings), recap('Recap from Algebra 1: ', '../slope-lab/', 'Linear Relationships: slope as a trail’s grade'), wb(ctx, 'slope')),
     act(ctx, 'lm-h-2', 'Activity', 'The slope probe', wb(ctx, 'parperp'),
       predict(ctx, 'headings', { prompt: 'The descent W3 → W4 heads back south-west. Will its slope be positive, negative or zero?',
         options: [{ id: 'pos', text: 'Positive', right: true }, { id: 'neg', text: 'Negative', right: false }, { id: 'zero', text: 'Zero', right: false }],
@@ -130,7 +130,7 @@ function headingsPage(ctx) {
 function crossingsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), mS = slopeBetween(B, W1);
   const out = [
-    act(ctx, 'lm-c-1', 'Lesson 4 · the crossings', 'The crossings', objectives(ctx, ['Write a section’s equation in slope-intercept and point-slope form, including horizontal and vertical lines', 'Write the equation of a crossing perpendicular to the course, or a line parallel to a section, through a given point', 'Write the perpendicular bisector of two points and use it to place something the same distance from both']),
+    act(ctx, 'lm-c-1', 'Lesson 4 · equations of lines', 'Equations of lines', objectives(ctx, ['Write a section’s equation in slope-intercept and point-slope form, including horizontal and vertical lines', 'Write the equation of a crossing perpendicular to the course, or a line parallel to a section, through a given point', 'Write the perpendicular bisector of two points and use it to place something the same distance from both']),
       Pa(HOOKS.crossings), facts(CROWD_FACT), facts(CROSSING_FACT), wb(ctx, 'lines')),
     act(ctx, 'lm-c-2', 'Activity', 'Section lines', Qs(ctx, ['l-start-si', 'l-climb-ps', 'l-w2w3', 'l-flat', 'l-par'])),
     act(ctx, 'lm-c-3', 'Activity', 'The crossing tool', wb(ctx, 'crossings'),
@@ -153,14 +153,14 @@ function crossingsPage(ctx) {
 function startBoxPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'lm-s-1', 'Lesson 5 · the start box', 'The start box', objectives(ctx, ['Move a figure onto the grid with a corner at the origin, keeping its size and shape', 'Prove the start box is a rectangle of the right size, and prove the midsegment fact, with slopes, distances and midpoints', 'Classify triangles and quadrilaterals on the grid by their sides and angles']),
-      Pa(HOOKS['start-box']), facts(START_FACT), facts(FINISH_FACT), recap('Recap from Unit 5: ', '../halfturn/', 'Halfturn, translations'), wb(ctx, 'place')),
+    act(ctx, 'lm-s-1', 'Lesson 5 · coordinate proofs', 'Coordinate proofs', objectives(ctx, ['Move a figure onto the grid with a corner at the origin, keeping its size and shape', 'Prove the start box is a rectangle of the right size, and prove the midsegment fact, with slopes, distances and midpoints', 'Classify triangles and quadrilaterals on the grid by their sides and angles']),
+      Pa(HOOKS['start-box']), facts(START_FACT), facts(FINISH_FACT), recap('Recap from Unit 5: ', '../halfturn/', 'Unit 5, Transformations: translations'), wb(ctx, 'place')),
     act(ctx, 'lm-s-2', 'Activity', 'The proof bench', wb(ctx, 'prove'),
       predict(ctx, 'start-box', { prompt: `The box is ${S(BOX_W.value)} m wide. Does the box meet the World Cup minimum, or does a ${S(BOX_W.value)} m box fail because the rule says 8 m?`,
         options: [{ id: 'meets', text: 'Meets it', right: true }, { id: 'fails', text: 'Fails', right: false }, { id: 'cant', text: 'Can’t tell', right: false }],
         reveal: () => [explain('Worked example: placing the box', [`The stakes: P ${PT(BOX.P)}, Q ${PT(BOX.Q)}, R ${PT(BOX.R)}, S ${PT(BOX.S)}.`, `Slide P to the origin: subtract ${PT(BOX.P)} from each: ${BOX_PLACED.map((p, i) => `${'PQRS'[i]} ${PT(p)}`).join(', ')}.`,
           'Why it’s allowed: a translation keeps every length and slope (Unit 5), so anything proved about the slid box is true of the real one.'],
-          `The numbers are smaller, so the proof is easier to read on the Venue Map Sheet. And “at least 8 m” means a ${S(BOX_W.value)} m box meets it.`), sim('Proof bench', proofBench(ctx)),
+          `The numbers are smaller, so the proof is easier to read on the Unit 9 Report. And “at least 8 m” means a ${S(BOX_W.value)} m box meets it.`), sim('Proof bench', proofBench(ctx)),
           ctx.note('key', 'compute the right facts, then say what they mean', 'Parallel: equal slopes. A right angle: slopes multiplying to −1. Size: the distance formula. A parallelogram with a right angle is a rectangle.'),
           Qs(ctx, ['c-place-1', 'c-place-2', 'c-slopes', 'c-product', 'c-sides', 'c-meets', 'c-proof', 'c-diag'])] })),
     act(ctx, 'lm-s-3', 'Activity', 'The midsegment and the pads', wb(ctx, 'classifyGrid'), Qs(ctx, ['c-midseg', 'c-tri', 'c-tri-2', 'c-quad']), write(ctx, 'c-write'), ctx.note('key', 'careers', CAREERS)),
@@ -173,11 +173,11 @@ function startBoxPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  lap: [['lm-l-1', 'The lap'], ['lm-l-2', 'Grid reader'], ['lm-l-3', 'Walk the lap'], ['lm-l-4', 'Knowledge check'], ['lm-l-5', 'Independent practice']],
-  arrows: [['lm-a-1', 'The arrows'], ['lm-a-2', 'Arrow placer'], ['lm-a-3', 'Where the route turns'], ['lm-a-4', 'Knowledge check'], ['lm-a-5', 'Independent practice']],
-  headings: [['lm-h-1', 'The headings'], ['lm-h-2', 'Slope probe'], ['lm-h-3', 'Parallel, perpendicular, and shapes'], ['lm-h-4', 'Knowledge check'], ['lm-h-5', 'Independent practice']],
-  crossings: [['lm-c-1', 'The crossings'], ['lm-c-2', 'Section lines'], ['lm-c-3', 'Crossing tool'], ['lm-c-4', 'The medical post and the tower'], ['lm-c-5', 'Knowledge check'], ['lm-c-6', 'Independent practice']],
-  'start-box': [['lm-s-1', 'The start box'], ['lm-s-2', 'Proof bench'], ['lm-s-3', 'The midsegment and the pads'], ['lm-s-4', 'Knowledge check'], ['lm-s-5', 'Independent practice']]
+  lap: [['lm-l-1', 'Distance formula'], ['lm-l-2', 'Grid reader'], ['lm-l-3', 'Walk the lap'], ['lm-l-4', 'Knowledge check'], ['lm-l-5', 'Independent practice']],
+  arrows: [['lm-a-1', 'Midpoint formula'], ['lm-a-2', 'Arrow placer'], ['lm-a-3', 'Where the route turns'], ['lm-a-4', 'Knowledge check'], ['lm-a-5', 'Independent practice']],
+  headings: [['lm-h-1', 'Slope review'], ['lm-h-2', 'Slope probe'], ['lm-h-3', 'Parallel, perpendicular, and shapes'], ['lm-h-4', 'Knowledge check'], ['lm-h-5', 'Independent practice']],
+  crossings: [['lm-c-1', 'Equations of lines'], ['lm-c-2', 'Section lines'], ['lm-c-3', 'Crossing tool'], ['lm-c-4', 'The medical post and the tower'], ['lm-c-5', 'Knowledge check'], ['lm-c-6', 'Independent practice']],
+  'start-box': [['lm-s-1', 'Coordinate proofs'], ['lm-s-2', 'Proof bench'], ['lm-s-3', 'The midsegment and the pads'], ['lm-s-4', 'Knowledge check'], ['lm-s-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -185,7 +185,7 @@ const KINDS = questionKinds();
 const HOOKS = {
   lap: 'Marisol spreads the venue map on the tailgate. “At the Worlds in Andorra, a lap was 4.0 km and the elite men rode seven of them. Ours is on this grid. Before anything else: how long is our lap, in straight lines?”',
   arrows: 'Marisol: “The rules put an arrow 10 m before each junction, one at it and one 10 m after. On a straight, that makes the junction exactly halfway between its arrows. So if a stake goes missing, we can find it.”',
-  headings: 'Dev: “In Map the Line, slope was how steep a trail is: a side view. On this map it’s a direction: how far north a section goes for each metre east. Same formula, different picture.”',
+  headings: 'Dev: “In Algebra 1’s Linear Relationships lab, slope was how steep a trail is: a side view. On this map it’s a direction: how far north a section goes for each metre east. Same formula, different picture.”',
   crossings: 'Marisol: “The big events need at least six places where spectators can cross. Fallow Ridge isn’t a World Cup, so we start with four. We draw ours straight across the course, perpendicular, because that’s the shortest crossing. Each one needs an equation for the map.”',
   'start-box': 'Dev hands over the start box’s four stakes: “The rules say at least 8 m wide, for 50 m before the line and 100 m after it. Don’t tell me it looks right. Prove it’s a rectangle that big.”'
 };
@@ -203,33 +203,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Distance Formula', ['f-d-dist', 'f-d-peri
   ['Lesson 4', 'Equations of Lines', ['f-l-si', 'f-l-perp', 'f-l-bis']], ['Lesson 5', 'Coordinate Proofs', ['f-c-place', 'f-c-prove', 'f-c-classify']]];
 
 export const LAB = {
-  id: ID, title: 'Lap Map', eventPrefix: 'lap-map', rootClass: 'lapmap mtl dlp', noun: 'lab',
+  id: ID, title: 'Coordinate Geometry', eventPrefix: 'lap-map', rootClass: 'lapmap mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 9 · Coordinate Geometry',
-    lines: ['Lap Map:'], accent: 'Race-Day Venue',
+    lines: [], accent: 'Coordinate Geometry',
     lede: 'Measure the lap. Place the arrows. Draw the crossings. Prove the start box.',
-    body: `${CREW.org} is putting on an ${CREW.race} at ${CREW.venue}. You’re the junior mapper on the course crew, and ${CREW.designer}, the course designer, asks one question: where does everything go, and can we prove the layout meets the rules? Five lessons take you from the lap’s length to a coordinate proof, and you finish with the ${CREW.sheet} that ${CREW.lead}, the mapping lead, signs off.`,
+    body: `${CREW.org} is putting on an ${CREW.race} at ${CREW.venue}. You’re the junior mapper on the course crew, and ${CREW.designer}, the course designer, asks one question: where does everything go, and can we prove the layout meets the rules? Five lessons take you from the lap’s length to a coordinate proof, and you finish with the ${CREW.sheet}, the venue map sheet that ${CREW.lead}, the mapping lead, signs off.`,
     enter: 'Open the venue map →', back: 'Back to the venue map →',
-    meta: 'Five lessons (about 3 hours with the final and the Venue Map Sheet) · a final with four rounds · the Venue Map Sheet · progress saves on this device',
+    meta: 'Five lessons (about 3 hours with the final and the report) · the Unit 9 Final, with four rounds · the Unit 9 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The venue', hook: 'Five lessons, one race venue. Each lesson earns a badge; all five unlock the final, Venue Mapper.',
+  board: { title: 'The venue', hook: 'Five lessons, one race venue. Each lesson earns a badge; all five unlock the Unit 9 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + SAFETY_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your sheet', title: 'Venue Map Sheet', blurb: 'One printable page from your saved work: the lap, the arrows, the headings, the crossings and the start-box proof, with your notes for the officials.', hook: 'The map Dev signs off before race day.', page: ctx => [ctx.card(null, null, venueMapSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 9 Report', blurb: 'One printable page from your saved work: the lap, the arrows, the headings, the crossings and the start-box proof, with your notes for the officials.', hook: 'The map Dev signs off before race day.', page: ctx => [ctx.card(null, null, venueMapSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Venue Mapper', blurb: 'A new venue on your own: fifteen questions, three from each lesson. Roots can be exact (like 200√13) or decimals.',
+    title: 'Unit 9 Final', blurb: 'A new venue on your own: fifteen questions, three from each lesson. Roots can be exact (like 200√13) or decimals.',
     hook: 'Marisol hands over the map for another venue. Distances, midpoints, slopes, lines and proofs: three questions from each lesson.',
-    lockedHook: 'Complete all five lessons to unlock Venue Mapper.',
-    doneShort: 'Venue Mapper', doneTitle: 'Venue Mapper',
+    lockedHook: 'Complete all five lessons to unlock the Unit 9 Final.',
+    doneShort: 'Unit 9 Final', doneTitle: 'Unit 9 Final',
     doneLede: 'You measured the lap, placed the arrows, read the headings, drew the crossings and proved the start box.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next venue.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, Fn = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Venue Mapper' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, Fn = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 9 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(Fn))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Venue Map Sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 9 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -237,7 +237,7 @@ export const LAB = {
     ctx.card('Written work', 'The crew’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'That’s the last unit of Geometry’s MTB labs so far.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Venue Map Sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 9 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

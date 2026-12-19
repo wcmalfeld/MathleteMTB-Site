@@ -94,3 +94,14 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql` (the 100 `halfturn:
 - **Kit:** `transforms.js` (new), plus changes to `validate.js`, `ask.js` and `triangles.js`.
 - **Wiring:** `content/classes/activities.mjs`, `supabase/rewards.sql`, `scripts/check-site.mjs`, `curriculum/mtb-research/used-concepts.md`.
 - **Tests:** `scripts/test-halfturn.mjs` (59 checks).
+
+## Naming (2026-12-18)
+
+Display names changed to the curriculum's own (owner rule: labs take the unit title, lessons the topic names). Ids, routes, question ids and the gameId are unchanged.
+
+- Lab: Halfturn → **Transformations**
+- Lessons (and their badges): Move the Caliper (Caliper Mover) → **Translations**; The Other Side (Mirror Checker) → **Reflections**; Six Bolts Round (Bolt Circle) → **Rotations**; One Design, Three Sizes (Size Shifter) → **Dilations**; Which Way It Turns (Symmetry Setter) → **Symmetry**
+- Final: H6 Design Certified → **Unit 5 Final**
+- Printable report: H6 design sheet → **Unit 5 Report**
+- The Unit 3 recap link now reads "Triangles, 30-60-90 triangles" (was "Panel Point, …").
+- Kept as story: Halfturn Components (the fictional studio, so "Can Halfturn drop the arrow?", the Halfturn H badge and the 'Halfturn Symbols' font name stay), the H6 rotor family, "Design the H6 Rotor" opening tagline.

@@ -40,12 +40,12 @@ export function mount(target, opts = {}) {
   const nav = el('nav', { class: 'jl-nav', 'aria-label': 'Lab sections' });
   const main = el('main', { class: 'jl-main', tabindex: '-1', id: 'jl-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'jl-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button([el('span', { class: 'jl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'the Jump Trajectory Lab', clears: 'your answers, the hints and solutions you’ve seen, and your saved jumps and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('overview'); } }, 'jl-fresh');
+  const restart = button([el('span', { class: 'jl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'the Graphing Quadratics Lab', clears: 'your answers, the hints and solutions you’ve seen, and your saved jumps and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('overview'); } }, 'jl-fresh');
   const root = el('div', { class: 'jlab' },
     el('a', { class: 'jl-skip', href: '#jl-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lab'),
     el('header', { class: 'jl-top' }, el('div', { class: 'jl-wrap jl-top-row' },
       el('div', { class: 'jl-top-left' }, el('p', { class: 'jl-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), 'MTB'), back),
-      el('p', { class: 'jl-activity' }, 'Jump Trajectory Lab'),
+      el('p', { class: 'jl-activity' }, 'Graphing Quadratics Lab'),
       el('div', { class: 'jl-top-right' }, status, restart))),
     el('div', { class: 'jl-navbar' }, el('div', { class: 'jl-wrap' }, nav)),
     el('div', { class: 'jl-wrap' }, main));
@@ -78,7 +78,7 @@ export function mount(target, opts = {}) {
     page.appendChild(el('div', { class: 'jl-hero' },
       el('div', { class: 'jl-hero-text' },
         el('p', { class: 'jl-kicker' }, 'Algebra 1 · Quadratic functions'),
-        el('h1', { class: 'jl-h1' }, 'Jump Trajectory Lab'),
+        el('h1', { class: 'jl-h1' }, 'Graphing Quadratics Lab'),
         el('p', { class: 'jl-lede' }, 'Every jump has a shape. Every shape has math behind it.')),
       el('div', { class: 'jl-hero-scene' }, scene.node, el('div', { class: 'jl-row' }, button('▶ Play', fly, 'jl-btn--quiet'), el('span', { class: 'jl-note' }, 'A simplified model of a jump, drawn to scale.')))));
     fly();

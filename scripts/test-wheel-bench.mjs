@@ -164,10 +164,10 @@ ok('100 question kinds: 75 lesson (incl. ts-write), 15 final, 10 practice; all l
   && Object.keys(kinds).filter(k => k.startsWith('f-')).length === 15 && Object.keys(kinds).filter(k => k.startsWith('p-')).length === 10);
 const allIdeas = new Set(Object.values(kinds).flat());
 ok('Every one of the 15 skills is practised', Object.values(Q.TOPICS).flat().length === 15 && Object.values(Q.TOPICS).flat().every(i => allIdeas.has(i)), [...Object.values(Q.TOPICS).flat()].filter(i => !allIdeas.has(i)));
-ok('Five missions in story order with their badges; graded ids exclude ts-write', LAB.missions.map(m => m.id).join() === 'circumference,arcs,angles,area,tangents' && LAB.missions.map(m => m.badge).join() === 'Rollout,Arc Reader,Template Reader,Band Width,Ledge Line'
+ok('Five missions in story order with their badges; graded ids exclude ts-write', LAB.missions.map(m => m.id).join() === 'circumference,arcs,angles,area,tangents' && LAB.missions.map(m => m.badge).join() === 'Circumference,Arc Length,Central and Inscribed Angles,Area of Circles,Tangents and Secants'
   && LAB.missions.every(m => m.graded.every(id => QQ[id])) && LAB.missions.reduce((s, m) => s + m.graded.length, 0) === 74);
 ok('The workbench has 15 cards, each with a context label', Object.keys(WORKBENCH).length === 15);
-ok('LAB: root class .tr, final “Wheel Bench Technician”, extension Know Your Wheel', /\btr\b/.test(LAB.rootClass) && LAB.final.title === 'Wheel Bench Technician' && /Know Your Wheel/.test(JSON.stringify(LAB.extension, (k, v) => (typeof v === 'function' ? 'fn' : v))));
+ok('LAB: root class .tr, final “Unit 7 Final”, extension Unit 7 Report', /\btr\b/.test(LAB.rootClass) && LAB.final.title === 'Unit 7 Final' && /Unit 7 Report/.test(JSON.stringify(LAB.extension, (k, v) => (typeof v === 'function' ? 'fn' : v))));
 
 // ---- 7. Disclaimers (B6) ----
 const B6 = ['The bike shop, its wheels, the loop and the ledge are fictional. The rim sizes (622 mm and 584 mm) and the speed-sensor chart value come from published tire and device guides, named on the Sources card.',
@@ -177,7 +177,7 @@ const B6 = ['The bike shop, its wheels, the loop and the ledge are fictional. Th
   'Real organizations and products are named as context only; none is affiliated with Mathlete.'];
 ok('The five B6 disclaimers, word for word, in order, in DISCLAIMERS', M.DISCLAIMERS.length === 5 && B6.every((t, i) => M.DISCLAIMERS[i] === t));
 const labSrc = read('wheel-bench.js'), cardSrc = read('components/card.js');
-ok('All five on the opening and on Know Your Wheel; string 2 beside the rollout bench; strings 3 and 4 beside the ledge scene', /const opening = [^\n]*\[FICTION_NOTE, TIRES_NOTE, RIDING_NOTE, LEDGE_NOTE, AFFILIATION_NOTE\]/.test(labSrc) && /DISCLAIMERS\.map/.test(cardSrc)
+ok('All five on the opening and on the Unit 7 Report; string 2 beside the rollout bench; strings 3 and 4 beside the ledge scene', /const opening = [^\n]*\[FICTION_NOTE, TIRES_NOTE, RIDING_NOTE, LEDGE_NOTE, AFFILIATION_NOTE\]/.test(labSrc) && /DISCLAIMERS\.map/.test(cardSrc)
   && /rolloutBench\(ctx\)\), notes\(TIRES_NOTE\)/.test(labSrc) && /scenes\(ctx\)\), notes\(RIDING_NOTE, LEDGE_NOTE\)/.test(labSrc));
 ok('No riding, setup or obstacle advice words in the questions (should, recommend, best tire, safe to ride)', !/\b(you should run|we recommend|best tire|safe to ride|can clear)\b/i.test(JSON.stringify(QQ)));
 ok('Sources card: the six F1–F6 links, Michelin, Park Tool, Garmin and BikeRadar named as sources only', M.REFS.length === 6 && M.REFS.every(([t, u]) => t && /^https:\/\//.test(u)));

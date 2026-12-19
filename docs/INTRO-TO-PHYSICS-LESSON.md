@@ -61,3 +61,11 @@ Re-run `supabase/curriculum.sql`, then `supabase/catalog.sql`.
   classes and assignments.
 - **The course dashboard showing lessons complete:** the Classes pages show
   the module's state from skills, not the lesson's own completion.
+
+## Naming (2026-12-18)
+
+Plain curriculum names (owner rule): the lesson keeps its name, Introduction to Physics; ids, sections and question ids are unchanged.
+
+- Final challenge: "Physics Detective" / "Become a physics detective" → **Final challenge** ("Final challenge: the physics of one ride"; section hook "Spot the physics in a whole ride.")
+- Other labs by their new names: Jump Lab → Projectile Motion Lab, Berm Lab → Banked Turns Lab, MTB Force Lab → Force Simulator.
+- Section 6's branch map: the planned, themed lab names (Trail Speed Lab, MTB Power Lab, Wheel & Gear Lab, …) are replaced by the live unit labs under their unit names (Kinematics: The Science of Motion, Work, Energy, and Power, Thermal Physics, …), each linked, with "Electricity and Magnetism" and "Light and Optics" as the not-yet-built ones.

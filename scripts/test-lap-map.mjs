@@ -325,8 +325,8 @@ ok('98 question kinds: 69 checked lesson items, 5 written answers, 15 final, 9 p
   && Object.keys(kinds).filter(k => k.startsWith('f-')).length === 15 && Object.keys(kinds).filter(k => k.startsWith('p-')).length === 9 && Object.keys(kinds).every(k => /^[a-z0-9-]+$/.test(k)), Object.keys(kinds).length);
 const allIdeas = new Set(Object.values(kinds).flat()), skills = Object.values(Q.TOPICS).flat();
 ok('Every one of the 15 skills is practised, and each lesson’s skills are on the final', skills.length === 15 && skills.every(i => allIdeas.has(i)) && Object.values(Q.TOPICS).every(ids => Q.FINAL_IDS.some(f => kinds[f].some(i => ids.includes(i)))));
-ok('Five missions in story order with their badges (Lap Measured, Arrowed, On Heading, Crossings Drawn, Box Proved); graded ids are real items; every lesson item graded once',
-  LAB.missions.map(m => m.id).join() === 'lap,arrows,headings,crossings,start-box' && LAB.missions.map(m => m.badge).join() === 'Lap Measured,Arrowed,On Heading,Crossings Drawn,Box Proved'
+ok('Five missions in story order with their badges (the topic names); graded ids are real items; every lesson item graded once',
+  LAB.missions.map(m => m.id).join() === 'lap,arrows,headings,crossings,start-box' && LAB.missions.map(m => m.badge).join() === 'Distance Formula,Midpoint Formula,Slope Review,Equations of Lines,Coordinate Proofs'
   && LAB.missions.every(m => m.graded.every(id => QQ[id])) && LAB.missions.flatMap(m => m.graded).length === 69 && new Set(LAB.missions.flatMap(m => m.graded)).size === 69, LAB.missions.map(m => [m.id, m.badge, m.graded.length]));
 ok('Every lesson item and written answer is shown on its lesson page (lap-map.js names each id)', (t => [...Object.keys(QQ), ...Object.keys(Q.WRITTEN)].every(id => t.includes(`'${id}'`)))(read('lap-map.js')));
 ok('The workbench has 15 cards, each with a simple and an advanced side', Object.keys(WORKBENCH).length === 15 && Object.values(WORKBENCH).every(w => w.simple && w.advanced));
@@ -347,7 +347,7 @@ ok(`No workbench card’s result is a graded answer (${CARD_RESULTS.nums.length 
 ok('The cards’ paddock checks out: a rectangle, a right angle at C₂, shared diagonal midpoints, an equidistant bisector point, the crossing through its point', CARD_OK);
 ok('No card example uses a venue section, stake or crossing that a graded item asks about (the cards work in the fictional paddock)', Object.values(WORKBENCH).filter(w => w !== WORKBENCH.grid).every(w => /fictional/.test(w.simple.example) && !/\b(W[1-4]|E|J|K|M|P|Q|R|S|X₁)\b/.test(w.simple.example + ' ' + w.advanced.sub)),
   Object.entries(WORKBENCH).filter(([k, w]) => k !== 'grid' && !/fictional/.test(w.simple.example)).map(([k]) => k));
-ok('LAB: root class lapmap, final “Venue Mapper”, extension Venue Map Sheet', /\blapmap\b/.test(LAB.rootClass) && LAB.final.title === 'Venue Mapper' && LAB.extension.title === 'Venue Map Sheet');
+ok('LAB: root class lapmap, final “Unit 9 Final”, extension Unit 9 Report', /\blapmap\b/.test(LAB.rootClass) && LAB.final.title === 'Unit 9 Final' && LAB.extension.title === 'Unit 9 Report');
 ok('Speech: √ is read as words, ⟂ as “perpendicular to”, and no symbol is left for a screen reader', (s => !/[√⟂]/.test(s) && /square root/.test(s) && /perpendicular/.test(s))(Q.say('200√13 m, X₁ ⟂ the straight')), Q.say('200√13 m, X₁ ⟂ the straight'));
 ok('Every misconception code in A8 is named (61; real-grid-digits dropped, review N7), and every slip group’s codes are real codes', Object.keys(Q.MISCONCEPTIONS).length >= 61 && !('real-grid-digits' in Q.MISCONCEPTIONS) && Object.values(Q.MISCONCEPTIONS).every(m => typeof m === 'string' ? m.length > 5 : !!(m && (m.label || m.text || m.message)))
   && Object.values(Q.SLIP_GROUPS).every(g => g.codes.every(c => codes.has(c))), Object.keys(Q.MISCONCEPTIONS).length);
@@ -365,7 +365,7 @@ const B6 = ["The race organiser, its crew, the venue, the course and every map c
 ok('The four B6 disclaimers, word for word; DISCLAIMERS is strings 1–3', plain(M.FICTION_NOTE) === B6[0] && plain(M.MAP_NOTE) === B6[1] && plain(M.SAFETY_NOTE) === B6[2] && plain(M.MODEL_NOTE) === B6[3] && M.DISCLAIMERS.length === 3 && M.DISCLAIMERS.every((t, i) => plain(t) === B6[i]));
 ok('The officials note, word for word', M.OFFICIALS_NOTE === 'Every placement on this map is checked by the race officials before race day.');
 const labSrc = read('lap-map.js'), sheetSrc = read('components/sheet.js');
-ok('Strings 1–3 on the opening; all four and the officials note on the Venue Map Sheet (review N2); string 2 beside the lap total; string 4 beside the feed zone, the crossing tool, and the medical post and announcer’s line',
+ok('Strings 1–3 on the opening; all four and the officials note on the Unit 9 Report (review N2); string 2 beside the lap total; string 4 beside the feed zone, the crossing tool, and the medical post and announcer’s line',
   /const opening = [^\n]*\[FICTION_NOTE, MAP_NOTE, SAFETY_NOTE\]/.test(labSrc) && /\[\.\.\.DISCLAIMERS, MODEL_NOTE, OFFICIALS_NOTE\]/.test(sheetSrc) && /Qs\(ctx, \['d-lap'\]\), notes\(MAP_NOTE\)/.test(labSrc)
   && /Qs\(ctx, \['m-fz'\]\), notes\(MODEL_NOTE\)/.test(labSrc) && /crossingTool\(ctx\)\), notes\(MODEL_NOTE\)/.test(labSrc) && /'l-med', 'l-bis-2'\]\), notes\(MODEL_NOTE\)/.test(labSrc) && /notes\(MODEL_NOTE\)/.test(toolSrc));
 ok('No course-safety or course-design instructions in the questions (you should mark, how to lay out, we recommend)', !/\b(you should (mark|lay out|build|place)|how to (lay out|mark|build) a (real )?course|we recommend)\b/i.test(JSON.stringify(QQ)));
@@ -381,7 +381,7 @@ const curText = readFileSync(new URL('../content/classes/curriculum.mjs', import
 ok('Tracking: gameId lap-map, all 98 kinds mapped, the 15 skills each under its own topic and listed in the curriculum', act && act.tracking.gameId === 'lap-map' && Object.keys(act.tracking.questions).length === 98 && act.skills.length === 15
   && act.skills.every(s => { const [course, topic, idea] = s.split('.'); return course === 'geo' && Q.TOPICS['geo.' + topic]?.includes(idea) && curText.includes(`'${idea}:`); }), act && act.skills);
 const mapTheLine = ACTIVITIES.find(a => a.id === 'slope-lab');
-ok('Map the Line keeps its geo.slope-review stage and is still listed (Lap Map replaces nothing)', mapTheLine && mapTheLine.stages['geo.slope-review'] && mapTheLine.listed !== false);
+ok('The slope-lab (Linear Relationships) keeps its geo.slope-review stage and is still listed (this lab replaces nothing)', mapTheLine && mapTheLine.stages['geo.slope-review'] && mapTheLine.listed !== false);
 const HOOKS = ['Straight-line distance between two points on a trail map grid.', 'Race rules put an arrow 10 m before and 10 m after each junction, so on a straight the junction is their midpoint.', 'Trail grade is slope: rise over run.',
   'A spectator crossing drawn straight across a race course is a perpendicular line, and it has an equation on the map.', "Four stakes mark a race's start box. Their coordinates can prove it's a rectangle big enough for the rules."];
 ok('The B1 hooks are on the Unit 9 topics, word for word (two kept, three new)', HOOKS.every(h => plain(curText).includes(h)) && !curText.includes('Where to put an aid station halfway'));

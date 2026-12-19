@@ -146,19 +146,19 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Bike Park Blueprint Lab', eventPrefix: 'blueprint', rootClass: 'bpl', noun: 'lab',
+  id: ID, title: 'Linear Systems and Matrices', eventPrefix: 'blueprint', rootClass: 'bpl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 3: Linear Systems and Matrices',
-    lines: ['Bike Park', 'Blueprint'], accent: 'Lab',
+    lines: ['Linear Systems'], accent: 'and Matrices',
     lede: 'Your mountain bike park has a new development zone. The trail crew is ready, but resources are limited, there are several kinds of features, and the budget is fixed.',
     body: 'Before construction begins, you need to figure out exactly what the crew can build. Can you design the park?',
-    enter: 'Start building →', back: 'Back to the blueprint →',
-    meta: '20–25 minutes · four missions and a final build plan · progress saves on this device',
+    enter: 'Start building →', back: 'Back to the lab →',
+    meta: '20–25 minutes · four missions and the Unit 3 Final · progress saves on this device',
     art: () => blueprintArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Design the trail. Balance the resources. Solve the mathematics. Finish all four to unlock the Final Build Plan.',
+    title: 'Mission stations', hook: 'Design the trail. Balance the resources. Solve the mathematics. Finish all four to unlock the Unit 3 Final.',
     refsNote: 'All crew hours, machine hours, soil loads and prices are fictional planning numbers for this simulation, not construction standards or contractor estimates.',
     refs: REFS
   },
@@ -175,10 +175,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Build Plan', blurb: 'Solve a two-variable plan and a three-variable park, then cost it against the budget.',
+    title: 'Unit 3 Final', blurb: 'Solve a two-variable plan and a three-variable park, then cost it against the budget.',
     hook: 'The park is almost ready to open. Figure out the build plan, solve the equations, and calculate the resources and cost. Can you put it all together?',
-    lockedHook: 'Finish all four missions to unlock the Final Build Plan.',
-    doneShort: 'Park designer certified', doneTitle: 'Park designer certified',
+    lockedHook: 'Finish all four missions to unlock the Unit 3 Final.',
+    doneShort: 'Unit 3 Final passed', doneTitle: 'Unit 3 Final passed',
     doneLede: 'You planned a trail network, balanced construction resources, solved multi-variable systems, and used matrices to calculate your complete project requirements.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with a new plan.`,
     page: ({ q, card, para: P_ }, F, key) => {
@@ -193,7 +193,7 @@ export const LAB = {
       ];
     }
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 3 Report' },
   // Row operations performed in the elimination console (the PRD tracks them).
   summaryExtra: P => ({ rowOps: (P.getData('console', null) || {}).ops || 0, systemsSolved: ['m1-sub-x', 'm2-back', 'm4-solve'].filter(id => P.earned(id)).length }),
   stats: s => [['Row operations', String(s.rowOps)], ['Systems solved', String(s.systemsSolved)]]

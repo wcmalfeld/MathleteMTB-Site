@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Bike Park Blueprint Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Linear Systems and Matrices', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('bike-park-blueprint-lab'), { ...acct, onPage: videoSpaces('bike-park-blueprint-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Linear Systems and Matrices', href: '../../classes/algebra-2/systems-of-equations/' }, { label: 'Bike Park Blueprint Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Systems of Equations', href: '../../classes/algebra-2/systems-of-equations/' }, { label: 'Linear Systems and Matrices' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['bike-park-blueprint-lab']) : Promise.resolve({})).then(start, () => start({}));

@@ -302,7 +302,7 @@ ok('84 question kinds (63 lesson, 4 written, 5 practice, 12 final), all lowercas
 ok('Practice kinds map to the B4 skills', A.tracking.questions['p-mo-p'].join() === 'phys1.momentum-and-collisions.momentum' && A.tracking.questions['p-im-efh'].join() === 'phys1.impulse-and-force.landing-slope'
   && A.tracking.questions['p-im-force'].join() === 'phys1.impulse-and-force.average-force,phys1.impulse-and-force.interaction-time' && A.tracking.questions['p-co-stick'].join() === 'phys1.conservation-of-momentum.conservation' && A.tracking.questions['p-cm-two'].join() === 'phys1.center-of-mass.find-com');
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql: the activity row (in Frame by Frame’s form) and the final row with the 12 ids', rewards.includes("('soft-landings',       'Soft Landings',                    'lab',    'phys1', 'session', 5, 0, 0)") && rewards.includes("('soft-landings.final', 'soft-landings', 'Soft Landings: Park Impact Analyst', array[" + Q.FINAL_IDS.map(i => "'soft-landings:" + i + "'").join(',') + '])'));
+ok('rewards.sql: the activity row (in the same form as frame-by-frame’s) and the final row with the 12 ids', /\('soft-landings',\s+'Momentum, Impulse, and Collisions',\s+'lab',\s+'phys1', 'session', 5, 0, 0\)/.test(rewards) && new RegExp("\\('soft-landings\\.final', 'soft-landings', '[^']*Unit 5 Final', array\\[").test(rewards) && rewards.includes("', array[" + Q.FINAL_IDS.map(i => "'soft-landings:" + i + "'").join(',') + '])'));
 
 // ---- 8. Disclaimers (B6) and the model line (B3) ----
 const plain = t => t.replace(/[‘’]/g, "'");
@@ -316,7 +316,7 @@ ok('F10 (the sensitive figure) is stated once, in Lesson 2’s concept text, in 
 ok('No real brand is presented as one of the lab’s; places and studies are named as context, not affiliation', /Mathlete isn’t affiliated/.test(read('logic/model.js')) && !/\b(Salomon|Rossignol|Atomic|Head|K2|Burton|Red Bull|Oakley)\b/.test(read('logic/model.js') + read('logic/questions.js')));
 
 // ---- 9. Wiring and content ----
-ok('Four missions: momentum, landing, bump, spin, with the spec’s badges', Q.MISSIONS.map(m => m.id).join() === 'momentum,landing,bump,spin' && Q.MISSIONS.map(m => m.badge).join() === 'Momentum Reader,Impact Analyst,Bump Reconstructor,Center Finder');
+ok('Four missions: momentum, landing, bump, spin, with the spec’s badges', Q.MISSIONS.map(m => m.id).join() === 'momentum,landing,bump,spin' && Q.MISSIONS.map(m => m.badge).join() === 'Momentum and Impulse,Impact Time and Force,Conservation of Momentum,Center of Mass');
 ok('Four written answers with samples, one per lesson', ['mo-write', 'im-write', 'co-write', 'cm-write'].every(k => Q.WRITTEN[k] && Q.WRITTEN[k].sample && Q.WRITTEN[k].label && Q.WRITTEN[k].prompt));
 const lab = read('soft-landings.js');
 const wbKeys = [...lab.matchAll(/wb\(ctx, '([a-z-]+)'\)/g)].map(m => m[1]);

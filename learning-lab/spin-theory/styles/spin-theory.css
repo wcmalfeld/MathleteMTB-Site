@@ -159,7 +159,7 @@
 .spt .spt-open-fig figcaption { margin-top: 6px; }
 .spt .spt-titleblock { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 6px 10px; margin-bottom: 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ice); border: 1px solid rgba(142, 197, 224, 0.35); border-radius: 6px; }
 
-/* ---------- the Spin Sheet ---------- */
+/* ---------- the Unit 7 Report ---------- */
 .spt .spt-ss, .spt .spt-ss * { min-width: 0; }
 .spt .spt-ss section { margin: 14px 0; }
 .spt .spt-ss > .spt-noprint { margin-bottom: 18px; }

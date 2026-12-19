@@ -140,3 +140,12 @@ The question kinds are unchanged, so there's no SQL to re-run for these fixes. T
 - **Figures:** the lab's segment figure takes its axes from the question (`x`, `y`, steps, labels), defaulting to the old 0–7 × 0–6.
 - **Curriculum:** 126 question kinds (was 106). `kc-wr-1`, `kc-wr-2` and `kc-ps-3` also map their finer skills. `supabase/curriculum.sql` was regenerated; `catalog.sql` and `rewards.sql` are unchanged.
 - **Tests:** `scripts/test-frame-the-line.mjs` has 96 checks (section 11 covers the addendum), and check-site has a new addendum check.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId are unchanged; the film-studio story stays.
+
+- Lab: Frame the Line (the MTB Film Studio) → **Linear Equations and Functions**
+- Stages (title, short name and badge): Plan the Production / Executive Producer → **Writing Linear Equations**; Understand the Budget / Budget Director → **Slope-Intercept Form**; Calculate Mid-Project Costs / Production Coordinator → **Point-Slope Form**; Build the Production Graph / Graphing Editor → **Graphing Linear Equations**; Manage the Production Limits / Production Manager → **Domain and Range**; Direct the Film / Film Director → **Function Notation**
+- Final: Film Producer Certification (“Certified film producer”) → **Unit 4 Final** (“Unit 4 Final passed”)
+- Report: Your MTB Film → **Unit 4 Report**

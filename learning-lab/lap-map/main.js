@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Lap Map', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Coordinate Geometry', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('lap-map'), { ...acct, onPage: videoSpaces('lap-map'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Distance Formula', href: '../../classes/geometry/distance-formula/' }, { label: 'Lap Map' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Distance Formula', href: '../../classes/geometry/distance-formula/' }, { label: 'Coordinate Geometry' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['lap-map']) : Promise.resolve({})).then(start, () => start({}));

@@ -61,7 +61,7 @@ function planePage(ctx) {
   const { note, sim, para: Pa, explain, practiceBox } = ctx;
   const out = [
     openingPhoto(),   // the same real drawing as the opening screen, at the top of Mission 1 (owner, 2026-12-06)
-    act(ctx, 'db-p-1', 'Lesson 1 · the brief', 'Label everything', objectives(ctx, ['Name the points, lines, rays, segments and planes in the drawing, with the right notation', 'Describe where lines and planes meet', 'Use the basic postulates']),
+    act(ctx, 'db-p-1', 'Lesson 1 · points, lines, and planes', 'Label everything', objectives(ctx, ['Name the points, lines, rays, segments and planes in the drawing, with the right notation', 'Describe where lines and planes meet', 'Use the basic postulates']),
       Pa(`You’re a design intern at ${STUDIO}. The lead designer slides a blank drawing of ${P1.name} across the desk: “Before any numbers, label everything. Every point, line and plane gets a name.”`),
       wb(ctx, 'terms'), note('myth', 'a tube isn’t a line', 'A drawn tube stops at both ends, so it’s a segment: part of a line. The line itself goes on forever both ways.'),
       wb(ctx, 'naming'), notes(MODEL_NOTE)),
@@ -83,7 +83,7 @@ function planePage(ctx) {
 function chartPage(ctx) {
   const { note, sim, para: Pa, eq, explain, practiceBox } = ctx;
   const out = [
-    act(ctx, 'db-c-1', 'Lesson 2 · the chart', 'Fill in the blanks', objectives(ctx, ['Find wheelbase and ground trail by adding segments, and find a missing part', 'Measure the frame’s angles with a protractor and classify them', 'Add and subtract the angles at the bottom bracket']),
+    act(ctx, 'db-c-1', 'Lesson 2 · segments and angles', 'Fill in the blanks', objectives(ctx, ['Find wheelbase and ground trail by adding segments, and find a missing part', 'Measure the frame’s angles with a protractor and classify them', 'Add and subtract the angles at the bottom bracket']),
       Pa('The chart has blanks. Wheelbase and ground trail aren’t measured directly: you work them out from the parts. Then measure the angles.'),
       wb(ctx, 'segment'), eq('RB + BF = RF', [['RB', 'rear-centre'], ['BF', 'front-centre'], ['RF', 'wheelbase']]),
       predict(ctx, 'fraction', { prompt: 'About what fraction of the wheelbase is the rear-centre?', options: [{ id: 'third', text: 'About a third', right: true }, { id: 'half', text: 'About half', right: false }, { id: 'twothirds', text: 'About two-thirds', right: false }],
@@ -106,14 +106,14 @@ function chartPage(ctx) {
 function anglesPage(ctx) {
   const { note, sim, para: Pa, explain, practiceBox } = ctx;
   const out = [
-    act(ctx, 'db-a-1', 'Lesson 3 · slacker', 'What happens to every other angle?', objectives(ctx, ['Use complementary and supplementary angles around the steering axis and seat line', 'Find vertical angles where the steering axis crosses the ground', 'Write and solve an equation when angles are given as expressions']),
+    act(ctx, 'db-a-1', 'Lesson 3 · angle relationships', 'What happens to every other angle?', objectives(ctx, ['Use complementary and supplementary angles around the steering axis and seat line', 'Find vertical angles where the steering axis crosses the ground', 'Write and solve an equation when angles are given as expressions']),
       Pa(`The lead designer wants the P1 a little slacker. A slacker head angle is a smaller head angle (BikeRadar’s examples, F1; MBR’s ranges, F2). What happens to every other angle around the steering axis?`),
       wb(ctx, 'linear'), wb(ctx, 'complementary'), Qs(ctx, ['ar-supp', 'ar-comp', 'ar-seat-comp'])),
     act(ctx, 'db-a-2', 'Activity', 'The head-angle slider',
       predict(ctx, 'slack', { prompt: 'If the head angle gets slacker (smaller), the angle on the other side of the steering axis will get:', options: [{ id: 'bigger', text: 'bigger', right: true }, { id: 'smaller', text: 'smaller', right: false }, { id: 'same', text: 'stay the same', right: false }],
         reveal: () => [sim('Head-angle slider (63–66°, MBR’s range, F2)', headSlider(ctx, notes(ADVICE_NOTE))), textDescription({ angles: 'steer' }),
           note('key', 'they move together, and opposite', 'The head angle and its vertical angle move together; its supplement moves the opposite way.'), Q(ctx, 'ar-slacken'),
-          writtenResponse(ctx, 'ar-why', { prompt: 'Explain why making the head angle slacker makes ∠HSG bigger. (Saved for your tutor and printed on your chart sheet.)', sample: '∠PSH and ∠HSG are a linear pair, so they always add to 180°. If the head angle goes down, the other has to go up by the same amount.' })] })),
+          writtenResponse(ctx, 'ar-why', { prompt: 'Explain why making the head angle slacker makes ∠HSG bigger. (Saved for your tutor and printed on your Unit 1 Report.)', sample: '∠PSH and ∠HSG are a linear pair, so they always add to 180°. If the head angle goes down, the other has to go up by the same amount.' })] })),
     act(ctx, 'db-a-3', 'Vertical angles', 'Extend the steering axis below the ground', wb(ctx, 'vertical'), Qs(ctx, ['ar-vertical', 'ar-identify'])),
     act(ctx, 'db-a-4', 'Worked example', 'Angles as expressions', wb(ctx, 'solve'),
       explain('Worked example: (3x + 5)° and (5x + 15)°', ['They’re a linear pair: (3x + 5) + (5x + 15) = 180.', '8x + 20 = 180, so 8x = 160 and x = 20.', `Head angle = 3(20) + 5 = ${P1.head}°. Check: 5(20) + 15 = ${M0.headSupp}, and ${P1.head} + ${M0.headSupp} = 180.`], 'The expressions are a puzzle, but the answer is P1’s real head angle.'),
@@ -129,7 +129,7 @@ function anglesPage(ctx) {
 function parallelPage(ctx) {
   const { note, sim, para: Pa, explain, practiceBox } = ctx;
   const out = [
-    act(ctx, 'db-l-1', 'Lesson 4 · parallel', 'Is the reach line really parallel?', objectives(ctx, ['Name the angle pairs the steering axis makes with the parallel ground and reach lines, and find their measures', 'Use angle pairs to show the reach line is (or isn’t) parallel to the ground', 'Use perpendicular lines: stack and reach, and a perpendicular to two parallels']),
+    act(ctx, 'db-l-1', 'Lesson 4 · parallel and perpendicular lines', 'Is the reach line really parallel?', objectives(ctx, ['Name the angle pairs the steering axis makes with the parallel ground and reach lines, and find their measures', 'Use angle pairs to show the reach line is (or isn’t) parallel to the ground', 'Use perpendicular lines: stack and reach, and a perpendicular to two parallels']),
       Pa('The drawing software draws the reach line “horizontal”. Is it really parallel to the ground? Prove it with angles.'),
       wb(ctx, 'transversal'), drawingFigure({ angles: 'steer', caption: 'The steering axis s crosses r at H (∠1–∠4) and g at S (∠5–∠8).' }),
       Qs(ctx, ['pp-name-pair', 'pp-corresponding', 'pp-alt-int', 'pp-same-side', 'pp-congruent'])),
@@ -178,36 +178,36 @@ const openingPhoto = () => photoFigure({ src: PHOTO, alt: 'A CAD side-view drawi
 const opening = () => el('div', null, openingPhoto(), openingArt(), el('div', { class: 'db-notes db-open-notes' }, [FICTION_NOTE, ADVICE_NOTE, MODEL_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small db-note' }, t))));
 
 export const LAB = {
-  id: ID, title: 'Drawing Board', eventPrefix: 'drawingboard', rootClass: 'board mtl dlp', noun: 'lab',
+  id: ID, title: 'Foundations of Geometry', eventPrefix: 'drawingboard', rootClass: 'board mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 1 · Foundations of Geometry',
-    lines: ['Drawing Board:'], accent: 'Draft a Trail Bike',
+    lines: ['Foundations of Geometry:'], accent: 'Draft a Trail Bike',
     lede: 'Label the drawing. Measure the chart. Follow the angles. Prove it’s parallel.',
-    body: `You’re a design intern at ${STUDIO}, drafting the side-view geometry drawing and the geometry chart for ${P1.name}, a new trail bike. Four lessons take you from naming every point, line and plane to proving the reach line parallel to the ground, and you finish with a printable chart sheet.`,
+    body: `You’re a design intern at ${STUDIO}, drafting the side-view geometry drawing and the geometry chart for ${P1.name}, a new trail bike. Four lessons take you from naming every point, line and plane to proving the reach line parallel to the ground, and you finish with a printable Unit 1 Report.`,
     enter: 'Open the drawing board →', back: 'Back to the drawing board →',
-    meta: 'Four lessons (about 2½ hours in all) · a final with four rounds · the P1 geometry chart sheet · progress saves on this device',
+    meta: 'Four lessons (about 2½ hours in all) · a final with four rounds · the Unit 1 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The drawing board', hook: 'Four lessons, one bike. Each lesson earns a badge; all four unlock the final, Frame Drafter Certification.',
+  board: { title: 'The drawing board', hook: 'Four lessons, one bike. Each lesson earns a badge; all four unlock the Unit 1 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your chart sheet', title: 'P1 geometry chart sheet', blurb: 'One printable page from your saved work: the drawing, the chart with the wheelbase and trail you computed, the angles you found, your parallel-lines reason and your explanation.', hook: 'The page you hand to the lead designer.', page: ctx => [ctx.card(null, null, chartSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 1 Report', blurb: 'One printable page from your saved work: the drawing, the chart with the wheelbase and trail you computed, the angles you found, your parallel-lines reason and your explanation.', hook: 'The page you hand to the lead designer.', page: ctx => [ctx.card(null, null, chartSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Frame Drafter Certification', blurb: 'A new draft on your own: twelve questions, three from each lesson.',
+    title: 'Unit 1 Final', blurb: 'A new draft on your own: twelve questions, three from each lesson.',
     hook: 'The lead designer hands you another draft to check. Names, lengths, angles and parallels: three questions from each lesson.',
-    lockedHook: 'Complete all four lessons to unlock the Frame Drafter Certification.',
-    doneShort: 'Frame Drafter Certified', doneTitle: 'Frame Drafter Certified',
+    lockedHook: 'Complete all four lessons to unlock the Unit 1 Final.',
+    doneShort: 'Unit 1 Final', doneTitle: 'Unit 1 Final passed',
     doneLede: 'You named every figure in the drawing, worked out the chart’s lengths, measured and added its angles, followed the angles around the steering axis and proved the reach line parallel to the ground.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next draft.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Frame Drafter Certification' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 1 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), drawingFigure({ caption: 'The letters are the same on every draft. The drawing shows P1; use the round’s numbers.' }),
       card('Lesson 1', 'Points, lines and planes', A('f-name'), A('f-intersect'), A('f-postulate')),
       card('Lesson 2', 'Segments and angles', A('f-segment'), A('f-classify'), A('f-angle-add')),
       card('Lesson 3', 'Angle relationships', A('f-supp'), A('f-vertical'), A('f-eq')),
       card('Lesson 4', 'Parallel and perpendicular lines', A('f-transversal'), A('f-parallel'), A('f-perp')),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your P1 geometry chart sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 1 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -215,7 +215,7 @@ export const LAB = {
     ctx.card('Written work', 'Why slacker makes ∠HSG bigger', el('p', { class: 'ls-p' }, ctx.progress.written('ar-why') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Reasoning and Proof.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my chart sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 1 Final', buttons: { view: ['View my Unit 1 Report', '#extension'] } })) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

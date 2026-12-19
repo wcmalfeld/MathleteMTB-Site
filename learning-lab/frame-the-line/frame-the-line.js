@@ -208,7 +208,7 @@ const SECTIONS = {
   limits: [['ft-l-1', 'The approved shoot'], ['ft-l-2', 'Whole days only'], ['ft-l-3', 'Storage limits'], ['ft-l-4', 'Graphs and tables'], ['ft-l-5', 'Model builder'], ['ft-limits-kc', 'Knowledge check'], ['ft-l-6', 'More models']],
   direct: [['ft-d-1', 'Function notation'], ['ft-d-2', 'Not multiplication'], ['ft-d-3', 'More functions'], ['ft-d-4', 'Is it a function?'], ['ft-d-5', 'Vertical line test'], ['ft-d-6', 'Notation in context'], ['ft-d-7', 'Director’s dashboard'], ['ft-direct-kc', 'Knowledge check'], ['ft-d-8', 'More functions']]
 };
-const WRITTEN = { 'explain-domain': 'Why the domain isn’t all real numbers', 'project-statement': 'Film project statement', ...Object.fromEntries(FINAL_SETS.map((_, i) => ['fb-explain:r' + (i + 1), `Certification round ${i + 1}: what m and b mean`])) };
+const WRITTEN = { 'explain-domain': 'Why the domain isn’t all real numbers', 'project-statement': 'Film project statement', ...Object.fromEntries(FINAL_SETS.map((_, i) => ['fb-explain:r' + (i + 1), `Unit 4 Final round ${i + 1}: what m and b mean`])) };
 const KINDS = questionKinds();
 const HOOKS = {
   plan: 'You’re the executive producer. Turn the producer’s notes, checkpoints, tables and graphs into the film’s budget equation.',
@@ -253,47 +253,47 @@ function explainBox(ctx, F, key) {
 // The written explanations on the session report.
 function explainReport(ctx) {
   const rows = FINAL_SETS.map((_, i) => ['fb-explain:r' + (i + 1), ctx.progress.written('fb-explain:r' + (i + 1))]).filter(([, v]) => String(v || '').trim());
-  return el('div', { class: 'ls-card' }, el('p', { class: 'ls-kicker' }, 'Certification · written explanation (not marked)'),
+  return el('div', { class: 'ls-card' }, el('p', { class: 'ls-kicker' }, 'Unit 4 Final · written explanation (not marked)'),
     rows.length ? el('ul', { class: 'dl-tut-written' }, rows.map(([k, v]) => el('li', null, el('b', null, WRITTEN[k] + ': '), v))) : el('p', { class: 'ls-small' }, 'No written explanation yet.'));
 }
 
 export const LAB = {
-  id: ID, title: 'Frame the Line', eventPrefix: 'framethe', rootClass: 'ftl mtl dlp', noun: 'lab',
+  id: ID, title: 'Linear Equations and Functions', eventPrefix: 'framethe', rootClass: 'ftl mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Unit 4: Linear Equations and Functions',
-    lines: ['Frame the'], accent: 'Line',
+    lines: ['Linear Equations'], accent: 'and Functions',
     lede: 'Plan the shoot. Model the budget. Direct the film.',
     body: 'Every great mountain bike film starts long before the camera rolls. Locations are scouted, budgets are approved, schedules are planned and every shoot day costs money. You’ve been hired as the producer of a new MTB film: choose its concept, then use linear equations and functions to plan the budget, track the shoot, manage the storage and bring the film to final delivery.',
     enter: 'Enter the film studio →', back: 'Back to the studio →',
-    meta: 'The MTB Film Studio · 45–55 minutes · six stages and the Film Producer Certification · progress saves on this device',
+    meta: '45–55 minutes · six stages and the Unit 4 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The film studio', hook: 'Six stages, from planning the production to directing the film. Each earns a badge; all six unlock the Film Producer Certification.',
+  board: { title: 'The film studio', hook: 'Six stages, from writing linear equations to function notation. Each earns a badge; all six unlock the Unit 4 Final.',
     extra: ctx => el('div', null, studio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MONEY_NOTE + ' ' + STORAGE_NOTE + ' The riders and film concepts are fictional. ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], ...(practiceFor[m.id] ? { practice: practiceFor[m.id] } : {}), kept: P => (P.getData(KEPT, []) || []).includes(m.id) })),
   migrate: keepEarlierBadges,
-  extension: { kicker: 'Your film', title: 'Your MTB Film', blurb: 'The production board: your film, its budget, checkpoint, graphs, limits and functions.', hook: 'Bring it all together. Name the film and finish the production plan.', page: ctx => [ctx.card(null, null, productionBoard(ctx, MISSION_LIST, certified(ctx.progress)))] },
+  extension: { kicker: 'Your film', title: 'Unit 4 Report', blurb: 'The production board: your film, its budget, checkpoint, graphs, limits and functions.', hook: 'Bring it all together. Name the film and finish the production plan.', page: ctx => [ctx.card(null, null, productionBoard(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
-    title: 'Film Producer Certification', blurb: 'Twelve new questions, two per topic, on your own.',
+    title: 'Unit 4 Final', blurb: 'Twelve new questions, two per topic, on your own.',
     hook: 'A new production, new numbers. Write and convert its equations, graph its lines, set its limits and evaluate its functions.',
-    lockedHook: 'Earn all six stage badges to unlock the Film Producer Certification.',
-    doneShort: 'Certified film producer', doneTitle: 'Certified film producer',
+    lockedHook: 'Earn all six stage badges to unlock the Unit 4 Final.',
+    doneShort: 'Unit 4 Final passed', doneTitle: 'Unit 4 Final passed',
     doneLede: 'You modeled a production with linear equations, read and converted their forms, graphed them, set their domains and ranges, and used function notation to direct the film.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh production.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 4 Final' }); return [
       card('Part A', 'Writing linear equations', A('fa-2pt'), A('fa-desc')),
       card('Part B', 'Slope-intercept form', A('fb-mb'), A('fb-mean'), explainBox(ctx, F, key)),
       card('Part C', 'Point-slope form', A('fc-ps'), A('fc-conv')),
       card('Part D', 'Graphing linear equations', A('fd-ints'), A('fd-hv')),
       card('Part E', 'Domain and range', A('fe-dom'), A('fe-range')),
       card('Part F', 'Function notation', A('ff-eval'), A('ff-func')),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your film’s production board →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 4 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null, reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The six topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Systems of linear equations, where two production models meet.', park: null, buttons: { view: ['View my film', '#extension'] } }), explainReport(ctx)) },
+    nextUnit: 'Next in Algebra 1: Unit 5, Systems of Equations, where two production models meet.', park: null, buttons: { view: ['View my Unit 4 Report', '#extension'] } }), explainReport(ctx)) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => { const f = P.getData('film', {}) || {}; return { badges: [...earnedBadges(P, MISSION_LIST)], film: { concept: f.concept || null, titled: !!f.title }, dashboard: (P.getData('dashLog', []) || []).length, built: P.getData('builtCount', 0) || 0 }; },
   stats: s => [['Badges', `${(s.badges || []).length} of 6`], ['Film', s.film && s.film.concept ? (s.film.titled ? 'concept chosen and named' : 'concept chosen') : 'no concept yet'], ['Director’s dashboard calculations', String(s.dashboard || 0)], ['Point-slope equations built', String(s.built || 0)]]

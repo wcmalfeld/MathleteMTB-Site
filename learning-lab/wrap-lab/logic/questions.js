@@ -226,10 +226,10 @@ export function quadPractice(n) {
 
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'design', n: 1, title: 'Design the Protection Kit', short: 'Protection Kit', minutes: '9–12', focus: 'Adding and Subtracting Polynomials', badge: 'Pattern Designer', blurb: 'Classify the panel cards, combine panel areas with algebra tiles, and subtract cut sections, distributing every negative.', graded: Object.keys(M1) },
-  { id: 'expand', n: 2, title: 'Expand the Graphics', short: 'Expand the Graphics', minutes: '10–13', focus: 'Multiplying Polynomials', badge: 'Graphics Expansion Specialist', blurb: 'Expand panel dimensions with the area model, including squares of sums, differences of squares and bigger grids.', graded: Object.keys(M2) },
-  { id: 'cutsheet', n: 3, title: 'Optimize the Cut Sheets', short: 'Optimize the Cut Sheets', minutes: '9–12', focus: 'Factoring Expressions', badge: 'Cut Sheet Optimizer', blurb: 'Find the greatest common factor, factor by grouping, and multiply back to check every cut sheet.', graded: Object.keys(M3) },
-  { id: 'reverse', n: 4, title: 'Reverse Engineer the Panel', short: 'Reverse Engineer', minutes: '11–14', focus: 'Factoring Quadratics', badge: 'Master Pattern Engineer', blurb: 'Recover panel dimensions from area polynomials: factor pairs, leading coefficients, perfect squares and differences of squares.', graded: Object.keys(M4) }
+  { id: 'design', n: 1, title: 'Adding and Subtracting Polynomials', short: 'Adding and Subtracting Polynomials', minutes: '9–12', focus: 'Adding and Subtracting Polynomials', badge: 'Adding and Subtracting Polynomials', blurb: 'Classify the panel cards, combine panel areas with algebra tiles, and subtract cut sections, distributing every negative.', graded: Object.keys(M1) },
+  { id: 'expand', n: 2, title: 'Multiplying Polynomials', short: 'Multiplying Polynomials', minutes: '10–13', focus: 'Multiplying Polynomials', badge: 'Multiplying Polynomials', blurb: 'Expand panel dimensions with the area model, including squares of sums, differences of squares and bigger grids.', graded: Object.keys(M2) },
+  { id: 'cutsheet', n: 3, title: 'Factoring Expressions', short: 'Factoring Expressions', minutes: '9–12', focus: 'Factoring Expressions', badge: 'Factoring Expressions', blurb: 'Find the greatest common factor, factor by grouping, and multiply back to check every cut sheet.', graded: Object.keys(M3) },
+  { id: 'reverse', n: 4, title: 'Factoring Quadratics', short: 'Factoring Quadratics', minutes: '11–14', focus: 'Factoring Quadratics', badge: 'Factoring Quadratics', blurb: 'Recover panel dimensions from area polynomials: factor pairs, leading coefficients, perfect squares and differences of squares.', graded: Object.keys(M4) }
 ];
 export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)) };
 

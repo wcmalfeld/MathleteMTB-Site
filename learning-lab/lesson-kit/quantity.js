@@ -2,7 +2,8 @@
 // "27 km/h", "18.4°", "6.10m", "0.4 s", "75 kg", "750 kg·m/s", "209 N·s",
 // "837 N", "216 J" (or N·m), "157 W" (or J/s), "2.38 W/kg", "70 000 N/m", "1.72 Hz" (or rev/s,
 // 103 rpm), "10.8 rad/s", "68 N·m" or "150 kN·m" (a torque), "3.13 rad/s²", "0.12 kg·m²", "2.0 kg·m²/s",
-// "10.6 mph", "206 kPa" (or bar, psi, MPa, N/mm²), "32.7 cm²", "509 mm³" (or mL), "4.54 g/cm³" (or kg/m³)).
+// "10.6 mph", "206 kPa" (or bar, psi, MPa, N/mm²), "32.7 cm²", "509 mm³" (or mL), "4.54 g/cm³" (or kg/m³),
+// "36 V", "12 mA", "6.88 mΩ", "75 600 C" (or Ah), "756 Wh", "2.76 eV", "333 μT", "27.0 kN/C", "0.75 μA/m", "40 μWb").
 // Physics answers carry their units:
 // a bare number is explained and not counted, a unit of the wrong kind (a
 // length for a speed) is marked wrong, and any unit of the right kind is
@@ -16,7 +17,9 @@
 //     spec: { answer, unit, kind?, tolerance?, traps?: [{ value, code, message }] }, answer and traps in spec.unit.
 //     kind: 'torque' marks an N·m key as a torque. N·m (also "N m", "Nm", and kN·m, "kN m", "kNm") is filed as an energy, so an energy key
 //     takes it as before; a torque key takes it too, and a joule is wrong-unit for a torque.
-//     code: 'correct', 'empty', 'unreadable', 'no-unit' (none of these three count as a try),
+//     only: [units] (optional) — the answer must be typed in one of these units: another unit of the right kind gets
+//     'other-unit' ("Give it in C or kC."), which, like 'no-unit', isn't counted as a try.
+//     code: 'correct', 'empty', 'unreadable', 'no-unit', 'other-unit' (none of these four count as a try),
 //           'wrong-unit' (a counted wrong answer), a trap's code, 'sign' or 'wrong'.
 //   windowOf(answer)          -> the accepted half-width: ±1% of the answer, at least ±0.01
 //   quantityText(value, unit) -> "6.5 m/s", "0.639 s" (three significant figures; up to two decimals when exact)
@@ -80,21 +83,44 @@ const UNITS = [
     ['newtons/' + m, 'stiffness', 1], ['newton/' + m, 'stiffness', 1]]),
   // A temperature typed into a quantity box is read only so it can be called the wrong kind ("That's a unit of temperature"):
   // no key is ever a temperature (scales have offsets, so labs ask for temperatures as plain numbers).
-  ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1])
+  ...['°c', 'ºc', 'deg c', 'degc', 'celsius', '°f', 'ºf', 'fahrenheit', 'k', 'kelvin', 'kelvins'].map(u => [u, 'temperature', 1]),
+  // Electricity and magnetism. Units are matched in lower case, so a prefix's capital is lost: "mV" and "MV" are both `mv`.
+  // Each such spelling reads as the size the labs need, and the other is never accepted:
+  //   mv millivolt, ma milliamp, mw milliwatt, mn millinewton, mwb milliweber, mt millitesla, mhz MEGAhertz (millihertz is never
+  //   used), mω milliohm (megaohms are never asked: a cable's or a pack's milliohms are), mj MEGAjoule (above).
+  //   MWh and MeV aren't accepted (`mwh`, `mev` would be ambiguous). "nm" stays N·m (an energy), not nanometres.
+  // Ω (U+03A9) and the ohm sign Ω (U+2126) both lower-case to ω; the micro sign µ (U+00B5) reads as μ (normUnit), and "u" as micro.
+  ...[['v', 1], ['mv', 1e-3], ['kv', 1e3], ['μv', 1e-6], ['uv', 1e-6], ['volt', 1], ['volts', 1], ['millivolt', 1e-3], ['millivolts', 1e-3]].map(([u, f]) => [u, 'voltage', f]),
+  ...[['a', 1], ['ma', 1e-3], ['μa', 1e-6], ['ua', 1e-6], ['amp', 1], ['amps', 1], ['ampere', 1], ['amperes', 1], ['milliamp', 1e-3], ['milliamps', 1e-3]].map(([u, f]) => [u, 'current', f]),
+  ...[['ω', 1], ['kω', 1e3], ['mω', 1e-3], ['ohm', 1], ['ohms', 1], ['kohm', 1e3], ['kohms', 1e3], ['mohm', 1e-3], ['mohms', 1e-3], ['milliohm', 1e-3], ['milliohms', 1e-3]].map(([u, f]) => [u, 'resistance', f]),
+  // An amp-hour is a charge (1 Ah = 3 600 C), so "75 600 C" and "21 Ah" are the same answer (a key can ask for one: `only`).
+  // "c" alone doesn't clash: temperatures use °c, degc, celsius.
+  ...[['c', 1], ['nc', 1e-9], ['μc', 1e-6], ['uc', 1e-6], ['kc', 1e3], ['coulomb', 1], ['coulombs', 1], ['ah', 3600], ['mah', 3.6]].map(([u, f]) => [u, 'charge', f]),
+  ['wh', 'energy', 3600], ['kwh', 'energy', 3.6e6], ['ev', 'energy', 1.60e-19], ['kev', 'energy', 1.60e-16], ['μev', 'energy', 1.60e-25], ['uev', 'energy', 1.60e-25],
+  ['electronvolt', 'energy', 1.60e-19], ['electronvolts', 'energy', 1.60e-19],
+  ['mw', 'power', 1e-3], ['milliwatt', 'power', 1e-3], ['milliwatts', 'power', 1e-3],
+  ...[['khz', 1e3], ['mhz', 1e6], ['ghz', 1e9], ['thz', 1e12], ['kilohertz', 1e3], ['megahertz', 1e6], ['gigahertz', 1e9], ['terahertz', 1e12]].map(([u, f]) => [u, 'frequency', f]),
+  ...['h', 'hr', 'hrs', 'hour', 'hours'].map(u => [u, 'time', 3600]),
+  ['mn', 'force', 1e-3], ['μn', 'force', 1e-6], ['un', 'force', 1e-6], ['nn', 'force', 1e-9], ['millinewton', 'force', 1e-3], ['millinewtons', 'force', 1e-3], ['nanonewton', 'force', 1e-9], ['nanonewtons', 'force', 1e-9],
+  // a magnetic field strength H (A/m), a magnetic field B (tesla), an electric field (N/C, the same as V/m) and a magnetic flux
+  ...[['a/m', 1], ['ma/m', 1e-3], ['μa/m', 1e-6], ['ua/m', 1e-6], ['na/m', 1e-9]].map(([u, f]) => [u, 'magnetic field strength', f]),
+  ...[['t', 1], ['mt', 1e-3], ['μt', 1e-6], ['ut', 1e-6], ['tesla', 1], ['teslas', 1]].map(([u, f]) => [u, 'magnetic field', f]),
+  ...[['n/c', 1], ['kn/c', 1e3], ['v/m', 1], ['kv/m', 1e3]].map(([u, f]) => [u, 'electric field', f]),
+  ...[['wb', 1], ['mwb', 1e-3], ['μwb', 1e-6], ['uwb', 1e-6], ['weber', 1], ['webers', 1]].map(([u, f]) => [u, 'magnetic flux', f])
 ];
 // Units of two kinds: N·m is an energy (a joule) and also a torque. unitOf files them as energy; a torque key accepts them.
 const TORQUE_UNITS = new Set(['n*m', 'n m', 'nm', 'kn*m', 'kn m', 'knm']);
 const TABLE = new Map(UNITS.map(([u, kind, factor]) => [u, { unit: u, kind, factor }]));
-export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity', 'torque', 'angular acceleration', 'moment of inertia', 'angular momentum', 'pressure', 'area', 'volume', 'density', 'specific heat', 'heat capacity'];
-export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity', torque: 'a torque', 'angular acceleration': 'an angular acceleration', 'moment of inertia': 'a moment of inertia', 'angular momentum': 'an angular momentum', pressure: 'a pressure', area: 'an area', volume: 'a volume', density: 'a density', 'specific heat': 'a specific heat', 'heat capacity': 'a heat capacity or entropy change (J/K)' };
+export const KINDS = ['length', 'time', 'velocity', 'acceleration', 'angle', 'mass', 'momentum', 'force', 'energy', 'power', 'power per mass', 'stiffness', 'frequency', 'angular velocity', 'torque', 'angular acceleration', 'moment of inertia', 'angular momentum', 'pressure', 'area', 'volume', 'density', 'specific heat', 'heat capacity', 'voltage', 'current', 'resistance', 'charge', 'magnetic field strength', 'magnetic field', 'electric field', 'magnetic flux'];
+export const KIND_WORDS = { length: 'a length', time: 'a time', velocity: 'a velocity', acceleration: 'an acceleration', angle: 'an angle', mass: 'a mass', momentum: 'a momentum (or impulse)', force: 'a force', energy: 'an energy', power: 'a power', 'power per mass': 'a power per kilogram', stiffness: 'a stiffness', frequency: 'a frequency', 'angular velocity': 'an angular velocity', torque: 'a torque', 'angular acceleration': 'an angular acceleration', 'moment of inertia': 'a moment of inertia', 'angular momentum': 'an angular momentum', pressure: 'a pressure', area: 'an area', volume: 'a volume', density: 'a density', 'specific heat': 'a specific heat', 'heat capacity': 'a heat capacity or entropy change (J/K)', voltage: 'a voltage', current: 'a current', resistance: 'a resistance', charge: 'a charge', 'magnetic field strength': 'a magnetic field strength', 'magnetic field': 'a magnetic field', 'electric field': 'an electric field', 'magnetic flux': 'a magnetic flux' };
 // The examples show under every answer box of their kind, so none may equal a lab's answer (each lab's
 // tests check its own keys against them).
-export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m', frequency: 'a frequency, e.g. 2.4 Hz (or rev/s)', 'angular velocity': 'an angular velocity, e.g. 2.5 rad/s', torque: 'a torque, e.g. 92.0 N·m', 'angular acceleration': 'an angular acceleration, e.g. 1.80 rad/s²', 'moment of inertia': 'a moment of inertia, e.g. 0.350 kg·m²', 'angular momentum': 'an angular momentum, e.g. 4.50 kg·m²/s', pressure: 'a pressure, e.g. 125 kPa (or bar, psi)', area: 'an area, e.g. 15.0 cm²', volume: 'a volume, e.g. 45.0 cm³ (or mL)', density: 'a density, e.g. 1.50 g/cm³', 'specific heat': 'a specific heat, e.g. 500 J/(kg·°C)', 'heat capacity': 'a heat capacity or entropy change, e.g. 12.5 J/K' };
+export const KIND_EXAMPLES = { length: 'a length, e.g. 6.10 m', time: 'a time, e.g. 0.40 s', velocity: 'a speed, e.g. 7.5 m/s', acceleration: 'an acceleration, e.g. 2.5 m/s²', angle: 'an angle, e.g. 18.4°', mass: 'a mass, e.g. 75 kg', momentum: 'a momentum, e.g. 750 kg·m/s (or N·s)', force: 'a force, e.g. 837 N', energy: 'an energy, e.g. 216 J', power: 'a power, e.g. 157 W', 'power per mass': 'a power per kilogram, e.g. 2.38 W/kg', stiffness: 'a stiffness, e.g. 70 000 N/m', frequency: 'a frequency, e.g. 2.4 Hz (or rev/s)', 'angular velocity': 'an angular velocity, e.g. 2.5 rad/s', torque: 'a torque, e.g. 92.0 N·m', 'angular acceleration': 'an angular acceleration, e.g. 1.80 rad/s²', 'moment of inertia': 'a moment of inertia, e.g. 0.350 kg·m²', 'angular momentum': 'an angular momentum, e.g. 4.50 kg·m²/s', pressure: 'a pressure, e.g. 125 kPa (or bar, psi)', area: 'an area, e.g. 15.0 cm²', volume: 'a volume, e.g. 45.0 cm³ (or mL)', density: 'a density, e.g. 1.50 g/cm³', 'specific heat': 'a specific heat, e.g. 500 J/(kg·°C)', 'heat capacity': 'a heat capacity or entropy change, e.g. 12.5 J/K', voltage: 'a voltage, e.g. 6.0 V', current: 'a current, e.g. 12 mA', resistance: 'a resistance, e.g. 47 Ω', charge: 'a charge, e.g. 2.5 nC (or Ah)', 'magnetic field strength': 'a magnetic field strength, e.g. 0.75 μA/m', 'magnetic field': 'a magnetic field, e.g. 48 μT', 'electric field': 'an electric field, e.g. 250 kN/C', 'magnetic flux': 'a magnetic flux, e.g. 5.0 × 10⁻⁵ Wb' };
 const SUP = { '⁻': '-', '¹': '1', '²': '2', '³': '3', '⁰': '0' };
 
 // A unit as typed → its canonical spelling: lower case, one space, ^ for powers, * for a product.
 function normUnit(u) {
-  let t = u.toLowerCase().replace(/[⁻¹²³⁰]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/\s+/g, ' ').trim();
+  let t = u.replace(/\u00b5/g, 'μ').toLowerCase().replace(/[⁻¹²³⁰]+/g, m => '^' + [...m].map(c => SUP[c]).join('')).replace(/\s+/g, ' ').trim();
   if (t === '°' || t === 'º') return 'deg';
   t = t.replace(/\s+per\s+/g, '/');   // "J per °C", as the labs write it in words
   t = t.replace(/\s*[·•⋅*.]\s*/g, '*').replace(/\s*\/\s*/g, '/').replace(/\s*\^\s*/g, '^').replace(/\^\(?(-?\d)\)?/g, '^$1');
@@ -142,6 +168,9 @@ export function checkQuantity(spec, raw) {
   if (!p.unit) return { correct: false, code: 'no-unit', message: `Add the unit (for example ${spec.unit}).`, value: p.value };
   const pk = kindOf(p, key.kind);
   if (pk !== key.kind) return { correct: false, code: 'wrong-unit', message: key.kind === 'torque' && pk === 'energy' ? 'Torque is in N·m, not joules.' : `That’s a unit of ${pk}. This answer is ${KIND_WORDS[key.kind]}.`, value: p.value };
+  // only: [units] — a unit of the right kind that isn't on the list is explained and not counted ('other-unit').
+  if (spec.only && spec.only.length && !spec.only.some(u => { const o = unitOf(u); return o && o.unit === p.unit; }))
+    return { correct: false, code: 'other-unit', message: `Give it in ${spec.only.length === 1 ? spec.only[0] : spec.only.slice(0, -1).join(', ') + ' or ' + spec.only.at(-1)}.`, value: p.value };
   const x = p.si / key.factor, tol = spec.tolerance === undefined ? windowOf(spec.answer) : spec.tolerance;
   if (close(x, spec.answer, tol)) return { correct: true, code: 'correct', value: x };
   for (const t of spec.traps || []) if (close(x, t.value, windowOf(t.value)) && !close(t.value, spec.answer, tol)) return { correct: false, code: t.code, message: t.message || null, value: x };
@@ -152,7 +181,10 @@ export function checkQuantity(spec, raw) {
 
 // "6.5 m/s": exact values with up to two decimals as they are (11.25, 0.4), others to three significant figures (6.10, 0.639).
 const SHOW = { 'm/s^2': 'm/s²', deg: '°', 'kg*m/s': 'kg·m/s', 'kg m/s': 'kg·m/s', 'n*s': 'N·s', 'n s': 'N·s', ns: 'N·s', n: 'N', kn: 'kN', j: 'J', kj: 'kJ', mj: 'MJ', 'n*m': 'N·m', 'kn*m': 'kN·m', 'kn m': 'kN·m', knm: 'kN·m', 'j/s': 'J/s', min: 'min', w: 'W', kw: 'kW', 'w/kg': 'W/kg', 'n/m': 'N/m', 'n/mm': 'N/mm', 'kn/m': 'kN/m', hz: 'Hz', 'rev/s': 'rev/s', 'rad/s': 'rad/s', 'rad/s^2': 'rad/s²', 'kg*m^2': 'kg·m²', 'kg m^2': 'kg·m²', 'kg*m^2/s': 'kg·m²/s', 'kg m^2/s': 'kg·m²/s', mph: 'mph', rpm: 'rpm',
-  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'kgf/cm^2': 'kgf/cm²', ksc: 'ksc', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K' };
+  pa: 'Pa', kpa: 'kPa', mpa: 'MPa', bar: 'bar', psi: 'psi', atm: 'atm', 'n/m^2': 'N/m²', 'n/mm^2': 'N/mm²', 'kgf/cm^2': 'kgf/cm²', ksc: 'ksc', 'm^2': 'm²', 'cm^2': 'cm²', 'mm^2': 'mm²', 'm^3': 'm³', 'cm^3': 'cm³', 'mm^3': 'mm³', ml: 'mL', l: 'L', 'kg/m^3': 'kg/m³', 'g/cm^3': 'g/cm³', 'g/ml': 'g/mL', 'j/(kg*°c)': 'J/(kg·°C)', 'j/(kg*k)': 'J/(kg·K)', 'kj/(kg*k)': 'kJ/(kg·K)', 'j/k': 'J/K', 'j/°c': 'J/°C', 'kj/k': 'kJ/K',
+  v: 'V', mv: 'mV', kv: 'kV', 'μv': 'μV', a: 'A', ma: 'mA', 'μa': 'μA', 'ω': 'Ω', 'kω': 'kΩ', 'mω': 'mΩ', c: 'C', nc: 'nC', 'μc': 'μC', kc: 'kC', ah: 'Ah', mah: 'mAh',
+  wh: 'Wh', kwh: 'kWh', ev: 'eV', kev: 'keV', 'μev': 'μeV', mw: 'mW', khz: 'kHz', mhz: 'MHz', ghz: 'GHz', thz: 'THz', h: 'h', mn: 'mN', 'μn': 'μN', nn: 'nN',
+  'a/m': 'A/m', 'ma/m': 'mA/m', 'μa/m': 'μA/m', 'na/m': 'nA/m', t: 'T', mt: 'mT', 'μt': 'μT', 'n/c': 'N/C', 'kn/c': 'kN/C', 'v/m': 'V/m', 'kv/m': 'kV/m', wb: 'Wb', mwb: 'mWb', 'μwb': 'μWb' };
 export function quantityText(value, unit) {
   const v = Math.abs(value) < 1e-12 ? 0 : value, exact2 = Math.abs(v * 100 - Math.round(v * 100)) < 1e-9;
   // From 1000 up, three significant figures as a plain number (1630, not toPrecision's 1.63e+3).

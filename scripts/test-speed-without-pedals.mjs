@@ -322,7 +322,7 @@ ok('90 question kinds (lesson items, 4 written, 5 practice, 16 final), all lower
 const tq = A.tracking.questions;
 ok('Practice kinds map to the B4 skills', tq['p-wk'].join() === 'phys1.work-energy-theorem.work,phys1.work-energy-theorem.sign-of-work' && tq['p-ke'].join() === 'phys1.energy-and-gravitation.kinetic-energy' && tq['p-spring'].join() === 'phys1.energy-and-gravitation.elastic-energy' && tq['p-co-v'].join() === 'phys1.conservation-of-energy.conservation' && tq['p-cl'].join() === 'phys1.work-and-power.climbing-power', { 'p-wk': tq['p-wk'], 'p-ke': tq['p-ke'], 'p-spring': tq['p-spring'], 'p-co-v': tq['p-co-v'], 'p-cl': tq['p-cl'] });
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql: the activity row (in Frame by Frame’s form) and the final row with the 16 ids', /\('speed-without-pedals', +'Speed Without Pedals', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('speed-without-pedals.final', 'speed-without-pedals', 'Speed Without Pedals: Line 2 Energy Analyst', array[" + Q.FINAL_IDS.map(i => "'speed-without-pedals:" + i + "'").join(',') + '])'));
+ok('rewards.sql: the activity row (in the Unit 2 lab’s form) and the final row with the 16 ids', /\('speed-without-pedals', +'Work, Energy, and Power', +'lab', +'phys1', 'session', 5, 0, 0\)/.test(rewards) && rewards.includes("('speed-without-pedals.final', 'speed-without-pedals', 'Work, Energy, and Power: Unit 4 Final', array[" + Q.FINAL_IDS.map(i => "'speed-without-pedals:" + i + "'").join(',') + '])'));
 
 // ---- 8. Disclaimers (B6) ----
 const plain = t => t.replace(/[‘’]/g, "'");
@@ -332,13 +332,13 @@ const B6 = ["The bike park, its track, rider and numbers are fictional. Track si
   'The model treats the rider and bike as one 80 kg object on a side view of the track, with rolling resistance of 0.02 × weight, no air drag, and g = 9.8 m/s². Real riding is messier.'];
 ok('The four disclaimers are B6 word for word', M.DISCLAIMERS.map(plain).join('|') === B6.join('|'));
 const labs = read('components/labs.js'), lab = read('speed-without-pedals.js'), sheet = read('components/sheet.js');
-ok('B6 placements: 1 + 3 on the opening and the Energy Ledger; 3 on every lesson; 2 beside the ledger bench, in the pumping concept and on the Ledger; 4 beside all four benches',
+ok('B6 placements: 1 + 3 on the opening and the Unit 4 Report; 3 on every lesson; 2 beside the ledger bench, in the pumping concept and on the report; 4 beside all four benches',
   /const opening = [^\n]*notes\(FICTION_NOTE, PHYSICS_NOTE\)/.test(lab) && (lab.match(/safety\(\)/g) || []).length >= 4 && /wb\(ctx, 'pumping'\), facts\(RESEARCH_FACT\), notes\(PUMP_NOTE\)/.test(lab)
   && /\[FICTION_NOTE, PHYSICS_NOTE\]/.test(sheet) && /voice\(PUMP_NOTE\)/.test(sheet) && /notes\(MODEL_NOTE, PUMP_NOTE\)/.test(labs) && (labs.match(/notes\(MODEL_NOTE/g) || []).length === 4);
 ok('No real brand is presented as one of the lab’s', !/\b(Trek|Specialized|Santa Cruz|Giant|Canyon|Fox|RockShox|SRAM|Shimano|Red Bull)\b/.test(read('logic/model.js') + read('logic/questions.js') + lab));
 
 // ---- 9. Wiring and content ----
-ok('Four missions: work, energy, ledger, climb, with the spec’s badges', Q.MISSIONS.map(mi => mi.id).join() === 'work,energy,ledger,climb' && Q.MISSIONS.map(mi => mi.badge).join() === 'Work Spotter,Energy Counter,Ledger Keeper,Watt Reader');
+ok('Four missions: work, energy, ledger, climb, with the spec’s badges', Q.MISSIONS.map(mi => mi.id).join() === 'work,energy,ledger,climb' && Q.MISSIONS.map(mi => mi.badge).join() === 'Work and the Work–Energy Theorem,Forms of Energy,Conservation of Energy,Power and Efficiency');
 ok('Four written answers with samples, one per lesson', ['wk-write', 'en-write', 'pu-write', 'pw-write'].every(k => Q.WRITTEN[k] && Q.WRITTEN[k].sample && Q.WRITTEN[k].label && Q.WRITTEN[k].prompt) && ['wk-write', 'en-write', 'pu-write', 'pw-write'].every(k => lab.includes("'" + k + "'")));
 const wbKeys = [...lab.matchAll(/wb\(ctx, '([a-zA-Z-]+)'\)/g)].map(x => x[1]);
 ok('Every workbench card the lessons open exists, with simple and advanced text', wbKeys.length >= 14 && wbKeys.every(k => WORKBENCH[k] && WORKBENCH[k].simple && WORKBENCH[k].advanced), wbKeys.filter(k => !WORKBENCH[k]));

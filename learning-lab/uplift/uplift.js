@@ -163,7 +163,7 @@ const SECTIONS = {
   workshop: [['up-w-1', 'Workshop invoices'], ['up-w-2', 'Eliminate the brake pads'], ['up-w-3', 'Order verification'], ['up-w-4', 'Coefficients don’t match'], ['up-w-5', 'Elimination or substitution?'], ['up-workshop-kc', 'Knowledge check'], ['up-w-6', 'More orders']],
   mountain: [['up-m-1', 'Mix the perfect dirt'], ['up-m-2', 'Trail crew showdown'], ['up-m-3', 'Break-even challenge'], ['up-m-4', 'Operations method challenge'], ['up-mountain-kc', 'Knowledge check'], ['up-m-5', 'More operations']]
 };
-const WRITTEN = { 'explain-intersection': 'Why the intersection solves the system', 'explain-method': 'Why a method was most efficient', 'cert-explain': 'Certification: checking both conditions' };
+const WRITTEN = { 'explain-intersection': 'Why the intersection solves the system', 'explain-method': 'Why a method was most efficient', 'cert-explain': 'Unit 5 Final: checking both conditions' };
 const KINDS = questionKinds();
 const HOOKS = {
   shuttle: 'The uplift service needs a pricing strategy. Compare two shuttle plans on a live graph and find where they cost the same.',
@@ -206,31 +206,31 @@ function groupStats(P) {
 const gs = x => (x && x.n ? `${x.right} of ${x.n} right (${x.indep} first try)` : '—');
 
 export const LAB = {
-  id: ID, title: 'Uplift', eventPrefix: 'uplift', rootClass: 'upl mtl ftl dlp', noun: 'lab',
+  id: ID, title: 'Systems of Equations', eventPrefix: 'uplift', rootClass: 'upl mtl ftl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
-    kicker: 'Algebra 1 · Systems of Equations',
-    lines: [], accent: 'Uplift',
+    kicker: 'Algebra 1 · Unit 5',
+    lines: ['Systems of'], accent: 'Equations',
     lede: 'Run the mountain. Solve the systems.',
     body: 'Welcome to your new mountain bike destination. You’ve been appointed Director of Operations, and the mountain is getting ready to open. The shuttle service needs a pricing strategy. The rental fleet needs to be organized. The workshop needs supplies. The trail crew needs materials and a construction schedule. You’ve got four major departments to get running: solve the problems, make the decisions and get this mountain ready for riders. Let’s open the mountain.',
     enter: 'Enter Operations HQ →', back: 'Back to Operations HQ →',
-    meta: 'The Ultimate Bike Park Operations Challenge · about 4 hours, over several sessions · four departments and the Mountain Operations Certification · progress saves on this device',
+    meta: 'Four stages, about 4 hours, over several sessions · the Unit 5 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'Operations HQ', hook: 'Four departments, one opening day. Each stage earns a badge; all four unlock the Mountain Operations Certification.',
+  board: { title: 'Operations HQ', hook: 'Four departments, one opening day. Each stage earns a badge; all four unlock the Unit 5 Final.',
     extra: ctx => el('div', null, hq(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: PRICE_NOTE + ' ' + SOIL_NOTE + ' ' + CREW_NOTE + ' ' + PHOTO_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => (P.getData(KEPT, []) || []).includes(m.id) })),
   migrate: keepEarlierBadges,
-  extension: { kicker: 'Opening day', title: 'Opening Day Command Center', blurb: 'Review all four departments, approve their numbers, and open the mountain.', hook: 'Every department has solved its problem. Check that each answer satisfies both of its conditions, then approve it.', page: ctx => [ctx.card(null, null, commandCenter(ctx, MISSION_LIST, certified(ctx.progress)))] },
+  extension: { kicker: 'Opening day', title: 'Unit 5 Report', blurb: 'Review all four departments, approve their numbers, and open the mountain.', hook: 'Every department has solved its problem. Check that each answer satisfies both of its conditions, then approve it.', page: ctx => [ctx.card(null, null, commandCenter(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
-    title: 'Mountain Operations Certification', blurb: 'Ten new questions across all four topics, on your own. Get 8 right on the first try to pass (hints are fine).',
+    title: 'Unit 5 Final', blurb: 'Ten new questions across all four topics, on your own. Get 8 right on the first try to pass (hints are fine).',
     hook: 'New plans, new systems, new operations problems. Graph, substitute, eliminate and model, and check both equations every time.',
-    lockedHook: 'Earn all four department badges to unlock the Mountain Operations Certification.',
-    doneShort: 'Certified operations director', doneTitle: 'Certified Bike Park Operations Director',
+    lockedHook: 'Earn all four department badges to unlock the Unit 5 Final.',
+    doneShort: 'Unit 5 Final passed', doneTitle: 'Unit 5 Final passed',
     doneLede: 'You compared plans by graphing, stocked a fleet by substitution, priced parts by elimination, and modeled mixtures, crews and break-even points with systems of equations.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 5 Final' }); return [
       card('Part A', 'Graphing systems', A('fa-plot'), A('fa-type'), A('fa-interp')),
       card('Part B', 'Substitution', A('fb-choose'), A('fb-sol')),
       card('Part C', 'Elimination', A('fc-scale'), A('fc-sol')),
@@ -240,7 +240,7 @@ export const LAB = {
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Stage',
-    nextUnit: 'Next in Algebra 1: Exponents and exponential functions.', park: null, revisitLabel: 'Revisit a department', retryLabel: 'Retry certification', buttons: { view: ['View opening day dashboard', '#extension'] } }) },
+    nextUnit: 'Next in Algebra 1: Unit 6, Exponents and Exponential Relationships.', park: null, revisitLabel: 'Revisit a department', retryLabel: 'Retry the Unit 5 Final', buttons: { view: ['View my Unit 5 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => { const g = groupStats(P); return { badges: [...earnedBadges(P, MISSION_LIST)], destination: (P.getData('park', {}) || {}).destination || null, approved: (P.getData('approved', []) || []).length, setup: g.setup, verify: g.verify, method: g.method }; },
   stats: s => [['Badges', `${(s.badges || []).length} of 4`], ['Equation setup', gs(s.setup)], ['Verification', gs(s.verify)], ['Method selection', gs(s.method)], ['Departments approved', `${s.approved || 0} of 4`]]

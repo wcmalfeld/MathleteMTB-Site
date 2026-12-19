@@ -92,3 +92,18 @@ The real-Chrome run-through (38 checks) covered:
 - reload
 - phone width on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topics' names). Ids, routes, question ids and the `pumptrack` event prefix are unchanged.
+
+| Was | Now |
+|---|---|
+| Pump Track Profile Lab | Polynomial Functions |
+| Mission 1: The flow line decoder | Mission 1: Polynomial Graphs |
+| Mission 2: Shape the trail | Mission 2: Polynomial Operations |
+| Mission 3: Find the hidden features | Mission 3: Factoring, Roots and Zeros |
+| Mission 4: The polynomial diagnostics center | Mission 4: Remainder and Factor Theorems |
+| Extension: Roots you can’t see on the graph | Extension: Complex Zeros |
+| The Final Track Analysis (done: “Pump track profile engineer”) | Unit 5 Final (done: “Unit 5 Final passed”) |
+| Lab report | Unit 5 Report |

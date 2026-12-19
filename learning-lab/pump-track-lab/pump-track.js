@@ -168,7 +168,7 @@ export const LAB = {
   },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] || undefined })),
   extension: {
-    kicker: 'Optional extension · complex zeros', title: 'Roots you can’t see on the graph',
+    kicker: 'Optional extension', title: 'Complex Zeros',
     blurb: 'Why a degree-4 profile can cross the line only twice, and where the other zeros went.',
     hook: 'Some trail models have zeros that never appear on the real graph. Find them, and count them all.',
     page: ({ q, card, eq, note, para: P_ }) => [

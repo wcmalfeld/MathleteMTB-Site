@@ -148,7 +148,7 @@ export const OBJECTIVES = [
   { id: 'squeeze', name: 'Fluid Flow and Damping', ideas: TOPICS['phys1.fluid-flow'] }
 ];
 
-// ================================================================ Lesson 1: Mostly Air
+// ================================================================ Lesson 1: Density and Pressure
 const sig3 = x => Number(x.toPrecision(3));
 const P = k => pressure(W, footArea(k)) / 1000;            // kPa
 const AIRPCT = rho => 100 * voidFraction(rho, RHO.ice);
@@ -237,7 +237,7 @@ export function airPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 2: The Blade
+// ================================================================ Lesson 2: Pascal’s Principle and Hydraulics
 const A20 = circleArea(BLADE.dPump), A80 = circleArea(BLADE.dCyl);
 const LIFT = 1.80 * 2 * A80;
 const L2 = {
@@ -311,7 +311,7 @@ export function bladePractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 3: The Line
+// ================================================================ Lesson 3: Fluid Statics, Altitude, and Buoyancy
 const COLBAR = COLUMN / BAR_KPA;                     // 49 bar
 const PB3 = sig3(AIR_BASE), PT3 = sig3(AIR_TOP);    // 81.6, 76.7 as shown
 const BOOST = 20 + pressureAtDepth(0, RHO.water, LINE.top - LINE.booster) / BAR_KPA;
@@ -398,7 +398,7 @@ export function linePractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 4: The Squeeze
+// ================================================================ Lesson 4: Fluid Flow and Damping
 const VH3 = 0.849, R3 = 133.3, VN3 = 113;
 const L4 = {
   'sq-q': q('continuity', 'Foundation', `${CREW.j}’s model snow gun takes 100 L/min (inside the 30–461 L/min one maker lists, F8). How many litres per second?`, GUN.lpm / 60, null,
@@ -490,10 +490,10 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'air', n: 1, title: 'Mostly Air', short: 'Mostly Air', minutes: '35', focus: 'Density and Pressure', badge: 'Snow Reader', blurb: 'New snow’s density and how much of it is air; the pressure under boots, skis and Tavi’s snowcat; psi, bar and kgf/cm²; and gauge and absolute pressure.', graded: Object.keys(L1) },
-  { id: 'blade', n: 2, title: 'The Blade', short: 'The Blade', minutes: '35', focus: 'Pascal’s Principle and Hydraulics', badge: 'Blade Raiser', blurb: 'How a small pump and some oil lift the snowcat’s 1,500 kg blade: Pascal’s principle, force multiplication, the oil and the strokes it costs, and the chain from joystick to blade.', graded: Object.keys(L2) },
-  { id: 'line', n: 3, title: 'The Line', short: 'The Line', minutes: '35', focus: 'Fluid Statics, Altitude, and Buoyancy', badge: 'Line Reader', blurb: 'The snowmaking line from the pump house to the top hydrant: ρgh, the pump’s gauge, the thin air at altitude, and why buoyancy can’t explain float.', graded: Object.keys(L3) },
-  { id: 'squeeze', n: 4, title: 'The Squeeze', short: 'The Squeeze', minutes: '35', focus: 'Fluid Flow and Damping', badge: 'Squeeze Tracer', blurb: 'A snow gun’s nozzles and continuity, Bernoulli without numbers, viscosity, a model damper, and the air squeezed out of snow under a moving ski.', graded: Object.keys(L4) }
+  { id: 'air', n: 1, title: 'Density and Pressure', short: 'Density and Pressure', minutes: '35', focus: 'Density and Pressure', badge: 'Density and Pressure', blurb: 'New snow’s density and how much of it is air; the pressure under boots, skis and Tavi’s snowcat; psi, bar and kgf/cm²; and gauge and absolute pressure.', graded: Object.keys(L1) },
+  { id: 'blade', n: 2, title: 'Pascal’s Principle and Hydraulics', short: 'Pascal’s Principle and Hydraulics', minutes: '35', focus: 'Pascal’s Principle and Hydraulics', badge: 'Pascal’s Principle and Hydraulics', blurb: 'How a small pump and some oil lift the snowcat’s 1,500 kg blade: Pascal’s principle, force multiplication, the oil and the strokes it costs, and the chain from joystick to blade.', graded: Object.keys(L2) },
+  { id: 'line', n: 3, title: 'Fluid Statics, Altitude, and Buoyancy', short: 'Fluid Statics, Altitude, and Buoyancy', minutes: '35', focus: 'Fluid Statics, Altitude, and Buoyancy', badge: 'Fluid Statics, Altitude, and Buoyancy', blurb: 'The snowmaking line from the pump house to the top hydrant: ρgh, the pump’s gauge, the thin air at altitude, and why buoyancy can’t explain float.', graded: Object.keys(L3) },
+  { id: 'squeeze', n: 4, title: 'Fluid Flow and Damping', short: 'Fluid Flow and Damping', minutes: '35', focus: 'Fluid Flow and Damping', badge: 'Fluid Flow and Damping', blurb: 'A snow gun’s nozzles and continuity, Bernoulli without numbers, viscosity, a model damper, and the air squeezed out of snow under a moving ski.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

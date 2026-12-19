@@ -113,3 +113,19 @@ Re-run in the Supabase SQL Editor:
 - `supabase/rewards.sql`
 - `curriculum/mtb-research/used-concepts.md`
 - the generated pages and SQL (`classes/`, `ski/classes/`, `teacher-curriculum/geometry/`, `supabase/curriculum.sql`, `supabase/catalog.sql`, `curriculum/`)
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, the final and the report plain names. Display text only; ids, routes, question ids and the `quad-sheet` folder are unchanged.
+
+| What | Old | New |
+|---|---|---|
+| Lab | Quad Sheet: The Cinder Ridge Ride Map | Similarity and Scale |
+| Lesson 1 (and badge) | Read the Sheet (Sheet Reader) | Scale Drawings |
+| Lesson 2 (and badge) | Set Up the Proportion (Proportion Planner) | Proportional Reasoning |
+| Lesson 3 (and badge) | Same Shape, Bigger Map (True to Shape) | Similar Figures |
+| Lesson 4 (and badge) | Paper and Resin (Scale Master) | Scale Factors |
+| Final | Cinder Ridge Mapper | Unit 6 Final |
+| Report | Cinder Ridge Pocket Ride Map | Unit 6 Report |
+
+Kept as the setting: the Cinder Ridge Trail Alliance, Mara Quinn, and the printed map's own title ("Cinder Ridge Pocket Ride Map") inside the report.

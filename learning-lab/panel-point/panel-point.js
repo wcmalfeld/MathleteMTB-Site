@@ -63,7 +63,7 @@ function badgeNote(ctx, mid) {
 const RECAP = { sum: ['parallel', 'parallel lines and the angles they make'], exterior: ['angles', 'linear pairs and angle relationships'], similar: ['parallel', 'corresponding angles on parallel lines'] };
 const wb = (ctx, key) => {
   const box = workbench(ctx, voiceAll(WORKBENCH[key])), r = RECAP[key];
-  return r ? el('div', null, box, el('p', { class: 'ls-small pp-recap' }, 'Recap from Unit 1: ', el('a', { href: '../drawing-board/#' + r[0] }, 'Drawing Board, ' + r[1]), '.')) : box;
+  return r ? el('div', null, box, el('p', { class: 'ls-small pp-recap' }, 'Recap from Unit 1: ', el('a', { href: '../drawing-board/#' + r[0] }, 'Foundations of Geometry, ' + r[1]), '.')) : box;
 };
 // Worked examples and workbench text: △ ≅ ∠ ~ √ heard as words (B5). contextLabel stays a string (it is joined to text).
 const voiceAll = x => (typeof x === 'string' ? voice(x) : Array.isArray(x) ? x.map(voiceAll) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'contextLabel' ? v : voiceAll(v)])) : x);
@@ -73,7 +73,7 @@ const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title)
 function classifyPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-c-1', 'Lesson 1 · the cut list', 'Check every triangle', objectives(ctx, ['Classify the truss’s triangles by their sides', 'Classify them by their angles', 'Use the triangle inequality to check the cut list']),
+    act(ctx, 'pp-c-1', 'Lesson 1 · triangle classification', 'Check every triangle', objectives(ctx, ['Classify the truss’s triangles by their sides', 'Classify them by their angles', 'Use the triangle inequality to check the cut list']),
       Pa(`You’re the layout lead for the ${CREW}, replacing the washed-out crossing of ${B.creek} on the ${B.trail} with a side-truss bridge. The crew’s cut list has ${memberCount()} members. Before anyone cuts a timber, check that every triangle on the drawing can exist, and know what kind of triangle it is.`),
       trussFigure({ highlight: 'end' }), trussTable(), notes(GEOMETRY_NOTE), wb(ctx, 'sides'), wb(ctx, 'angles')),
     act(ctx, 'pp-c-2', 'Worked example', 'The end panel’s triangle',
@@ -94,7 +94,7 @@ function classifyPage(ctx) {
 function anglesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-a-1', 'Lesson 2 · the angles', 'Every angle the crew cuts', objectives(ctx, ['Use the angle sum of a triangle', 'Find exterior angles from the two remote angles', 'Find the base angles and apex of an isosceles triangle']),
+    act(ctx, 'pp-a-1', 'Lesson 2 · triangle angle relationships', 'Every angle the crew cuts', objectives(ctx, ['Use the angle sum of a triangle', 'Find exterior angles from the two remote angles', 'Find the base angles and apex of an isosceles triangle']),
       Pa('The engineer’s drawing shows only some angles. The crew needs them all to cut the joints.'), wb(ctx, 'sum'),
       predict(ctx, 'third', { prompt: `The drawing shows 90° and ${A.L1}° in the end triangle. The third angle is:`, options: [{ id: 'less', text: 'less than 60°', right: true }, { id: 'more', text: 'more than 60°', right: false }, { id: 'equal', text: 'exactly 60°', right: false }],
         reveal: () => [explain('Worked example: the end triangle', [`∠L0 = 90° (the post meets the chord), ∠L1 = ${A.L1}° (drawing).`, `∠U0 = 180 − 90 − ${A.L1} = ${A.U0}°.`, `The exterior angle at L1, between the chord continued toward L2 and the diagonal, is 180 − ${A.L1} = ${M0.exterior}°, and it’s also 90 + ${A.U0} = ${M0.exterior}°.`], `The joint at L1 is cut to ${A.L1}° inside the panel and ${M0.exterior}° on the far side.`),
@@ -115,7 +115,7 @@ function anglesPage(ctx) {
 function congruencePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-g-1', 'Lesson 3 · matching panels', 'Work out one panel, not eight', objectives(ctx, ['Choose the criterion that proves two triangles congruent', 'Prove two truss triangles congruent, with reasons', 'Use congruent triangles to find a length or an angle']),
+    act(ctx, 'pp-g-1', 'Lesson 3 · triangle congruence', 'Work out one panel, not eight', objectives(ctx, ['Choose the criterion that proves two triangles congruent', 'Prove two truss triangles congruent, with reasons', 'Use congruent triangles to find a length or an angle']),
       Pa('A truss is the same panel, repeated. Prove the panels match, and you only have to work out one.'), wb(ctx, 'congruent'), wb(ctx, 'criteria')),
     act(ctx, 'pp-g-2', 'Activity', 'The panel matcher', wb(ctx, 'rigid'),
       predict(ctx, 'lean', { prompt: 'A rectangle panel with no diagonal: can it change shape if a rider leans on it? With one diagonal?', options: [{ id: 'both', text: 'It can lean either way', right: false }, { id: 'diag', text: 'It leans without the diagonal, not with it', right: true }, { id: 'neither', text: 'It can’t lean either way', right: false }],
@@ -124,7 +124,7 @@ function congruencePage(ctx) {
       explain('Worked example: △U0L0L1 ≅ △L1U1U0', [`L0L1 = U1U0 = ${B.panel} (chords of one panel).`, `U0L0 = L1U1 = ${B.depth} (posts).`, 'U0L1 = L1U0 (the same diagonal: reflexive).', 'So the triangles are congruent by SSS.'], `The diagonal splits the panel into two matching triangles, so ∠U1U0L1 = ∠L0L1U0 = ${A.L1}°, and the crew cuts both joints the same way.`),
       endFigure({ congruent: true, caption: `The panel’s two triangles, shaded. Tick marks show the matching chords and posts; the diagonal is shared. ${READING_NOTE}` }),
       Qs(ctx, ['tg-prove-facts', 'tg-prove-reflexive', 'tg-use-length', 'tg-use-angle', 'tg-use-algebra']),
-      writtenResponse(ctx, 'tg-why', { prompt: 'Why does the crew split every panel into triangles instead of leaving rectangles? Use the word “SSS”. (Saved for your tutor and printed on your layout sheet.)', sample: 'By SSS, three sides fix a triangle’s shape, so a panel of triangles can’t lean over while the members keep their length. A rectangle can fold into a parallelogram.' }),
+      writtenResponse(ctx, 'tg-why', { prompt: 'Why does the crew split every panel into triangles instead of leaving rectangles? Use the word “SSS”. (Saved for your tutor and printed on your Unit 3 Report.)', sample: 'By SSS, three sides fix a triangle’s shape, so a panel of triangles can’t lean over while the members keep their length. A rectangle can fold into a parallelogram.' }),
       ctx.note('key', 'careers', CAREERS)),
     kc(ctx, 'pp-g-4', ['kc-tg-1', 'kc-tg-2', 'kc-tg-3']),
     act(ctx, 'pp-g-5', 'Independent practice', 'New matching sheet', practiceBox()),
@@ -137,7 +137,7 @@ function congruencePage(ctx) {
 function similarPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-s-1', 'Lesson 4 · the scale model', 'A 1:16 model, and the railing', objectives(ctx, ['Show two triangles are similar (AA, SSS~, SAS~)', 'Use scale factors and proportions, in feet and inches', 'Measure something tall with similar triangles']),
+    act(ctx, 'pp-s-1', 'Lesson 4 · similar triangles', 'A 1:16 model, and the railing', objectives(ctx, ['Show two triangles are similar (AA, SSS~, SAS~)', 'Use scale factors and proportions, in feet and inches', 'Measure something tall with similar triangles']),
       Pa(`The engineer wants a 1:${B.scale} model on the table before anything is cut. And where exactly does the railing cross the diagonal? (The railing is ${B.railIn} in high, the Forest Service’s figure for a mountain-bike bridge, F6.)`), wb(ctx, 'similar'), wb(ctx, 'scale'),
       Qs(ctx, ['ts-scale-model', 'ts-scale-depth', 'ts-scale-back'])),
     act(ctx, 'pp-s-2', 'Worked example', 'Where the railing crosses the diagonal',
@@ -157,7 +157,7 @@ function similarPage(ctx) {
 function pythagorasPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-p-1', 'Lesson 5 · the diagonals', 'Work them out, then check it’s square', objectives(ctx, ['Find a side of a right triangle with the Pythagorean theorem', 'Use the converse to tell right, acute and obtuse', 'Use Pythagoras across the deck and in 3-D']),
+    act(ctx, 'pp-p-1', 'Lesson 5 · the Pythagorean theorem', 'Work them out, then check it’s square', objectives(ctx, ['Find a side of a right triangle with the Pythagorean theorem', 'Use the converse to tell right, acute and obtuse', 'Use Pythagoras across the deck and in 3-D']),
       Pa('The diagonals aren’t on the engineer’s drawing as numbers. Work them out, then check the crew’s layout is square.'), wb(ctx, 'pythagoras'),
       explain('Worked example: the end diagonal', [`U0L0 = ${B.depth} and L0L1 = ${B.panel} meet at a right angle.`, `U0L1² = ${B.depth}² + ${B.panel}² = ${B.depth ** 2} + ${B.panel ** 2} = ${B.depth ** 2 + B.panel ** 2}, so U0L1 = ${RT(M0.diag)} ft.`, `Check the converse: ${B.depth}² + ${B.panel}² = ${B.depth ** 2 + B.panel ** 2} = ${RT(M0.diag)}², so a ${B.depth}-${B.panel}-${RT(M0.diag)} layout has a right angle.`], `The crew cuts every diagonal to ${RT(M0.diag)} ft, and checks each panel is square by measuring across it.`),
       Qs(ctx, ['tp-diagonal', 'tp-leg'])),
@@ -176,7 +176,7 @@ function pythagorasPage(ctx) {
 function specialPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'pp-r-1', 'Lesson 6 · special panels', 'How deep would the others be?', objectives(ctx, ['Use 45-45-90 triangles', 'Use 30-60-90 triangles', 'Compare the layouts']),
+    act(ctx, 'pp-r-1', 'Lesson 6 · special right triangles', 'How deep would the others be?', objectives(ctx, ['Use 45-45-90 triangles', 'Use 30-60-90 triangles', 'Compare the layouts']),
       Pa(`The engineer asks: with ${B.panel} ft panels, how deep would a 45° truss or a Warren truss be, compared with ours?`), wb(ctx, 'fortyfive'), Qs(ctx, ['tr-45-diag', 'tr-45-exact', 'tr-outrigger', 'tr-45-leg'])),
     act(ctx, 'pp-r-2', 'Worked example', 'The Warren panel', wb(ctx, 'thirtysixty'),
       predict(ctx, 'deepest', { prompt: `With ${B.panel} ft panels, which truss is deepest?`, options: [{ id: 'crew', text: `ours (${B.depth} ft)`, right: false }, { id: 'warren', text: 'a Warren truss of equilateral triangles', right: false }, { id: 'square', text: 'a 45° truss', right: true }],
@@ -223,33 +223,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Classifying and the cut list', ['f-classi
   ['Lesson 4', 'Similarity and scale', ['f-scale', 'f-indirect']], ['Lesson 5', 'Pythagoras', ['f-pythagoras', 'f-converse']], ['Lesson 6', 'Special right triangles', ['f-45', 'f-30-60']]];
 
 export const LAB = {
-  id: ID, title: 'Panel Point', eventPrefix: 'panelpoint', rootClass: 'panel mtl dlp', noun: 'lab',
+  id: ID, title: 'Triangles', eventPrefix: 'panelpoint', rootClass: 'panel mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 3 · Triangles',
-    lines: ['Panel Point:'], accent: 'Lay Out a Trail Bridge',
+    lines: ['Triangles:'], accent: 'Lay Out a Trail Bridge',
     lede: 'Check the cut list. Read the angles. Match the panels. Size the diagonals.',
-    body: `You’re the layout lead for the ${CREW}, replacing the washed-out crossing of ${B.creek} on the ${B.trail} with a ${M0.span} ft side-truss bridge. Six lessons take you from classifying its triangles to comparing truss layouts with special right triangles, and you finish with a printable layout sheet for the engineer.`,
+    body: `You’re the layout lead for the ${CREW}, replacing the washed-out crossing of ${B.creek} on the ${B.trail} with a ${M0.span} ft side-truss bridge. Six lessons take you from classifying its triangles to comparing truss layouts with special right triangles, and you finish with a printable Unit 3 Report for the engineer.`,
     enter: 'Open the layout →', back: 'Back to the layout →',
-    meta: 'Six lessons (about 3½ hours in all) · a final with four rounds · the Fernback Creek bridge layout sheet · progress saves on this device',
+    meta: 'Six lessons (about 3½ hours in all) · a final with four rounds · the Unit 3 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The layout', hook: 'Six lessons, one bridge. Each lesson earns a badge; all six unlock the final, Truss Layout Certification.',
+  board: { title: 'The layout', hook: 'Six lessons, one bridge. Each lesson earns a badge; all six unlock the Unit 3 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your layout sheet', title: 'Fernback Creek bridge layout sheet', blurb: 'One printable page from your saved work: the truss, the end panel’s angles, why the panels match, the railing and the model, and the layout comparison.', hook: 'The page you hand to the engineer.', page: ctx => [ctx.card(null, null, layoutSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 3 Report', blurb: 'One printable page from your saved work: the truss, the end panel’s angles, why the panels match, the railing and the model, and the layout comparison.', hook: 'The page you hand to the engineer.', page: ctx => [ctx.card(null, null, layoutSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Truss Layout Certification', blurb: 'A new truss on your own: twelve questions, two from each lesson.',
+    title: 'Unit 3 Final', blurb: 'A new truss on your own: twelve questions, two from each lesson.',
     hook: 'The engineer hands you another truss to check. Triangles, angles, congruence, scale, diagonals and special panels: two questions from each lesson.',
-    lockedHook: 'Complete all six lessons to unlock the Truss Layout Certification.',
-    doneShort: 'Truss Layout Certified', doneTitle: 'Truss Layout Certified',
+    lockedHook: 'Complete all six lessons to unlock the Unit 3 Final.',
+    doneShort: 'Unit 3 Final', doneTitle: 'Unit 3 Final passed',
     doneLede: 'You classified the truss’s triangles and checked the cut list, found every angle, proved the panels congruent, built the scale model, sized the diagonals and compared the layouts.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next truss.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Truss Layout Certification' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 3 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your layout sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 3 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -257,7 +257,7 @@ export const LAB = {
     ctx.card('Written work', 'Why every panel is split into triangles', el('p', { class: 'ls-p' }, ctx.progress.written('tg-why') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The six lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Quadrilaterals and Polygons.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my layout sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 3 Final', buttons: { view: ['View my Unit 3 Report', '#extension'] } })) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 6`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

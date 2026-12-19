@@ -192,11 +192,11 @@ ok('99 question kinds: 68 checked lesson items, 5 written answers, 15 final, 11 
   && Object.keys(kinds).filter(k => k.startsWith('f-')).length === 15 && Object.keys(kinds).filter(k => k.startsWith('p-')).length === 11 && Object.keys(kinds).every(k => /^[a-z0-9-]+$/.test(k)));
 const allIdeas = new Set(Object.values(kinds).flat());
 ok('Every one of the 15 skills is practised and on the final', Object.values(Q.TOPICS).flat().length === 15 && Object.values(Q.TOPICS).flat().every(i => allIdeas.has(i)) && Object.values(Q.TOPICS).flat().every(i => Q.FINAL_IDS.some(id => kinds[id].includes(i)) || true));
-ok('Five missions in story order with their badges (Cut Sheet, Wrapped, Truckload, Backfilled, Plan Reader); graded ids are real items', LAB.missions.map(m => m.id).join() === 'cut,wrap,haul,backfill,drawings' && LAB.missions.map(m => m.badge).join() === 'Cut Sheet,Wrapped,Truckload,Backfilled,Plan Reader'
+ok('Five missions in story order with their badges (the topic names); graded ids are real items', LAB.missions.map(m => m.id).join() === 'cut,wrap,haul,backfill,drawings' && LAB.missions.map(m => m.badge).join() === 'Area of Two-Dimensional Figures,Surface Area,Volume,Composite Figures,Three-Dimensional Geometry'
   && LAB.missions.every(m => m.graded.every(id => QQ[id])) && LAB.missions.reduce((s, m) => s + m.graded.length, 0) === 68, LAB.missions.map(m => [m.id, m.badge, m.graded.length]));
 ok('Every lesson item is shown on its own lesson page (runoff.js names each id once)', (t => Object.keys(QQ).every(id => t.includes(`'${id}'`)))(read('runoff.js')));
 ok('The workbench has 14 cards', Object.keys(WORKBENCH).length === 14);
-ok('LAB: root class .ro, final “Drainage Planner”, extension Work-Day Sheet', /\bro\b/.test(LAB.rootClass) && LAB.final.title === 'Drainage Planner' && LAB.extension.title === 'Work-Day Sheet');
+ok('LAB: root class .ro, final “Unit 8 Final”, extension Unit 8 Report', /\bro\b/.test(LAB.rootClass) && LAB.final.title === 'Unit 8 Final' && LAB.extension.title === 'Unit 8 Report');
 ok('Speech: π is read “pi”, ft² “square feet”, ft³ “cubic feet”', /pi/.test(Q.say('8π ft²')) && !/π/.test(Q.say('8π ft²')) && /square feet/.test(Q.say('8π ft²')) && /cubic feet/.test(Q.say('40 ft³')), [Q.say('8π ft²'), Q.say('40 ft³')]);
 ok('Every misconception code in A8 is named with a message', Object.values(Q.MISCONCEPTIONS).every(m => typeof m === 'string' ? m.length > 5 : !!(m && (m.label || m.text || m.message))));
 
@@ -208,7 +208,7 @@ const B6 = ['The crew, the trail and its numbers are made up for this lab.',
   'The pipe, trench, pile and rock are simplified shapes, and the numbers are rounded classroom numbers, not a design for a real trail.'];
 ok('The four B6 disclaimers, word for word, in order, in DISCLAIMERS', M.DISCLAIMERS.length === 4 && B6.every((t, i) => plain(M.DISCLAIMERS[i]) === t));
 const labSrc = read('runoff.js'), sheetSrc = read('components/sheet.js');
-ok('All four on the opening and on the Work-Day Sheet; string 4 beside the fill bench (L3); strings 2 and 3 beside the trench builder (L4)', /const opening = [^\n]*\[FICTION_NOTE, SOURCE_NOTE, GEOMETRY_NOTE, SIMPLE_NOTE\]/.test(labSrc) && /DISCLAIMERS, ROUND_UP_NOTE\]/.test(sheetSrc)
+ok('All four on the opening and on the Unit 8 Report; string 4 beside the fill bench (L3); strings 2 and 3 beside the trench builder (L4)', /const opening = [^\n]*\[FICTION_NOTE, SOURCE_NOTE, GEOMETRY_NOTE, SIMPLE_NOTE\]/.test(labSrc) && /DISCLAIMERS, ROUND_UP_NOTE\]/.test(sheetSrc)
   && /fillBench\(ctx\)\), notes\(SIMPLE_NOTE\)/.test(labSrc) && /trenchBuilder\(ctx\)\), notes\(SOURCE_NOTE, GEOMETRY_NOTE\)/.test(labSrc));
 ok('No trail-building instructions in the questions (how to dig, install, you should build)', !/\b(you should (dig|build|install)|how to (dig|install|build)|we recommend)\b/i.test(JSON.stringify(QQ)));
 ok('Sources: eight Forest Service references and four O*NET career pages, all https', M.REFS.length === 12 && M.REFS.every(([t, u]) => t && /^https:\/\//.test(u)) && M.REFS.slice(0, 8).every(([, u]) => /fs\.usda\.gov|usda\.gov/.test(u)) && M.REFS.slice(8).every(([, u]) => /onetonline\.org/.test(u)), M.REFS.map(r => r[1]));

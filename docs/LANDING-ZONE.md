@@ -80,3 +80,19 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.
 - `node scripts/test-landing-zone.mjs`: 60 checks, including one that no written sample quotes a computed answer.
 - `node scripts/check-site.mjs`.
 - `node scripts/test-kinematics.mjs`.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Ids, routes, question ids and storage keys are unchanged; the setting (Cinder Peak Terrain Park, Tabletop 4, Marlo Senn, Test Run 7) is kept.
+
+| | Old | New |
+|---|---|---|
+| Lab | Landing Zone | Kinematics: The Science of Motion |
+| Lesson 1 (and badge) | Speed Trap (Trap Reader) | Motion in One Dimension |
+| Lesson 2 (and badge) | Lap Graphs (Lap Reader) | Motion Graphs |
+| Lesson 3 (and badge) | Inrun to Run-out (Two-Stage Solver) | Constant Acceleration and Free Fall |
+| Lesson 4 (and badge) | Arrows at the Lip (Vector Builder) | Vectors |
+| Lesson 5 (and badge) | Landing Zones (Zone Finder) | Projectile Motion |
+| Optional challenge badge | Lead Line Analyst | Unit 2 Challenge |
+| Final | Line Analyst | Unit 2 Final |
+| Report | Line Sheet | Unit 2 Report |

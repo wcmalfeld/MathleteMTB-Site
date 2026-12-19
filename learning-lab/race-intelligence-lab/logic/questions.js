@@ -385,13 +385,13 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...M4, ...EXT }));
 export const MISSIONS = [
-  { id: 'race', n: 1, title: 'Race-day probability', short: 'Race-Day Probability', minutes: '6–7', focus: 'Sample spaces · addition rule · conditional probability · independence · two-way tables',
+  { id: 'race', n: 1, title: 'Probability and Conditional Probability', short: 'Probability and Conditional Probability', minutes: '6–7', focus: 'Sample spaces · addition rule · conditional probability · independence · two-way tables',
     blurb: 'Are riders more likely to hit their target split on a dry course? What does the table actually say?', graded: Object.keys(M1) },
-  { id: 'fast', n: 2, title: 'Who’s actually fast?', short: 'Who’s Actually Fast?', minutes: '6–7', focus: 'Mean, median, spread · the normal model · empirical rule · z-scores · percentiles',
+  { id: 'fast', n: 2, title: 'Statistical Analysis: Center, Spread and the Normal Model', short: 'Center, Spread and the Normal Model', minutes: '6–7', focus: 'Mean, median, spread · the normal model · empirical rule · z-scores · percentiles',
     blurb: 'Two crews with the same average. Which is consistent, and how do individual times compare?', graded: Object.keys(M2) },
-  { id: 'sample', n: 3, title: 'The rider sample lab', short: 'Rider Sample Lab', minutes: '6–7', focus: 'Populations and samples · sampling distributions · standard error · margin of error · bias',
+  { id: 'sample', n: 3, title: 'Statistical Analysis: Sampling and Margin of Error', short: 'Sampling and Margin of Error', minutes: '6–7', focus: 'Populations and samples · sampling distributions · standard error · margin of error · bias',
     blurb: 'What can 100 surveyed riders tell you about all 1,000 at the festival?', graded: Object.keys(M3) },
-  { id: 'experiment', n: 4, title: 'The race strategy experiment', short: 'Strategy Experiment', minutes: '6–7', focus: 'Study design · random assignment · randomization test · significance',
+  { id: 'experiment', n: 4, title: 'Statistical Analysis: Experiments', short: 'Experiments', minutes: '6–7', focus: 'Study design · random assignment · randomization test · significance',
     blurb: 'Does a video preview help riders remember the course, or is the gap just chance?', graded: Object.keys(M4) }
 ];
 export function questionKinds() {

@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'The Dream Line Goes Pro', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Solving Equations and Inequalities', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('dream-line-goes-pro'), { ...acct, onPage: videoSpaces('dream-line-goes-pro'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'One-Step Equations', href: '../../classes/algebra-1/one-step-equations/' }, { label: 'The Dream Line Goes Pro' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'One-Step Equations', href: '../../classes/algebra-1/one-step-equations/' }, { label: 'Solving Equations and Inequalities' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['dream-line-goes-pro', 'dream-line-project']) : Promise.resolve({})).then(start, () => start({}));

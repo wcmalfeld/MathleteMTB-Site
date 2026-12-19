@@ -18,7 +18,7 @@ export { G, rpmToRadPerS, radPerSToRpm, angularAccel, torque, leverMA, powerFrom
 // ---------------------------------------------------------------- the story (fictional; A1, A4)
 export const CREW = {
   park: 'Cinder Peak Terrain Park', resort: 'Cinder Peak', lead: 'Marlo Senn', first: 'Marlo', lift: 'Sol Varga', sol: 'Sol',
-  kicker: 'the big-air kicker', chair: 'the Park Chair', Chair: 'The Park Chair', room: 'the Lift Room', sheet: 'Spin Sheet', skier: 'the crew’s test skier'
+  kicker: 'the big-air kicker', chair: 'the Park Chair', Chair: 'The Park Chair', room: 'the Lift Room', sheet: 'Unit 7 Report', skier: 'the crew’s test skier'
 };
 // The disclaimers (spec B6, word for word; the lab's curly apostrophes are matched as straight ones by check-site).
 export const PARK_NOTE = 'This lesson is physics, not instruction or safety advice. Real terrain-park features are designed, built and inspected by trained park crews. Never test a landing, a speed or a trick because of a calculation here.';
@@ -44,7 +44,7 @@ export const FLIP_FACT = 'Aerialists flip and twist: the sport’s jump chart gi
 export const EQUIP_FACT = 'A simulation study of aerials found: “The main limiting factor was the increased whole body frontal moment of inertia due to the equipment” (F5).';
 export const PUZZLE_FACT = 'A puzzle from the snowboard study: “Contrary to conventional expectations, the moment of inertia during the takeoff phase increased as trick difficulty rose” (F10).';
 export const SOURCES_NOTE = 'Named studies and organizations are context only: Mathlete isn’t affiliated with them, and no maker, resort or athlete is named in this lab.';
-// Careers (spec A4), named once on the completion screen and on the Spin Sheet.
+// Careers (spec A4), named once on the completion screen and on the Unit 7 Report.
 export const CAREERS = [
   ['Lift technician', '“Diagnose, troubleshoot, and repair mechanical, electrical, hydraulic, control, and structural lift system issues”, working “in accordance with ANSI B77” (a resort’s job listing).'],
   ['Mechanical engineer', '“Perform engineering duties in planning and designing tools, engines, machines, and other mechanically functioning equipment” (O*NET 17-2141.00).'],

@@ -30,8 +30,8 @@ export function chartSheet(ctx, cert) {
   const atB = [['∠RBT (seat angle)', null, `${P1.seat}° (given)`], ['∠TBK', 'sa-angle-missing'], ['∠KBF (down tube)', null, `${P1.down}° (drawing value)`], ['∠RBK', 'sa-angle-add'], ['∠TBF', 'kc-sa-3']];
   const prove = saved(P, 'pp-prove');
   return el('article', { class: 'db-sheet' },
-    el('header', null, el('p', { class: 'ls-kicker' }, `${STUDIO} · geometry chart`), el('h2', { class: 'ls-h2' }, `${P1.name}: geometry chart sheet`),
-      el('p', { class: 'ls-small' }, cert ? `Frame Drafter Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+    el('header', null, el('p', { class: 'ls-kicker' }, `${STUDIO} · geometry chart`), el('h2', { class: 'ls-h2' }, 'Unit 1 Report'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 1 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', null, el('h3', { class: 'ls-h3' }, '1. The side-view drawing'), el('figure', { class: 'db-fig' }, drawing({ angles: 'steer', label: describe({ angles: 'steer' }) }),
       el('figcaption', { class: 'ls-small' }, 'r ∥ ℓ ∥ g (arrow marks); stack ⊥ reach (the square at V).')),
       el('ul', { class: 'ms-miscon' }, [['The axle line', 'pl-line-name'], ['The rear-centre', 'pl-segment'], ['The ray from B through R', 'pl-ray'], ['The frame plane', 'pl-plane']].map(([k, id]) => el('li', null, `${k}: `, cell(saved(P, id)))))),
@@ -44,5 +44,5 @@ export function chartSheet(ctx, cert) {
     el('section', null, el('h3', { class: 'ls-h3' }, '4. Why the reach line is parallel to the ground (your reason)'), el('p', { class: 'ls-p' }, prove ? cell(prove) : el('span', { class: 'ls-small' }, 'Not answered yet (Mission 4).'))),
     el('section', null, el('h3', { class: 'ls-h3' }, '5. Why slacker makes ∠HSG bigger (your words)'), el('p', { class: 'ls-p' }, P.written('ar-why') || el('span', { class: 'ls-small' }, 'Not written yet (Mission 3).'))),
     el('footer', { class: 'db-notes' }, DISCLAIMERS.map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions db-noprint' }, button('Print the chart sheet', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions db-noprint' }, button('Print the Unit 1 Report', () => window.print(), 'ls-btn--primary')));
 }

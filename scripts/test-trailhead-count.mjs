@@ -164,8 +164,8 @@ ok('101 question kinds: 71 lesson items, 5 written, 15 final, 10 practice; all l
 ok('All 21 skills are practised and tracked, and every one is on the final', skills.length === 21 && skills.every(i => allIdeas.has(i)) && skills.every(i => Q.FINAL_IDS.some(id => kinds[id].includes(i))), skills.filter(i => !allIdeas.has(i) || !Q.FINAL_IDS.some(id => kinds[id].includes(i))));
 const pageText = read('trailhead-count.js') + (read('components/labs.js').match(/export const BOARD_AFTER = \[[^\]]*\]/) || [''])[0];
 ok('Every lesson item is shown on its own lesson page (trailhead-count.js, or the board’s BOARD_AFTER list, names each id once)', Object.keys(QQ).every(id => pageText.split(`'${id}'`).length === 2), Object.keys(QQ).filter(id => pageText.split(`'${id}'`).length !== 2));
-ok('Five missions in story order with their badges (Log Reader, Fair Comparison, Shape Spotter, Typical Day, Data Detective)', LAB.missions.map(m => m.id).join() === 'log,who,shape,typical,flag' && LAB.missions.map(m => m.badge).join() === 'Log Reader,Fair Comparison,Shape Spotter,Typical Day,Data Detective');
-ok('LAB: root class .thc, final “Trail Data Analyst”, extension “Trail Use Brief”', /\bthc\b/.test(LAB.rootClass) && LAB.final.title === 'Trail Data Analyst' && LAB.extension.title === 'Trail Use Brief');
+ok('Five missions in story order with their badges (the topic names)', LAB.missions.map(m => m.id).join() === 'log,who,shape,typical,flag' && LAB.missions.map(m => m.badge).join() === 'Statistical Questions and Variables,Displaying Categorical Data,Displaying Quantitative Data,Measuring Center and Spread,Box Plots, Outliers and Comparing Groups');
+ok('LAB: root class .thc, final “Unit 1 Final”, extension “Unit 1 Report”', /\bthc\b/.test(LAB.rootClass) && LAB.final.title === 'Unit 1 Final' && LAB.extension.title === 'Unit 1 Report');
 ok('The workbench has 16 cards, each with a simple and an advanced side', Object.keys(WORKBENCH).length === 16 && Object.values(WORKBENCH).every(w => w.simple && w.advanced && w.title));
 ok('Every misconception code in A8 is named with feedback', Object.keys(Q.MISCONCEPTIONS).length === 56 && Object.keys(Q.FIX).every(k => Q.FIX[k] && Q.FIX[k].length > 5));
 ok('Counter bench presets each log 100 passes, from 50, 82 and 100 people', M.COUNTER_PRESETS.map(p => M.counter(...p)).map(c => `${c.passes}/${c.people}`).join() === '100/50,100/82,100/100');
@@ -199,9 +199,9 @@ ok('Sources: seven, all https', M.REFS.length === 7 && M.REFS.every(([t, u]) => 
 // ---- 7. Curriculum mapping ----
 const act = ACTIVITIES.find(a => a.id === 'trailhead-count');
 ok('Activity: lab, live, MTB, home stats.questions-and-variables, route learning-lab/trailhead-count/', act && act.type === 'lab' && act.status === 'live' && !act.sport && act.home === 'stats.questions-and-variables' && act.route === 'learning-lab/trailhead-count/');
-ok('Stages: the five topics open their lessons with the spec’s labels', act && JSON.stringify(Object.fromEntries(Object.entries(act.stages).map(([k, s]) => [k, [s.route, s.label]]))) === JSON.stringify({
-  'stats.questions-and-variables': ['log', 'Lesson 1: The Log'], 'stats.categorical-displays': ['who', 'Lesson 2: Who’s Out There'], 'stats.quantitative-displays': ['shape', 'Lesson 3: The Shape of a Season'],
-  'stats.center-and-spread': ['typical', 'Lesson 4: A Typical Day'], 'stats.comparing-distributions': ['flag', 'Lesson 5: Flag It, Then Find Out'] }), act && act.stages);
+ok('Stages: the five topics open their lessons, labelled with the topic names', act && JSON.stringify(Object.fromEntries(Object.entries(act.stages).map(([k, s]) => [k, [s.route, s.label]]))) === JSON.stringify({
+  'stats.questions-and-variables': ['log', 'Lesson 1: Statistical Questions and Variables'], 'stats.categorical-displays': ['who', 'Lesson 2: Displaying Categorical Data'], 'stats.quantitative-displays': ['shape', 'Lesson 3: Displaying Quantitative Data'],
+  'stats.center-and-spread': ['typical', 'Lesson 4: Measuring Center and Spread'], 'stats.comparing-distributions': ['flag', 'Lesson 5: Box Plots, Outliers and Comparing Groups'] }), act && act.stages);
 const statsText = readFileSync(new URL('../content/classes/statistics.mjs', import.meta.url), 'utf8');
 ok('Tracking: gameId trailhead-count, all 101 kinds mapped, the 21 skills each under its own topic and listed in the course', act && act.tracking.gameId === 'trailhead-count' && Object.keys(act.tracking.questions).length === 101 && act.skills.length === 21
   && act.skills.every(s => { const [course, topic, idea] = s.split('.'); return course === 'stats' && Q.TOPICS['stats.' + topic]?.includes(idea) && statsText.includes(`'${idea}`); }), act && act.skills);

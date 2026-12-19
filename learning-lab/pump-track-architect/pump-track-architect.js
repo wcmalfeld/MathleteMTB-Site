@@ -153,7 +153,7 @@ const SECTIONS = {
   precision: [['pt-p-1', 'The formula'], ['pt-p-2', 'Discriminant explorer'], ['pt-p-3', 'Choose your method'], ['pt-p-4', 'Knowledge check'], ['pt-p-5', 'Independent practice']],
   build: [['pt-b-1', 'Construction zone'], ['pt-b-2', 'Dirt roost'], ['pt-b-3', 'Final track design'], ['pt-b-4', 'Knowledge check'], ['pt-b-5', 'Independent practice']]
 };
-const WRITTEN = { 'design-why': 'Why the design’s solutions make sense', 'cert-explain': 'Final Design Challenge: what the discriminant tells the builder' };
+const WRITTEN = { 'design-why': 'Why the design’s solutions make sense', 'cert-explain': 'Unit 8 Final: what the discriminant tells the builder' };
 const KINDS = questionKinds();
 const HOOKS = {
   graph: 'How do trail builders turn equations into the curves riders love? Design your first roller profile.',
@@ -181,40 +181,40 @@ function slipCounts(P) {
 const MODES = [['designer', 'Profile designer'], ['crest', 'Crest finder'], ['marker', 'Trail markers'], ['disc', 'Discriminant explorer'], ['zone', 'Blueprint'], ['roost', 'Roost explorer'], ['design', 'Final designer']];
 
 export const LAB = {
-  id: ID, title: 'Pump Track Architect', eventPrefix: 'pumptrackarchitect', rootClass: 'pta mtl dlp', noun: 'module',
+  id: ID, title: 'Quadratic Equations and Functions', eventPrefix: 'pumptrackarchitect', rootClass: 'pta mtl dlp', noun: 'module',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Unit 8 · Quadratic Equations and Functions',
-    lines: ['Pump Track'], accent: 'Architect',
+    lines: ['Quadratic Equations'], accent: 'and Functions',
     lede: 'Build the flow. Design the curves. Master the math.',
-    body: 'You’ve been recruited as a junior designer for a new pump track, inspired by the Crankworx Pump Track Challenge. Rollers and berms let riders generate speed by pumping instead of pedalling, so the shape and consistency of every feature matters. Your assignment: design a roller profile that fits the track, investigate its mathematics, and solve real design problems with quadratic equations, through five lessons and a final design challenge.',
+    body: 'You’ve been recruited as a junior designer for a new pump track, inspired by the Crankworx Pump Track Challenge. Rollers and berms let riders generate speed by pumping instead of pedalling, so the shape and consistency of every feature matters. Your assignment: design a roller profile that fits the track, investigate its mathematics, and solve real design problems with quadratic equations, through five lessons and the Unit 8 Final.',
     enter: 'Enter the design studio →', back: 'Back to the design studio →',
-    meta: 'Five lessons (about 4 hours in all) · the Pump Track Profile Lab tools in every lesson · the Final Design Challenge · progress saves on this device',
+    meta: 'Five lessons (about 4 hours in all) · lab tools in every lesson · the Unit 8 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The design studio', hook: 'Five lessons, one roller. Each lesson earns a badge; all five unlock the Final Design Challenge.',
+  board: { title: 'The design studio', hook: 'Five lessons, one roller. Each lesson earns a badge; all five unlock the Unit 8 Final.',
     extra: ctx => el('div', null, designStudio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MODEL_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
-  extension: { kicker: 'Your design', title: 'Roller Design Specification', blurb: 'Your roller’s full mathematical specification: every form, the crest, intercepts, precision marks and discriminant checks, ready to print.', hook: 'The spec sheet for the roller you designed.', page: ctx => [ctx.card(null, null, designSpec(ctx, MISSION_LIST, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your design', title: 'Unit 8 Report', blurb: 'Your roller’s full mathematical specification: every form, the crest, intercepts, precision marks and discriminant checks, ready to print.', hook: 'The spec sheet for the roller you designed.', page: ctx => [ctx.card(null, null, designSpec(ctx, MISSION_LIST, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Final Design Challenge', blurb: 'A full roller specification on your own: twelve questions across all five lessons.',
+    title: 'Unit 8 Final', blurb: 'A full roller specification on your own: twelve questions across all five lessons.',
     hook: 'A design brief: span, crest height, ground-level ends. Write the forms, find the crest and intercepts, mark heights, and read the discriminant.',
-    lockedHook: 'Complete all five lessons to unlock the Final Design Challenge.',
-    doneShort: 'Certified architect', doneTitle: 'Certified Pump Track Architect',
+    lockedHook: 'Complete all five lessons to unlock the Unit 8 Final.',
+    doneShort: 'Unit 8 Final passed', doneTitle: 'Unit 8 Final: passed',
     doneLede: 'You wrote a roller in three forms, found its crest and axis, factored and used the formula to place markers, read the discriminant, and optimized the build site.',
     notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a new design brief.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Final Design Challenge' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 8 Final' }); return [
       card('Part A', 'Write the equation', A('fa-standard'), A('fa-vertex'), A('fa-factored')),
       card('Part B', 'Vertex and axis', A('fb-crest'), A('fb-height'), A('fb-inches')),
       card('Part C', 'Intercepts and markers', A('fc-ends'), A('fc-mark'), A('fc-sense')),
       card('Part D', 'Precision and the discriminant', A('fd-disc'), A('fd-roots'), A('fd-count'),
         writtenResponse(ctx, 'cert-explain', { prompt: 'In a sentence or two: what does the discriminant tell a builder about a target height on this roller?', sample: 'It says how many places the roller reaches that height: two if the height is below the crest, one exactly at the crest, and none above it, because the roller is never that tall.' })),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Roller Design Specification →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 8 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Data and Statistics, with The Split Report.', park: null, retryLabel: 'Retry the challenge', buttons: { view: ['View my design spec', '#extension'] } }) },
+    nextUnit: 'Next in Algebra 1: Data and Statistics.', park: null, retryLabel: 'Retry the Unit 8 Final', buttons: { view: ['View the Unit 8 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), design: P.getData('design', null), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ['Vertex slips', String((s.slips || {}).vertex || 0)], ['Factoring slips', String((s.slips || {}).roots || 0)], ['Formula and discriminant slips', String((s.slips || {}).formula || 0)], ['Context and units slips', String((s.slips || {}).context || 0)]]

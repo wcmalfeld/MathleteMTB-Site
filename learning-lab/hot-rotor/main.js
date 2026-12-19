@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Hot Rotor', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Thermal Physics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('hot-rotor'), { ...acct, onPage: videoSpaces('hot-rotor'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Specific Heat', href: '../../classes/physics/specific-heat/' }, { label: 'Hot Rotor' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Specific Heat', href: '../../classes/physics/specific-heat/' }, { label: 'Thermal Physics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['hot-rotor']) : Promise.resolve({})).then(start, () => start({}));

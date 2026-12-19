@@ -76,7 +76,7 @@ export function driveSheet(ctx) {
       el('p', { class: 'ls-small' }, `${firstRight} of ${DRIVES.length * DRIVE_CELLS.length} right on the first try on this sheet.`),
       el('div', { class: 'ls-actions' },
         all ? button('New sheet', () => { const k = seen.length; const next = pick(DRIVE_SPACE, k + 1, 7); P.setData('driveSheet', next); draw(); }, 'ls-btn--primary') : el('span', { class: 'ls-small' }, 'Fill in every cell for a new sheet. A cell’s solution can be shown after two tries or all three hints.')),
-      driveDone(P) ? el('p', { class: 'ls-small spt-done' }, '✓ One Drive Sheet filled in: that counts toward the Drive Reader badge.') : null,
+      driveDone(P) ? el('p', { class: 'ls-small spt-done' }, '✓ One Drive Sheet filled in: that counts toward the Gearboxes and Lift Drives badge.') : null,
       modelLine(), notes(LIFT_NOTE));
     if (focusId) { const f = out.querySelector('#' + focusId); if (f) f.focus(); focusId = null; }
   }
@@ -89,7 +89,7 @@ export function driveSheet(ctx) {
   draw();
   return out;
 }
-// The student's Drive Sheets, as saved (for the Spin Sheet): [{ v, P, rows: [{ n, rpm, torque }] }], answers as typed.
+// The student's Drive Sheets, as saved (for the Unit 7 Report): [{ v, P, rows: [{ n, rpm, torque }] }], answers as typed.
 export function savedSheets(P) {
   return driveSheets(P).map(k => { const [v, kw] = k.split(':').map(Number); const s = { v, P: kw * 1000 };
     return { v, P: s.P, rows: DRIVES.map(n => ({ n, rpm: P.question('drive-rpm', driveKey(s, n)), torque: P.question('drive-torque', driveKey(s, n)) })) }; });

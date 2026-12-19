@@ -129,3 +129,13 @@ The addendum is `lesson-specifications/approved/algebra-1/dream-line-goes-pro-ad
   - New students start with an empty record. The record is per device, as in Unit 1.
 - **Question kinds:** 104 → 120. Re-run `supabase/curriculum.sql`.
 - **Tests:** `scripts/test-dream-line-goes-pro.mjs` is now 86 checks. check-site has a structure check for every stage.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId are unchanged; the park keeps its story name.
+
+- Lab: The Dream Line Goes Pro → **Solving Equations and Inequalities** (references to Unit 1 now say “Unit 1, Foundations of Algebra”)
+- Stages (title, short name and badge): The Setup Garage / Bike Mechanic → **One-Step Equations**; The Build Crew / Build Engineer → **Multi-Step Equations**; The Design Showdown / Design Analyst → **Variables on Both Sides**; The Formula Garage / MTB Engineer → **Literal Equations**; Park Operations / Park Manager → **Inequalities**
+- The “Formula Garage” studio is now the “Formula rearranging studio”
+- Final: Final Park Engineer Certification (“Certified park engineer”) → **Unit 2 Final** (“Unit 2 Final passed”)
+- Report: Open your Dream Line → **Unit 2 Report**

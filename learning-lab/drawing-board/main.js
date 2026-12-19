@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Drawing Board', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Foundations of Geometry', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('drawing-board'), { ...acct, onPage: videoSpaces('drawing-board'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Segments and Angles', href: '../../classes/geometry/segments-and-angles/' }, { label: 'Drawing Board' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Segments and Angles', href: '../../classes/geometry/segments-and-angles/' }, { label: 'Foundations of Geometry' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['drawing-board']) : Promise.resolve({})).then(start, () => start({}));

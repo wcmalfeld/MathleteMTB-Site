@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Good Vibrations', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Oscillations, Waves, and Sound', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('good-vibrations'), { ...acct, onPage: videoSpaces('good-vibrations'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Springs and Simple Harmonic Motion', href: '../../classes/physics/oscillations/' }, { label: 'Good Vibrations' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Springs and Simple Harmonic Motion', href: '../../classes/physics/oscillations/' }, { label: 'Oscillations, Waves, and Sound' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['good-vibrations']) : Promise.resolve({})).then(start, () => start({}));

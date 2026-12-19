@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Two Bodies', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Momentum, Impulse, and Collisions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('two-bodies'), { ...acct, onPage: videoSpaces('two-bodies'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Momentum and Impulse', href: '../../classes/physics/momentum-and-collisions/' }, { label: 'Two Bodies' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Momentum and Impulse', href: '../../classes/physics/momentum-and-collisions/' }, { label: 'Momentum, Impulse, and Collisions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['two-bodies']) : Promise.resolve({})).then(start, () => start({}));

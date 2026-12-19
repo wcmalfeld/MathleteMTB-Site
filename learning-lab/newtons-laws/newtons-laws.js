@@ -36,7 +36,7 @@ export const LESSON = {
   check: { intro: 'Eight questions on everything in the lesson. A question counts toward your score when it’s right on the first try. Mastery needs at least 7 of 8 (80%).' },
   mastery,
   masteryText: { done: '★ Newton’s laws: mastered', todo: 'What mastery takes', criteriaTitle: 'Your mastery',
-    doneBody: 'You can explain why the bike keeps moving, why it speeds up, why mass matters and why the ground pushes back, and back it up with the maths. Next up: Berm Lab uses all of it to explain cornering.',
+    doneBody: 'You can explain why the bike keeps moving, why it speeds up, why mass matters and why the ground pushes back, and back it up with the maths. Next up: the Banked Turns Lab uses all of it to explain cornering.',
     todoBody: 'Mastery is about showing what you understand, not finishing pages. Go back to the sections above, then come back and try again.' }
 };
 

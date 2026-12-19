@@ -354,10 +354,10 @@ export function transversalPractice(n) {
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'plane', n: 1, title: 'The Drawing Board', short: 'The Drawing Board', minutes: '30', focus: 'Points, Lines, and Planes', badge: 'Plane Reader', blurb: 'Label everything: name every point, line, ray, segment and plane in the P1 drawing, and find where they meet.', graded: Object.keys(L1) },
-  { id: 'chart', n: 2, title: 'The Geometry Chart', short: 'The Geometry Chart', minutes: '30', focus: 'Segments and Angles', badge: 'Chart Measurer', blurb: 'Work out the wheelbase and trail from their parts, then measure and classify the frame’s angles.', graded: Object.keys(L2) },
-  { id: 'angles', n: 3, title: 'Slacker by Degrees', short: 'Slacker by Degrees', minutes: '30', focus: 'Angle Relationships', badge: 'Angle Finder', blurb: 'Slacken the head angle and follow every angle around the steering axis: supplements, complements and vertical angles.', graded: Object.keys(L3) },
-  { id: 'parallel', n: 4, title: 'Parallel Lines, One Steering Axis', short: 'Parallel Lines', minutes: '30', focus: 'Parallel and Perpendicular Lines', badge: 'Parallel Prover', blurb: 'Is the reach line really parallel to the ground? Prove it with the angles the steering axis makes.', graded: Object.keys(L4) }
+  { id: 'plane', n: 1, title: 'Points, Lines, and Planes', short: 'Points, Lines, and Planes', minutes: '30', focus: 'Points, Lines, and Planes', badge: 'Points, Lines, and Planes', blurb: 'Label everything: name every point, line, ray, segment and plane in the P1 drawing, and find where they meet.', graded: Object.keys(L1) },
+  { id: 'chart', n: 2, title: 'Segments and Angles', short: 'Segments and Angles', minutes: '30', focus: 'Segments and Angles', badge: 'Segments and Angles', blurb: 'Work out the wheelbase and trail from their parts, then measure and classify the frame’s angles.', graded: Object.keys(L2) },
+  { id: 'angles', n: 3, title: 'Angle Relationships', short: 'Angle Relationships', minutes: '30', focus: 'Angle Relationships', badge: 'Angle Relationships', blurb: 'Slacken the head angle and follow every angle around the steering axis: supplements, complements and vertical angles.', graded: Object.keys(L3) },
+  { id: 'parallel', n: 4, title: 'Parallel and Perpendicular Lines', short: 'Parallel and Perpendicular Lines', minutes: '30', focus: 'Parallel and Perpendicular Lines', badge: 'Parallel and Perpendicular Lines', blurb: 'Is the reach line really parallel to the ground? Prove it with the angles the steering axis makes.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

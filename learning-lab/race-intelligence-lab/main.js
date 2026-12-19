@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Enduro Race Intelligence Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Probability and Statistics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('race-intelligence-lab'), { ...acct, onPage: videoSpaces('race-intelligence-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Statistical Analysis', href: '../../classes/algebra-2/statistical-analysis/' }, { label: 'Enduro Race Intelligence Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Statistical Analysis', href: '../../classes/algebra-2/statistical-analysis/' }, { label: 'Probability and Statistics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['race-intelligence-lab']) : Promise.resolve({})).then(start, () => start({}));

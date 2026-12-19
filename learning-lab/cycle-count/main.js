@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Cycle Count', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Sequences and Series', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('cycle-count'), { ...acct, onPage: videoSpaces('cycle-count'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Arithmetic Sequences', href: '../../classes/algebra-2/arithmetic-sequences/' }, { label: 'Cycle Count' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Arithmetic Sequences', href: '../../classes/algebra-2/arithmetic-sequences/' }, { label: 'Sequences and Series' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['cycle-count']) : Promise.resolve({})).then(start, () => start({}));

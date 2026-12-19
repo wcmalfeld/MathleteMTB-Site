@@ -64,7 +64,7 @@ export const REFS = [
 ];
 
 // ---------------------------------------------------------------- the crew and the work site (A1, A5)
-export const CREW = { name: 'Kestrel Fork Trail Crew', trail: 'the Hollow Line', leader: 'Sol Marchetti', sheet: 'Work-Day Sheet' };
+export const CREW = { name: 'Kestrel Fork Trail Crew', trail: 'the Hollow Line', leader: 'Sol Marchetti', sheet: 'Unit 8 Report' };
 // The bench cut (A1): tread edges O (0, 0) and T (w, 0) on a grid in feet; the hillside rises s ft per ft across
 // (1:2 → ½), the backslope rises k ft per ft (1:1 → 1). B is where they meet: s·x = k(x − w).
 export function cut(w, s = new Frac(1, 2), k = 1) {

@@ -695,13 +695,13 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...M4, ...EXT }));
 export const MISSIONS = [
-  { id: 'trail', n: 1, title: 'Read the trail', short: 'Read the Trail', minutes: '5–6', focus: 'Function notation · evaluating · domain and range · graphs',
+  { id: 'trail', n: 1, title: 'Function Notation', short: 'Function Notation', minutes: '5–6', focus: 'Function notation · evaluating · domain and range · graphs',
     blurb: 'Turn a trail’s GPS data into a function: distance in, elevation out.', graded: Object.keys(M1) },
-  { id: 'gearbox', n: 2, title: 'The gearbox lab', short: 'The Gearbox Lab', minutes: '6–7', focus: 'Composition · building functions from a system',
+  { id: 'gearbox', n: 2, title: 'Composite Functions', short: 'Composite Functions', minutes: '6–7', focus: 'Composition · building functions from a system',
     blurb: 'Follow the pedals to the tire: two functions chained into one speed function.', graded: Object.keys(M2) },
-  { id: 'transform', n: 3, title: 'Transform the trail', short: 'Transform the Trail', minutes: '5–6', focus: 'Shifts · stretches · compressions · reflections',
+  { id: 'transform', n: 3, title: 'Transformations of Functions', short: 'Transformations of Functions', minutes: '5–6', focus: 'Shifts · stretches · compressions · reflections',
     blurb: 'Shift, stretch and flip the elevation profile, then match a target.', graded: Object.keys(M3) },
-  { id: 'reverse', n: 4, title: 'Reverse the ride', short: 'Reverse the Ride', minutes: '5–6', focus: 'Inverse functions · one-to-one · restricting a domain',
+  { id: 'reverse', n: 4, title: 'Domain, Range and Inverse Functions', short: 'Domain, Range and Inverse Functions', minutes: '5–6', focus: 'Inverse functions · one-to-one · restricting a domain',
     blurb: 'Work backward from a target speed, and find out when a function can’t be reversed.', graded: Object.keys(M4) }
 ];
 

@@ -230,8 +230,8 @@ function finalChallenge(ctx) {
   const P = ctx.progress;
   const verify = el('div', { class: 'ls-verify', 'aria-live': 'polite' });
   const r = forceLab({ mass: 85, traction: 300, braking: 0, resistance: 55, angle: 8 });
-  const verifyBtn = button('Check it in the Force Lab model', () => {
-    clear(verify).append(el('p', null, `The Force Lab with 85 kg, 300 N traction, 55 N resistance and an 8° climb gives: mg sin θ = ${fmt(r.gravityParallel, 1)} N, F_net = ${fmt(r.netForce, 1)} N, a = ${fmt(r.acceleration, 2)} m/s².`),
+  const verifyBtn = button('Check it in the Force Simulator model', () => {
+    clear(verify).append(el('p', null, `The Force Simulator with 85 kg, 300 N traction, 55 N resistance and an 8° climb gives: mg sin θ = ${fmt(r.gravityParallel, 1)} N, F_net = ${fmt(r.netForce, 1)} N, a = ${fmt(r.acceleration, 2)} m/s².`),
       el('p', null, P.earned('final-calc') ? 'That matches your answer.' : 'Compare it with your working.'));
   }, 'ls-btn--quiet');
   const sync = () => { verifyBtn.disabled = !P.done('final-calc'); };

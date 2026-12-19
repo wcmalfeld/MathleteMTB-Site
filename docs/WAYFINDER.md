@@ -179,3 +179,14 @@ Re-run in the Supabase SQL Editor:
 - O*NET 53-6041.00 Traffic Technicians, https://www.onetonline.org/link/summary/53-6041.00
 - BLS Occupational Outlook Handbook: Graphic Designers, https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm
 - BLS Occupational Outlook Handbook: Civil Engineers, https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm
+
+## Naming (2026-12-18)
+
+Display names changed to the curriculum's own (owner rule: labs take the unit title, lessons the topic names). Ids, routes, question ids and the gameId are unchanged.
+
+- Lab: Wayfinder → **Quadrilaterals and Polygons**
+- Lessons (and their badges): Sorting the Sign Shapes (Shape Sorter) → **Properties of Quadrilaterals**; The Slash Marker (Slash Prover) → **Parallelograms**; Square and True (Square and True) → **Rectangles and Rhombuses**; The STOP Octagon (Octagon Expert) → **Regular Polygons**; Closing the Loop (Loop Closer) → **Interior and Exterior Angles**
+- Final: Wayfinding Certified → **Unit 4 Final**
+- Printable report: Basin Loop sign schedule → **Unit 4 Report** (its kicker still says what it holds: the sign schedule)
+- Unit 3 recap links now read "Triangles, …" (was "Panel Point, …").
+- Kept as story: the Basin Loop and its trail association, "Sign the Basin Loop" opening tagline.

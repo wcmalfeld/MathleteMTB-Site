@@ -178,3 +178,13 @@ Re-run in the Supabase SQL Editor:
 - `node scripts/test-circular.mjs`: 25/25. `node scripts/test-quantity.mjs`: 118/118.
 - `node scripts/check-site.mjs`: 747/747.
 - **Browser run-through:** a scratchpad puppeteer script with local Chrome. The results are in the implementation report.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
+
+- Lab: Speed by Design → **Circular Motion and Gravitation** (Physics Unit 6)
+- Lessons (badge = lesson name): The Turn as a Circle (Circle Reader) → Uniform Circular Motion; Grip Limit (Grip Limiter) → Flat Turns and Friction; Inslope and Berm (Berm Checker) → Banked Turns and Berms; Over the Reversal (Crest Gauge) → Crests and Compressions; The Same Trail on Mars (Planet Hopper) → Universal Gravitation
+- Final: Line Reviewer → Unit 6 Final
+- Report: Line Review → Unit 6 Report
+- Links to other labs: Berm Lab → Banked Turns Lab

@@ -767,7 +767,7 @@ export const LESSONS = [
     sources: { primary: ['a08', 'x02'], comparison: ['a01', 'a05', 'a06', 'a09'] },
     outcome: 'Move from leaving the ground to a controlled, repeatable jump, and understand how feature shape, speed, trajectory and rider movement interact.',
     coverage: ['Jump vocabulary and feature geometry', 'Performance intents: boost, carry speed, absorb, scrub, style, clear a gap', 'Rider–bike relationship through approach, takeoff, flight and landing', 'Video from side, front and landing angles', 'Repeatability: one variable at a time under coach guidance', 'Casing, overshooting and loss of control'],
-    physicsIdea: 'Projectile motion: the same takeoff speed and angle give the same flight, which is why consistency starts at the approach. Ties directly to Jump Lab and the MTB Physics Playground.',
+    physicsIdea: 'Projectile motion: the same takeoff speed and angle give the same flight, which is why consistency starts at the approach. Ties directly to the Projectile Motion Lab and the Projectile Motion Simulator.',
     specialist: ['Watch or read a01 before review.', 'A coach-defined standard for “controlled and repeatable”.']
   },
   {

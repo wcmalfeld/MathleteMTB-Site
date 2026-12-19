@@ -26,7 +26,7 @@ export { G, rpmToRadPerS, radPerSToRpm, engagementAngle, angularAccel, torque, l
   powerFromTorque, torqueFromPower, gradeAngle, gradeForce, frontLoad, rearLoad, centerOfMass, liftGrade, pitchOverLimit, ringInertia, discInertia, rotationalKE, angularMomentum, tuckRate };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const STORY = { company: 'Torvane Bikes', lead: 'Mika Varela', first: 'Mika', bike: 'the TR-1', Bike: 'The TR-1', report: 'Assist Spec' };
+export const STORY = { company: 'Torvane Bikes', lead: 'Mika Varela', first: 'Mika', bike: 'the TR-1', Bike: 'The TR-1', report: 'Unit 7 Report' };
 // The disclaimers (spec B6, word for word, straight apostrophes).
 export const RIDE_NOTE = "This lab works out what physics says about pedalling, climbing and braking. It isn't advice on how to climb, brake or ride any slope. Never test a pitch-over limit.";
 export const GEAR_NOTE = "Gear sizes and crank lengths here are numbers for a physics model. This isn't advice on what gearing or crank length to choose, buy or fit.";

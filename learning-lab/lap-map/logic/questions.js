@@ -250,9 +250,9 @@ const L3 = {
     { ideas: ['calculate-slope'], level: 'beginner', hints: H('What’s Δy?', `0 ÷ (${S(legs(W4, B)[0])}).`, 'A level line across the map.'), solution: `0 ÷ (${S(legs(W4, B)[0])}) = 0: due west.` }),
   's-vert': choice(`The cut-through J ${PT(J)} → K ${PT(K)}. Its slope?`, `${slopeText(m(J, K))}: it runs due south`, [['0', 'zero-undefined', '0 is for a level line. Here Δx = 0.'], [S(legs(J, K)[1]), 'no-divide', 'Divide Δy by Δx, if you can.']],
     { ideas: ['calculate-slope'], hints: H('What’s Δx?', 'You can’t divide by 0.', 'A north–south line.'), solution: 'Δx = 0, so the slope is undefined.' }),
-  's-grade': choice(`In Map the Line, slope was a trail’s grade. What does the start straight’s ${S(mBW1)} mean here?`, `It heads ${mBW1.n} m north for every ${mBW1.d} m east on the map; it says nothing about steepness.`, [
+  's-grade': choice(`In Algebra 1’s Linear Relationships lab, slope was a trail’s grade. What does the start straight’s ${S(mBW1)} mean here?`, `It heads ${mBW1.n} m north for every ${mBW1.d} m east on the map; it says nothing about steepness.`, [
     [`It climbs ${mBW1.n} m for every ${mBW1.d} m ridden: very steep.`, 'slope-is-steepness', 'A map is a view from above: it can’t show height.'], [`It’s a ${Math.round(100 * Number(mBW1))}% grade.`, 'slope-is-steepness', 'A map is a view from above: its slope is a direction, not a grade.']],
-    { ideas: ['calculate-slope'], hints: H('What view is a map?', 'What view is a grade?', 'Same formula, different picture.'), solution: 'A map is a view from above, and its slope is a direction. A grade is a side view (Map the Line).' }),
+    { ideas: ['calculate-slope'], hints: H('What view is a map?', 'What view is a grade?', 'Same formula, different picture.'), solution: 'A map is a view from above, and its slope is a direction. A grade is a side view (Algebra 1, Linear Relationships).' }),
   's-par': choice(`Find the slope of the descent W3 ${PT(W3)} → W4 ${PT(W4)}. Which section is it parallel to?`, 'The start straight B → W1', [
     ['The climb W1 → W2', 'wrong-parallel', `The climb is ${S(mW1W2)}.`], ['The descent W2 → W3', 'sign-slip', `${S(mW2W3)} isn’t ${S(mW3W4)}.`], ['None', 'sign-slip', 'Two negative changes make a positive slope.']],
     { ideas: ['parallel-perpendicular-slopes'], hints: H(`Δy = ${S(legs(W3, W4)[1])}, Δx = ${S(legs(W3, W4)[0])}.`, `Two negatives: ${S(mW3W4)}.`, 'Which slope matches?'), solution: `${S(mW3W4)}, the same as the start straight: parallel.` }),
@@ -446,13 +446,13 @@ export function startBoxPractice(n) {
 }
 
 // ================================================================ written answers (A7), saved for the Venue Map Sheet
-const saved = '(Saved for your tutor and printed on the Venue Map Sheet.)';
+const saved = '(Saved for your tutor and printed on the Unit 9 Report.)';
 export const WRITTEN = {
   'd-write': { skills: ['distance-and-pythagoras'], label: 'Why the distance formula is Pythagoras (Lesson 1)', prompt: `Explain to Marisol why the distance formula is the Pythagorean theorem on the map grid. ${saved}`,
     sample: 'The change in x and the change in y run along the grid lines, and the grid lines are perpendicular, so the two changes are the legs of a right triangle. The straight line between the points is that triangle’s hypotenuse, so its length is the square root of the sum of the squares of the changes.' },
   'm-write': { skills: ['midpoint-applications'], label: 'Why a junction is the arrows’ midpoint (Lesson 2)', prompt: `Explain why a junction is the midpoint of its two arrows on a straight section, but not where the course turns. ${saved}`,
     sample: 'The arrows are 10 m before and 10 m after the junction. On a straight, those two equal steps line up, so the junction is exactly halfway along the line between them. Where the route turns, the second step goes off in a new direction, so the point halfway between the arrows is off the course, not at the junction.' },
-  's-write': { skills: ['calculate-slope'], label: 'Map slope versus grade (Lesson 3)', prompt: `Explain how a section’s slope on this map differs from its grade in Map the Line. ${saved}`,
+  's-write': { skills: ['calculate-slope'], label: 'Map slope versus grade (Lesson 3)', prompt: `Explain how a section’s slope on this map differs from its grade in Algebra 1’s Linear Relationships lab. ${saved}`,
     sample: 'The map is a view from above, so its slope (north change over east change) tells you which direction a section heads. A grade is a side view: rise over run, so it tells you how steep the trail is. Same formula, different picture: a section with a big map slope can be flat ground.' },
   'l-write': { skills: ['perpendicular-bisectors'], label: 'Why X₁ is equidistant from B and W1 (Lesson 4)', prompt: `Explain why every point on X₁ is the same distance from B and W1. ${saved}`,
     sample: 'X₁ goes through E, the midpoint of B and W1, and it is perpendicular to BW1. Take any point on X₁ and join it to B and to W1. The two right triangles share the leg along X₁ and have equal legs EB and EW1, so their hypotenuses are equal: the point is the same distance from B and W1.' },
@@ -463,11 +463,11 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'lap', n: 1, title: 'The Lap', short: 'The Lap', minutes: '30', focus: 'Distance Formula', badge: 'Lap Measured', blurb: 'Read the map grid, turn every section into a right triangle and measure the lap, the short-track loop and the start box.', graded: Object.keys(L1) },
-  { id: 'arrows', n: 2, title: 'The Arrows', short: 'The Arrows', minutes: '30', focus: 'Midpoint Formula', badge: 'Arrowed', blurb: 'Place the junction arrows, find a lost stake from its partner, and see why the midpoint rule needs a straight.', graded: Object.keys(L2) },
-  { id: 'headings', n: 3, title: 'The Headings', short: 'The Headings', minutes: '30', focus: 'Slope Review', badge: 'On Heading', blurb: 'Read each section’s heading as a slope, find the parallel and perpendicular ones, and classify shapes with slopes.', graded: Object.keys(L3) },
-  { id: 'crossings', n: 4, title: 'The Crossings', short: 'The Crossings', minutes: '30', focus: 'Equations of Lines', badge: 'Crossings Drawn', blurb: 'Write each section’s equation, draw the spectator crossings perpendicular to the course, and place posts on perpendicular bisectors.', graded: Object.keys(L4) },
-  { id: 'start-box', n: 5, title: 'The Start Box', short: 'The Start Box', minutes: '30', focus: 'Coordinate Proofs', badge: 'Box Proved', blurb: 'Slide the start box to the origin, prove it’s a rectangle big enough for the rules, and classify shapes on the grid.', graded: Object.keys(L5) }
+  { id: 'lap', n: 1, title: 'Distance Formula', short: 'Distance Formula', minutes: '30', focus: 'Distance Formula', badge: 'Distance Formula', blurb: 'Read the map grid, turn every section into a right triangle and measure the lap, the short-track loop and the start box.', graded: Object.keys(L1) },
+  { id: 'arrows', n: 2, title: 'Midpoint Formula', short: 'Midpoint Formula', minutes: '30', focus: 'Midpoint Formula', badge: 'Midpoint Formula', blurb: 'Place the junction arrows, find a lost stake from its partner, and see why the midpoint rule needs a straight.', graded: Object.keys(L2) },
+  { id: 'headings', n: 3, title: 'Slope Review', short: 'Slope Review', minutes: '30', focus: 'Slope Review', badge: 'Slope Review', blurb: 'Read each section’s heading as a slope, find the parallel and perpendicular ones, and classify shapes with slopes.', graded: Object.keys(L3) },
+  { id: 'crossings', n: 4, title: 'Equations of Lines', short: 'Equations of Lines', minutes: '30', focus: 'Equations of Lines', badge: 'Equations of Lines', blurb: 'Write each section’s equation, draw the spectator crossings perpendicular to the course, and place posts on perpendicular bisectors.', graded: Object.keys(L4) },
+  { id: 'start-box', n: 5, title: 'Coordinate Proofs', short: 'Coordinate Proofs', minutes: '30', focus: 'Coordinate Proofs', badge: 'Coordinate Proofs', blurb: 'Slide the start box to the origin, prove it’s a rectangle big enough for the rules, and classify shapes on the grid.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

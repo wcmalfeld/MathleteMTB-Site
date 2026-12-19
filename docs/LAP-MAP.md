@@ -132,3 +132,20 @@ The review (`lesson-specifications/reports/geometry-u9-coordinate-geometry-revie
 
 `supabase/mistakes.sql` was rebuilt without `real-grid-digits`.
 
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, the final and the report plain names. Display text only; ids, routes, question ids and the `lap-map` folder are unchanged.
+
+| What | Old | New |
+|---|---|---|
+| Lab | Lap Map: Race-Day Venue | Coordinate Geometry |
+| Lesson 1 (and badge) | The Lap (Lap Measured) | Distance Formula |
+| Lesson 2 (and badge) | The Arrows (Arrowed) | Midpoint Formula |
+| Lesson 3 (and badge) | The Headings (On Heading) | Slope Review |
+| Lesson 4 (and badge) | The Crossings (Crossings Drawn) | Equations of Lines |
+| Lesson 5 (and badge) | The Start Box (Box Proved) | Coordinate Proofs |
+| Final | Venue Mapper | Unit 9 Final |
+| Report | Venue Map Sheet | Unit 9 Report |
+
+Mentions of other labs now use their new names: Map the Line → Algebra 1's Linear Relationships lab; Panel Point → Unit 3, Triangles; Halfturn → Unit 5, Transformations. Kept as the setting: Fallow Ridge Racing, Marisol Quint, Dev Halloran, the lap, arrows, crossings and start box.

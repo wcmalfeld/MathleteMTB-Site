@@ -26,8 +26,8 @@ export function layoutSheet(ctx, cert) {
   const facts = saved(P, 'tg-prove-facts');
   const crew = LAYOUTS.find(x => x.id === 'crew'), sq = LAYOUTS.find(x => x.id === 'square');
   return el('article', { class: 'pp-sheet' },
-    el('header', null, el('p', { class: 'ls-kicker' }, `${CREW} · layout sheet`), el('h2', { class: 'ls-h2' }, `${B.name}: layout sheet`),
-      el('p', { class: 'ls-small' }, cert ? `Truss Layout Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+    el('header', null, el('p', { class: 'ls-kicker' }, `${CREW} · layout sheet`), el('h2', { class: 'ls-h2' }, 'Unit 3 Report'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 3 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', null, el('h3', { class: 'ls-h3' }, '1. The truss'), el('figure', { class: 'pp-fig' }, trussDrawing({ lengths: true, label: describeTruss() }),
       el('figcaption', { class: 'ls-small' }, 'One side truss, panel points L0–L8 and U0–U8.')),
       tbl([row('Span', `${M0.span} ft`, 'the brief (given)'), row('Panels', `${B.panels} × ${B.panel} ft`, 'the brief (given)'), row('Depth (posts)', `${B.depth} ft`, 'the brief (given)'),
@@ -45,5 +45,5 @@ export function layoutSheet(ctx, cert) {
       tbl([row(crew.name, `${RT(crew.depth)} ft deep, diagonal ${RT(crew.diag)} ft`, 'the model'), row('Warren panel', cell(saved(P, 'tr-warren-height'), ' ft deep'), 'your answer, Lesson 6'),
         row(sq.name, [`${RT(sq.depth)} ft deep, diagonal `, cell(saved(P, 'tr-45-diag'), ' ft')], 'your answer, Lesson 6')], ['Layout', 'Depth and diagonal', 'Where it came from'])),
     el('footer', { class: 'pp-notes' }, DISCLAIMERS.map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions pp-noprint' }, button('Print the layout sheet', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions pp-noprint' }, button('Print the Unit 3 Report', () => window.print(), 'ls-btn--primary')));
 }

@@ -103,3 +103,14 @@ node scripts/check-site.mjs          # disclaimers, no hardcoded r, stage links 
 ```
 
 The real-Chrome run-through passed **61/61**. It covered every interactive, the misconception feedback, the four badges, a reload, passing at 10 of 12, the report, the tutor panel, reduced motion, and phone width on every page.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topic's). Ids, routes, question ids and storage keys are unchanged.
+
+- Lab: The Split Report (the MTB Race Intelligence Lab) → **Data and Statistics**
+- Missions: The Consistency Audit → Data Representation; The Pattern Scan → Scatter Plots; Signal or Noise? → Correlation; Race-Day Forecast → Lines of Best Fit
+- Badges: Consistency Auditor, Pattern Hunter, Signal Detective, Race-Day Forecaster → the mission's topic name
+- Final: Race Intelligence Analyst Certification → **Unit 9 Final** ("Certified Race Intelligence Analyst" → "Unit 9 Final passed")
+- Report: Race Intelligence Report → **Unit 9 Report** (the default analyst name on it is now "Team analyst")
+- Kept as story: Northstar Gravity Racing, the race director, and the student's story role ("our new Race Intelligence Analyst" in the welcome).

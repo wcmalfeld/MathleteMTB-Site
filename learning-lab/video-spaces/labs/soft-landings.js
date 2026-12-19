@@ -1,4 +1,4 @@
-// Media spaces in Soft Landings (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Momentum, Impulse, and Collisions (soft-landings, Ski) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'soft-landings', sport: 'ski', unit: 'momentum-and-collisions',
   spaces: [

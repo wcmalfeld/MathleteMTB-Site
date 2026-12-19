@@ -364,7 +364,7 @@ ok('Every item’s skill is the spec’s', skillMiss.length === 0, skillMiss);
 const MISSION_OF = { bn: 'bounce', bm: 'bumps', sw: 'spokes', fh: 'buzz' };
 ok('Every lesson item belongs to its mission, and every mission lists only its own', L.MISSIONS.every(m => m.graded.every(id => MISSION_OF[id.replace(/^kc-/, '').split('-')[0]] === m.id)) && L.MISSIONS.flatMap(m => m.graded).length === labIds.length);
 ok('No mission id is one of the shell’s own routes, so each lesson opens at its route (bounce, bumps, spokes, buzz)', L.MISSIONS.every(m => !['start', 'board', 'missions', 'final', 'extension', 'report'].includes(m.id)) && L.MISSIONS.map(m => m.id).join() === 'bounce,bumps,spokes,buzz');
-ok('The badges are the spec’s: Spring Reader, Resonance Spotter, Wave Reader, Sound Tracker', L.MISSIONS.map(m => m.badge).join('|') === 'Spring Reader|Resonance Spotter|Wave Reader|Sound Tracker');
+ok('The badges are the lessons’ topic names (plain names, 2026-12-18)', L.MISSIONS.map(m => m.badge).join('|') === 'Springs and Simple Harmonic Motion|Damping and Resonance|Wave Properties|Sound');
 ok('bm-res-which keeps its options in speed order (1.0, 2.5, 5.0, 10 m/s)', QQ['bm-res-which'].options.map(o => o.text).join('|').replace(/\s/g, '') === '1.0m/s|2.5m/s|5.0m/s|10m/s', QQ['bm-res-which'].options.map(o => o.text));
 
 // ---- practice sheets: every sheet, matched by its inputs (the lab's spaces are the script's, in the same order)
@@ -402,8 +402,8 @@ ok('Rounds cycle: round 5 is round A again', L.finalQuestions(5).round.id === 'A
 const finalSkills = new Set(Object.values(L.FINAL_SKILLS).flat());
 ok('The final covers 12 of the 18 skills, leaving out restoring-force, shm-graphs, damping-types, wave-properties, wave-types and sound-waves (A9)', finalSkills.size === 12 && ['restoring-force', 'shm-graphs', 'damping-types', 'wave-properties', 'wave-types', 'sound-waves'].every(s => !finalSkills.has(s)), [...finalSkills]);
 const rw = readFileSync(root + '/supabase/rewards.sql', 'utf8');
-ok('rewards.sql lists the lab and the good-vibrations.final assessment with the 12 final ids', rw.includes("('good-vibrations',     'Good Vibrations',                  'lab',    'phys1', 'session', 5, 0, 0)")
-  && rw.includes("('good-vibrations.final', 'good-vibrations', 'Good Vibrations: Ride Tester', array[" + L.FINAL_IDS.map(x => `'good-vibrations:${x}'`).join(',') + '])'));
+ok('rewards.sql lists the lab and the good-vibrations.final assessment with the 12 final ids', /\('good-vibrations',\s+'Oscillations, Waves, and Sound',\s+'lab',\s+'phys1', 'session', 5, 0, 0\)/.test(rw)
+  && rw.includes("('good-vibrations.final', 'good-vibrations', 'Oscillations, Waves, and Sound: Unit 10 Final', array[" + L.FINAL_IDS.map(x => `'good-vibrations:${x}'`).join(',') + '])'));
 
 // ---- units (B7 #3)
 const acc = (id, list) => list.every(s => Qk.checkQuantity(QQ[id], s).correct);
@@ -510,8 +510,8 @@ ok('No brand name in the lab (B7 #12)', !/\b(sram|shimano|industry nine|chris ki
 ok('The five disclaimers are the model’s constants, word for word (B6), and the truing caution too', Mo.DISCLAIMERS.length === 5 && [...Mo.DISCLAIMERS, Mo.TRUING_NOTE].every(t => files.replace(/[‘’]/g, "'").includes(t)));
 const sheetSrc = readFileSync(new URL('components/sheet.js', base), 'utf8'), sheetIds = [...sheetSrc.matchAll(/A\('([a-z0-9-]+)'\)/g)].map(m => m[1]);
 const A9 = ['bn-sag-mm', 'bn-sag-pct', 'bn-period', 'bn-freq', 'bn-heavier', 'bn-energy', 'bn-vmax', 'bm-energy-left', 'bm-amp-left', 'bm-drive', 'bm-res-speed', 'bm-res-stiffer', 'sw-string-v', 'sw-f1', 'sw-tight', 'fh-clicks', 'fh-faster', 'fh-db-two', 'fh-db-ten', 'fh-dop-app', 'fh-dop-rec'];
-ok('The Test Sheet reads exactly the spec’s A9 answers, all in the bank', sheetIds.join() === A9.join() && SH.SHEET_IDS.join() === A9.join() && sheetIds.every(id => QQ[id]), sheetIds);
-ok('The Test Sheet recalculates nothing: no kit formula is called in it', !/(springForce|period|frequency|springEnergy|drivingFrequency|resonanceSpeed|stringWaveSpeed|harmonicFrequency|clickFrequency|decibels|dopplerSource)\(/.test(sheetSrc));
+ok('The Unit 10 Report reads exactly the spec’s A9 answers, all in the bank', sheetIds.join() === A9.join() && SH.SHEET_IDS.join() === A9.join() && sheetIds.every(id => QQ[id]), sheetIds);
+ok('The Unit 10 Report recalculates nothing: no kit formula is called in it', !/(springForce|period|frequency|springEnergy|drivingFrequency|resonanceSpeed|stringWaveSpeed|harmonicFrequency|clickFrequency|decibels|dopplerSource)\(/.test(sheetSrc));
 
 console.log(`\nChecks: ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);

@@ -103,3 +103,18 @@ The real-Chrome run-through (39 checks) covered:
 - reload
 - phone width on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topics' names). Ids, routes, question ids and the `raceintelligence` event prefix are unchanged.
+
+| Was | Now |
+|---|---|
+| Enduro Race Intelligence Lab | Probability and Statistics |
+| Mission 1: Race-day probability | Mission 1: Probability and Conditional Probability |
+| Mission 2: Who’s actually fast? | Mission 2: Statistical Analysis: Center, Spread and the Normal Model |
+| Mission 3: The rider sample lab | Mission 3: Statistical Analysis: Sampling and Margin of Error |
+| Mission 4: The race strategy experiment | Mission 4: Statistical Analysis: Experiments |
+| Extension: Who’s making the podium? | Extension: Combinations and Permutations |
+| The Final Race Intelligence Report (done: “Chief race analyst”) | Unit 9 Final (done: “Unit 9 Final passed”) |
+| Lab report | Unit 9 Report |

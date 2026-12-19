@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Center Line', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Reasoning and Proof', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('center-line'), { ...acct, onPage: videoSpaces('center-line'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Logical Reasoning', href: '../../classes/geometry/logical-reasoning/' }, { label: 'Center Line' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Logical Reasoning', href: '../../classes/geometry/logical-reasoning/' }, { label: 'Reasoning and Proof' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['center-line']) : Promise.resolve({})).then(start, () => start({}));

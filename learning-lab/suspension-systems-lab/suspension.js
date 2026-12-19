@@ -148,19 +148,19 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Suspension & Systems Lab', eventPrefix: 'suspensionsystems', rootClass: 'ssl', noun: 'lab',
+  id: ID, title: 'Exponential and Logarithmic Functions', eventPrefix: 'suspensionsystems', rootClass: 'ssl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 7: Exponential and Logarithmic Functions',
-    lines: ['The Suspension', '& Systems'], accent: 'Lab',
+    lines: ['Exponential and', 'Logarithmic'], accent: 'Functions',
     lede: 'You’ve joined a mountain bike engineering team: a suspension that settles after a hit, an enduro event whose entries are growing, and a sound system that measures intensity with logarithms.',
     body: 'Some of the most important relationships in engineering aren’t linear. Ready to investigate?',
     enter: 'Enter the lab →', back: 'Back to the lab →',
-    meta: '20–25 minutes · three missions and a final engineering report · progress saves on this device',
+    meta: '20–25 minutes · three missions and the Unit 7 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Three stations: suspension decay, event growth, and sound. Finish all three to unlock the Final Engineering Report.',
+    title: 'Mission stations', hook: 'Three stations: suspension decay, event growth, and sound. Finish all three to unlock the Unit 7 Final.',
     refsNote: DISCLAIMER,
     refs: REFS
   },
@@ -177,10 +177,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Engineering Report', blurb: 'Suspension decay, event growth, sound intensity and a natural-log reversal, on your own.',
+    title: 'Unit 7 Final', blurb: 'Suspension decay, event growth, sound intensity and a natural-log reversal, on your own.',
     hook: 'You’ve explored suspension damping, event growth and sound intensity. Now the team needs one final analysis, using exponential models and logarithms without step-by-step guidance.',
-    lockedHook: 'Finish all three missions to unlock the Final Engineering Report.',
-    doneShort: 'Suspension & systems engineer', doneTitle: 'Suspension & systems engineer',
+    lockedHook: 'Finish all three missions to unlock the Unit 7 Final.',
+    doneShort: 'Unit 7 Final passed', doneTitle: 'Unit 7 Final passed',
     doneLede: 'You analysed suspension damping, modelled exponential growth and used logarithms to understand sound intensity: exponential functions describe changing systems, and logarithms work backward to find the unknowns.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with new numbers.`,
     page: ({ q, card }, F, key) => [
@@ -190,7 +190,7 @@ export const LAB = {
       card('Challenge D', 'Reverse the suspension model', ['fd-t', 'fd-why'].map(id => q(id, { def: F[id], key, kicker: 'Challenge D' })))
     ]
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 7 Report' },
   summaryExtra: P => ({ independent: ['bx-cycle', 'gx-w', 'dx-int', 'fa-cycle', 'fb-w', 'fd-t'].filter(id => P.earned(id)).length, logs: ['b-settle-t', 'g-solve', 'd-75', 'fb-w', 'fd-t'].filter(id => P.earned(id)).length }),
   stats: s => [['Independent solutions', String(s.independent)], ['Equations solved with logarithms', `${s.logs} of 5`]]
 };

@@ -63,7 +63,7 @@ const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right
 function momentumPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED, pR = momentum(W.rider, W.v), pB = momentum(W.bike, W.v);
   const out = [
-    act(ctx, 'twb-mo-1', 'Lesson 1 · two momenta', 'Two Momenta', objectives(ctx, ['Calculate the momentum of a rider, a bike and the two together, and its direction', 'Use impulse, J = FΔt = Δp, to find a change in momentum and in speed', 'Explain why two bodies with equal and opposite momentum can have very different kinetic energy']),
+    act(ctx, 'twb-mo-1', 'Lesson 1 · momentum and impulse', 'Momentum and Impulse', objectives(ctx, ['Calculate the momentum of a rider, a bike and the two together, and its direction', 'Use impulse, J = FΔt = Δp, to find a change in momentum and in speed', 'Explain why two bodies with equal and opposite momentum can have very different kinetic energy']),
       Pa(HOOKS.momentum), safety(), facts(HOP_FACT), facts(TWO_BODY_FACT), notes(STUDY_NOTE), units(ctx), wb(ctx, 'momentum')),
     act(ctx, 'twb-mo-2', 'Activity', 'The momentum bench', wb(ctx, 'impulse'),
       predict(ctx, 'who-more-ke', { prompt: 'On the lab’s carts, the rider pulls the bike. Each gets the same size of momentum, in opposite directions. Who gets more kinetic energy?',
@@ -89,7 +89,7 @@ function landingPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), m = STUDY.W / G, v = fallSpeed(STUDY.h[0], G), dp = Number((m * Number(v.toFixed(2))).toFixed(0)), f = dp / STOP;
   const fR = Math.round(f / 10) * 10, ground = Math.round((f + STUDY.W) / 10) * 10;   // the spec's rounded steps: 1790 N, 2680 N
   const out = [
-    act(ctx, 'twb-im-1', 'Lesson 2 · drop test', 'Drop Test', objectives(ctx, ['Explain how a longer interaction time lowers the force for the same change in momentum', 'Calculate the average force from Δp and Δt, and the ground’s push including the weight', 'Find an impulse as the area under a force–time graph', 'Split a landing velocity into the parts along and into a downslope, and find the momentum the ground stops']),
+    act(ctx, 'twb-im-1', 'Lesson 2 · impact time and force', 'Impact Time and Force', objectives(ctx, ['Explain how a longer interaction time lowers the force for the same change in momentum', 'Calculate the average force from Δp and Δt, and the ground’s push including the weight', 'Find an impulse as the area under a force–time graph', 'Split a landing velocity into the parts along and into a downslope, and find the momentum the ground stops']),
       Pa(HOOKS.landing), safety(), facts(DROP_FACT), facts(ABSORB_FACT), notes(STUDY_NOTE), facts(BIKE_FACT), notes(BIKE_NOTE), units(ctx), wb(ctx, 'landing'), Q(ctx, 'im-mass')),
     act(ctx, 'twb-im-2', 'Activity', 'The drop bench', wb(ctx, 'avgForce'),
       predict(ctx, 'peak-growth', { prompt: 'From 29 cm to 67 cm the drop is 2.3 times higher. Is the measured peak force about 2.3 times bigger, about 1.5 times, or about the same?',
@@ -114,7 +114,7 @@ function landingPage(ctx) {
 function pullPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), u = CART.uWorked, vR = recoil(MASS.rider, MASS.bike, u), kB = ke(MASS.bike, u), kR = ke(MASS.rider, vR);
   const out = [
-    act(ctx, 'twb-co-1', 'Lesson 3 · push and pull', 'Push and Pull', objectives(ctx, ['Use conservation of momentum to find a velocity after rider and bike push or pull on each other', 'Tell explosions, elastic and inelastic interactions apart by what happens to kinetic energy', 'Conserve momentum in two directions at once and find a speed and direction']),
+    act(ctx, 'twb-co-1', 'Lesson 3 · conservation of momentum', 'Conservation of Momentum', objectives(ctx, ['Use conservation of momentum to find a velocity after rider and bike push or pull on each other', 'Tell explosions, elastic and inelastic interactions apart by what happens to kinetic energy', 'Conserve momentum in two directions at once and find a speed and direction']),
       Pa(HOOKS.pull), safety(), facts(TWO_BODY_FACT), notes(STUDY_NOTE), units(ctx), wb(ctx, 'conservation')),
     act(ctx, 'twb-co-2', 'Activity', 'The pull table',
       explain('Worked example: the cart test', [`Given: rider ${MASS.rider} kg and bike ${MASS.bike} kg on carts, at rest. The rider pulls; the bike rolls towards them at ${N(u)} m/s (positive is the bike’s direction).`,
@@ -141,7 +141,7 @@ const careers = () => el('div', { class: 'twb-careers' }, el('p', { class: 'ls-s
 function boxPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED, y = com([[W.rider, W.hR], [W.bike, H.bike]]);
   const out = [
-    act(ctx, 'twb-cm-1', 'Lesson 4 · clear the box', 'Clear the Box', objectives(ctx, ['Find the center of mass of a rider and bike as a mass-weighted average', 'Explain why pushes between rider and bike can’t move their center of mass, and find its velocity', 'Use the center of mass’s parabola in the air to explain how the bike clears a box the center of mass can’t']),
+    act(ctx, 'twb-cm-1', 'Lesson 4 · center of mass', 'Center of Mass', objectives(ctx, ['Find the center of mass of a rider and bike as a mass-weighted average', 'Explain why pushes between rider and bike can’t move their center of mass, and find its velocity', 'Use the center of mass’s parabola in the air to explain how the bike clears a box the center of mass can’t']),
       Pa(HOOKS.box), safety(), units(ctx), wb(ctx, 'findCom'),
       explain('Worked example: where’s the middle?', [`Given: ${an(W.rider)} ${W.rider} kg rider with their center of mass ${N(W.hR)} m up; ${an(W.bike)} ${W.bike} kg bike at ${N(H.bike)} m.`,
         `Weighted average: (${W.rider} × ${N(W.hR)} + ${W.bike} × ${N(H.bike)}) ÷ ${W.rider + W.bike} = (${N(W.rider * W.hR)} + ${N(W.bike * H.bike)}) ÷ ${W.rider + W.bike} ≈ ${qt(y, 'm')}.`],
@@ -164,10 +164,10 @@ function boxPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  momentum: [['twb-mo-1', 'Two Momenta'], ['twb-mo-2', 'Momentum bench'], ['twb-mo-3', 'Impulse and energy'], ['twb-mo-4', 'Knowledge check'], ['twb-mo-5', 'Independent practice']],
-  landing: [['twb-im-1', 'Drop Test'], ['twb-im-2', 'Drop bench'], ['twb-im-3', 'Force–time graphs'], ['twb-im-4', 'Downslope'], ['twb-im-5', 'Knowledge check'], ['twb-im-6', 'Independent practice']],
-  pull: [['twb-co-1', 'Push and Pull'], ['twb-co-2', 'Pull table'], ['twb-co-3', 'Pull and catch'], ['twb-co-4', 'Two dimensions'], ['twb-co-5', 'Knowledge check'], ['twb-co-6', 'Independent practice']],
-  box: [['twb-cm-1', 'Clear the Box'], ['twb-cm-2', 'Center of mass motion'], ['twb-cm-3', 'Center of mass in the air'], ['twb-cm-4', 'Hop strobe'], ['twb-cm-5', 'Knowledge check'], ['twb-cm-6', 'Independent practice']]
+  momentum: [['twb-mo-1', 'Momentum and Impulse'], ['twb-mo-2', 'Momentum bench'], ['twb-mo-3', 'Impulse and energy'], ['twb-mo-4', 'Knowledge check'], ['twb-mo-5', 'Independent practice']],
+  landing: [['twb-im-1', 'Impact Time and Force'], ['twb-im-2', 'Drop bench'], ['twb-im-3', 'Force–time graphs'], ['twb-im-4', 'Downslope'], ['twb-im-5', 'Knowledge check'], ['twb-im-6', 'Independent practice']],
+  pull: [['twb-co-1', 'Conservation of Momentum'], ['twb-co-2', 'Pull table'], ['twb-co-3', 'Pull and catch'], ['twb-co-4', 'Two dimensions'], ['twb-co-5', 'Knowledge check'], ['twb-co-6', 'Independent practice']],
+  box: [['twb-cm-1', 'Center of Mass'], ['twb-cm-2', 'Center of mass motion'], ['twb-cm-3', 'Center of mass in the air'], ['twb-cm-4', 'Hop strobe'], ['twb-cm-5', 'Knowledge check'], ['twb-cm-6', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -192,33 +192,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Momentum and Impulse'], ['Lesson 2', 'Imp
   .map(([k, t], i) => [k, t, FINAL_IDS.filter(id => FINAL_LESSON[id] === i + 1)]);
 
 export const LAB = {
-  id: ID, title: 'Two Bodies', eventPrefix: 'two-bodies', rootClass: 'twb mtl dlp', noun: 'lab',
+  id: ID, title: 'Momentum, Impulse, and Collisions', eventPrefix: 'two-bodies', rootClass: 'twb mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 5 · Momentum, Impulse, and Collisions',
-    lines: ['Two'], accent: 'Bodies',
+    lines: ['Momentum, Impulse,'], accent: 'and Collisions',
     lede: 'Map the momentum. Read the landing. Rebuild the pull. Clear the box.',
     body: `You’re a data analyst at the ${LAB_STORY.lab}. ${LAB_STORY.lead}, who leads the lab, has two published studies on the desk: a bunny hop over ${an(Math.round(BOX * 100))} ${Math.round(BOX * 100)} cm box, filmed and digitized, and eight riders’ landings on force plates. The question: the rider and bike’s center of mass rises less than the box, so how does the bike get over it? Four lessons treat rider and bike as two bodies, from their momentum to the landing, the pull between them and their center of mass, and you finish with the ${LAB_STORY.report}.`,
     enter: 'Open the study →', back: 'Back to the study →',
-    meta: 'Four lessons (about 2¾ hours with the final and the Hop Report) · a final with four rounds · the Hop Report · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Unit 5 Report) · a final with four rounds · the Unit 5 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The lab desk', hook: 'Four lessons, two bodies. Each lesson earns a badge; all four unlock the final, Two-Body Analyst.',
+  board: { title: 'The lab desk', hook: 'Four lessons, two bodies. Each lesson earns a badge; all four unlock the Unit 5 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your report', title: 'Hop Report', blurb: 'One printable page from your saved work: the question, the two momenta, the landing, the push and pull, clearing the box and your notes for the lab.', hook: `The report ${T} files with the study.`, page: ctx => [ctx.card(null, null, hopReport(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 5 Report', blurb: 'One printable page from your saved work: the question, the two momenta, the landing, the push and pull, clearing the box and your notes for the lab.', hook: `The report ${T} files with the study.`, page: ctx => [ctx.card(null, null, hopReport(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Two-Body Analyst', blurb: 'New riders and new numbers on your own: twelve questions across the four lessons. Every number answer needs its unit.',
+    title: 'Unit 5 Final', blurb: 'New riders and new numbers on your own: twelve questions across the four lessons. Every number answer needs its unit.',
     hook: `${T} hands over a new set of numbers. Momentum, landings, pushes and pulls, and the center of mass: twelve questions, three from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all four lessons to unlock Two-Body Analyst.',
-    doneShort: 'Two-Body Analyst', doneTitle: 'Two-Body Analyst',
+    lockedHook: 'Complete all four lessons to unlock the Unit 5 Final.',
+    doneShort: 'Unit 5 Final passed', doneTitle: 'Unit 5 Final passed',
     doneLede: 'You mapped the momentum, read the landing, rebuilt the pull and cleared the box.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Two-Body Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 5 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Hop Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 5 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -226,7 +226,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Circular Motion and Gravitation.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Hop Report', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 5 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`]]   // slips appear once, grouped, in the report's "Slips by kind" card

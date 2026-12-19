@@ -30,9 +30,9 @@ export function workDaySheet(ctx, cert) {
   const P = ctx.progress, A = (id, unit) => cell(saved(P, id), unit);
   return el('article', { class: 'ro-wds' },
     el('div', { class: 'ro-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print the Work-Day Sheet', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 8 Report', () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.name} · quantity planner`), el('h2', { class: 'ls-h2' }, `${CREW.sheet}: ${CREW.trail}, ${STRETCH} ft`),
-      el('p', { class: 'ls-small' }, cert ? `Drainage Planner: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 8 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('div', { class: 'ro-wds-grid' },
       block('The cut', [row('Cross-section', given(`O (0, 0), T (3, 0), B (6, 3)`)), row('Its area', A('a-tri', 'ft²')), row(`Volume over ${STRETCH} ft`, A('v-cut', 'ft³')), row('To haul', A('v-yards', 'yd³'))],
         gridSvg(CUT.points, { size: 7, names: ['O', 'T', 'B'], label: 'The bench cut on its grid.' })),

@@ -640,14 +640,14 @@ const thcQuestionSkills = Object.fromEntries(Object.entries(thcKinds()).map(([q,
 export const ACTIVITIES = [
   {
     id: 'slope-lab',
-    title: 'Map the Line',
+    title: 'Linear Relationships',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/slope-lab/',
     image: null,
     home: 'alg1.slope-and-rate-of-change',
-    summary: 'The MTB Ride Data Lab (the Slope & Linear Relationships Lab, extended): map a trail network on the coordinate plane, plot GPS and elevation data, measure slope and grade with the rise-over-run visualizer, read climbs, descents and flats, tell linear from nonlinear data, and discover y = kx at a steady pace. Includes the original slope practice bank and transfer challenge.',
+    summary: 'Map a trail network on the coordinate plane, plot GPS and elevation data, measure slope and grade with the rise-over-run visualizer, read climbs, descents and flats, tell linear from nonlinear data, and discover y = kx at a steady pace. Includes the original slope practice bank and transfer challenge.',
     objectives: [
       'Read and plot coordinates in all four quadrants, including maps with different axis scales',
       'Plot tables of values, read elevation profiles, and describe patterns',
@@ -658,22 +658,22 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '40-55 min',
-    parts: ['6 stages', 'Mountain map and GPS plotting', 'Linked map and elevation profile', 'Rise-over-run visualizer', 'Trail profile designer', 'Ride data dashboard', 'Ultimate Ride Analysis Challenge (14)', 'Original practice bank (32)'],
+    parts: ['6 stages', 'Mountain map and GPS plotting', 'Linked map and elevation profile', 'Rise-over-run visualizer', 'Trail profile designer', 'Ride data dashboard', 'Unit 3 Final (14)', 'Original practice bank (32)'],
     skills: [...new Set(Object.values(mapQuestionSkills).flat())],
     stages: {
-      'alg1.coordinate-plane': { route: 'scout', label: 'Stage 1: Scout the Mountain' },
-      'alg1.graphing-ordered-pairs': { route: 'plot', label: 'Stage 2: Plot Your Line' },
-      'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Stage 3: Measure the Grade' },
-      'geo.slope-review': { route: 'grade', label: 'Stage 3: Measure the Grade' },
-      'alg1.positive-and-negative-slope': { route: 'terrain', label: 'Stage 4: Read the Terrain' },
-      'alg1.linear-relationships': { route: 'data', label: 'Stage 5: Analyze Rider Data' },
-      'alg1.proportional-relationships': { route: 'flow', label: 'Stage 6: Find Your Flow' }
+      'alg1.coordinate-plane': { route: 'scout', label: 'Stage 1: Coordinate Plane' },
+      'alg1.graphing-ordered-pairs': { route: 'plot', label: 'Stage 2: Graphing Ordered Pairs' },
+      'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Stage 3: Slope and Rate of Change' },
+      'geo.slope-review': { route: 'grade', label: 'Stage 3: Slope and Rate of Change' },
+      'alg1.positive-and-negative-slope': { route: 'terrain', label: 'Stage 4: Positive and Negative Slope' },
+      'alg1.linear-relationships': { route: 'data', label: 'Stage 5: Linear Relationships' },
+      'alg1.proportional-relationships': { route: 'flow', label: 'Stage 6: Proportional Relationships' }
     },
     tracking: { gameId: 'slope-lab', questions: mapQuestionSkills }
   },
   {
     id: 'jump-trajectory-lab',
-    title: 'Jump Trajectory Lab',
+    title: 'Graphing Quadratics Lab',
     type: 'lab',
     status: 'live',
     // Replaced on the five Quadratic Equations and Functions topic pages by Pump Track Architect
@@ -700,14 +700,14 @@ export const ACTIVITIES = [
   },
   {
     id: 'race-day-workshop',
-    title: 'Race-Day Workshop',
+    title: 'Equations and Inequalities',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/race-day-workshop/',
     image: null,
     home: 'alg2.solving-equations-and-modeling-constraints',
-    summary: 'Join an enduro team’s technical crew: check suspension sag with formulas and absolute value, work out the speed a stage needs with rational equations, and survey a climb with a radical equation, then pass the Race-Day Certification.',
+    summary: 'Join an enduro team’s technical crew: check suspension sag with formulas and absolute value, work out the speed a stage needs with rational equations, and survey a climb with a radical equation, then pass the Unit 1 Final.',
     objectives: [
       'Translate race-prep problems into equations and inequalities',
       'Rearrange a formula to isolate an unknown',
@@ -718,29 +718,29 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '20-25 min',
-    parts: ['3 missions', 'Sag calculator and tolerance gauge', 'Race clock simulator', 'Trail survey simulator', 'Algebra debugger', 'Race-Day Certification (6)', 'Optional complex-number extension'],
+    parts: ['3 missions', 'Sag calculator and tolerance gauge', 'Race clock simulator', 'Trail survey simulator', 'Algebra debugger', 'Unit 1 Final (6)', 'Optional complex-number extension'],
     skills: [...new Set(Object.values(raceDayQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.solving-equations-and-modeling-constraints': { route: 'timing', label: 'Mission 2: Race Timing' },
-      'alg2.linear-equations-review': { route: 'suspension', label: 'Mission 1: Suspension Setup' },
-      'alg2.absolute-value-equations': { route: 'suspension', label: 'Mission 1: Suspension Setup' },
-      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Trail Survey' },
-      'alg2.rational-equations': { route: 'timing', label: 'Mission 2: Race Timing' },
-      'alg2.rational-equations-applications': { route: 'timing', label: 'Mission 2: Race Timing' }
+      'alg2.solving-equations-and-modeling-constraints': { route: 'timing', label: 'Mission 2: Rational Equations' },
+      'alg2.linear-equations-review': { route: 'suspension', label: 'Mission 1: Linear and Absolute Value Equations' },
+      'alg2.absolute-value-equations': { route: 'suspension', label: 'Mission 1: Linear and Absolute Value Equations' },
+      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Radical Equations' },
+      'alg2.rational-equations': { route: 'timing', label: 'Mission 2: Rational Equations' },
+      'alg2.rational-equations-applications': { route: 'timing', label: 'Mission 2: Rational Equations' }
     },
     tracking: { gameId: 'race-day-workshop', questions: raceDayQuestionSkills }
   },
   {
     id: 'ride-systems-lab',
-    title: 'Ride Systems Lab',
+    title: 'Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/ride-systems-lab/',
     image: null,
     home: 'alg2.function-notation',
-    summary: 'Become a performance engineer: read a trail’s elevation profile as a function, chain drivetrain functions from cadence to speed, transform the profile, and work backward with inverse functions, then Engineer the Ride.',
+    summary: 'Become a performance engineer: read a trail’s elevation profile as a function, chain drivetrain functions from cadence to speed, transform the profile, and work backward with inverse functions, then take the Unit 2 Final.',
     objectives: [
       'Explain what makes a relationship a function, and name its input and output',
       'Evaluate functions from equations, tables and graphs, and find domain and range',
@@ -750,21 +750,21 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '20-25 min',
-    parts: ['4 missions', 'GPS trail explorer', 'Drivetrain simulator', 'Trail transformation studio', 'Inverse trail explorer', 'Engineer the Ride (14)', 'Optional function mixer'],
+    parts: ['4 missions', 'GPS trail explorer', 'Drivetrain simulator', 'Trail transformation studio', 'Inverse trail explorer', 'Unit 2 Final (14)', 'Optional function mixer'],
     skills: [...new Set(Object.values(rideQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.function-notation': { route: 'trail', label: 'Mission 1: Read the Trail' },
-      'alg2.domain-and-range': { route: 'reverse', label: 'Mission 4: Reverse the Ride' },
-      'alg2.transformations-of-functions': { route: 'transform', label: 'Mission 3: Transform the Trail' },
-      'alg2.inverse-functions': { route: 'reverse', label: 'Mission 4: Reverse the Ride' },
-      'alg2.composite-functions': { route: 'gearbox', label: 'Mission 2: The Gearbox Lab' }
+      'alg2.function-notation': { route: 'trail', label: 'Mission 1: Function Notation' },
+      'alg2.domain-and-range': { route: 'reverse', label: 'Mission 4: Domain, Range and Inverse Functions' },
+      'alg2.transformations-of-functions': { route: 'transform', label: 'Mission 3: Transformations of Functions' },
+      'alg2.inverse-functions': { route: 'reverse', label: 'Mission 4: Domain, Range and Inverse Functions' },
+      'alg2.composite-functions': { route: 'gearbox', label: 'Mission 2: Composite Functions' }
     },
     tracking: { gameId: 'ride-systems-lab', questions: rideQuestionSkills }
   },
   {
     id: 'bike-park-blueprint-lab',
-    title: 'Bike Park Blueprint Lab',
+    title: 'Linear Systems and Matrices',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -781,20 +781,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '20-25 min',
-    parts: ['4 missions', 'Blueprint graph', 'Matrix elimination console', 'Matrix cost calculator', 'Matrix equation solver', 'Final Build Plan (10)', 'Optional park optimizer'],
+    parts: ['4 missions', 'Blueprint graph', 'Matrix elimination console', 'Matrix cost calculator', 'Matrix equation solver', 'Unit 3 Final (10)', 'Optional park optimizer'],
     skills: [...new Set(Object.values(parkQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.systems-of-equations': { route: 'design', label: 'Mission 1: Trail Design Puzzle' },
-      'alg2.three-variable-systems': { route: 'park', label: 'Mission 2: Build the Entire Park' },
-      'alg2.matrix-operations': { route: 'workshop', label: 'Mission 3: Matrix Workshop' },
-      'alg2.applications-of-matrices': { route: 'solver', label: 'Mission 4: Matrix Solver' }
+      'alg2.systems-of-equations': { route: 'design', label: 'Mission 1: Systems of Equations' },
+      'alg2.three-variable-systems': { route: 'park', label: 'Mission 2: Three-Variable Systems' },
+      'alg2.matrix-operations': { route: 'workshop', label: 'Mission 3: Matrix Operations' },
+      'alg2.applications-of-matrices': { route: 'solver', label: 'Mission 4: Applications of Matrices' }
     },
     tracking: { gameId: 'bike-park-blueprint-lab', questions: parkQuestionSkills }
   },
   {
     id: 'trail-dynamics-lab',
-    title: 'Trail Dynamics Lab',
+    title: 'Quadratic Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -811,22 +811,22 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '20-25 min',
-    parts: ['3 missions', 'Stopping distance simulator', 'Jump equation decoder and tuner', 'Trajectory height analyzer', 'Final Course Analysis (12)', 'Optional complex-number practice'],
+    parts: ['3 missions', 'Stopping distance simulator', 'Jump equation decoder and tuner', 'Trajectory height analyzer', 'Unit 4 Final (12)', 'Optional complex-number practice'],
     skills: [...new Set(Object.values(trailQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.systems-of-equations': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
-      'alg2.quadratic-graphs': { route: 'brake', label: 'Mission 1: Brake Zone Lab' },
-      'alg2.vertex-form': { route: 'jump', label: 'Mission 2: Rebuild the Jump' },
-      'alg2.completing-the-square': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
-      'alg2.quadratic-formula': { route: 'landing', label: 'Mission 3: Landing Analyzer' },
-      'alg2.complex-solutions': { route: 'landing', label: 'Mission 3: Landing Analyzer' }
+      'alg2.systems-of-equations': { route: 'landing', label: 'Mission 3: Completing the Square, Quadratic Formula and Complex Solutions' },
+      'alg2.quadratic-graphs': { route: 'brake', label: 'Mission 1: Quadratic Graphs' },
+      'alg2.vertex-form': { route: 'jump', label: 'Mission 2: Vertex Form' },
+      'alg2.completing-the-square': { route: 'landing', label: 'Mission 3: Completing the Square, Quadratic Formula and Complex Solutions' },
+      'alg2.quadratic-formula': { route: 'landing', label: 'Mission 3: Completing the Square, Quadratic Formula and Complex Solutions' },
+      'alg2.complex-solutions': { route: 'landing', label: 'Mission 3: Completing the Square, Quadratic Formula and Complex Solutions' }
     },
     tracking: { gameId: 'trail-dynamics-lab', questions: trailQuestionSkills }
   },
   {
     id: 'pump-track-lab',
-    title: 'Pump Track Profile Lab',
+    title: 'Polynomial Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -843,21 +843,21 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '25-30 min',
-    parts: ['4 missions', 'Flow line decoder', 'Expansion workbench and factor builder', 'Synthetic division console', 'Final Track Analysis (12)', 'Optional complex-zeros extension'],
+    parts: ['4 missions', 'Flow line decoder', 'Expansion workbench and factor builder', 'Synthetic division console', 'Unit 5 Final (12)', 'Optional complex-zeros extension'],
     skills: [...new Set(Object.values(pumpQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.polynomial-operations': { route: 'shape', label: 'Mission 2: Shape the Trail' },
-      'alg2.polynomial-graphs': { route: 'decoder', label: 'Mission 1: Flow Line Decoder' },
-      'alg2.factoring-higher-degree-polynomials': { route: 'features', label: 'Mission 3: Hidden Features' },
-      'alg2.roots-and-zeros': { route: 'features', label: 'Mission 3: Hidden Features' },
-      'alg2.remainder-and-factor-theorems': { route: 'diagnostics', label: 'Mission 4: Diagnostics Center' }
+      'alg2.polynomial-operations': { route: 'shape', label: 'Mission 2: Polynomial Operations' },
+      'alg2.polynomial-graphs': { route: 'decoder', label: 'Mission 1: Polynomial Graphs' },
+      'alg2.factoring-higher-degree-polynomials': { route: 'features', label: 'Mission 3: Factoring, Roots and Zeros' },
+      'alg2.roots-and-zeros': { route: 'features', label: 'Mission 3: Factoring, Roots and Zeros' },
+      'alg2.remainder-and-factor-theorems': { route: 'diagnostics', label: 'Mission 4: Remainder and Factor Theorems' }
     },
     tracking: { gameId: 'pump-track-lab', questions: pumpQuestionSkills }
   },
   {
     id: 'enduro-route-lab',
-    title: 'Enduro Route Intelligence Lab',
+    title: 'Rational and Radical Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -874,31 +874,31 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '25-30 min',
-    parts: ['4 missions', 'Race clock and asymptote explorer', 'Split-time simulator and rational workbench', 'Trail survey and radical equation solver', 'Wheel explorer and radical profile studio', 'Final Route Analysis (12)', 'Optional route data diagnostic'],
+    parts: ['4 missions', 'Race clock and asymptote explorer', 'Split-time simulator and rational workbench', 'Trail survey and radical equation solver', 'Wheel explorer and radical profile studio', 'Unit 6 Final (12)', 'Optional route data diagnostic'],
     skills: [...new Set(Object.values(enduroQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Survey the Line' },
-      'alg2.rational-equations': { route: 'console', label: 'Mission 2: Stage Timing Console' },
-      'alg2.rational-expressions': { route: 'console', label: 'Mission 2: Stage Timing Console' },
-      'alg2.rational-equations-applications': { route: 'clock', label: 'Mission 1: Beat the Clock' },
-      'alg2.radical-functions': { route: 'wheel', label: 'Mission 4: Wheel Geometry' },
-      'alg2.graphing-rational-functions': { route: 'console', label: 'Mission 2: Stage Timing Console' },
-      'alg2.asymptotes': { route: 'console', label: 'Mission 2: Stage Timing Console' }
+      'alg2.radical-equations': { route: 'survey', label: 'Mission 3: Radical Equations' },
+      'alg2.rational-equations': { route: 'console', label: 'Mission 2: Rational Expressions, Graphs and Asymptotes' },
+      'alg2.rational-expressions': { route: 'console', label: 'Mission 2: Rational Expressions, Graphs and Asymptotes' },
+      'alg2.rational-equations-applications': { route: 'clock', label: 'Mission 1: Rational Equations' },
+      'alg2.radical-functions': { route: 'wheel', label: 'Mission 4: Radical Functions' },
+      'alg2.graphing-rational-functions': { route: 'console', label: 'Mission 2: Rational Expressions, Graphs and Asymptotes' },
+      'alg2.asymptotes': { route: 'console', label: 'Mission 2: Rational Expressions, Graphs and Asymptotes' }
     },
     tracking: { gameId: 'enduro-route-lab', questions: enduroQuestionSkills }
   },
   // Cycle Count sits before the Suspension & Systems Lab so it lists first on all four Unit 8 topic pages (spec B1).
   {
     id: 'cycle-count',
-    title: 'Cycle Count',
+    title: 'Sequences and Series',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/cycle-count/',
     image: null,
     home: 'alg2.arithmetic-sequences',
-    summary: 'The Kestrel Ridge Battery Log: keep a fictional e-MTB tour company’s battery log. Track a guest battery lap by lap with arithmetic sequences, model its capacity fade over hundreds of charges with geometric sequences, add up its lifetime energy and the ceiling it never reaches with series, and write every total in Σ notation. Ends with a printable Battery Life Card.',
+    summary: 'Keep a fictional e-MTB tour company’s battery log. Track a guest battery lap by lap with arithmetic sequences, model its capacity fade over hundreds of charges with geometric sequences, add up its lifetime energy and the ceiling it never reaches with series, and write every total in Σ notation. Ends with a printable Unit 8 Report.',
     objectives: [
       'Find common differences, and write explicit and recursive rules for arithmetic sequences',
       'Find common ratios, write geometric rules explicitly and recursively, and tell arithmetic, geometric and neither apart',
@@ -907,19 +907,19 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Lap planner', 'Fade bench', 'Recharge tally', 'Lifetime meter', 'Sigma builder', 'Fleet Battery Certified (12)', 'Battery Life Card'],
+    parts: ['4 lessons', 'Lap planner', 'Fade bench', 'Recharge tally', 'Lifetime meter', 'Sigma builder', 'Unit 8 Final (12)', 'Unit 8 Report'],
     skills: [...new Set(Object.values(cycleQuestionSkills).flat())],
     stages: {
-      'alg2.arithmetic-sequences': { route: 'laps', label: 'Lesson 1: Lap by Lap' },
-      'alg2.geometric-sequences': { route: 'fade', label: 'Lesson 2: Hundreds of Charges' },
-      'alg2.series': { route: 'lifetime', label: 'Lesson 3: Lifetime Energy' },
-      'alg2.summation-notation': { route: 'sigma', label: 'Lesson 4: The Fleet Log' }
+      'alg2.arithmetic-sequences': { route: 'laps', label: 'Lesson 1: Arithmetic Sequences' },
+      'alg2.geometric-sequences': { route: 'fade', label: 'Lesson 2: Geometric Sequences' },
+      'alg2.series': { route: 'lifetime', label: 'Lesson 3: Series' },
+      'alg2.summation-notation': { route: 'sigma', label: 'Lesson 4: Summation Notation' }
     },
     tracking: { gameId: 'cycle-count', questions: cycleQuestionSkills }
   },
   {
     id: 'suspension-systems-lab',
-    title: 'Suspension & Systems Lab',
+    title: 'Exponential and Logarithmic Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -936,22 +936,22 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '20-25 min',
-    parts: ['3 missions', 'Suspension decay simulator', 'Event growth simulator and target calculator', 'Decibel analyzer and logarithm workbench', 'Final Engineering Report (12)', 'Optional advanced engineering bench'],
+    parts: ['3 missions', 'Suspension decay simulator', 'Event growth simulator and target calculator', 'Decibel analyzer and logarithm workbench', 'Unit 7 Final (12)', 'Optional advanced engineering bench'],
     skills: [...new Set(Object.values(suspensionQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.exponential-functions': { route: 'bounce', label: 'Mission 1: Tune the Bounce' },
-      'alg2.exponential-growth-and-decay': { route: 'bounce', label: 'Mission 1: Tune the Bounce' },
-      'alg2.logarithms': { route: 'sound', label: 'Mission 3: Decode the Sound' },
-      'alg2.logarithmic-properties': { route: 'sound', label: 'Mission 3: Decode the Sound' },
-      'alg2.applications': { route: 'sound', label: 'Mission 3: Decode the Sound' },
-      'alg2.geometric-sequences': { route: 'bounce', label: 'Mission 1: Tune the Bounce' }
+      'alg2.exponential-functions': { route: 'bounce', label: 'Mission 1: Exponential Functions and Decay' },
+      'alg2.exponential-growth-and-decay': { route: 'bounce', label: 'Mission 1: Exponential Functions and Decay' },
+      'alg2.logarithms': { route: 'sound', label: 'Mission 3: Logarithms and Logarithmic Properties' },
+      'alg2.logarithmic-properties': { route: 'sound', label: 'Mission 3: Logarithms and Logarithmic Properties' },
+      'alg2.applications': { route: 'sound', label: 'Mission 3: Logarithms and Logarithmic Properties' },
+      'alg2.geometric-sequences': { route: 'bounce', label: 'Mission 1: Exponential Functions and Decay' }
     },
     tracking: { gameId: 'suspension-systems-lab', questions: suspensionQuestionSkills }
   },
   {
     id: 'race-intelligence-lab',
-    title: 'Enduro Race Intelligence Lab',
+    title: 'Probability and Statistics',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -968,20 +968,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['intermediate', 'advanced'],
     minutes: '30-35 min',
-    parts: ['4 missions', 'Race outcome explorer and conditional filter', 'Consistency analyzer and bell curve', 'Survey simulator and margin of error explorer', 'Treatment shuffle simulator', 'Final Race Intelligence Report (14)', 'Optional podium probability challenge'],
+    parts: ['4 missions', 'Race outcome explorer and conditional filter', 'Consistency analyzer and bell curve', 'Survey simulator and margin of error explorer', 'Treatment shuffle simulator', 'Unit 9 Final (14)', 'Optional podium probability challenge'],
     skills: [...new Set(Object.values(raceQuestionSkills).flat())],
     // Each topic opens at the mission whose graded questions practise its skills most.
     stages: {
-      'alg2.probability': { route: 'race', label: 'Mission 1: Race-Day Probability' },
-      'alg2.conditional-probability': { route: 'race', label: 'Mission 1: Race-Day Probability' },
-      'alg2.statistical-analysis': { route: 'fast', label: 'Mission 2: Who’s Actually Fast?' }
+      'alg2.probability': { route: 'race', label: 'Mission 1: Probability and Conditional Probability' },
+      'alg2.conditional-probability': { route: 'race', label: 'Mission 1: Probability and Conditional Probability' },
+      'alg2.statistical-analysis': { route: 'fast', label: 'Mission 2: Statistical Analysis: Center, Spread and the Normal Model' }
     },
     tracking: { gameId: 'race-intelligence-lab', questions: raceQuestionSkills }
   },
 
   {
     id: 'dream-line-project',
-    title: 'The Dream Line Project',
+    title: 'Foundations of Algebra',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -999,12 +999,12 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate'],
     minutes: '35-50 min',
-    parts: ['4 stages', 'Park design canvas and build plan', 'Expression builder and anatomy', 'Prediction-first evaluation challenges', 'Shaper’s Calculation Board', 'Number-set diagram and properties workshop', 'Final Algebra Certification (10)', 'Finished park blueprint'],
+    parts: ['4 stages', 'Park design canvas and build plan', 'Expression builder and anatomy', 'Prediction-first evaluation challenges', 'Shaper’s Calculation Board', 'Number-set diagram and properties workshop', 'Unit 1 Final (10)', 'Unit 1 Report'],
     stages: {
-      'alg1.variables-and-expressions': { route: 'blueprint', label: 'Stage 1: Create the Blueprint' },
-      'alg1.evaluating-expressions': { route: 'plan', label: 'Stage 2: Plan the Build' },
-      'alg1.order-of-operations': { route: 'materials', label: 'Stage 3: Organize the Materials' },
-      'alg1.properties-of-real-numbers': { route: 'toolkit', label: 'Stage 4: The Builder’s Math Toolkit' }
+      'alg1.variables-and-expressions': { route: 'blueprint', label: 'Stage 1: Variables and Expressions' },
+      'alg1.evaluating-expressions': { route: 'plan', label: 'Stage 2: Evaluating Expressions' },
+      'alg1.order-of-operations': { route: 'materials', label: 'Stage 3: Order of Operations' },
+      'alg1.properties-of-real-numbers': { route: 'toolkit', label: 'Stage 4: Properties of Real Numbers' }
     },
     skills: [...new Set(Object.values(dreamQuestionSkills).flat())],
     tracking: { gameId: 'dream-line-project', questions: dreamQuestionSkills }
@@ -1012,14 +1012,14 @@ export const ACTIVITIES = [
 
   {
     id: 'dream-line-goes-pro',
-    title: 'The Dream Line Goes Pro',
+    title: 'Solving Equations and Inequalities',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/dream-line-goes-pro/',
     image: null,
     home: 'alg1.one-step-equations',
-    summary: 'The Dream Line Project, engineered: solve for missing setup measurements on an equation balance, plan construction with multi-step equations, compare park designs with variables on both sides, rearrange speed, trail-grade and suspension-sag formulas, and keep the park within its budget and design limits with inequalities.',
+    summary: 'Continue the Unit 1 park: solve for missing setup measurements on an equation balance, plan construction with multi-step equations, compare park designs with variables on both sides, rearrange speed, trail-grade and suspension-sag formulas, and keep the park within its budget and design limits with inequalities.',
     objectives: [
       'Solve one-step equations with inverse operations, and check solutions by substitution',
       'Solve multi-step equations with distribution and like terms, and write them from situations',
@@ -1029,21 +1029,21 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '40-55 min',
-    parts: ['5 stages', 'Equation balance and multi-step solver', 'Design Showdown graph', 'Formula Garage', 'Number Line Studio', 'Final Park Engineer Certification (10)', 'Continues your Unit 1 park'],
+    parts: ['5 stages', 'Equation balance and multi-step solver', 'Design Showdown graph', 'Formula rearranging studio', 'Number Line Studio', 'Unit 2 Final (10)', 'Continues your Unit 1 park'],
     skills: [...new Set(Object.values(proQuestionSkills).flat())],
     stages: {
-      'alg1.one-step-equations': { route: 'garage', label: 'Stage 1: The Setup Garage' },
-      'alg1.multi-step-equations': { route: 'crew', label: 'Stage 2: The Build Crew' },
-      'alg1.variables-on-both-sides': { route: 'showdown', label: 'Stage 3: The Design Showdown' },
-      'alg1.literal-equations': { route: 'formula', label: 'Stage 4: The Formula Garage' },
-      'alg1.inequalities': { route: 'operations', label: 'Stage 5: Park Operations' }
+      'alg1.one-step-equations': { route: 'garage', label: 'Stage 1: One-Step Equations' },
+      'alg1.multi-step-equations': { route: 'crew', label: 'Stage 2: Multi-Step Equations' },
+      'alg1.variables-on-both-sides': { route: 'showdown', label: 'Stage 3: Variables on Both Sides' },
+      'alg1.literal-equations': { route: 'formula', label: 'Stage 4: Literal Equations' },
+      'alg1.inequalities': { route: 'operations', label: 'Stage 5: Inequalities' }
     },
     tracking: { gameId: 'dream-line-goes-pro', questions: proQuestionSkills }
   },
 
   {
     id: 'frame-the-line',
-    title: 'Frame the Line',
+    title: 'Linear Equations and Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1051,7 +1051,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/Alg1_LinearEquations/image1.jpeg',
     image: null,
     home: 'alg1.writing-linear-equations',
-    summary: 'The MTB Film Studio: produce a fictional mountain bike film and model it with linear equations. Write the budget from descriptions, points, tables and graphs, read slope-intercept and point-slope forms, graph the budget and storage models, set the production limits with domain and range, and direct the film with function notation.',
+    summary: 'Produce a fictional mountain bike film and model it with linear equations. Write the budget from descriptions, points, tables and graphs, read slope-intercept and point-slope forms, graph the budget and storage models, set the production limits with domain and range, and direct the film with function notation.',
     objectives: [
       'Write linear equations from a description, a slope and a point, two points, a table and a graph',
       'Identify and interpret the slope and y-intercept, and rewrite equations in slope-intercept form',
@@ -1062,22 +1062,22 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '45-55 min',
-    parts: ['6 stages', 'Film production studio', 'Budget explorer', 'Point-slope builder', 'Vertical line test', 'Director’s dashboard', 'Film Producer Certification (12)', 'Your MTB Film production board'],
+    parts: ['6 stages', 'Film production studio', 'Budget explorer', 'Point-slope builder', 'Vertical line test', 'Director’s dashboard', 'Unit 4 Final (12)', 'Unit 4 Report'],
     skills: [...new Set(Object.values(filmQuestionSkills).flat())],
     stages: {
-      'alg1.writing-linear-equations': { route: 'plan', label: 'Stage 1: Plan the Production' },
-      'alg1.slope-intercept-form': { route: 'budget', label: 'Stage 2: Understand the Budget' },
-      'alg1.point-slope-form': { route: 'checkpoint', label: 'Stage 3: Calculate Mid-Project Costs' },
-      'alg1.graphing-linear-equations': { route: 'graph', label: 'Stage 4: Build the Production Graph' },
-      'alg1.domain-and-range': { route: 'limits', label: 'Stage 5: Manage the Production Limits' },
-      'alg1.function-notation': { route: 'direct', label: 'Stage 6: Direct the Film' }
+      'alg1.writing-linear-equations': { route: 'plan', label: 'Stage 1: Writing Linear Equations' },
+      'alg1.slope-intercept-form': { route: 'budget', label: 'Stage 2: Slope-Intercept Form' },
+      'alg1.point-slope-form': { route: 'checkpoint', label: 'Stage 3: Point-Slope Form' },
+      'alg1.graphing-linear-equations': { route: 'graph', label: 'Stage 4: Graphing Linear Equations' },
+      'alg1.domain-and-range': { route: 'limits', label: 'Stage 5: Domain and Range' },
+      'alg1.function-notation': { route: 'direct', label: 'Stage 6: Function Notation' }
     },
     tracking: { gameId: 'frame-the-line', questions: filmQuestionSkills }
   },
 
   {
     id: 'uplift',
-    title: 'Uplift',
+    title: 'Systems of Equations',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1085,7 +1085,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/Alg1_SystemsofEquations/uplift-shuttle.jpg',
     image: null,
     home: 'alg1.graphing-systems',
-    summary: 'The Ultimate Bike Park Operations Challenge: run a fictional mountain bike destination. Compare shuttle plans on a live pricing graph, stock the rental fleet by substitution, price workshop parts by elimination, then mix trail dirt, race two trail crews and solve break-even problems with whichever method fits.',
+    summary: 'Run a fictional mountain bike destination. Compare shuttle plans on a live pricing graph, stock the rental fleet by substitution, price workshop parts by elimination, then mix trail dirt, race two trail crews and solve break-even problems with whichever method fits.',
     objectives: [
       'Solve systems by graphing, and recognize one, no or infinitely many solutions',
       'Interpret an intersection in context',
@@ -1096,20 +1096,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '40-55 min',
-    parts: ['4 stages', 'Operations HQ', 'Live pricing graph', 'Substitution and elimination workbenches', 'Dirt mixing station', 'Crew progress simulator', 'Mountain Operations Certification (10)', 'Opening Day Command Center'],
+    parts: ['4 stages', 'Operations HQ', 'Live pricing graph', 'Substitution and elimination workbenches', 'Dirt mixing station', 'Crew progress simulator', 'Unit 5 Final (10)', 'Unit 5 Report'],
     skills: [...new Set(Object.values(upliftQuestionSkills).flat())],
     stages: {
-      'alg1.graphing-systems': { route: 'shuttle', label: 'Stage 1: The Uplift Showdown' },
-      'alg1.substitution': { route: 'fleet', label: 'Stage 2: Build the Rental Fleet' },
-      'alg1.elimination': { route: 'workshop', label: 'Stage 3: Stock the Workshop' },
-      'alg1.applications-of-systems': { route: 'mountain', label: 'Stage 4: Run the Mountain' }
+      'alg1.graphing-systems': { route: 'shuttle', label: 'Stage 1: Graphing Systems' },
+      'alg1.substitution': { route: 'fleet', label: 'Stage 2: Substitution' },
+      'alg1.elimination': { route: 'workshop', label: 'Stage 3: Elimination' },
+      'alg1.applications-of-systems': { route: 'mountain', label: 'Stage 4: Applications of Systems' }
     },
     tracking: { gameId: 'uplift', questions: upliftQuestionSkills }
   },
 
   {
     id: 'project-evolve',
-    title: 'Project Evolve',
+    title: 'Exponents and Exponential Relationships',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1117,7 +1117,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/EVOLVE/image1.jpeg',
     image: null,
     home: 'alg1.exponent-rules',
-    summary: 'The MTB Innovation Lab: help a fictional bike company take a new gravity bike from prototype to used market. Simplify scaling expressions with the exponent rules, handle huge test datasets and tiny measurements in scientific notation, model a launch waitlist growing 20% a month, and track the bike’s modeled resale value as it decays, estimating targets from tables (no logarithms).',
+    summary: 'Help a fictional bike company take a new gravity bike from prototype to used market. Simplify scaling expressions with the exponent rules, handle huge test datasets and tiny measurements in scientific notation, model a launch waitlist growing 20% a month, and track the bike’s modeled resale value as it decays, estimating targets from tables (no logarithms).',
     objectives: [
       'Use exponents as repeated multiplication, and apply the product, quotient and power rules',
       'Simplify zero and negative integer exponents (a negative exponent is a reciprocal)',
@@ -1128,20 +1128,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '35-50 min',
-    parts: ['4 stages', 'CAD scaling lab', 'Factor board', 'Test rig and converter', 'Launch growth tracker', 'Resale value simulator', 'MTB Product Innovation Certification (12)', 'Product Lifecycle Report'],
+    parts: ['4 stages', 'CAD scaling lab', 'Factor board', 'Test rig and converter', 'Launch growth tracker', 'Resale value simulator', 'Unit 6 Final (12)', 'Unit 6 Report'],
     skills: [...new Set(Object.values(evolveQuestionSkills).flat())],
     stages: {
-      'alg1.exponent-rules': { route: 'prototype', label: 'Stage 1: Prototype Design Lab' },
-      'alg1.scientific-notation': { route: 'testlab', label: 'Stage 2: Engineering Test Lab' },
-      'alg1.exponential-growth': { route: 'launch', label: 'Stage 3: Product Launch' },
-      'alg1.exponential-decay': { route: 'market', label: 'Stage 4: The Used Market' }
+      'alg1.exponent-rules': { route: 'prototype', label: 'Stage 1: Exponent Rules' },
+      'alg1.scientific-notation': { route: 'testlab', label: 'Stage 2: Scientific Notation' },
+      'alg1.exponential-growth': { route: 'launch', label: 'Stage 3: Exponential Growth' },
+      'alg1.exponential-decay': { route: 'market', label: 'Stage 4: Exponential Decay' }
     },
     tracking: { gameId: 'project-evolve', questions: evolveQuestionSkills }
   },
 
   {
     id: 'wrap-lab',
-    title: 'Wrap Lab',
+    title: 'Polynomials and Factoring',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1149,7 +1149,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/Alg1_polynomials_Factoring/image1.jpg',
     image: null,
     home: 'alg1.adding-and-subtracting-polynomials',
-    summary: 'The Custom MTB Frame Protection Studio: design a frame protection kit for a mountain bike. Classify, add and subtract panel-area polynomials with algebra tiles, expand graphics with the area model and special products, optimize cut sheets with the GCF and grouping, and recover panel dimensions by factoring quadratics, checking every factorization by multiplying back.',
+    summary: 'Design a frame protection kit for a mountain bike. Classify, add and subtract panel-area polynomials with algebra tiles, expand graphics with the area model and special products, optimize cut sheets with the GCF and grouping, and recover panel dimensions by factoring quadratics, checking every factorization by multiplying back.',
     objectives: [
       'Classify polynomials by degree and number of terms, and add and subtract them (distributing the negative)',
       'Multiply monomials, binomials and polynomials, with the area model and special products',
@@ -1159,27 +1159,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '40-55 min',
-    parts: ['4 stages', 'Design studio and frame canvas', 'Algebra tile organizer', 'Binomial area model', 'GCF and grouping boards', 'Factor pair finder and tile builder', 'Custom Frame Designer Certification (12)', 'Custom MTB Armor Blueprint'],
+    parts: ['4 stages', 'Design studio and frame canvas', 'Algebra tile organizer', 'Binomial area model', 'GCF and grouping boards', 'Factor pair finder and tile builder', 'Unit 7 Final (12)', 'Unit 7 Report'],
     skills: [...new Set(Object.values(wrapQuestionSkills).flat())],
     stages: {
-      'alg1.adding-and-subtracting-polynomials': { route: 'design', label: 'Stage 1: Design the Protection Kit' },
-      'alg1.multiplying-polynomials': { route: 'expand', label: 'Stage 2: Expand the Graphics' },
-      'alg1.factoring-expressions': { route: 'cutsheet', label: 'Stage 3: Optimize the Cut Sheets' },
-      'alg1.factoring-quadratics': { route: 'reverse', label: 'Stage 4: Reverse Engineer the Panel' }
+      'alg1.adding-and-subtracting-polynomials': { route: 'design', label: 'Stage 1: Adding and Subtracting Polynomials' },
+      'alg1.multiplying-polynomials': { route: 'expand', label: 'Stage 2: Multiplying Polynomials' },
+      'alg1.factoring-expressions': { route: 'cutsheet', label: 'Stage 3: Factoring Expressions' },
+      'alg1.factoring-quadratics': { route: 'reverse', label: 'Stage 4: Factoring Quadratics' }
     },
     tracking: { gameId: 'wrap-lab', questions: wrapQuestionSkills }
   },
 
   {
     id: 'split-report',
-    title: 'The Split Report',
+    title: 'Data and Statistics',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/split-report/',
     image: null,
     home: 'alg1.data-representation',
-    summary: 'The MTB Race Intelligence Lab: work as a junior analyst for a fictional downhill team. Compare two riders’ practice times with dot plots, histograms and box plots, plot practice laps against sector time, interpret correlation without claiming causation, and build a race-day forecast with a line of best fit, predictions and residuals.',
+    summary: 'Work as a junior analyst for a fictional downhill team. Compare two riders’ practice times with dot plots, histograms and box plots, plot practice laps against sector time, interpret correlation without claiming causation, and build a race-day forecast with a line of best fit, predictions and residuals.',
     objectives: [
       'Choose and build dot plots, histograms and box plots, and compare two distributions by center and spread',
       'Find the mean, median, range, quartiles (median of halves) and IQR, and explain why mean and median can differ',
@@ -1189,27 +1189,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '45-55 min',
-    parts: ['4 missions', 'Race room and timing tower', 'Dot plot, histogram and box plot tools', 'Scatter plot builder', 'Correlation explorer', 'Line-fitting tool and residual visualizer', 'Race Intelligence Analyst Certification (12)', 'Printable Race Intelligence Report'],
+    parts: ['4 missions', 'Race room and timing tower', 'Dot plot, histogram and box plot tools', 'Scatter plot builder', 'Correlation explorer', 'Line-fitting tool and residual visualizer', 'Unit 9 Final (12)', 'Printable Unit 9 Report'],
     skills: [...new Set(Object.values(splitQuestionSkills).flat())],
     stages: {
-      'alg1.data-representation': { route: 'audit', label: 'Mission 1: The Consistency Audit' },
-      'alg1.scatter-plots': { route: 'scan', label: 'Mission 2: The Pattern Scan' },
-      'alg1.correlation': { route: 'signal', label: 'Mission 3: Signal or Noise?' },
-      'alg1.lines-of-best-fit': { route: 'forecast', label: 'Mission 4: Race-Day Forecast' }
+      'alg1.data-representation': { route: 'audit', label: 'Mission 1: Data Representation' },
+      'alg1.scatter-plots': { route: 'scan', label: 'Mission 2: Scatter Plots' },
+      'alg1.correlation': { route: 'signal', label: 'Mission 3: Correlation' },
+      'alg1.lines-of-best-fit': { route: 'forecast', label: 'Mission 4: Lines of Best Fit' }
     },
     tracking: { gameId: 'split-report', questions: splitQuestionSkills }
   },
 
   {
     id: 'pump-track-architect',
-    title: 'Pump Track Architect',
+    title: 'Quadratic Equations and Functions',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/pump-track-architect/',
     image: null,
     home: 'alg1.graphing-quadratics',
-    summary: 'Build the Flow: design a mountain bike pump-track roller, h(x) = −(1/24)x² + (1/2)x. Graph parabolas and their three forms, find the crest with the vertex, mark the trail by factoring, solve precision heights with the quadratic formula and discriminant, then optimize a construction zone and model a dirt roost.',
+    summary: 'Design a mountain bike pump-track roller, h(x) = −(1/24)x² + (1/2)x. Graph parabolas and their three forms, find the crest with the vertex, mark the trail by factoring, solve precision heights with the quadratic formula and discriminant, then optimize a construction zone and model a dirt roost.',
     objectives: [
       'Graph quadratics, describe how a changes the parabola, read intercepts, and connect standard, vertex and factored form',
       'Find the vertex with x = −b/2a and the axis of symmetry, and interpret the crest as a maximum',
@@ -1219,14 +1219,14 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '4 hours (5 lessons)',
-    parts: ['5 lessons', 'Profile designer and roller builder', 'Crest finder', 'Trail marker challenge', 'Discriminant explorer', 'Trail Builder’s Blueprint', 'Roost trajectory explorer', 'Final Design Challenge (12)', 'Roller Design Specification'],
+    parts: ['5 lessons', 'Profile designer and roller builder', 'Crest finder', 'Trail marker challenge', 'Discriminant explorer', 'Blueprint', 'Roost trajectory explorer', 'Unit 8 Final (12)', 'Unit 8 Report'],
     skills: [...new Set(Object.values(ptaQuestionSkills).flat())],
     stages: {
-      'alg1.graphing-quadratics': { route: 'graph', label: 'Lesson 1: Shape the Flow' },
-      'alg1.vertex-and-axis-of-symmetry': { route: 'crest', label: 'Lesson 2: Find the Flow' },
-      'alg1.solving-quadratics-by-factoring': { route: 'mark', label: 'Lesson 3: Find the Landing Points' },
-      'alg1.quadratic-formula': { route: 'precision', label: 'Lesson 4: The Precision Builder' },
-      'alg1.applications-of-quadratic-functions': { route: 'build', label: 'Lesson 5: Build the Ultimate Pump Track' }
+      'alg1.graphing-quadratics': { route: 'graph', label: 'Lesson 1: Graphing Quadratics' },
+      'alg1.vertex-and-axis-of-symmetry': { route: 'crest', label: 'Lesson 2: Vertex and Axis of Symmetry' },
+      'alg1.solving-quadratics-by-factoring': { route: 'mark', label: 'Lesson 3: Factoring Quadratics' },
+      'alg1.quadratic-formula': { route: 'precision', label: 'Lesson 4: Quadratic Formula' },
+      'alg1.applications-of-quadratic-functions': { route: 'build', label: 'Lesson 5: Applications of Quadratic Functions' }
     },
     tracking: { gameId: 'pump-track-architect', questions: ptaQuestionSkills }
   },
@@ -1234,7 +1234,7 @@ export const ACTIVITIES = [
   // ---------- Mathlete Ski ----------
   {
     id: 'lift-line',
-    title: 'Lift Line',
+    title: 'Linear Relationships',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1242,7 +1242,7 @@ export const ACTIVITIES = [
     route: 'learning-lab/lift-line/',
     image: null,
     home: 'alg1.slope-and-rate-of-change',
-    summary: 'Plan the Summit Express: as the junior lift planner at a fictional ski resort, read the mountain map, plot the tower survey, measure slope and percent grade, sort the ride up, the run down, the unload ramp and a tower by slope, model the chair at a constant 5.2 m/s, and work out the lift’s capacity with R = 40m. Ends with a printable proposal.',
+    summary: 'As the junior lift planner at a fictional ski resort, read the mountain map, plot the tower survey, measure slope and percent grade, sort the ride up, the run down, the unload ramp and a tower by slope, model the chair at a constant 5.2 m/s, and work out the lift’s capacity with R = 40m. Ends with a printable Unit 3 Report.',
     objectives: [
       'Name the axes, origin and quadrants, read coordinates, and read a profile with unequal scales',
       'Plot ordered pairs and a survey table, and describe and extend the pattern',
@@ -1253,21 +1253,21 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3½ hours (6 lessons)',
-    parts: ['6 lessons', 'Mountain map and profile readers', 'Tower survey plot', 'Slope triangle and real-lift comparison', 'Slope sorting board', 'Ride simulator', 'Capacity planner', 'Lift Planner Certification (12)', 'Summit Express proposal'],
+    parts: ['6 lessons', 'Mountain map and profile readers', 'Tower survey plot', 'Slope triangle and real-lift comparison', 'Slope sorting board', 'Ride simulator', 'Capacity planner', 'Unit 3 Final (12)', 'Unit 3 Report'],
     skills: [...new Set(Object.values(liftQuestionSkills).flat())],
     stages: {
-      'alg1.coordinate-plane': { route: 'map', label: 'Lesson 1: Read the Mountain Map' },
-      'alg1.graphing-ordered-pairs': { route: 'towers', label: 'Lesson 2: Survey the Towers' },
-      'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Lesson 3: How Steep Is the Line?' },
-      'alg1.positive-and-negative-slope': { route: 'signs', label: 'Lesson 4: Up, Down, Flat, Straight Up' },
-      'alg1.linear-relationships': { route: 'speed', label: 'Lesson 5: Constant Cable Speed' },
-      'alg1.proportional-relationships': { route: 'capacity', label: 'Lesson 6: Riders per Minute' }
+      'alg1.coordinate-plane': { route: 'map', label: 'Lesson 1: Coordinate Plane' },
+      'alg1.graphing-ordered-pairs': { route: 'towers', label: 'Lesson 2: Graphing Ordered Pairs' },
+      'alg1.slope-and-rate-of-change': { route: 'grade', label: 'Lesson 3: Slope and Rate of Change' },
+      'alg1.positive-and-negative-slope': { route: 'signs', label: 'Lesson 4: Positive and Negative Slope' },
+      'alg1.linear-relationships': { route: 'speed', label: 'Lesson 5: Linear Relationships' },
+      'alg1.proportional-relationships': { route: 'capacity', label: 'Lesson 6: Proportional Relationships' }
     },
     tracking: { gameId: 'lift-line', questions: liftQuestionSkills }
   },
   {
     id: 'soft-landings',
-    title: 'Soft Landings',
+    title: 'Momentum, Impulse, and Collisions',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1275,7 +1275,7 @@ export const ACTIVITIES = [
     route: 'learning-lab/soft-landings/',
     image: null,
     home: 'phys1.momentum-and-collisions',
-    summary: 'Tabletop 3: as the analyst for a fictional terrain-park crew, follow a skier’s momentum off the kicker, measure how hard three test landings are with equivalent fall height, impulse and average force, rebuild a slow bump between a skier and the crew’s gear sled, and check whether a 360 changes the center of mass’s path. Ends with a printable Landing Report.',
+    summary: 'Tabletop 3: as the analyst for a fictional terrain-park crew, follow a skier’s momentum off the kicker, measure how hard three test landings are with equivalent fall height, impulse and average force, rebuild a slow bump between a skier and the crew’s gear sled, and check whether a 360 changes the center of mass’s path. Ends with a printable Unit 5 Report.',
     objectives: [
       'Calculate momentum and its components, use impulse as a change in momentum, and tell momentum from kinetic energy',
       'Find the velocity into the snow, the equivalent fall height, the average force and the impulse from a force–time graph',
@@ -1284,19 +1284,19 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2½ hours (4 lessons)',
-    parts: ['4 lessons', 'Momentum bench', 'Landing bench', 'Bump table', 'Balance beam', 'Spin strobe', 'Park Impact Analyst (12)', 'Landing Report'],
+    parts: ['4 lessons', 'Momentum bench', 'Landing bench', 'Bump table', 'Balance beam', 'Spin strobe', 'Unit 5 Final (12)', 'Unit 5 Report'],
     skills: [...new Set(Object.values(SOFT_LANDINGS).flat())],
     stages: {
-      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Moving Mass' },
-      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: The Landing' },
-      'phys1.conservation-of-momentum': { route: 'bump', label: 'Lesson 3: Run-out Bump' },
-      'phys1.center-of-mass': { route: 'spin', label: 'Lesson 4: Spin Check' }
+      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Momentum and Impulse' },
+      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: Impact Time and Force' },
+      'phys1.conservation-of-momentum': { route: 'bump', label: 'Lesson 3: Conservation of Momentum' },
+      'phys1.center-of-mass': { route: 'spin', label: 'Lesson 4: Center of Mass' }
     },
     tracking: { gameId: 'soft-landings', questions: SOFT_LANDINGS }
   },
   {
     id: 'spin-theory',
-    title: 'Spin Theory',
+    title: 'Rotation, Torque, and Mechanical Advantage',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1304,7 +1304,7 @@ export const ACTIVITIES = [
     route: 'learning-lab/spin-theory/',
     image: null,
     home: 'phys1.rotational-dynamics',
-    summary: 'The crew hut at a fictional ski area: count a filmed 1080’s spin rate and a chairlift bullwheel’s turns, find the torque from a pole push, open the Park Chair’s drive station and fill in a Drive Sheet, balance a model skier on their skis, and see why pulling the arms in speeds up a spin. Ends with a printable Spin Sheet.',
+    summary: 'The crew hut at a fictional ski area: count a filmed 1080’s spin rate and a chairlift bullwheel’s turns, find the torque from a pole push, open the Park Chair’s drive station and fill in a Drive Sheet, balance a model skier on their skis, and see why pulling the arms in speeds up a spin. Ends with a printable Unit 7 Report.',
     objectives: [
       'Convert between degrees, revolutions and radians, and find angular velocity, rpm, angular acceleration and a rope’s speed from a turning wheel',
       'Calculate torque from a force, a lever arm and an angle, and the mechanical advantage of a lever',
@@ -1314,20 +1314,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '4½ hours (5 lessons)',
-    parts: ['5 lessons', 'Spin counter', 'Pole bench', 'Lift Room', 'Drive Sheet', 'Balance bench', 'Spin bench', 'Spin Analyst (15)', 'Spin Sheet'],
+    parts: ['5 lessons', 'Spin counter', 'Pole bench', 'Lift Room', 'Drive Sheet', 'Balance bench', 'Spin bench', 'Unit 7 Final (15)', 'Unit 7 Report'],
     skills: [...new Set(Object.values(SPIN_THEORY).flat())],
     stages: {
-      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Spin Count' },
-      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Pole Plant' },
-      'phys1.rotational-dynamics': { route: 'drive', label: 'Lesson 3: Lift Room' },
-      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Balance Point' },
-      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spin Lab' }
+      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Rotational Motion' },
+      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Torque and Levers' },
+      'phys1.rotational-dynamics': { route: 'drive', label: 'Lesson 3: Gearboxes and Lift Drives' },
+      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Static Equilibrium' },
+      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Rotational Inertia and Angular Momentum' }
     },
     tracking: { gameId: 'spin-theory', questions: SPIN_THEORY }
   },
   {
     id: 'float',
-    title: 'Float',
+    title: 'Fluids, Pressure, and Hydraulics',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1335,7 +1335,7 @@ export const ACTIVITIES = [
     route: 'learning-lab/float/',
     image: null,
     home: 'phys1.pressure-and-density',
-    summary: 'The snow lab at a fictional ski area on a powder morning: weigh new snow and find how much of it is air, compare the pressure under boots, skis and a snowcat, raise the cat’s hydraulic blade, follow the snowmaking line up the mountain, and squeeze water through a snow gun’s nozzles. Ends with a printable Snow Lab Notebook.',
+    summary: 'The snow lab at a fictional ski area on a powder morning: weigh new snow and find how much of it is air, compare the pressure under boots, skis and a snowcat, raise the cat’s hydraulic blade, follow the snowmaking line up the mountain, and squeeze water through a snow gun’s nozzles. Ends with a printable Unit 8 Report.',
     objectives: [
       'Find snow’s density and how much of it is air, calculate pressure under boots, skis and a snowcat, and convert between pressure units and gauge and absolute pressure',
       'Use Pascal’s principle to explain a snowcat’s hydraulic blade, and find its force multiplication and piston travel',
@@ -1344,19 +1344,19 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Footprint bench', 'Blade bench', 'Line bench', 'Nozzle bench', 'Damper bench', 'Snow view', 'Snow Lab Analyst (12)', 'Snow Lab Notebook'],
+    parts: ['4 lessons', 'Footprint bench', 'Blade bench', 'Line bench', 'Nozzle bench', 'Damper bench', 'Snow view', 'Unit 8 Final (12)', 'Unit 8 Report'],
     skills: [...new Set(Object.values(FLOAT).flat())],
     stages: {
-      'phys1.pressure-and-density': { route: 'air', label: 'Lesson 1: Mostly Air' },
-      'phys1.fluids': { route: 'blade', label: 'Lesson 2: The Blade' },
-      'phys1.fluid-statics': { route: 'line', label: 'Lesson 3: The Line' },
-      'phys1.fluid-flow': { route: 'squeeze', label: 'Lesson 4: The Squeeze' }
+      'phys1.pressure-and-density': { route: 'air', label: 'Lesson 1: Density and Pressure' },
+      'phys1.fluids': { route: 'blade', label: 'Lesson 2: Pascal’s Principle and Hydraulics' },
+      'phys1.fluid-statics': { route: 'line', label: 'Lesson 3: Fluid Statics, Altitude, and Buoyancy' },
+      'phys1.fluid-flow': { route: 'squeeze', label: 'Lesson 4: Fluid Flow and Damping' }
     },
     tracking: { gameId: 'float', questions: FLOAT }
   },
   {
     id: 'landing-zone',
-    title: 'Landing Zone',
+    title: 'Kinematics: The Science of Motion',
     type: 'lab',
     status: 'live',
     sport: 'ski',
@@ -1364,7 +1364,7 @@ export const ACTIVITIES = [
     route: 'learning-lab/landing-zone/',
     image: null,
     home: 'phys1.kinematics',
-    summary: 'Tabletop 4: as the line analyst for a fictional terrain-park crew, read the speed trap at the lip, graph a lap, carry the speed from the inrun up the takeoff ramp and onto the run-out, draw the velocity arrows, and predict whether each start pole lands on the deck, the landing slope or the flat bottom. Ends with a printable Line Sheet.',
+    summary: 'Tabletop 4: as the line analyst for a fictional terrain-park crew, read the speed trap at the lip, graph a lap, carry the speed from the inrun up the takeoff ramp and onto the run-out, draw the velocity arrows, and predict whether each start pole lands on the deck, the landing slope or the flat bottom. Ends with a printable Unit 2 Report.',
     objectives: [
       'Tell distance from displacement, find average and instantaneous velocity from a speed trap, and give accelerations their signs in a chosen frame',
       'Read velocity and acceleration from x–t and v–t graphs, and find a distance from the area under v–t',
@@ -1374,14 +1374,14 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3½ hours (5 lessons)',
-    parts: ['5 lessons', 'Trap bench', 'Graph bench', 'Inrun bench', 'Equation picker', 'Vector board', 'Zone bench', 'Line Analyst (15)', 'Line Sheet'],
+    parts: ['5 lessons', 'Trap bench', 'Graph bench', 'Inrun bench', 'Equation picker', 'Vector board', 'Zone bench', 'Unit 2 Final (15)', 'Unit 2 Report'],
     skills: [...new Set(Object.values(LANDING_ZONE).flat())],
     stages: {
-      'phys1.kinematics': { route: 'trap', label: 'Lesson 1: Speed Trap' },
-      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: Lap Graphs' },
-      'phys1.accelerated-motion': { route: 'inrun', label: 'Lesson 3: Inrun to Run-out' },
-      'phys1.vectors': { route: 'arrows', label: 'Lesson 4: Arrows at the Lip' },
-      'phys1.projectile-motion': { route: 'zones', label: 'Lesson 5: Landing Zones' }
+      'phys1.kinematics': { route: 'trap', label: 'Lesson 1: Motion in One Dimension' },
+      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: Motion Graphs' },
+      'phys1.accelerated-motion': { route: 'inrun', label: 'Lesson 3: Constant Acceleration and Free Fall' },
+      'phys1.vectors': { route: 'arrows', label: 'Lesson 4: Vectors' },
+      'phys1.projectile-motion': { route: 'zones', label: 'Lesson 5: Projectile Motion' }
     },
     tracking: { gameId: 'landing-zone', questions: LANDING_ZONE }
   },
@@ -1389,7 +1389,7 @@ export const ACTIVITIES = [
   // ---------- Geometry ----------
   {
     id: 'drawing-board',
-    title: 'Drawing Board',
+    title: 'Foundations of Geometry',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1397,7 +1397,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/drawingBoardBlueprint.jpg',
     image: null,
     home: 'geo.segments-and-angles',
-    summary: 'Draft a trail bike: as a design intern at a fictional frame-design studio, name every point, line, ray, segment and plane in Prototype P1’s side-view drawing, work out its wheelbase and trail by segment addition, measure and add its angles with a protractor, follow supplementary, complementary and vertical angles around the steering axis, and prove the reach line parallel to the ground. Ends with a printable geometry chart sheet.',
+    summary: 'Draft a trail bike: as a design intern at a fictional frame-design studio, name every point, line, ray, segment and plane in Prototype P1’s side-view drawing, work out its wheelbase and trail by segment addition, measure and add its angles with a protractor, follow supplementary, complementary and vertical angles around the steering axis, and prove the reach line parallel to the ground. Ends with a printable Unit 1 Report.',
     objectives: [
       'Name points, lines, rays, segments and planes with the right notation, and describe their intersections',
       'Use the basic postulates about points, lines and planes',
@@ -1407,26 +1407,26 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2½ hours (4 lessons)',
-    parts: ['4 lessons', 'Drawing explorer and 3-D view', 'Protractor and ruler', 'Head-angle slider', 'Transversal explorer', 'Frame Drafter Certification (12)', 'P1 geometry chart sheet'],
+    parts: ['4 lessons', 'Drawing explorer and 3-D view', 'Protractor and ruler', 'Head-angle slider', 'Transversal explorer', 'Unit 1 Final (12)', 'Unit 1 Report'],
     skills: [...new Set(Object.values(boardQuestionSkills).flat())],
     stages: {
-      'geo.points-lines-and-planes': { route: 'plane', label: 'Lesson 1: The Drawing Board' },
-      'geo.segments-and-angles': { route: 'chart', label: 'Lesson 2: The Geometry Chart' },
-      'geo.angle-relationships': { route: 'angles', label: 'Lesson 3: Slacker by Degrees' },
-      'geo.parallel-and-perpendicular-lines': { route: 'parallel', label: 'Lesson 4: Parallel Lines, One Steering Axis' }
+      'geo.points-lines-and-planes': { route: 'plane', label: 'Lesson 1: Points, Lines, and Planes' },
+      'geo.segments-and-angles': { route: 'chart', label: 'Lesson 2: Segments and Angles' },
+      'geo.angle-relationships': { route: 'angles', label: 'Lesson 3: Angle Relationships' },
+      'geo.parallel-and-perpendicular-lines': { route: 'parallel', label: 'Lesson 4: Parallel and Perpendicular Lines' }
     },
     tracking: { gameId: 'drawing-board', questions: boardQuestionSkills }
   },
   {
     id: 'panel-point',
-    title: 'Panel Point',
+    title: 'Triangles',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/panel-point/',
     image: null,
     home: 'geo.triangle-classification',
-    summary: 'Lay out a trail bridge: as the layout lead for a fictional volunteer trail crew, classify a side truss’s triangles and check the cut list with the triangle inequality, find every angle, prove the panels congruent, build a 1:16 scale model and find where the railing crosses the diagonal, size the diagonals with the Pythagorean theorem, and compare truss layouts with 45-45-90 and 30-60-90 triangles. Ends with a printable bridge layout sheet.',
+    summary: 'Lay out a trail bridge: as the layout lead for a fictional volunteer trail crew, classify a side truss’s triangles and check the cut list with the triangle inequality, find every angle, prove the panels congruent, build a 1:16 scale model and find where the railing crosses the diagonal, size the diagonals with the Pythagorean theorem, and compare truss layouts with 45-45-90 and 30-60-90 triangles. Ends with a printable Unit 3 Report.',
     objectives: [
       'Classify triangles by sides and by angles, and use the triangle inequality',
       'Use the triangle angle sum, exterior angles and isosceles base angles',
@@ -1437,28 +1437,28 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3½ hours (6 lessons)',
-    parts: ['6 lessons', 'Triangle builder', 'Angle reader', 'Panel matcher', 'Scale bench', 'Squaring tape and deck box', 'Layout switcher', 'Truss Layout Certification (12)', 'Fernback Creek bridge layout sheet'],
+    parts: ['6 lessons', 'Triangle builder', 'Angle reader', 'Panel matcher', 'Scale bench', 'Squaring tape and deck box', 'Layout switcher', 'Unit 3 Final (12)', 'Unit 3 Report'],
     skills: [...new Set(Object.values(panelQuestionSkills).flat())],
     stages: {
-      'geo.triangle-classification': { route: 'classify', label: 'Lesson 1: The Cut List' },
-      'geo.triangle-angle-relationships': { route: 'angles', label: 'Lesson 2: Reading the Angles' },
-      'geo.triangle-congruence': { route: 'congruence', label: 'Lesson 3: Matching Panels' },
-      'geo.similar-triangles': { route: 'similar', label: 'Lesson 4: The Scale Model' },
-      'geo.pythagorean-theorem': { route: 'pythagoras', label: 'Lesson 5: Sizing the Diagonals' },
-      'geo.special-right-triangles': { route: 'special', label: 'Lesson 6: Special Panels' }
+      'geo.triangle-classification': { route: 'classify', label: 'Lesson 1: Triangle Classification' },
+      'geo.triangle-angle-relationships': { route: 'angles', label: 'Lesson 2: Triangle Angle Relationships' },
+      'geo.triangle-congruence': { route: 'congruence', label: 'Lesson 3: Triangle Congruence' },
+      'geo.similar-triangles': { route: 'similar', label: 'Lesson 4: Similar Triangles' },
+      'geo.pythagorean-theorem': { route: 'pythagoras', label: 'Lesson 5: Pythagorean Theorem' },
+      'geo.special-right-triangles': { route: 'special', label: 'Lesson 6: Special Right Triangles' }
     },
     tracking: { gameId: 'panel-point', questions: panelQuestionSkills }
   },
   {
     id: 'wayfinder',
-    title: 'Wayfinder',
+    title: 'Quadrilaterals and Polygons',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/wayfinder/',
     image: null,
     home: 'geo.properties-of-quadrilaterals',
-    summary: 'Sign the Basin Loop: design the sign set for a fictional mountain-bike trail network. Sort its signs into the quadrilateral family and use trapezoid and kite properties, prove the slash marker is a parallelogram on the design grid, check sign blanks by their diagonals, cut a STOP octagon from a square and find its area, and ride the loop on the trailhead map to find the angle sums. Ends with a printable sign schedule.',
+    summary: 'Sign the Basin Loop: design the sign set for a fictional mountain-bike trail network. Sort its signs into the quadrilateral family and use trapezoid and kite properties, prove the slash marker is a parallelogram on the design grid, check sign blanks by their diagonals, cut a STOP octagon from a square and find its area, and ride the loop on the trailhead map to find the angle sums. Ends with a printable Unit 4 Report.',
     objectives: [
       'Classify quadrilaterals, use the family tree, and use trapezoid and kite properties',
       'Use parallelogram properties and prove a parallelogram, on and off the grid',
@@ -1468,27 +1468,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2½ hours (5 lessons)',
-    parts: ['5 lessons', 'Shape sorter', 'Trapezoid stretcher', 'Grid builder', 'Diagonal tester', 'Corner cutter and polygon fan', 'Loop walker', 'Wayfinding Certified (10)', 'Basin Loop sign schedule'],
+    parts: ['5 lessons', 'Shape sorter', 'Trapezoid stretcher', 'Grid builder', 'Diagonal tester', 'Corner cutter and polygon fan', 'Loop walker', 'Unit 4 Final (10)', 'Unit 4 Report'],
     skills: [...new Set(Object.values(wayQuestionSkills).flat())],
     stages: {
-      'geo.properties-of-quadrilaterals': { route: 'quads', label: 'Lesson 1: Sorting the Sign Shapes' },
-      'geo.parallelograms': { route: 'parallelograms', label: 'Lesson 2: The Slash Marker' },
-      'geo.rectangles-and-rhombuses': { route: 'rectangles', label: 'Lesson 3: Square and True' },
-      'geo.regular-polygons': { route: 'regular', label: 'Lesson 4: The STOP Octagon' },
-      'geo.interior-and-exterior-angles': { route: 'angles', label: 'Lesson 5: Closing the Loop' }
+      'geo.properties-of-quadrilaterals': { route: 'quads', label: 'Lesson 1: Properties of Quadrilaterals' },
+      'geo.parallelograms': { route: 'parallelograms', label: 'Lesson 2: Parallelograms' },
+      'geo.rectangles-and-rhombuses': { route: 'rectangles', label: 'Lesson 3: Rectangles and Rhombuses' },
+      'geo.regular-polygons': { route: 'regular', label: 'Lesson 4: Regular Polygons' },
+      'geo.interior-and-exterior-angles': { route: 'angles', label: 'Lesson 5: Interior and Exterior Angles' }
     },
     tracking: { gameId: 'wayfinder', questions: wayQuestionSkills }
   },
   {
     id: 'halfturn',
-    title: 'Halfturn',
+    title: 'Transformations',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/halfturn/',
     image: null,
     home: 'geo.translations',
-    summary: 'Design the H6 Rotor: draw a fictional studio’s six-bolt disc rotor family. Slide the brake caliper out for a bigger rotor with vectors and rules, check the rotor from its other side with reflections, turn the bolt pattern about the hub, scale one design to three sizes while the bolts still fit the hub, and use symmetry to decide which design needs a direction arrow. Ends with a printable H6 design sheet.',
+    summary: 'Design the H6 Rotor: draw a fictional studio’s six-bolt disc rotor family. Slide the brake caliper out for a bigger rotor with vectors and rules, check the rotor from its other side with reflections, turn the bolt pattern about the hub, scale one design to three sizes while the bolts still fit the hub, and use symmetry to decide which design needs a direction arrow. Ends with a printable Unit 5 Report.',
     objectives: [
       'Translate figures, write translation rules, and use vectors',
       'Reflect figures over the axes and y = ±x, and compose two reflections',
@@ -1498,27 +1498,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2½ hours (5 lessons)',
-    parts: ['5 lessons', 'Caliper slide', 'Slot mover', 'Mirror bench', 'Turntable', 'Size bench', 'Pattern designer', 'H6 Design Certified (10)', 'H6 design sheet'],
+    parts: ['5 lessons', 'Caliper slide', 'Slot mover', 'Mirror bench', 'Turntable', 'Size bench', 'Pattern designer', 'Unit 5 Final (10)', 'Unit 5 Report'],
     skills: [...new Set(Object.values(halfQuestionSkills).flat())],
     stages: {
-      'geo.translations': { route: 'translate', label: 'Lesson 1: Move the Caliper' },
-      'geo.reflections': { route: 'reflect', label: 'Lesson 2: The Other Side' },
-      'geo.rotations': { route: 'rotate', label: 'Lesson 3: Six Bolts Round' },
-      'geo.dilations': { route: 'dilate', label: 'Lesson 4: One Design, Three Sizes' },
-      'geo.symmetry': { route: 'symmetry', label: 'Lesson 5: Which Way It Turns' }
+      'geo.translations': { route: 'translate', label: 'Lesson 1: Translations' },
+      'geo.reflections': { route: 'reflect', label: 'Lesson 2: Reflections' },
+      'geo.rotations': { route: 'rotate', label: 'Lesson 3: Rotations' },
+      'geo.dilations': { route: 'dilate', label: 'Lesson 4: Dilations' },
+      'geo.symmetry': { route: 'symmetry', label: 'Lesson 5: Symmetry' }
     },
     tracking: { gameId: 'halfturn', questions: halfQuestionSkills }
   },
   {
     id: 'quad-sheet',
-    title: 'Quad Sheet',
+    title: 'Similarity and Scale',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/quad-sheet/',
     image: null,
     home: 'geo.scale-drawings',
-    summary: 'The Cinder Ridge Ride Map: map trails for a fictional trail alliance. Read real trail lengths off a 1:24,000 planning sheet, set up proportions and place a connector trail parallel to one side of the loop, enlarge the sheet into a pocket ride map and prove it’s the same shape, then work out the paper and the resin a raised-relief model needs. Ends with a printable two-page Pocket Ride Map.',
+    summary: 'Map trails for a fictional trail alliance. Read real trail lengths off a 1:24,000 planning sheet, set up proportions and place a connector trail parallel to one side of the loop, enlarge the sheet into a pocket ride map and prove it’s the same shape, then work out the paper and the resin a raised-relief model needs. Ends with a printable two-page Unit 6 Report.',
     objectives: [
       'Read a map scale and find real distances, including a loop and a diagonal, in feet and miles',
       'Set up and solve proportions, and use the triangle proportionality theorem and its converse',
@@ -1527,26 +1527,26 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Map table', 'Connector planner', 'Enlarger', 'Loop tester', 'Print and resin bench', 'Cinder Ridge Mapper (12)', 'Pocket Ride Map'],
+    parts: ['4 lessons', 'Map table', 'Connector planner', 'Enlarger', 'Loop tester', 'Print and resin bench', 'Unit 6 Final (12)', 'Unit 6 Report'],
     skills: [...new Set(Object.values(quadQuestionSkills).flat())],
     stages: {
-      'geo.scale-drawings': { route: 'scale', label: 'Lesson 1: Read the Sheet' },
-      'geo.proportional-reasoning': { route: 'proportion', label: 'Lesson 2: Set Up the Proportion' },
-      'geo.similar-figures': { route: 'similar', label: 'Lesson 3: Same Shape, Bigger Map' },
-      'geo.scale-factors': { route: 'factors', label: 'Lesson 4: Paper and Resin' }
+      'geo.scale-drawings': { route: 'scale', label: 'Lesson 1: Scale Drawings' },
+      'geo.proportional-reasoning': { route: 'proportion', label: 'Lesson 2: Proportional Reasoning' },
+      'geo.similar-figures': { route: 'similar', label: 'Lesson 3: Similar Figures' },
+      'geo.scale-factors': { route: 'factors', label: 'Lesson 4: Scale Factors' }
     },
     tracking: { gameId: 'quad-sheet', questions: quadQuestionSkills }
   },
   {
     id: 'wheel-bench',
-    title: 'Wheel Bench',
+    title: 'Circles',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/wheel-bench/',
     image: null,
     home: 'geo.circumference',
-    summary: 'Measure Every Circle: work the wheel bench at a fictional bike shop. Rebuild a 29er’s and a 27.5’s real size from the rim standard and check it with a rollout, read the arcs and angles between 32 spoke holes, size the tire’s sidewall band and a graphic for it, and meet the floor, the shop wall and a square step with tangents and chords. Ends with printable Know Your Wheel cards.',
+    summary: 'Work the wheel bench at a fictional bike shop. Rebuild a 29er’s and a 27.5’s real size from the rim standard and check it with a rollout, read the arcs and angles between 32 spoke holes, size the tire’s sidewall band and a graphic for it, and meet the floor, the shop wall and a square step with tangents and chords. Ends with a printable Unit 7 Report.',
     objectives: [
       'Find circumferences from a diameter or radius, work back from a measured rollout, and find distances rolled',
       'Find arc lengths and arc measures in degrees, and use them in wheel problems',
@@ -1556,20 +1556,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
-    parts: ['5 lessons', 'Rollout bench', 'Turning wheel', 'Rim template', 'Graphic planner', 'Ground, wall and ledge', 'Wheel Bench Technician (15)', 'Know Your Wheel'],
+    parts: ['5 lessons', 'Rollout bench', 'Turning wheel', 'Rim template', 'Graphic planner', 'Ground, wall and ledge', 'Unit 7 Final (15)', 'Unit 7 Report'],
     skills: [...new Set(Object.values(wheelBenchQuestionSkills).flat())],
     stages: {
-      'geo.circumference': { route: 'circumference', label: 'Lesson 1: What “29” Means' },
-      'geo.arc-length': { route: 'arcs', label: 'Lesson 2: Part of a Turn' },
-      'geo.central-and-inscribed-angles': { route: 'angles', label: 'Lesson 3: Angles in the Rim' },
-      'geo.area-of-circles': { route: 'area', label: 'Lesson 4: The Sidewall Band' },
-      'geo.tangents-and-secants': { route: 'tangents', label: 'Lesson 5: Ground, Wall and Ledge' }
+      'geo.circumference': { route: 'circumference', label: 'Lesson 1: Circumference' },
+      'geo.arc-length': { route: 'arcs', label: 'Lesson 2: Arc Length' },
+      'geo.central-and-inscribed-angles': { route: 'angles', label: 'Lesson 3: Central and Inscribed Angles' },
+      'geo.area-of-circles': { route: 'area', label: 'Lesson 4: Area of Circles' },
+      'geo.tangents-and-secants': { route: 'tangents', label: 'Lesson 5: Tangents and Secants' }
     },
     tracking: { gameId: 'wheel-bench', questions: wheelBenchQuestionSkills }
   },
   {
     id: 'runoff',
-    title: 'Runoff',
+    title: 'Area and Volume',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1578,7 +1578,7 @@ export const ACTIVITIES = [
     coverCredit: ['Photo: “Mountain of the Rogue Trail System in Oregon” by Leslie Kehmeier, CC BY 2.0, cropped', 'https://www.flickr.com/photos/mypubliclands/20318218984'],
     image: null,
     home: 'geo.area-of-two-dimensional-figures',
-    summary: 'Drainage Day: plan a fictional volunteer trail crew’s work day. Find the bench cut’s area on a survey grid, wrap a culvert pipe in fabric, plan the dirt and gravel haul in cubic yards, work out the backfill as the trench minus the pipe, and read the Forest Service’s standard drawings as slices, nets and spins. Ends with a printable Work-Day Sheet.',
+    summary: 'Plan a fictional volunteer trail crew’s work day. Find the bench cut’s area on a survey grid, wrap a culvert pipe in fabric, plan the dirt and gravel haul in cubic yards, work out the backfill as the trench minus the pipe, and read the Forest Service’s standard drawings as slices, nets and spins. Ends with a printable Unit 8 Report.',
     objectives: [
       'Find areas of triangles, quadrilaterals and semicircles, including from survey stakes on a grid',
       'Find surface areas of prisms, cylinders, pyramids, cones and spheres, leaving out faces that aren’t there',
@@ -1588,20 +1588,20 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
-    parts: ['5 lessons', 'Survey grid', 'Unroller', 'Fill bench', 'Trench builder', 'Slicer and spinner', 'Drainage Planner (15)', 'Work-Day Sheet'],
+    parts: ['5 lessons', 'Survey grid', 'Unroller', 'Fill bench', 'Trench builder', 'Slicer and spinner', 'Unit 8 Final (15)', 'Unit 8 Report'],
     skills: [...new Set(Object.values(runoffQuestionSkills).flat())],
     stages: {
-      'geo.area-of-two-dimensional-figures': { route: 'cut', label: 'Lesson 1: The Cut' },
-      'geo.surface-area': { route: 'wrap', label: 'Lesson 2: The Wrap' },
-      'geo.volume': { route: 'haul', label: 'Lesson 3: The Haul' },
-      'geo.composite-figures': { route: 'backfill', label: 'Lesson 4: The Backfill' },
-      'geo.three-dimensional-geometry': { route: 'drawings', label: 'Lesson 5: The Drawings' }
+      'geo.area-of-two-dimensional-figures': { route: 'cut', label: 'Lesson 1: Area of Two-Dimensional Figures' },
+      'geo.surface-area': { route: 'wrap', label: 'Lesson 2: Surface Area' },
+      'geo.volume': { route: 'haul', label: 'Lesson 3: Volume' },
+      'geo.composite-figures': { route: 'backfill', label: 'Lesson 4: Composite Figures' },
+      'geo.three-dimensional-geometry': { route: 'drawings', label: 'Lesson 5: Three-Dimensional Geometry' }
     },
     tracking: { gameId: 'runoff', questions: runoffQuestionSkills }
   },
   {
     id: 'lap-map',
-    title: 'Lap Map',
+    title: 'Coordinate Geometry',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1609,7 +1609,7 @@ export const ACTIVITIES = [
     image: null,
     home: 'geo.distance-formula',
     leadsOn: ['geo.midpoint-formula', 'geo.slope-review', 'geo.equations-of-lines', 'geo.coordinate-proofs'],
-    summary: 'Race-Day Venue: map a fictional cross-country race venue on a grid. Measure the lap with the distance formula, place junction arrows with midpoints, read each section’s heading as a slope, write the equations of spectator crossings drawn perpendicular to the course, and prove the start box is a rectangle of the right size. Ends with a printable Venue Map Sheet.',
+    summary: 'Map a fictional cross-country race venue on a grid. Measure the lap with the distance formula, place junction arrows with midpoints, read each section’s heading as a slope, write the equations of spectator crossings drawn perpendicular to the course, and prove the start box is a rectangle of the right size. Ends with a printable Unit 9 Report.',
     objectives: [
       'Find distances between points on a grid with the distance formula, and connect it to the Pythagorean theorem',
       'Find midpoints, and find a missing endpoint from a midpoint',
@@ -1619,27 +1619,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
-    parts: ['5 lessons', 'Grid reader', 'Arrow placer', 'Slope probe', 'Crossing tool', 'Proof bench', 'Venue Mapper (15)', 'Venue Map Sheet'],
+    parts: ['5 lessons', 'Grid reader', 'Arrow placer', 'Slope probe', 'Crossing tool', 'Proof bench', 'Unit 9 Final (15)', 'Unit 9 Report'],
     skills: [...new Set(Object.values(lapMapQuestionSkills).flat())],
     stages: {
-      'geo.distance-formula': { route: 'lap', label: 'Lesson 1: The Lap' },
-      'geo.midpoint-formula': { route: 'arrows', label: 'Lesson 2: The Arrows' },
-      'geo.slope-review': { route: 'headings', label: 'Lesson 3: The Headings' },
-      'geo.equations-of-lines': { route: 'crossings', label: 'Lesson 4: The Crossings' },
-      'geo.coordinate-proofs': { route: 'start-box', label: 'Lesson 5: The Start Box' }
+      'geo.distance-formula': { route: 'lap', label: 'Lesson 1: Distance Formula' },
+      'geo.midpoint-formula': { route: 'arrows', label: 'Lesson 2: Midpoint Formula' },
+      'geo.slope-review': { route: 'headings', label: 'Lesson 3: Slope Review' },
+      'geo.equations-of-lines': { route: 'crossings', label: 'Lesson 4: Equations of Lines' },
+      'geo.coordinate-proofs': { route: 'start-box', label: 'Lesson 5: Coordinate Proofs' }
     },
     tracking: { gameId: 'lap-map', questions: lapMapQuestionSkills }
   },
   {
     id: 'trailhead-count',
-    title: 'Trailhead Count',
+    title: 'Exploring One-Variable Data',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/trailhead-count/',
     image: null,
     home: 'stats.questions-and-variables',
-    summary: 'Volunteer with a fictional trail association whose trailhead counter has logged a summer of passes. Ask a statistical question, compare two visitor surveys with percents, see the season’s shape in stemplots, histograms and a cumulative graph, find a typical day’s center and spread, and investigate the days the 1.5 × IQR rule flags before keeping or removing them. Ends with a printable Trail Use Brief.',
+    summary: 'Volunteer with a fictional trail association whose trailhead counter has logged a summer of passes. Ask a statistical question, compare two visitor surveys with percents, see the season’s shape in stemplots, histograms and a cumulative graph, find a typical day’s center and spread, and investigate the days the 1.5 × IQR rule flags before keeping or removing them. Ends with a printable Unit 1 Report.',
     objectives: [
       'Write statistical questions and name individuals, variables and their types, in context',
       'Make relative frequency tables and bar charts, compare groups with percents, and spot misleading graphs',
@@ -1649,27 +1649,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3½ hours (5 lessons)',
-    parts: ['5 lessons', 'Counter bench', 'Count or percent', 'The flyer', 'Bin bench', 'Cumulative reader', 'Drag a day', 'Evidence board', 'Trail Data Analyst (15)', 'Trail Use Brief'],
+    parts: ['5 lessons', 'Counter bench', 'Count or percent', 'The flyer', 'Bin bench', 'Cumulative reader', 'Drag a day', 'Evidence board', 'Unit 1 Final (15)', 'Unit 1 Report'],
     skills: [...new Set(Object.values(thcQuestionSkills).flat())],
     stages: {
-      'stats.questions-and-variables': { route: 'log', label: 'Lesson 1: The Log' },
-      'stats.categorical-displays': { route: 'who', label: 'Lesson 2: Who’s Out There' },
-      'stats.quantitative-displays': { route: 'shape', label: 'Lesson 3: The Shape of a Season' },
-      'stats.center-and-spread': { route: 'typical', label: 'Lesson 4: A Typical Day' },
-      'stats.comparing-distributions': { route: 'flag', label: 'Lesson 5: Flag It, Then Find Out' }
+      'stats.questions-and-variables': { route: 'log', label: 'Lesson 1: Statistical Questions and Variables' },
+      'stats.categorical-displays': { route: 'who', label: 'Lesson 2: Displaying Categorical Data' },
+      'stats.quantitative-displays': { route: 'shape', label: 'Lesson 3: Displaying Quantitative Data' },
+      'stats.center-and-spread': { route: 'typical', label: 'Lesson 4: Measuring Center and Spread' },
+      'stats.comparing-distributions': { route: 'flag', label: 'Lesson 5: Box Plots, Outliers and Comparing Groups' }
     },
     tracking: { gameId: 'trailhead-count', questions: thcQuestionSkills }
   },
   {
     id: 'center-line',
-    title: 'Center Line',
+    title: 'Reasoning and Proof',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/center-line/',
     image: null,
     home: 'geo.logical-reasoning',
-    summary: 'The Alignment Table: work as an inspection tech at a fictional bike shop’s frame-inspection table. Make conjectures from an inspection log and break them with counterexamples, read a frame alignment gauge’s instructions as if-then rules and turn them every way round, prove where the bike’s center line runs, and match a frame’s left and right rear triangles part for part. Ends with a printable Inspection Report.',
+    summary: 'Work as an inspection tech at a fictional bike shop’s frame-inspection table. Make conjectures from an inspection log and break them with counterexamples, read a frame alignment gauge’s instructions as if-then rules and turn them every way round, prove where the bike’s center line runs, and match a frame’s left and right rear triangles part for part. Ends with a printable Unit 2 Report.',
     objectives: [
       'Make conjectures from cases, find counterexamples, and reach conclusions by deduction from accepted rules',
       'Write rules in if-then form, form their converse, inverse and contrapositive, and decide which are true',
@@ -1678,13 +1678,13 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2.5 hours (4 lessons)',
-    parts: ['4 lessons', 'Inspection log', 'Gauge rules', 'Statement builder', 'Proof bench', 'The mirror', 'Alignment Inspector (12)', 'Inspection Report'],
+    parts: ['4 lessons', 'Inspection log', 'Gauge rules', 'Statement builder', 'Proof bench', 'The mirror', 'Unit 2 Final (12)', 'Unit 2 Report'],
     skills: [...new Set(Object.values(centerLineQuestionSkills).flat())],
     stages: {
-      'geo.logical-reasoning': { route: 'log', label: 'Lesson 1: The Log' },
-      'geo.conditional-statements': { route: 'rules', label: 'Lesson 2: The Rules' },
-      'geo.geometric-proofs': { route: 'proof', label: 'Lesson 3: The Proof' },
-      'geo.congruence-statements': { route: 'mirror', label: 'Lesson 4: The Mirror' }
+      'geo.logical-reasoning': { route: 'log', label: 'Lesson 1: Logical Reasoning' },
+      'geo.conditional-statements': { route: 'rules', label: 'Lesson 2: Conditional Statements' },
+      'geo.geometric-proofs': { route: 'proof', label: 'Lesson 3: Geometric Proofs' },
+      'geo.congruence-statements': { route: 'mirror', label: 'Lesson 4: Congruence Statements' }
     },
     tracking: { gameId: 'center-line', questions: centerLineQuestionSkills }
   },
@@ -1694,7 +1694,7 @@ export const ACTIVITIES = [
   // so it is listed first there (spec B1); Jump Lab stays listed second.
   {
     id: 'frame-by-frame',
-    title: 'Frame by Frame',
+    title: 'Kinematics: The Science of Motion',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -1704,7 +1704,7 @@ export const ACTIVITIES = [
     image: null,
     home: 'phys1.kinematics',
     leadsOn: ['phys1.projectile-motion'],
-    summary: 'Clip 01: step through one fictional clip of a rider on a bike park jump line, frame by frame. Turn frames into seconds, read the run’s motion graphs, work out a braking zone and measure g from a dropped glove, split velocities into components, and predict the jump’s airtime, peak and touchdown, then check it in Jump Lab. Ends with a printable Run Report.',
+    summary: 'Clip 01: step through one fictional clip of a rider on a bike park jump line, frame by frame. Turn frames into seconds, read the run’s motion graphs, work out a braking zone and measure g from a dropped glove, split velocities into components, and predict the jump’s airtime, peak and touchdown, then check it in the Projectile Motion Lab. Ends with a printable Unit 2 Report.',
     objectives: [
       'Turn frame counts into times, and find distance, displacement, average and instantaneous velocity and acceleration, with signs',
       'Read slopes and areas on position–time and velocity–time graphs, and match the three motion graphs',
@@ -1714,28 +1714,28 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
-    parts: ['5 lessons', 'Frame scrubber', 'Graph bench', 'Braking bench', 'Drop', 'Equation picker', 'Vector board', 'Air frames', 'Ride-Data Analyst (15)', 'Run Report'],
+    parts: ['5 lessons', 'Frame scrubber', 'Graph bench', 'Braking bench', 'Drop', 'Equation picker', 'Vector board', 'Air frames', 'Unit 2 Final (15)', 'Unit 2 Report'],
     skills: [...new Set(Object.values(FRAME_BY_FRAME).flat())],
     stages: {
-      'phys1.kinematics': { route: 'frames', label: 'Lesson 1: Frame Count' },
-      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: The Graphs' },
-      'phys1.accelerated-motion': { route: 'brakes', label: 'Lesson 3: Speed Up, Slow Down' },
-      'phys1.vectors': { route: 'vectors', label: 'Lesson 4: Arrows' },
-      'phys1.projectile-motion': { route: 'air', label: 'Lesson 5: Air Time' }
+      'phys1.kinematics': { route: 'frames', label: 'Lesson 1: Motion in One Dimension' },
+      'phys1.motion-graphs': { route: 'graphs', label: 'Lesson 2: Motion Graphs' },
+      'phys1.accelerated-motion': { route: 'brakes', label: 'Lesson 3: Constant Acceleration and Free Fall' },
+      'phys1.vectors': { route: 'vectors', label: 'Lesson 4: Vectors' },
+      'phys1.projectile-motion': { route: 'air', label: 'Lesson 5: Projectile Motion' }
     },
     tracking: { gameId: 'frame-by-frame', questions: FRAME_BY_FRAME }
   },
   // Speed Without Pedals: the MTB lab for all four Work, Energy, and Power topics (spec B1).
   {
     id: 'speed-without-pedals',
-    title: 'Speed Without Pedals',
+    title: 'Work, Energy, and Power',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/speed-without-pedals/',
     image: null,
     home: 'phys1.conservation-of-energy',
-    summary: 'Line 2: how does a rider go fast on a pump track with no pedaling and no hill? Find the work each force does over one roller and its sign, count the rider’s kinetic, height and spring energy, keep the energy ledger roller by roller to see where speed leaks away and how pumping puts it back, and read the watts on the climb back up. Ends with a printable Energy Ledger.',
+    summary: 'Line 2: how does a rider go fast on a pump track with no pedaling and no hill? Find the work each force does over one roller and its sign, count the rider’s kinetic, height and spring energy, keep the energy ledger roller by roller to see where speed leaks away and how pumping puts it back, and read the watts on the climb back up. Ends with a printable Unit 4 Report.',
     objectives: [
       'Calculate work with W = Fd cos θ, give its sign, and use W_net = ΔKE to find a speed or a force',
       'Calculate kinetic, gravitational potential and spring energy, and show a change in GPE doesn’t depend on the zero level',
@@ -1744,27 +1744,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Work bench', 'Energy bench', 'Line 2 ledger', 'Climb bench', 'Line 2 Energy Analyst (16)', 'Energy Ledger'],
+    parts: ['4 lessons', 'Work bench', 'Energy bench', 'Line 2 ledger', 'Climb bench', 'Unit 4 Final (16)', 'Unit 4 Report'],
     skills: [...new Set(Object.values(SPEED_WITHOUT_PEDALS).flat())],
     stages: {
-      'phys1.work-energy-theorem': { route: 'work', label: 'Lesson 1: Forces on a Roller' },
-      'phys1.energy-and-gravitation': { route: 'energy', label: 'Lesson 2: Energy on the Line' },
-      'phys1.conservation-of-energy': { route: 'ledger', label: 'Lesson 3: The Ledger' },
-      'phys1.work-and-power': { route: 'climb', label: 'Lesson 4: The Climb' }
+      'phys1.work-energy-theorem': { route: 'work', label: 'Lesson 1: Work and the Work–Energy Theorem' },
+      'phys1.energy-and-gravitation': { route: 'energy', label: 'Lesson 2: Forms of Energy' },
+      'phys1.conservation-of-energy': { route: 'ledger', label: 'Lesson 3: Conservation of Energy' },
+      'phys1.work-and-power': { route: 'climb', label: 'Lesson 4: Power and Efficiency' }
     },
     tracking: { gameId: 'speed-without-pedals', questions: SPEED_WITHOUT_PEDALS }
   },
   // Two Bodies: the MTB lab for all four Momentum, Impulse, and Collisions topics (spec B1).
   {
     id: 'two-bodies',
-    title: 'Two Bodies',
+    title: 'Momentum, Impulse, and Collisions',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/two-bodies/',
     image: null,
     home: 'phys1.momentum-and-collisions',
-    summary: 'A bunny hop over a 33 cm box, from a published study: the rider and bike’s center of mass rises less than the box, so how does the bike get over it? Treat rider and bike as two bodies: find their momentum, the force a landing takes from eight riders’ force-plate drops, what conserving momentum does when they push and pull on each other, and how the bike rises around a center of mass that can’t. Ends with a printable Hop Report.',
+    summary: 'A bunny hop over a 33 cm box, from a published study: the rider and bike’s center of mass rises less than the box, so how does the bike get over it? Treat rider and bike as two bodies: find their momentum, the force a landing takes from eight riders’ force-plate drops, what conserving momentum does when they push and pull on each other, and how the bike rises around a center of mass that can’t. Ends with a printable Unit 5 Report.',
     objectives: [
       'Calculate momentum and impulse for a rider, a bike and the pair, and explain why equal momenta can carry very different kinetic energy',
       'Find the average force of a landing from Δp and Δt, read impulse from a force–time graph, and split a landing on a downslope',
@@ -1773,27 +1773,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Momentum bench', 'Drop bench', 'Pull table', 'Hop strobe', 'Two-Body Analyst (12)', 'Hop Report'],
+    parts: ['4 lessons', 'Momentum bench', 'Drop bench', 'Pull table', 'Hop strobe', 'Unit 5 Final (12)', 'Unit 5 Report'],
     skills: [...new Set(Object.values(TWO_BODIES).flat())],
     stages: {
-      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Two Momenta' },
-      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: Drop Test' },
-      'phys1.conservation-of-momentum': { route: 'pull', label: 'Lesson 3: Push and Pull' },
-      'phys1.center-of-mass': { route: 'box', label: 'Lesson 4: Clear the Box' }
+      'phys1.momentum-and-collisions': { route: 'momentum', label: 'Lesson 1: Momentum and Impulse' },
+      'phys1.impulse-and-force': { route: 'landing', label: 'Lesson 2: Impact Time and Force' },
+      'phys1.conservation-of-momentum': { route: 'pull', label: 'Lesson 3: Conservation of Momentum' },
+      'phys1.center-of-mass': { route: 'box', label: 'Lesson 4: Center of Mass' }
     },
     tracking: { gameId: 'two-bodies', questions: TWO_BODIES }
   },
   // Speed by Design: the MTB lab for all five Circular Motion and Gravitation topics (spec B1). Before Berm Lab, so it's the Unit 6 card; Berm Lab stays listed.
   {
     id: 'speed-by-design',
-    title: 'Speed by Design',
+    title: 'Circular Motion and Gravitation',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/speed-by-design/',
     image: null,
     home: 'phys1.uniform-circular-motion',
-    summary: 'A fictional state park plans a new descending trail from published guidance: switchbacks, a wide turn, an insloped switchberm, a berm, grade reversals and dips. The handbooks say these features manage riders’ speed. Work out what speed each one actually allows: centripetal acceleration and a 29er wheel’s turns, the grip limit on a flat turn, a berm’s design speed, the ground’s push over a crest and through a dip, and the same trail on Mars. Ends with a printable Line Review.',
+    summary: 'A fictional state park plans a new descending trail from published guidance: switchbacks, a wide turn, an insloped switchberm, a berm, grade reversals and dips. The handbooks say these features manage riders’ speed. Work out what speed each one actually allows: centripetal acceleration and a 29er wheel’s turns, the grip limit on a flat turn, a berm’s design speed, the ground’s push over a crest and through a dip, and the same trail on Mars. Ends with a printable Unit 6 Report.',
     objectives: [
       'Find the period, frequency and angular velocity of a turn or a wheel, and a rider’s centripetal acceleration with a = v²/r',
       'Name what supplies the inward force on a flat turn, find the grip limit v = √(μgr), and the lean angle',
@@ -1803,14 +1803,14 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (5 lessons)',
-    parts: ['5 lessons', 'Turn bench', 'Grip bench', 'Bank cross-section', 'Profile bench', 'Planet switch', 'Line Reviewer (15)', 'Line Review'],
+    parts: ['5 lessons', 'Turn bench', 'Grip bench', 'Bank cross-section', 'Profile bench', 'Planet switch', 'Unit 6 Final (15)', 'Unit 6 Report'],
     skills: [...new Set(Object.values(SPEED_BY_DESIGN).flat())],
     stages: {
-      'phys1.uniform-circular-motion': { route: 'circle', label: 'Lesson 1: The Turn as a Circle' },
-      'phys1.flat-turns': { route: 'grip', label: 'Lesson 2: Grip Limit' },
-      'phys1.banked-turns': { route: 'berm', label: 'Lesson 3: Inslope and Berm' },
-      'phys1.vertical-circles': { route: 'crest', label: 'Lesson 4: Over the Reversal' },
-      'phys1.gravitation': { route: 'mars', label: 'Lesson 5: The Same Trail on Mars' }
+      'phys1.uniform-circular-motion': { route: 'circle', label: 'Lesson 1: Uniform Circular Motion' },
+      'phys1.flat-turns': { route: 'grip', label: 'Lesson 2: Flat Turns and Friction' },
+      'phys1.banked-turns': { route: 'berm', label: 'Lesson 3: Banked Turns and Berms' },
+      'phys1.vertical-circles': { route: 'crest', label: 'Lesson 4: Crests and Compressions' },
+      'phys1.gravitation': { route: 'mars', label: 'Lesson 5: Universal Gravitation' }
     },
     tracking: { gameId: 'speed-by-design', questions: SPEED_BY_DESIGN }
   },
@@ -1818,14 +1818,14 @@ export const ACTIVITIES = [
   // Gear Ratio Lab (whose tools Lesson 3 ports) is listed: false since the owner signed Gate C (2026-12-12).
   {
     id: 'assist-mode',
-    title: 'Assist Mode',
+    title: 'Rotation, Torque, and Mechanical Advantage',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/assist-mode/',
     image: null,
     home: 'phys1.rotational-dynamics',
-    summary: 'A fictional bike company tests an e-MTB whose mid-drive motor comes from a published data sheet, against EU and US law. What does the motor really add, and where are the limits? Turn cadence and the legal cut-off into spin rates, find a crank’s torque through the pedal stroke, race a Test Loop against rival testers with gears, torque and P = τω, find where the bike tips on a climb or pitches over on a descent, and weigh what spinning wheels add. Ends with a printable Assist Spec.',
+    summary: 'A fictional bike company tests an e-MTB whose mid-drive motor comes from a published data sheet, against EU and US law. What does the motor really add, and where are the limits? Turn cadence and the legal cut-off into spin rates, find a crank’s torque through the pedal stroke, race a Test Loop against rival testers with gears, torque and P = τω, find where the bike tips on a climb or pitches over on a descent, and weigh what spinning wheels add. Ends with a printable Unit 7 Report.',
     objectives: [
       'Switch angles and spin rates between degrees, radians, revolutions, rpm and rad/s, use v = ωr through the gears, and find α = Δω ÷ Δt',
       'Calculate torque, τ = rF sin θ, through the pedal stroke, and the mechanical advantage of a lever and of the whole bike',
@@ -1835,28 +1835,28 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3¾ hours (5 lessons)',
-    parts: ['5 lessons', 'Spin bench', 'Crank bench', 'Test Loop', 'Tip bench', 'Spin-up bench', 'Assist Engineer (15)', 'Assist Spec'],
+    parts: ['5 lessons', 'Spin bench', 'Crank bench', 'Test Loop', 'Tip bench', 'Spin-up bench', 'Unit 7 Final (15)', 'Unit 7 Report'],
     skills: [...new Set(Object.values(ASSIST_MODE).flat())],
     stages: {
-      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Spin Rates' },
-      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Crank Torque' },
-      'phys1.rotational-dynamics': { route: 'loop', label: 'Lesson 3: Test Loop' },
-      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Tip Point' },
-      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Spinning Mass' }
+      'phys1.rotational-kinematics': { route: 'spin', label: 'Lesson 1: Rotational Motion' },
+      'phys1.torque-and-levers': { route: 'torque', label: 'Lesson 2: Torque and Levers' },
+      'phys1.rotational-dynamics': { route: 'loop', label: 'Lesson 3: Gears and Drivetrains' },
+      'phys1.static-equilibrium': { route: 'balance', label: 'Lesson 4: Static Equilibrium' },
+      'phys1.rotational-inertia': { route: 'inertia', label: 'Lesson 5: Rotational Inertia and Angular Momentum' }
     },
     tracking: { gameId: 'assist-mode', questions: ASSIST_MODE }
   },
   // Glacier to Valley: the MTB lab for all four Fluids, Pressure, and Hydraulics topics (spec B1); home topic phys1.fluids, so it's the Unit 8 card.
   {
     id: 'glacier-to-valley',
-    title: 'Glacier to Valley',
+    title: 'Fluids, Pressure, and Hydraulics',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/glacier-to-valley/',
     image: null,
     home: 'phys1.fluids',
-    summary: 'A fictional team at a real glacier-to-valley race: a start on a glacier at 3,330 m and a finish in the valley at 700 m. Read the tire gauge in kPa, bar and psi and estimate the contact patch, follow a two-finger squeeze through a hydraulic brake (piston sizes from a published brake) to the tire, find out why the tire gauge climbs on the cable car with NASA’s atmosphere model, weigh bolts in water to name their metal, and track the oil through a fork damper’s ports. Ends with a printable Pressure Sheet.',
+    summary: 'A fictional team at a real glacier-to-valley race: a start on a glacier at 3,330 m and a finish in the valley at 700 m. Read the tire gauge in kPa, bar and psi and estimate the contact patch, follow a two-finger squeeze through a hydraulic brake (piston sizes from a published brake) to the tire, find out why the tire gauge climbs on the cable car with NASA’s atmosphere model, weigh bolts in water to name their metal, and track the oil through a fork damper’s ports. Ends with a printable Unit 8 Report.',
     objectives: [
       'Calculate pressure and density, convert between kPa, bar and psi, and tell gauge pressure from absolute pressure',
       'Use Pascal’s principle to find a hydraulic brake’s force multiplication, the force–travel trade-off, and the force at the tire',
@@ -1865,27 +1865,27 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '2¾ hours (4 lessons)',
-    parts: ['4 lessons', 'Patch bench', 'Brake bench', 'Lift ride', 'Parts box', 'Damper bench', 'Glacier Mechanic (12)', 'Pressure Sheet'],
+    parts: ['4 lessons', 'Patch bench', 'Brake bench', 'Lift ride', 'Parts box', 'Damper bench', 'Unit 8 Final (12)', 'Unit 8 Report'],
     skills: [...new Set(Object.values(GLACIER_TO_VALLEY).flat())],
     stages: {
-      'phys1.pressure-and-density': { route: 'gate', label: 'Lesson 1: Start Gate' },
-      'phys1.fluids': { route: 'squeeze', label: 'Lesson 2: The Squeeze' },
-      'phys1.fluid-statics': { route: 'lift', label: 'Lesson 3: The Lift' },
-      'phys1.fluid-flow': { route: 'fork', label: 'Lesson 4: The Fork' }
+      'phys1.pressure-and-density': { route: 'gate', label: 'Lesson 1: Density and Pressure' },
+      'phys1.fluids': { route: 'squeeze', label: 'Lesson 2: Pascal’s Principle and Hydraulic Brakes' },
+      'phys1.fluid-statics': { route: 'lift', label: 'Lesson 3: Fluid Statics, Altitude, and Buoyancy' },
+      'phys1.fluid-flow': { route: 'fork', label: 'Lesson 4: Fluid Flow and Damping' }
     },
     tracking: { gameId: 'glacier-to-valley', questions: GLACIER_TO_VALLEY }
   },
   // Hot Rotor: the MTB lab for all five Thermal Physics topics (spec B1); home topic phys1.specific-heat, so it's the Unit 9 card.
   {
     id: 'hot-rotor',
-    title: 'Hot Rotor',
+    title: 'Thermal Physics',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/hot-rotor/',
     image: null,
     home: 'phys1.specific-heat',
-    summary: 'The sequel to Glacier to Valley: the same fictional team, now following 2,630 metres of descent into the brakes as heat. Convert a published brake study’s kelvin readings to °C and °F, use Q = mcΔT to find how hot a light steel rotor ring gets after one hard stop, find where it settles when conduction, convection and radiation take the heat away, see why a tire set in a warm tent reads about the same on the cold glacier (PV = nRT), and follow the energy one way, with efficiency and entropy. Ends with a printable Heat Sheet.',
+    summary: 'Follows on from Unit 8, Fluids, Pressure, and Hydraulics: the same fictional team, now following 2,630 metres of descent into the brakes as heat. Convert a published brake study’s kelvin readings to °C and °F, use Q = mcΔT to find how hot a light steel rotor ring gets after one hard stop, find where it settles when conduction, convection and radiation take the heat away, see why a tire set in a warm tent reads about the same on the cold glacier (PV = nRT), and follow the energy one way, with efficiency and entropy. Ends with a printable Unit 9 Report.',
     objectives: [
       'Tell temperature, thermal energy and heat apart, convert between °C, K and °F, and find where two parts settle at thermal equilibrium',
       'Use Q = mcΔT and heat capacity to estimate the heat a stop or a steep section puts into a brake rotor',
@@ -1895,28 +1895,28 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3½ hours (5 lessons)',
-    parts: ['5 lessons', 'Readout bench', 'Stop bench', 'Cooling bench', 'Lift bench', 'One-way bench', 'Heat Mechanic (15)', 'Heat Sheet'],
+    parts: ['5 lessons', 'Readout bench', 'Stop bench', 'Cooling bench', 'Lift bench', 'One-way bench', 'Unit 9 Final (15)', 'Unit 9 Report'],
     skills: [...new Set(Object.values(HOT_ROTOR).flat())],
     stages: {
-      'phys1.temperature-and-heat': { route: 'readout', label: 'Lesson 1: The Readout' },
-      'phys1.specific-heat': { route: 'stop', label: 'Lesson 2: One Hard Stop' },
-      'phys1.heat-transfer': { route: 'cool', label: 'Lesson 3: Cool Down' },
-      'phys1.thermodynamics': { route: 'cold', label: 'Lesson 4: Cold Start' },
-      'phys1.entropy': { route: 'oneway', label: 'Lesson 5: One Way Down' }
+      'phys1.temperature-and-heat': { route: 'readout', label: 'Lesson 1: Temperature, Heat, and Thermal Energy' },
+      'phys1.specific-heat': { route: 'stop', label: 'Lesson 2: Specific Heat' },
+      'phys1.heat-transfer': { route: 'cool', label: 'Lesson 3: Heat Transfer' },
+      'phys1.thermodynamics': { route: 'cold', label: 'Lesson 4: Gas Laws and the First Law' },
+      'phys1.entropy': { route: 'oneway', label: 'Lesson 5: Efficiency and Entropy' }
     },
     tracking: { gameId: 'hot-rotor', questions: HOT_ROTOR }
   },
   // Good Vibrations: the MTB lab for all four Oscillations, Waves, and Sound topics (spec B1); home topic phys1.oscillations, so it's the Unit 10 card.
   {
     id: 'good-vibrations',
-    title: 'Good Vibrations',
+    title: 'Oscillations, Waves, and Sound',
     type: 'lab',
     status: 'live',
     access: 'public',
     route: 'learning-lab/good-vibrations/',
     image: null,
     home: 'phys1.oscillations',
-    summary: 'A test day at a fictional test team: one bike on the bench before it rides. Find how far the fork sinks under its load with Hooke’s law, how fast it bounces (T = 2π√(m/k)) and where its energy goes, see why one speed over evenly spaced bumps feels awful (damping and resonance), work out why a spoke rings and how its note follows the tension (standing waves), and put numbers on the freehub’s buzz: its pitch from the clicks, its level in decibels and its Doppler shift as the rider passes. Ends with a printable Test Sheet.',
+    summary: 'A test day at a fictional test team: one bike on the bench before it rides. Find how far the fork sinks under its load with Hooke’s law, how fast it bounces (T = 2π√(m/k)) and where its energy goes, see why one speed over evenly spaced bumps feels awful (damping and resonance), work out why a spoke rings and how its note follows the tension (standing waves), and put numbers on the freehub’s buzz: its pitch from the clicks, its level in decibels and its Doppler shift as the rider passes. Ends with a printable Unit 10 Report.',
     objectives: [
       'Use Hooke’s law, the sag under a load, and T = 2π√(m/k) for a fork as a spring and a mass, and track its energy and its graphs',
       'Explain damping, tell its three kinds apart, and predict the speed where evenly spaced bumps match the fork',
@@ -1925,13 +1925,13 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '3 hours (4 lessons)',
-    parts: ['4 lessons', 'Bounce bench', 'Bump bench', 'Spoke bench', 'Freehub bench', 'Pass bench', 'Ride Tester (12)', 'Test Sheet'],
+    parts: ['4 lessons', 'Bounce bench', 'Bump bench', 'Spoke bench', 'Freehub bench', 'Pass bench', 'Unit 10 Final (12)', 'Unit 10 Report'],
     skills: [...new Set(Object.values(GOOD_VIBRATIONS).flat())],
     stages: {
-      'phys1.oscillations': { route: 'bounce', label: 'Lesson 1: Bounce' },
-      'phys1.damping-and-resonance': { route: 'bumps', label: 'Lesson 2: Bump Run' },
-      'phys1.waves': { route: 'spokes', label: 'Lesson 3: Spoke Song' },
-      'phys1.sound': { route: 'buzz', label: 'Lesson 4: Freehub' }
+      'phys1.oscillations': { route: 'bounce', label: 'Lesson 1: Springs and Simple Harmonic Motion' },
+      'phys1.damping-and-resonance': { route: 'bumps', label: 'Lesson 2: Damping and Resonance' },
+      'phys1.waves': { route: 'spokes', label: 'Lesson 3: Wave Properties' },
+      'phys1.sound': { route: 'buzz', label: 'Lesson 4: Sound' }
     },
     tracking: { gameId: 'good-vibrations', questions: GOOD_VIBRATIONS }
   },
@@ -1945,7 +1945,7 @@ export const ACTIVITIES = [
     cover: 'assets/photos/Physics/intro-gorge-wide.jpg',   // the owner's photo (jack_gorge2.png, whole frame, owner 2026-12-18): a rider carving a big bowl berm at a dirt-jump park, someone filming; was intro-whip.jpg
     image: null,
     home: 'phys1.introduction-to-physics',
-    summary: 'Find the physics hiding on the trail, ride one run through seven physics lessons, then learn how physicists choose systems, build models and design experiments, and become a physics detective.',
+    summary: 'Find the physics hiding on the trail, ride one run through seven physics lessons, then learn how physicists choose systems, build models and design experiments, and finish with a final challenge.',
     objectives: [
       'Explain what physics studies, with riding examples',
       'Choose a physical system and say what a model leaves out',
@@ -1954,7 +1954,7 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate'],
     minutes: '35-45 min',
-    parts: ['7 sections', 'Find the Physics', 'One clip, seven lessons', 'Experiment designer', 'Knowledge check (8)', 'Physics Detective'],
+    parts: ['7 sections', 'Find the Physics', 'One clip, seven lessons', 'Experiment designer', 'Knowledge check (8)', 'Final challenge'],
     skills: [...new Set(Object.values(introQuestionSkills).flat())],
     broadSkill: 'physics',
     tracking: { gameId: 'intro-to-physics', questions: introQuestionSkills }
@@ -1970,7 +1970,7 @@ export const ACTIVITIES = [
     coverCredit: ['Photo: “Crankworx Rotorua 2018 - No Hands” by XPinger (Chris Sutton), CC BY-SA 2.0, cropped', 'https://commons.wikimedia.org/wiki/File:Crankworx_Rotorua_2018_-_No_Hands.jpg'],
     image: null,
     home: 'phys1.newtons-laws',
-    summary: 'Seven short sections on forces, inertia, F = ma and action-reaction, with free-body diagrams you build yourself, the MTB Force Lab, a knowledge check and a climbing challenge.',
+    summary: 'Seven short sections on forces, inertia, F = ma and action-reaction, with free-body diagrams you build yourself, a force simulator, a knowledge check and a climbing challenge.',
     objectives: [
       'Explain Newton’s three laws with mountain biking examples',
       'Use F_net = ma and W = mg',
@@ -1979,7 +1979,7 @@ export const ACTIVITIES = [
     ],
     difficulty: ['beginner', 'intermediate', 'advanced'],
     minutes: '45-60 min',
-    parts: ['7 sections', 'Free-body diagram builder', 'MTB Force Lab', 'Knowledge check (8)', 'Final challenge'],
+    parts: ['7 sections', 'Free-body diagram builder', 'Force Simulator', 'Knowledge check (8)', 'Final challenge'],
     skills: [...new Set(Object.values(newtonQuestionSkills).flat())],
     // Not a Lab tool: its question kinds are registered by curriculum.sql,
     // filed under the broad 'forces-motion' skill.
@@ -1992,7 +1992,7 @@ export const ACTIVITIES = [
   {
     id: 'jump-lab',
     tool: 'jump-lab',
-    title: 'Jump Lab',
+    title: 'Projectile Motion Lab',
     type: 'lab',
     status: 'live',
     access: 'public',
@@ -2014,7 +2014,7 @@ export const ACTIVITIES = [
   {
     id: 'berm-lab',
     tool: 'berm-lab',
-    title: 'Berm Lab',
+    title: 'Banked Turns Lab',
     type: 'lab',
     status: 'live',
     access: 'public',

@@ -39,7 +39,7 @@ export function hopReport(ctx, cert) {
     el('div', { class: 'twb-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${LAB_STORY.first}’s study file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${LAB_STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${LAB_STORY.lab} · two-body analyst`), el('h2', { class: 'ls-h2' }, `${LAB_STORY.report}: can the test rider clear the box?`),
-      el('p', { class: 'ls-small' }, cert ? `Two-Body Analyst: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 5 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'twb-lr-question' }, el('div', { class: 'twb-lr-art' }, S.node),
       block('The question', [row('The box (F1)', given(`${N(BOX * 100)} cm high`)), row('The center of mass’s rise', A('cm-rise')), row('How much higher the bike must lift than that rise', A('cm-clear'))]),
       small(HOP_NOTE, FICTION_NOTE)),

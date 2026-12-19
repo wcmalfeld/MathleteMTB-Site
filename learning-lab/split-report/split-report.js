@@ -147,7 +147,7 @@ const SECTIONS = {
   signal: [['sr-g-1', 'Understand correlation'], ['sr-g-2', 'Northstar’s r'], ['sr-g-3', 'Outlier experiment'], ['sr-g-4', 'Causation'], ['sr-g-5', 'Headline challenge'], ['sr-g-6', 'More correlations']],
   forecast: [['sr-f-1', 'Best-fit line'], ['sr-f-2', 'Regression equation'], ['sr-f-3', 'Prediction'], ['sr-f-4', 'Residuals'], ['sr-f-5', 'Forecast challenge'], ['sr-f-6', 'Race briefing'], ['sr-f-7', 'More forecasts']]
 };
-const WRITTEN = { 'audit-rec': 'Performance recommendation', 'scan-desc': 'Scatter plot description', headline: 'Responsible headline', 'brief-1': 'Briefing: consistency', 'brief-2': 'Briefing: relationship', 'brief-3': 'Briefing: correlation', 'brief-4': 'Briefing: line and slope', 'brief-5': 'Briefing: prediction and residual', 'brief-6': 'Briefing: limitation', 'cert-explain': 'Certification: why a residual is worth investigating' };
+const WRITTEN = { 'audit-rec': 'Performance recommendation', 'scan-desc': 'Scatter plot description', headline: 'Responsible headline', 'brief-1': 'Briefing: consistency', 'brief-2': 'Briefing: relationship', 'brief-3': 'Briefing: correlation', 'brief-4': 'Briefing: line and slope', 'brief-5': 'Briefing: prediction and residual', 'brief-6': 'Briefing: limitation', 'cert-explain': 'Unit 9 Final: why a residual is worth investigating' };
 const KINDS = questionKinds();
 const HOOKS = {
   audit: 'Two riders, eight practice runs each. Who’s more consistent, who’s generally faster, and how should we compare them?',
@@ -172,40 +172,40 @@ function slipCounts(P) {
 }
 
 export const LAB = {
-  id: ID, title: 'The Split Report', eventPrefix: 'splitreport', rootClass: 'spr mtl dlp', noun: 'lab',
+  id: ID, title: 'Data and Statistics', eventPrefix: 'splitreport', rootClass: 'spr mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Data and Statistics',
-    lines: ['The Split'], accent: 'Report',
+    lines: ['Data and'], accent: 'Statistics',
     lede: 'Find the story hidden in the data.',
     body: 'Welcome to Northstar Gravity Racing. We’ve got an important race weekend coming up, and we need someone who can make sense of the numbers. The riders have been putting in practice laps, the timing system has recorded their sector splits, and now we need to know who’s consistent, what patterns are emerging, and what we can reasonably predict for race day. You’re our new Race Intelligence Analyst.',
     enter: 'Enter the race room →', back: 'Back to the race room →',
-    meta: 'The MTB Race Intelligence Lab · 45–55 minutes · four missions and the Race Intelligence Analyst certification · progress saves on this device',
+    meta: '45–55 minutes · four missions and the Unit 9 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The race room', hook: 'Four missions, one race-day report. Each earns a badge; all four unlock the Race Intelligence Analyst certification.',
+  board: { title: 'The race room', hook: 'Four missions, one race-day report. Each earns a badge; all four unlock the Unit 9 Final.',
     extra: ctx => el('div', null, raceRoom(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: DATA_NOTE + ' Data simulated for teaching: an association here is not proof of causation. ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
-  extension: { kicker: 'Your report', title: 'Race Intelligence Report', blurb: 'Your consistency comparison, scatter plot, correlation, model, prediction, residuals and written conclusions, ready to print.', hook: 'The briefing for the performance director, built from your work.', page: ctx => [ctx.card(null, null, analystReport(ctx, MISSION_LIST, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 9 Report', blurb: 'Your consistency comparison, scatter plot, correlation, model, prediction, residuals and written conclusions, ready to print.', hook: 'The briefing for the performance director, built from your work.', page: ctx => [ctx.card(null, null, analystReport(ctx, MISSION_LIST, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Race Intelligence Analyst Certification', blurb: 'Twelve new questions across all four missions, on your own.',
+    title: 'Unit 9 Final', blurb: 'Twelve new questions across all four missions, on your own.',
     hook: 'New riders, a new sector and a new model: compare, describe, correlate and forecast.',
-    lockedHook: 'Earn all four mission badges to unlock the Race Intelligence Analyst certification.',
-    doneShort: 'Certified analyst', doneTitle: 'Certified Race Intelligence Analyst',
+    lockedHook: 'Earn all four mission badges to unlock the Unit 9 Final.',
+    doneShort: 'Unit 9 Final passed', doneTitle: 'Unit 9 Final: passed',
     doneLede: 'You compared distributions, described scatter plots, interpreted correlation without claiming causation, and built and checked a race-day forecast with residuals.',
     notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new data.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 9 Final' }); return [
       card('Part A', 'Data representation', A('fa-median'), A('fa-iqr'), A('fa-consistent')),
       card('Part B', 'Scatter plots', A('fb-direction'), A('fb-outlier'), A('fb-action')),
       card('Part C', 'Correlation', A('fc-strength'), A('fc-cause')),
       card('Part D', 'Lines of best fit', A('fd-slope'), A('fd-predict'), A('fd-residual'), A('fd-extrap'),
         writtenResponse(ctx, 'cert-explain', { prompt: 'In a sentence or two: why is a large residual a reason to investigate rather than proof that something went wrong?', sample: 'A residual only says how far a result was from the model’s prediction. The model can’t explain why, so a large residual tells us where to look (conditions, equipment, timing, a mistake), not what happened.' })),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Race Intelligence Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 9 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'That’s the last unit of Algebra 1. Next: Algebra 2.', park: null, retryLabel: 'Retry certification', buttons: { view: ['View my race report', '#extension'] } }) },
+    nextUnit: 'That’s the last unit of Algebra 1. Next: Algebra 2.', park: null, retryLabel: 'Retry the Unit 9 Final', buttons: { view: ['View the Unit 9 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: def => { let d = def; if (def.fig && !def.figure) d = { ...d, figure: () => figureOf(def.fig) }; if (!T.hints) d = { ...d, hints: [] }; return d; } }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], analyst: P.getData('analyst', '') || null, briefing: ['brief-1', 'brief-2', 'brief-3', 'brief-4', 'brief-5', 'brief-6'].filter(id => (P.written(id) || '').trim()).length, scatterPlotted: !!P.done('sc-plot'), slips: slipCounts(P) }),
   stats: s => [['Badges', `${(s.badges || []).length} of 4`], ['Scatter plot built', s.scatterPlotted ? 'yes' : 'not yet'], ['Briefing parts written', `${s.briefing || 0} of 6`], ['Center slips', String((s.slips || {}).center || 0)], ['Spread slips', String((s.slips || {}).spread || 0)], ['Causation and outlier slips', String((s.slips || {}).causation || 0)], ['Residual and model slips', String((s.slips || {}).residuals || 0)]]

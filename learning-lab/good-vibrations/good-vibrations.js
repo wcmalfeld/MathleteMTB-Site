@@ -63,7 +63,7 @@ const T = STORY.first;
 function bouncePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L1;
   const out = [
-    act(ctx, 'gv-bn-1', 'Lesson 1 · bounce', 'Bounce', objectives(ctx, ['Explain the restoring force, F = −kx, and use it with x in metres', 'Find a spring rate and the sag under a load', 'Find the period and frequency of a bounce', 'Read position, velocity and acceleration graphs', 'Track the energy between the spring and the motion']),
+    act(ctx, 'gv-bn-1', 'Lesson 1 · springs and simple harmonic motion', 'Springs and Simple Harmonic Motion', objectives(ctx, ['Explain the restoring force, F = −kx, and use it with x in metres', 'Find a spring rate and the sag under a load', 'Find the period and frequency of a bounce', 'Read position, velocity and acceleration graphs', 'Track the energy between the spring and the motion']),
       Pa(HOOKS.bounce), facts(SPRING_FACT), units(ctx), wb(ctx, 'hooke'),
       explain('Worked example: different numbers', [`A ${C0(W.force.k)} N/m spring squashed 20 mm = ${N(W.force.x)} m.`, `F = ${C0(W.force.k)} × ${N(W.force.x)} = ${qt(Math.abs(springForce(W.force.k, W.force.x)), 'N')}, pushing back.`], 'Metres first, then multiply.'),
       Qs(ctx, ['bn-restore', 'bn-force', 'bn-sign'])),
@@ -91,7 +91,7 @@ function bouncePage(ctx) {
 function bumpsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L2;
   const out = [
-    act(ctx, 'gv-bm-1', 'Lesson 2 · bump run', 'Bump Run', objectives(ctx, ['Explain what damping does, and track the energy and amplitude left after each cycle', 'Tell underdamped, critically damped and overdamped motion apart', 'Find how often evenly spaced bumps push the fork', 'Predict the speed where the bumps match the fork, and how damping and stiffness change it']),
+    act(ctx, 'gv-bm-1', 'Lesson 2 · damping and resonance', 'Damping and Resonance', objectives(ctx, ['Explain what damping does, and track the energy and amplitude left after each cycle', 'Tell underdamped, critically damped and overdamped motion apart', 'Find how often evenly spaced bumps push the fork', 'Predict the speed where the bumps match the fork, and how damping and stiffness change it']),
       Pa(HOOKS.bumps), facts(STUDY_FACT), units(ctx), facts(DAMP_FACT), wb(ctx, 'damping'), Qs(ctx, ['bm-damp-what', 'bm-no-damp']),
       explain('Worked example: a different damper', [`${N1(W.damp.E)} J, keeping ${Math.round(W.damp.keep * 100)}% each cycle, after ${W.damp.n} cycles.`, `${N1(W.damp.E)} × ${W.damp.keep.toFixed(2)}² = ${qt(energyAfterCycles(W.damp.E, W.damp.keep, W.damp.n), 'J')}.`], 'One factor per cycle: multiply, don’t subtract.'),
       Qs(ctx, ['bm-energy-left', 'bm-amp-left'])),
@@ -117,7 +117,7 @@ function bumpsPage(ctx) {
 function spokesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L3, vS = stringWaveSpeed(W.string.T, W.string.mu);
   const out = [
-    act(ctx, 'gv-sw-1', 'Lesson 3 · spoke song', 'Spoke Song', objectives(ctx, ['Name a wave’s wavelength, amplitude, frequency and period', 'Use v = fλ, and the speed on a string, v = √(T ÷ μ)', 'Tell transverse and longitudinal waves apart', 'Add waves where they meet', 'Find a spoke’s standing waves and their notes']),
+    act(ctx, 'gv-sw-1', 'Lesson 3 · wave properties', 'Wave Properties', objectives(ctx, ['Name a wave’s wavelength, amplitude, frequency and period', 'Use v = fλ, and the speed on a string, v = √(T ÷ μ)', 'Tell transverse and longitudinal waves apart', 'Add waves where they meet', 'Find a spoke’s standing waves and their notes']),
       Pa(HOOKS.spokes), facts(WAVE_FACT), units(ctx), wb(ctx, 'waveWords'), Qs(ctx, ['sw-parts', 'sw-amp', 'sw-period']), wb(ctx, 'waveTypes'), Qs(ctx, ['sw-type-spoke', 'sw-type-sound'])),
     act(ctx, 'gv-sw-2', 'Activity', 'Wave speed', wb(ctx, 'waveSpeed'),
       explain('Worked example: v = fλ', [`${W.wave.f} Hz with λ = ${N2(W.wave.lambda)} m.`, `v = ${W.wave.f} × ${N2(W.wave.lambda)} = ${qt(waveSpeed(W.wave.f, W.wave.lambda), 'm/s')}.`], 'Waves per second times the length of each.'),
@@ -144,7 +144,7 @@ const careers = () => el('div', { class: 'gv-careers' }, el('p', { class: 'ls-sm
 function buzzPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L4;
   const out = [
-    act(ctx, 'gv-fh-1', 'Lesson 4 · freehub', 'Freehub', objectives(ctx, ['Describe sound as a longitudinal pressure wave, and find its wavelength', 'Find a buzz’s pitch from clicks per second', 'Use the decibel scale, β = 10 log₁₀(I ÷ I₀)', 'Explain and calculate the Doppler shift as a rider passes']),
+    act(ctx, 'gv-fh-1', 'Lesson 4 · sound', 'Sound', objectives(ctx, ['Describe sound as a longitudinal pressure wave, and find its wavelength', 'Find a buzz’s pitch from clicks per second', 'Use the decibel scale, β = 10 log₁₀(I ÷ I₀)', 'Explain and calculate the Doppler shift as a rider passes']),
       Pa(HOOKS.buzz), facts(SOUND_FACT), units(ctx), wb(ctx, 'sound'),
       explain('Worked example: a wavelength', [`A ${W.lambda.f} Hz tone in ${V_SOUND} m/s air.`, `λ = ${V_SOUND} ÷ ${W.lambda.f} = ${qt(V_SOUND / W.lambda.f, 'm')}.`], 'Speed over frequency.'),
       Qs(ctx, ['fh-long', 'fh-vacuum', 'fh-lambda'])),
@@ -171,10 +171,10 @@ function buzzPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  bounce: [['gv-bn-1', 'Bounce'], ['gv-bn-2', 'Spring rate and sag'], ['gv-bn-3', 'Bounce bench'], ['gv-bn-4', 'Graphs and energy'], ['gv-bn-5', 'Knowledge check'], ['gv-bn-6', 'Independent practice']],
-  bumps: [['gv-bm-1', 'Bump Run'], ['gv-bm-2', 'Three kinds of damping'], ['gv-bm-3', 'Bump bench'], ['gv-bm-4', 'Knowledge check'], ['gv-bm-5', 'Independent practice']],
-  spokes: [['gv-sw-1', 'Spoke Song'], ['gv-sw-2', 'Wave speed'], ['gv-sw-3', 'Spoke bench'], ['gv-sw-4', 'Interference'], ['gv-sw-5', 'Knowledge check'], ['gv-sw-6', 'Independent practice']],
-  buzz: [['gv-fh-1', 'Freehub'], ['gv-fh-2', 'Freehub bench'], ['gv-fh-3', 'Decibels'], ['gv-fh-4', 'Pass bench'], ['gv-fh-5', 'Knowledge check'], ['gv-fh-6', 'Independent practice']]
+  bounce: [['gv-bn-1', 'Springs and Simple Harmonic Motion'], ['gv-bn-2', 'Spring rate and sag'], ['gv-bn-3', 'Bounce bench'], ['gv-bn-4', 'Graphs and energy'], ['gv-bn-5', 'Knowledge check'], ['gv-bn-6', 'Independent practice']],
+  bumps: [['gv-bm-1', 'Damping and Resonance'], ['gv-bm-2', 'Three kinds of damping'], ['gv-bm-3', 'Bump bench'], ['gv-bm-4', 'Knowledge check'], ['gv-bm-5', 'Independent practice']],
+  spokes: [['gv-sw-1', 'Wave Properties'], ['gv-sw-2', 'Wave speed'], ['gv-sw-3', 'Spoke bench'], ['gv-sw-4', 'Interference'], ['gv-sw-5', 'Knowledge check'], ['gv-sw-6', 'Independent practice']],
+  buzz: [['gv-fh-1', 'Sound'], ['gv-fh-2', 'Freehub bench'], ['gv-fh-3', 'Decibels'], ['gv-fh-4', 'Pass bench'], ['gv-fh-5', 'Knowledge check'], ['gv-fh-6', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -200,18 +200,18 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Springs and Simple Harmonic Motion'], ['L
 const FINAL_LABELS = Object.fromEntries(FINAL_IDS.map(id => [id, { prompt: `${STORY.final}, ${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][0]} (${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][1]}): ${finalQuestions(1)[id].ideas.map(i => IDEAS[i] || i).join(', ')}` }]));
 
 export const LAB = {
-  id: ID, title: 'Good Vibrations', eventPrefix: 'good-vibrations', rootClass: 'gv mtl dlp', noun: 'lab',
+  id: ID, title: 'Oscillations, Waves, and Sound', eventPrefix: 'good-vibrations', rootClass: 'gv mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 10 · Oscillations, Waves, and Sound',
-    lines: ['Good'], accent: 'Vibrations',
+    lines: ['Oscillations,'], accent: 'Waves, and Sound',
     lede: 'Bounce the fork. Hit the bumps. Pluck the spoke. Hear the hub.',
     body: `You’re the test technician at ${STORY.team} for a test day: one bike on the bench before it’s signed off. ${STORY.engineer}, the test engineer, wants to know how it moves: how far the fork sinks, how fast it bounces, which bumps set it off, and what the wheel sounds like. ${STORY.rider} rides. Four lessons, from a spring to the Doppler effect, and you finish with the ${STORY.report}.`,
     enter: 'Open the test bench →', back: 'Back to the test bench →',
-    meta: 'Four lessons (about 3 hours with the final and the Test Sheet) · a final with four rounds · the Test Sheet · progress saves on this device',
+    meta: 'Four lessons (about 3 hours with the final and the Unit 10 Report) · a final with four rounds · the Unit 10 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The test bench', hook: 'Four lessons, one bike. Each lesson earns a badge; all four unlock the final, Ride Tester.',
+  board: { title: 'The test bench', hook: 'Four lessons, one bike. Each lesson earns a badge; all four unlock the Unit 10 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: `${TEAM_NOTE} Also cited, not linked so that no brand is named: ${MAKER_REFS[0]}.`, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
   extension: { kicker: 'Your report', title: STORY.report, blurb: 'One printable page from your saved work: the fork, the bumps, the wheel, the sound, and your notes.', hook: `The sheet ${T} files before ${STORY.rider} rides.`, page: ctx => [ctx.card(null, null, testSheet(ctx, certificate(ctx.progress)))] },
@@ -219,7 +219,7 @@ export const LAB = {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
     title: STORY.final, blurb: 'A new bike on your own: twelve questions across the four lessons. Forces, times, frequencies, energies and speeds need their unit; decibels are a plain number.',
     hook: `${T} hands over a new set of numbers. Springs, bumps, spokes and sound: twelve questions, three from each lesson. Three significant figures where it isn’t exact.`,
-    lockedHook: `Complete all four lessons to unlock ${STORY.final}.`,
+    lockedHook: `Complete all four lessons to unlock the ${STORY.final}.`,
     doneShort: STORY.final, doneTitle: STORY.final,
     doneLede: 'You bounced the fork, found the bumps’ resonance, tuned the spoke and tracked the buzz past the bench.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,

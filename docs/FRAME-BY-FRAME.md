@@ -115,3 +115,14 @@ The owner re-runs `supabase/curriculum.sql`, `supabase/catalog.sql` and `supabas
 
 - **The lab:** `index.html`, `main.js`, `frame-by-frame.js`, `logic/model.js`, `logic/questions.js`, `logic/workbench.js`, `components/labs.js`, `components/sheet.js`, `styles/frame-by-frame.css`
 - **Tests:** `scripts/test-frame-by-frame.mjs` (190 checks, 17 of them for Addendum 1), `test-quantity.mjs` (54), `test-vec.mjs` (17), `test-kinematics.mjs` (36)
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
+
+- Lab: Frame by Frame → **Kinematics: The Science of Motion** (Physics Unit 2)
+- Lessons (badge = lesson name): Frame Count (Timekeeper) → Motion in One Dimension; The Graphs (Graph Reader) → Motion Graphs; Speed Up, Slow Down (Brake Zone) → Constant Acceleration and Free Fall; Arrows (Vector Ace) → Vectors; Air Time (Airtime) → Projectile Motion
+- Optional Engineer badge: Lead Analyst → Unit 2 Challenge
+- Final: Ride-Data Analyst → Unit 2 Final
+- Report: Run Report → Unit 2 Report
+- Links to other labs: Jump Lab → Projectile Motion Lab

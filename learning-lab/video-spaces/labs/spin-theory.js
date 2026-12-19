@@ -1,4 +1,4 @@
-// Media spaces in Spin Theory (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Rotation, Torque, and Mechanical Advantage (spin-theory, Ski) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'spin-theory', sport: 'ski', unit: 'rotation-and-torque',
   spaces: [

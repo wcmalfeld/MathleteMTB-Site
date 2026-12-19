@@ -15,7 +15,7 @@ import { ledger as barLedger } from '../../lesson-kit/energybars.js';
 export { G, barLedger };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const CREW = { park: 'Kettle Creek Bike Park', line: 'Line 2', lead: 'Jules Arden', first: 'Jules', report: 'Energy Ledger', rider: 'the crew’s test rider' };
+export const CREW = { park: 'Kettle Creek Bike Park', line: 'Line 2', lead: 'Jules Arden', first: 'Jules', report: 'Unit 4 Report', rider: 'the crew’s test rider' };
 // The disclaimers (spec B6, word for word).
 export const FICTION_NOTE = 'The bike park, its track, rider and numbers are fictional. Track sizes are within the UCI’s published racing range, and the race times are real results, used only to get a real speed.';
 export const PUMP_NOTE = 'Pumping is modeled simply, as work the rider adds each roller. Researchers use much more detailed models, and they’re still an active research topic.';

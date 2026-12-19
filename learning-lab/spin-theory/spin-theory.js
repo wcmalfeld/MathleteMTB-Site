@@ -6,7 +6,7 @@
 // the Lift Room. One question runs through both: what turns, how fast, and
 // what makes it turn faster or slower? Five lessons (a spin's rate, a pole
 // push and a pry bar, the lift's drive, balance, a spinning skier's moment of
-// inertia and angular momentum), then the Spin Sheet.
+// inertia and angular momentum), then the Unit 7 Report.
 //
 //   import { mount } from './spin-theory.js';
 //   mount(element, { studentId, storage, routing, backLink, courseLink, breadcrumb, onAttempt, onProgress, onComplete, onPage })
@@ -97,14 +97,14 @@ function seq(ctx, items, after = null) {
   return typeof h === 'string' ? [Q(ctx, h), ...seq(ctx, t, h)] : [h, ...seq(ctx, t, null)];
 }
 
-// ================================================================ Lesson 1: Spin Count
+// ================================================================ Lesson 1: Rotational Motion
 function spinPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), P = ctx.progress;
   const compare = ctx.live(() => (answered(P, 'sc-rpm') && answered(P, 'sc-bull-rpm')
     ? ctx.note('key', 'who’s spinning faster?', `The skier: 90.0 rpm in the 1080, against the bullwheel’s ${N(RPM_BW)} rpm. The bullwheel turns slowly, but its big radius moves the rope fast.`)
     : el('p', { class: 'ls-small spt-wait' }, 'Answer the rpm questions for the skier and the bullwheel below, and the comparison appears here.')));
   const out = [
-    act(ctx, 'spt-sc-1', 'Lesson 1 · spin count', 'Spin Count', objectives(ctx, ['Switch a spin’s size between degrees, turns and radians', 'Find a spin rate from the rotation and the airtime, and convert it between rev/s, degrees per second, rad/s and rpm', 'Use v = ωr to link a bullwheel’s spin to the rope’s speed', 'Find a bullwheel’s angular acceleration at start-up, α = Δω ÷ Δt, and the rope’s acceleration, a = αr']),
+    act(ctx, 'spt-sc-1', 'Lesson 1 · rotational motion', 'Rotational Motion', objectives(ctx, ['Switch a spin’s size between degrees, turns and radians', 'Find a spin rate from the rotation and the airtime, and convert it between rev/s, degrees per second, rad/s and rpm', 'Use v = ωr to link a bullwheel’s spin to the rope’s speed', 'Find a bullwheel’s angular acceleration at start-up, α = Δω ÷ Δt, and the rope’s acceleration, a = αr']),
       Pa(HOOKS.spin), park(), facts(SPIN_FACT), facts(AIR_FACT), notes(COACH_NOTE, STUDY_NOTE), units(ctx), wb(ctx, 'angles'), wb(ctx, 'rates')),
     act(ctx, 'spt-sc-2', 'Activity', 'The spin counter',
       predict(ctx, 'faster', { prompt: `Which turns more times per minute: the test skier in a 1080, or the Park Chair’s bullwheel?`,
@@ -123,11 +123,11 @@ function spinPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 2: Pole Plant
+// ================================================================ Lesson 2: Torque and Levers
 function torquePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'spt-pp-1', 'Lesson 2 · pole plant', 'Pole Plant', objectives(ctx, ['Calculate a torque, τ = rF sin θ', 'Explain and calculate how the torque from a pole push changes with the pole’s angle', 'Find a lever’s mechanical advantage and what it costs in distance']),
+    act(ctx, 'spt-pp-1', 'Lesson 2 · torque and levers', 'Torque and Levers', objectives(ctx, ['Calculate a torque, τ = rF sin θ', 'Explain and calculate how the torque from a pole push changes with the pole’s angle', 'Find a lever’s mechanical advantage and what it costs in distance']),
       Pa(HOOKS.torque), park(), units(ctx), wb(ctx, 'torque'), wb(ctx, 'angle')),
     act(ctx, 'spt-pp-2', 'Activity', 'The pole bench and the pry bar',
       predict(ctx, 'half', { prompt: 'The same straight-down push on a pole leaning 30° from vertical, compared with the pole at right angles to the push. The torque is…',
@@ -144,11 +144,11 @@ function torquePage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 3: Lift Room
+// ================================================================ Lesson 3: Gearboxes and Lift Drives
 function drivePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'spt-ld-1', 'Lesson 3 · lift room', 'Lift Room', objectives(ctx, ['Calculate a gearbox’s ratio and say what it does to speed and torque', 'Follow rotation from motor to gearbox to bullwheel to find the rope’s speed, or the motor’s rpm', 'Find the pull on the rope from the power and speed, and the torque at the bullwheel and at the motor', 'Choose a gear ratio for a lift drive, or none at all, and explain the trade-off between torque and speed', 'Use ω in rad/s with P = τω to link a drive’s power, torque and spin rate']),
+    act(ctx, 'spt-ld-1', 'Lesson 3 · gearboxes and lift drives', 'Gearboxes and Lift Drives', objectives(ctx, ['Calculate a gearbox’s ratio and say what it does to speed and torque', 'Follow rotation from motor to gearbox to bullwheel to find the rope’s speed, or the motor’s rpm', 'Find the pull on the rope from the power and speed, and the torque at the bullwheel and at the motor', 'Choose a gear ratio for a lift drive, or none at all, and explain the trade-off between torque and speed', 'Use ω in rad/s with P = τω to link a drive’s power, torque and spin rate']),
       Pa(HOOKS.drive), park(), facts(LIFT_FACT), facts(DIRECT_FACT), notes(LIFT_NOTE), units(ctx), wb(ctx, 'ratio'), wb(ctx, 'power')),
     act(ctx, 'spt-ld-2', 'Activity', 'The drive bench',
       predict(ctx, 'swap', { prompt: `Keep the motor’s speed and swap the ${RATIO} : 1 gearbox for a 60 : 1. The rope will…`,
@@ -169,11 +169,11 @@ function drivePage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 4: Balance Point
+// ================================================================ Lesson 4: Static Equilibrium
 function balancePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'spt-bl-1', 'Lesson 4 · balance point', 'Balance Point', objectives(ctx, ['Use ΣF = 0 and Στ = 0 for a bullwheel turning steadily and for a skier standing still', 'Find how a skier’s weight is shared between the front and back of their skis', 'Find the hardest slowdown before a model skier tips forward, and explain how a slope changes it']),
+    act(ctx, 'spt-bl-1', 'Lesson 4 · static equilibrium', 'Static Equilibrium', objectives(ctx, ['Use ΣF = 0 and Στ = 0 for a bullwheel turning steadily and for a skier standing still', 'Find how a skier’s weight is shared between the front and back of their skis', 'Find the hardest slowdown before a model skier tips forward, and explain how a slope changes it']),
       Pa(HOOKS.balance), park(), notes(LIFT_NOTE, STANCE_NOTE), units(ctx), wb(ctx, 'equilibrium'), wb(ctx, 'loads'), wb(ctx, 'tipping')),
     act(ctx, 'spt-bl-2', 'Activity', 'The balance bench',
       predict(ctx, 'slope', { prompt: 'Facing down a 30° slope, the hardest slowdown before the model skier tips forward is… compared with flat snow.',
@@ -191,11 +191,11 @@ function balancePage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 5: Spin Lab
+// ================================================================ Lesson 5: Rotational Inertia and Angular Momentum
 function inertiaPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'spt-in-1', 'Lesson 5 · spin lab', 'Spin Lab', objectives(ctx, ['Explain moment of inertia, and find a ski’s about a spin axis with the parallel-axis term', 'Calculate a spinning skier’s rotational kinetic energy, and explain why it rises when they pull in', 'Use L = Iω, and its conservation, to explain spinning faster with arms in', 'Weigh claims about why a skier spins faster when they pull their arms in']),
+    act(ctx, 'spt-in-1', 'Lesson 5 · rotational inertia and angular momentum', 'Rotational Inertia and Angular Momentum', objectives(ctx, ['Explain moment of inertia, and find a ski’s about a spin axis with the parallel-axis term', 'Calculate a spinning skier’s rotational kinetic energy, and explain why it rises when they pull in', 'Use L = Iω, and its conservation, to explain spinning faster with arms in', 'Weigh claims about why a skier spins faster when they pull their arms in']),
       Pa(HOOKS.inertia), park(), notes(COACH_NOTE, SKI_NOTE), facts(EQUIP_FACT), units(ctx), wb(ctx, 'axes'), wb(ctx, 'inertia'), wb(ctx, 'momentum'), wb(ctx, 'energy')),
     act(ctx, 'spt-in-2', 'Activity', 'The spin bench',
       predict(ctx, 'pullin', { prompt: 'The test skier pulls their arms in mid-spin. Their spin rate…',
@@ -217,11 +217,11 @@ function inertiaPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  spin: [['spt-sc-1', 'Spin Count'], ['spt-sc-2', 'Spin counter'], ['spt-sc-3', 'The bullwheel'], ['spt-sc-4', 'Knowledge check'], ['spt-sc-5', 'Independent practice']],
-  torque: [['spt-pp-1', 'Pole Plant'], ['spt-pp-2', 'Pole bench'], ['spt-pp-3', 'Pry bar'], ['spt-pp-4', 'Knowledge check'], ['spt-pp-5', 'Independent practice']],
-  drive: [['spt-ld-1', 'Lift Room'], ['spt-ld-2', 'Drive bench'], ['spt-ld-3', 'Losses and choices'], ['spt-ld-4', 'Drive Sheet'], ['spt-ld-5', 'Knowledge check'], ['spt-ld-6', 'Independent practice']],
-  balance: [['spt-bl-1', 'Balance Point'], ['spt-bl-2', 'Balance bench'], ['spt-bl-3', 'Knowledge check'], ['spt-bl-4', 'Independent practice']],
-  inertia: [['spt-in-1', 'Spin Lab'], ['spt-in-2', 'Spin bench'], ['spt-in-3', 'Claims and a flip'], ['spt-in-4', 'Knowledge check'], ['spt-in-5', 'Independent practice']]
+  spin: [['spt-sc-1', 'Rotational Motion'], ['spt-sc-2', 'Spin counter'], ['spt-sc-3', 'The bullwheel'], ['spt-sc-4', 'Knowledge check'], ['spt-sc-5', 'Independent practice']],
+  torque: [['spt-pp-1', 'Torque and Levers'], ['spt-pp-2', 'Pole bench'], ['spt-pp-3', 'Pry bar'], ['spt-pp-4', 'Knowledge check'], ['spt-pp-5', 'Independent practice']],
+  drive: [['spt-ld-1', 'Gearboxes and Lift Drives'], ['spt-ld-2', 'Drive bench'], ['spt-ld-3', 'Losses and choices'], ['spt-ld-4', 'Drive Sheet'], ['spt-ld-5', 'Knowledge check'], ['spt-ld-6', 'Independent practice']],
+  balance: [['spt-bl-1', 'Static Equilibrium'], ['spt-bl-2', 'Balance bench'], ['spt-bl-3', 'Knowledge check'], ['spt-bl-4', 'Independent practice']],
+  inertia: [['spt-in-1', 'Rotational Inertia and Angular Momentum'], ['spt-in-2', 'Spin bench'], ['spt-in-3', 'Claims and a flip'], ['spt-in-4', 'Knowledge check'], ['spt-in-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -231,7 +231,7 @@ const HOOKS = {
   torque: `On the flat by the kicker, the test skier pushes on a pole. ${CREW.first}: “Push straight down a pole that’s standing straight up: nothing swings. Lean it, and the same push swings it. Why?” In the Lift Room, ${CREW.sol} lifts a steel cover plate with one hand on a long bar.`,
   drive: `${CREW.sol} opens the drive station. “The motor spins fast and gives a small torque. The bullwheel turns slowly and needs a huge one. The gearbox in between trades one for the other. Some lifts don’t have a gearbox at all (F14, F15). Work out what each choice asks of the motor.”`,
   balance: `${CREW.sol}: “All day the motor pushes on the bullwheel, and it never speeds up. Why not?” ${CREW.first}, back at the park: “Same question for the test skier standing on the deck. Nothing moves, so every force and every torque balances. Until it doesn’t.”`,
-  inertia: `${CREW.first} slows the 1080 clip down. “Watch the arms. Wide at takeoff, then pulled in, and the spin speeds up. Nobody pushed them. And with skis on, it’s slower than it would be without. Soft Landings showed a spin can’t change the path. So what can it change?”`
+  inertia: `${CREW.first} slows the 1080 clip down. “Watch the arms. Wide at takeoff, then pulled in, and the spin speeds up. Nobody pushed them. And with skis on, it’s slower than it would be without. Unit 5 showed a spin can’t change the path. So what can it change?”`
 };
 const PAGES = { spin: spinPage, torque: torquePage, drive: drivePage, balance: balancePage, inertia: inertiaPage };
 // Lesson 3 also needs one Drive Sheet (A9).
@@ -248,33 +248,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Rotational Motion', ['f-sc-rate', 'f-sc-o
   ['Lesson 3', 'Gearboxes and Lift Drives', ['f-ld-rpm', 'f-ld-torque', 'f-ld-choice']], ['Lesson 4', 'Static Equilibrium', ['f-bl-front', 'f-bl-drive', 'f-bl-po']], ['Lesson 5', 'Rotational Inertia and Angular Momentum', ['f-in-par', 'f-in-ke', 'f-in-pull']]];
 
 export const LAB = {
-  id: ID, title: 'Spin Theory', eventPrefix: 'spin-theory', rootClass: 'spt mtl dlp', noun: 'lab', brand: 'Ski',
+  id: ID, title: 'Rotation, Torque, and Mechanical Advantage', eventPrefix: 'spin-theory', rootClass: 'spt mtl dlp', noun: 'lab', brand: 'Ski',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete Ski · Physics · Unit 7 · Rotation, Torque, and Mechanical Advantage',
-    lines: ['Spin'], accent: 'Theory',
+    lines: ['Rotation, Torque,'], accent: 'and Mechanical Advantage',
     lede: 'Count the spin. Push the pole. Open the drive. Find the balance. Pull in.',
     body: `${CREW.lead}, the crew lead at ${CREW.park}, has one question for you, the crew’s new spin analyst: “A skier gets about two seconds in the air. How fast do they have to turn to finish a 1080? Why do they spin faster when they pull their arms in, and slower with skis on? And what does all that turning have in common with the chairlift that carried them up?” ${CREW.lift}, the lift maintenance lead, opens the Park Chair’s drive station for the second half. Five lessons, then the ${CREW.sheet}.`,
     enter: 'Open the spin clip →', back: 'Back to the spin clip →',
-    meta: 'Five lessons (about 4½ hours with the final and the Spin Sheet) · a final with four rounds · the Spin Sheet · progress saves on this device',
+    meta: 'Five lessons (about 4½ hours with the final and the Unit 7 Report) · a final with four rounds · the Unit 7 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The crew hut', hook: 'Five lessons, two places: the big-air kicker and the Lift Room. Each lesson earns a badge; all five unlock the final, Spin Analyst.',
+  board: { title: 'The crew hut', hook: 'Five lessons, two places: the big-air kicker and the Lift Room. Each lesson earns a badge; all five unlock the Unit 7 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: `${FICTION_NOTE} ${SOURCES_NOTE}`, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id], ...(REQUIRES[m.id] || {}) })),
-  extension: { kicker: 'Your report', title: 'Spin Sheet', blurb: 'One printable page from your saved work: the 1080, the Park Chair’s drive, your Drive Sheet, balance, the Spin Lab and your notes for the crew.', hook: `The sheet ${CREW.first} and ${CREW.sol} take to the crew.`, page: ctx => [ctx.card(null, null, spinSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 7 Report', blurb: 'One printable page from your saved work: the 1080, the Park Chair’s drive, your Drive Sheet, balance, rotational inertia and your notes for the crew.', hook: `The sheet ${CREW.first} and ${CREW.sol} take to the crew.`, page: ctx => [ctx.card(null, null, spinSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Spin Analyst', blurb: 'New spins, pushes, drives and balances on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
+    title: 'Unit 7 Final', blurb: 'New spins, pushes, drives and balances on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
     hook: `${CREW.first} and ${CREW.sol} hand over a new set of numbers. Spin rates, torques, drives, balance and spinning bodies: three questions from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all five lessons to unlock Spin Analyst.',
-    doneShort: 'Spin Analyst', doneTitle: 'Spin Analyst',
-    doneLede: `You counted the spin, pushed the pole, opened the drive, found the balance and pulled in. Careers that use this: lift technicians, mechanical engineers and coaches (see the Spin Sheet).`,
+    lockedHook: 'Complete all five lessons to unlock the Unit 7 Final.',
+    doneShort: 'Unit 7 Final', doneTitle: 'Unit 7 Final',
+    doneLede: `You counted the spin, pushed the pole, opened the drive, found the balance and pulled in. Careers that use this: lift technicians, mechanical engineers and coaches (see the Unit 7 Report).`,
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Spin Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 7 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), notes(COACH_NOTE, LIFT_NOTE, SKI_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Spin Sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 7 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -283,7 +283,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Fluids, Pressure, and Hydraulics.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Spin Sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 7 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => { const v = P.getData(k, null); return v !== null && !(Array.isArray(v) && !v.length); }).map(([, n]) => n), slips: slipCounts(P), driveSheets: (P.getData('driveSheets', []) || []).length }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ['Drive Sheets filled', String(s.driveSheets || 0)], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]

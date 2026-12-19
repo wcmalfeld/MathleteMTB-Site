@@ -66,3 +66,20 @@ It also covers the B7.3 unit checks, the upright spins, the answer leaks, the sk
 ## Setup SQL (the owner approves, then run in order)
 
 `supabase/curriculum.sql`, `supabase/catalog.sql`, `supabase/rewards.sql`, `supabase/mistakes.sql`.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name (the Ski wording where Mathlete Ski has its own), and badges, finals and reports plain names. Ids, routes, question ids and storage keys are unchanged; the setting (the Lift Room, the Park Chair, the Drive Sheet worksheet, Marlo and Sol) is kept.
+
+| | Old | New |
+|---|---|---|
+| Lab | Spin Theory | Rotation, Torque, and Mechanical Advantage |
+| Lesson 1 (and badge) | Spin Count (Rev Counter) | Rotational Motion |
+| Lesson 2 (and badge) | Pole Plant (Lever Hand) | Torque and Levers |
+| Lesson 3 (and badge) | Lift Room (Drive Reader) | Gearboxes and Lift Drives |
+| Lesson 4 (and badge) | Balance Point (Balance Keeper) | Static Equilibrium |
+| Lesson 5 (and badge) | Spin Lab (Spin Theorist) | Rotational Inertia and Angular Momentum |
+| Final | Spin Analyst | Unit 7 Final |
+| Report | Spin Sheet | Unit 7 Report |
+
+The lesson item bl-weight's "(Soft Landings’ model)" now reads "(the Unit 5 lab’s model)"; scripts/test-spin-theory.mjs applies that one swap to the spec's A7 prompt before its word-for-word check.

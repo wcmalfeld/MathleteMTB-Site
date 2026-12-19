@@ -72,9 +72,9 @@ ok('Slope components: 80 kg on 10°', near(Q['slope-components'].fields[0].answe
 ok('Lab question: (200 − 40) ÷ 80 = 2.0', near(Q['lab-accel'].answer, 2));
 ok('Knowledge check Q7: 784.8 N', near(Q['kc-7'].answer, 784.8));
 const k8 = Q['kc-8'].fields;
-ok('Knowledge check Q8 fields match the Force Lab model', near(k8[0].answer, q8.gravityParallel) && near(k8[1].answer, q8.netForce) && near(k8[2].answer, q8.acceleration));
+ok('Knowledge check Q8 fields match the Force Simulator model', near(k8[0].answer, q8.gravityParallel) && near(k8[1].answer, q8.netForce) && near(k8[2].answer, q8.acceleration));
 const f8 = Q['final-calc'].fields;
-ok('Final challenge fields match the Force Lab model', near(f8[0].answer, fc.gravityParallel) && near(f8[1].answer, fc.netForce) && near(f8[2].answer, fc.acceleration));
+ok('Final challenge fields match the Force Simulator model', near(f8[0].answer, fc.gravityParallel) && near(f8[1].answer, fc.netForce) && near(f8[2].answer, fc.acceleration));
 const choices = Object.entries(Q).filter(([, q]) => q.type === 'choice' && q.options);
 ok('Every multiple-choice question has exactly one right answer and feedback on every option', choices.every(([, q]) => q.options.filter(o => o.correct).length === 1 && q.options.every(o => o.feedback)), choices.filter(([, q]) => q.options.filter(o => o.correct).length !== 1).map(([id]) => id));
 ok('PRD 10.1: the knowledge check has 8 questions, with the PRD’s right answers', L.CHECK_IDS.length === 8 &&

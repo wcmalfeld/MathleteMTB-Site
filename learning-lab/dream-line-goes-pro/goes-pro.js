@@ -178,7 +178,7 @@ function formulaPage(ctx) {
       Q(ctx, 'sp-s-form'), Q(ctx, 'sp-s'), Q(ctx, 'sp-p'), Q(ctx, 'sp-t-form'), Q(ctx, 'sp-t'), Q(ctx, 'sp-parts'), sim('Rear shock: stroke, compression and sag', shockTool(ctx))),
     act(ctx, 'gp-f-4', 'Activity 4', 'The Formula Rearrangement Studio',
       Pa('Pick a formula and the letter you want, then choose each operation. The traditional step-by-step working stays on screen, and a numeric check confirms the result.'),
-      sim('Formula Garage', rearrangeStudio(ctx)), Q(ctx, 'st-l-form')),
+      sim('Formula rearranging studio', rearrangeStudio(ctx)), Q(ctx, 'st-l-form')),
     knowledgeCheck(ctx, 'formula'),
     act(ctx, 'gp-f-5', 'Activity 5', 'Engineering formula assessment', Pa('New situations: choose the formula, rearrange it, substitute, and calculate with units.'), practiceBox()),
     badgeNote(ctx, 'formula')
@@ -233,7 +233,7 @@ function openPark(ctx) {
       el('div', { class: 'dl-finished-map' }, parkMap(park, { label: `${park.name}: ${X.env}, ${X.features} features` })),
       el('div', { class: 'dl-finished-side' },
         el('div', { class: 'ls-field ls-field--wide' }, el('label', { for: 'gp-project-name' }, 'Engineering project name'), nameIn),
-        el('p', { class: 'ls-small' }, PROJECT.fromUnit1 ? 'Your park from The Dream Line Project.' : 'A starter project (design your own in The Dream Line Project and it appears here).'),
+        el('p', { class: 'ls-small' }, PROJECT.fromUnit1 ? 'Your park from Unit 1, Foundations of Algebra.' : 'A starter project (design your own in Unit 1, Foundations of Algebra, and it appears here).'),
         el('dl', { class: 'ms-stats dl-park-stats' }, [['Environment', X.env], ['Features', String(X.features)], ['Build plan', X.plan.total + ' crew-hours'], ['Stages complete', `${earned.size} of 5`]].map(([k, v]) => el('div', null, el('dt', null, k), el('dd', null, v)))),
         el('p', { class: 'dl-plan-eq' }, X.plan.expression),
         el('p', { class: 'ls-kicker' }, 'Engineering results'),
@@ -264,7 +264,7 @@ function boardExtra(ctx) {
   const P = ctx.progress;
   return el('div', null,
     projectMini(ctx, { kicker: PROJECT.fromUnit1 ? 'Your park, brought forward from Unit 1' : 'Your starter project' }),
-    PROJECT.fromUnit1 ? null : el('p', { class: 'ls-small gp-unit1' }, 'Haven’t designed a park yet? ', el('a', { href: '../dream-line-project/#board' }, 'Build one in The Dream Line Project'), ' and it will appear here. You don’t need it to do this unit.'),
+    PROJECT.fromUnit1 ? null : el('p', { class: 'ls-small gp-unit1' }, 'Haven’t designed a park yet? ', el('a', { href: '../dream-line-project/#board' }, 'Build one in Unit 1, Foundations of Algebra'), ' and it will appear here. You don’t need it to do this unit.'),
     sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS }));
 }
 
@@ -299,38 +299,38 @@ export function keepEarlierBadges(P) {
 }
 
 export const LAB = {
-  id: ID, title: 'The Dream Line Goes Pro', eventPrefix: 'goespro', rootClass: 'dgp dlp', noun: 'lab',
+  id: ID, title: 'Solving Equations and Inequalities', eventPrefix: 'goespro', rootClass: 'dgp dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Unit 2: Solving Equations and Inequalities',
-    lines: ['The Dream', 'Line Goes'], accent: 'Pro',
+    lines: ['Solving Equations'], accent: 'and Inequalities',
     lede: 'Your dream park is designed. Your feature list is ready. Now it’s time to make it work.',
     body: 'You’ve been hired as the lead engineer responsible for turning this dream into a functioning mountain bike playground. You’ll need to dial in suspension, solve engineering problems, compare construction plans, rearrange real MTB formulas and manage the project’s limits. Let’s get this park ready to open.',
     enter: 'Enter the engineering workshop →', back: 'Back to the workshop →',
-    meta: 'Engineer it. Dial it. Optimize it. · 40–55 minutes · five stages and a final certification · progress saves on this device',
+    meta: '40–55 minutes · five stages and the Unit 2 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'The engineering workshop', hook: 'Five stages, from the setup garage to opening day. Each earns a badge; all five unlock the Final Park Engineer Certification.',
+    title: 'The engineering workshop', hook: 'Five stages, from one-step equations to inequalities. Each earns a badge; all five unlock the Unit 2 Final.',
     extra: ctx => boardExtra(ctx), refsNote: FICTION_NOTE + ' ' + SAG_NOTE, refs: REFS
   },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => P.getData(KEPT, []).includes(m.id) })),
   migrate: keepEarlierBadges,
   extension: {
-    kicker: 'Your park', title: 'Open your Dream Line',
+    kicker: 'Your park', title: 'Unit 2 Report',
     blurb: 'Your engineered park: the design, the calculations, the approved plan and your badges.',
     hook: 'The park you designed is now engineered, costed and approved. Name the project and sum up how you got it here.',
     page: ctx => [ctx.card(null, null, openPark(ctx))]
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Final Park Engineer Certification', blurb: 'Ten new questions, two per topic, on your own. Show your working.',
+    title: 'Unit 2 Final', blurb: 'Ten new questions, two per topic, on your own. Show your working.',
     hook: 'Equations, formulas and limits, in new situations. Only answers right on your first attempt count toward certification (hints are fine). Your working is saved with your answers for your tutor to review.',
-    lockedHook: 'Earn all five stage badges to unlock the Final Park Engineer Certification.',
-    doneShort: 'Certified park engineer', doneTitle: 'Certified park engineer',
+    lockedHook: 'Earn all five stage badges to unlock the Unit 2 Final.',
+    doneShort: 'Unit 2 Final passed', doneTitle: 'Unit 2 Final passed',
     doneLede: 'You uncovered missing measurements with inverse operations, planned construction with multi-step equations, compared designs, rearranged real MTB formulas, and kept the project within its limits.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 2 Final' }); return [
       projectMini(ctx, { kicker: 'The project you’re certifying', badges: false }),
       card('Part A', 'One-step equations', A('fa-solve'), A('fa-check')),
       card('Part B', 'Multi-step equations', A('fb-build'), A('fb-solve')),
@@ -340,7 +340,7 @@ export const LAB = {
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Linear Relationships, where these equations become lines on a graph.', retryLabel: 'Retry certification',
+    nextUnit: 'Next in Algebra 1: Unit 3, Linear Relationships, where these equations become lines on a graph.', retryLabel: 'Retry certification',
     park: projectMini(ctx, { kicker: 'Your engineered park' }), buttons: { view: ['View my engineered park', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], project: { fromUnit1: PROJECT.fromUnit1, features: projectSummary(PROJECT.park).features, approved: P.getData('approved', null) }, rearranged: (P.getData('studio', { done: [] }).done || []).length }),

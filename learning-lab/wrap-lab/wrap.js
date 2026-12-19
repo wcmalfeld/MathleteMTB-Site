@@ -129,7 +129,7 @@ const SECTIONS = {
   cutsheet: [['wr-c-1', 'Greatest common factor'], ['wr-c-2', 'More complex GCFs'], ['wr-c-3', 'Grouping'], ['wr-c-4', 'Grouping workshop'], ['wr-c-5', 'Check the pattern'], ['wr-c-6', 'More cut sheets']],
   reverse: [['wr-r-1', 'Recover dimensions'], ['wr-r-2', 'Factor pair finder'], ['wr-r-3', 'Leading coefficients'], ['wr-r-4', 'Perfect squares'], ['wr-r-5', 'Differences of squares'], ['wr-r-6', 'Reverse engineering'], ['wr-r-7', 'More panels']]
 };
-const WRITTEN = { 'explain-kit': 'Why the negative is distributed', 'cert-explain': 'Certification: why multiplying back checks a factorization' };
+const WRITTEN = { 'explain-kit': 'Why the negative is distributed', 'cert-explain': 'Unit 7 Final: why multiplying back checks a factorization' };
 const KINDS = questionKinds();
 const HOOKS = {
   design: 'You’re the lead pattern designer: classify the panel cards, combine panel areas and work out the film that’s left.',
@@ -154,40 +154,40 @@ function slipCounts(P) {
 }
 
 export const LAB = {
-  id: ID, title: 'Wrap Lab', eventPrefix: 'wraplab', rootClass: 'wrp mtl dlp', noun: 'lab',
+  id: ID, title: 'Polynomials and Factoring', eventPrefix: 'wraplab', rootClass: 'wrp mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Polynomials and Factoring',
-    lines: ['Wrap'], accent: 'Lab',
+    lines: ['Polynomials and'], accent: 'Factoring',
     lede: 'Design it. Expand it. Factor it. Make it yours.',
     body: 'Welcome to TrailSkin Studio. You’ve been hired to help create custom frame protection kits for some of the coolest mountain bikes on the planet. Your customers want bikes that look incredible and stay protected from scratches, rock strikes and trail abrasion. You’ll design the protective panels, work with the material dimensions, optimize your cut sheets and discover the mathematics behind the patterns: from an empty bike frame to a finished custom protection kit. Let’s get designing.',
     enter: 'Enter the design studio →', back: 'Back to the design studio →',
-    meta: 'The Custom MTB Frame Protection Studio · 40–55 minutes · four stages and the Custom Frame Designer Certification · progress saves on this device',
+    meta: '40–55 minutes · four stages and the Unit 7 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The design studio', hook: 'Four stages, one custom kit. Each earns a badge; all four unlock the Custom Frame Designer Certification.',
+  board: { title: 'The design studio', hook: 'Four stages, one custom kit. Each earns a badge; all four unlock the Unit 7 Final.',
     extra: ctx => el('div', null, designStudio(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: MODEL_NOTE + ' ' + PHOTO_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
-  extension: { kicker: 'Your kit', title: 'Custom MTB Armor Blueprint', blurb: 'Your bike, coverage and pattern, with the polynomial areas, expansions, factorizations and material summary.', hook: 'Name your kit and see the whole design, maths included.', page: ctx => [ctx.card(null, null, blueprint(ctx, MISSION_LIST, certified(ctx.progress)))] },
+  extension: { kicker: 'Your kit', title: 'Unit 7 Report', blurb: 'Your bike, coverage and pattern, with the polynomial areas, expansions, factorizations and material summary.', hook: 'Name your kit and see the whole design, maths included.', page: ctx => [ctx.card(null, null, blueprint(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Custom Frame Designer Certification', blurb: 'Twelve new questions across all four topics, on your own.',
+    title: 'Unit 7 Final', blurb: 'Twelve new questions across all four topics, on your own.',
     hook: 'A new customer, new panels: classify, combine, expand, factor, and recover dimensions. Multiply back to check.',
-    lockedHook: 'Earn all four stage badges to unlock the Custom Frame Designer Certification.',
-    doneShort: 'Certified frame designer', doneTitle: 'Certified MTB Frame Designer',
+    lockedHook: 'Earn all four stage badges to unlock the Unit 7 Final.',
+    doneShort: 'Unit 7 Final passed', doneTitle: 'Unit 7 Final: passed',
     doneLede: 'You classified, combined and subtracted panel areas, expanded graphics with the area model, optimized cut sheets by factoring, and recovered panel dimensions from their area polynomials.',
     notYet: x => `${x.right} of ${x.total} right this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 7 Final' }); return [
       card('Part A', 'Adding and subtracting polynomials', A('fa-class'), A('fa-add'), A('fa-sub')),
       card('Part B', 'Multiplying polynomials', A('fb-mono'), A('fb-bin'), A('fb-poly')),
       card('Part C', 'Factoring expressions', A('fc-gcf'), A('fc-group')),
       card('Part D', 'Factoring quadratics', A('fd-monic'), A('fd-nonmonic'), A('fd-special'), A('fd-prime'),
         writtenResponse(ctx, 'cert-explain', { prompt: 'In a sentence or two: how does multiplying back prove a factorization is right?', sample: 'Factoring and multiplying undo each other, so if the factors multiply back to exactly the original polynomial, they are a correct factorization; if any term differs, something is wrong.' })),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Custom MTB Armor Blueprint →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 7 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Quadratic functions and equations.', park: null, retryLabel: 'Retry certification', buttons: { view: ['View my custom kit', '#extension'] } }) },
+    nextUnit: 'Next in Algebra 1: Quadratic functions and equations.', park: null, retryLabel: 'Retry the Unit 7 Final', buttons: { view: ['View the Unit 7 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], kit: (P.getData('studio', {}) || {}).kit || null, zones: ((P.getData('studio', {}) || {}).zones || ['top', 'down']).length, slips: slipCounts(P) }),
   stats: s => [['Badges', `${(s.badges || []).length} of 4`], ['Zones covered', `${s.zones || 0} of 6`], ['Sign-distribution slips', String((s.slips || {}).sign || 0)], ['Multiplication slips', String((s.slips || {}).multiply || 0)], ['GCF slips', String((s.slips || {}).gcf || 0)], ['Factoring slips', String((s.slips || {}).factoring || 0)]]

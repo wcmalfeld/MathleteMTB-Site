@@ -100,3 +100,16 @@ The real-Chrome run-through (32 checks) covered:
 - reload
 - phone width on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit title, lessons their topic names, and badges, finals and reports plain names. Display text only; ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Ride Systems Lab → Functions (opening heading "The Ride Systems Lab" → "Functions")
+- Mission 1: Read the trail → Function Notation
+- Mission 2: The gearbox lab → Composite Functions
+- Mission 3: Transform the trail → Transformations of Functions
+- Mission 4: Reverse the ride → Domain, Range and Inverse Functions
+- Final: Engineer the Ride → Unit 2 Final (done label "Ride systems engineer" → "Unit 2 Final passed")
+- Report: Lab report → Unit 2 Report
+- Breadcrumb: the topic link now reads Function Notation (it links to that topic page).

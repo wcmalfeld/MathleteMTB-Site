@@ -118,3 +118,12 @@ The real-Chrome run-through passed **52/52**. It covered:
 - phone width on every page
 
 After the shared changes, Frame the Line (49), Map the Line (39), Unit 1 (57), Unit 2 (46) and the 10-lab smoke test were re-run, along with their unit suites. All pass.
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner, 2026-12-18). Ids, routes, question ids and the gameId `uplift` are unchanged. “Uplift” as the shuttle service in the story (Uplift Operations department, uplift break-even challenge) stays.
+
+- Lab: Uplift (the Ultimate Bike Park Operations Challenge) → **Systems of Equations**
+- Stages (title, short name and badge): The Uplift Showdown / Uplift Strategist → **Graphing Systems**; Build the Rental Fleet / Fleet Manager → **Substitution**; Stock the Workshop / Workshop Commander → **Elimination**; Run the Mountain / Mountain Operations Director → **Applications of Systems**
+- Final: Mountain Operations Certification (“Certified Bike Park Operations Director”) → **Unit 5 Final** (“Unit 5 Final passed”)
+- Report: Opening Day Command Center → **Unit 5 Report**

@@ -24,9 +24,9 @@ export function trailUseBrief(ctx, cert) {
   const wd = K.summary(L.weekdays), we = K.summary(L.weekends);
   return el('article', { class: 'thc-brief' },
     el('div', { class: 'thc-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, from your own work: your written answers, the survey tables, your bin width and your decisions. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print the Trail Use Brief', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 1 Report', () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.org} · data volunteer`), el('h2', { class: 'ls-h2' }, `${STORY.brief}: how busy is ${STORY.site} on a typical day?`),
-      el('p', { class: 'ls-small' }, `For ${STORY.manager}. `, cert ? `${STORY.final}: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, `For ${STORY.manager}. `, cert ? `${STORY.final}: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('div', { class: 'thc-brief-grid' },
       section(1, 'The question', words(P, 'l-write'), el('p', { class: 'ls-small' }, 'Data: a counter’s log of passes per day at North Gate, 28 days (the individuals are days), inside a 101-day season, and visitor surveys at North Gate and Mill Creek (the individuals are visitors).')),
       section(2, 'Who visits', tbl(['Main activity', 'North Gate %', 'Mill Creek %'], KINDS.map((k, i) => [k, R(pct(NORTH[i], N_TOTAL)), R(pct(CREEK[i], C_TOTAL))])),

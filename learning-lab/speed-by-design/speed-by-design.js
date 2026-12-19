@@ -65,7 +65,7 @@ const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right
 function circlePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L1, T = period(W.v, W.r);
   const out = [
-    act(ctx, 'sbd-uc-1', 'Lesson 1 · the turn as a circle', 'The Turn as a Circle', objectives(ctx, ['Find the period and frequency of a turn or a wheel, and switch between them', 'Use v = ωr to relate speed, angular velocity and radius', 'Calculate a rider’s centripetal acceleration with a = v²/r and say which way it points', 'Explain how doubling the speed or the radius changes what a turn demands']),
+    act(ctx, 'sbd-uc-1', 'Lesson 1 · uniform circular motion', 'Uniform Circular Motion', objectives(ctx, ['Find the period and frequency of a turn or a wheel, and switch between them', 'Use v = ωr to relate speed, angular velocity and radius', 'Calculate a rider’s centripetal acceleration with a = v²/r and say which way it points', 'Explain how doubling the speed or the radius changes what a turn demands']),
       Pa(HOOKS.circle), ride(), facts(RADIUS_FACT), notes(GUIDE_NOTE), units(ctx), wb(ctx, 'turning')),
     act(ctx, 'sbd-uc-2', 'Activity', 'The turn bench',
       predict(ctx, 'double-speed', { prompt: `A rider takes ${SWITCHBACK.name.toLowerCase()} at ${N1(V_TURN)} m/s, then at ${N1(2 * V_TURN)} m/s. How does the acceleration change?`,
@@ -90,7 +90,7 @@ function circlePage(ctx) {
 function gripPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L2, tn = W.v * W.v / (W.r * G);
   const out = [
-    act(ctx, 'sbd-ft-1', 'Lesson 2 · grip limit', 'Grip Limit', objectives(ctx, ['Name what supplies the inward force on a flat turn and calculate how big it must be', 'Find the fastest speed grip allows on a flat turn, v = √(μgr), and explain why mass cancels', 'Find a rider’s lean angle from tan θ = v²/(rg)']),
+    act(ctx, 'sbd-ft-1', 'Lesson 2 · flat turns and friction', 'Flat Turns and Friction', objectives(ctx, ['Name what supplies the inward force on a flat turn and calculate how big it must be', 'Find the fastest speed grip allows on a flat turn, v = √(μgr), and explain why mass cancels', 'Find a rider’s lean angle from tan θ = v²/(rg)']),
       Pa(HOOKS.grip), ride(), facts(SPEED_FACT), notes(GUIDE_NOTE), units(ctx), wb(ctx, 'inward'), Qs(ctx, ['ft-source', 'ft-force', 'ft-fmax', 'ft-ok'])),
     act(ctx, 'sbd-ft-2', 'Activity', 'The grip bench', wb(ctx, 'gripLimit'),
       predict(ctx, 'wide-limit', { prompt: `The wide turn’s radius is about twice ${SWITCHBACK.name.toLowerCase()}’s. Its grip limit is…`,
@@ -114,7 +114,7 @@ function gripPage(ctx) {
 function bermPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L3;
   const out = [
-    act(ctx, 'sbd-bk-1', 'Lesson 3 · inslope and berm', 'Inslope and Berm', objectives(ctx, ['Turn a published inslope into a bank angle, and find the bank angle that matches a speed', 'Find a bank’s design speed, v = √(gr tan θ), where no friction is needed', 'Say which way friction must act above and below the design speed, and find how much']),
+    act(ctx, 'sbd-bk-1', 'Lesson 3 · banked turns and berms', 'Banked Turns and Berms', objectives(ctx, ['Turn a published inslope into a bank angle, and find the bank angle that matches a speed', 'Find a bank’s design speed, v = √(gr tan θ), where no friction is needed', 'Say which way friction must act above and below the design speed, and find how much']),
       Pa(HOOKS.berm), ride(), facts(INSLOPE_FACT), notes(GUIDE_NOTE), units(ctx), wb(ctx, 'inslope'), Qs(ctx, ['bk-angle', 'bk-match', 'bk-why'])),
     act(ctx, 'sbd-bk-2', 'Activity', 'The bank cross-section', wb(ctx, 'design'),
       predict(ctx, 'switchberm-design', { prompt: `The switchberm is insloped ${SWITCHBERM.grade}%. Its design speed, where no friction is needed, is…`,
@@ -138,7 +138,7 @@ function bermPage(ctx) {
 function crestPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L4, n = crestNormal(W.m, W.v, W.r);
   const out = [
-    act(ctx, 'sbd-cr-1', 'Lesson 4 · over the reversal', 'Over the Reversal', objectives(ctx, ['Find the normal force at the top of a crest, N = m(g − v²/r)', 'Find the normal force at the bottom of a dip, N = m(g + v²/r)', 'Find the speed at which a rider’s wheels go light over a crest, v = √(gr)']),
+    act(ctx, 'sbd-cr-1', 'Lesson 4 · crests and compressions', 'Crests and Compressions', objectives(ctx, ['Find the normal force at the top of a crest, N = m(g − v²/r)', 'Find the normal force at the bottom of a dip, N = m(g + v²/r)', 'Find the speed at which a rider’s wheels go light over a crest, v = √(gr)']),
       Pa(HOOKS.crest), ride(), facts(DIP_FACT), notes(GUIDE_NOTE), units(ctx), wb(ctx, 'crest'), Qs(ctx, ['cr-weight'])),
     act(ctx, 'sbd-cr-2', 'Activity', 'The profile bench',
       predict(ctx, 'tight-crest', { prompt: `At the same ${N1(V_CREST)} m/s, over a ${N1(CREST.r)} m crest and over a ${N1(ABRUPT.r)} m crest. Where is the rider lighter?`,
@@ -164,7 +164,7 @@ const careers = () => el('div', { class: 'sbd-careers' }, el('p', { class: 'ls-s
 function marsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), M = BODY.Moon, gM = surfaceGravity(M.M, M.R);
   const out = [
-    act(ctx, 'sbd-gv-1', 'Lesson 5 · the same trail on Mars', 'The Same Trail on Mars', objectives(ctx, ['Use F = Gm₁m₂/r² to find the pull between a planet and a rider', 'Find g on Earth, Mars and the Moon from g = GM/R², and use it in the trail’s speed limits', 'Explain and calculate how the pull changes with distance from a planet’s center']),
+    act(ctx, 'sbd-gv-1', 'Lesson 5 · universal gravitation', 'Universal Gravitation', objectives(ctx, ['Use F = Gm₁m₂/r² to find the pull between a planet and a rider', 'Find g on Earth, Mars and the Moon from g = GM/R², and use it in the trail’s speed limits', 'Explain and calculate how the pull changes with distance from a planet’s center']),
       Pa(HOOKS.mars), ride(), notes(PLANET_NOTE), facts(GRAVITY_FACT), units(ctx), wb(ctx, 'gravitation'),
       explain('Worked example: the Moon', [`Given: the Moon’s mass ${M.Mtext} and radius ${M.Rtext} (F16).`,
         `g: 6.6743 × 10⁻¹¹ × ${M.Mtext.replace(' kg', '')} ÷ (${M.Rtext.replace(' m', '')})² ≈ ${qt(gM, 'm/s²')}, matching NASA’s ${M.gNASA}.`,
@@ -187,11 +187,11 @@ function marsPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  circle: [['sbd-uc-1', 'The Turn as a Circle'], ['sbd-uc-2', 'Turn bench'], ['sbd-uc-3', 'Laps and wheels'], ['sbd-uc-4', 'Knowledge check'], ['sbd-uc-5', 'Independent practice']],
-  grip: [['sbd-ft-1', 'Grip Limit'], ['sbd-ft-2', 'Grip bench'], ['sbd-ft-3', 'Leaning into it'], ['sbd-ft-4', 'Knowledge check'], ['sbd-ft-5', 'Independent practice']],
-  berm: [['sbd-bk-1', 'Inslope and Berm'], ['sbd-bk-2', 'Bank cross-section'], ['sbd-bk-3', 'Off the design speed'], ['sbd-bk-4', 'Knowledge check'], ['sbd-bk-5', 'Independent practice']],
-  crest: [['sbd-cr-1', 'Over the Reversal'], ['sbd-cr-2', 'Profile bench'], ['sbd-cr-3', 'Dips and going light'], ['sbd-cr-4', 'Knowledge check'], ['sbd-cr-5', 'Independent practice']],
-  mars: [['sbd-gv-1', 'The Same Trail on Mars'], ['sbd-gv-2', 'Planet switch'], ['sbd-gv-3', 'Farther away'], ['sbd-gv-4', 'Knowledge check'], ['sbd-gv-5', 'Independent practice']]
+  circle: [['sbd-uc-1', 'Uniform Circular Motion'], ['sbd-uc-2', 'Turn bench'], ['sbd-uc-3', 'Laps and wheels'], ['sbd-uc-4', 'Knowledge check'], ['sbd-uc-5', 'Independent practice']],
+  grip: [['sbd-ft-1', 'Flat Turns and Friction'], ['sbd-ft-2', 'Grip bench'], ['sbd-ft-3', 'Leaning into it'], ['sbd-ft-4', 'Knowledge check'], ['sbd-ft-5', 'Independent practice']],
+  berm: [['sbd-bk-1', 'Banked Turns and Berms'], ['sbd-bk-2', 'Bank cross-section'], ['sbd-bk-3', 'Off the design speed'], ['sbd-bk-4', 'Knowledge check'], ['sbd-bk-5', 'Independent practice']],
+  crest: [['sbd-cr-1', 'Crests and Compressions'], ['sbd-cr-2', 'Profile bench'], ['sbd-cr-3', 'Dips and going light'], ['sbd-cr-4', 'Knowledge check'], ['sbd-cr-5', 'Independent practice']],
+  mars: [['sbd-gv-1', 'Universal Gravitation'], ['sbd-gv-2', 'Planet switch'], ['sbd-gv-3', 'Farther away'], ['sbd-gv-4', 'Knowledge check'], ['sbd-gv-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -211,39 +211,39 @@ export function slipCounts(P) {
   for (const r of Object.values(P.state.questions)) for (const c of r.codes || (r.code ? [r.code] : [])) for (const [g, G2] of Object.entries(SLIP_GROUPS)) if (G2.codes.includes(c)) out[g]++;
   return out;
 }
-const MODES = [['turn', 'Turn bench'], ['grip', 'Grip bench'], ['bank', 'Bank cross-section'], ['profile', 'Profile bench'], ['planet', 'Planet switch'], ['bermlab', 'Berm Lab']];
+const MODES = [['turn', 'Turn bench'], ['grip', 'Grip bench'], ['bank', 'Bank cross-section'], ['profile', 'Profile bench'], ['planet', 'Planet switch'], ['bermlab', 'Banked Turns Lab']];
 const opening = () => el('div', null, openingArt(), notes(FICTION_NOTE, RIDE_NOTE));
 const FINAL_BY_LESSON = [['Lesson 1', 'Uniform Circular Motion'], ['Lesson 2', 'Flat Turns and Friction'], ['Lesson 3', 'Banked Turns and Berms'], ['Lesson 4', 'Crests and Compressions'], ['Lesson 5', 'Universal Gravitation']]
   .map(([k, t], i) => [k, t, FINAL_IDS.filter(id => FINAL_LESSON[id] === i + 1)]);
 
 export const LAB = {
-  id: ID, title: 'Speed by Design', eventPrefix: 'speed-by-design', rootClass: 'sbd mtl dlp', noun: 'lab',
+  id: ID, title: 'Circular Motion and Gravitation', eventPrefix: 'speed-by-design', rootClass: 'sbd mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 6 · Circular Motion and Gravitation',
-    lines: ['Speed by'], accent: 'Design',
+    lines: ['Circular Motion'], accent: 'and Gravitation',
     lede: 'Read the turn. Find the grip. Check the berm. Roll the crest. Move it to Mars.',
     body: `You’re the physics analyst on the trail team at ${STORY.park}. ${STORY.lead}, the trail planner, has drawn a new descending trail, ${STORY.trail}, from published guidance: switchbacks, a wide turn, a switchberm, a berm, grade reversals and dips. The handbooks say these features manage riders’ speed. ${T} wants the physics: what speed does each one actually allow, and why? Five lessons, from the turn as a circle to the same trail on Mars, and you finish with the ${STORY.report}.`,
     enter: 'Open the plan →', back: 'Back to the plan →',
-    meta: 'Five lessons (about 3 hours with the final and the Line Review) · a final with four rounds · the Line Review · progress saves on this device',
+    meta: 'Five lessons (about 3 hours with the final and the Unit 6 Report) · a final with four rounds · the Unit 6 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The plan table', hook: 'Five lessons, one trail. Each lesson earns a badge; all five unlock the final, Line Reviewer.',
+  board: { title: 'The plan table', hook: 'Five lessons, one trail. Each lesson earns a badge; all five unlock the Unit 6 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your report', title: 'Line Review', blurb: 'One printable page from your saved work: the question, the turn table, the inslope and berm, crests and dips, gravity, and your notes for the team.', hook: `The review ${T} files with the plan.`, page: ctx => [ctx.card(null, null, lineReview(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 6 Report', blurb: 'One printable page from your saved work: the question, the turn table, the inslope and berm, crests and dips, gravity, and your notes for the team.', hook: `The review ${T} files with the plan.`, page: ctx => [ctx.card(null, null, lineReview(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Line Reviewer', blurb: 'New turns, berms, crests and worlds on your own: fifteen questions across the five lessons. Every number answer needs its unit.',
+    title: 'Unit 6 Final', blurb: 'New turns, berms, crests and worlds on your own: fifteen questions across the five lessons. Every number answer needs its unit.',
     hook: `${T} hands over a new set of numbers. Turns, grip, berms, crests and gravity: fifteen questions, three from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all five lessons to unlock Line Reviewer.',
-    doneShort: 'Line Reviewer', doneTitle: 'Line Reviewer',
+    lockedHook: 'Complete all five lessons to unlock the Unit 6 Final.',
+    doneShort: 'Unit 6 Final passed', doneTitle: 'Unit 6 Final passed',
     doneLede: 'You read the turns, found the grip, checked the berms, rolled the crests and moved the trail to Mars.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Line Reviewer' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 6 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), notes(RIDE_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Line Review →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 6 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -251,7 +251,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Rotation, Torque, and Mechanical Advantage.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Line Review', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 6 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`]]   // slips appear once, grouped, in the report's "Slips by kind" card

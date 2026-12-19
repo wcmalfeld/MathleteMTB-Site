@@ -65,7 +65,7 @@ const signed = x => (x < 0 ? '−' + R(-x) : R(x));
 function logPage(ctx) {
   const { sim, para: Pa, practiceBox, explain } = ctx;
   const out = [
-    act(ctx, 'thc-l-1', 'Lesson 1 · the log', 'The Log', objectives(ctx, ['Tell a statistical question from a question with one fixed answer', 'Name the individuals and the variables in a data set', 'Sort variables into categorical and quantitative, even when the values are digits', 'Say who, what, when, where and how the data were collected, and what a count can’t tell you']),
+    act(ctx, 'thc-l-1', 'Lesson 1 · statistical questions and variables', 'Statistical Questions and Variables', objectives(ctx, ['Tell a statistical question from a question with one fixed answer', 'Name the individuals and the variables in a data set', 'Sort variables into categorical and quantitative, even when the values are digits', 'Say who, what, when, where and how the data were collected, and what a count can’t tell you']),
       Pa(HOOKS.log), notes(FICTION_NOTE), sim('The counter’s log', logTable()), wb(ctx, 'questions')),
     act(ctx, 'thc-l-2', 'Activity', 'The counter bench', facts('visits', 'undercount', 'census', 'calibrate'),
       predict(ctx, 'people', { prompt: `The first Saturday logged ${LOG[5]} passes. How many people was that?`, options: [opt('same', String(LOG[5]), false), opt('fewer', `Fewer than ${LOG[5]}`, true), opt('more', `More than ${LOG[5]}`, false), opt('cant', 'Can’t tell from the count alone', true)],
@@ -88,7 +88,7 @@ function logPage(ctx) {
 function whoPage(ctx) {
   const { sim, para: Pa, practiceBox, explain } = ctx;
   const out = [
-    act(ctx, 'thc-w-1', 'Lesson 2 · who’s out there', 'Who’s Out There', objectives(ctx, ['Make frequency and relative frequency tables', 'Draw and read bar charts of counts or percents', 'Compare two groups of different sizes with percents', 'Spot a misleading graph and find the true change']),
+    act(ctx, 'thc-w-1', 'Lesson 2 · displaying categorical data', 'Displaying Categorical Data', objectives(ctx, ['Make frequency and relative frequency tables', 'Draw and read bar charts of counts or percents', 'Compare two groups of different sizes with percents', 'Spot a misleading graph and find the true change']),
       Pa(HOOKS.who), facts('study'), wb(ctx, 'relative')),
     act(ctx, 'thc-w-2', 'Activity', 'Count or percent',
       predict(ctx, 'share', { prompt: `${NORTH[1]} of ${N_TOTAL} visitors at ${STORY.site} were hiking, and ${CREEK[1]} of ${C_TOTAL} at ${STORY.other}. At which trailhead are hikers a bigger share?`, options: [opt('north', STORY.site, false), opt('creek', STORY.other, true), opt('same', 'The same', false)],
@@ -111,7 +111,7 @@ function shapePage(ctx) {
   const { sim, para: Pa, practiceBox, explain } = ctx;
   const leaves = STEM.stems.map(s => `${s.stem} | ${s.leaves.join(' ')}`).join(' · ');
   const out = [
-    act(ctx, 'thc-s-1', 'Lesson 3 · the shape of a season', 'The Shape of a Season', objectives(ctx, ['Make and read dot plots and stemplots, with a key', 'Make histograms with equal bins, and try more than one bin width', 'Read a cumulative relative frequency graph', 'Describe a distribution: shape, center, spread and unusual features, in context']),
+    act(ctx, 'thc-s-1', 'Lesson 3 · displaying quantitative data', 'Displaying Quantitative Data', objectives(ctx, ['Make and read dot plots and stemplots, with a key', 'Make histograms with equal bins, and try more than one bin width', 'Read a cumulative relative frequency graph', 'Describe a distribution: shape, center, spread and unusual features, in context']),
       Pa(HOOKS.shape), facts('traffic'), wb(ctx, 'plots')),
     act(ctx, 'thc-s-2', 'Activity', 'The bin bench',
       predict(ctx, 'bins', { prompt: 'If the bins get narrower, what could happen to the single lump?', options: [opt('stays', 'It stays one lump', false), opt('splits', 'It could split into two', true), opt('data', 'The data change', false), opt('gone', 'It disappears', false)],
@@ -136,7 +136,7 @@ function shapePage(ctx) {
 function typicalPage(ctx) {
   const { sim, para: Pa, practiceBox, explain } = ctx;
   const out = [
-    act(ctx, 'thc-t-1', 'Lesson 4 · a typical day', 'A Typical Day', objectives(ctx, ['Find the mean and the median, and say what each one means', 'Find the range and the IQR', 'Find and explain a standard deviation', 'Say which measures one extreme day moves', 'Choose a center and spread that fit the data']),
+    act(ctx, 'thc-t-1', 'Lesson 4 · measuring center and spread', 'Measuring Center and Spread', objectives(ctx, ['Find the mean and the median, and say what each one means', 'Find the range and the IQR', 'Find and explain a standard deviation', 'Say which measures one extreme day moves', 'Choose a center and spread that fit the data']),
       Pa(HOOKS.typical), facts('flags'), wb(ctx, 'center')),
     act(ctx, 'thc-t-2', 'Activity', 'Drag a day',
       predict(ctx, 'resist', { prompt: `One day of ${WEB} joins a week of ordinary days near 100. What happens to the mean and to the median?`, options: [opt('both', 'Both jump', false), opt('mean', 'The mean jumps and the median barely moves', true), opt('median', 'The median jumps', false), opt('neither', 'Neither', false)],
@@ -161,7 +161,7 @@ function typicalPage(ctx) {
 function flagPage(ctx) {
   const { sim, para: Pa, practiceBox, explain } = ctx;
   const out = [
-    act(ctx, 'thc-o-1', 'Lesson 5 · flag it, then find out', 'Flag It, Then Find Out', objectives(ctx, ['Find a five-number summary and draw a box plot', 'Use the 1.5 × IQR rule to flag unusual values', 'Investigate a flagged value, then keep it or remove it with a written reason', 'Compare two groups: center, spread and outliers, in context']),
+    act(ctx, 'thc-o-1', 'Lesson 5 · box plots, outliers and comparing groups', 'Box Plots, Outliers and Comparing Groups', objectives(ctx, ['Find a five-number summary and draw a box plot', 'Use the 1.5 × IQR rule to flag unusual values', 'Investigate a flagged value, then keep it or remove it with a written reason', 'Compare two groups: center, spread and outliers, in context']),
       Pa(HOOKS.flag), facts('spiders', 'flags', 'census'), wb(ctx, 'box')),
     act(ctx, 'thc-o-2', 'Activity', 'The evidence board', wb(ctx, 'fences'),
       explain('Worked example: the weekend box plot', [`The data, in order: ${list(WE_SORTED)}.`, `The five numbers: ${list([WE_S.min, WE_S.q1, WE_S.median, WE_S.q3, WE_S.max].map(x => R(x)))}.`,
@@ -184,11 +184,11 @@ function flagPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  log: [['thc-l-1', 'The Log'], ['thc-l-2', 'Counter bench'], ['thc-l-3', 'Codes, passes and context'], ['thc-l-4', 'Knowledge check'], ['thc-l-5', 'Independent practice']],
-  who: [['thc-w-1', 'Who’s Out There'], ['thc-w-2', 'Count or percent'], ['thc-w-3', 'The flyer'], ['thc-w-4', 'Knowledge check'], ['thc-w-5', 'Independent practice']],
-  shape: [['thc-s-1', 'The Shape of a Season'], ['thc-s-2', 'Bin bench'], ['thc-s-3', 'The cumulative graph'], ['thc-s-4', 'Knowledge check'], ['thc-s-5', 'Independent practice']],
-  typical: [['thc-t-1', 'A Typical Day'], ['thc-t-2', 'Drag a day'], ['thc-t-3', 'Standard deviation'], ['thc-t-4', 'Knowledge check'], ['thc-t-5', 'Independent practice']],
-  flag: [['thc-o-1', 'Flag It, Then Find Out'], ['thc-o-2', 'Evidence board'], ['thc-o-3', 'Decide, then compare'], ['thc-o-4', 'Knowledge check'], ['thc-o-5', 'Independent practice']]
+  log: [['thc-l-1', 'Statistical Questions and Variables'], ['thc-l-2', 'Counter bench'], ['thc-l-3', 'Codes, passes and context'], ['thc-l-4', 'Knowledge check'], ['thc-l-5', 'Independent practice']],
+  who: [['thc-w-1', 'Displaying Categorical Data'], ['thc-w-2', 'Count or percent'], ['thc-w-3', 'The flyer'], ['thc-w-4', 'Knowledge check'], ['thc-w-5', 'Independent practice']],
+  shape: [['thc-s-1', 'Displaying Quantitative Data'], ['thc-s-2', 'Bin bench'], ['thc-s-3', 'The cumulative graph'], ['thc-s-4', 'Knowledge check'], ['thc-s-5', 'Independent practice']],
+  typical: [['thc-t-1', 'Measuring Center and Spread'], ['thc-t-2', 'Drag a day'], ['thc-t-3', 'Standard deviation'], ['thc-t-4', 'Knowledge check'], ['thc-t-5', 'Independent practice']],
+  flag: [['thc-o-1', 'Box Plots, Outliers and Comparing Groups'], ['thc-o-2', 'Evidence board'], ['thc-o-3', 'Decide, then compare'], ['thc-o-4', 'Knowledge check'], ['thc-o-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -210,31 +210,31 @@ export function slipCounts(P) {
 const MODES = [['counter', 'Counter bench'], ['survey', 'Count or percent'], ['flyer', 'The flyer'], ['bins', 'Bin bench'], ['cum', 'Cumulative reader'], ['drag', 'Drag a day'], ['board', 'Evidence board']];
 const DISCLAIMER_LIST = DISCLAIMERS;
 const opening = () => el('div', null, openingArt(), el('div', { class: 'thc-notes thc-open-notes' }, el('p', { class: 'ls-small thc-note' }, FICTION_NOTE)));
-const FINAL_BY_LESSON = [['Lesson 1', 'The Log', ['f-l-stat', 'f-l-vars', 'f-l-ind']], ['Lesson 2', 'Who’s Out There', ['f-w-rel', 'f-w-bar', 'f-w-axis']], ['Lesson 3', 'The Shape of a Season', ['f-s-stem', 'f-s-hist', 'f-s-cum']],
-  ['Lesson 4', 'A Typical Day', ['f-t-center', 'f-t-sd', 'f-t-choose']], ['Lesson 5', 'Flag It, Then Find Out', ['f-o-fence', 'f-o-decide', 'f-o-compare']]];
+const FINAL_BY_LESSON = [['Lesson 1', 'Statistical Questions and Variables', ['f-l-stat', 'f-l-vars', 'f-l-ind']], ['Lesson 2', 'Displaying Categorical Data', ['f-w-rel', 'f-w-bar', 'f-w-axis']], ['Lesson 3', 'Displaying Quantitative Data', ['f-s-stem', 'f-s-hist', 'f-s-cum']],
+  ['Lesson 4', 'Measuring Center and Spread', ['f-t-center', 'f-t-sd', 'f-t-choose']], ['Lesson 5', 'Box Plots, Outliers and Comparing Groups', ['f-o-fence', 'f-o-decide', 'f-o-compare']]];
 
 export const LAB = {
-  id: ID, title: 'Trailhead Count', eventPrefix: 'trailhead-count', rootClass: 'thc mtl dlp', noun: 'lab', stageWord: 'lesson',
+  id: ID, title: 'Exploring One-Variable Data', eventPrefix: 'trailhead-count', rootClass: 'thc mtl dlp', noun: 'lab', stageWord: 'lesson',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Statistics · Unit 1 · Exploring One-Variable Data',
-    lines: ['Trailhead'], accent: 'Count',
+    lines: ['Exploring'], accent: 'One-Variable Data',
     lede: 'Read the log. Compare the visitors. See the season’s shape. Find a typical day. Flag it, then find out.',
-    body: `You’re the data volunteer for the ${STORY.org}. ${STORY.manager}, the land manager, wants to answer one question with data: how busy is the ${STORY.site} trailhead of the ${STORY.trail} on a typical day? A counter on a post has logged every pass for a summer. Five lessons take you from reading its log to deciding what to do with the days that look wrong, and you finish with the ${STORY.brief}.`,
+    body: `You’re the data volunteer for the ${STORY.org}. ${STORY.manager}, the land manager, wants to answer one question with data: how busy is the ${STORY.site} trailhead of the ${STORY.trail} on a typical day? A counter on a post has logged every pass for a summer. Five lessons take you from reading its log to deciding what to do with the days that look wrong, and you finish with the ${STORY.brief}, a trail use brief for ${STORY.manager}.`,
     enter: 'Open the counter’s log →', back: 'Back to the trailhead →',
-    meta: 'Five lessons (about 3½ hours with the final and the Trail Use Brief) · a final with four rounds · the Trail Use Brief · progress saves on this device',
+    meta: 'Five lessons (about 3½ hours with the final and the report) · the Unit 1 Final, with four rounds · the Unit 1 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The trailhead', hook: `Five lessons, one counter. Each lesson earns a badge; all five unlock the final, ${STORY.final}.`,
+  board: { title: 'The trailhead', hook: `Five lessons, one counter. Each lesson earns a badge; all five unlock the ${STORY.final}.`,
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Lesson' }), refsNote: `${FICTION_NOTE} ${STANDARDS_NOTE}`, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your brief', title: STORY.brief, blurb: 'One printable page from your saved work: your question, who visits, the season’s shape, a typical weekday, and your decisions on the flagged days.', hook: `The one page ${STORY.manager} needs before the planning meeting.`,
+  extension: { kicker: 'Your report', title: STORY.brief, blurb: 'One printable page from your saved work: your question, who visits, the season’s shape, a typical weekday, and your decisions on the flagged days.', hook: `The one page ${STORY.manager} needs before the planning meeting.`,
     page: ctx => [ctx.card(null, null, trailUseBrief(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
     title: STORY.final, blurb: 'New data on your own: fifteen questions, three from each lesson.',
     hook: `${STORY.manager} hands you data from other trailheads. Questions, percents, displays, center and spread, and flagged days: three questions from each lesson.`,
-    lockedHook: `Complete all five lessons to unlock ${STORY.final}.`,
+    lockedHook: `Complete all five lessons to unlock the ${STORY.final}.`,
     doneShort: STORY.final, doneTitle: STORY.final,
     doneLede: 'You read the log, compared the visitors fairly, described the season’s shape, found a typical day and investigated the days that looked wrong.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at what each wrong answer said to check, then try the next round.`,

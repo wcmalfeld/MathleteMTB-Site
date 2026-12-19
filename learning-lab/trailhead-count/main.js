@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Trailhead Count', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Exploring One-Variable Data', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('trailhead-count'), { ...acct, onPage: videoSpaces('trailhead-count'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/statistics/', label: 'Statistics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Statistics', href: '../../classes/statistics/' }, { label: 'Statistical Questions and Variables', href: '../../classes/statistics/questions-and-variables/' }, { label: 'Trailhead Count' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Statistics', href: '../../classes/statistics/' }, { label: 'Statistical Questions and Variables', href: '../../classes/statistics/questions-and-variables/' }, { label: 'Exploring One-Variable Data' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['trailhead-count']) : Promise.resolve({})).then(start, () => start({}));

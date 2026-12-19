@@ -141,3 +141,15 @@ The real-Chrome run-through (30 checks) covered:
 - reload
 - phone width (390 px) on every page
 - reduced motion
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit title, lessons their topic names, and badges, finals and reports plain names. Display text only; ids, routes, question ids and storage keys are unchanged.
+
+- Lab: Race-Day Workshop → Equations and Inequalities
+- Mission 1: Dial in your suspension / Suspension Setup → Linear and Absolute Value Equations
+- Mission 2: Beat the clock / Race Timing → Rational Equations
+- Mission 3: Read the terrain / Trail Survey → Radical Equations
+- Final: Race-Day Certification → Unit 1 Final (done label "Race-day ready" → "Unit 1 Final passed")
+- Report: Workshop report → Unit 1 Report
+- Kept: the opening tagline (Your race. Your setup. Your math.), the board title "Race-day prep" and the workshop setting.

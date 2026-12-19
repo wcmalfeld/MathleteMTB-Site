@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'The Split Report', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Data and Statistics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('split-report'), { ...acct, onPage: videoSpaces('split-report'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Data Representation', href: '../../classes/algebra-1/data-representation/' }, { label: 'The Split Report' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Data Representation', href: '../../classes/algebra-1/data-representation/' }, { label: 'Data and Statistics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['split-report']) : Promise.resolve({})).then(start, () => start({}));

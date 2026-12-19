@@ -13,7 +13,7 @@
 // rationals. Pure; no DOM.
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const COMPANY = { name: 'Kestrel Ridge eMTB Tours', manager: 'Jo Okafor', card: 'Battery Life Card' };
+export const COMPANY = { name: 'Kestrel Ridge eMTB Tours', manager: 'Jo Okafor', card: 'Unit 8 Report' };
 export const GUEST = { F: 750, d: 45 };        // the guest bikes' battery (A1)
 export const GUIDE = { F: 625, d: 40 };        // the guide's bike
 export const RESERVE = 0.2;                    // the guides turn back at 20%

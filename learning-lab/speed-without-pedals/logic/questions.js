@@ -402,10 +402,10 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'work', n: 1, title: 'Forces on a Roller', short: 'Forces on a Roller', minutes: '35', focus: 'Work and the Work–Energy Theorem', badge: 'Work Spotter', blurb: 'The work each force does on the test rider over one roller, its sign, and how the net work changes their speed.', graded: Object.keys(L1) },
-  { id: 'energy', n: 2, title: 'Energy on the Line', short: 'Energy on the Line', minutes: '35', focus: 'Forms of Energy', badge: 'Energy Counter', blurb: 'A real world-championship speed, kinetic energy, height energy from a zero you choose, and the energy in the bike’s spring.', graded: Object.keys(L2) },
-  { id: 'ledger', n: 3, title: 'The Ledger', short: 'The Ledger', minutes: '35', focus: 'Conservation of Energy', badge: 'Ledger Keeper', blurb: 'Energy bar charts, conservation, rolling resistance’s losses, and how pumping adds energy with no pedals and no drop: Line 2 roller by roller.', graded: Object.keys(L3) },
-  { id: 'climb', n: 4, title: 'The Climb', short: 'The Climb', minutes: '35', focus: 'Power and Efficiency', badge: 'Watt Reader', blurb: 'Watts as work per second, the climb back to the trailhead, watts per kilogram against real racers, and what the climb costs the body in food energy.', graded: Object.keys(L4) }
+  { id: 'work', n: 1, title: 'Work and the Work–Energy Theorem', short: 'Work and the Work–Energy Theorem', minutes: '35', focus: 'Work and the Work–Energy Theorem', badge: 'Work and the Work–Energy Theorem', blurb: 'The work each force does on the test rider over one roller, its sign, and how the net work changes their speed.', graded: Object.keys(L1) },
+  { id: 'energy', n: 2, title: 'Forms of Energy', short: 'Forms of Energy', minutes: '35', focus: 'Forms of Energy', badge: 'Forms of Energy', blurb: 'A real world-championship speed, kinetic energy, height energy from a zero you choose, and the energy in the bike’s spring.', graded: Object.keys(L2) },
+  { id: 'ledger', n: 3, title: 'Conservation of Energy', short: 'Conservation of Energy', minutes: '35', focus: 'Conservation of Energy', badge: 'Conservation of Energy', blurb: 'Energy bar charts, conservation, rolling resistance’s losses, and how pumping adds energy with no pedals and no drop: Line 2 roller by roller.', graded: Object.keys(L3) },
+  { id: 'climb', n: 4, title: 'Power and Efficiency', short: 'Power and Efficiency', minutes: '35', focus: 'Power and Efficiency', badge: 'Power and Efficiency', blurb: 'Watts as work per second, the climb back to the trailhead, watts per kilogram against real racers, and what the climb costs the body in food energy.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

@@ -138,3 +138,20 @@ Re-run in the Supabase SQL Editor:
 - `supabase/rewards.sql`
 - `curriculum/mtb-research/used-concepts.md`
 - the generated pages and SQL: `classes/`, `ski/classes/`, `teacher-curriculum/geometry/`, the home page's course count, `supabase/curriculum.sql`, `supabase/catalog.sql`, `curriculum/`
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, the final and the report plain names. Display text only; ids, routes, question ids and the `wheel-bench` folder (and the `true-round` redirect) are unchanged.
+
+| What | Old | New |
+|---|---|---|
+| Lab | Wheel Bench: Measure Every Circle | Circles |
+| Lesson 1 (and badge) | What “29” Means (Rollout) | Circumference |
+| Lesson 2 (and badge) | Part of a Turn (Arc Reader) | Arc Length |
+| Lesson 3 (and badge) | Angles in the Rim (Template Reader) | Central and Inscribed Angles |
+| Lesson 4 (and badge) | The Sidewall Band (Band Width) | Area of Circles |
+| Lesson 5 (and badge) | Ground, Wall and Ledge (Ledge Line) | Tangents and Secants |
+| Final | Wheel Bench Technician | Unit 7 Final |
+| Report | Know Your Wheel | Unit 7 Report |
+
+Kept as the setting: Kettle Gap Cycles, Ari Lindqvist, the wheel bench itself, and activity names such as the rollout bench and "Ground, wall and ledge" (Lesson 5's ledge activity).

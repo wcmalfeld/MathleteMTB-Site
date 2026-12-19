@@ -61,7 +61,7 @@ const x29 = reach(W29), x27 = reach(W27);
 function circumferencePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'tr-c-1', 'Lesson 1 · the counter', 'What “29” means', objectives(ctx, ['Find a circumference from a diameter or a radius, as a decimal or in terms of π', 'Work back from a measured circumference (a rollout) to the diameter and radius', 'Use “one turn rolls one circumference” to find distances and numbers of turns']),
+    act(ctx, 'tr-c-1', 'Lesson 1 · circumference', 'Circumference', objectives(ctx, ['Find a circumference from a diameter or a radius, as a decimal or in terms of π', 'Work back from a measured circumference (a rollout) to the diameter and radius', 'Use “one turn rolls one circumference” to find distances and numbers of turns']),
       Pa(HOOKS.circumference), facts(RIM_FACT), facts(CODE_FACT), wb(ctx, 'label'), notes(TIRE_NOTE), Qs(ctx, ['cf-rim-c', 'cf-outer-d'])),
     act(ctx, 'tr-c-2', 'Activity', 'The rollout bench', wb(ctx, 'circumference'),
       predict(ctx, 'roll', { prompt: `The 29er’s outer diameter is ${W29.d} mm. One full turn rolls the bike about how far?`, options: [{ id: '740', text: 'About 740 mm', right: false }, { id: '1160', text: 'About 1,160 mm', right: false }, { id: '2320', text: 'About 2,320 mm', right: true }, { id: '4640', text: 'About 4,640 mm', right: false }],
@@ -80,8 +80,8 @@ function circumferencePage(ctx) {
 function arcsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'tr-a-1', 'Lesson 2 · the spoke holes', 'Part of a turn', objectives(ctx, ['Find an arc’s length from its central angle in degrees: (angle ÷ 360) × circumference', 'Find arc measures in degrees, minor and major, from equal divisions of a circle', 'Solve wheel problems with arcs: how far the bike rolls in part of a turn, and how far the wheel turns for a distance']),
-      Pa(HOOKS.arcs), wb(ctx, 'measure'), notes(HOLES_NOTE), recap('Recap from Unit 5 (turning the wheel one gap is a rotation): ', '../halfturn/#rotate', 'Halfturn, rotations'), Qs(ctx, ['al-gap-angle', 'al-arc-8', 'al-major', 'al-holes-for-arc'])),
+    act(ctx, 'tr-a-1', 'Lesson 2 · arc length', 'Arc length', objectives(ctx, ['Find an arc’s length from its central angle in degrees: (angle ÷ 360) × circumference', 'Find arc measures in degrees, minor and major, from equal divisions of a circle', 'Solve wheel problems with arcs: how far the bike rolls in part of a turn, and how far the wheel turns for a distance']),
+      Pa(HOOKS.arcs), wb(ctx, 'measure'), notes(HOLES_NOTE), recap('Recap from Unit 5 (turning the wheel one gap is a rotation): ', '../halfturn/#rotate', 'Unit 5, Transformations: rotations'), Qs(ctx, ['al-gap-angle', 'al-arc-8', 'al-major', 'al-holes-for-arc'])),
     act(ctx, 'tr-a-2', 'Activity', 'The turning wheel', wb(ctx, 'length'),
       predict(ctx, 'valve', { prompt: 'The valve starts at the top. The 29er rolls until the valve touches the ground. How far has the bike moved?', options: [{ id: 'd', text: 'About 738 mm, the diameter', right: false }, { id: 'half', text: 'About 1,159 mm, half a turn', right: true }, { id: 'whole', text: 'About 2,318 mm, a whole turn', right: false }, { id: 'q', text: 'About 580 mm, a quarter turn', right: false }],
         reveal: () => [explain('Worked example: one gap', [`The angle: 360 ÷ ${HOLES} = ${S(GAP)}°.`, `The fraction: ${S(GAP)} ÷ 360 = 1/${HOLES} of the circle.`, `The arc: ${W29.rim}π ÷ ${HOLES} ≈ ${R(GAP_LEN.value, 1)} mm along the rim circle.`],
@@ -100,14 +100,14 @@ function anglesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const t = [0, 8, 20].map((v, i, a) => inscribedAt(HOLES, v, a[(i + 1) % 3], a[(i + 2) % 3]));
   const out = [
-    act(ctx, 'tr-n-1', 'Lesson 3 · the rim template', 'Angles in the rim', objectives(ctx, ['Find central angles between spoke holes and match them to arcs', 'Use the inscribed angle theorem: an inscribed angle is half its arc, and an angle on a diameter is 90°', 'Find angles of triangles and quadrilaterals inscribed in the rim, and use “opposite angles add to 180°”']),
+    act(ctx, 'tr-n-1', 'Lesson 3 · central and inscribed angles', 'Central and inscribed angles', objectives(ctx, ['Find central angles between spoke holes and match them to arcs', 'Use the inscribed angle theorem: an inscribed angle is half its arc, and an angle on a diameter is 90°', 'Find angles of triangles and quadrilaterals inscribed in the rim, and use “opposite angles add to 180°”']),
       Pa(HOOKS.angles), wb(ctx, 'central'), Qs(ctx, ['ca-central', 'ca-central-12'])),
     act(ctx, 'tr-n-2', 'Activity', 'The rim template', wb(ctx, 'inscribed'),
       predict(ctx, 'sight', { prompt: 'From hole 16, sight along lines to holes 0 and 8. The hub sees that arc as 90°. What angle do you see?', options: [{ id: '45', text: '45°', right: true }, { id: '90', text: '90°', right: false }, { id: '180', text: '180°', right: false }, { id: 'size', text: 'It depends on the wheel size', right: false }],
         reveal: () => [explain('Worked example: triangle 0-8-20', [`The arcs: hole 0 to hole 8 is 8 gaps = ${S(arcBetween(HOLES, 0, 8))}°; hole 8 to hole 20 is 12 gaps = ${S(arcBetween(HOLES, 8, 20))}°; hole 20 back round to hole 0 is 12 gaps = ${S(arcBetween(HOLES, 20, 0))}°.`,
           `The angles: each is half the arc opposite it: at hole 0, ½ × 135 = ${S(t[0])}°; at hole 8, ${S(t[1])}°; at hole 20, ½ × 90 = ${S(t[2])}°.`, `The check: ${S(t[0])} + ${S(t[1])} + ${S(t[2])} = ${S(t[0].add(t[1]).add(t[2]))} ✓.`], 'Inscribed = half the arc, wherever the vertex sits on the far side.'),
           sim('Rim template', rimTemplate(ctx)), ctx.note('key', 'inscribed = ½ arc', 'Same arc, same angle. An angle on a diameter is 90°.'), Qs(ctx, ['ca-inscribed', 'ca-same-arc', 'ca-diameter', 'ca-gaps-ins', 'ca-arc-from-ins'])] })),
-    act(ctx, 'tr-n-3', 'Activity', 'Shapes in the rim', wb(ctx, 'polygons'), recap('Recap from Unit 4: ', '../wayfinder/#regular', 'Wayfinder, regular polygons'), Qs(ctx, ['ca-tri-h0', 'ca-tri-h20', 'ca-quad', 'ca-quad-test', 'ca-octagon'])),
+    act(ctx, 'tr-n-3', 'Activity', 'Shapes in the rim', wb(ctx, 'polygons'), recap('Recap from Unit 4: ', '../wayfinder/#regular', 'Unit 4, Quadrilaterals and Polygons: regular polygons'), Qs(ctx, ['ca-tri-h0', 'ca-tri-h20', 'ca-quad', 'ca-quad-test', 'ca-octagon'])),
     kc(ctx, 'tr-n-4', ['kc-ca-1', 'kc-ca-2', 'kc-ca-3', 'kc-ca-quad']),
     act(ctx, 'tr-n-5', 'Independent practice', 'Template drills', practiceBox()),
     badgeNote(ctx, 'angles')
@@ -119,7 +119,7 @@ function anglesPage(ctx) {
 function areaPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'tr-r-1', 'Lesson 4 · the sidewall', 'The sidewall band', objectives(ctx, ['Find the area of a circle from its radius, and compare two wheels’ areas', 'Find a sector’s area, and the angle of a sector from its area', 'Find the area of a band between two circles (an annulus) and of part of it']),
+    act(ctx, 'tr-r-1', 'Lesson 4 · area of circles', 'Area of circles', objectives(ctx, ['Find the area of a circle from its radius, and compare two wheels’ areas', 'Find a sector’s area, and the angle of a sector from its area', 'Find the area of a band between two circles (an annulus) and of part of it']),
       Pa(HOOKS.area), wb(ctx, 'area'), Qs(ctx, ['ar-wheel', 'ar-rim'])),
     act(ctx, 'tr-r-2', 'Activity', 'The graphic planner', wb(ctx, 'band'),
       predict(ctx, 'area', { prompt: 'The 29er’s radius is about 5% more than the 27.5’s. Its side area is about how much more?', options: [{ id: '5', text: 'About 5%', right: false }, { id: '11', text: 'About 11%', right: true }, { id: '25', text: 'About 25%', right: false }, { id: 'same', text: 'The same', right: false }],
@@ -138,16 +138,16 @@ function areaPage(ctx) {
 function tangentsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'tr-t-1', 'Lesson 5 · the floor and the wall', 'Ground, wall and ledge', objectives(ctx, ['Use the fact that a tangent is perpendicular to the radius at the point of contact', 'Use equal tangent segments from an outside point, and find a tangent’s length with the Pythagorean theorem', 'Use the segment rules for crossing chords and for a secant and a tangent, and the angle rules for chords and secants']),
+    act(ctx, 'tr-t-1', 'Lesson 5 · tangents and secants', 'Tangents and secants', objectives(ctx, ['Use the fact that a tangent is perpendicular to the radius at the point of contact', 'Use equal tangent segments from an outside point, and find a tangent’s length with the Pythagorean theorem', 'Use the segment rules for crossing chords and for a secant and a tangent, and the angle rules for chords and secants']),
       Pa(HOOKS.tangents), facts(CURVE_FACT), wb(ctx, 'tangent'), Qs(ctx, ['ts-perp', 'ts-hub-height', 'ts-wall', 'ts-tangent-angle'])),
-    act(ctx, 'tr-t-2', 'Activity', 'Tangents from a point', wb(ctx, 'segments'), recap('Recap from Unit 3: ', '../panel-point/#pythagoras', 'Panel Point, the Pythagorean theorem'), Qs(ctx, ['ts-tangent-len', 'ts-equal', 'ts-secant-tangent'])),
+    act(ctx, 'tr-t-2', 'Activity', 'Tangents from a point', wb(ctx, 'segments'), recap('Recap from Unit 3: ', '../panel-point/#pythagoras', 'Unit 3, Triangles: the Pythagorean theorem'), Qs(ctx, ['ts-tangent-len', 'ts-equal', 'ts-secant-tangent'])),
     act(ctx, 'tr-t-3', 'Activity', 'Ground, wall and ledge', wb(ctx, 'chords'),
       predict(ctx, 'ledge', { prompt: `Both wheels meet a ${LEDGE} mm square step. Which one touches the edge farther ahead of where it touches the ground?`, options: [{ id: '29', text: 'The 29er', right: true }, { id: '27', text: 'The 27.5', right: false }, { id: 'same', text: 'The same', right: false }],
         reveal: () => [explain('Worked example: the 29er at the ledge', [`The chords: the vertical diameter through the contact point is ${W29.d} mm; the edge is ${LEDGE} mm up, so it’s cut into ${LEDGE} and ${W29.d - LEDGE}.`, `The rule: x × x = ${LEDGE} × ${W29.d - LEDGE} = ${S(LEDGE * (W29.d - LEDGE))}.`, `The root: x = √${S(LEDGE * (W29.d - LEDGE))} ≈ ${R(x29.value, 1)} mm.`],
           `Compare: the 27.5 gives √(${LEDGE} × ${W27.d - LEDGE}) ≈ ${R(x27.value, 1)} mm. The 29er meets the edge about ${R(x29.value - x27.value)} mm farther ahead.`), sim('Ground, wall and ledge', scenes(ctx)), notes(RIDING_NOTE, LEDGE_NOTE),
           ctx.note('key', 'x² = h(2r − h)', 'Crossing chords: a × b = c × d. Inside the circle, the angle is half the sum of the arcs; from outside, half the difference.'), Qs(ctx, ['ts-ledge-x', 'ts-ledge-27', 'ts-ledge-compare', 'ts-chords-angle', 'ts-secant-out'])] })),
     act(ctx, 'tr-t-4', 'For the customer', 'A bigger wheel and a square step',
-      writtenResponse(ctx, 'ts-write', { prompt: 'Write two or three sentences for the customer: what does x² = h(2r − h) show about a bigger wheel and a square step? (Saved for your tutor and printed on Know Your Wheel.)', sample: 'For the same step, a bigger radius gives a bigger x, so the bigger wheel meets the edge farther ahead and its path up is less steep. That’s what “angle of curve” means in numbers. It’s geometry only, not riding advice.' }),
+      writtenResponse(ctx, 'ts-write', { prompt: 'Write two or three sentences for the customer: what does x² = h(2r − h) show about a bigger wheel and a square step? (Saved for your tutor and printed on the Unit 7 Report.)', sample: 'For the same step, a bigger radius gives a bigger x, so the bigger wheel meets the edge farther ahead and its path up is less steep. That’s what “angle of curve” means in numbers. It’s geometry only, not riding advice.' }),
       ctx.note('key', 'careers', CAREERS)),
     kc(ctx, 'tr-t-5', ['kc-ts-1', 'kc-ts-2', 'kc-ts-3']),
     act(ctx, 'tr-t-6', 'Independent practice', 'Tangent and chord drills', practiceBox()),
@@ -158,7 +158,7 @@ function tangentsPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  circumference: [['tr-c-1', 'What “29” means'], ['tr-c-2', 'Rollout bench'], ['tr-c-3', 'Work back from a rollout'], ['tr-c-4', 'Knowledge check'], ['tr-c-5', 'Independent practice']],
+  circumference: [['tr-c-1', 'Circumference'], ['tr-c-2', 'Rollout bench'], ['tr-c-3', 'Work back from a rollout'], ['tr-c-4', 'Knowledge check'], ['tr-c-5', 'Independent practice']],
   arcs: [['tr-a-1', 'Arc measure'], ['tr-a-2', 'Turning wheel'], ['tr-a-3', 'Working backwards'], ['tr-a-4', 'Knowledge check'], ['tr-a-5', 'Independent practice']],
   angles: [['tr-n-1', 'Central angles'], ['tr-n-2', 'Rim template'], ['tr-n-3', 'Shapes in the rim'], ['tr-n-4', 'Knowledge check'], ['tr-n-5', 'Independent practice']],
   area: [['tr-r-1', 'Area of a circle'], ['tr-r-2', 'Graphic planner'], ['tr-r-3', 'Room for the graphic'], ['tr-r-4', 'Knowledge check'], ['tr-r-5', 'Independent practice']],
@@ -187,33 +187,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Circumference', ['f-cf-c', 'f-cf-r', 'f-c
   ['Lesson 3', 'Central and Inscribed Angles', ['f-ca-central', 'f-ca-ins', 'f-ca-quad']], ['Lesson 4', 'Area of Circles', ['f-ar-circle', 'f-ar-sector', 'f-ar-annulus']], ['Lesson 5', 'Tangents and Secants', ['f-ts-tangent', 'f-ts-angle', 'f-ts-chord']]];
 
 export const LAB = {
-  id: ID, title: 'Wheel Bench', eventPrefix: 'wheel-bench', rootClass: 'tr mtl dlp', noun: 'lab',
+  id: ID, title: 'Circles', eventPrefix: 'wheel-bench', rootClass: 'tr mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 7 · Circles',
-    lines: ['Wheel Bench:'], accent: 'Measure Every Circle',
+    lines: [], accent: 'Circles',
     lede: 'Read the sidewall. Roll the wheel. Count the holes. Meet the ledge.',
-    body: `You’re the bench technician at ${SHOP.name}, a fictional bike shop. A customer asks how big a “29-inch” wheel really is, and ${SHOP.mechanic}, the head mechanic, hands you the jobs: five lessons take you from the rim’s real size to the angle between spoke holes, the tire’s sidewall and a square step, and you finish with a ${SHOP.card} card for each wheel.`,
+    body: `You’re the bench technician at ${SHOP.name}, a fictional bike shop. A customer asks how big a “29-inch” wheel really is, and ${SHOP.mechanic}, the head mechanic, hands you the jobs: five lessons take you from the rim’s real size to the angle between spoke holes, the tire’s sidewall and a square step, and you finish with the ${SHOP.card}, a card for each wheel.`,
     enter: 'Open the wheel bench →', back: 'Back to the bench →',
-    meta: 'Five lessons (about 3 hours with the final and Know Your Wheel) · a final with four rounds · Know Your Wheel · progress saves on this device',
+    meta: 'Five lessons (about 3 hours with the final and the report) · the Unit 7 Final, with four rounds · the Unit 7 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The wheel bench', hook: 'Five lessons, two wheels. Each lesson earns a badge; all five unlock the final, Wheel Bench Technician.',
+  board: { title: 'The wheel bench', hook: 'Five lessons, two wheels. Each lesson earns a badge; all five unlock the Unit 7 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your cards', title: 'Know Your Wheel', blurb: 'One printable page from your saved work: a card for each wheel, drawn to scale, with its size, circumference, spoke holes, sidewall band and ledge reach, plus your note for the customer.', hook: 'The card the customer takes home.', page: ctx => [ctx.card(null, null, knowYourWheel(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 7 Report', blurb: 'One printable page from your saved work: a card for each wheel, drawn to scale, with its size, circumference, spoke holes, sidewall band and ledge reach, plus your note for the customer.', hook: 'The card the customer takes home.', page: ctx => [ctx.card(null, null, knowYourWheel(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Wheel Bench Technician', blurb: 'A new batch of bench jobs on your own: fifteen questions, three from each lesson. No calculator: circle answers can be given in terms of π.',
+    title: 'Unit 7 Final', blurb: 'A new batch of bench jobs on your own: fifteen questions, three from each lesson. No calculator: circle answers can be given in terms of π.',
     hook: 'Ari hands over a new batch of jobs. Circumferences, arcs, angles, areas and tangents: three questions from each lesson. Give circle answers in terms of π (like 650π) or to the nearest whole unit.',
-    lockedHook: 'Complete all five lessons to unlock Wheel Bench Technician.',
-    doneShort: 'Wheel Bench Technician', doneTitle: 'Wheel Bench Technician',
+    lockedHook: 'Complete all five lessons to unlock the Unit 7 Final.',
+    doneShort: 'Unit 7 Final', doneTitle: 'Unit 7 Final',
     doneLede: 'You rebuilt the wheels from their rims, read the arcs and angles between the holes, sized the sidewall band and met the floor, the wall and the ledge.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next batch.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Wheel Bench Technician' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 7 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Know Your Wheel cards →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 7 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -221,7 +221,7 @@ export const LAB = {
     ctx.card('Written work', 'A bigger wheel and a square step', el('p', { class: 'ls-p' }, ctx.progress.written('ts-write') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Area and Volume.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View Know Your Wheel', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 7 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

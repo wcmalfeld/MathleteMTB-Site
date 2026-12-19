@@ -695,13 +695,13 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...M4, ...EXT }));
 export const MISSIONS = [
-  { id: 'design', n: 1, title: 'The trail design puzzle', short: 'Trail Design Puzzle', minutes: '5–6', focus: 'Two-variable systems · graphing · substitution · elimination',
+  { id: 'design', n: 1, title: 'Systems of Equations', short: 'Systems of Equations', minutes: '5–6', focus: 'Two-variable systems · graphing · substitution · elimination',
     blurb: 'How many berms and jumps use exactly the crew’s hours? Solve it three ways.', graded: Object.keys(M1) },
-  { id: 'park', n: 2, title: 'Build the entire park', short: 'Build the Entire Park', minutes: '5–6', focus: 'Three-variable systems · augmented matrices · Gaussian elimination',
+  { id: 'park', n: 2, title: 'Three-Variable Systems', short: 'Three-Variable Systems', minutes: '5–6', focus: 'Three-variable systems · augmented matrices · Gaussian elimination',
     blurb: 'Add rock gardens and soil loads: three equations, three unknowns, one row console.', graded: Object.keys(M2) },
-  { id: 'workshop', n: 3, title: 'The matrix workshop', short: 'Matrix Workshop', minutes: '5–6', focus: 'Dimensions · addition · scalars · matrix multiplication',
+  { id: 'workshop', n: 3, title: 'Matrix Operations', short: 'Matrix Operations', minutes: '5–6', focus: 'Dimensions · addition · scalars · matrix multiplication',
     blurb: 'Organize tools and costs in matrices, then price the whole park in one product.', graded: Object.keys(M3) },
-  { id: 'solver', n: 4, title: 'The matrix solver', short: 'Matrix Solver', minutes: '4–5', focus: 'AX = B · determinants · inverse matrices',
+  { id: 'solver', n: 4, title: 'Applications of Matrices', short: 'Applications of Matrices', minutes: '4–5', focus: 'AX = B · determinants · inverse matrices',
     blurb: 'Write the park as one matrix equation and solve it with an inverse.', graded: Object.keys(M4) }
 ];
 export function questionKinds() {

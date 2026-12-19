@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Suspension & Systems Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Exponential and Logarithmic Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('suspension-systems-lab'), { ...acct, onPage: videoSpaces('suspension-systems-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Exponential Growth and Decay', href: '../../classes/algebra-2/exponential-growth-and-decay/' }, { label: 'Suspension & Systems Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Exponential Growth and Decay', href: '../../classes/algebra-2/exponential-growth-and-decay/' }, { label: 'Exponential and Logarithmic Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['suspension-systems-lab']) : Promise.resolve({})).then(start, () => start({}));

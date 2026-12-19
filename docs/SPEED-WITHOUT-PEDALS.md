@@ -125,3 +125,12 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.
   - the Energy Ledger printed on one Letter page with long answers
 
   It did not play the final through to its pass mark in the browser; the unit tests cover the final's keys and pass mark.
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Display text only; every id, route, question id, gameId and storage key is unchanged.
+
+- Lab: Speed Without Pedals → **Work, Energy, and Power** (Physics Unit 4)
+- Lessons (badge = lesson name): Forces on a Roller (Work Spotter) → Work and the Work–Energy Theorem; Energy on the Line (Energy Counter) → Forms of Energy; The Ledger (Ledger Keeper) → Conservation of Energy; The Climb (Watt Reader) → Power and Efficiency
+- Final: Line 2 Energy Analyst → Unit 4 Final
+- Report: Energy Ledger → Unit 4 Report (the "Line 2 ledger" bench keeps its name)

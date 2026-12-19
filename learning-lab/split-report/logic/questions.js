@@ -282,10 +282,10 @@ export function forecastPractice(n) {
 
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'audit', n: 1, title: 'The Consistency Audit', short: 'Consistency Audit', minutes: '12–15', focus: 'Data Representation', badge: 'Consistency Auditor', blurb: 'Compare two riders’ practice times with dot plots, histograms and box plots: mean, median, range and IQR.', graded: Object.keys(M1) },
-  { id: 'scan', n: 2, title: 'The Pattern Scan', short: 'Pattern Scan', minutes: '10–12', focus: 'Scatter Plots', badge: 'Pattern Hunter', blurb: 'Plot practice laps against sector time, describe the association, and investigate the outlier.', graded: Object.keys(M2) },
-  { id: 'signal', n: 3, title: 'Signal or Noise?', short: 'Signal or Noise?', minutes: '10–12', focus: 'Correlation', badge: 'Signal Detective', blurb: 'Read correlation coefficients, run the outlier experiment, and separate association from causation.', graded: Object.keys(M3) },
-  { id: 'forecast', n: 4, title: 'Race-Day Forecast', short: 'Race-Day Forecast', minutes: '12–15', focus: 'Lines of Best Fit', badge: 'Race-Day Forecaster', blurb: 'Fit a line, interpret its slope and intercept, predict sector times and read the residuals.', graded: Object.keys(M4) }
+  { id: 'audit', n: 1, title: 'Data Representation', short: 'Data Representation', minutes: '12–15', focus: 'Data Representation', badge: 'Data Representation', blurb: 'Compare two riders’ practice times with dot plots, histograms and box plots: mean, median, range and IQR.', graded: Object.keys(M1) },
+  { id: 'scan', n: 2, title: 'Scatter Plots', short: 'Scatter Plots', minutes: '10–12', focus: 'Scatter Plots', badge: 'Scatter Plots', blurb: 'Plot practice laps against sector time, describe the association, and investigate the outlier.', graded: Object.keys(M2) },
+  { id: 'signal', n: 3, title: 'Correlation', short: 'Correlation', minutes: '10–12', focus: 'Correlation', badge: 'Correlation', blurb: 'Read correlation coefficients, run the outlier experiment, and separate association from causation.', graded: Object.keys(M3) },
+  { id: 'forecast', n: 4, title: 'Lines of Best Fit', short: 'Lines of Best Fit', minutes: '12–15', focus: 'Lines of Best Fit', badge: 'Lines of Best Fit', blurb: 'Fit a line, interpret its slope and intercept, predict sector times and read the residuals.', graded: Object.keys(M4) }
 ];
 export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)) };
 

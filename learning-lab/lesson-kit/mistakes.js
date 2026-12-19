@@ -8,8 +8,8 @@
 // reads instead of the code (docs/MISTAKES.md).
 //
 // Codes that carry no reason ('correct', 'wrong', 'empty', 'unreadable',
-// 'no-unit', 'missed', 'ok') are never saved, so they have no name here.
-export const NO_REASON = ['correct', 'wrong', 'empty', 'unreadable', 'no-unit', 'missed', 'ok'];
+// 'no-unit', 'other-unit', 'missed', 'ok') are never saved, so they have no name here.
+export const NO_REASON = ['correct', 'wrong', 'empty', 'unreadable', 'no-unit', 'other-unit', 'missed', 'ok'];
 
 export const KIT_MISTAKES = {
   'sign': 'A sign error',

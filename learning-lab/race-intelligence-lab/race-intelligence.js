@@ -164,25 +164,25 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Enduro Race Intelligence Lab', eventPrefix: 'raceintelligence', rootClass: 'ril', noun: 'lab',
+  id: ID, title: 'Probability and Statistics', eventPrefix: 'raceintelligence', rootClass: 'ril', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 9: Probability and Statistics',
-    lines: ['The Enduro Race', 'Intelligence'], accent: 'Lab',
+    lines: ['Probability and'], accent: 'Statistics',
     lede: 'You’ve joined the performance analytics crew for an enduro team. How likely is a rider to hit their target? How consistent is the team? What can a sample tell you about a whole event? And does a strategy actually work?',
     body: 'Investigate the numbers and make the call. Don’t just look at the numbers: understand what they tell you, what they don’t, and how confident you can be.',
     enter: 'Enter the analytics lab →', back: 'Back to the lab →',
-    meta: '30–35 minutes · four missions and a final race intelligence report · progress saves on this device',
+    meta: '30–35 minutes · four missions and the Unit 9 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Four stations: race-day probability, rider performance, sampling, and an experiment. Finish all four to unlock the Final Race Intelligence Report.',
+    title: 'Mission stations', hook: 'Four stations: race-day probability, rider performance, sampling, and an experiment. Finish all four to unlock the Unit 9 Final.',
     refsNote: DISCLAIMER,
     refs: REFS
   },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id] })),
   extension: {
-    kicker: 'Optional extension · the podium probability challenge', title: 'Who’s making the podium?',
+    kicker: 'Optional extension', title: 'Combinations and Permutations',
     blurb: 'Combinations vs permutations, and the chance of one particular team or podium.',
     hook: 'A fictional team has eight riders for a three-person relay. How many teams, and how many podium orders?',
     page: ctx => { const { q, card, eq, sim, note } = ctx; return [
@@ -194,10 +194,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Race Intelligence Report', blurb: 'Race probability, rider performance, a population estimate and an experiment, on your own.',
+    title: 'Unit 9 Final', blurb: 'Race probability, rider performance, a population estimate and an experiment, on your own.',
     hook: 'You’ve analysed race conditions, rider performance, event preferences and experimental results. Now prepare a report that uses evidence to support your recommendations.',
-    lockedHook: 'Finish all four missions to unlock the Final Race Intelligence Report.',
-    doneShort: 'Chief race analyst', doneTitle: 'Chief race analyst',
+    lockedHook: 'Finish all four missions to unlock the Unit 9 Final.',
+    doneShort: 'Unit 9 Final passed', doneTitle: 'Unit 9 Final passed',
     doneLede: 'You analysed the probabilities behind race outcomes, compared rider performance, estimated population preferences and evaluated an experiment: statistics for informed decisions instead of guesses.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with new data.`,
     page: ({ q, card, para: P_ }, F, key) => [
@@ -207,7 +207,7 @@ export const LAB = {
       card('Challenge D', 'Interpret the experiment', ['fd-diff', 'fd-p', 'fd-random'].map(id => q(id, { def: F[id], key, kicker: 'Challenge D' })))
     ]
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 9 Report' },
   summaryExtra: P => ({ independent: ['rx-cond', 'zx-pct', 'sx-int', 'ex-kind', 'f-challenge', 'fa-cond', 'fb-pct', 'fc-int', 'fd-p'].filter(id => P.earned(id)).length, shuffles: P.getData('shuffles', 0) }),
   stats: s => [['Independent solutions', String(s.independent)], ['Randomization shuffles run', Number(s.shuffles || 0).toLocaleString('en-US')]]
 };

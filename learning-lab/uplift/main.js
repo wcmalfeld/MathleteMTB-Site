@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Uplift', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Systems of Equations', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('uplift'), { ...acct, onPage: videoSpaces('uplift'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Graphing Systems', href: '../../classes/algebra-1/graphing-systems/' }, { label: 'Uplift' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Graphing Systems', href: '../../classes/algebra-1/graphing-systems/' }, { label: 'Systems of Equations' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['uplift']) : Promise.resolve({})).then(start, () => start({}));

@@ -240,7 +240,7 @@ function jumpProfile() {
 function airPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-p-1', 'Lesson 5 · projectile motion', 'Projectile Motion', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in Jump Lab', 'Explain how takeoff speed and angle change the airtime and range']),
+    act(ctx, 'fbf-p-1', 'Lesson 5 · projectile motion', 'Projectile Motion', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in the Projectile Motion Lab', 'Explain how takeoff speed and angle change the airtime and range']),
       plainWords(ctx, 'air'), Pa(HOOKS.air), photo('gap'), jumpProfile(), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
     act(ctx, 'fbf-p-2', 'Activity', 'The air frames',
       predict(ctx, 'gaps', { prompt: 'In the air, the frames show the rider’s x every 48 frames. Do the gaps between those positions grow, shrink or stay the same?',

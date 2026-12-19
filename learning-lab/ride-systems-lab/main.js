@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Ride Systems Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('ride-systems-lab'), { ...acct, onPage: videoSpaces('ride-systems-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Functions', href: '../../classes/algebra-2/function-notation/' }, { label: 'Ride Systems Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Function Notation', href: '../../classes/algebra-2/function-notation/' }, { label: 'Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['ride-systems-lab']) : Promise.resolve({})).then(start, () => start({}));

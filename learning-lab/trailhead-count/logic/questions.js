@@ -396,7 +396,7 @@ const L5 = {
 };
 
 // ================================================================ written answers (A7), saved for the tutor and the brief
-const SAVED = ' (Saved for your tutor and printed on your Trail Use Brief. Not marked.)';
+const SAVED = ' (Saved for your tutor and printed on your Unit 1 Report. Not marked.)';
 export const WRITTEN = {
   'l-write': { skills: ['statistical-question'], label: 'The question (Lesson 1)', prompt: 'Write Ines’s question as a statistical question, then name the individuals, the variable and its type.' + SAVED, sample: '“How many passes does North Gate get on a typical summer day?” The individuals are days. The variable is passes logged, which is quantitative.' },
   'w-write': { skills: ['compare-relative-frequency'], label: 'Who visits (Lesson 2)', prompt: 'In two sentences, tell Ines how the visitors at the two trailheads differ. Use percents.' + SAVED, sample: 'Most visitors surveyed at North Gate were mountain biking (61%), but at Mill Creek biking (35%) and hiking (37.5%) were about even. Dog walkers were also a larger share at Mill Creek, 20% against 9%.' },
@@ -532,11 +532,11 @@ function flagPractice(k) {
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'log', n: 1, title: 'The Log', short: 'The Log', minutes: '35', focus: 'Statistical Questions and Variables', badge: 'Log Reader', blurb: 'Read the counter’s log: ask a question data can answer, name the individuals and variables, and see why passes aren’t people.', graded: Object.keys(L1) },
-  { id: 'who', n: 2, title: 'Who’s Out There', short: 'Who’s Out There', minutes: '35', focus: 'Displaying Categorical Data', badge: 'Fair Comparison', blurb: 'Two surveys of different sizes: relative frequency tables, bar charts, fair comparisons and a misleading flyer.', graded: Object.keys(L2) },
-  { id: 'shape', n: 3, title: 'The Shape of a Season', short: 'The Shape of a Season', minutes: '35', focus: 'Displaying Quantitative Data', badge: 'Shape Spotter', blurb: 'Stemplots, dot plots, histograms at three bin widths and a cumulative graph, and what a season looks like.', graded: Object.keys(L3) },
-  { id: 'typical', n: 4, title: 'A Typical Day', short: 'A Typical Day', minutes: '35', focus: 'Measuring Center and Spread', badge: 'Typical Day', blurb: 'Mean, median, range, IQR and standard deviation, and which ones one strange day can move.', graded: Object.keys(L4) },
-  { id: 'flag', n: 5, title: 'Flag It, Then Find Out', short: 'Flag It, Then Find Out', minutes: '35', focus: 'Box Plots, Outliers and Comparing Groups', badge: 'Data Detective', blurb: 'Box plots, the 1.5 × IQR rule, and the evidence that decides what happens to each flagged day.', graded: Object.keys(L5) }
+  { id: 'log', n: 1, title: 'Statistical Questions and Variables', short: 'Statistical Questions and Variables', minutes: '35', focus: 'Statistical Questions and Variables', badge: 'Statistical Questions and Variables', blurb: 'Read the counter’s log: ask a question data can answer, name the individuals and variables, and see why passes aren’t people.', graded: Object.keys(L1) },
+  { id: 'who', n: 2, title: 'Displaying Categorical Data', short: 'Displaying Categorical Data', minutes: '35', focus: 'Displaying Categorical Data', badge: 'Displaying Categorical Data', blurb: 'Two surveys of different sizes: relative frequency tables, bar charts, fair comparisons and a misleading flyer.', graded: Object.keys(L2) },
+  { id: 'shape', n: 3, title: 'Displaying Quantitative Data', short: 'Displaying Quantitative Data', minutes: '35', focus: 'Displaying Quantitative Data', badge: 'Displaying Quantitative Data', blurb: 'Stemplots, dot plots, histograms at three bin widths and a cumulative graph, and what a season looks like.', graded: Object.keys(L3) },
+  { id: 'typical', n: 4, title: 'Measuring Center and Spread', short: 'Measuring Center and Spread', minutes: '35', focus: 'Measuring Center and Spread', badge: 'Measuring Center and Spread', blurb: 'Mean, median, range, IQR and standard deviation, and which ones one strange day can move.', graded: Object.keys(L4) },
+  { id: 'flag', n: 5, title: 'Box Plots, Outliers and Comparing Groups', short: 'Box Plots, Outliers and Comparing Groups', minutes: '35', focus: 'Box Plots, Outliers and Comparing Groups', badge: 'Box Plots, Outliers and Comparing Groups', blurb: 'Box plots, the 1.5 × IQR rule, and the evidence that decides what happens to each flagged day.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 const count = 8;

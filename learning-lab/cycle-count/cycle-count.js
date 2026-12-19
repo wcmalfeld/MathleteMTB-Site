@@ -89,7 +89,7 @@ function fadePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const c11 = r1(cap(F, R, 11));
   const out = [
-    act(ctx, 'cc-f-1', 'Lesson 2 · the capacity log', 'Hundreds of charges', objectives(ctx, ['Find the fraction of capacity a battery keeps every 100 charges (the common ratio) and predict the next value', 'Write the capacity of block k as Cₖ = C₁rᵏ⁻¹, and use it for any block', 'Tell whether a battery log is arithmetic (same Wh lost), geometric (same percentage kept) or neither', 'Write capacity fade as a recursive rule: Cₖ = r · Cₖ₋₁']),
+    act(ctx, 'cc-f-1', 'Lesson 2 · the capacity log', 'Geometric Sequences', objectives(ctx, ['Find the fraction of capacity a battery keeps every 100 charges (the common ratio) and predict the next value', 'Write the capacity of block k as Cₖ = C₁rᵏ⁻¹, and use it for any block', 'Tell whether a battery log is arithmetic (same Wh lost), geometric (same percentage kept) or neither', 'Write capacity fade as a recursive rule: Cₖ = r · Cₖ₋₁']),
       Pa(HOOKS.fade), fact(FACTS.fade), fact(FACTS.ageing), wb(ctx, 'geometric'), wb(ctx, 'geoRule'), Qs(ctx, ['ge-ratio', 'ge-next', 'ge-rule'])),
     act(ctx, 'cc-f-2', 'Activity', 'The fade bench',
       predict(ctx, 'which-more', { prompt: `Two models both lose ${LIN_LOSS} Wh in the first 100 cycles. One loses ${LIN_LOSS} Wh every block; the other keeps ${N(100 * R)}% every block. After 1,000 cycles, which battery holds more?`,
@@ -121,7 +121,7 @@ function lifetimePage(ctx) {
           sim('Lifetime meter', lifetimeMeter(ctx)), notes(CEILING_NOTE), wb(ctx, 'infinite'), ctx.note('key', 'a ceiling, not a forecast', `The partial sums level off below a ceiling when |r| < 1, and the real battery stops far short of it: ${N(r1(M.share))}% of the way.`),
           Qs(ctx, ['se-geo-parts', 'se-geo-10', 'se-geo-life', 'se-converge', 'se-infinite', 'se-ceiling', 'se-which-sum', 'se-share', 'se-compare'])] })),
     act(ctx, 'cc-s-3', 'For Jo', 'What does the battery deliver?',
-      writtenResponse(ctx, 'se-explain', { prompt: `In your own words for Jo: what does ${N(Math.round(kWh(LIFE_G)))} kWh mean, and why isn’t ${N(M.ceilingWh / 1000)} kWh a forecast? (Saved for your tutor and printed on your Battery Life Card.)`,
+      writtenResponse(ctx, 'se-explain', { prompt: `In your own words for Jo: what does ${N(Math.round(kWh(LIFE_G)))} kWh mean, and why isn’t ${N(M.ceilingWh / 1000)} kWh a forecast? (Saved for your tutor and printed on your Unit 8 Report.)`,
         sample: `Over the ${N(100 * n)} cycles before it drops to 80%, our model battery delivers about ${N(Math.round(kWh(LIFE_G)))} kWh. ${N(M.ceilingWh / 1000)} kWh is what the series would add up to if it kept fading by ${N(100 * (1 - R))}% forever, but real batteries are retired at about 80% and also age with time, so it’s only a ceiling.` }),
       ctx.note('key', 'careers', FACTS.career + ' The O*NET page doesn’t mention e-bike batteries.')),
     kc(ctx, 'cc-s-4', ['kc-se-1', 'kc-se-2', 'kc-se-3']),
@@ -169,37 +169,37 @@ export function slipCounts(P) {
 }
 const MODES = [['planner', 'Lap planner'], ['fade', 'Fade bench'], ['tally', 'Recharge tally'], ['meter', 'Lifetime meter'], ['sigma', 'Sigma builder']];
 const opening = () => el('div', null, openingArt(), fact(FACTS.range), el('div', { class: 'cc-notes cc-open-notes' }, [FICTION_NOTE, MODEL_NOTE, ADVICE_NOTE, CEILING_NOTE, AFFILIATION_NOTE].map(t => el('p', { class: 'ls-small cc-note' }, t))));
-const FINAL_BY_LESSON = [['Lesson 1', 'Lap by lap', ['f-ar-rule', 'f-ar-term', 'f-ar-recursive']], ['Lesson 2', 'Hundreds of charges', ['f-ge-ratio', 'f-ge-term', 'f-ag-type']],
-  ['Lesson 3', 'Lifetime energy', ['f-se-arith', 'f-se-geo', 'f-se-inf']], ['Lesson 4', 'The fleet log', ['f-sg-read', 'f-sg-write', 'f-sg-prop']]];
+const FINAL_BY_LESSON = [['Lesson 1', 'Arithmetic Sequences', ['f-ar-rule', 'f-ar-term', 'f-ar-recursive']], ['Lesson 2', 'Geometric Sequences', ['f-ge-ratio', 'f-ge-term', 'f-ag-type']],
+  ['Lesson 3', 'Series', ['f-se-arith', 'f-se-geo', 'f-se-inf']], ['Lesson 4', 'Summation Notation', ['f-sg-read', 'f-sg-write', 'f-sg-prop']]];
 
 export const LAB = {
-  id: ID, title: 'Cycle Count', eventPrefix: 'cycle-count', rootClass: 'cyc mtl dlp', noun: 'lab',
+  id: ID, title: 'Sequences and Series', eventPrefix: 'cycle-count', rootClass: 'cyc mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Algebra 2 · Unit 8 · Sequences and Series',
-    lines: ['Cycle Count:'], accent: 'The Kestrel Ridge Battery Log',
+    lines: ['Sequences and'], accent: 'Series',
     lede: 'Count the laps. Track the fade. Add up a lifetime. Write it in Σ.',
     body: `You’re the battery technician for ${COMPANY.name}, a fictional guided e-mountain-bike tour company. ${COMPANY.manager}, the fleet manager (also fictional), wants to know how many laps a guest can ride, how much capacity a battery keeps over hundreds of charges, and how much energy it can ever deliver. Four lessons, then the ${COMPANY.card}.`,
     enter: 'Open the battery log →', back: 'Back to the battery log →',
-    meta: 'Four lessons (about 2¾ hours in all) · a final with four rounds · the Battery Life Card · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours in all) · the Unit 8 Final, with four rounds · the Unit 8 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The battery log', hook: 'Four lessons, one battery. Each lesson earns a badge; all four unlock the final, Fleet Battery Certified.',
+  board: { title: 'The battery log', hook: 'Four lessons, one battery. Each lesson earns a badge; all four unlock the Unit 8 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your Battery Life Card', title: COMPANY.card, blurb: 'One printable page from your saved work: today’s ride, the fade, the lifetime energy, your Σ terms and your note for Jo.', hook: 'The page that goes in the fleet log.', page: ctx => [ctx.card(null, null, batteryCard(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: COMPANY.card, blurb: 'One printable page from your saved work: today’s ride, the fade, the lifetime energy, your Σ terms and your note for Jo.', hook: 'The page that goes in the fleet log.', page: ctx => [ctx.card(null, null, batteryCard(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Fleet Battery Certified', blurb: 'A new battery on your own: twelve questions, three from each lesson.',
+    title: 'Unit 8 Final', blurb: 'A new battery on your own: twelve questions, three from each lesson.',
     hook: 'Jo hands you a new battery’s log to certify. Laps, fade, lifetime energy and Σ: three questions from each lesson.',
-    lockedHook: 'Complete all four lessons to unlock Fleet Battery Certified.',
-    doneShort: 'Fleet Battery Certified', doneTitle: 'Fleet Battery Certified',
+    lockedHook: 'Complete all four lessons to unlock the Unit 8 Final.',
+    doneShort: 'Unit 8 Final passed', doneTitle: 'Unit 8 Final passed',
     doneLede: 'You counted the laps, tracked the fade, added up a lifetime and wrote it all in Σ.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next battery.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, Fi = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Fleet Battery Certified' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, Fi = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 8 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(Fi))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Battery Life Card →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 8 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -207,7 +207,7 @@ export const LAB = {
     ctx.card('Written work', WRITTEN['se-explain'], el('p', { class: 'ls-p' }, ctx.progress.written('se-explain') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Algebra 2: Probability and Statistics.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my Battery Life Card', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my Unit 8 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

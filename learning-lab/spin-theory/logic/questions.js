@@ -154,7 +154,7 @@ export const OBJECTIVES = [
   { id: 'inertia', name: 'Rotational Inertia and Angular Momentum', ideas: TOPICS['phys1.rotational-inertia'] }
 ];
 
-// ================================================================ Lesson 1: Spin Count
+// ================================================================ Lesson 1: Rotational Motion
 const TAU = 2 * Math.PI, RAD = Math.PI / 180;
 const r720 = degToRev(720) / 2.33, r1800 = degToRev(1800) / 2.64;   // sc-compare (F9's flight times)
 const L1 = {
@@ -223,7 +223,7 @@ export function spinPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 2: Pole Plant
+// ================================================================ Lesson 2: Torque and Levers
 const L2 = {
   'pp-90': q('torque', 'Foundation', `On the flat by the kicker, the crew’s test skier pushes ${POLE_F} N (a model value) at right angles to a pole, with their hand ${POLE_R.toFixed(2)} m from the pole’s tip in the snow (model). The torque about the tip?`, torque(POLE_R, POLE_F, 90), 'N·m',
     [tr(POLE_F / POLE_R, 'divided', 'Multiply r and F.'), tr(120 * POLE_F, 'cm-not-m', 'Put the lever arm in metres: 1.20 m.')],
@@ -272,7 +272,7 @@ export function polePractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 3: Lift Room
+// ================================================================ Lesson 3: Gearboxes and Lift Drives
 const T60 = gearboxIn(TAU_BW, 60, EFF), RPM60 = RPM_BW * 60;
 const L3 = {
   'ld-ratio': q('gear-ratio', 'Foundation', `On a test drive, ${CREW.sol} measures the motor at 1,719 rpm while the bullwheel turns at 19.1 rpm. The gearbox’s ratio (motor turns per bullwheel turn)?`, 1719 / 19.1, null,
@@ -353,7 +353,7 @@ export function driveCells(v, P, n) {
   };
 }
 
-// ================================================================ Lesson 4: Balance Point
+// ================================================================ Lesson 4: Static Equilibrium
 const L4 = {
   'bl-cond': ch('equilibrium-conditions', 'Foundation', 'The bullwheel turns at a steady 2.00 rad/s. Which is true?', 'ΣF = 0 and Στ = 0: it isn’t speeding up, slowing down or moving off', [['Στ = 0, but ΣF isn’t zero', 'The axle stays put, so the forces balance too: ΣF = 0.'], ['ΣF = 0, but Στ isn’t zero: it’s turning', 'Turning at a steady rate needs no net torque: Στ = 0.'], ['neither: it’s moving, so nothing balances', 'Steady motion means no acceleration of either kind: both sums are zero.']],
     H3('Steady means no angular acceleration.', 'Turning at a steady rate needs no net torque.', 'The axle stays put: no net force.'), 'Equilibrium means no acceleration of either kind; a steady spin is rotational equilibrium.', 'turning-not-balanced'),
@@ -363,7 +363,7 @@ const L4 = {
   'bl-frame': q('equilibrium-conditions', 'Application', 'Both rope runs pull the bullwheel toward the lift line: 165 kN and 125 kN. What force must its frame hold back (ΣF = 0)?', QUIET.tight + QUIET.slack, 'kN',
     [tr(40, 'subtracted-forces', 'For forces, both pulls point the same way: add.')],
     H3('Both pulls point down the line.', 'ΣF = 0: the frame balances their sum.', '165 + 125.'), `165 + 125 = ${Q(QUIET.tight + QUIET.slack, 'kN')}.`),
-  'bl-weight': q('weight-distribution', 'Foundation', `The crew’s test skier is ${M} kg with skis and boots (Soft Landings’ model). Their weight?`, WEIGHT, 'N',
+  'bl-weight': q('weight-distribution', 'Foundation', `The crew’s test skier is ${M} kg with skis and boots (the Unit 5 lab’s model). Their weight?`, WEIGHT, 'N',
     [tr(M, 'mass-for-weight', 'That’s the mass. W = mg.')], H3('W = mg.', 'g = 9.8 m/s².', '75 × 9.8.'), `75 × 9.8 = ${Q(WEIGHT, 'N')}.`),
   'bl-front': q('weight-distribution', 'Application', `A model, not a stance: the skis touch the snow at a front contact and a tail contact ${BASE.toFixed(2)} m apart, and the skier’s center of mass is ${B.toFixed(2)} m ahead of the tail contact. The load on the front contact?`, frontLoad(M, B, BASE), 'N',
     [tr(rearLoad(M, B, BASE), 'swapped-ends', 'That’s the tail. Take torques about the tail contact for the front.'), tr(M * B / BASE, 'mass-for-weight', 'Use the weight, 735 N, not the mass.'), tr(WEIGHT, 'whole-weight', 'The two contacts share the weight.')],
@@ -402,7 +402,7 @@ export function balancePractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 5: Spin Lab
+// ================================================================ Lesson 5: Rotational Inertia and Angular Momentum
 const L5 = {
   'in-axis': ch('moment-of-inertia', 'Foundation', 'A 360 and a back flip turn about different axes. Which is right?', 'a 360 turns about the vertical axis, head to feet; a back flip turns about the side-to-side axis', [['both turn about the side-to-side axis', 'In a 360 the skier stays upright and turns round: that’s the vertical axis.'], ['a 360 turns about the side-to-side axis; a flip about the vertical one', 'The axes are swapped: a flip goes head over heels.'], ['both turn about the vertical axis', 'A flip goes head over heels: that isn’t the vertical axis.']],
     H3('Picture a 360 from above.', 'The skier stays upright and turns round.', 'A flip goes head over heels.'), 'A 360 is a flat spin about the vertical axis; a flip turns head over heels about the side-to-side axis.', 'wrong-axis'),
@@ -459,8 +459,8 @@ export function inertiaPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ written answers (A7), saved for the Spin Sheet
-const SAVE = '(Saved for your tutor and printed on the Spin Sheet.)';
+// ================================================================ written answers (A7), saved for the Unit 7 Report
+const SAVE = '(Saved for your tutor and printed on the Unit 7 Report.)';
 export const WRITTEN = {
   'sc-write': { skills: ['linear-angular'], label: 'Who’s really spinning fast? (Lesson 1)', prompt: `${CREW.first} asks: “A 1080 in two seconds, and the bullwheel only turns at 19 rpm. Which is spinning faster? And how can such a slow wheel move the rope at 5 m/s?” ${SAVE}`,
     sample: `The skier is: 1.5 turns a second is 90.0 rpm, almost five times the bullwheel’s ${N(RPM_BW)} rpm. The rope is fast anyway because v = ωr: the bullwheel’s radius is 2.5 m, so every turn moves the rope a whole circumference, πd ≈ ${N(Math.PI * D_BW)} m. A slow wheel with a big radius gives a fast rim.` },
@@ -477,11 +477,11 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'spin', n: 1, title: 'Spin Count', short: 'Spin Count', minutes: '50', focus: 'Rotational Motion', badge: 'Rev Counter', blurb: 'A 1080 in degrees, turns and radians; its average spin rate in rev/s, rad/s and rpm; the Park Chair’s bullwheel and rope, v = ωr; and the lift’s start-up, α = Δω ÷ Δt.', graded: Object.keys(L1) },
-  { id: 'torque', n: 2, title: 'Pole Plant', short: 'Pole Plant', minutes: '35', focus: 'Torque and Levers', badge: 'Lever Hand', blurb: 'A push on a pole planted in the snow, τ = rF sin θ, why the angle matters, and Sol’s pry bar: mechanical advantage and what it costs in distance.', graded: Object.keys(L2) },
-  { id: 'drive', n: 3, title: 'Lift Room', short: 'Lift Room', minutes: '65', focus: 'Gearboxes and Lift Drives', badge: 'Drive Reader', blurb: 'The Park Chair’s drive station: gear ratio, motor to rope, the rope’s pull and the bullwheel’s torque, P = τω, losses, and geared or gearless. Plus the Drive Sheet.', graded: Object.keys(L3) },
-  { id: 'balance', n: 4, title: 'Balance Point', short: 'Balance Point', minutes: '35', focus: 'Static Equilibrium', badge: 'Balance Keeper', blurb: 'ΣF = 0 and Στ = 0 for a bullwheel turning steadily and a model skier standing still, how the weight is shared, and the hardest slowdown before tipping forward.', graded: Object.keys(L4) },
-  { id: 'inertia', n: 5, title: 'Spin Lab', short: 'Spin Lab', minutes: '50', focus: 'Rotational Inertia and Angular Momentum', badge: 'Spin Theorist', blurb: 'A ski’s moment of inertia, the skier’s with arms wide and in, L = Iω, why pulling in speeds a spin and skis slow it, spin energy, and an aerialist’s flip.', graded: Object.keys(L5) }
+  { id: 'spin', n: 1, title: 'Rotational Motion', short: 'Rotational Motion', minutes: '50', focus: 'Rotational Motion', badge: 'Rotational Motion', blurb: 'A 1080 in degrees, turns and radians; its average spin rate in rev/s, rad/s and rpm; the Park Chair’s bullwheel and rope, v = ωr; and the lift’s start-up, α = Δω ÷ Δt.', graded: Object.keys(L1) },
+  { id: 'torque', n: 2, title: 'Torque and Levers', short: 'Torque and Levers', minutes: '35', focus: 'Torque and Levers', badge: 'Torque and Levers', blurb: 'A push on a pole planted in the snow, τ = rF sin θ, why the angle matters, and Sol’s pry bar: mechanical advantage and what it costs in distance.', graded: Object.keys(L2) },
+  { id: 'drive', n: 3, title: 'Gearboxes and Lift Drives', short: 'Gearboxes and Lift Drives', minutes: '65', focus: 'Gearboxes and Lift Drives', badge: 'Gearboxes and Lift Drives', blurb: 'The Park Chair’s drive station: gear ratio, motor to rope, the rope’s pull and the bullwheel’s torque, P = τω, losses, and geared or gearless. Plus the Drive Sheet.', graded: Object.keys(L3) },
+  { id: 'balance', n: 4, title: 'Static Equilibrium', short: 'Static Equilibrium', minutes: '35', focus: 'Static Equilibrium', badge: 'Static Equilibrium', blurb: 'ΣF = 0 and Στ = 0 for a bullwheel turning steadily and a model skier standing still, how the weight is shared, and the hardest slowdown before tipping forward.', graded: Object.keys(L4) },
+  { id: 'inertia', n: 5, title: 'Rotational Inertia and Angular Momentum', short: 'Rotational Inertia and Angular Momentum', minutes: '50', focus: 'Rotational Inertia and Angular Momentum', badge: 'Rotational Inertia and Angular Momentum', blurb: 'A ski’s moment of inertia, the skier’s with arms wide and in, L = Iω, why pulling in speeds a spin and skis slow it, spin energy, and an aerialist’s flip.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

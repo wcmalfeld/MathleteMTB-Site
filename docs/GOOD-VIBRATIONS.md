@@ -186,3 +186,13 @@ The review (`lesson-specifications/reports/physics-u10-oscillations-waves-and-so
 
 I1 and I2 are recorded as Addendum 1 in the spec. The same day, at the owner's request, the home page's "Pick a lab" section and the four MTB lab category pages were removed. Berm Lab's default back link now goes to All tools.
 
+
+## Naming (2026-12-18)
+
+Plain curriculum names (owner rule): display text only; ids, routes, question ids and the `good-vibrations` gameId are unchanged.
+
+- Lab: Good Vibrations → **Oscillations, Waves, and Sound** (Physics Unit 10)
+- Lessons and badges (each badge = its lesson's topic): Bounce / Spring Reader → **Springs and Simple Harmonic Motion**; Bump Run / Resonance Spotter → **Damping and Resonance**; Spoke Song / Wave Reader → **Wave Properties**; Freehub / Sound Tracker → **Sound**
+- Final: Ride Tester → **Unit 10 Final**
+- Report: Test Sheet → **Unit 10 Report**
+- The story (Halden Test Works, Noor Castell, Teo) and the bench names (Bounce bench, Freehub bench, …) are unchanged.

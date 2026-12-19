@@ -46,8 +46,8 @@ export function proposalSheet(ctx, cert) {
   const L = realLift(pick);
   choose.addEventListener('change', () => { P.setData('compare', choose.value); ctx.rerender(); });
   return el('article', { class: 'lift-proposal' },
-    el('header', null, el('p', { class: 'ls-kicker' }, 'Ptarmigan Ridge · mountain operations'), el('h2', { class: 'ls-h2' }, 'Summit Express proposal'),
-      el('p', { class: 'ls-small' }, cert ? `Lift Planner Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+    el('header', null, el('p', { class: 'ls-kicker' }, 'Ptarmigan Ridge · mountain operations'), el('h2', { class: 'ls-h2' }, 'Unit 3 Report: the Summit Express'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 3 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', null, el('h3', { class: 'ls-h3' }, '1. The tower survey you plotted'), prof.node),
     el('dl', { class: 'ms-stats lift-prop-list' },
       line('Slope you found', saved(P, 'gr-slope')), line('Percent grade you found', saved(P, 'gr-grade'), '%'),
@@ -58,5 +58,5 @@ export function proposalSheet(ctx, cert) {
     el('section', null, el('h3', { class: 'ls-h3' }, '4. One real lift for comparison'), el('label', { class: 'ls-field', for: 'lift-compare' }, 'Compare with', choose),
       el('p', { class: 'ls-p' }, `${L.name} (${L.resort}, a real installation, ${L.src}): ${thousands(L.rise)} m rise over ${thousands(L.incl)} m of cable, ${L.v} m/s, ${thousands(L.cap)} persons per hour. Climb per metre of cable: ${D(L.perCable, 3)}. The Summit Express (fictional): ${D(M0.perCable, 3)}.`)),
     el('footer', { class: 'lift-prop-notes' }, DISCLAIMERS.slice(0, 3).map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions lift-noprint' }, button('Print the proposal', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions lift-noprint' }, button('Print the Unit 3 Report', () => window.print(), 'ls-btn--primary')));
 }

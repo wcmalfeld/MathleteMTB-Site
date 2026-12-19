@@ -178,11 +178,11 @@ export function bankBench(ctx) {
 // "Open Berm Lab" (spec B3): the full simulator in a new tab, with the review's berm settings beside the link.
 export function bermLabCard(ctx) {
   const mark = () => remember(ctx, 'bermlab', { opened: true });
-  return el('div', { class: 'sbd-bermlab', role: 'group', 'aria-label': 'Open Berm Lab' },
-    el('p', { class: 'ls-kicker' }, 'The berm in Berm Lab'),
+  return el('div', { class: 'sbd-bermlab', role: 'group', 'aria-label': 'Open the Banked Turns Lab' },
+    el('p', { class: 'ls-kicker' }, 'The berm in the Banked Turns Lab'),
     el('dl', { class: 'sbd-readout' }, [['Radius', `${N1(BERM.r)} m`], ['Bank', `${BERM.deg}°`], ['Grip', `${MU} (a model value)`]].map(([k2, v]) => el('div', null, el('dt', null, k2), el('dd', { class: 'ms-mono' }, voice(v))))),
-    el('p', { class: 'ls-small' }, voice('Berm Lab is the site’s full berm simulator. It uses g = 9.81 m/s² and speeds in km/h, so its readings differ slightly from this lab’s. Set the radius and bank above, then try speeds on both sides of the design speed.')),
-    el('p', null, el('a', { class: 'ls-btn ls-btn--primary', href: '../berm-lab/', target: '_blank', rel: 'noopener', onclick: mark }, 'Open Berm Lab', el('span', { class: 'ls-sr' }, ' (opens in a new tab)'), el('span', { 'aria-hidden': 'true' }, ' (opens in a new tab) ↗'))));
+    el('p', { class: 'ls-small' }, voice('The Banked Turns Lab is the site’s full berm simulator. It uses g = 9.81 m/s² and speeds in km/h, so its readings differ slightly from this lab’s. Set the radius and bank above, then try speeds on both sides of the design speed.')),
+    el('p', null, el('a', { class: 'ls-btn ls-btn--primary', href: '../berm-lab/', target: '_blank', rel: 'noopener', onclick: mark }, 'Open the Banked Turns Lab', el('span', { class: 'ls-sr' }, ' (opens in a new tab)'), el('span', { 'aria-hidden': 'true' }, ' (opens in a new tab) ↗'))));
 }
 
 // ================================================================ Lesson 4: the profile bench (also the planet switch's crest)

@@ -126,3 +126,14 @@ Re-run in the Supabase SQL Editor:
 - U.S. Forest Service: A Guide to Fiber-Reinforced Polymer Trail Bridges, 2006 (F4, F5), https://www.fs.usda.gov/eng/pubs/htmlpubs/htm06232824/page04.htm
 - U.S. Forest Service: Locating Your Trail Bridge for Longevity, 2010, Appendix B (F6), https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm10232808/page12.htm
 - U.S. Bureau of Labor Statistics: Civil Engineers (F7), https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm
+
+## Naming (2026-12-18)
+
+Display names changed to the curriculum's own (owner rule: labs take the unit title, lessons the topic names). Ids, routes, question ids and the gameId are unchanged.
+
+- Lab: Panel Point → **Triangles**
+- Lessons (and their badges): The Cut List (Cut List Checker) → **Triangle Classification**; Reading the Angles (Angle Reader) → **Triangle Angle Relationships**; Matching Panels (Panel Matcher) → **Triangle Congruence**; The Scale Model (Scale Modeler) → **Similar Triangles**; Sizing the Diagonals (Diagonal Sizer) → **Pythagorean Theorem**; Special Panels (Special Panel Pro) → **Special Right Triangles**
+- Final: Truss Layout Certification → **Unit 3 Final**
+- Printable report: Fernback Creek bridge layout sheet → **Unit 3 Report**
+- Unit 1 recap links now read "Foundations of Geometry, …" (was "Drawing Board, …").
+- Kept as story: the volunteer trail crew, the Fernback Creek bridge, "Lay Out a Trail Bridge" opening tagline, the practice "new … sheet" buttons.

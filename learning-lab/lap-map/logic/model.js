@@ -34,7 +34,7 @@ export const num = f => Number(F(f));
 export const slopeText = m => (m === null ? 'undefined' : S(m));
 
 // ---------------------------------------------------------------- the crew (fictional; A1)
-export const CREW = { org: 'Fallow Ridge Racing', venue: 'Fallow Ridge', designer: 'Marisol Quint', lead: 'Dev Halloran', sheet: 'Venue Map Sheet', race: 'XCO race' };
+export const CREW = { org: 'Fallow Ridge Racing', venue: 'Fallow Ridge', designer: 'Marisol Quint', lead: 'Dev Halloran', sheet: 'Unit 9 Report', race: 'XCO race' };
 
 // ---------------------------------------------------------------- disclaimers (brief B6, spec A4 and B6), word for word
 export const FICTION_NOTE = 'The race organiser, its crew, the venue, the course and every map coordinate in this lab are fictional. The race rules quoted are the UCI’s real ones (UCI Cycling Regulations, Part 4, 2026 edition); Mathlete isn’t affiliated with the UCI or any event.';

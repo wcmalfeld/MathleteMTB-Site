@@ -64,7 +64,7 @@ const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right
 function spinPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L1, w = rpmToRadPerS(W.rpm);
   const out = [
-    act(ctx, 'asm-sr-1', 'Lesson 1 · spin rates', 'Spin Rates', objectives(ctx, ['Switch an angle between degrees, radians and revolutions', 'Turn a cadence in rpm into rev/s and rad/s', 'Use v = ωr to turn a wheel’s spin into the bike’s speed, through the gears', 'Find an angular acceleration, α = Δω ÷ Δt, and the bike’s a = αr']),
+    act(ctx, 'asm-sr-1', 'Lesson 1 · rotational motion', 'Rotational Motion', objectives(ctx, ['Switch an angle between degrees, radians and revolutions', 'Turn a cadence in rpm into rev/s and rad/s', 'Use v = ωr to turn a wheel’s spin into the bike’s speed, through the gears', 'Find an angular acceleration, α = Δω ÷ Δt, and the bike’s a = αr']),
       Pa(HOOKS.spin), ride(), facts(LAW_FACT), notes(LAW_NOTE, LIMIT_NOTE), units(ctx), facts(ENGAGE_FACT), wb(ctx, 'angles'), Qs(ctx, ['sr-engage', 'sr-engage-rad', 'sr-engage-54', 'sr-quarter'])),
     act(ctx, 'asm-sr-2', 'Activity', 'The spin bench', wb(ctx, 'spinRates'),
       predict(ctx, 'crank-or-wheel', { prompt: 'At the legal 25 km/h, which spins faster: the crank in 32 × 14, or the wheel?',
@@ -88,7 +88,7 @@ function spinPage(ctx) {
 function torquePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L2;
   const out = [
-    act(ctx, 'asm-ct-1', 'Lesson 2 · crank torque', 'Crank Torque', objectives(ctx, ['Calculate a torque, τ = rF sin θ, in N·m', 'Explain how a crank’s torque changes through the pedal stroke, and why it is zero at the top', 'Find a mechanical advantage, for a lever and for the whole bike from pedal to tire']),
+    act(ctx, 'asm-ct-1', 'Lesson 2 · torque and levers', 'Torque and Levers', objectives(ctx, ['Calculate a torque, τ = rF sin θ, in N·m', 'Explain how a crank’s torque changes through the pedal stroke, and why it is zero at the top', 'Find a mechanical advantage, for a lever and for the whole bike from pedal to tire']),
       Pa(HOOKS.torque), ride(), facts(TORQUE_FACT), facts(PARTS_FACT), notes(GEAR_NOTE), units(ctx), wb(ctx, 'torque'), Qs(ctx, ['ct-90', 'ct-tdc'])),
     act(ctx, 'asm-ct-2', 'Activity', 'The crank bench', wb(ctx, 'stroke'),
       predict(ctx, 'thirty', { prompt: 'Same push, crank at 30° past the top versus level. The torque at 30° is…',
@@ -112,7 +112,7 @@ function torquePage(ctx) {
 function loopPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L3, rt = gearRatio(W.ring, W.cog), dv = development(W.ring, W.cog, C), v = dv * W.rpm / 60;
   const out = [
-    act(ctx, 'asm-tl-1', 'Lesson 3 · test loop', 'Test Loop', objectives(ctx, ['Find a gear ratio and how far the bike rolls per crank turn', 'Carry torque through the gears to the wheel and the tire', 'Use P = τω to turn the motor’s power into torque, and add the rider’s', 'Choose a gear: easy enough to turn on a climb, and under the cut-off on a flat']),
+    act(ctx, 'asm-tl-1', 'Lesson 3 · gears and drivetrains', 'Gears and Drivetrains', objectives(ctx, ['Find a gear ratio and how far the bike rolls per crank turn', 'Carry torque through the gears to the wheel and the tire', 'Use P = τω to turn the motor’s power into torque, and add the rider’s', 'Choose a gear: easy enough to turn on a climb, and under the cut-off on a flat']),
       Pa(HOOKS.loop), ride(), facts(PARTS_FACT), notes(GEAR_NOTE), units(ctx), wb(ctx, 'gears'),
       explain('Worked example: a different gear', [`Given: ${W.ring} × ${W.cog} at ${W.rpm} rpm.`,
         `Ratio: ${W.ring} ÷ ${W.cog} = ${N(rt)}. Distance per crank turn: ${C} × ${N(rt)} ≈ ${qt(dv, 'm')}.`,
@@ -139,7 +139,7 @@ function loopPage(ctx) {
 function balancePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L4;
   const out = [
-    act(ctx, 'asm-tp-1', 'Lesson 4 · tip point', 'Tip Point', objectives(ctx, ['State the two conditions for equilibrium, ΣF = 0 and Στ = 0', 'Find the load on each wheel from torques about a contact point, and a combined center of mass', 'Find the grade where the front wheel lifts, and NIST’s pitch-over limit on the flat and downhill']),
+    act(ctx, 'asm-tp-1', 'Lesson 4 · static equilibrium', 'Static Equilibrium', objectives(ctx, ['State the two conditions for equilibrium, ΣF = 0 and Στ = 0', 'Find the load on each wheel from torques about a contact point, and a combined center of mass', 'Find the grade where the front wheel lifts, and NIST’s pitch-over limit on the flat and downhill']),
       Pa(HOOKS.balance), ride(), facts(BENCH_FACT), notes(BENCH_NOTE), units(ctx), wb(ctx, 'equilibrium'), Qs(ctx, ['tp-cond']), wb(ctx, 'loads'), Qs(ctx, ['tp-front', 'tp-rear', 'tp-ebike-x', 'tp-ebike-front'])),
     act(ctx, 'asm-tp-2', 'Activity', 'The tip bench', facts(GRADE_FACT), notes(GRADE_NOTE), wb(ctx, 'lift'),
       predict(ctx, 'steep-descent', { prompt: 'On a 50% descent, the hardest braking before pitching over is… compared with flat ground.',
@@ -166,7 +166,7 @@ const careers = () => el('div', { class: 'asm-careers' }, el('p', { class: 'ls-s
 function inertiaPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L5, I = ringInertia(W.m, W.r), w = W.v / W.r;
   const out = [
-    act(ctx, 'asm-sm-1', 'Lesson 5 · spinning mass', 'Spinning Mass', objectives(ctx, ['Find a moment of inertia for a ring and a disc, and say why mass at the rim counts more', 'Find a rolling wheel’s spin energy, ½Iω², and compare it with the bike’s', 'Use L = Iω and its conservation, for a wheel and a tucking rider', 'Say what the research shows about why bikes stay up']),
+    act(ctx, 'asm-sm-1', 'Lesson 5 · rotational inertia and angular momentum', 'Rotational Inertia and Angular Momentum', objectives(ctx, ['Find a moment of inertia for a ring and a disc, and say why mass at the rim counts more', 'Find a rolling wheel’s spin energy, ½Iω², and compare it with the bike’s', 'Use L = Iω and its conservation, for a wheel and a tucking rider', 'Say what the research shows about why bikes stay up']),
       Pa(HOOKS.inertia), ride(), facts(BENCH_FACT), notes(BENCH_NOTE), units(ctx), wb(ctx, 'inertia'), Qs(ctx, ['sm-ring', 'sm-disc', 'sm-bench', 'sm-rim'])),
     act(ctx, 'asm-sm-2', 'Activity', 'The spin-up bench',
       predict(ctx, 'rim-or-hub', { prompt: 'Two wheels, same mass: one with heavy rims, one with the mass near the hub. Which spins up more easily?',
@@ -189,11 +189,11 @@ function inertiaPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  spin: [['asm-sr-1', 'Spin Rates'], ['asm-sr-2', 'Spin bench'], ['asm-sr-3', 'Speeding up'], ['asm-sr-4', 'Knowledge check'], ['asm-sr-5', 'Independent practice']],
-  torque: [['asm-ct-1', 'Crank Torque'], ['asm-ct-2', 'Crank bench'], ['asm-ct-3', 'The whole bike as a lever'], ['asm-ct-4', 'Knowledge check'], ['asm-ct-5', 'Independent practice']],
-  loop: [['asm-tl-1', 'Test Loop'], ['asm-tl-2', 'Torque and the motor'], ['asm-tl-3', 'Choosing a gear'], ['asm-tl-4', 'The Test Loop'], ['asm-tl-5', 'Knowledge check'], ['asm-tl-6', 'Independent practice']],
-  balance: [['asm-tp-1', 'Tip Point'], ['asm-tp-2', 'Tip bench'], ['asm-tp-3', 'Pitch-over'], ['asm-tp-4', 'Knowledge check'], ['asm-tp-5', 'Independent practice']],
-  inertia: [['asm-sm-1', 'Spinning Mass'], ['asm-sm-2', 'Spin-up bench'], ['asm-sm-3', 'Angular momentum'], ['asm-sm-4', 'Knowledge check'], ['asm-sm-5', 'Independent practice']]
+  spin: [['asm-sr-1', 'Rotational Motion'], ['asm-sr-2', 'Spin bench'], ['asm-sr-3', 'Speeding up'], ['asm-sr-4', 'Knowledge check'], ['asm-sr-5', 'Independent practice']],
+  torque: [['asm-ct-1', 'Torque and Levers'], ['asm-ct-2', 'Crank bench'], ['asm-ct-3', 'The whole bike as a lever'], ['asm-ct-4', 'Knowledge check'], ['asm-ct-5', 'Independent practice']],
+  loop: [['asm-tl-1', 'Gears and Drivetrains'], ['asm-tl-2', 'Torque and the motor'], ['asm-tl-3', 'Choosing a gear'], ['asm-tl-4', 'The Test Loop'], ['asm-tl-5', 'Knowledge check'], ['asm-tl-6', 'Independent practice']],
+  balance: [['asm-tp-1', 'Static Equilibrium'], ['asm-tp-2', 'Tip bench'], ['asm-tp-3', 'Pitch-over'], ['asm-tp-4', 'Knowledge check'], ['asm-tp-5', 'Independent practice']],
+  inertia: [['asm-sm-1', 'Rotational Inertia and Angular Momentum'], ['asm-sm-2', 'Spin-up bench'], ['asm-sm-3', 'Angular momentum'], ['asm-sm-4', 'Knowledge check'], ['asm-sm-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -226,30 +226,30 @@ const testLoopCard = (ctx, s) => {
 };
 
 export const LAB = {
-  id: ID, title: 'Assist Mode', eventPrefix: 'assist-mode', rootClass: 'asm mtl dlp', noun: 'lab',
+  id: ID, title: 'Rotation, Torque, and Mechanical Advantage', eventPrefix: 'assist-mode', rootClass: 'asm mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 7 · Rotation, Torque, and Mechanical Advantage',
-    lines: ['Assist'], accent: 'Mode',
+    lines: ['Rotation, Torque, and'], accent: 'Mechanical Advantage',
     lede: 'Count the spin. Turn the crank. Beat the loop. Find the tip point. Feel the spinning mass.',
     body: `You’re the test engineer at ${STORY.company}. ${STORY.lead}, the lead engineer, is testing ${STORY.bike}, an e-MTB with a mid-drive motor whose numbers come from a published data sheet. The law caps its help at 25 km/h in the EU and sets limits in the US too. ${T} wants the physics: what does the motor really add, and where are the limits? Five lessons, from spin rates to spinning mass, with a Test Loop to race in the middle, and you finish with the ${STORY.report}.`,
     enter: 'Open the test bay →', back: 'Back to the test bay →',
-    meta: 'Five lessons (about 3½ hours with the final and the Assist Spec) · a final with four rounds · the Assist Spec · progress saves on this device',
+    meta: 'Five lessons (about 3½ hours with the final and the Unit 7 Report) · a final with four rounds · the Unit 7 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The test bay', hook: 'Five lessons, one bike. Each lesson earns a badge; all five unlock the final, Assist Engineer.',
+  board: { title: 'The test bay', hook: 'Five lessons, one bike. Each lesson earns a badge; all five unlock the Unit 7 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id], ...(REQUIRES[m.id] || {}) })),
   extension: { kicker: 'Your report', title: STORY.report, blurb: 'One printable page from your saved work: the motor, the limits as spin rates, your Test Loop runs, the climb, balance, spinning mass, and your notes.', hook: `The spec sheet ${T} files with ${STORY.bike}.`, page: ctx => [ctx.card(null, null, assistSpec(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Assist Engineer', blurb: 'New wheels, cranks, gears, bikes and spins on your own: fifteen questions across the five lessons. Every number answer needs its unit.',
+    title: 'Unit 7 Final', blurb: 'New wheels, cranks, gears, bikes and spins on your own: fifteen questions across the five lessons. Every number answer needs its unit.',
     hook: `${T} hands over a new set of numbers. Spin rates, torque, gears, balance and spinning mass: fifteen questions, three from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all five lessons to unlock Assist Engineer.',
-    doneShort: 'Assist Engineer', doneTitle: 'Assist Engineer',
+    lockedHook: 'Complete all five lessons to unlock the Unit 7 Final.',
+    doneShort: 'Unit 7 Final passed', doneTitle: 'Unit 7 Final passed',
     doneLede: 'You counted the spin, turned the crank, beat the loop, found the tip point and weighed the spinning mass.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Assist Engineer' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 7 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), notes(RIDE_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, `See your ${STORY.report} →`))

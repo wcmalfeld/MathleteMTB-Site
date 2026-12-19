@@ -65,7 +65,7 @@ const KE0 = ke(M, V0);
 function workPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W10 = FRR * 10;
   const out = [
-    act(ctx, 'swp-wk-1', 'Lesson 1 · forces on a roller', 'Forces on a Roller', objectives(ctx, ['Calculate the work a force does with W = Fd cos θ', 'Tell whether a force does positive, negative or zero work on a rider, from the angle between the force and the motion', 'Use W_net = ΔKE to find a rider’s speed after some work, or the force that did it']),
+    act(ctx, 'swp-wk-1', 'Lesson 1 · work and the work–energy theorem', 'Work and the Work–Energy Theorem', objectives(ctx, ['Calculate the work a force does with W = Fd cos θ', 'Tell whether a force does positive, negative or zero work on a rider, from the angle between the force and the motion', 'Use W_net = ΔKE to find a rider’s speed after some work, or the force that did it']),
       Pa(HOOKS.work), safety(), facts(RULES_FACT), units(ctx), wb(ctx, 'work')),
     act(ctx, 'swp-wk-2', 'Activity', 'The work bench',
       predict(ctx, 'gravity-roller', { prompt: 'Over one whole roller, valley to valley, does gravity do positive work, negative work, or none?',
@@ -89,7 +89,7 @@ function workPage(ctx) {
 function energyPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), keC = KE0 - MGH, vC = Number(vOf(M, keC).toFixed(2));   // the crest after a 6.0 m/s valley, no losses: 1048 J, 5.12 m/s
   const out = [
-    act(ctx, 'swp-en-1', 'Lesson 2 · energy on the line', 'Energy on the Line', objectives(ctx, ['Calculate a rider’s kinetic energy and explain why doubling the speed quadruples it', 'Calculate gravitational potential energy from a zero level you choose, and show the change doesn’t depend on that choice', 'Calculate the energy stored in a compressed spring with ½kx², in metres']),
+    act(ctx, 'swp-en-1', 'Lesson 2 · forms of energy', 'Forms of Energy', objectives(ctx, ['Calculate a rider’s kinetic energy and explain why doubling the speed quadruples it', 'Calculate gravitational potential energy from a zero level you choose, and show the change doesn’t depend on that choice', 'Calculate the energy stored in a compressed spring with ½kx², in metres']),
       Pa(HOOKS.energy), safety(), facts(RACE_FACT), facts(SIZE_FACT), units(ctx), wb(ctx, 'ke')),
     act(ctx, 'swp-en-2', 'Activity', 'The energy bench',
       predict(ctx, 'race-ke', { prompt: `The world-championship winner averaged about 11 m/s; the test rider rolls in at 6 m/s. With the same mass, how many times more kinetic energy does the faster rider have: about 2, about 3.5, or about 11?`,
@@ -112,7 +112,7 @@ function energyPage(ctx) {
 function ledgerPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), one = PUMPED.rows[0];
   const out = [
-    act(ctx, 'swp-co-1', 'Lesson 3 · the ledger', 'The Ledger', objectives(ctx, ['Read and complete an energy bar chart: energy before, work in and out, energy after', 'Use conservation of mechanical energy to find a rider’s speed at a crest or in a valley', 'Account for the energy rolling resistance turns into heat, and see what it does to a coasting rider', 'Explain, with work, how a rider’s legs add energy on a pump track without pedaling']),
+    act(ctx, 'swp-co-1', 'Lesson 3 · conservation of energy', 'Conservation of Energy', objectives(ctx, ['Read and complete an energy bar chart: energy before, work in and out, energy after', 'Use conservation of mechanical energy to find a rider’s speed at a crest or in a valley', 'Account for the energy rolling resistance turns into heat, and see what it does to a coasting rider', 'Explain, with work, how a rider’s legs add energy on a pump track without pedaling']),
       Pa(HOOKS.ledger), safety(), units(ctx), wb(ctx, 'bars'), wb(ctx, 'conservation')),
     act(ctx, 'swp-co-2', 'Activity', 'Line 2, roller by roller',
       predict(ctx, 'crests', { prompt: `Coasting from 6.0 m/s, losing ${N(Math.round(LOSS))} J per roller, how many ${N(H)} m crests does the test rider clear before stalling: about 3, about 8, or about 11?`,
@@ -141,7 +141,7 @@ const careers = () => el('div', { class: 'swp-careers' }, el('p', { class: 'ls-s
 function climbPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), RA = RIDERS.A, RB = RIDERS.B;
   const out = [
-    act(ctx, 'swp-cl-1', 'Lesson 4 · the climb', 'The Climb', objectives(ctx, ['Calculate average power as W ÷ t and as F × v', 'Calculate the power needed to climb at a steady rate, mg × v_up', 'Compare riders by watts per kilogram and explain why it decides who climbs faster', 'Calculate an efficiency and use it to find the energy a body really uses']),
+    act(ctx, 'swp-cl-1', 'Lesson 4 · power and efficiency', 'Power and Efficiency', objectives(ctx, ['Calculate average power as W ÷ t and as F × v', 'Calculate the power needed to climb at a steady rate, mg × v_up', 'Compare riders by watts per kilogram and explain why it decides who climbs faster', 'Calculate an efficiency and use it to find the energy a body really uses']),
       Pa(HOOKS.climb), safety(), units(ctx), wb(ctx, 'power'), Qs(ctx, ['pw-roller', 'pw-fv']), facts(POWER_FACT), Qs(ctx, ['pw-race'])),
     act(ctx, 'swp-cl-2', 'Activity', 'The climb bench', wb(ctx, 'climbing'),
       predict(ctx, 'who-climbs', { prompt: `Rider A (${RA.rider} kg) makes ${RA.P} W; Rider B (${RB.rider} kg) makes ${RB.P} W. Each has a ${RA.bike} kg bike. Who climbs faster?`,
@@ -164,10 +164,10 @@ function climbPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  work: [['swp-wk-1', 'Forces on a Roller'], ['swp-wk-2', 'Work bench'], ['swp-wk-3', 'Signs and net work'], ['swp-wk-4', 'Knowledge check'], ['swp-wk-5', 'Independent practice']],
-  energy: [['swp-en-1', 'Energy on the Line'], ['swp-en-2', 'Energy bench'], ['swp-en-3', 'Zero levels and springs'], ['swp-en-4', 'Knowledge check'], ['swp-en-5', 'Independent practice']],
-  ledger: [['swp-co-1', 'The Ledger'], ['swp-co-2', 'Line 2 ledger'], ['swp-co-3', 'Losses'], ['swp-co-4', 'Pumping'], ['swp-co-5', 'Knowledge check'], ['swp-co-6', 'Independent practice']],
-  climb: [['swp-cl-1', 'The Climb'], ['swp-cl-2', 'Climb bench'], ['swp-cl-3', 'W/kg and efficiency'], ['swp-cl-4', 'Knowledge check'], ['swp-cl-5', 'Independent practice']]
+  work: [['swp-wk-1', 'Work and the Work–Energy Theorem'], ['swp-wk-2', 'Work bench'], ['swp-wk-3', 'Signs and net work'], ['swp-wk-4', 'Knowledge check'], ['swp-wk-5', 'Independent practice']],
+  energy: [['swp-en-1', 'Forms of Energy'], ['swp-en-2', 'Energy bench'], ['swp-en-3', 'Zero levels and springs'], ['swp-en-4', 'Knowledge check'], ['swp-en-5', 'Independent practice']],
+  ledger: [['swp-co-1', 'Conservation of Energy'], ['swp-co-2', 'Line 2 ledger'], ['swp-co-3', 'Losses'], ['swp-co-4', 'Pumping'], ['swp-co-5', 'Knowledge check'], ['swp-co-6', 'Independent practice']],
+  climb: [['swp-cl-1', 'Power and Efficiency'], ['swp-cl-2', 'Climb bench'], ['swp-cl-3', 'W/kg and efficiency'], ['swp-cl-4', 'Knowledge check'], ['swp-cl-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -191,33 +191,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Work and the Work–Energy Theorem'], ['L
   .map(([k, t], i) => [k, t, FINAL_IDS.filter(id => FINAL_LESSON[id] === i + 1)]);
 
 export const LAB = {
-  id: ID, title: 'Speed Without Pedals', eventPrefix: 'speed-without-pedals', rootClass: 'swp mtl dlp', noun: 'lab',
+  id: ID, title: 'Work, Energy, and Power', eventPrefix: 'speed-without-pedals', rootClass: 'swp mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 4 · Work, Energy, and Power',
-    lines: ['Speed Without'], accent: 'Pedals',
+    lines: ['Work, Energy,'], accent: 'and Power',
     lede: 'Spot the work. Count the energy. Keep the ledger. Read the watts.',
     body: `${CREW.park}’s crew is opening ${CREW.line}, a dirt pump track. ${CREW.lead}, the crew lead, wants a board at the entrance that answers the question every new rider asks: how do you go fast with no pedaling and no hill? You’re the track analyst. Four lessons follow the crew’s test rider from the forces on one roller to the energy they carry, the ledger along the whole line and the climb back up, and you finish with the ${CREW.report}.`,
     enter: 'Walk Line 2 →', back: 'Back to Line 2 →',
-    meta: 'Four lessons (about 2¾ hours with the final and the Energy Ledger) · a final with four rounds · the Energy Ledger · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Unit 4 Report) · a final with four rounds · the Unit 4 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The crew shed', hook: 'Four lessons, one pump track. Each lesson earns a badge; all four unlock the final, Line 2 Energy Analyst.',
+  board: { title: 'The crew shed', hook: 'Four lessons, one pump track. Each lesson earns a badge; all four unlock the Unit 4 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your board', title: 'Energy Ledger', blurb: 'One printable page from your saved work: Line 2 with the rules, the forces on one roller, the energies, the ledger, the climb and your notes for the crew.', hook: `The board ${CREW.first} puts up at the entrance.`, page: ctx => [ctx.card(null, null, energyLedger(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your board', title: 'Unit 4 Report', blurb: 'One printable page from your saved work: Line 2 with the rules, the forces on one roller, the energies, the ledger, the climb and your notes for the crew.', hook: `The board ${CREW.first} puts up at the entrance.`, page: ctx => [ctx.card(null, null, energyLedger(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Line 2 Energy Analyst', blurb: 'New riders and new numbers on your own: sixteen questions across the four lessons. Every number answer needs its unit.',
+    title: 'Unit 4 Final', blurb: 'New riders and new numbers on your own: sixteen questions across the four lessons. Every number answer needs its unit.',
     hook: `${CREW.first} hands over a new set of numbers. Work, energy, the ledger and power: sixteen questions, covering every skill in the unit. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all four lessons to unlock Line 2 Energy Analyst.',
-    doneShort: 'Line 2 Energy Analyst', doneTitle: 'Line 2 Energy Analyst',
+    lockedHook: 'Complete all four lessons to unlock the Unit 4 Final.',
+    doneShort: 'Unit 4 Final passed', doneTitle: 'Unit 4 Final passed',
     doneLede: 'You spotted the work, counted the energy, kept the ledger and read the watts.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Line 2 Energy Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 4 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Energy Ledger →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 4 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -225,7 +225,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Momentum and Collisions.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Energy Ledger', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 4 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`]]   // slips appear once, grouped, in the report's "Slips by kind" card

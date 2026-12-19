@@ -70,7 +70,7 @@ export function assistSpec(ctx, cert) {
     el('div', { class: 'asm-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${STORY.first}’s file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.company} · test engineer`), el('h2', { class: 'ls-h2' }, `${STORY.report}: what does the motor really add, and where are the limits?`),
-      el('p', { class: 'ls-small' }, cert ? `Assist Engineer: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 7 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'asm-sp-question' },
       el('p', { class: 'ls-p' }, voice(`${STORY.first} asked: the motor's data sheet and the law, as physics. ${STORY.Bike} and rider: ${MASS} kg (model). Crank ${Math.round(CRANK * 1000)} mm, ${RING} T ring, a 10–50 cassette, a 29 × 2.3 tire ${C} m around.`)),
       el('p', { class: 'ls-small ms-mono' }, voice(`Motor (data sheet): ${TMAX} N·m maximum · ${PMAX} W maximum, at ${PEAK_RPM} rpm · ${PRATED} W rated · ${Math.round(SUPPORT * 100)}% support. EU: assistance off before 25 km/h. US: under 750 W and 20 mph.`)),

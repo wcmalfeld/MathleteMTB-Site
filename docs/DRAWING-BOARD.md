@@ -64,3 +64,13 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql` (the 83 question ki
 - U.S. Bureau of Labor Statistics: Industrial Designers (F8), https://www.bls.gov/ooh/arts-and-design/industrial-designers.htm
 - U.S. Bureau of Labor Statistics: Mechanical Engineers, https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm
 - O*NET OnLine: Bicycle Repairers 49-3091.00 (F9), https://www.onetonline.org/link/summary/49-3091.00
+
+## Naming (2026-12-18)
+
+Display names changed to the curriculum's own (owner rule: labs take the unit title, lessons the topic names). Ids, routes, question ids and the gameId are unchanged.
+
+- Lab: Drawing Board → **Foundations of Geometry**
+- Lessons (and their badges): The Drawing Board (Plane Reader) → **Points, Lines, and Planes**; The Geometry Chart (Chart Measurer) → **Segments and Angles**; Slacker by Degrees (Angle Finder) → **Angle Relationships**; Parallel Lines, One Steering Axis (Parallel Prover) → **Parallel and Perpendicular Lines**
+- Final: Frame Drafter Certification → **Unit 1 Final**
+- Printable report: P1 geometry chart sheet → **Unit 1 Report**
+- Kept as story: Frame Studio, Prototype P1, "the drawing board" (the studio's board), the practice "new chart sheet" buttons.

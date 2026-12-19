@@ -1,4 +1,4 @@
-// Media spaces in Uplift (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Systems of Equations, Algebra 1 Unit 5 (uplift) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'uplift', sport: 'mtb',
   spaces: [

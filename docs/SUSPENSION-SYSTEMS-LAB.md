@@ -102,3 +102,16 @@ The real-Chrome run-through (39 checks) covered:
 - the report
 - reload
 - phone width on every page
+
+## Naming (2026-12-18)
+
+Display names now follow the curriculum (owner rule: labs take their unit's title, lessons their topics' names). Ids, routes, question ids and the `suspensionsystems` event prefix are unchanged.
+
+| Was | Now |
+|---|---|
+| Suspension & Systems Lab | Exponential and Logarithmic Functions |
+| Mission 1: Tune the bounce | Mission 1: Exponential Functions and Decay |
+| Mission 2: Grow the ride | Mission 2: Exponential Growth |
+| Mission 3: Decode the sound | Mission 3: Logarithms and Logarithmic Properties |
+| The Final Engineering Report (done: “Suspension & systems engineer”) | Unit 7 Final (done: “Unit 7 Final passed”) |
+| Lab report | Unit 7 Report |

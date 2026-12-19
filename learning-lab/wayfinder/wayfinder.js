@@ -66,7 +66,7 @@ function badgeNote(ctx, mid) {
 const RECAP = { trapezoid: ['special', '45-45-90 triangles'], properties: ['congruence', 'congruent triangles (ASA)'], square: ['special', 'the 45-45-90 diagonal'], area: ['special', '30-60-90 triangles'] };
 const wb = (ctx, key) => {
   const box = workbench(ctx, voiceAll(WORKBENCH[key])), r = RECAP[key];
-  return r ? el('div', null, box, el('p', { class: 'ls-small wf-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#' + r[0] }, 'Panel Point, ' + r[1]), '.')) : box;
+  return r ? el('div', null, box, el('p', { class: 'ls-small wf-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#' + r[0] }, 'Triangles, ' + r[1]), '.')) : box;
 };
 // Worked examples and workbench text: √ ∠ ² heard as words (B5). contextLabel stays a string (it is joined to text).
 const voiceAll = x => (typeof x === 'string' ? voice(x) : Array.isArray(x) ? x.map(voiceAll) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, k === 'contextLabel' ? v : voiceAll(v)])) : x);
@@ -76,7 +76,7 @@ const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title)
 function quadsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'wf-q-1', 'Lesson 1 · the sign shapes', 'Sort the sign set', objectives(ctx, ['Classify quadrilaterals by their sides, angles and parallel sides', 'Use the quadrilateral family tree', 'Use the properties of trapezoids and kites']),
+    act(ctx, 'wf-q-1', 'Lesson 1 · properties of quadrilaterals', 'Sort the sign set', objectives(ctx, ['Classify quadrilaterals by their sides, angles and parallel sides', 'Use the quadrilateral family tree', 'Use the properties of trapezoids and kites']),
       Pa(HOOKS.quads), photo('trailhead'), signFigure(), signTable(), el('p', { class: 'ls-small wf-facts' }, voice(SIGN_FACTS)), notes(CLASSROOM_NOTE, TRAPEZOID_NOTE), wb(ctx, 'family')),
     act(ctx, 'wf-q-2', 'Activity', 'The shape sorter', el('p', { class: 'ls-small wf-facts' }, voice(SYMBOL_FACTS)), symbolsFigure(), notes(RATING_NOTE),
       predict(ctx, 'same', { prompt: 'The blue square and the black diamond: same shape, or different?', options: [{ id: 'same', text: 'Same', right: true }, { id: 'different', text: 'Different', right: false }, { id: 'size', text: 'Depends on the size', right: false }],
@@ -87,7 +87,7 @@ function quadsPage(ctx) {
         `The base angles are ${TRAP.base}° (a 45-45-90 triangle), and the top angles are 180 − ${TRAP.base} = ${TRAP.top}°.`, `The midsegment is (${T.bottom} + ${T.top}) ÷ 2 = ${S(TRAP.mid)} in, and the area is ${S(TRAP.mid)} × ${T.height} = ${S(TRAP.area)} in².`], `The sign’s lettering line, halfway up, is ${S(TRAP.mid)} in long.`),
       trapFigure(), trapTable(), sim('Trapezoid stretcher', trapStretcher(ctx)), Qs(ctx, ['qp-trap-midsegment', 'qp-trap-angles', 'qp-trap-diagonal'])),
     act(ctx, 'wf-q-4', 'Kites', 'The arrow marker', wb(ctx, 'kite'), Qs(ctx, ['qp-kite-diagonals', 'qp-kite-area', 'qp-algebra-iso']),
-      writtenResponse(ctx, 'qp-why', { prompt: 'The blue square and the black diamond: are they the same shape? Use the family tree to explain. (Saved for your tutor and printed on your sign schedule.)', sample: 'Yes. Both have four equal sides and four right angles, so both are squares, and so also rhombuses, rectangles and parallelograms. The diamond is the square turned 45°.' })),
+      writtenResponse(ctx, 'qp-why', { prompt: 'The blue square and the black diamond: are they the same shape? Use the family tree to explain. (Saved for your tutor and printed on your Unit 4 Report.)', sample: 'Yes. Both have four equal sides and four right angles, so both are squares, and so also rhombuses, rectangles and parallelograms. The diamond is the square turned 45°.' })),
     kc(ctx, 'wf-q-5', ['kc-qp-1', 'kc-qp-2', 'kc-qp-3']),
     act(ctx, 'wf-q-6', 'Independent practice', 'New sign blanks', practiceBox()),
     badgeNote(ctx, 'quads')
@@ -99,7 +99,7 @@ function quadsPage(ctx) {
 function parallelogramsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'wf-p-1', 'Lesson 2 · the slash marker', 'Prove it’s a parallelogram', objectives(ctx, ['Use the properties of parallelograms', 'Prove a quadrilateral is a parallelogram', 'Use slopes and midpoints on the coordinate grid']),
+    act(ctx, 'wf-p-1', 'Lesson 2 · parallelograms', 'Prove it’s a parallelogram', objectives(ctx, ['Use the properties of parallelograms', 'Prove a quadrilateral is a parallelogram', 'Use slopes and midpoints on the coordinate grid']),
       Pa(HOOKS.parallelograms), wb(ctx, 'properties'), Qs(ctx, ['pg-props-sides', 'pg-props-angles', 'pg-diagonals', 'pg-algebra-angles', 'pg-algebra-sides'])),
     act(ctx, 'wf-p-2', 'Proving', 'Which facts are enough?', wb(ctx, 'proving'), Qs(ctx, ['pg-prove-choice', 'pg-prove-tick'])),
     act(ctx, 'wf-p-3', 'Worked example', 'The slash marker on the grid', wb(ctx, 'grid'),
@@ -120,7 +120,7 @@ function parallelogramsPage(ctx) {
 function rectanglesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'wf-r-1', 'Lesson 3 · the blanks', 'One tape, two measurements', objectives(ctx, ['Use the properties of rectangles', 'Use the properties of rhombuses', 'Use the properties of squares']),
+    act(ctx, 'wf-r-1', 'Lesson 3 · rectangles and rhombuses', 'One tape, two measurements', objectives(ctx, ['Use the properties of rectangles', 'Use the properties of rhombuses', 'Use the properties of squares']),
       Pa(HOOKS.rectangles), photo('crossing'), wb(ctx, 'rectangle'),
       explain('Worked example: the Trail Crossing plaque', [`Its diagonal is √(${SIGNS.plaque.w}² + ${SIGNS.plaque.h}²) = √${SIGNS.plaque.w ** 2 + SIGNS.plaque.h ** 2} = ${RT(PLAQUE.diag)} in.`, `A true blank has both diagonals at ${r2(PLAQUE.diag.value).toFixed(2)} in. If one is 21.5 and the other 21.8, the corners aren’t square, even if the opposite sides measure ${SIGNS.plaque.w} and ${SIGNS.plaque.h}.`], 'One tape, two measurements.'),
       Qs(ctx, ['rr-plaque-diag', 'rr-board-diag', 'rr-rect-half', 'rr-blank-check', 'rr-rect-algebra'])),
@@ -140,7 +140,7 @@ function rectanglesPage(ctx) {
 function regularPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'wf-g-1', 'Lesson 4 · the octagon', 'Cut a STOP sign from a square', objectives(ctx, ['Name polygons and tell when one is regular', 'Find the angles of a regular polygon', 'Find the area of a regular polygon']),
+    act(ctx, 'wf-g-1', 'Lesson 4 · regular polygons', 'Cut a STOP sign from a square', objectives(ctx, ['Name polygons and tell when one is regular', 'Find the angles of a regular polygon', 'Find the area of a regular polygon']),
       Pa(HOOKS.regular), photo('stop'), wb(ctx, 'names'), Qs(ctx, ['rp-name', 'rp-regular']), wb(ctx, 'angles'), sim('Polygon fan', polygonFan(ctx)), Qs(ctx, ['rp-interior', 'rp-central'])),
     act(ctx, 'wf-g-2', 'Worked example', 'The corner cutter', wb(ctx, 'area'),
       predict(ctx, 'thirds', { prompt: `To make an octagon from ${an(OCT.width)} ${OCT.width} in square, do you cut 6 in corners (thirds)?`, options: [{ id: 'yes', text: 'Yes', right: false }, { id: 'less', text: 'Less than 6', right: true }, { id: 'more', text: 'More than 6', right: false }],
@@ -160,7 +160,7 @@ function anglesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const given = LOOP.corners.slice(0, 4), got = given.reduce((s, v) => s + v, 0);
   const out = [
-    act(ctx, 'wf-a-1', 'Lesson 5 · the loop', 'Ride it on the map', objectives(ctx, ['Find the interior angle sum of a polygon', 'Use the exterior angle sum', 'Find the number of sides from an angle']),
+    act(ctx, 'wf-a-1', 'Lesson 5 · interior and exterior angles', 'Ride it on the map', objectives(ctx, ['Find the interior angle sum of a polygon', 'Use the exterior angle sum', 'Find the number of sides from an angle']),
       Pa(HOOKS.angles), photo('map'), wb(ctx, 'interior'),
       explain('Worked example: the loop', [`A pentagon’s interior angles add to (5 − 2) × 180 = ${interiorSum(5)}°. Four corners read ${given.join('°, ')}°, so the fifth is ${interiorSum(5)} − ${got} = ${LOOP.corners[4]}°.`, `The turns are ${LOOP.turns.join('°, ')}°, which add to 360°.`], 'Every turn is to the right, and the rider ends up facing the way they started.'),
       loopFigure({ turns: true }), Qs(ctx, ['ie-sum-pent', 'ie-sum-hex', 'ie-missing'])),
@@ -206,33 +206,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Quadrilaterals', ['f-classify', 'f-trapez
   ['Lesson 4', 'Regular polygons', ['f-regular-angle', 'f-regular-area']], ['Lesson 5', 'Interior and exterior angles', ['f-interior-sum', 'f-find-n']]];
 
 export const LAB = {
-  id: ID, title: 'Wayfinder', eventPrefix: 'wayfinder', rootClass: 'wayf mtl dlp', noun: 'lab',
+  id: ID, title: 'Quadrilaterals and Polygons', eventPrefix: 'wayfinder', rootClass: 'wayf mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 4 · Quadrilaterals and Polygons',
-    lines: ['Wayfinder:'], accent: 'Sign the Basin Loop',
+    lines: ['Quadrilaterals and Polygons:'], accent: 'Sign the Basin Loop',
     lede: 'Sort the shapes. Prove the marker. Check the blanks. Cut the octagon. Close the loop.',
-    body: `You’re designing the sign set for the ${NETWORK.name}, a fictional mountain-bike trail network. Five lessons take you from sorting its signs into the quadrilateral family to riding the loop on the trailhead map, and you finish with a printable sign schedule for the ${NETWORK.group}.`,
+    body: `You’re designing the sign set for the ${NETWORK.name}, a fictional mountain-bike trail network. Five lessons take you from sorting its signs into the quadrilateral family to riding the loop on the trailhead map, and you finish with a printable Unit 4 Report for the ${NETWORK.group}.`,
     enter: 'Open the sign set →', back: 'Back to the sign set →',
-    meta: 'Five lessons (about 2½ hours in all) · a final with four rounds · the Basin Loop sign schedule · progress saves on this device',
+    meta: 'Five lessons (about 2½ hours in all) · a final with four rounds · the Unit 4 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The sign set', hook: 'Five lessons, one trail network. Each lesson earns a badge; all five unlock the final, Wayfinding Certified.',
+  board: { title: 'The sign set', hook: 'Five lessons, one trail network. Each lesson earns a badge; all five unlock the Unit 4 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your sign schedule', title: 'Basin Loop sign schedule', blurb: 'One printable page from your saved work: the signs and their key measurements, the slash marker’s proof, the loop’s corners and turns, and your explanation.', hook: 'The page you hand to the trail association.', page: ctx => [ctx.card(null, null, signSchedule(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 4 Report', blurb: 'One printable page from your saved work: the signs and their key measurements, the slash marker’s proof, the loop’s corners and turns, and your explanation.', hook: 'The page you hand to the trail association.', page: ctx => [ctx.card(null, null, signSchedule(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Wayfinding Certified', blurb: 'A new set of signs on your own: ten questions, two from each lesson.',
+    title: 'Unit 4 Final', blurb: 'A new set of signs on your own: ten questions, two from each lesson.',
     hook: 'The trail association hands you another set of signs and markers to check. Quadrilaterals, parallelograms, rectangles and rhombuses, regular polygons and angle sums: two questions from each lesson.',
-    lockedHook: 'Complete all five lessons to unlock Wayfinding Certified.',
-    doneShort: 'Wayfinding Certified', doneTitle: 'Wayfinding Certified',
+    lockedHook: 'Complete all five lessons to unlock the Unit 4 Final.',
+    doneShort: 'Unit 4 Final', doneTitle: 'Unit 4 Final passed',
     doneLede: 'You sorted the signs, proved the slash marker, checked the blanks, cut the octagon and closed the loop.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next set of signs.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Wayfinding Certified' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 4 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your sign schedule →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 4 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -240,7 +240,7 @@ export const LAB = {
     ctx.card('Written work', 'The blue square and the black diamond', el('p', { class: 'ls-p' }, ctx.progress.written('qp-why') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Transformations.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my sign schedule', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 4 Final', buttons: { view: ['View my Unit 4 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

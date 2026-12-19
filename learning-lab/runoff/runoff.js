@@ -62,7 +62,7 @@ const write = (ctx, id) => writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt
 function cutPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ro-c-1', 'Lesson 1 · the cut', 'The cut', objectives(ctx, ['Find the area of a triangle, trapezoid or parallelogram from the crew’s measurements', 'Choose the right area formula for a shape, including a semicircle, and use the right height', 'Find the area of a shape from its survey stakes on a grid, by boxing it in and subtracting the corners']),
+    act(ctx, 'ro-c-1', 'Lesson 1 · area of two-dimensional figures', 'Area of two-dimensional figures', objectives(ctx, ['Find the area of a triangle, trapezoid or parallelogram from the crew’s measurements', 'Choose the right area formula for a shape, including a semicircle, and use the right height', 'Find the area of a shape from its survey stakes on a grid, by boxing it in and subtracting the corners']),
       Pa(HOOKS.cut), photo('bench'), facts(WATER_FACT), facts(SECTION_FACT), wb(ctx, 'polygons')),
     act(ctx, 'ro-c-2', 'Activity', 'The survey grid', wb(ctx, 'grid'),
       predict(ctx, 'cut', { prompt: `The cut is a triangle across the ${TREAD} ft tread, inside a 3 by 3 square of the grid’s corner. Is it more than, less than, or the same as that square?`, options: [{ id: 'more', text: 'More', right: false }, { id: 'half', text: 'Less: about half', right: true }, { id: 'same', text: 'The same', right: false }],
@@ -70,7 +70,7 @@ function cutPage(ctx) {
           `The base and height: OT is the base, ${S(CUT.w)} ft. The height is B’s distance above the tread line, ${S(CUT.height)} ft (square to the base, not along a slope).`, `The area: ½ · ${S(CUT.w)} · ${S(CUT.height)} = ${VT(CUT.area)} ft².`],
           `Every foot of trail removes ${VT(CUT.area)} ft³ of dirt. That’s Lesson 3’s prism.`), sim('Survey grid', surveyGrid(ctx)),
           ctx.note('key', 'a height is square to its base', 'Triangle ½bh, parallelogram bh, trapezoid ½(a + b)h. On a grid, box the shape in and subtract the corners.'), Qs(ctx, ['a-tri', 'a-grid-1', 'a-trap', 'a-para', 'a-choose'])] })),
-    act(ctx, 'ro-c-3', 'Activity', 'The knick and new stakes', facts(KNICK_FACT), wb(ctx, 'formulas'), recap('Recap from Unit 7: ', '../wheel-bench/#area', 'Wheel Bench, area of a circle'), Qs(ctx, ['a-knick', 'a-grid-2', 'a-grid-3']),
+    act(ctx, 'ro-c-3', 'Activity', 'The knick and new stakes', facts(KNICK_FACT), wb(ctx, 'formulas'), recap('Recap from Unit 7: ', '../wheel-bench/#area', 'Unit 7, Circles: area of a circle'), Qs(ctx, ['a-knick', 'a-grid-2', 'a-grid-3']),
       write(ctx, 'a-write')),
     kc(ctx, 'ro-c-4', ['kc-a-1', 'kc-a-2', 'kc-a-3']),
     act(ctx, 'ro-c-5', 'Independent practice', 'New cross-section, new stakes', practiceBox()),
@@ -83,14 +83,14 @@ function cutPage(ctx) {
 function wrapPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ro-w-1', 'Lesson 2 · the wrap', 'The wrap', objectives(ctx, ['Find the surface area of a prism or a cylinder, and leave out the faces that aren’t there', 'Find the lateral area of a pyramid or cone using its slant height', 'Find the surface area of a sphere, and of part of one']),
+    act(ctx, 'ro-w-1', 'Lesson 2 · surface area', 'Surface area', objectives(ctx, ['Find the surface area of a prism or a cylinder, and leave out the faces that aren’t there', 'Find the lateral area of a pyramid or cone using its slant height', 'Find the surface area of a sphere, and of part of one']),
       Pa(HOOKS.wrap), facts(CULVERT_FACT), wb(ctx, 'cylinders')),
     act(ctx, 'ro-w-2', 'Activity', 'The unroller',
       predict(ctx, 'unroll', { prompt: 'Cut the fabric wrap off the pipe and lay it flat. What shape is it?', options: [{ id: 'rect', text: 'A rectangle', right: true }, { id: 'circle', text: 'A circle', right: false }, { id: 'trap', text: 'A trapezoid', right: false }],
         reveal: () => [explain('Worked example: the pipe wrap', [`Unroll it: a rectangle ${PIPE.L} ft long, and as wide as the pipe’s circumference, πd = π × ${PIPE.d} = π ft.`, `The area: ${PIPE.L} × π = ${VT(WRAP)} ft².`, 'No ends: a culvert is open at both ends, so the circles aren’t fabric.'],
           'Sol rounds the order up: real wraps overlap (A4).'), sim('Unroller', unroller(ctx)),
           ctx.note('key', 'surface area = the net’s area', 'A cylinder’s curved side is πd × L. Count only the faces that are there.'), Qs(ctx, ['s-wrap', 's-net-wrap', 's-tank', 's-box', 's-cut-faces'])] })),
-    act(ctx, 'ro-w-3', 'Activity', 'Slants and spheres', wb(ctx, 'slants'), recap('Recap from Unit 3: ', '../panel-point/#pythagoras', 'Panel Point, the Pythagorean theorem'), Qs(ctx, ['s-slant', 's-pyr', 's-cone']),
+    act(ctx, 'ro-w-3', 'Activity', 'Slants and spheres', wb(ctx, 'slants'), recap('Recap from Unit 3: ', '../panel-point/#pythagoras', 'Unit 3, Triangles: the Pythagorean theorem'), Qs(ctx, ['s-slant', 's-pyr', 's-cone']),
       wb(ctx, 'spheres'), Qs(ctx, ['s-sphere', 's-sphere-half', 's-sphere-ft']), write(ctx, 's-write')),
     kc(ctx, 'ro-w-4', ['kc-s-1', 'kc-s-2', 'kc-s-3']),
     act(ctx, 'ro-w-5', 'Independent practice', 'New pipe, pile and rock', practiceBox()),
@@ -103,7 +103,7 @@ function wrapPage(ctx) {
 function haulPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ro-h-1', 'Lesson 3 · the haul', 'The haul', objectives(ctx, ['Find the volume of a prism or cylinder as base area × length, and convert to cubic yards', 'Find the volume of a pyramid or cone, and explain the ⅓', 'Find the volume of a sphere and convert cubic inches to cubic feet']),
+    act(ctx, 'ro-h-1', 'Lesson 3 · volume', 'Volume', objectives(ctx, ['Find the volume of a prism or cylinder as base area × length, and convert to cubic yards', 'Find the volume of a pyramid or cone, and explain the ⅓', 'Find the volume of a sphere and convert cubic inches to cubic feet']),
       Pa(HOOKS.haul), photo('jumps'), facts(UNITS_FACT), wb(ctx, 'prisms')),
     act(ctx, 'ro-h-2', 'Activity', 'The fill bench', wb(ctx, 'cones'),
       predict(ctx, 'third', { prompt: 'A cone-shaped pile and a cylinder with the same base and height. How many piles fill the cylinder?', options: [{ id: '2', text: '2', right: false }, { id: '3', text: '3', right: true }, { id: '4', text: '4', right: false }],
@@ -122,7 +122,7 @@ function haulPage(ctx) {
 function backfillPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ro-b-1', 'Lesson 4 · the backfill', 'The backfill', objectives(ctx, ['Split a composite shape (the drain dip’s profile, the trench’s end) into pieces and add their areas', 'Find the volume of a composite solid by adding simpler solids', 'Subtract a region (the pipe from the trench) to find what’s left']),
+    act(ctx, 'ro-b-1', 'Lesson 4 · composite figures', 'Composite figures', objectives(ctx, ['Split a composite shape (the drain dip’s profile, the trench’s end) into pieces and add their areas', 'Find the volume of a composite solid by adding simpler solids', 'Subtract a region (the pipe from the trench) to find what’s left']),
       Pa(HOOKS.backfill), photo('crew'), facts(CULVERT_FACT), wb(ctx, 'subtract')),
     act(ctx, 'ro-b-2', 'Activity', 'The trench builder',
       predict(ctx, 'backfill', { prompt: `The trench holds ${S(TRENCH_END.a.mul(PIPE.L))} ft³. The pipe takes ${text(PIPE_VOL)} ≈ ${R(value(PIPE_VOL))} ft³. How much backfill?`, options: [{ id: '40', text: '40', right: false }, { id: '33', text: 'About 33.7', right: true }, { id: '46', text: 'About 46.3', right: false }],
@@ -142,7 +142,7 @@ function backfillPage(ctx) {
 function drawingsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ro-d-1', 'Lesson 5 · the drawings', 'The drawings', objectives(ctx, ['Name the shape you get when you slice a solid, and read a drawing’s section as a slice', 'Match a net to its solid, including an open one like a liner', 'Name the solid a flat shape makes when it spins round an axis']),
+    act(ctx, 'ro-d-1', 'Lesson 5 · three-dimensional geometry', 'Three-dimensional geometry', objectives(ctx, ['Name the shape you get when you slice a solid, and read a drawing’s section as a slice', 'Match a net to its solid, including an open one like a liner', 'Name the solid a flat shape makes when it spins round an axis']),
       Pa(HOOKS.drawings), photo('berm'), facts(SECTION_FACT), wb(ctx, 'slices')),
     act(ctx, 'ro-d-2', 'Activity', 'The slicer and the spinner',
       predict(ctx, 'slice', { prompt: 'Slice the culvert straight across, as in the drawing’s end view. What shape is the slice?', options: [{ id: 'circle', text: 'A circle', right: true }, { id: 'rect', text: 'A rectangle', right: false }, { id: 'ellipse', text: 'An ellipse', right: false }],
@@ -160,11 +160,11 @@ function drawingsPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  cut: [['ro-c-1', 'The cut'], ['ro-c-2', 'Survey grid'], ['ro-c-3', 'The knick and new stakes'], ['ro-c-4', 'Knowledge check'], ['ro-c-5', 'Independent practice']],
-  wrap: [['ro-w-1', 'The wrap'], ['ro-w-2', 'Unroller'], ['ro-w-3', 'Slants and spheres'], ['ro-w-4', 'Knowledge check'], ['ro-w-5', 'Independent practice']],
-  haul: [['ro-h-1', 'The haul'], ['ro-h-2', 'Fill bench'], ['ro-h-3', 'Rocks in the spillway'], ['ro-h-4', 'Knowledge check'], ['ro-h-5', 'Independent practice']],
-  backfill: [['ro-b-1', 'The backfill'], ['ro-b-2', 'Trench builder'], ['ro-b-3', 'The dip and a second pile'], ['ro-b-4', 'Knowledge check'], ['ro-b-5', 'Independent practice']],
-  drawings: [['ro-d-1', 'The drawings'], ['ro-d-2', 'Slicer and spinner'], ['ro-d-3', 'Nets and spins'], ['ro-d-4', 'Knowledge check'], ['ro-d-5', 'Independent practice']]
+  cut: [['ro-c-1', 'Area of two-dimensional figures'], ['ro-c-2', 'Survey grid'], ['ro-c-3', 'The knick and new stakes'], ['ro-c-4', 'Knowledge check'], ['ro-c-5', 'Independent practice']],
+  wrap: [['ro-w-1', 'Surface area'], ['ro-w-2', 'Unroller'], ['ro-w-3', 'Slants and spheres'], ['ro-w-4', 'Knowledge check'], ['ro-w-5', 'Independent practice']],
+  haul: [['ro-h-1', 'Volume'], ['ro-h-2', 'Fill bench'], ['ro-h-3', 'Rocks in the spillway'], ['ro-h-4', 'Knowledge check'], ['ro-h-5', 'Independent practice']],
+  backfill: [['ro-b-1', 'Composite figures'], ['ro-b-2', 'Trench builder'], ['ro-b-3', 'The dip and a second pile'], ['ro-b-4', 'Knowledge check'], ['ro-b-5', 'Independent practice']],
+  drawings: [['ro-d-1', 'Three-dimensional geometry'], ['ro-d-2', 'Slicer and spinner'], ['ro-d-3', 'Nets and spins'], ['ro-d-4', 'Knowledge check'], ['ro-d-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -190,33 +190,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Area', ['f-a-tri', 'f-a-grid', 'f-a-semi'
   ['Lesson 4', 'Composite Figures', ['f-c-dip', 'f-c-pile', 'f-c-backfill']], ['Lesson 5', 'Three-Dimensional Geometry', ['f-d-xs', 'f-d-net', 'f-d-rev']]];
 
 export const LAB = {
-  id: ID, title: 'Runoff', eventPrefix: 'runoff', rootClass: 'ro mtl dlp', noun: 'lab',
+  id: ID, title: 'Area and Volume', eventPrefix: 'runoff', rootClass: 'ro mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 8 · Area and Volume',
-    lines: ['Runoff:'], accent: 'Drainage Day',
+    lines: [], accent: 'Area and Volume',
     lede: 'Measure the cut. Wrap the pipe. Plan the haul. Read the drawings.',
-    body: `Water is washing out a stretch of ${CREW.trail}. You’re the quantity planner for the ${CREW.name}, and ${CREW.leader}, the crew leader, asks one question: how much has to be dug, piped, wrapped, filled and hauled, before anyone picks up a shovel? Five lessons take you from the cut’s area to the drawings’ slices, and you finish with the crew’s ${CREW.sheet}.`,
+    body: `Water is washing out a stretch of ${CREW.trail}. You’re the quantity planner for the ${CREW.name}, and ${CREW.leader}, the crew leader, asks one question: how much has to be dug, piped, wrapped, filled and hauled, before anyone picks up a shovel? Five lessons take you from the cut’s area to the drawings’ slices, and you finish with the ${CREW.sheet}, the crew’s work-day plan.`,
     enter: 'Open the work site →', back: 'Back to the work site →',
-    meta: 'Five lessons (about 3 hours with the final and the Work-Day Sheet) · a final with four rounds · the Work-Day Sheet · progress saves on this device',
+    meta: 'Five lessons (about 3 hours with the final and the report) · the Unit 8 Final, with four rounds · the Unit 8 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The work site', hook: 'Five lessons, one stretch of trail. Each lesson earns a badge; all five unlock the final, Drainage Planner.',
+  board: { title: 'The work site', hook: 'Five lessons, one stretch of trail. Each lesson earns a badge; all five unlock the Unit 8 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + SOURCE_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your sheet', title: 'Work-Day Sheet', blurb: 'One printable page from your saved work: the cut, the culvert, the dip, the outlet and the pile, with your notes for the crew.', hook: 'The plan Sol signs off before the work day.', page: ctx => [ctx.card(null, null, workDaySheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 8 Report', blurb: 'One printable page from your saved work: the cut, the culvert, the dip, the outlet and the pile, with your notes for the crew.', hook: 'The plan Sol signs off before the work day.', page: ctx => [ctx.card(null, null, workDaySheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Drainage Planner', blurb: 'A new work day on your own: fifteen questions, three from each lesson. Exact answers can be given in terms of π.',
+    title: 'Unit 8 Final', blurb: 'A new work day on your own: fifteen questions, three from each lesson. Exact answers can be given in terms of π.',
     hook: 'Sol hands over the plan for another stretch. Areas, surface areas, volumes, composites and drawings: three questions from each lesson. Give answers in terms of π (like 40.5π) or as decimals to two places.',
-    lockedHook: 'Complete all five lessons to unlock Drainage Planner.',
-    doneShort: 'Drainage Planner', doneTitle: 'Drainage Planner',
+    lockedHook: 'Complete all five lessons to unlock the Unit 8 Final.',
+    doneShort: 'Unit 8 Final', doneTitle: 'Unit 8 Final',
     doneLede: 'You measured the cut, wrapped the pipe, planned the haul, worked out the backfill and read the drawings.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next stretch.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Drainage Planner' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 8 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Work-Day Sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 8 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -224,7 +224,7 @@ export const LAB = {
     ctx.card('Written work', 'The crew’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Coordinate Geometry.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Work-Day Sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 8 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

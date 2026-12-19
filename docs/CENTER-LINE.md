@@ -118,3 +118,13 @@ The spec (B5) asks for original drawings and needs no photos, but allows a photo
 - The web copies are 1200 × 900, re-saved without EXIF or location data, and under 400 KB. check-site checks this.
 - No bike or tool brand shows. A US Postal Service shipping box leans against the jig in the Lesson 3 photo; its small badge can't be read at the size shown.
 - Photos are hidden when the Inspection Report is printed, so it stays on one page.
+
+## Naming (2026-12-18)
+
+Display names changed to the curriculum's own (owner rule: labs take the unit title, lessons the topic names). Ids, routes, question ids and the gameId are unchanged.
+
+- Lab: Center Line → **Reasoning and Proof**
+- Lessons (and their badges): The Log (Counterexample) → **Logical Reasoning**; The Rules (Contrapositive) → **Conditional Statements**; The Proof (QED) → **Geometric Proofs**; The Mirror (Mirror Match) → **Congruence Statements**
+- Final: Alignment Inspector → **Unit 2 Final**
+- Printable report: Inspection Report → **Unit 2 Report**
+- Kept as story: the fictional shop, Rue Okonjo, the inspection table and log, "The Alignment Table" opening tagline, the bike's center line in the questions.

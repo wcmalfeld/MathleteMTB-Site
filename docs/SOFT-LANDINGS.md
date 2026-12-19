@@ -100,3 +100,17 @@ Re-run in the Supabase SQL Editor: `supabase/curriculum.sql`, `supabase/catalog.
   - the benches, a reload, and the final failed at 9/12 then passed at 10/12
   - the Landing Report on one printed page (filled, long answers, blank)
   - 390 px width
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, finals and reports plain names. Ids, routes, question ids and storage keys are unchanged; the setting (Cinder Peak Terrain Park, Tabletop 3, Marlo Senn) is kept.
+
+| | Old | New |
+|---|---|---|
+| Lab | Soft Landings | Momentum, Impulse, and Collisions |
+| Lesson 1 (and badge) | Moving Mass (Momentum Reader) | Momentum and Impulse |
+| Lesson 2 (and badge) | The Landing (Impact Analyst) | Impact Time and Force |
+| Lesson 3 (and badge) | Run-out Bump (Bump Reconstructor) | Conservation of Momentum |
+| Lesson 4 (and badge) | Spin Check (Center Finder) | Center of Mass |
+| Final | Park Impact Analyst | Unit 5 Final |
+| Report | Landing Report | Unit 5 Report |

@@ -22,7 +22,7 @@ export { G, centripetalAcc, period, frequency, angularVelocity, wheelFrequency, 
   crestNormal, dipNormal, goLightSpeed, GRAV, gravityForce, surfaceGravity, inverseSquare };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const STORY = { park: 'Wren Hollow State Park', trail: 'the Corvid Line', Trail: 'The Corvid Line', lead: 'Teo Varga', first: 'Teo', report: 'Line Review' };
+export const STORY = { park: 'Wren Hollow State Park', trail: 'the Corvid Line', Trail: 'The Corvid Line', lead: 'Teo Varga', first: 'Teo', report: 'Unit 6 Report' };
 // The disclaimers (spec B6, word for word).
 export const RIDE_NOTE = 'This lab works out what physics says about turns and dips. It isn’t advice on how fast to ride any corner. Real grip changes with dirt, weather and tires: never use a number here to pick a speed.';
 export const GUIDE_NOTE = 'The turn radii and inslopes are published guidance quoted for their physics. This isn’t a guide to designing or building a trail.';

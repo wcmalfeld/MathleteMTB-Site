@@ -64,7 +64,7 @@ function jumpPage({ q, card, eq, explain, note, sim, para: P_, h3, practiceBox, 
   return [
     card('The model', 'A jump with a missing equation',
       eq('J(x) = −0.04x² + 0.8x,   0 ≤ x ≤ 20', [['x', 'horizontal distance from takeoff (m)'], ['J(x)', 'height above the reference ground (m); takeoff and landing at the same elevation']]),
-      note('key', 'a simplified model', 'A parabola is a simplified model of a trajectory, not a full physical prediction of a rider’s flight. This builds on the Algebra 1 Jump Trajectory Lab: here the focus is moving between forms.'),
+      note('key', 'a simplified model', 'A parabola is a simplified model of a trajectory, not a full physical prediction of a rider’s flight. This builds on the Algebra 1 Graphing Quadratics Lab: here the focus is moving between forms.'),
       q('j-vertex'), q('j-zeros'), q('j-range')),
     card('Module A', 'Three ways to describe the same jump',
       el('div', { class: 'td-forms' },
@@ -129,19 +129,19 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Trail Dynamics Lab', eventPrefix: 'traildynamics', rootClass: 'tdl', noun: 'lab',
+  id: ID, title: 'Quadratic Functions', eventPrefix: 'traildynamics', rootClass: 'tdl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 4: Quadratic Functions',
-    lines: ['The Trail', 'Dynamics'], accent: 'Lab',
+    lines: ['Quadratic'], accent: 'Functions',
     lede: 'You’re joining the mountain bike performance team for an enduro event. Before race day, the team needs to understand the braking zones and the jump lines.',
-    body: 'Your job: investigate the mathematics behind both. Can you become the team’s Trail Dynamics Engineer?',
+    body: 'Your job: investigate the mathematics behind both. Can you finish the team’s analysis?',
     enter: 'Enter the lab →', back: 'Back to the lab →',
-    meta: '20–25 minutes · three missions and a final course analysis · progress saves on this device',
+    meta: '20–25 minutes · three missions and the Unit 4 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Three stations: braking, jump forms, landing heights. Finish all three to unlock the Final Course Analysis.',
+    title: 'Mission stations', hook: 'Three stations: braking, jump forms, landing heights. Finish all three to unlock the Unit 4 Final.',
     refsNote: 'The braking coefficients and reaction time are a simplified teaching model, not empirical measurements or riding advice. The jump is a simplified parabolic model, not a prediction of real flight.',
     refs: REFS
   },
@@ -159,10 +159,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Course Analysis', blurb: 'Braking, a new jump in three forms, and a landing height, on your own.',
+    title: 'Unit 4 Final', blurb: 'Braking, a new jump in three forms, and a landing height, on your own.',
     hook: 'You’ve analysed braking, reconstructed a jump, and investigated different solutions. Now complete the team’s final performance report.',
-    lockedHook: 'Finish all three missions to unlock the Final Course Analysis.',
-    doneShort: 'Trail dynamics engineer', doneTitle: 'Trail dynamics engineer',
+    lockedHook: 'Finish all three missions to unlock the Unit 4 Final.',
+    doneShort: 'Unit 4 Final passed', doneTitle: 'Unit 4 Final passed',
     doneLede: 'You’ve used quadratic functions to investigate stopping distances, reconstruct mountain bike jump trajectories, and solve complex mathematical problems.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with new numbers.`,
     page: ({ q, card, para: P_ }, F, key) => [
@@ -171,7 +171,7 @@ export const LAB = {
       card('Challenge C', 'Diagnose the landing height', ['fc-eq', 'fc-roots', 'fc-exact'].map(id => q(id, { def: F[id], key, kicker: 'Challenge C' })))
     ]
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 4 Report' },
   summaryExtra: P => ({ independent: ['b-x-v', 'fa-v', 'fb-vertex', 'fc-roots'].filter(id => P.earned(id)).length }),
   stats: s => [['Independent solutions', String(s.independent)]]
 };

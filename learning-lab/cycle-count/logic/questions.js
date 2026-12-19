@@ -363,10 +363,10 @@ export const logPractice = n => logQuestions(logSheet(n), 'v' + n);
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'laps', n: 1, title: 'Lap by Lap', short: 'Lap by Lap', minutes: '35', focus: 'Arithmetic Sequences', badge: 'Lap Planner', blurb: 'Track a guest battery lap by lap: the common difference, the explicit and recursive rules, and how many laps fit before the guides’ reserve.', graded: Object.keys(L1) },
-  { id: 'fade', n: 2, title: 'Hundreds of Charges', short: 'Hundreds of Charges', minutes: '35', focus: 'Geometric Sequences', badge: 'Fade Tracker', blurb: 'Model capacity fade over hundreds of charges with a common ratio, compare it with a linear model, and find when the battery is retired.', graded: Object.keys(L2) },
-  { id: 'lifetime', n: 3, title: 'Lifetime Energy', short: 'Lifetime Energy', minutes: '35', focus: 'Series', badge: 'Lifetime Analyst', blurb: 'Add up tonight’s recharge, a battery’s whole working life and the infinite ceiling it never reaches.', graded: Object.keys(L3) },
-  { id: 'sigma', n: 4, title: 'The Fleet Log', short: 'The Fleet Log', minutes: '35', focus: 'Summation Notation', badge: 'Sigma Scribe', blurb: 'Write every total on one line in Σ notation, and use the properties of sums to check them quickly.', graded: Object.keys(L4) }
+  { id: 'laps', n: 1, title: 'Arithmetic Sequences', short: 'Arithmetic Sequences', minutes: '35', focus: 'Arithmetic Sequences', badge: 'Arithmetic Sequences', blurb: 'Track a guest battery lap by lap: the common difference, the explicit and recursive rules, and how many laps fit before the guides’ reserve.', graded: Object.keys(L1) },
+  { id: 'fade', n: 2, title: 'Geometric Sequences', short: 'Geometric Sequences', minutes: '35', focus: 'Geometric Sequences', badge: 'Geometric Sequences', blurb: 'Model capacity fade over hundreds of charges with a common ratio, compare it with a linear model, and find when the battery is retired.', graded: Object.keys(L2) },
+  { id: 'lifetime', n: 3, title: 'Series', short: 'Series', minutes: '35', focus: 'Series', badge: 'Series', blurb: 'Add up tonight’s recharge, a battery’s whole working life and the infinite ceiling it never reaches.', graded: Object.keys(L3) },
+  { id: 'sigma', n: 4, title: 'Summation Notation', short: 'Summation Notation', minutes: '35', focus: 'Summation Notation', badge: 'Summation Notation', blurb: 'Write every total on one line in Σ notation, and use the properties of sums to check them quickly.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

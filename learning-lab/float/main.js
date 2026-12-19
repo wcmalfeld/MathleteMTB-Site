@@ -4,7 +4,7 @@
 //    question "float:<id>" (registered by the generated curriculum
 //    SQL from content/classes/activities.mjs). Practice sheets and final
 //    rounds send a question key, so new numbers count as new questions.
-//    Passing Snow Lab Analyst ends the session as completed. Signed out,
+//    Passing Unit 8 Final ends the session as completed. Signed out,
 //    nothing is sent and the lab works the same.
 //  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Float', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Fluids, Pressure, and Hydraulics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('float'), { ...acct, onPage: videoSpaces('float'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Density and Pressure', href: '../../ski/classes/physics/pressure-and-density/' }, { label: 'Float' }]
+  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Density and Pressure', href: '../../ski/classes/physics/pressure-and-density/' }, { label: 'Fluids, Pressure, and Hydraulics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['float']) : Promise.resolve({})).then(start, () => start({}));

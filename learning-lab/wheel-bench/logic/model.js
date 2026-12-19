@@ -58,7 +58,7 @@ export const REFS = [
 ];
 
 // ---------------------------------------------------------------- the shop and the two wheels (A1, A5)
-export const SHOP = { name: 'Kettle Gap Cycles', mechanic: 'Ari Lindqvist', card: 'Know Your Wheel' };
+export const SHOP = { name: 'Kettle Gap Cycles', mechanic: 'Ari Lindqvist', card: 'Unit 7 Report' };
 export const TIRE = 58;                                       // a 2.3 in tire: 2.3 × 25.4 = 58.42 mm → 58 (A1)
 export const TIRE_IN = 2.3, MM_PER_IN = 25.4;
 const wheel = (id, name, rim) => {

@@ -416,11 +416,11 @@ export function tangentPractice(n) {
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'circumference', n: 1, title: 'What “29” Means', short: 'What “29” Means', minutes: '30', focus: 'Circumference', badge: 'Rollout', blurb: 'Rebuild each wheel’s size from its rim and tire, check it against a speed-sensor chart and a rollout, and count the turns on a loop.', graded: Object.keys(L1) },
-  { id: 'arcs', n: 2, title: 'Part of a Turn', short: 'Part of a Turn', minutes: '30', focus: 'Arc Length', badge: 'Arc Reader', blurb: 'Measure the arcs between spoke holes, and how far the bike rolls in part of a turn.', graded: Object.keys(L2) },
-  { id: 'angles', n: 3, title: 'Angles in the Rim', short: 'Angles in the Rim', minutes: '30', focus: 'Central and Inscribed Angles', badge: 'Template Reader', blurb: 'Read the angles between spoke holes on the rim template: central, inscribed, and the corners of inscribed shapes.', graded: Object.keys(L3) },
-  { id: 'area', n: 4, title: 'The Sidewall Band', short: 'The Sidewall Band', minutes: '30', focus: 'Area of Circles', badge: 'Band Width', blurb: 'Size the tire’s sidewall band and a sector of it for the shop’s graphic, on both wheels.', graded: Object.keys(L4) },
-  { id: 'tangents', n: 5, title: 'Ground, Wall and Ledge', short: 'Ground, Wall and Ledge', minutes: '30', focus: 'Tangents and Secants', badge: 'Ledge Line', blurb: 'The wheel on the floor, against the wall and at a square step: tangents, chords and what “angle of curve” means in numbers.', graded: Object.keys(L5) }
+  { id: 'circumference', n: 1, title: 'Circumference', short: 'Circumference', minutes: '30', focus: 'Circumference', badge: 'Circumference', blurb: 'Rebuild each wheel’s size from its rim and tire, check it against a speed-sensor chart and a rollout, and count the turns on a loop.', graded: Object.keys(L1) },
+  { id: 'arcs', n: 2, title: 'Arc Length', short: 'Arc Length', minutes: '30', focus: 'Arc Length', badge: 'Arc Length', blurb: 'Measure the arcs between spoke holes, and how far the bike rolls in part of a turn.', graded: Object.keys(L2) },
+  { id: 'angles', n: 3, title: 'Central and Inscribed Angles', short: 'Central and Inscribed Angles', minutes: '30', focus: 'Central and Inscribed Angles', badge: 'Central and Inscribed Angles', blurb: 'Read the angles between spoke holes on the rim template: central, inscribed, and the corners of inscribed shapes.', graded: Object.keys(L3) },
+  { id: 'area', n: 4, title: 'Area of Circles', short: 'Area of Circles', minutes: '30', focus: 'Area of Circles', badge: 'Area of Circles', blurb: 'Size the tire’s sidewall band and a sector of it for the shop’s graphic, on both wheels.', graded: Object.keys(L4) },
+  { id: 'tangents', n: 5, title: 'Tangents and Secants', short: 'Tangents and Secants', minutes: '30', focus: 'Tangents and Secants', badge: 'Tangents and Secants', blurb: 'The wheel on the floor, against the wall and at a square step: tangents, chords and what “angle of curve” means in numbers.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

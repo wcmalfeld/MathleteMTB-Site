@@ -49,7 +49,7 @@ export function testSheet(ctx, cert) {
     el('div', { class: 'gv-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${STORY.first}’s test file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.team} · ride test`), el('h2', { class: 'ls-h2' }, `${STORY.report}: the test bike’s vibrations`),
-      el('p', { class: 'ls-small' }, cert ? `${STORY.final}: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `${STORY.final}: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'gv-sp-question' },
       el('p', { class: 'ls-p' }, voice(`${STORY.first} asked: how far does the fork sink and how fast does it bounce, why does one speed over the bumps feel awful, why does a spoke ring, and what does the freehub’s buzz do as ${STORY.rider} rides past?`)),
       el('p', { class: 'ls-small ms-mono' }, voice(`Front ${M_FRONT} kg on ${K_FORK.toLocaleString('en-US')} N/m · travel ${TRAVEL_MM} mm · a ${X_BOUNCE * 1000} mm bounce · damper keeps ${Math.round(KEEP * 100)}% a cycle · bumps ${D_BUMP.toFixed(1)} m apart · spoke ${L_SPOKE} m, ${T_SPOKE.toLocaleString('en-US')} N, ${MU_SPOKE.toFixed(4)} kg/m · wheel ${CIRC.toFixed(2)} m around · coasting ${V_COAST.toFixed(1)} and ${V_FAST} m/s (model values).`)),

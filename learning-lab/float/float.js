@@ -98,11 +98,11 @@ function seq(ctx, items, after = null) {
   return typeof h === 'string' ? [Q(ctx, h), ...seq(ctx, t, h)] : [h, ...seq(ctx, t, null)];
 }
 
-// ================================================================ Lesson 1: Mostly Air
+// ================================================================ Lesson 1: Density and Pressure
 function airPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'flt-ai-1', 'Lesson 1 · mostly air', 'Mostly Air', objectives(ctx, ['Find snow’s density from a mass and a volume, use it to find a mass, and work out how much of the snow is air', 'Calculate the pressure under boots, skis and a snowcat, P = F ÷ A, and compare them', 'Convert a pressure between Pa, kPa, bar, psi and kgf/cm²', 'Explain gauge and absolute pressure and convert between them']),
+    act(ctx, 'flt-ai-1', 'Lesson 1 · density and pressure', 'Density and Pressure', objectives(ctx, ['Find snow’s density from a mass and a volume, use it to find a mass, and work out how much of the snow is air', 'Calculate the pressure under boots, skis and a snowcat, P = F ÷ A, and compare them', 'Convert a pressure between Pa, kPa, bar, psi and kgf/cm²', 'Explain gauge and absolute pressure and convert between them']),
       snow(), facts(SNOW_FACT, ICE_FACT), notes(SOURCE_NOTE), units(ctx), wb(ctx, 'density')),
     act(ctx, 'flt-ai-2', 'Activity', 'The snow and the footprints',
       explain('Worked example: last week’s storm snow', ['A block of 0.0200 m³ weighs 1.80 kg.', `ρ = 1.80 ÷ 0.0200 = ${qt(WORKED.storm, 'kg/m³')}.`, `Air = (1 − 90 ÷ 917) × 100 = ${N(WORKED.stormAir)}%. Water content 9% (F5).`], 'Still mostly air, inside the common 50–100 kg/m³ band (F4).'),
@@ -123,11 +123,11 @@ function airPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 2: The Blade
+// ================================================================ Lesson 2: Pascal’s Principle and Hydraulics
 function bladePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'flt-bl-1', 'Lesson 2 · the blade', 'The Blade', objectives(ctx, ['Use Pascal’s principle to explain how a snowcat’s hydraulic system lifts its blade', 'Find how much a hydraulic system multiplies force, from its piston areas', 'Find how far the pistons move, and explain why more force costs more travel', 'Follow the force from the control lever to the blade through a snowcat’s hydraulic system']),
+    act(ctx, 'flt-bl-1', 'Lesson 2 · Pascal’s principle and hydraulics', 'Pascal’s Principle and Hydraulics', objectives(ctx, ['Use Pascal’s principle to explain how a snowcat’s hydraulic system lifts its blade', 'Find how much a hydraulic system multiplies force, from its piston areas', 'Find how far the pistons move, and explain why more force costs more travel', 'Follow the force from the control lever to the blade through a snowcat’s hydraulic system']),
       snow(), notes(CREW_NOTE, MODEL_NOTE), units(ctx), wb(ctx, 'pascal'), wb(ctx, 'advantage')),
     act(ctx, 'flt-bl-2', 'Activity', 'The blade bench',
       predict(ctx, 'small-cyl', { prompt: 'Swap the two 80 mm lift cylinders for two 40 mm ones. To hold the same blade, the line pressure…',
@@ -146,11 +146,11 @@ function bladePage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 3: The Line
+// ================================================================ Lesson 3: Fluid Statics, Altitude, and Buoyancy
 function linePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'flt-ln-1', 'Lesson 3 · the line', 'The Line', objectives(ctx, ['Use P = P₀ + ρgh for the water in a snowmaking line and a pond', 'Find the air pressure at an altitude, compare its change with the water’s, and say what it does to a gauge reading', 'Use Archimedes’ principle to find a buoyant force, and show why buoyancy can’t explain float in powder']),
+    act(ctx, 'flt-ln-1', 'Lesson 3 · fluid statics, altitude, and buoyancy', 'Fluid Statics, Altitude, and Buoyancy', objectives(ctx, ['Use P = P₀ + ρgh for the water in a snowmaking line and a pond', 'Find the air pressure at an altitude, compare its change with the water’s, and say what it does to a gauge reading', 'Use Archimedes’ principle to find a buoyant force, and show why buoyancy can’t explain float in powder']),
       snow(), notes(CREW_NOTE, MODEL_NOTE, SOURCE_NOTE), facts(GUN_FACT, LINE_FACT), units(ctx), wb(ctx, 'depth'), wb(ctx, 'air')),
     act(ctx, 'flt-ln-2', 'Activity', 'The line bench',
       predict(ctx, 'water-air', { prompt: 'Over the same 500 m of mountain, which changes pressure more: the water in the line or the air outside?',
@@ -169,11 +169,11 @@ function linePage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 4: The Squeeze
+// ================================================================ Lesson 4: Fluid Flow and Damping
 function squeezePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'flt-sq-1', 'Lesson 4 · the squeeze', 'The Squeeze', objectives(ctx, ['Use A₁v₁ = A₂v₂ to find how fast water leaves a snow gun’s nozzles', 'Explain viscosity and how a thicker fluid flows', 'Explain how a damper uses oil forced through ports, and compare it with air squeezed out of snow', 'Explain, without numbers, why faster-moving water has a lower pressure']),
+    act(ctx, 'flt-sq-1', 'Lesson 4 · fluid flow and damping', 'Fluid Flow and Damping', objectives(ctx, ['Use A₁v₁ = A₂v₂ to find how fast water leaves a snow gun’s nozzles', 'Explain viscosity and how a thicker fluid flows', 'Explain how a damper uses oil forced through ports, and compare it with air squeezed out of snow', 'Explain, without numbers, why faster-moving water has a lower pressure']),
       snow(), notes(MODEL_NOTE, SOURCE_NOTE), facts(GUN_FACT), units(ctx), wb(ctx, 'continuity'), wb(ctx, 'bernoulli')),
     act(ctx, 'flt-sq-2', 'Activity', 'The nozzle bench',
       predict(ctx, 'iced', { prompt: 'Ice blocks one of the three nozzles, and the same flow still goes through. The water in the other two goes…',
@@ -194,10 +194,10 @@ function squeezePage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  air: [['flt-ai-1', 'Mostly Air'], ['flt-ai-2', 'Snow and footprints'], ['flt-ai-3', 'Units and gauges'], ['flt-ai-4', 'Knowledge check'], ['flt-ai-5', 'Independent practice']],
-  blade: [['flt-bl-1', 'The Blade'], ['flt-bl-2', 'Blade bench'], ['flt-bl-3', 'The cost and the chain'], ['flt-bl-4', 'Knowledge check'], ['flt-bl-5', 'Independent practice']],
-  line: [['flt-ln-1', 'The Line'], ['flt-ln-2', 'Line bench'], ['flt-ln-3', 'Buoyancy'], ['flt-ln-4', 'Knowledge check'], ['flt-ln-5', 'Independent practice']],
-  squeeze: [['flt-sq-1', 'The Squeeze'], ['flt-sq-2', 'Nozzle bench'], ['flt-sq-3', 'Viscosity and the damper'], ['flt-sq-4', 'Air in the snow'], ['flt-sq-5', 'Knowledge check'], ['flt-sq-6', 'Independent practice']]
+  air: [['flt-ai-1', 'Density and Pressure'], ['flt-ai-2', 'Snow and footprints'], ['flt-ai-3', 'Units and gauges'], ['flt-ai-4', 'Knowledge check'], ['flt-ai-5', 'Independent practice']],
+  blade: [['flt-bl-1', 'Pascal’s Principle and Hydraulics'], ['flt-bl-2', 'Blade bench'], ['flt-bl-3', 'The cost and the chain'], ['flt-bl-4', 'Knowledge check'], ['flt-bl-5', 'Independent practice']],
+  line: [['flt-ln-1', 'Fluid Statics, Altitude, and Buoyancy'], ['flt-ln-2', 'Line bench'], ['flt-ln-3', 'Buoyancy'], ['flt-ln-4', 'Knowledge check'], ['flt-ln-5', 'Independent practice']],
+  squeeze: [['flt-sq-1', 'Fluid Flow and Damping'], ['flt-sq-2', 'Nozzle bench'], ['flt-sq-3', 'Viscosity and the damper'], ['flt-sq-4', 'Air in the snow'], ['flt-sq-5', 'Knowledge check'], ['flt-sq-6', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -221,30 +221,30 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Density and Pressure', ['f-ai-density', '
   ['Lesson 3', 'Fluid Statics, Altitude, and Buoyancy', ['f-ln-column', 'f-ln-air', 'f-ln-buoy']], ['Lesson 4', 'Fluid Flow and Damping', ['f-sq-cont', 'f-sq-port', 'f-sq-bern']]];
 
 export const LAB = {
-  id: ID, title: 'Float', eventPrefix: 'float', rootClass: 'flt mtl dlp', noun: 'lab', brand: 'Ski', stageWord: 'lesson',
+  id: ID, title: 'Fluids, Pressure, and Hydraulics', eventPrefix: 'float', rootClass: 'flt mtl dlp', noun: 'lab', brand: 'Ski', stageWord: 'lesson',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete Ski · Physics · Unit 8 · Fluids, Pressure, and Hydraulics',
-    lines: [], accent: 'Float',
+    lines: ['Fluids, Pressure,'], accent: 'and Hydraulics',
     lede: 'Weigh the snow. Raise the blade. Climb the line. Squeeze the flow.',
     body: `It’s a powder morning at ${CREW.resort}. Before the lifts open, ${CREW.tavi} brings the snowcat in from night grooming and ${CREW.juno} checks the snowmaking line. ${CREW.t} asks you, the mountain’s snow-lab analyst: “The new snow is more than 90% air. My cat weighs over ten tonnes and stays on top of it. A skier on wide skis does too. Why? And what else up here is a fluids problem?” Four lessons, then the ${CREW.notebook}.`,
     enter: 'Open the Snow Lab →', back: 'Back to the Snow Lab →',
-    meta: 'Four lessons (about 2¾ hours with the final and the Notebook) · a final with four rounds · the Snow Lab Notebook · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Unit 8 Report) · a final with four rounds · the Unit 8 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The Snow Lab', hook: 'Four lessons, one morning: the snow, the snowcat’s blade, the snowmaking line and the snow gun. Each lesson earns a badge; all four unlock the final, Snow Lab Analyst.',
+  board: { title: 'The Snow Lab', hook: 'Four lessons, one morning: the snow, the snowcat’s blade, the snowmaking line and the snow gun. Each lesson earns a badge; all four unlock the Unit 8 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Lesson' }), refsNote: `${FICTION_NOTE} ${SOURCES_NOTE}`, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your report', title: CREW.notebook, blurb: 'One printable page from your saved work: the snow, the blade, the line, the squeeze and your notes.', hook: `The notebook ${CREW.t} and ${CREW.j} take to the morning meeting.`, page: ctx => [ctx.card(null, null, notebook(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: CREW.notebook, blurb: 'One printable page from your saved work: the snow, the blade, the line, the squeeze and your notes.', hook: `The report ${CREW.t} and ${CREW.j} take to the morning meeting.`, page: ctx => [ctx.card(null, null, notebook(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Snow Lab Analyst', blurb: 'New snow, circuits, lines and flows on your own: twelve questions, three from each lesson. Every number answer needs its unit.',
+    title: 'Unit 8 Final', blurb: 'New snow, circuits, lines and flows on your own: twelve questions, three from each lesson. Every number answer needs its unit.',
     hook: `${CREW.t} and ${CREW.j} hand over a new set of numbers. Snow cores, footprints, hydraulic circuits, water lines, the air, buoyancy and flows: three questions from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all four lessons to unlock Snow Lab Analyst.',
-    doneShort: 'Snow Lab Analyst', doneTitle: 'Snow Lab Analyst',
+    lockedHook: 'Complete all four lessons to unlock the Unit 8 Final.',
+    doneShort: 'Unit 8 Final', doneTitle: 'Unit 8 Final',
     doneLede: `You weighed the snow, raised the blade, climbed the line and squeezed the flow. Careers that use this: snowmakers and groomer-mechanics (see the ${CREW.notebook}).`,
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Snow Lab Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 8 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), notes(SNOW_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, `See your ${CREW.notebook} →`))
@@ -254,8 +254,8 @@ export const LAB = {
     ctx.card('Patterns to watch', 'Slips by kind', el('dl', { class: 'ms-stats' }, Object.entries(SLIP_GROUPS).map(([k, G2]) => el('div', null, el('dt', null, G2.label), el('dd', null, String((s.slips || {})[k] || 0)))))),
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Lesson',
-      nextUnit: 'Next in Physics: Thermodynamics.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a lesson' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Lesson ${m.n}: ${m.short}`))),
-      revisitLabel: 'Lesson board', retryLabel: 'Retry the certification', buttons: { view: ['View the Notebook', '#extension'] } })) },
+      nextUnit: 'Next in Physics: Thermal Physics.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a lesson' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Lesson ${m.n}: ${m.short}`))),
+      revisitLabel: 'Lesson board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 8 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => { const v = P.getData(k, null); return v !== null && !(Array.isArray(v) && !v.length); }).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]

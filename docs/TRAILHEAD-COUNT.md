@@ -151,3 +151,20 @@ The browser run-through passed 49/49. It used puppeteer-core in a scratchpad and
 - the final at 12 of 15
 - the brief on one Letter page, with long answers and blank
 - 390 px, with no sideways scroll, 44 px controls and the log scrolling in its box
+
+## Naming (2026-12-18)
+
+Owner rule: labs take their unit's title, lessons their topic's name, and badges, the final and the report plain names. Display text only; ids, routes, question ids and the `trailhead-count` folder are unchanged.
+
+| What | Old | New |
+|---|---|---|
+| Lab | Trailhead Count | Exploring One-Variable Data |
+| Lesson 1 (and badge) | The Log (Log Reader) | Statistical Questions and Variables |
+| Lesson 2 (and badge) | Who’s Out There (Fair Comparison) | Displaying Categorical Data |
+| Lesson 3 (and badge) | The Shape of a Season (Shape Spotter) | Displaying Quantitative Data |
+| Lesson 4 (and badge) | A Typical Day (Typical Day) | Measuring Center and Spread |
+| Lesson 5 (and badge) | Flag It, Then Find Out (Data Detective) | Box Plots, Outliers and Comparing Groups |
+| Final | Trail Data Analyst | Unit 1 Final |
+| Report | Trail Use Brief | Unit 1 Report |
+
+Kept as the setting: the Switchgrass Trail Association, Ines Calloway, the Ledger Loop and its North Gate counter.

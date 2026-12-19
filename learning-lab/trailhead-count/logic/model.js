@@ -20,7 +20,7 @@ export const FAULT_NOTE = 'The hour-by-hour pattern of this fault is invented fo
 export const SEASON_NOTE = 'Day 74 is left out of this graph. You’ll decide about it in Lesson 5.';
 export const QUARTILE_NOTE = 'Q1 and Q3 here are the medians of each half (leaving out the middle value when the count is odd). Other software may use another rule and give slightly different quartiles.';
 
-export const STORY = { org: 'Switchgrass Trail Association', trail: 'Ledger Loop', site: 'North Gate', other: 'Mill Creek', manager: 'Ines Calloway', brief: 'Trail Use Brief', final: 'Trail Data Analyst' };
+export const STORY = { org: 'Switchgrass Trail Association', trail: 'Ledger Loop', site: 'North Gate', other: 'Mill Creek', manager: 'Ines Calloway', brief: 'Unit 1 Report', final: 'Unit 1 Final' };
 
 // ---------------------------------------------------------------- the log: 28 days at North Gate, Monday to Sunday (A5)
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];

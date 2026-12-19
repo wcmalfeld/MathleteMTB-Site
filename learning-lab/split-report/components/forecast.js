@@ -166,7 +166,7 @@ export function briefing(ctx) {
   const P = ctx.progress;
   const fields = BRIEFING.map(([id, prompt]) => { const tid = uid('b'), ta = el('textarea', { id: tid, class: 'ls-textarea', rows: 2 }); ta.value = P.written(id); ta.addEventListener('change', () => { P.write(id, ta.value); count(); }); return el('div', { class: 'ls-field ls-field--wide' }, el('label', { for: tid }, prompt), ta); });
   const note = el('p', { class: 'ls-small', 'aria-live': 'polite' });
-  const count = () => { const n = BRIEFING.filter(([id]) => P.written(id).trim()).length; note.textContent = `${n} of 6 parts written. They’ll appear in your Race Intelligence Report.`; };
+  const count = () => { const n = BRIEFING.filter(([id]) => P.written(id).trim()).length; note.textContent = `${n} of 6 parts written. They’ll appear in your Unit 9 Report.`; };
   count();
   return el('div', { class: 'ls-card ms-ask dl-written' }, el('p', { class: 'ls-kicker' }, 'Race briefing · not auto-marked'), ...fields, note,
     el('details', { class: 'ms-explain' }, el('summary', null, 'Compare with a strong briefing'), el('ol', null, BRIEFING.map(b => el('li', null, b[2])))),
