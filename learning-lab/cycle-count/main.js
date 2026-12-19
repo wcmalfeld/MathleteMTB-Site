@@ -9,7 +9,10 @@
 //  - "← Algebra 2" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Algebra 2 → Arithmetic Sequences.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './cycle-count.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'cycle-count';
 const MP = window.MathleteProgress || null;
@@ -53,7 +56,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('cycle-count'), { ...acct,
+const start = acct => mount(document.getElementById('cycle-count'), { ...acct, onPage: videoSpaces('cycle-count'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Arithmetic Sequences', href: '../../classes/algebra-2/arithmetic-sequences/' }, { label: 'Cycle Count' }]

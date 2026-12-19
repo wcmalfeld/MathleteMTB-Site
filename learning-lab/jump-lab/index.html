@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="../video-spaces/video-spaces.css?v=2">
 <style>
 /* Layout: one wide "trail-side instrument" — big side-view canvas left,
    setup + mission cards right; math workbench under the canvas.
@@ -357,6 +358,7 @@ table.cmp td { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
     <section class="panel" id="activityPanel"></section>
   </aside>
 </main>
+<!-- BUILD:media-space jump-lab.page.1 --><div class="vs-slot vs-slot--page" data-video-space="jump-lab.page.1" data-vs-title="A rider in the air off a jump" data-vs-watch="What shape is the rider’s path through the air? What would change it: the speed at the lip, or the angle of the takeoff?" data-vs-film="Side on and wide, camera fixed: a rider’s whole jump from lip to landing, with the takeoff angle visible and a known-size object for scale." data-vs-lab="jump-lab"></div><!-- /BUILD:media-space -->
 
 <div id="modal" class="modal" hidden></div>
 <div id="live" class="sr-only" aria-live="polite"></div>
@@ -370,6 +372,7 @@ table.cmp td { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
 <script src="../../js/auth.js?v=9"></script>
 <script src="../../js/my-course.js?v=1" defer></script>
 <script src="../../js/progress.js?v=5"></script>
+<script type="module" src="../video-spaces/page.js?v=1"></script>
 <script>
 'use strict';
 const __units = (() => {

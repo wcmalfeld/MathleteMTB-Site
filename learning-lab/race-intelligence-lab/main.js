@@ -8,7 +8,10 @@
 //    Signed out, nothing is sent and the lab works the same.
 //  - "← Algebra 2" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/...), or to Algebra 2 → Statistical Analysis.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './race-intelligence.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'race-intelligence-lab';
 const MP = window.MathleteProgress || null;
@@ -52,7 +55,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('race-intelligence-lab'), { ...acct,
+const start = acct => mount(document.getElementById('race-intelligence-lab'), { ...acct, onPage: videoSpaces('race-intelligence-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Statistical Analysis', href: '../../classes/algebra-2/statistical-analysis/' }, { label: 'Enduro Race Intelligence Lab' }]

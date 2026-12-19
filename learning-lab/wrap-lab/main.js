@@ -8,7 +8,10 @@
 //    completed. Signed out, nothing is sent and the lab works the same.
 //  - "← Algebra 1" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/...), or to Algebra 1 → Adding and Subtracting Polynomials.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './wrap.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'wrap-lab';
 const MP = window.MathleteProgress || null;
@@ -52,7 +55,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('wrap-lab'), { ...acct,
+const start = acct => mount(document.getElementById('wrap-lab'), { ...acct, onPage: videoSpaces('wrap-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Adding and Subtracting Polynomials', href: '../../classes/algebra-1/adding-and-subtracting-polynomials/' }, { label: 'Wrap Lab' }]

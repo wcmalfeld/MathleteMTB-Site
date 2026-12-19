@@ -82,7 +82,7 @@ Ski Physics shares the MTB course's ids, its lesson kit and its mission shell, s
 | 11 E&M | none yet (Ski would be first) | a new kit module would be needed (circuits or fields), planned in its spec | Beacon fields (physics only), lift motors, heated gear |
 | 12 Capstone | none yet | all of the above | Park jump design, experimental method |
 
-**Shared site machinery every Ski lab inherits with no work:** the mission shell and its levels, progress and Trail XP, mistake codes (Season Pass), Fresh start, Lock In music, the floating calculator, the whiteboard, video spaces (`docs/VIDEO-SPACES.md`: Ski physics labs need at least one per unit too), the Ski lab styling (`body.lab--ski`), and Ski topic pages that list the lab first with MTB's under "Also in Mountain Biking".
+**Shared site machinery every Ski lab inherits with no work:** the mission shell and its levels, progress and Trail XP, mistake codes (Season Pass), Fresh start, Lock In music, the floating calculator, the whiteboard, video spaces (`docs/MEDIA-SPACES.md`: Ski physics labs need at least one per unit too), the Ski lab styling (`body.lab--ski`), and Ski topic pages that list the lab first with MTB's under "Also in Mountain Biking".
 
 **Already shared today:** until a unit has a Ski lab, Ski students use the MTB lab for it, and progress counts for both sports, because the skill ids are the same.
 

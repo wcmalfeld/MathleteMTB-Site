@@ -6,7 +6,10 @@
 //    Signed out, nothing is sent and the lab works the same.
 //  - "Back to Algebra 1" goes to the Classes topic it came from, or to
 //    Algebra 1 → Graphing Quadratics.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './jump-lab.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
@@ -47,4 +50,4 @@ function backLink() {
   return { href: '../../classes/algebra-1/graphing-quadratics/', label: 'Back to Algebra 1' };
 }
 
-mount(document.getElementById('jump-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });
+mount(document.getElementById('jump-lab'), { onPage: videoSpaces('jump-trajectory-lab'), onAttempt, onComplete, onReset, backLink: backLink() });

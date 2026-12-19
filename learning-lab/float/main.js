@@ -9,8 +9,8 @@
 //  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Mathlete Ski → Physics → Density and Pressure.
-//  - The owner's rider-video spaces (docs/VIDEO-SPACES.md) are placed on
-//    each lesson page by video-spaces.js.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './float.js';
 import { videoSpaces } from '../video-spaces/video-spaces.js';
 

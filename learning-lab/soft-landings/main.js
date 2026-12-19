@@ -9,7 +9,10 @@
 //  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Mathlete Ski → Physics → Momentum and Impulse.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './soft-landings.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'soft-landings';
 const MP = window.MathleteProgress || null;
@@ -53,7 +56,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('soft-landings'), { ...acct,
+const start = acct => mount(document.getElementById('soft-landings'), { ...acct, onPage: videoSpaces('soft-landings'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
   breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Momentum and Impulse', href: '../../ski/classes/physics/momentum-and-collisions/' }, { label: 'Soft Landings' }]

@@ -9,7 +9,10 @@
 //  - "← Statistics" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Statistics → Statistical Questions and Variables.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './trailhead-count.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'trailhead-count';
 const MP = window.MathleteProgress || null;
@@ -53,7 +56,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('trailhead-count'), { ...acct,
+const start = acct => mount(document.getElementById('trailhead-count'), { ...acct, onPage: videoSpaces('trailhead-count'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/statistics/', label: 'Statistics' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Statistics', href: '../../classes/statistics/' }, { label: 'Statistical Questions and Variables', href: '../../classes/statistics/questions-and-variables/' }, { label: 'Trailhead Count' }]

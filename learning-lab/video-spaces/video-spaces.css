@@ -1,4 +1,4 @@
-/* Video spaces (docs/VIDEO-SPACES.md): used on the dark lab pages and topic pages, so it brings its own colours. */
+/* Media spaces: photos and videos (docs/MEDIA-SPACES.md): used on the dark lab pages and topic pages, so it brings its own colours. */
 .vs { box-sizing: border-box; margin: 20px 0; padding: 20px; border: 1px solid rgba(255, 255, 255, .16); background: #171E1A; color: #E8ECEA; font: 400 1rem/1.55 Arimo, Arial, sans-serif; }
 .vs[hidden] { display: none; }
 .vs *, .vs *::before, .vs *::after { box-sizing: border-box; }
@@ -9,7 +9,8 @@
 .vs .vs-small { font-size: .9rem; color: #BCC5C0; margin: 0 0 6px; }
 .vs .vs-figure { margin: 14px 0 0; max-width: 860px; }
 .vs .vs-figure--tall { max-width: 360px; }
-.vs .vs-video { display: block; width: 100%; height: auto; background: #000; }
+.vs .vs-video, .vs .vs-photo { display: block; width: 100%; height: auto; background: #000; }
+.vs .vs-caption { color: #E8ECEA; }
 .vs figcaption { margin-top: 10px; }
 .vs .vs-speeds { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; font-size: .9rem; color: #BCC5C0; }
 .vs button { min-height: 44px; min-width: 44px; padding: 8px 16px; border: 1px solid rgba(255, 255, 255, .38); background: transparent; color: #fff; font: 700 .95rem/1.2 Arimo, Arial, sans-serif; cursor: pointer; }
@@ -28,5 +29,6 @@
 .vs .vs-check { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
 .vs .vs-check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: #47DD2C; }
 .vs .vs-status { min-height: 1.5em; margin: 0; }
+.vs-slot--page { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
 @media (max-width: 480px) { .vs { padding: 16px; } }
 @media print { .vs { display: none !important; } }

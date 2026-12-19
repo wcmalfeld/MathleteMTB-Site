@@ -1,0 +1,38 @@
+// Media spaces in Introduction to Physics (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+export default {
+  lab: 'intro-to-physics', sport: 'mtb', unit: 'measuring-the-mountain',
+  spaces: [
+    { route: 'start', n: 1, after: null,
+      title: 'A ride full of physics',
+      watch: 'Name everything in this shot that is moving, turning, heating up or being pushed. What could you measure?',
+      film: 'One rider on a short, varied stretch of trail: a turn, a bump, some braking.' },
+    { route: 'what-is-physics', n: 1, after: null,
+      title: 'Physics on one stretch of trail',
+      watch: 'Pick one moment. What is moving, what is turning, and what is being squashed or stretched?',
+      film: 'A rider on a short, varied stretch of trail: a turn, a bump and some braking.' },
+    { route: 'four-ideas', n: 1, after: null,
+      title: 'Energy changing form',
+      watch: 'Where is the rider fastest? Where are they highest? What changed in between?',
+      film: 'A rider rolling into a dip and back up the other side without pedaling.' },
+    { route: 'investigating', n: 1, after: null,
+      title: 'Change one thing at a time',
+      watch: 'What is different between the two runs, and what stayed the same?',
+      film: 'The same rider on the same short section twice, with one thing changed, such as the starting height.' },
+    { route: 'the-ride', n: 1, after: null,
+      title: 'Physics behind one ride',
+      watch: 'Pick one moment of this ride. Which forces are acting on the rider right then?',
+      film: 'A rider on a line with a pump, a turn and a small jump, side on.' },
+    { route: 'systems-models', n: 1, after: null,
+      title: 'Choosing a system',
+      watch: 'If the system is just the bike, what is outside it pushing or pulling on it?',
+      film: 'A bike and rider at rest on a slope, then rolling off, with the ground and the bike clearly in view.' },
+    { route: 'branches', n: 1, after: null,
+      title: 'More than one kind of physics',
+      watch: 'Find something here about motion, something about heat or sound, and something about light. Which is easiest to spot?',
+      film: 'A ride at dusk with lights on, brakes in use and some sound: as many kinds of physics in one shot as you can.' },
+    { route: 'check', n: 1, after: null,
+      title: 'Explain it like a physicist',
+      watch: 'Choose one thing happening here and explain it using the ideas from this lesson. What would you measure to test your idea?',
+      film: 'Any clean, side-on shot of a rider on a feature: a jump, a turn or a stop.' }
+  ]
+};

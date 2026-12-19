@@ -14,7 +14,10 @@
 //    sets and certification rounds send a question key (new numbers count as
 //    new questions). Passing the Ultimate Ride Analysis Challenge ends the
 //    session as completed.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './map-the-line.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 import { questionById } from './content/questions.js';
 
 const MP = window.MathleteProgress || null;
@@ -79,7 +82,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('slope-lab'), { ...acct,
+const start = acct => mount(document.getElementById('slope-lab'), { ...acct, onPage: videoSpaces('slope-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Map the Line' }]

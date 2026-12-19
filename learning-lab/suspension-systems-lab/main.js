@@ -8,7 +8,10 @@
 //    Signed out, nothing is sent and the lab works the same.
 //  - "← Algebra 2" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/...), or to Algebra 2 → Exponential Growth and Decay.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './suspension.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'suspension-systems-lab';
 const MP = window.MathleteProgress || null;
@@ -52,7 +55,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('suspension-systems-lab'), { ...acct,
+const start = acct => mount(document.getElementById('suspension-systems-lab'), { ...acct, onPage: videoSpaces('suspension-systems-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Exponential Growth and Decay', href: '../../classes/algebra-2/exponential-growth-and-decay/' }, { label: 'Suspension & Systems Lab' }]

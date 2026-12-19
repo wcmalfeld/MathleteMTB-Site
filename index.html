@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="css/lab.css?v=22">
 <link rel="stylesheet" href="css/classes.css?v=12">
 <link rel="stylesheet" href="css/carousel.css?v=7">
+<link rel="stylesheet" href="learning-lab/video-spaces/video-spaces.css?v=2">
 </head>
 <body class="lab">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -97,6 +98,8 @@
     </div>
   </div>
 </header>
+<!-- Photo and video spaces (docs/MEDIA-SPACES.md): written by node scripts/build-media-spaces.mjs; empty ones show only to admins. -->
+<!-- BUILD:media-space site.home.hero --><div class="wrap vs-slot" data-video-space="site.home.hero" data-vs-title="Math and physics on the trail" data-vs-watch="What could you measure, time or explain in this shot?" data-vs-film="Your strongest riding photo or clip: a rider on a jump, berm or technical line, framed so the feature is clear." data-vs-kicker="Mathlete MTB"></div><!-- /BUILD:media-space -->
 
 <section class="section" id="courses" aria-labelledby="courses-title">
   <div class="wrap">
@@ -186,6 +189,7 @@
     </ul>
   </div>
 </section>
+<!-- BUILD:media-space site.home.courses --><div class="wrap vs-slot" data-video-space="site.home.courses" data-vs-title="Where the courses come from" data-vs-watch="Pick one thing in this shot. Which course would help you measure it or explain it?" data-vs-film="Riding mixed with measuring: a tape across a gap, a timer at the bottom of a run, a crew shaping a trail." data-vs-kicker="The courses"></div><!-- /BUILD:media-space -->
 
 <!-- ============================================================
      PRIVATE TUTORING — the session photo and subject highlights.
@@ -209,6 +213,7 @@
       </div>
     </div>
   </div>
+  <!-- BUILD:media-space site.home.coaching --><div class="wrap vs-slot" data-video-space="site.home.coaching" data-vs-title="Math coaching in action" data-vs-watch="What is being worked out here, and how could it connect to riding?" data-vs-film="A coaching session or a whiteboard of worked math, with a bike or trail in view if you can. Only people who have agreed to be shown." data-vs-kicker="Math coaching"></div><!-- /BUILD:media-space -->
 </section>
 
 <section class="section lab-tutoring lab-tutoring--subjects" id="subjects" aria-labelledby="subjects-title">
@@ -303,5 +308,6 @@
 <!-- CAROUSEL HIDDEN: <script src="js/gallery-config.js?v=4" defer></script> <script src="js/carousel.js?v=4" defer></script> -->
 <script src="js/track.js?v=1" defer></script>
 <script src="js/home-hero.js?v=2" defer></script>
+<script type="module" src="learning-lab/video-spaces/page.js?v=1"></script>
 </body>
 </html>

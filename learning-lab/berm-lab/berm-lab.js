@@ -5,7 +5,8 @@
 //     studentId, storage: 'local' | 'memory' | { load, save },   // progress (default: this browser)
 //     routing: 'hash' | 'memory',
 //     backLink: { href, label },
-//     onAttempt(record), onProgress(summary), onComplete(summary), onReset()   // onReset: after a Fresh start
+//     onAttempt(record), onProgress(summary), onComplete(summary), onReset(),  // onReset: after a Fresh start
+//     onPage({ route, main })   // after each page is drawn: the host may add to it
 //   })
 // Events also fire on the element: bermlab:attempt, bermlab:progress, bermlab:complete.
 // Works with no options and no account, and without any AI service.
@@ -113,6 +114,7 @@ export function mount(target, opts = {}) {
     const view = { simulator, challenges: () => (s ? renderChallenge(ctx, s) : renderArena(ctx)), model }[sec];
     clear(main).appendChild(view());
     drawNav();
+    if (typeof opts.onPage === 'function') { try { opts.onPage({ route: sec, main }); } catch (e) { if (typeof console !== 'undefined') console.warn(e); } }   // the host may add to the page
     if (focus) { const h = main.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } root.scrollIntoView({ block: 'start' }); }
   }
   const parse = h => { const [a, b] = String(h || '').replace(/^#/, '').split('/'); return { section: SECTIONS.includes(a) ? a : 'simulator', sub: b && CHALLENGES.some(c => c.id === b) ? b : null }; };

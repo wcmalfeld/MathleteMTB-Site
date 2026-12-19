@@ -1,0 +1,38 @@
+// Media spaces in Newton’s Laws of Motion (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+export default {
+  lab: 'newtons-laws', sport: 'mtb', unit: 'forces-and-newtons-laws',
+  spaces: [
+    { route: 'start', n: 1, after: null,
+      title: 'Forces on the trail',
+      watch: 'Where is something pushing or pulling on the rider here, and what does it change?',
+      film: 'A rider on a rocky section or a jump, side on, with the bike and the ground in frame.' },
+    { route: 'forces', n: 1, after: null,
+      title: 'Pushes and pulls on a rider',
+      watch: 'Name everything that touches the bike and rider. What else pulls on them without touching?',
+      film: 'A rider rolling, braking and turning in one shot.' },
+    { route: 'second-law', n: 1, after: null,
+      title: 'Same rider, harder push',
+      watch: 'Which start has the greater acceleration? What did the rider change?',
+      film: 'Side on: two starts from the same line, one gentle and one at full effort.' },
+    { route: 'third-law', n: 1, after: null,
+      title: 'The tire pushes the ground',
+      watch: 'Which way does the tire push the dirt? Which way does the dirt push the tire?',
+      film: 'Close up on the rear tire while a rider pedals hard from a stop in loose dirt.' },
+    { route: 'fbd', n: 1, after: null,
+      title: 'Draw the forces',
+      watch: 'Pause anywhere. Which forces act on the rider and bike at that moment, and which way does each one point?',
+      film: 'Side on: a rider coasting down a steady slope.' },
+    { route: 'first-law', n: 1, after: null,
+      title: 'Keeping on going',
+      watch: 'What would keep this bike moving if nothing stopped it? What is slowing it down here?',
+      film: 'A rider coasting on flat ground until they slow to a stop, side on, camera still.' },
+    { route: 'force-lab', n: 1, after: null,
+      title: 'Forces you can feel',
+      watch: 'Which push here is largest, and which way does it point?',
+      film: 'A rider landing a drop or braking hard, side on, close enough to see the fork compress.' },
+    { route: 'check', n: 1, after: null,
+      title: 'Newton on the trail',
+      watch: 'Which of Newton’s three laws can you see here? Point to the moment it shows.',
+      film: 'Any clean, side-on shot of a rider speeding up, stopping or landing.' }
+  ]
+};

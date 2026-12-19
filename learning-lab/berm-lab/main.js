@@ -6,7 +6,10 @@
 //    skills. Signed out, nothing is sent and the lab works the same.
 //  - The back link goes to the Lab page it came from (?from=learning-lab/... or
 //    classes/...), or to The Lab -> Engineering Lab.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './berm-lab.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const MP = window.MathleteProgress || null;
 let sessionId = null;
@@ -43,4 +46,4 @@ function backLink() {
   return { href: '../../resources/#tools', label: 'Back to All tools' };
 }
 
-mount(document.getElementById('berm-lab'), { onAttempt, onComplete, onReset, backLink: backLink() });
+mount(document.getElementById('berm-lab'), { onPage: videoSpaces('berm-lab'), onAttempt, onComplete, onReset, backLink: backLink() });

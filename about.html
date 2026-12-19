@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=20">
 <link rel="stylesheet" href="css/about.css?v=8">
+<link rel="stylesheet" href="learning-lab/video-spaces/video-spaces.css?v=2">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -97,6 +98,8 @@
     </div>
   </div>
 </header>
+<!-- Photo and video spaces (docs/MEDIA-SPACES.md): written by node scripts/build-media-spaces.mjs; empty ones show only to admins. -->
+<!-- BUILD:media-space site.about.hero --><div class="wrap vs-slot" data-video-space="site.about.hero" data-vs-title="Learning from what you love" data-vs-watch="What is this person curious about, and what question could it lead to?" data-vs-film="Someone exploring what they love with a question in mind: measuring a jump, timing a run, tuning a bike, reading the snow." data-vs-kicker="About Mathlete"></div><!-- /BUILD:media-space -->
 
 <!-- 2. The problem -->
 <section class="section ab-problem" id="problem" aria-labelledby="problem-title">
@@ -219,6 +222,7 @@
       </li>
     </ol>
   </div>
+  <!-- BUILD:media-space site.about.approach --><div class="wrap vs-slot" data-video-space="site.about.approach" data-vs-title="Real activities, real math" data-vs-watch="What real activity is happening here, and what could be measured in it?" data-vs-film="Students working through a Mathlete lab, or a rider setting up a measurement on the trail." data-vs-kicker="The approach"></div><!-- /BUILD:media-space -->
 </section>
 
 <!-- 5. Technology. "Today" lists only features that are live on this site;
@@ -295,6 +299,7 @@
 
     <p class="ab-bridge" data-reveal>Mathlete MTB is our starting point. <span>The bigger opportunity is to bring this approach to more interests, subjects and learning communities.</span> Mathlete Ski is the first step: <a href="ski/" data-track="about_mtb_ski">see Mathlete Ski <span aria-hidden="true">&rarr;</span></a></p>
   </div>
+  <!-- BUILD:media-space site.about.mtb --><div class="wrap vs-slot" data-video-space="site.about.mtb" data-vs-title="Why mountain biking" data-vs-watch="What makes this a good place to learn math or physics?" data-vs-film="A wide riding shot with the trail, the feature and the rider all in frame." data-vs-kicker="Mathlete MTB"></div><!-- /BUILD:media-space -->
 </section>
 
 <!-- 7. The future of learning -->
@@ -364,5 +369,6 @@
 <script src="js/track.js?v=1" defer></script>
 <script src="js/story-link.js?v=1" defer></script>
 <script src="js/about.js?v=2" defer></script>
+<script type="module" src="learning-lab/video-spaces/page.js?v=1"></script>
 </body>
 </html>

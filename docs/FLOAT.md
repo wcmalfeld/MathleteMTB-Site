@@ -72,7 +72,7 @@ The benches show unnumbered bars and words ("higher", "faster", "gauge = water â
   - the catalog row
   - the kit-coupling names
 - **`scripts/test-sports.mjs`:** Float joins Ski's own labs.
-- **`learning-lab/video-spaces/spaces.js`:** four spaces, one per lesson. Float is Ski's third lab with spaces; `docs/VIDEO-SPACES.md` is updated.
+- **`learning-lab/video-spaces/spaces.js` (since 2026-12-18 `labs/float.js`):** four spaces, one per lesson. Float is Ski's third lab with spaces; `docs/MEDIA-SPACES.md` is updated.
 - **`curriculum/ski-research/used-concepts.md`:** a new row. `cinder-peak.md` already held the unit's shared numbers.
 
 ## Tests

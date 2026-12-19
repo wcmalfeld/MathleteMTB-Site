@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://www.mathletemtb.com/learning-lab/gear-ratio-lab/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="../video-spaces/video-spaces.css?v=2">
 <style>
 /* Layout: an engineer's drafting bench — a navy sidebar rail holds the brand, the phase stepper and the live work order; drawing sheets with crop marks hold the work on blueprint grid paper. */
 :root{
@@ -217,6 +218,7 @@ details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;
   <div class="main">
     <main id="app"></main>
     <section class="col" id="history" aria-label="Past rounds"></section>
+    <!-- BUILD:media-space gear-ratio-lab.page.1 --><div class="vs-slot vs-slot--page" data-video-space="gear-ratio-lab.page.1" data-vs-title="Chainring, chain and cassette" data-vs-watch="For one turn of the pedals, how many times does the back wheel turn? How does that change on a bigger or smaller rear cog?" data-vs-film="Close, side on to the drivetrain: one crank turned slowly by hand on a bike in a stand, with chainring and cassette in frame. Avoid logos." data-vs-lab="gear-ratio-lab"></div><!-- /BUILD:media-space -->
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -227,6 +229,7 @@ details ol{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;
 <script src="../../js/auth.js?v=9"></script>
 <script src="../../js/my-course.js?v=1" defer></script>
 <script src="../../js/progress.js?v=5"></script>
+<script type="module" src="../video-spaces/page.js?v=1"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

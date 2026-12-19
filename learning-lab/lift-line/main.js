@@ -9,7 +9,10 @@
 //  - "← Algebra 1" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
 //    or to Mathlete Ski → Algebra 1 → Slope and Rate of Change.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './lift-line.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'lift-line';
 const MP = window.MathleteProgress || null;
@@ -53,7 +56,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('lift-line'), { ...acct,
+const start = acct => mount(document.getElementById('lift-line'), { ...acct, onPage: videoSpaces('lift-line'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/algebra-1/', label: 'Algebra 1' },
   breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Algebra 1', href: '../../ski/classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../ski/classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Lift Line' }]

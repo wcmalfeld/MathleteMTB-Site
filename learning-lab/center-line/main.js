@@ -9,7 +9,10 @@
 //  - "← Geometry" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
 //    Geometry → Logical Reasoning.
+//  - The owner's photo and video spaces (docs/MEDIA-SPACES.md) are placed on
+//    the opening page and each lesson page by video-spaces.js.
 import { mount } from './center-line.js';
+import { videoSpaces } from '../video-spaces/video-spaces.js';
 
 const GAME = 'center-line';
 const MP = window.MathleteProgress || null;
@@ -53,7 +56,7 @@ function exitLink() {
 // Signed in, the lab's saved work follows the student between devices:
 // js/lab-state.js fetches the account's copy first and gives the kit
 // { studentId, storage }. Signed out, acct is {} and nothing changes.
-const start = acct => mount(document.getElementById('center-line'), { ...acct,
+const start = acct => mount(document.getElementById('center-line'), { ...acct, onPage: videoSpaces('center-line'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
   breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Logical Reasoning', href: '../../classes/geometry/logical-reasoning/' }, { label: 'Center Line' }]

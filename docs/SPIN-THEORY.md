@@ -51,7 +51,7 @@ The kit names no lab.
   - the catalog
   - the kit names
 - **`scripts/test-sports.mjs`:** Spin Theory joins Ski's own labs.
-- **`learning-lab/video-spaces/spaces.js`:** the five spaces, also listed in `docs/VIDEO-SPACES.md`.
+- **`learning-lab/video-spaces/spaces.js` (since 2026-12-18 `labs/spin-theory.js`):** the five spaces, also listed in `docs/MEDIA-SPACES.md`.
 
 ## Tests
 
