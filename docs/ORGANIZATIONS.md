@@ -251,6 +251,26 @@ node scripts/admin.mjs entitle world-class-academy grant sport.ski       (or exc
 node scripts/admin.mjs org resources world-class-academy  what it includes and has on
 ```
 
+### Weekly pilot report
+
+```
+node scripts/admin.mjs pilot-report world-class-academy            the last 7 days
+node scripts/admin.mjs pilot-report world-class-academy 30 --save  the last 30, also saved
+```
+
+It covers how an organization's classes used Mathlete:
+- **People:** classes, staff, and students: active in the window, and ever active.
+- **Answers:** how many, right first try, hints and time per answer.
+- **Labs:** started, finished and certified.
+- **What went wrong:** the questions missed most on the first try (each with at least 3 tries), and the most common mistakes, by their plain names.
+- **Assignments:** how many were set, and how many are open.
+
+It shows totals only. No name, email or username is read, so the report can be shared with a school. `--save` writes it to the git-ignored `private-content/strategy/pilot-reports/`.
+
+**Who counts:** students are those in the organization's live classes, plus its student members. A student is active if they answered, saved lab work or played in the window.
+
+The sums are in `scripts/pilot-report.mjs`, tested offline by `scripts/test-pilot-report.mjs`.
+
 ## What's recorded
 
 `audit_events` keeps who did what: organizations created and status

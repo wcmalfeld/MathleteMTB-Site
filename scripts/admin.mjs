@@ -64,6 +64,9 @@
 //                                                      a new plan includes nothing until you add to it
 //   node scripts/admin.mjs entitle world-class-academy grant sport.ski     one organization: grant | exclude | clear
 //   node scripts/admin.mjs org resources world-class-academy             what it includes and has switched on
+//   node scripts/admin.mjs pilot-report world-class-academy [days] [--save]
+//                                                      how its classes used Mathlete in the last 7 (or N) days: totals only,
+//                                                      no names; --save also writes private-content/strategy/pilot-reports/<date>.md
 //
 // Teacher Curriculum (needs supabase/teacher-curriculum.sql; see docs/TEACHER-CURRICULUM.md):
 //   node scripts/admin.mjs lessons-upload             upload the lesson plans built by
@@ -222,6 +225,24 @@ async function rpc(fn, body) {
     throw e;
   }
 }
+// Every row of a REST query, a thousand at a time.
+async function allRows(path) {
+  const out = [];
+  for (let from = 0; ; from += 1000) {
+    const page = await api('GET', path, undefined, { Range: `${from}-${from + 999}`, 'Range-Unit': 'items' });
+    out.push(...page);
+    if (page.length < 1000) return out;
+  }
+}
+// Rows for a list of people, in chunks so the address stays short.
+async function rowsFor(table, col, ids, select) {
+  const out = [];
+  for (let i = 0; i < ids.length; i += 80) {
+    out.push(...await allRows(`/rest/v1/${table}?${col}=in.(${ids.slice(i, i + 80).join(',')})&select=${select}`));
+  }
+  return out;
+}
+
 async function orgBySlug(slug) {
   const rows = await api('GET', `/rest/v1/organizations?slug=eq.${encodeURIComponent(slug || '')}&select=id,name,slug,org_type,status`).catch(e => {
     if (/^404|PGRST205/.test(e.message)) die('Organizations aren\'t set up yet: run supabase/organizations.sql in the Supabase SQL Editor first.');
@@ -568,6 +589,34 @@ const commands = {
   },
 
   async org(sub, ...a) { return orgCommand(sub, ...a); },
+
+  async 'pilot-report'(slug, ...rest) {
+    const save = rest.includes('--save');
+    const days = Number(rest.find(v => /^\d+$/.test(v)) || 7);
+    if (!slug || !(days >= 1 && days <= 366)) die('Usage: pilot-report <org-slug> [days] [--save]');
+    const { buildReport, formatReport } = await import('./pilot-report.mjs');
+    const org = await orgBySlug(slug);
+    const classes = await allRows(`/rest/v1/classes?organization_id=eq.${org.id}&select=id,name,course_id,archived_at`);
+    const classMembers = classes.length ? await rowsFor('class_members', 'class_id', classes.map(c => c.id), 'class_id,user_id,role') : [];
+    const orgMembers = await allRows(`/rest/v1/organization_memberships?organization_id=eq.${org.id}&select=user_id,role,status`);
+    const ids = [...new Set([...classMembers.filter(m => m.role === 'student'), ...orgMembers.filter(m => m.role === 'student')].map(m => m.user_id))];
+    const attempts = ids.length ? await rowsFor('question_attempts', 'student_id', ids, 'student_id,game_id,question_id,is_correct,attempt_number,hints_used,time_to_answer_ms,mistake_code,created_at') : [];
+    const labState = ids.length ? await rowsFor('lab_state', 'student_id', ids, 'student_id,lab_id,state,updated_at') : [];
+    const sessions = ids.length ? await rowsFor('game_sessions', 'student_id', ids, 'student_id,game_id,started_at,last_activity_at') : [];
+    const assignments = classes.length ? await rowsFor('assignments', 'class_id', classes.map(c => c.id), 'class_id,created_at,closed_at,due_at') : [];
+    const games = [...new Set(attempts.filter(a => a.mistake_code).map(a => a.game_id))];
+    const labels = games.length ? await rowsFor('mistake_labels', 'game_id', games, 'game_id,code,label') : [];
+    const text = formatReport(buildReport({ org, classes, classMembers, orgMembers, attempts, labState, sessions, assignments, labels }, { days }));
+    console.log('\n' + text);
+    if (save) {
+      const { mkdirSync, writeFileSync } = await import('node:fs');
+      const dir = new URL('../private-content/strategy/pilot-reports/', import.meta.url);
+      mkdirSync(dir, { recursive: true });
+      const file = new URL(`${new Date().toISOString().slice(0, 10)}-${org.slug}.md`, dir);
+      writeFileSync(file, text);
+      console.log(`  Saved to private-content/strategy/pilot-reports/ (git-ignored).\n`);
+    }
+  },
 
   async orgs() {
     const rows = await api('GET', '/rest/v1/organizations?select=id,name,slug,status&order=name.asc').catch(e => { if (/^404|PGRST205/.test(e.message)) die('Organizations aren\'t set up yet: run supabase/organizations.sql first.'); throw e; });
