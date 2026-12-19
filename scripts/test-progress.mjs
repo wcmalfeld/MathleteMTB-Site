@@ -256,10 +256,22 @@ async function main() {
   await admin('PATCH', `/rest/v1/student_tutors?student_id=eq.${people.A.id}&tutor_id=eq.${people.T.id}`, { body: { active: false }, headers: { Prefer: 'return=minimal' } });
   r = await read('T', 'question_attempts');
   record('Unassigning a tutor cuts off their access immediately', r.ok && rows(r).length === 0, `${rows(r).length} rows`);
-  await admin('PATCH', `/rest/v1/members?user_id=eq.${people.A.id}`, { body: { active: false }, headers: { Prefer: 'return=minimal' } });
+  // Since self-serve accounts (accounts.sql, 2026-12-13) the members row only
+  // opens private tools; a learner is stopped the two ways scripts/admin.mjs does it.
+  // 1. "disable": the profile is switched off, whichever way they have access (this
+  //    student is also a member). Nothing saves and the student pages show nothing,
+  //    but "Download my data" still gives them everything (accounts.sql).
+  await admin('PATCH', `/rest/v1/profiles?user_id=eq.${people.A.id}`, { body: { disabled: true }, headers: { Prefer: 'return=minimal' } });
+  r = await save('A', { correct: true });
+  const afterDisable = await read('A', 'question_attempts');
+  const exported = await rpc('A', 'my_data_export', {});
+  const exportedAnswers = exported.ok && exported.data && Array.isArray(exported.data.question_attempts) ? exported.data.question_attempts.length : -1;
+  record('A disabled student (even a member) can no longer record progress or use the student pages, but can still download their data', r.status === 403 && rows(afterDisable).length === 0 && exportedAnswers > 0, `HTTP ${r.status}, ${rows(afterDisable).length} rows on the pages, ${exportedAnswers} answers in the export`);
+  // 2. "revoke": the login is banned. Their still-valid token reads and records nothing.
+  await admin('PUT', `/auth/v1/admin/users/${people.A.id}`, { body: { ban_duration: '876000h' } });
   r = await save('A', { correct: true });
   const afterRevoke = await read('A', 'question_attempts');
-  record('A revoked student can no longer record or read progress', r.status === 403 && rows(afterRevoke).length === 0, `HTTP ${r.status}`);
+  record('A revoked (banned) student can no longer record or read progress, even with a token issued before', r.status === 403 && rows(afterRevoke).length === 0, `HTTP ${r.status}, ${rows(afterRevoke).length} rows`);
 }
 
 async function cleanup() {

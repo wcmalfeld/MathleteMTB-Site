@@ -134,7 +134,9 @@ end;
 $$;
 
 -- Who may save progress and use the student pages: members and school
--- members (as before), and every learner account.
+-- members (as before), and every learner account. A disabled profile
+-- (`admin.mjs disable`) is cut off whichever way it has access: before
+-- 2026-12-18 members and school members kept saving while disabled.
 create or replace function public.has_learning_access()
 returns boolean
 language plpgsql
@@ -143,6 +145,15 @@ security definer
 set search_path = ''
 as $$
 begin
+  if to_regclass('public.profiles') is not null then
+    begin
+      if exists (select 1 from public.profiles p where p.user_id = auth.uid() and p.disabled) then
+        return false;
+      end if;
+    exception when undefined_column then
+      null;   -- profiles not yet upgraded by progress.sql
+    end;
+  end if;
   return public.has_tool_access() or public.has_learner_account();
 end;
 $$;
