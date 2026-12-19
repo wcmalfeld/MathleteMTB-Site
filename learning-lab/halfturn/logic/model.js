@@ -57,7 +57,7 @@ export const REFS = [
 ];
 
 // ---------------------------------------------------------------- the studio and the sizes (A2, A5)
-export const STUDIO = { name: 'Halfturn Components', family: 'H6', sheet: 'H6 design sheet' };
+export const STUDIO = { name: 'Halfturn Components', family: 'H6', sheet: 'Unit 5 Report' };
 export const SIZES = [160, 180, 203];
 export const RADIUS = { 160: q(80), 180: q(90), 203: new Frac(203, 2) };   // a rotor's size is its diameter (A2)
 export const scale = (from, to) => RADIUS[to].div(RADIUS[from]);

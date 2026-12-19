@@ -1,4 +1,4 @@
-// Media spaces in Landing Zone (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Kinematics: The Science of Motion (landing-zone, Ski) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'landing-zone', sport: 'ski', unit: 'kinematics',
   spaces: [

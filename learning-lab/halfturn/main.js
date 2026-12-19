@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Halfturn', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Transformations', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('halfturn'), { ...acct, onPage: videoSpaces('halfturn'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Translations', href: '../../classes/geometry/translations/' }, { label: 'Halfturn' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Translations', href: '../../classes/geometry/translations/' }, { label: 'Transformations' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['halfturn']) : Promise.resolve({})).then(start, () => start({}));

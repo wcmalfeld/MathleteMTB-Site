@@ -172,19 +172,19 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Enduro Route Intelligence Lab', eventPrefix: 'enduroroute', rootClass: 'erl', noun: 'lab',
+  id: ID, title: 'Rational and Radical Functions', eventPrefix: 'enduroroute', rootClass: 'erl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 6: Rational and Radical Functions',
-    lines: ['The Enduro Route', 'Intelligence'], accent: 'Lab',
+    lines: ['Rational and Radical'], accent: 'Functions',
     lede: 'You’re joining the technical analysis team for an upcoming enduro race. The course is ready, but your team still needs to understand the route.',
     body: 'How long will the stage take? How does speed affect time? How far apart are the survey points? Analyse the route with mathematics. Ready to investigate?',
     enter: 'Enter the lab →', back: 'Back to the lab →',
-    meta: '25–30 minutes · four missions and a final route analysis · progress saves on this device',
+    meta: '25–30 minutes · four missions and the Unit 6 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Four stations: race timing, stage splits, trail survey, wheel geometry. Finish all four to unlock the Final Route Analysis.',
+    title: 'Mission stations', hook: 'Four stations: race timing, stage splits, trail survey, wheel geometry. Finish all four to unlock the Unit 6 Final.',
     refsNote: DISCLAIMER,
     refs: REFS
   },
@@ -202,10 +202,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Route Analysis', blurb: 'Race timing, two-section timing and a trail survey, on your own.',
+    title: 'Unit 6 Final', blurb: 'Race timing, two-section timing and a trail survey, on your own.',
     hook: 'You’ve learned to analyse race timing, rational functions, trail geometry and radical equations. The team has one final course to review. Can you put everything together?',
-    lockedHook: 'Finish all four missions to unlock the Final Route Analysis.',
-    doneShort: 'Enduro route analyst', doneTitle: 'Enduro route analyst',
+    lockedHook: 'Finish all four missions to unlock the Unit 6 Final.',
+    doneShort: 'Unit 6 Final passed', doneTitle: 'Unit 6 Final passed',
     doneLede: 'You analysed race times with rational functions, simplified rational expressions, surveyed trail geometry with radicals, and solved rational and radical equations.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with a new course.`,
     page: ({ q, card }, F, key) => [
@@ -214,7 +214,7 @@ export const LAB = {
       card('Challenge C', 'Trail survey', ['fc-exact', 'fc-dist', 'fc-grade'].map(id => q(id, { def: F[id], key, kicker: 'Challenge C' })))
     ]
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 6 Report' },
   summaryExtra: P => ({ independent: ['c-solve', 'sx-v', 'fa-speed', 'fb-num', 'fc-exact'].filter(id => P.earned(id)).length, extraneous: ['s-reject', 'u-check', 'sx-reject'].filter(id => P.earned(id)).length }),
   stats: s => [['Independent solutions', String(s.independent)], ['Extraneous or rejected candidates caught', String(s.extraneous)]]
 };

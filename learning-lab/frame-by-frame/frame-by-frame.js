@@ -104,7 +104,7 @@ const LEVEL_TEXT = {
     plain: ['In the air, across and up-and-down happen separately: steady across, and up-and-down like a dropped glove.', 'Up takes as long as down (to the same height).', 'More speed means much more distance.'],
     words: 'projectile, takeoff angle, airtime, peak, range, touchdown',
     deeper: [['Run it backwards.', 'If the frames show when the rider peaks, v_y = g·t_peak, and the angle of the lip gives the speed: v = v_y ÷ sin θ. That’s how an analyst gets a takeoff speed from a clip with no speed gun.'],
-      ['The range formula has a maximum.', 'At lip height, R = v² sin 2θ / g, largest at 45° in the model. Real riders and real jumps don’t follow it: Jump Lab’s angle slider stops at 35°. This is physics, not advice on speed, angle or building jumps.'],
+      ['The range formula has a maximum.', 'At lip height, R = v² sin 2θ / g, largest at 45° in the model. Real riders and real jumps don’t follow it: the Projectile Motion Lab’s angle slider stops at 35°. This is physics, not advice on speed, angle or building jumps.'],
       ['When the model breaks.', 'Air resistance pushes against the velocity. It slows the across motion, lowers the peak, and makes the way down steeper than the way up, so the real path isn’t a perfect parabola.']]
   }
 };
@@ -126,7 +126,7 @@ function bench(ctx, mid) {
   const status = ctx.live(() => { const b = benchState(ctx.progress, mid); return el('span', { class: 'ls-small fbf-bench-status' }, b.complete ? ` · ✓ all ${b.total} done` : ` · ${b.done} of ${b.total} done`); });
   const box = el('details', { class: 'ls-card fbf-bench', id: 'fbf-' + mid + '-e', open: ctx.level() === 'engineer' ? true : null },
     el('summary', null, el('span', { class: 'ls-level-tag fbf-tag-engineer' }, 'Engineer'), ' ', el('b', null, 'Engineer bench (optional)'), el('span', { class: 'ls-small' }, ` · about ${ENGINEER_MINUTES[mid]} min`), status),
-    el('p', { class: 'ls-p' }, 'Harder problems on the same clip. They don’t count toward this lesson’s badge or the final; finish all five benches and the Engineer challenge for the Lead Analyst badge.'),
+    el('p', { class: 'ls-p' }, 'Harder problems on the same clip. They don’t count toward this lesson’s badge or the final; finish all five benches and the Engineer challenge for the Unit 2 Challenge badge.'),
     Qs(ctx, ENGINEER[mid]), (ENGINEER_WRITTEN[mid] || []).map(id => write(ctx, id)));
   return box;
 }
@@ -135,7 +135,7 @@ function bench(ctx, mid) {
 function framesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-m-1', 'Lesson 1 · frame count', 'Frame Count', objectives(ctx, ['Tell distance from displacement, and speed from velocity, on the clip’s run-out', 'Turn frame counts into time and calculate an average speed or velocity', 'Estimate the velocity at one instant from frames close on either side of it', 'Calculate an acceleration, including a negative one when the rider brakes', 'Choose a positive direction and give each velocity and acceleration its sign']),
+    act(ctx, 'fbf-m-1', 'Lesson 1 · motion in one dimension', 'Motion in One Dimension', objectives(ctx, ['Tell distance from displacement, and speed from velocity, on the clip’s run-out', 'Turn frame counts into time and calculate an average speed or velocity', 'Estimate the velocity at one instant from frames close on either side of it', 'Calculate an acceleration, including a negative one when the rider brakes', 'Choose a positive direction and give each velocity and acceleration its sign']),
       plainWords(ctx, 'frames'), Pa(HOOKS.frames), facts(TRACKER_FACT), notes(FILM_NOTE), facts(PHONE_FACT), photo('sequence'), units(ctx), wb(ctx, 'frames'), wb(ctx, 'position')),
     act(ctx, 'fbf-m-2', 'Activity', 'The frame scrubber', wb(ctx, 'velocity'),
       predict(ctx, 'inst', { prompt: `Between frames 240 and 480 (1.0 s to 2.0 s) the rider covers ${N(sAt(2) - sAt(1))} m. At frame 480 itself, is the rider going faster than, slower than, or the same as ${N(sAt(2) - sAt(1))} m/s?`,
@@ -159,7 +159,7 @@ function framesPage(ctx) {
 function graphsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-g-1', 'Lesson 2 · the graphs', 'The Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, including a tangent’s slope', 'Read velocity and acceleration from a velocity–time graph', 'Find a displacement from the area under a velocity–time graph', 'Pick or sketch the matching x–t, v–t and a–t graphs for a stretch of the run']),
+    act(ctx, 'fbf-g-1', 'Lesson 2 · motion graphs', 'Motion Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, including a tangent’s slope', 'Read velocity and acceleration from a velocity–time graph', 'Find a displacement from the area under a velocity–time graph', 'Pick or sketch the matching x–t, v–t and a–t graphs for a stretch of the run']),
       plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), photo('line'), recap('Recap from Algebra 1: ', '../slope-lab/', 'Map the Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
     act(ctx, 'fbf-g-2', 'Activity', 'The graph bench',
       predict(ctx, 'areas', { prompt: `On the v–t graph, the drop-in is a sloped line and the run-in is level. They last ${N(DROP.t)} s and ${N(RUN.t)} s. Did the rider cover more ground on the drop-in, on the run-in, or the same on each?`,
@@ -183,7 +183,7 @@ function graphsPage(ctx) {
 function brakesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-c-1', 'Lesson 3 · speed up, slow down', 'Speed Up, Slow Down', objectives(ctx, ['Choose the constant-acceleration equation that fits what you know and what you’re asked', 'Calculate a stopping distance, and explain why doubling the speed quadruples it', 'Solve free-fall problems with g = 9.8 m/s², and measure g from the clip’s frames', 'Solve a two-stage run by carrying the speed from one stage to the next']),
+    act(ctx, 'fbf-c-1', 'Lesson 3 · constant acceleration and free fall', 'Constant Acceleration and Free Fall', objectives(ctx, ['Choose the constant-acceleration equation that fits what you know and what you’re asked', 'Calculate a stopping distance, and explain why doubling the speed quadruples it', 'Solve free-fall problems with g = 9.8 m/s², and measure g from the clip’s frames', 'Solve a two-stage run by carrying the speed from one stage to the next']),
       plainWords(ctx, 'brakes'), Pa(HOOKS.brakes), wb(ctx, 'equations'), sim('Equation picker', equationPicker(ctx)), Qs(ctx, ['c-choose', 'c-dropin-v', 'c-dropin-x'])),
     act(ctx, 'fbf-c-2', 'Activity', 'The braking bench', photo('brake'), wb(ctx, 'stopping'),
       predict(ctx, 'double', { prompt: `The rider stops in ${N(STOP.dx)} m from ${N(V_TOP)} m/s. With the same brakes, how far from ${N(2 * V_TOP)} m/s?`,
@@ -209,7 +209,7 @@ function brakesPage(ctx) {
 function vectorsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-v-1', 'Lesson 4 · arrows', 'Arrows', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into horizontal and vertical components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and direction']),
+    act(ctx, 'fbf-v-1', 'Lesson 4 · vectors', 'Vectors', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into horizontal and vertical components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and direction']),
       plainWords(ctx, 'vectors'), Pa(HOOKS.vectors), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), photo('takeoff'), wb(ctx, 'components')),
     act(ctx, 'fbf-v-2', 'Activity', 'The vector board',
       predict(ctx, 'straight', { prompt: `The rider rode ${N(DROPIN.dx)} m down the drop-in and ${N(RUN_IN)} m along the run-in. Is the straight-line distance from the start to the lip ${N(S_TAKE)} m, less, or more?`,
@@ -240,7 +240,7 @@ function jumpProfile() {
 function airPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'fbf-p-1', 'Lesson 5 · air time', 'Air Time', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in Jump Lab', 'Explain how takeoff speed and angle change the airtime and range']),
+    act(ctx, 'fbf-p-1', 'Lesson 5 · projectile motion', 'Projectile Motion', objectives(ctx, ['Find the takeoff velocity’s components, from the angle or from the air frames', 'Explain why horizontal and vertical motion in the air don’t affect each other', 'Calculate time to the peak, airtime, peak height and range', 'Predict where a rider touches down, including on a downslope, and check it in Jump Lab', 'Explain how takeoff speed and angle change the airtime and range']),
       plainWords(ctx, 'air'), Pa(HOOKS.air), photo('gap'), jumpProfile(), facts(JUMP_FACT), facts(EVENTS_FACT), notes(PHYSICS_NOTE), wb(ctx, 'independence')),
     act(ctx, 'fbf-p-2', 'Activity', 'The air frames',
       predict(ctx, 'gaps', { prompt: 'In the air, the frames show the rider’s x every 48 frames. Do the gaps between those positions grow, shrink or stay the same?',
@@ -251,7 +251,7 @@ function airPage(ctx) {
           sim('Air frames', airFrames(ctx)), ctx.note('key', 'two motions, one clock', 'Across: steady vₓ. Up and down: v_y changes by g every second. The same t runs both.'), Qs(ctx, ['p-indep', 'p-comp', 'p-drop-t', 'p-drop-x'])] })),
     goDeeper(ctx, 'air'),
     act(ctx, 'fbf-p-3', 'Activity', 'Airtime, peak, range and the touchdown', wb(ctx, 'flight'), Qs(ctx, ['p-tup', 'p-airtime', 'p-peak', 'p-range', 'p-clear']), wb(ctx, 'launch'), Qs(ctx, ['p-double', 'p-angle']),
-      wb(ctx, 'landing'), Qs(ctx, ['p-land-x', 'p-land-y']), sim('Check it in Jump Lab', jumpLabCard(ctx)), write(ctx, 'p-write'), ctx.note('key', 'careers', CAREERS)),
+      wb(ctx, 'landing'), Qs(ctx, ['p-land-x', 'p-land-y']), sim('Check it in the Projectile Motion Lab', jumpLabCard(ctx)), write(ctx, 'p-write'), ctx.note('key', 'careers', CAREERS)),
     kc(ctx, 'fbf-p-4', ['kc-p-1', 'kc-p-2', 'kc-p-3']),
     act(ctx, 'fbf-p-5', 'Independent practice', 'New takeoff, new drop', practiceBox()),
     bench(ctx, 'air'),
@@ -265,14 +265,14 @@ function leadNote(ctx) {
   return ctx.live(() => {
     const P = ctx.progress, got = leadAnalyst(P), benches = MISSIONS.filter(m => benchState(P, m.id).complete).length, c = challengeState(P);
     return el('div', { class: 'dl-badge-card' + (got ? ' is-earned' : '') }, el('span', { class: 'dl-badge-mark', 'aria-hidden': 'true' }, got ? '★' : '☆'),
-      el('p', null, got ? el('b', null, 'LEAD ANALYST badge earned: all five Engineer benches and Clip 03.')
-        : el('span', null, `Finish all five Engineer benches (${benches} of 5 so far) and Clip 03 (${c.done} of ${c.total} parts${c.note ? ', note written' : ''}) to earn the `, el('b', null, 'LEAD ANALYST'), ' badge.')));
+      el('p', null, got ? el('b', null, 'UNIT 2 CHALLENGE badge earned: all five Engineer benches and Clip 03.')
+        : el('span', null, `Finish all five Engineer benches (${benches} of 5 so far) and Clip 03 (${c.done} of ${c.total} parts${c.note ? ', note written' : ''}) to earn the `, el('b', null, 'UNIT 2 CHALLENGE'), ' badge.')));
   });
 }
 function engineerPage(ctx) {
   const out = [
     act(ctx, 'fbf-e-1', 'Engineer challenge · optional', 'Clip 03: from the first frame to the stop', ctx.para(HOOKS.engineer), notes(FICTION_NOTE, PHYSICS_NOTE),
-      ctx.note('info', 'how this works', 'Eight parts and a note, all from Clip 03’s frames. It’s optional at every level and never counts toward a lesson badge or the final. Finish it and all five Engineer benches for the Lead Analyst badge.'),
+      ctx.note('info', 'how this works', 'Eight parts and a note, all from Clip 03’s frames. It’s optional at every level and never counts toward a lesson badge or the final. Finish it and all five Engineer benches for the Unit 2 Challenge badge.'),
       ctx.sim('Clip 03: what the frames give you', FIGS.clip03()), units(ctx)),
     act(ctx, 'fbf-e-2', 'Clip 03', 'From the frames to the touchdown', Qs(ctx, CHALLENGE_IDS.filter(id => id !== 'ch-stop'))),
     act(ctx, 'fbf-e-3', 'Clip 03', 'The stop, and your note', Qs(ctx, ['ch-stop']), write(ctx, 'ch-write')),
@@ -286,19 +286,19 @@ function engineerCard(ctx) {
     el('p', { class: 'ls-small' }, `Level: ${name}. The benches and Clip 03 are optional at every level and never count toward a badge or the final.`),
     el('ul', { class: 'fbf-eng-list' }, MISSIONS.map(m => { const b = benchState(P, m.id); return el('li', null, el('a', { href: '#' + m.id }, `Lesson ${m.n} bench`), `: ${b.done} of ${b.total}${b.complete ? ' ✓' : ''}`); }),
       el('li', null, el('a', { href: '#engineer' }, 'Engineer challenge (Clip 03)'), `: ${c.done} of ${c.total} parts${c.note ? ', note written' : ''}${c.complete ? ' ✓' : ''}`)),
-    el('p', null, leadAnalyst(P) ? '★ Lead Analyst earned.' : '☆ Lead Analyst: finish all five benches and Clip 03.'));
+    el('p', null, leadAnalyst(P) ? '★ Unit 2 Challenge earned.' : '☆ Unit 2 Challenge: finish all five benches and Clip 03.'));
 }
 const CHALLENGE = { id: 'engineer', n: 6, optional: true, label: 'Engineer challenge', title: 'Engineer challenge: Clip 03', short: 'Clip 03', minutes: String(ENGINEER_MINUTES.challenge),
-  focus: 'All five lessons, one new run', badge: 'Lead Analyst', blurb: 'Optional. A new rider, a 25° side lip and no speed gun: take the run from its first frames to the stop.',
+  focus: 'All five lessons, one new run', badge: 'Unit 2 Challenge', blurb: 'Optional. A new rider, a 25° side lip and no speed gun: take the run from its first frames to the stop.',
   graded: CHALLENGE_IDS, requires: P => challengeState(P).note, requiresNote: 'Write your note to Avery (the last box) to finish.', page: engineerPage };
 
 // ================================================================ config
 const SECTIONS = {
-  frames: [['fbf-m-1', 'Frame Count'], ['fbf-m-2', 'Frame scrubber'], ['fbf-m-3', 'Acceleration and signs'], ['fbf-m-4', 'Knowledge check'], ['fbf-m-5', 'Independent practice'], ['fbf-frames-e', 'Engineer bench']],
-  graphs: [['fbf-g-1', 'The Graphs'], ['fbf-g-2', 'Graph bench'], ['fbf-g-3', 'Areas and matching'], ['fbf-g-4', 'Knowledge check'], ['fbf-g-5', 'Independent practice'], ['fbf-graphs-e', 'Engineer bench']],
-  brakes: [['fbf-c-1', 'Speed Up, Slow Down'], ['fbf-c-2', 'Braking bench'], ['fbf-c-3', 'The drop'], ['fbf-c-4', 'Knowledge check'], ['fbf-c-5', 'Independent practice'], ['fbf-brakes-e', 'Engineer bench']],
-  vectors: [['fbf-v-1', 'Arrows'], ['fbf-v-2', 'Vector board'], ['fbf-v-3', 'Adding arrows'], ['fbf-v-4', 'Knowledge check'], ['fbf-v-5', 'Independent practice'], ['fbf-vectors-e', 'Engineer bench']],
-  air: [['fbf-p-1', 'Air Time'], ['fbf-p-2', 'Air frames'], ['fbf-p-3', 'Flight and touchdown'], ['fbf-p-4', 'Knowledge check'], ['fbf-p-5', 'Independent practice'], ['fbf-air-e', 'Engineer bench']]
+  frames: [['fbf-m-1', 'Motion in One Dimension'], ['fbf-m-2', 'Frame scrubber'], ['fbf-m-3', 'Acceleration and signs'], ['fbf-m-4', 'Knowledge check'], ['fbf-m-5', 'Independent practice'], ['fbf-frames-e', 'Engineer bench']],
+  graphs: [['fbf-g-1', 'Motion Graphs'], ['fbf-g-2', 'Graph bench'], ['fbf-g-3', 'Areas and matching'], ['fbf-g-4', 'Knowledge check'], ['fbf-g-5', 'Independent practice'], ['fbf-graphs-e', 'Engineer bench']],
+  brakes: [['fbf-c-1', 'Constant Acceleration and Free Fall'], ['fbf-c-2', 'Braking bench'], ['fbf-c-3', 'The drop'], ['fbf-c-4', 'Knowledge check'], ['fbf-c-5', 'Independent practice'], ['fbf-brakes-e', 'Engineer bench']],
+  vectors: [['fbf-v-1', 'Vectors'], ['fbf-v-2', 'Vector board'], ['fbf-v-3', 'Adding arrows'], ['fbf-v-4', 'Knowledge check'], ['fbf-v-5', 'Independent practice'], ['fbf-vectors-e', 'Engineer bench']],
+  air: [['fbf-p-1', 'Projectile Motion'], ['fbf-p-2', 'Air frames'], ['fbf-p-3', 'Flight and touchdown'], ['fbf-p-4', 'Knowledge check'], ['fbf-p-5', 'Independent practice'], ['fbf-air-e', 'Engineer bench']]
 };
 // The tutor panel files Engineer answers under their bench or Clip 03, not under practice.
 const ENGINEER_OF = Object.fromEntries([...Object.entries(ENGINEER).flatMap(([m, ids]) => ids.map(id => [id, m])), ...CHALLENGE_IDS.map(id => [id, 'engineer'])]);
@@ -321,41 +321,41 @@ export function slipCounts(P) {
   for (const r of Object.values(P.state.questions)) for (const c of r.codes || (r.code ? [r.code] : [])) for (const [g, G2] of Object.entries(SLIP_GROUPS)) if (G2.codes.includes(c)) out[g]++;
   return out;
 }
-const MODES = [['scrub', 'Frame scrubber'], ['bench', 'Graph bench'], ['brake', 'Braking bench'], ['drop', 'Drop'], ['picker', 'Equation picker'], ['board', 'Vector board'], ['air', 'Air frames'], ['jumplab', 'Jump Lab']];
+const MODES = [['scrub', 'Frame scrubber'], ['bench', 'Graph bench'], ['brake', 'Braking bench'], ['drop', 'Drop'], ['picker', 'Equation picker'], ['board', 'Vector board'], ['air', 'Air frames'], ['jumplab', 'Projectile Motion Lab']];
 const opening = () => el('div', null, openingArt(), el('div', { class: 'fbf-notes fbf-open-notes' }, [FICTION_NOTE, PHYSICS_NOTE].map(t => el('p', { class: 'ls-small fbf-note' }, voice(t)))));
 const FINAL_BY_LESSON = [['Lesson 1', 'Motion in One Dimension', ['f-m-gate', 'f-m-acc', 'f-m-disp']], ['Lesson 2', 'Motion Graphs', ['f-g-slope', 'f-g-area', 'f-g-vt']], ['Lesson 3', 'Constant Acceleration and Free Fall', ['f-c-stop', 'f-c-fall', 'f-c-multi']],
   ['Lesson 4', 'Vectors', ['f-v-comp', 'f-v-res', 'f-v-dir']], ['Lesson 5', 'Projectile Motion', ['f-p-air', 'f-p-range', 'f-p-drop']]];
 
 export const LAB = {
-  id: ID, title: 'Frame by Frame', eventPrefix: 'frame-by-frame', rootClass: 'fbf mtl dlp', noun: 'lab',
+  id: ID, title: 'Kinematics: The Science of Motion', eventPrefix: 'frame-by-frame', rootClass: 'fbf mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 2 · Kinematics',
-    lines: ['Frame by'], accent: 'Frame',
+    lines: ['Kinematics:'], accent: 'The Science of Motion',
     lede: 'Count the frames. Read the graphs. Work out the brakes. Draw the arrows. Predict the air.',
     body: `${CREW.park}’s film and coaching crew filmed one run down ${CREW.line} in slow motion: ${CREW.clip}, ${FPS} frames per second, side on. You’re the crew’s junior ride-data analyst, and ${CREW.coach}, the coach, asks one question: what exactly happened on that run, and could we have predicted it? Five lessons take you from the frames to the air, and you finish with the ${CREW.report}.`,
     enter: 'Open the clip →', back: 'Back to the clip →',
-    meta: 'Five lessons (about 3½ hours with the final and the Run Report; add about 1¾ hours for the Engineer benches and challenge) · a final with four rounds · the Run Report · progress saves on this device',
+    meta: 'Five lessons (about 3½ hours with the final and the Unit 2 Report; add about 1¾ hours for the Engineer benches and challenge) · a final with four rounds · the Unit 2 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The editing bench', hook: 'Five lessons, one clip. Each lesson earns a badge; all five unlock the final, Ride-Data Analyst. The Engineer benches and Clip 03 are optional, for the Lead Analyst badge.',
+  board: { title: 'The editing bench', hook: 'Five lessons, one clip. Each lesson earns a badge; all five unlock the Unit 2 Final. The Engineer benches and Clip 03 are optional, for the Unit 2 Challenge badge.',
     extra: ctx => el('div', null, engineerCard(ctx), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission', groupOf: engineerGroup })), refsNote: FICTION_NOTE + ' ' + PHOTO_NOTE, refs: REFS, credits: photoCredits() },
   levels: LEVELS,
   levelsNote: 'The lessons, their badges and the final are the same at every level. The level only changes which extra panels start open: “In plain words” at Explore, “Go deeper” and the Engineer bench at Engineer. Switch any time with the Level buttons at the top.',
   missions: [...MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })), { ...CHALLENGE, hook: HOOKS.engineer }],
-  extension: { kicker: 'Your report', title: 'Run Report', blurb: 'One printable page from your saved work: the clip’s timing, graphs, braking, arrows and jump, your Jump Lab readings and your notes for the crew.', hook: `The report ${CREW.coach.split(' ')[0]} takes to the crew.`, page: ctx => [ctx.card(null, null, runReport(ctx, certificate(ctx.progress), leadAnalyst(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 2 Report', blurb: 'One printable page from your saved work: the clip’s timing, graphs, braking, arrows and jump, your Projectile Motion Lab readings and your notes for the crew.', hook: `The report ${CREW.coach.split(' ')[0]} takes to the crew.`, page: ctx => [ctx.card(null, null, runReport(ctx, certificate(ctx.progress), leadAnalyst(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Ride-Data Analyst', blurb: 'A new clip on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
+    title: 'Unit 2 Final', blurb: 'A new clip on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
     hook: `${CREW.coach.split(' ')[0]} hands over a new clip. Frames, graphs, equations, arrows and the air: three questions from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all five lessons to unlock Ride-Data Analyst.',
-    doneShort: 'Ride-Data Analyst', doneTitle: 'Ride-Data Analyst',
+    lockedHook: 'Complete all five lessons to unlock the Unit 2 Final.',
+    doneShort: 'Unit 2 Final passed', doneTitle: 'Unit 2 Final passed',
     doneLede: 'You counted the frames, read the graphs, worked out the brakes, drew the arrows and predicted the air.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next clip.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Ride-Data Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 2 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Run Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 2 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -363,12 +363,12 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Forces and Newton’s Laws.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Run Report', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 2 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P),
     engineer: { benches: MISSIONS.filter(m => benchState(P, m.id).complete).length, challenge: challengeState(P).complete, leadAnalyst: leadAnalyst(P) } }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Level', (LEVELS.find(l => l.id === s.level) || LEVELS[1]).name], ['Engineer benches', `${(s.engineer || {}).benches || 0} of 5`],
-    ['Lead Analyst', (s.engineer || {}).leadAnalyst ? 'earned' : 'not yet'], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]
+    ['Unit 2 Challenge', (s.engineer || {}).leadAnalyst ? 'earned' : 'not yet'], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]
 };
 MISSION_LIST = LAB.missions.filter(m => !m.optional);   // the five lessons: badges, the tutor's jumps, the report
 export const DISCLAIMER_LIST = [FICTION_NOTE, PHYSICS_NOTE, MODEL_NOTE, FILM_NOTE];

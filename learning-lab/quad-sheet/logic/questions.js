@@ -359,10 +359,10 @@ export function factorPractice(n) {
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'scale', n: 1, title: 'Read the Sheet', short: 'Read the Sheet', minutes: '35', focus: 'Scale Drawings', badge: 'Sheet Reader', blurb: 'Turn 1:24,000 into feet, read every trail and the loop off the sheet, and redraw the map at 1:12,000.', graded: Object.keys(L1) },
-  { id: 'proportion', n: 2, title: 'Set Up the Proportion', short: 'Set Up the Proportion', minutes: '35', focus: 'Proportional Reasoning', badge: 'Proportion Planner', blurb: 'Set up the proportions behind the map, place the Middle Line with the side-splitter, and check the sheet’s accuracy standard.', graded: Object.keys(L2) },
-  { id: 'similar', n: 3, title: 'Same Shape, Bigger Map', short: 'Same Shape, Bigger Map', minutes: '35', focus: 'Similar Figures', badge: 'True to Shape', blurb: 'Enlarge the sheet onto the pocket map, prove it’s the same shape, and test which loops are similar.', graded: Object.keys(L3) },
-  { id: 'factors', n: 4, title: 'Paper and Resin', short: 'Paper and Resin', minutes: '35', focus: 'Scale Factors', badge: 'Scale Master', blurb: 'Work out the paper, the ground area and the resin for the relief model, and see why an exaggerated model isn’t similar.', graded: Object.keys(L4) }
+  { id: 'scale', n: 1, title: 'Scale Drawings', short: 'Scale Drawings', minutes: '35', focus: 'Scale Drawings', badge: 'Scale Drawings', blurb: 'Turn 1:24,000 into feet, read every trail and the loop off the sheet, and redraw the map at 1:12,000.', graded: Object.keys(L1) },
+  { id: 'proportion', n: 2, title: 'Proportional Reasoning', short: 'Proportional Reasoning', minutes: '35', focus: 'Proportional Reasoning', badge: 'Proportional Reasoning', blurb: 'Set up the proportions behind the map, place the Middle Line with the side-splitter, and check the sheet’s accuracy standard.', graded: Object.keys(L2) },
+  { id: 'similar', n: 3, title: 'Similar Figures', short: 'Similar Figures', minutes: '35', focus: 'Similar Figures', badge: 'Similar Figures', blurb: 'Enlarge the sheet onto the pocket map, prove it’s the same shape, and test which loops are similar.', graded: Object.keys(L3) },
+  { id: 'factors', n: 4, title: 'Scale Factors', short: 'Scale Factors', minutes: '35', focus: 'Scale Factors', badge: 'Scale Factors', blurb: 'Work out the paper, the ground area and the resin for the relief model, and see why an exaggerated model isn’t similar.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

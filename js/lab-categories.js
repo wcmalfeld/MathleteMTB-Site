@@ -17,7 +17,7 @@ window.MATHLETE_LAB_CATEGORIES = [
     name: 'Engineering Lab',
     focus: 'Physics, motion and mechanical systems: what happens when a rider leaves the lip of a jump, carves a berm or compresses the fork.',
     concepts: ['Algebra', 'Geometry', 'Trigonometry', 'Quadratic functions', 'Physics'],
-    // Berm Lab is live (tools-config.js).
+    // Banked Turns Lab (berm-lab) is live (tools-config.js).
     upcoming: ['Suspension Setup Studio']
   },
   {
@@ -74,7 +74,7 @@ window.MATHLETE_LAB_CATEGORIES = [
     name: 'Tuning Bench',
     focus: 'Ski and binding setup: sidecut geometry, turn radius, edge angles and the ratios behind a good tune.',
     concepts: ['Geometry', 'Circles', 'Angles', 'Ratios', 'Unit conversions'],
-    // Carve Lab (live) covers the planned 'Sidecut & Turn Radius' and 'Edge Angle Workshop'.
+    // Circular Motion Lab (carve-lab, live) covers the planned 'Sidecut & Turn Radius' and 'Edge Angle Workshop'.
     upcoming: []
   }
 ];

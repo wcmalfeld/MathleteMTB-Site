@@ -15,7 +15,7 @@ export { G, motion, solve, launch, timeToPeak, peakHeight, airtime, range, posit
 export { vec, add, sub, mag, below, angleFrom, fromPolar, ratioComponents, quantityText };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const CREW = { park: 'Copperline Bike Park', crew: 'the film and coaching crew', coach: 'Avery Lund', clip: 'Clip 01', report: 'Run Report', line: 'the intermediate jump line' };
+export const CREW = { park: 'Copperline Bike Park', crew: 'the film and coaching crew', coach: 'Avery Lund', clip: 'Clip 01', report: 'Unit 2 Report', line: 'the intermediate jump line' };
 export const FICTION_NOTE = 'The bike park, the crew, the rider and the clip are made up for this lab. The numbers are classroom numbers in realistic proportions, not measurements of a real rider or jump.';
 export const PHYSICS_NOTE = 'This lab is about physics, not riding. It doesn’t teach you how to jump, how fast to go, or how to build or size a jump. Riding jumps takes skill, the right gear and the right place, and every real jump is different.';
 export const MODEL_NOTE = 'The model leaves things out: air resistance, the rider’s body moving, and the camera’s perspective. Real motion is messier than the clip.';

@@ -203,7 +203,7 @@ for (let r = 1; r <= 4; r++) { const X = Q.finalQuestions(r), row = A10F['ABCD'[
 ok('The final: 15 items, every round well formed, each answer A10’s value (rounds A–D), pass mark 12, first try', Q.FINAL_IDS.length === 15 && Q.PASS_MARK === 12 && Q.FINAL_SETS.length === 4 && fBad.length === 0, fBad.slice(0, 6));
 ok('Every Lesson 5 final speed lands on the deck', Q.ROUNDS.every(X => land(X['f-z-deck'][0]).seg === 0));
 const rewards = rootRead('supabase/rewards.sql');
-ok('rewards.sql has the activity row and landing-zone.final with the 15 final ids', rewards.includes("('landing-zone',        'Landing Zone',") && Q.FINAL_IDS.every(id => rewards.includes(`'landing-zone:${id}'`)) && rewards.includes("('landing-zone.final', 'landing-zone', 'Landing Zone: Line Analyst',"));
+ok('rewards.sql has the activity row and landing-zone.final with the 15 final ids', /\('landing-zone',\s+'Kinematics: The Science of Motion',/.test(rewards) && Q.FINAL_IDS.every(id => rewards.includes(`'landing-zone:${id}'`)) && /\('landing-zone\.final', 'landing-zone', '[^']*Unit 2 Final',/.test(rewards));
 
 // ---- 4. Mistake codes (A8) ----
 ok('A8’s 85 lab codes are named (plus the kit’s wrong-unit and sign), and every code is in a slip group', Object.keys(Q.MISCONCEPTIONS).filter(c => c !== 'wrong-unit').length === 85 && [...codes].filter(c => c !== 'sign').every(c => Object.values(Q.SLIP_GROUPS).some(G => G.codes.includes(c)) || c === 'sign'),
@@ -256,13 +256,13 @@ ok('The Lesson 1 acceleration card names no acceleration of Tabletop 4 (t-acc-in
 
 // ---- 7. Levels, missions, badges (B7.8) ----
 ok('Levels: Explore, Apply, Engineer (stored beginner, intermediate, advanced); the five lessons, their badges and the final are the same at every level', Q.LEVELS.map(l => l.name).join() === 'Explore,Apply,Engineer' && Q.LEVEL_NAMES.advanced === 'Engineer'
-  && Q.MISSIONS.map(m => m.badge).join() === 'Trap Reader,Lap Reader,Two-Stage Solver,Vector Builder,Zone Finder' && Q.MISSIONS.map(m => m.id).join() === 'trap,graphs,inrun,arrows,zones');
+  && Q.MISSIONS.map(m => m.badge).join() === 'Motion in One Dimension,Motion Graphs,Constant Acceleration and Free Fall,Vectors,Projectile Motion' && Q.MISSIONS.map(m => m.id).join() === 'trap,graphs,inrun,arrows,zones');
 ok('Engineer benches are A6’s, and the challenge is Test Run 7 (8 graded parts and the note)', Q.ENGINEER.trap.join() === 'e-t-res,e-t-fis,e-t-still,e-t-catch' && Q.ENGINEER.graphs.join() === 'e-g-second-diff,e-g-vy-slope,e-g-up-area,e-g-down-area' && Q.ENGINEER.inrun.join() === 'e-c-pole-back,e-c-quad,e-c-mark,e-c-fis'
   && Q.ENGINEER.arrows.join() === 'e-v-dv,e-v-drone,e-v-avg-acc' && Q.ENGINEER.zones.join() === 'e-z-low,e-z-high,e-z-window-d,e-z-inv-vy,e-z-inv-v' && Q.ENGINEER_WRITTEN.zones.join() === 'e-z-model' && Q.CHALLENGE_IDS.join() === 'ch-avg,ch-lip,ch-pole,ch-vx,ch-vy,ch-land-x,ch-touch,ch-stop');
 ok('No bench or challenge item is in a lesson’s graded list (they never count toward a badge or the final)', Q.MISSIONS.every(m => m.graded.every(id => !id.startsWith('e-') && !id.startsWith('ch-'))));
 ok('Each lesson’s graded list is its A6 guided practice and knowledge check', Q.MISSIONS.every(m => m.graded.length === core.filter(i => i.L === m.n && i.type !== 'written').length));
 const shell = read('landing-zone.js');
-ok('The shell: default level Apply, levels on, the challenge optional with requires, the Lead Line Analyst badge', /levels: LEVELS/.test(shell) && /id: 'challenge', n: 6, optional: true/.test(shell) && /badge: 'Lead Line Analyst'/.test(shell) && /title: 'Line Analyst'/.test(shell));
+ok('The shell: default level Apply, levels on, the challenge optional with requires, the Unit 2 Challenge badge and the Unit 2 Final', /levels: LEVELS/.test(shell) && /id: 'challenge', n: 6, optional: true/.test(shell) && /badge: 'Unit 2 Challenge'/.test(shell) && /title: 'Unit 2 Final'/.test(shell));
 
 // ---- 8. Disclaimers (B6) and the model line (B3) ----
 const D = ['This lesson is physics, not instruction or safety advice. Real terrain-park features are designed, built and inspected by trained park crews. Never test a landing, a speed or a trick because of a calculation here.',
@@ -274,5 +274,5 @@ ok('The model line beside every interactive', M.MODEL_LINE === 'Point skier · n
 ok('No research claim without its source: every F- and K-fact names its F# or K#', [M.SHAPE_FACT, M.DRAG_FACT, M.DESIGN_FACT, M.GATES_FACT, M.CAMERA_FACT, M.LINE_FACT, M.LANDING_FACT, M.SCALE_FACT, M.FRICTION_FACT, M.K_FACTS].every(t => /\((F|K)\d+\)/.test(t)));
 ok('Video spaces: six, one per lesson and the challenge', (rootRead('learning-lab/video-spaces/labs/landing-zone.js').match(/route: '(trap|graphs|inrun|arrows|zones|challenge)', n: 1, after: 'lzn-/g) || []).length === 6);
 
-console.log(`\nLanding Zone: ${pass} passed, ${fail} failed.`);
+console.log(`\nKinematics: The Science of Motion (landing-zone): ${pass} passed, ${fail} failed.`);
 process.exit(fail ? 1 : 0);

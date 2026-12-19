@@ -1,4 +1,4 @@
-// Media spaces in Race-Day Workshop (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Equations and Inequalities (race-day-workshop) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'race-day-workshop', sport: 'mtb',
   spaces: [

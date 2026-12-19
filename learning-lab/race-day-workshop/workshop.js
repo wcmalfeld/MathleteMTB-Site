@@ -128,7 +128,7 @@ const HOOKS = {
 const PAGES = { suspension: suspensionPage, timing: timingPage, survey: surveyPage };
 
 export const LAB = {
-  id: ID, title: 'Race-Day Workshop', eventPrefix: 'raceday', rootClass: 'rdw', noun: 'workshop',
+  id: ID, title: 'Equations and Inequalities', eventPrefix: 'raceday', rootClass: 'rdw', noun: 'workshop',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 1: Equations and Inequalities',
@@ -140,7 +140,7 @@ export const LAB = {
     art: () => photoFigure({ src: PHOTO('enduro-rider.jpg'), alt: 'An enduro rider in a full-face helmet riding a rocky line through a pine forest', width: 1280, height: 852, hero: true })
   },
   board: {
-    title: 'Race-day prep', hook: 'Three stations. Finish all three to unlock the Race-Day Certification.',
+    title: 'Race-day prep', hook: 'Three stations. Finish all three to unlock the Unit 1 Final.',
     refsNote: 'The sag window comes from FOX’s setup guide for its FLOAT shock. Every bike, shock and rider is different: this workshop teaches algebra and is not a setup recommendation.',
     refs: REFS
   },
@@ -158,10 +158,10 @@ card(null, null, eq('x² + 16 = 0'), q('ext-solve'),
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.sag.length, questions: finalQuestions,
-    title: 'Race-Day Certification', blurb: 'One last briefing: suspension, timing and survey, solved on your own.',
+    title: 'Unit 1 Final', blurb: 'One last briefing: suspension, timing and survey, solved on your own.',
     hook: 'The team is almost ready. Can you finish the calculations on your own?',
-    lockedHook: 'Finish all three missions to unlock the final briefing.',
-    doneShort: 'Race-day ready', doneTitle: 'Race-day ready',
+    lockedHook: 'Finish all three missions to unlock the Unit 1 Final.',
+    doneShort: 'Unit 1 Final passed', doneTitle: 'Unit 1 Final passed',
     doneLede: 'Nice work. You’ve used Algebra 2 to solve suspension setup constraints, calculate race performance, and analyze mountain biking terrain.',
     notYet: x => `${x.right} of ${x.total} right this round: not quite race-ready. Look back at the solutions, then try a fresh round with new numbers.`,
     page: ({ q, card, para: P_ }, F, key) => [
@@ -172,7 +172,7 @@ card(null, null, eq('x² + 16 = 0'), q('ext-solve'),
       card('Challenge C', 'Trail survey', q('final-c-elev', { def: F['final-c-elev'], key, kicker: 'Challenge C' }))
     ]
   },
-  report: { kicker: 'Workshop report' }
+  report: { kicker: 'Unit 1 Report' }
 };
 
 export function mount(target, opts = {}) { return mountMissions(target, LAB, opts); }

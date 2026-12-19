@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Project Evolve', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Exponents and Exponential Relationships', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('project-evolve'), { ...acct, onPage: videoSpaces('project-evolve'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Exponent Rules', href: '../../classes/algebra-1/exponent-rules/' }, { label: 'Project Evolve' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Exponent Rules', href: '../../classes/algebra-1/exponent-rules/' }, { label: 'Exponents and Exponential Relationships' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['project-evolve']) : Promise.resolve({})).then(start, () => start({}));

@@ -45,10 +45,10 @@ export const people = x => Math.round(Number(F(x))).toLocaleString('en-US');
 
 // The product's four phases, one per stage.
 export const PHASES = [
-  { id: 'prototype', name: 'Prototype Design Lab', role: 'product design engineer' },
-  { id: 'testlab', name: 'Engineering Test Lab', role: 'test technician' },
-  { id: 'launch', name: 'Product Launch', role: 'product launch manager' },
-  { id: 'market', name: 'Used Market', role: 'market analyst' }
+  { id: 'prototype', name: 'Exponent Rules', role: 'product design engineer' },
+  { id: 'testlab', name: 'Scientific Notation', role: 'test technician' },
+  { id: 'launch', name: 'Exponential Growth', role: 'product launch manager' },
+  { id: 'market', name: 'Exponential Decay', role: 'market analyst' }
 ];
 
 // Photos for the stages (assets/photos/EVOLVE/). Real-world scenes for context only: the lab's

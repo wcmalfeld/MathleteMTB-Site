@@ -139,7 +139,7 @@ function gradePage(ctx) {
     act(ctx, 'mt-g-6', 'Activity 6', 'Real-world grade challenge', note('myth', 'classroom calculations', GRADE_NOTE), Qs(ctx, ['gr-conn', 'gr-short', 'gr-run-length'])),
     knowledgeCheck(ctx, 'grade'),
     act(ctx, 'mt-g-7', 'Independent challenge', 'More sections', practiceBox()),
-    act(ctx, 'mt-g-8', 'More practice (optional)', 'The original Slope Lab practice bank', Pa('The Slope Lab’s 24 practice questions, at three levels. Optional: they don’t affect the badge, and they’re saved with your earlier answers.'), legacyBank(ctx, 'practice')),
+    act(ctx, 'mt-g-8', 'More practice (optional)', 'The original slope practice bank', Pa('The original 24 slope practice questions, at three levels. Optional: they don’t affect the badge, and they’re saved with your earlier answers.'), legacyBank(ctx, 'practice')),
     badgeNote(ctx, 'grade')
   ];
   afterRender(); return out;
@@ -186,7 +186,7 @@ function dataPage(ctx) {
     act(ctx, 'mt-d-5', 'Activity 5', 'The trail profile designer', Pa('Build a fictional trail profile. Does it have a constant rate of change? Change one section and watch.'), sim('Trail profile designer', profileDesigner(ctx))),
     knowledgeCheck(ctx, 'data'),
     act(ctx, 'mt-d-6', 'Independent challenge', 'More ride data', practiceBox()),
-    act(ctx, 'mt-d-7', 'Transfer challenge (optional)', 'Slope without bikes', Pa('The original Slope Lab’s transfer challenge: the same ideas with phone plans, tables and graphs.'), legacyBank(ctx, 'transfer')),
+    act(ctx, 'mt-d-7', 'Transfer challenge (optional)', 'Slope without bikes', Pa('The original slope practice bank’s transfer challenge: the same ideas with phone plans, tables and graphs.'), legacyBank(ctx, 'transfer')),
     badgeNote(ctx, 'data')
   ];
   afterRender(); return out;
@@ -227,7 +227,7 @@ function rideReport(ctx) {
   desc.value = P.written('ride-report'); desc.addEventListener('change', () => P.write('ride-report', desc.value));
   const ys = X.profile.map(p => p[1]);
   return el('div', { class: 'mt-report' },
-    el('p', { class: 'ls-small' }, did(FINAL_IDS) ? `From your Ultimate Ride Analysis Challenge (round ${r}).` : `The ${X.name} network. Complete the Ultimate Ride Analysis Challenge and this report fills in from your work.`),
+    el('p', { class: 'ls-small' }, did(FINAL_IDS) ? `From your Unit 3 Final (round ${r}).` : `The ${X.name} network. Complete the Unit 3 Final and this report fills in from your work.`),
     el('div', { class: 'mt-two' },
       el('figure', { class: 'ms-figure' }, el('figcaption', { class: 'ls-kicker' }, 'Park map with plotted waypoints'), gridSvg({ ...MAP, map: true, points: X.map.map(p => ({ ...p, label: p.name, cls: did(['fa-map']) ? 'is-ok' : 'is-feature' })), label: X.name + ' waypoints' })),
       el('div', null, el('p', { class: 'ls-kicker' }, 'Ordered-pair table'), tableEl(X.map.map(p => [p.name, pointText(p)]), ['Waypoint', '(x, y)']))),
@@ -252,7 +252,7 @@ const SECTIONS = {
   data: [['mt-d-1', 'What makes it linear?'], ['mt-d-2', 'Constant rate of change'], ['mt-d-3', 'Linear or not?'], ['mt-d-4', 'Words, tables, graphs, equations'], ['mt-d-5', 'Trail profile designer'], ['mt-data-kc', 'Knowledge check'], ['mt-d-6', 'More ride data'], ['mt-d-7', 'Transfer challenge']],
   flow: [['mt-f-1', 'Constant pace'], ['mt-f-2', 'Constant of proportionality'], ['mt-f-3', 'Through the origin?'], ['mt-f-4', 'Linear vs proportional'], ['mt-f-5', 'Write your own'], ['mt-f-6', 'Flow challenge'], ['mt-flow-kc', 'Knowledge check'], ['mt-f-7', 'More ride data']]
 };
-const WRITTEN = { 'explain-negative': 'Why a descent has negative slope', 'ride-report': 'Ride report interpretation' };
+const WRITTEN = { 'explain-negative': 'Why a descent has negative slope', 'ride-report': 'Unit 3 Report interpretation' };
 const ALL_QUESTIONS = { ...QUESTIONS, ...Object.fromEntries(LEGACY.map(q => [q.key, { prompt: q.prompt, ideas: LEGACY_IDEAS[q.objective] }])) };
 const KINDS = questionKinds();
 export const questionKindsAll = () => KINDS;
@@ -291,28 +291,28 @@ export function keepEarlierBadges(P) {
 }
 
 export const LAB = {
-  id: ID, title: 'Map the Line', eventPrefix: 'mapline', rootClass: 'mtl dlp', noun: 'lab',
+  id: ID, title: 'Linear Relationships', eventPrefix: 'mapline', rootClass: 'mtl dlp', noun: 'lab',
   questions: ALL_QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Unit 3: Linear Relationships',
-    lines: ['Map the'], accent: 'Line',
+    lines: ['Linear'], accent: 'Relationships',
     lede: 'Read the terrain. Plot the ride. Understand the data.',
     body: 'Every great mountain bike ride tells a story. A trail map shows where you’re going. An elevation profile reveals the climbs and descents. Speed and distance data tell you how you’re riding. You’ve been hired as a mountain bike ride analyst: map a new riding network, investigate its terrain and understand what the data reveals. Grab your map, fire up the GPS and let’s find the line.',
     enter: 'Start exploring →', back: 'Back to the map →',
-    meta: 'The MTB Ride Data Lab · 40–55 minutes · six stages and the Ultimate Ride Analysis Challenge · progress saves on this device',
+    meta: '40–55 minutes · six stages and the Unit 3 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The ride data lab', hook: 'Six stages, from scouting the map to finding your flow. Each earns a badge; all six unlock the Ultimate Ride Analysis Challenge.',
+  board: { title: 'The six stages', hook: 'Six stages, from the coordinate plane to proportional relationships. Each earns a badge; all six unlock the Unit 3 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: ALL_QUESTIONS }), refsNote: DATA_NOTE + ' ' + GRADE_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], ...(practiceFor[m.id] ? { practice: practiceFor[m.id] } : {}), kept: P => (P.getData(KEPT, []) || []).includes(m.id) })),
   migrate: keepEarlierBadges,
-  extension: { kicker: 'Your report', title: 'The Ride Data Report', blurb: 'Your mapped network, profile, slopes, linear and proportional relationships, and your interpretation.', hook: 'Everything you mapped, plotted and calculated, in one report.', page: ctx => [ctx.card(null, null, rideReport(ctx))] },
+  extension: { kicker: 'Your report', title: 'Unit 3 Report', blurb: 'Your mapped network, profile, slopes, linear and proportional relationships, and your interpretation.', hook: 'Everything you mapped, plotted and calculated, in one report.', page: ctx => [ctx.card(null, null, rideReport(ctx))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
-    title: 'The Ultimate Ride Analysis Challenge', blurb: 'Map a new network, plot its profile, calculate its slopes, and classify its data.',
-    hook: 'You’ve been commissioned to map and analyze a new MTB trail network. Five tasks; then your Ride Data Report fills in. Only answers right on your first attempt count toward certification (hints are fine).',
-    lockedHook: 'Earn all six stage badges to unlock the Ultimate Ride Analysis Challenge.',
-    doneShort: 'Certified ride analyst', doneTitle: 'Certified ride analyst',
+    title: 'Unit 3 Final', blurb: 'Map a new network, plot its profile, calculate its slopes, and classify its data.',
+    hook: 'You’ve been commissioned to map and analyze a new MTB trail network. Five tasks; then your Unit 3 Report fills in. Only answers right on your first attempt count toward certification (hints are fine).',
+    lockedHook: 'Earn all six stage badges to unlock the Unit 3 Final.',
+    doneShort: 'Unit 3 Final passed', doneTitle: 'Unit 3 Final passed',
     doneLede: 'You mapped a network on the coordinate plane, plotted its elevation profile, measured its slopes, and told linear, proportional and nonlinear data apart.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh network.`,
     page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Ride analysis' }); return [
@@ -321,14 +321,14 @@ export const LAB = {
       card('Task 3', 'Calculate trail gradients', A('fc-pos'), A('fc-neg'), A('fc-zero'), A('fc-und')),
       card('Task 4', 'Identify linear relationships', A('fd-lin'), A('fd-rate'), A('fd-eq'), A('fd-graph'), A('fd-mean')),
       card('Task 5', 'Identify proportional relationships', F.set.order.map(k => A('fe-' + k))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Ride Data Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 3 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The six topics', kinds: KINDS, questions: ALL_QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Linear equations and functions, building on slope and y = mx + b.', park: null, buttons: { view: ['View my Ride Data Report', '#extension'] } }) },
+    nextUnit: 'Next in Algebra 1: Linear equations and functions, building on slope and y = mx + b.', park: null, buttons: { view: ['View my Unit 3 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], bank: LEGACY.filter(q => P.done(q.key)).length, designer: (P.getData('rrDone', []) || []).length }),
-  stats: s => [['Badges', `${(s.badges || []).length} of 6`], ['Original Slope Lab questions done', `${s.bank || 0} of ${LEGACY.length}`], ['Designer challenges', `${s.designer || 0} of 4`]]
+  stats: s => [['Badges', `${(s.badges || []).length} of 6`], ['Original slope practice questions done', `${s.bank || 0} of ${LEGACY.length}`], ['Designer challenges', `${s.designer || 0} of 4`]]
 };
 MISSION_LIST = LAB.missions;
 

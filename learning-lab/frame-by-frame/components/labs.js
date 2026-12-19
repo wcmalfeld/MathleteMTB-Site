@@ -423,10 +423,10 @@ export function airFrames(ctx) {
 }
 export function jumpLabCard(ctx) {
   const L = JUMP_LAB, mark = () => remember(ctx, 'jumplab', { opened: true });
-  return el('div', { class: 'fbf-jumplab', role: 'group', 'aria-label': 'Check it in Jump Lab' },
-    el('p', { class: 'ls-kicker' }, `${CREW.clip}’s jump in Jump Lab`),
+  return el('div', { class: 'fbf-jumplab', role: 'group', 'aria-label': 'Check it in the Projectile Motion Lab' },
+    el('p', { class: 'ls-kicker' }, `${CREW.clip}’s jump in the Projectile Motion Lab`),
     el('dl', { class: 'fbf-readout' }, [['Units', L.units], ['Takeoff speed', `${S(L.kmh)} km/h (= ${S(TAKEOFF.speed)} m/s)`], ['Launch angle', `${L.deg}°`], ['Takeoff elevation', `${L.takeoffElev} m`], ['Landing elevation', `${S(L.landings[0])} m, then ${S(L.landings[1])} m`]]
       .map(([k, v]) => el('div', null, el('dt', null, k), el('dd', { class: 'ms-mono' }, voice(v))))),
-    el('p', { class: 'ls-small' }, 'Jump Lab reports the “horizontal distance to touchdown”. Write down both readings for your Run Report.'),
-    el('p', null, el('a', { class: 'ls-btn ls-btn--primary', href: L.href, target: '_blank', rel: 'noopener', onclick: mark }, 'Check it in Jump Lab', el('span', { class: 'ls-sr' }, ' (opens in a new tab)'), el('span', { 'aria-hidden': 'true' }, ' (opens in a new tab) ↗'))));
+    el('p', { class: 'ls-small' }, 'The Projectile Motion Lab reports the “horizontal distance to touchdown”. Write down both readings for your Unit 2 Report.'),
+    el('p', null, el('a', { class: 'ls-btn ls-btn--primary', href: L.href, target: '_blank', rel: 'noopener', onclick: mark }, 'Check it in the Projectile Motion Lab', el('span', { class: 'ls-sr' }, ' (opens in a new tab)'), el('span', { 'aria-hidden': 'true' }, ' (opens in a new tab) ↗'))));
 }

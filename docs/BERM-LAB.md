@@ -67,3 +67,13 @@ Until then the lab works fully, but signed-in answers aren't saved.
   classes and assignments.
 - **The PRD's future modules:** Flat Corner Lab, Berm Builder, line
   optimization and Pump the Berm. Each would be a separate model.
+
+## Naming (2026-12-18)
+
+Owner rule: plain curriculum names, no themed ones. Display text only; the id `berm-lab`, its route, gameId `berm-lab`, question ids and storage keys are unchanged.
+
+| Old | New |
+|---|---|
+| Berm Lab (tool name: page title, header, h1, fresh-start name, tutor snapshot title, tools-config, tool card) | Banked Turns Lab |
+
+The six challenge titles (Pick Your Line, Speed Is Squared, …) describe each task and are kept.

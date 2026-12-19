@@ -18,7 +18,7 @@ export { vec, add, sub, mag, below, fromPolar, quantityText };
 export const RAD = Math.PI / 180;
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const CREW = { park: 'Cinder Peak Terrain Park', mountain: 'Cinder Peak', jump: 'Tabletop 4', lead: 'Marlo Senn', first: 'Marlo', sheet: 'Line Sheet', run7: 'Test Run 7' };
+export const CREW = { park: 'Cinder Peak Terrain Park', mountain: 'Cinder Peak', jump: 'Tabletop 4', lead: 'Marlo Senn', first: 'Marlo', sheet: 'Unit 2 Report', run7: 'Test Run 7' };
 
 // The four disclaimers (spec B6), word for word.
 export const SAFETY_NOTE = 'This lesson is physics, not instruction or safety advice. Real terrain-park features are designed, built and inspected by trained park crews. Never test a landing, a speed or a trick because of a calculation here.';
@@ -28,7 +28,7 @@ export const MODEL_NOTE = "The model treats the skier as a point, with no air dr
 export const DISCLAIMERS = [SAFETY_NOTE, SPEED_NOTE, FICTION_NOTE, MODEL_NOTE];
 // Stated beside every interactive (spec B3).
 export const MODEL_LINE = 'Point skier · no air drag · no pop · constant acceleration on the snow · g = 9.8 m/s²';
-export const LEAVES_OUT = 'What the model leaves out: air drag, the skier’s pop and body motion, the curved transition at the foot of the ramp, snow that changes from run to run, and how hard the landing is (that’s Unit 5, Soft Landings).';
+export const LEAVES_OUT = 'What the model leaves out: air drag, the skier’s pop and body motion, the curved transition at the foot of the ramp, snow that changes from run to run, and how hard the landing is (that’s Unit 5, Momentum, Impulse, and Collisions).';
 
 // Real context (the brief's verified facts, F#; the K-facts only in Engineer material).
 export const SHAPE_FACT = 'A standard terrain-park tabletop has “a generally horizontal deck (table top) and a constant slope landing area”, the landing area “composed of two straight lines” (F1).';
@@ -37,7 +37,7 @@ export const DESIGN_FACT = '“The maximum takeoff velocity (resulting from the 
 export const GATES_FACT = 'Researchers timed takeoffs with “two … photo-gates spanning 1 m distance, placed at the last portion of the takeoff ramp” (F10), marked start points “from 10 m to 40 m at 5 m intervals up the run-in” (F11), and told jumpers “not to ‘pop’ (jump) or rotate at takeoff” (F12).';
 export const CAMERA_FACT = 'The same research team filmed each jump with “a 50 fps video camera, set up approximately 30 m away from the jump providing a good profile view”, with landing marks “at 2 m intervals” (F13). In the U.S., they write, park jumps “are not engineered, but rather sculpted from the snow based largely on the previous experience of the resort staff. Some resorts have used ballistic calculators to predict jump trajectories” (F14; the authors’ view as of their preprint).';
 export const LINE_FACT = 'In a jump line, “the terminal point for one jump (and the corresponding velocity there) would become the start point for the next jump” (F9): the same two-stage idea, over and over.';
-export const LANDING_FACT = '“Landing just before the knuckle or deep into the landing area can result in unsafe impacts” (F7). How hard a landing is comes in Unit 5, Soft Landings.';
+export const LANDING_FACT = '“Landing just before the knuckle or deep into the landing area can result in unsafe impacts” (F7). How hard a landing is comes in Unit 5, Momentum, Impulse, and Collisions.';
 export const SCALE_FACT = 'For scale: a black big-air tabletop “had a distance of 14 m from the kicker to the knuckle”, with “just below 2 seconds” of airtime for slopestyle athletes (F16). Tabletop 4’s deck is 5 m and its design run is in the air about 1.2 s: a medium jump. Slopestyle “tricks are executed at speeds of up to 90 km per hour” (F17): context only, never a target.';
 export const FRICTION_FACT = 'Where 2.5 m/s² comes from: on a slope, gravity’s pull along the snow minus snow friction gives a = g(sin θ − μ cos θ). One study used a snow friction of “μ≃0.06” (F15); with 18° that’s about 2.47 m/s², rounded to 2.5. Unit 3 explains why.';
 export const K_FACTS = 'Same physics, much bigger: ski-jumping hills time the inrun speed with two photocells 8 m apart (K8); in one World Cup round the average was 91.1 km/h and the jumps went 97.5–132.5 m (K9). Their hills are designed with “air resistance and lift coefficients” (K5), and their outrun rule has the jumper slow “with an average deceleration of 4.8 m/s² … until a speed of 18 m/s is reached”, then a side stop that “still requires 20 m” (K6). Named organizations are context, never affiliation.';

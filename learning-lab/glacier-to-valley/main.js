@@ -26,7 +26,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Glacier to Valley', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Fluids, Pressure, and Hydraulics', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -57,7 +57,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('glacier-to-valley'), { ...acct, onPage: videoSpaces('glacier-to-valley'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Fluids', href: '../../classes/physics/fluids/' }, { label: 'Glacier to Valley' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Physics', href: '../../classes/physics/' }, { label: 'Fluids', href: '../../classes/physics/fluids/' }, { label: 'Fluids, Pressure, and Hydraulics' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['glacier-to-valley']) : Promise.resolve({})).then(start, () => start({}));

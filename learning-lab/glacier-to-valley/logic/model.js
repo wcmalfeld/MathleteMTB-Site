@@ -23,7 +23,7 @@ export { G, BAR_KPA, PSI_KPA, ATM_KPA, circleArea, pressure, density, contactPat
   pressureAtDepth, buoyantForce, volumeFromWeighing, densityFromWeighing, hydraulicForce, pistonTravel, brakeChain, continuitySpeed, flowRate };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const STORY = { team: 'Ardoise Racing', manager: 'Sacha Vidal', first: 'Sacha', rider: 'Inès', report: 'Pressure Sheet' };
+export const STORY = { team: 'Ardoise Racing', manager: 'Sacha Vidal', first: 'Sacha', rider: 'Inès', report: 'Unit 8 Report' };
 // The disclaimers (spec B6, word for word, straight apostrophes).
 export const SETUP_NOTE = "Tire pressures, lever forces and damper sizes here are numbers for physics. They aren't recommended settings for any bike.";
 export const BRAKE_NOTE = "This lab works out what physics says about braking. It isn't advice on how to brake or ride. Never test how hard a bike can stop.";

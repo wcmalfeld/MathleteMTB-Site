@@ -433,11 +433,11 @@ export function patternPractice(n) {
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'translate', n: 1, title: 'Move the Caliper', short: 'Move the Caliper', minutes: '30', focus: 'Translations', badge: 'Caliper Mover', blurb: 'Slide the caliper out for bigger rotors with vectors and translation rules, and check that a slide never stretches the mount.', graded: Object.keys(L1) },
-  { id: 'reflect', n: 2, title: 'The Other Side', short: 'The Other Side', minutes: '30', focus: 'Reflections', badge: 'Mirror Checker', blurb: 'See the rotor from its other side, use the four reflection rules, and find the turn that two mirrors make.', graded: Object.keys(L2) },
-  { id: 'rotate', n: 3, title: 'Six Bolts Round', short: 'Six Bolts Round', minutes: '30', focus: 'Rotations', badge: 'Bolt Circle', blurb: 'Turn the bolt pattern about the hub with the 90°, 180° and 270° rules, and find the turns that carry it onto itself.', graded: Object.keys(L3) },
-  { id: 'dilate', n: 4, title: 'One Design, Three Sizes', short: 'One Design, Three Sizes', minutes: '30', focus: 'Dilations', badge: 'Size Shifter', blurb: 'Scale the Classic up to the 180 and the 203 from the hub, keep the bolt circle for the hub fit, and see what a dilation keeps.', graded: Object.keys(L4) },
-  { id: 'symmetry', n: 5, title: 'Which Way It Turns', short: 'Which Way It Turns', minutes: '30', focus: 'Symmetry', badge: 'Symmetry Setter', blurb: 'Count lines of symmetry and the order of each design, and decide which rotor needs a direction arrow.', graded: Object.keys(L5) }
+  { id: 'translate', n: 1, title: 'Translations', short: 'Translations', minutes: '30', focus: 'Translations', badge: 'Translations', blurb: 'Slide the caliper out for bigger rotors with vectors and translation rules, and check that a slide never stretches the mount.', graded: Object.keys(L1) },
+  { id: 'reflect', n: 2, title: 'Reflections', short: 'Reflections', minutes: '30', focus: 'Reflections', badge: 'Reflections', blurb: 'See the rotor from its other side, use the four reflection rules, and find the turn that two mirrors make.', graded: Object.keys(L2) },
+  { id: 'rotate', n: 3, title: 'Rotations', short: 'Rotations', minutes: '30', focus: 'Rotations', badge: 'Rotations', blurb: 'Turn the bolt pattern about the hub with the 90°, 180° and 270° rules, and find the turns that carry it onto itself.', graded: Object.keys(L3) },
+  { id: 'dilate', n: 4, title: 'Dilations', short: 'Dilations', minutes: '30', focus: 'Dilations', badge: 'Dilations', blurb: 'Scale the Classic up to the 180 and the 203 from the hub, keep the bolt circle for the hub fit, and see what a dilation keeps.', graded: Object.keys(L4) },
+  { id: 'symmetry', n: 5, title: 'Symmetry', short: 'Symmetry', minutes: '30', focus: 'Symmetry', badge: 'Symmetry', blurb: 'Count lines of symmetry and the order of each design, and decide which rotor needs a direction arrow.', graded: Object.keys(L5) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4), ...arrange(L5) };
 export const PRACTICE = {

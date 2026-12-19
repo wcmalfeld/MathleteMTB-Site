@@ -4,7 +4,7 @@
 // and gives the student three test runs and one question: why was the run
 // that went furthest the one that hurt, when it was only 1 m/s faster? Four
 // lessons (the skier's momentum, the landing, a slow bump on the run-out, a
-// spin), then the Landing Report.
+// spin), then the Unit 5 Report.
 //
 //   import { mount } from './soft-landings.js';
 //   mount(element, { studentId, storage, routing, backLink, courseLink, breadcrumb, onAttempt, onProgress, onComplete })
@@ -88,11 +88,11 @@ const safety = () => notes(SAFETY_NOTE);
 const opts = list => list.map(([id, text, right]) => ({ id, text, right: !!right }));
 const RAD = Math.PI / 180;
 
-// ================================================================ Lesson 1: Moving Mass
+// ================================================================ Lesson 1: Momentum and Impulse
 function momentumPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), P10 = momentum(M, 10);
   const out = [
-    act(ctx, 'sfl-mo-1', 'Lesson 1 · moving mass', 'Moving Mass', objectives(ctx, ['Calculate a skier’s momentum, p = mv, and split it into across and up parts', 'Use impulse, J = FΔt = Δp, to find a change in momentum or speed', 'Tell momentum from kinetic energy, and explain why two skiers with the same momentum can carry different energies']),
+    act(ctx, 'sfl-mo-1', 'Lesson 1 · momentum and impulse', 'Momentum and Impulse', objectives(ctx, ['Calculate a skier’s momentum, p = mv, and split it into across and up parts', 'Use impulse, J = FΔt = Δp, to find a change in momentum or speed', 'Tell momentum from kinetic energy, and explain why two skiers with the same momentum can carry different energies']),
       Pa(HOOKS.momentum), safety(), units(ctx), wb(ctx, 'momentum')),
     act(ctx, 'sfl-mo-2', 'Activity', 'The momentum bench',
       predict(ctx, 'same-p', { prompt: `A 50 kg skier at 12 m/s and the ${M} kg test skier at 8.0 m/s have the same momentum. Which has more kinetic energy?`,
@@ -111,11 +111,11 @@ function momentumPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 2: The Landing
+// ================================================================ Lesson 2: Impact Time and Force
 function landingPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), B = SHOWN, between = B.B_below - SLOPE_DEG, vp = B.B_speed * Math.sin(between * RAD);
   const out = [
-    act(ctx, 'sfl-im-1', 'Lesson 2 · the landing', 'The Landing', objectives(ctx, ['Split a touchdown velocity into the part along the snow and the part into it', 'Calculate an equivalent fall height, EFH = v⊥²/(2g), on a deck, a slope and the flat', 'Find an average force from an impulse and an impact time, and explain why more time means less force', 'Find an impulse from the area under a force–time graph']),
+    act(ctx, 'sfl-im-1', 'Lesson 2 · impact time and force', 'Impact Time and Force', objectives(ctx, ['Split a touchdown velocity into the part along the snow and the part into it', 'Calculate an equivalent fall height, EFH = v⊥²/(2g), on a deck, a slope and the flat', 'Find an average force from an impulse and an impact time, and explain why more time means less force', 'Find an impulse from the area under a force–time graph']),
       Pa(HOOKS.landing), safety(), facts(EFH_FACT), facts(DESIGN_FACT), facts(WHY_FACT), notes(EFH_NOTE), units(ctx), wb(ctx, 'perp'), wb(ctx, 'efh')),
     act(ctx, 'sfl-im-2', 'Activity', 'The landing bench',
       predict(ctx, 'harder', { prompt: `Run B hits the snow at ${N(B.B_speed)} m/s and Run C at ${N(RUNS.C.speed)} m/s. Is C’s landing about 10% harder, about twice as hard, or more than ten times as hard?`,
@@ -137,11 +137,11 @@ function landingPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 3: Run-out Bump
+// ================================================================ Lesson 3: Conservation of Momentum
 function bumpPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'sfl-co-1', 'Lesson 3 · run-out bump', 'Run-out Bump', objectives(ctx, ['Use conservation of momentum to find a speed after a bump or a push-off', 'Tell elastic from inelastic bumps by their kinetic energy, and find the energy lost', 'Conserve momentum in two directions at once, then find the speed and direction after']),
+    act(ctx, 'sfl-co-1', 'Lesson 3 · conservation of momentum', 'Conservation of Momentum', objectives(ctx, ['Use conservation of momentum to find a speed after a bump or a push-off', 'Tell elastic from inelastic bumps by their kinetic energy, and find the energy lost', 'Conserve momentum in two directions at once, then find the speed and direction after']),
       Pa(HOOKS.bump), safety(), units(ctx), wb(ctx, 'conservation')),
     act(ctx, 'sfl-co-2', 'Activity', 'The bump table',
       predict(ctx, 'together', { prompt: `The ${M} kg skier at ${N(BUMP.v)} m/s bumps the ${SLED} kg sled and they move off together. Will they move at ${N(BUMP.v)} m/s, about ${N(STICK.v)} m/s, or ${N(BUMP.v / 2)} m/s?`,
@@ -160,11 +160,11 @@ function bumpPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 4: Spin Check
+// ================================================================ Lesson 4: Center of Mass
 function spinPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'sfl-cm-1', 'Lesson 4 · spin check', 'Spin Check', objectives(ctx, ['Find a center of mass as a mass-weighted average', 'Find the velocity of a center of mass, and explain why a push inside the system can’t change it', 'Explain why a spin, a tuck or a grab can’t change the center of mass’s path through the air, and find its peak']),
+    act(ctx, 'sfl-cm-1', 'Lesson 4 · center of mass', 'Center of Mass', objectives(ctx, ['Find a center of mass as a mass-weighted average', 'Find the velocity of a center of mass, and explain why a push inside the system can’t change it', 'Explain why a spin, a tuck or a grab can’t change the center of mass’s path through the air, and find its peak']),
       Pa(HOOKS.spin), safety(), units(ctx), wb(ctx, 'findcom'),
       explain('Worked example: where’s the skier’s center of mass?', [`Given: body ${MASS.body} kg, center of mass ${N(COM.body)} m above the snow; skis and boots ${MASS.gear} kg at ${N(COM.gear)} m.`,
         `Weighted average: (${MASS.body} × ${N(COM.body)} + ${MASS.gear} × ${N(COM.gear)}) ÷ ${M} = ${N(MASS.body * COM.body + MASS.gear * COM.gear)} ÷ ${M} = ${qt(COM_STAND, 'm')}.`],
@@ -186,10 +186,10 @@ function spinPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  momentum: [['sfl-mo-1', 'Moving Mass'], ['sfl-mo-2', 'Momentum bench'], ['sfl-mo-3', 'Impulse and energy'], ['sfl-mo-4', 'Knowledge check'], ['sfl-mo-5', 'Independent practice']],
-  landing: [['sfl-im-1', 'The Landing'], ['sfl-im-2', 'Landing bench'], ['sfl-im-3', 'Impulse, time and force'], ['sfl-im-4', 'Knowledge check'], ['sfl-im-5', 'Independent practice']],
-  bump: [['sfl-co-1', 'Run-out Bump'], ['sfl-co-2', 'Bump table'], ['sfl-co-3', 'Springy bumps and 2-D'], ['sfl-co-4', 'Knowledge check'], ['sfl-co-5', 'Independent practice']],
-  spin: [['sfl-cm-1', 'Spin Check'], ['sfl-cm-2', 'How it moves'], ['sfl-cm-3', 'Spin strobe'], ['sfl-cm-4', 'Knowledge check'], ['sfl-cm-5', 'Independent practice']]
+  momentum: [['sfl-mo-1', 'Momentum and Impulse'], ['sfl-mo-2', 'Momentum bench'], ['sfl-mo-3', 'Impulse and energy'], ['sfl-mo-4', 'Knowledge check'], ['sfl-mo-5', 'Independent practice']],
+  landing: [['sfl-im-1', 'Impact Time and Force'], ['sfl-im-2', 'Landing bench'], ['sfl-im-3', 'Impulse, time and force'], ['sfl-im-4', 'Knowledge check'], ['sfl-im-5', 'Independent practice']],
+  bump: [['sfl-co-1', 'Conservation of Momentum'], ['sfl-co-2', 'Bump table'], ['sfl-co-3', 'Springy bumps and 2-D'], ['sfl-co-4', 'Knowledge check'], ['sfl-co-5', 'Independent practice']],
+  spin: [['sfl-cm-1', 'Center of Mass'], ['sfl-cm-2', 'How it moves'], ['sfl-cm-3', 'Spin strobe'], ['sfl-cm-4', 'Knowledge check'], ['sfl-cm-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -213,33 +213,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Momentum and Impulse', ['f-mo-p', 'f-mo-j
   ['Lesson 3', 'Conservation of Momentum', ['f-co-stick', 'f-co-lost', 'f-co-2d']], ['Lesson 4', 'Center of Mass', ['f-cm-two', 'f-cm-vel', 'f-cm-peak']]];
 
 export const LAB = {
-  id: ID, title: 'Soft Landings', eventPrefix: 'soft-landings', rootClass: 'sfl mtl dlp', noun: 'lab', brand: 'Ski',
+  id: ID, title: 'Momentum, Impulse, and Collisions', eventPrefix: 'soft-landings', rootClass: 'sfl mtl dlp', noun: 'lab', brand: 'Ski',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
-    kicker: 'Mathlete Ski · Physics · Unit 5 · Momentum and Collisions',
-    lines: ['Soft'], accent: 'Landings',
+    kicker: 'Mathlete Ski · Physics · Unit 5 · Momentum, Impulse, and Collisions',
+    lines: ['Momentum, Impulse,'], accent: 'and Collisions',
     lede: 'Follow the momentum. Measure the landing. Rebuild the bump. Check the spin.',
     body: `${CREW.park}’s crew has just shaped ${CREW.jump}. ${CREW.lead}, the crew lead, gives you three test runs and one question: “Why was the run that went furthest the one that hurt? It was only 1 m/s faster.” Four lessons take you from the skier’s momentum off the kicker to the snow, a slow bump on the run-out and a spin in the air, and you finish with the ${CREW.report}.`,
     enter: 'Open the test runs →', back: 'Back to the test runs →',
-    meta: 'Four lessons (about 2¾ hours with the final and the Landing Report) · a final with four rounds · the Landing Report · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Unit 5 Report) · a final with four rounds · the Unit 5 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The crew hut', hook: 'Four lessons, one jump. Each lesson earns a badge; all four unlock the final, Park Impact Analyst.',
+  board: { title: 'The crew hut', hook: 'Four lessons, one jump. Each lesson earns a badge; all four unlock the Unit 5 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your report', title: 'Landing Report', blurb: 'One printable page from your saved work: the three runs, the skier’s momentum, each landing’s equivalent fall height and force, the run-out bump, the spin check and your notes for the crew.', hook: `The report ${CREW.first} takes to the crew.`, page: ctx => [ctx.card(null, null, landingReport(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 5 Report', blurb: 'One printable page from your saved work: the three runs, the skier’s momentum, each landing’s equivalent fall height and force, the run-out bump, the spin check and your notes for the crew.', hook: `The report ${CREW.first} takes to the crew.`, page: ctx => [ctx.card(null, null, landingReport(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Park Impact Analyst', blurb: 'New skiers and new landings on your own: twelve questions, three from each lesson. Every number answer needs its unit.',
+    title: 'Unit 5 Final', blurb: 'New skiers and new landings on your own: twelve questions, three from each lesson. Every number answer needs its unit.',
     hook: `${CREW.first} hands over a new set of numbers. Momentum, landings, bumps and the center of mass: three questions from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all four lessons to unlock Park Impact Analyst.',
-    doneShort: 'Park Impact Analyst', doneTitle: 'Park Impact Analyst',
+    lockedHook: 'Complete all four lessons to unlock the Unit 5 Final.',
+    doneShort: 'Unit 5 Final', doneTitle: 'Unit 5 Final',
     doneLede: 'You followed the momentum, measured the landings, rebuilt the bump and checked the spin.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Park Impact Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 5 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Landing Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 5 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -247,7 +247,7 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Circular Motion and Gravitation.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Landing Report', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 5 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]

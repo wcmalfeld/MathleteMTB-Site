@@ -43,7 +43,7 @@
 window.MATHLETE_TOOLS = [
   {
     id: 'jump-lab',
-    name: 'Jump Lab',
+    name: 'Projectile Motion Lab',
     access: 'public',
     status: 'live',
     url: 'https://www.mathletemtb.com/learning-lab/jump-lab/',   // in this repo: learning-lab/jump-lab/
@@ -58,7 +58,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'berm-lab',
-    name: 'Berm Lab',
+    name: 'Banked Turns Lab',
     access: 'public',
     status: 'live',
     url: 'https://www.mathletemtb.com/learning-lab/berm-lab/',   // in this repo: learning-lab/berm-lab/
@@ -73,7 +73,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'trail-builder',
-    name: 'Trail Builder',
+    name: 'Mixed Math Practice',
     access: 'public',
     status: 'live',
     url: 'https://www.mathletemtb.com/learning-lab/trail-builder/',   // in this repo: learning-lab/trail-builder/
@@ -88,7 +88,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'physics-playground',
-    name: 'MTB Physics Playground',
+    name: 'Projectile Motion Simulator',
     access: 'private',
     status: 'live',
     file: 'physics-playground/index.html',   // source: private-tools/physics-playground/ (packed by scripts/import-playground.mjs)
@@ -118,7 +118,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'strava-showdown',
-    name: 'Strava Showdown',
+    name: 'Data Analysis Lab',
     access: 'public',
     status: 'live',
     url: 'https://www.mathletemtb.com/learning-lab/strava-showdown/',   // in this repo: learning-lab/strava-showdown/
@@ -133,7 +133,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'carve-lab',
-    name: 'Carve Lab',
+    name: 'Circular Motion Lab',
     access: 'public',
     status: 'live',
     url: 'https://www.mathletemtb.com/learning-lab/carve-lab/',   // in this repo: learning-lab/carve-lab/
@@ -154,7 +154,7 @@ window.MATHLETE_TOOLS = [
   },
   {
     id: 'summit-expedition',
-    name: 'Summit Expedition',
+    name: 'Mixed Math Challenge',
     access: 'private',
     status: 'live',
     file: 'summit-expedition/index.html',

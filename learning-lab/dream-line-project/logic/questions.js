@@ -567,13 +567,13 @@ export function propPractice(n) {
 
 // ================================================================ the missions
 export const MISSIONS = [
-  { id: 'blueprint', n: 1, title: 'Create the Blueprint', short: 'Create the Blueprint', minutes: '10–12', focus: 'Variables and Expressions', badge: 'Blueprint Designer',
+  { id: 'blueprint', n: 1, title: 'Variables and Expressions', short: 'Variables and Expressions', minutes: '10–12', focus: 'Variables and Expressions', badge: 'Variables and Expressions',
     blurb: 'Turn the construction brief into an expression, take it apart, and watch it change as you design your line.', graded: [...Object.keys(M1), ...Object.keys(KC1)] },
-  { id: 'plan', n: 2, title: 'Plan the Build', short: 'Plan the Build', minutes: '10–12', focus: 'Evaluating Expressions', badge: 'Build Planner',
+  { id: 'plan', n: 2, title: 'Evaluating Expressions', short: 'Evaluating Expressions', minutes: '10–12', focus: 'Evaluating Expressions', badge: 'Evaluating Expressions',
     blurb: 'Substitute real numbers: crew-hours, elevations, fractions of the map and decimal distances.', graded: [...Object.keys(M2), ...Object.keys(KC2)] },
-  { id: 'materials', n: 3, title: 'Organize the Materials', short: 'Organize the Materials', minutes: '10–12', focus: 'Order of Operations', badge: 'Materials Manager',
+  { id: 'materials', n: 3, title: 'Order of Operations', short: 'Order of Operations', minutes: '10–12', focus: 'Order of Operations', badge: 'Order of Operations',
     blurb: 'Run the inventory, simplify one operation at a time, and catch the crew’s calculation mistakes.', graded: [...Object.keys(M3), ...Object.keys(KC3)] },
-  { id: 'toolkit', n: 4, title: 'The Builder’s Math Toolkit', short: 'The Builder’s Toolkit', minutes: '10–12', focus: 'Properties of Real Numbers', badge: 'Master Shaper',
+  { id: 'toolkit', n: 4, title: 'Properties of Real Numbers', short: 'Properties of Real Numbers', minutes: '10–12', focus: 'Properties of Real Numbers', badge: 'Properties of Real Numbers',
     blurb: 'Sort numbers into their sets, then use the properties to rearrange, regroup and simplify.', graded: [...Object.keys(M4), ...Object.keys(KC4)] }
 ];
 export const QUESTIONS = { ...arrange(tidy(M1)), ...arrange(tidy(M2)), ...arrange(tidy(M3)), ...arrange(tidy(M4)),

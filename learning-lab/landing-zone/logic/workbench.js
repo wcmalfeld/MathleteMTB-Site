@@ -11,7 +11,7 @@ import { G, TH, A_RAMP, RAMP, DECK, SLOPE, DROP, N, Q, CREW } from './model.js';
 const W = (title, simple, advanced) => ({ title, contextLabel: 'At the park', simple, advanced });
 const RAD = Math.PI / 180, cos = d => Math.cos(d * RAD), sin = d => Math.sin(d * RAD);
 export const WORKBENCH = {
-  // ---------------------------------------------------------------- Lesson 1: Speed Trap
+  // ---------------------------------------------------------------- Lesson 1: Motion in One Dimension
   position: W('Position, distance and displacement',
     { concept: 'Position is where the skier is on your measuring line. Distance is how far they travelled. Displacement is the change in position, with a sign.', plain: 'Distance counts every metre; displacement only cares where you ended up.', formula: 'Δs = s_final − s_start', vars: [['s', 'position on the measuring line, in m'], ['Δs', 'displacement, in m, with a sign'], ['distance', 'every bit of travel added up, in m']],
       example: 'Skate 10 m forward, then 4 m back: distance 10 + 4 = 14 m; displacement +10 − 4 = +6 m.', park: `${CREW.first}’s crew measures along the snow, from a start pole or from the foot of the inrun.` },
@@ -28,7 +28,7 @@ export const WORKBENCH = {
     { concept: 'Before measuring, choose where zero is and which way is positive.', plain: 'Your choice changes the signs, not what the skier does.', formula: 'relative velocity = v_skier − v_watcher', vars: [['v_skier', 'the skier’s velocity'], ['v_watcher', 'the velocity of whoever is watching']],
       example: 'Measure up the inrun from its foot: a skier at the 10 m pole is at +10 m, and skiing down at 5.0 m/s their velocity is −5.0 m/s. A watcher gliding at 6.0 m/s beside a skier at 8.0 m/s sees them at +2.0 m/s.', park: 'The crew’s filmer skis alongside on the run-out.' },
     { full: 'the choice changes the signs, not the motion; someone moving sees a different velocity', sub: 'measure up the inrun from its foot and every downhill velocity is negative', steps: ['Write down the zero and the positive direction.', 'Give every position, velocity and acceleration its sign.', 'For a moving watcher, subtract their velocity.'], props: ['A watcher at the same velocity sees the skier still.'], errors: ['Keeping the old sign in a new frame.', 'Adding the watcher’s velocity.', 'Giving the ground’s view.'] }),
-  // ---------------------------------------------------------------- Lesson 2: Lap Graphs
+  // ---------------------------------------------------------------- Lesson 2: Motion Graphs
   xt: W('Position–time graphs',
     { concept: 'The slope of an x–t graph is the velocity. Steeper means faster; a curve that gets steeper means speeding up.', plain: 'Steep = fast; flat = stopped.', formula: 'slope of a chord = average velocity; slope of a tangent = instantaneous velocity', vars: [['chord', 'a line through two points on the curve'], ['tangent', 'a line that touches the curve at one point']],
       example: 'A chord from (2.0 s, 4.0 m) to (5.0 s, 25.0 m): (25.0 − 4.0) ÷ (5.0 − 2.0) = 7.0 m/s, the average velocity between those times.', park: 'The inrun is a straight 18° line, but its x–t graph curves.' },
@@ -45,7 +45,7 @@ export const WORKBENCH = {
     { concept: 'The same motion has three graphs. A constant acceleration is a curve on x–t, a sloped line on v–t and a level line on a–t.', plain: 'Each graph is the slope of the one above it.', formula: 'slope of x–t → v; slope of v–t → a', vars: [['x–t', 'position against time'], ['v–t', 'velocity against time'], ['a–t', 'acceleration against time']],
       example: 'A steady speed: a straight rising line on x–t, a level line on v–t, and a level line at zero on a–t.', park: 'The lap’s inrun, ramp and run-out each make their own piece of all three graphs.' },
     { full: 'move from one graph to the next by slope (x–t → v–t → a–t) or by area (a–t → v–t → x–t)', sub: 'slowing down is a negative acceleration, not zero acceleration', steps: ['Name each stretch: speeding up, steady or slowing.', 'Draw its v–t piece.', 'Take slopes for a–t, areas for x–t.'], props: ['A level a–t piece is a straight v–t piece and a curved x–t piece.'], errors: ['A graph of the wrong shape.', 'Thinking slowing means zero acceleration.'] }),
-  // ---------------------------------------------------------------- Lesson 3: Inrun to Run-out
+  // ---------------------------------------------------------------- Lesson 3: Constant Acceleration and Free Fall
   equations: W('The four constant-acceleration equations',
     { concept: 'v = v₀ + at; Δx = v₀t + ½at²; v² = v₀² + 2aΔx; Δx = ½(v₀ + v)t.', plain: 'Four equations, five quantities: pick the one that leaves out what you don’t know.', formula: 'v = v₀ + at   ·   Δx = v₀t + ½at²   ·   v² = v₀² + 2aΔx   ·   Δx = ½(v₀ + v)t', vars: [['Δx', 'displacement, in m'], ['v₀', 'starting velocity'], ['v', 'final velocity'], ['a', 'acceleration'], ['t', 'time']],
       example: 'From 4.0 m/s, speeding up at 1.5 m/s² for 3.0 s: v = 4.0 + 1.5 × 3.0 = 8.5 m/s.', park: 'The inrun gives a distance and wants a speed, so v² = v₀² + 2aΔx.' },
@@ -62,7 +62,7 @@ export const WORKBENCH = {
     { concept: `Anything dropped speeds up downward at g = ${N(G)} m/s², with no air resistance in the model.`, plain: 'Every second, 9.8 m/s faster downward.', formula: 't = √(2h ÷ g);   v = gt', vars: [['h', 'the height fallen, in m'], ['g', `${N(G)} m/s²`], ['t', 'the time, in s']],
       example: 'A fall of 0.80 m from rest: t = √(1.6 ÷ 9.8) ≈ 0.404 s, and v = 9.8 × 0.404 ≈ 3.96 m/s.', park: 'In the air, the skier’s up-and-down motion is exactly this (Lesson 5).' },
     { full: 'from rest, a fall of h takes t = √(2h ÷ g) and ends at v = gt', sub: 'the distances fallen in equal times grow 1 : 3 : 5 : 7', steps: ['Double the height.', 'Divide by g.', 'Take the square root; then v = gt.'], props: ['Twice the time: four times the fall.'], errors: ['Leaving out the 2.', 'Leaving out the square root.', 'The average speed for the final speed.', 'g as a speed.', 'The speed for the distance.'] }),
-  // ---------------------------------------------------------------- Lesson 4: Arrows at the Lip
+  // ---------------------------------------------------------------- Lesson 4: Vectors
   scalars: W('Scalars and vectors',
     { concept: 'A scalar is a size (distance, speed, time). A vector is a size and a direction (displacement, velocity, acceleration).', plain: 'If it makes sense to say “which way?”, it’s a vector.', formula: 'vector = size + direction', vars: [['scalar', 'a size only'], ['vector', 'a size and a direction, drawn as an arrow']],
       example: '18 m/s is a speed; 18 m/s at 18° below horizontal is a velocity.', park: 'The trap’s time and the distance skied are scalars; the skier’s velocity at the lip is a vector.' },
@@ -79,7 +79,7 @@ export const WORKBENCH = {
     { concept: 'Size = √(across² + up²); direction: tan θ = up ÷ across, named from the horizontal (“14.3° below horizontal”).', plain: 'Pythagoras for the size, tan for the angle.', formula: '|R| = √(Rₓ² + R_y²);   θ = tan⁻¹(|R_y| ÷ Rₓ)', vars: [['|R|', 'the size'], ['θ', 'the angle from the horizontal']],
       example: '(9.0, −4.0) m: √(81 + 16) = √97 ≈ 9.85 m, at tan⁻¹(4.0 ÷ 9.0) ≈ 24.0° below horizontal.', park: 'Displacement is the straight line from start to end, so it’s never longer than the distance skied.' },
     { full: 'displacement is the straight line from start to end, so it’s never longer than the distance skied', sub: 'say “above” or “below horizontal”', steps: ['Square and add the components.', 'Square root.', 'tan⁻¹(up ÷ across) for the angle.'], props: ['The size is at least as big as either component.'], errors: ['Adding the components.', 'The angle from the vertical.', 'One leg’s angle for the total.', 'The distance for the displacement.', 'The takeoff speed or angle at touchdown.'] }),
-  // ---------------------------------------------------------------- Lesson 5: Landing Zones
+  // ---------------------------------------------------------------- Lesson 5: Projectile Motion
   independence: W('Independence',
     { concept: 'In the air, across and up-and-down happen separately. Across: a steady speed. Up and down: like the dropped snowball.', plain: 'Two motions, one clock.', formula: 'x = vₓt;   y = v_yt − ½gt²', vars: [['vₓ', 'across velocity: it never changes in the model'], ['v_y', 'up velocity at takeoff'], ['g', `${N(G)} m/s²`]],
       example: 'Marks every 0.10 s across are evenly spaced; marks up and down are not.', park: 'These are the designers’ own drag-free equations (F3).' },

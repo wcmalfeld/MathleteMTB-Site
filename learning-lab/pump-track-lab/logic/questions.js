@@ -405,13 +405,13 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...M4, ...EXT }));
 export const MISSIONS = [
-  { id: 'decoder', n: 1, title: 'The flow line decoder', short: 'Flow Line Decoder', minutes: '5–6', focus: 'Degree · leading coefficient · end behavior · turning points',
+  { id: 'decoder', n: 1, title: 'Polynomial Graphs', short: 'Polynomial Graphs', minutes: '5–6', focus: 'Degree · leading coefficient · end behavior · turning points',
     blurb: 'Read a pump track’s polynomial: what do the degree and leading term say about its shape?', graded: Object.keys(M1) },
-  { id: 'shape', n: 2, title: 'Shape the trail', short: 'Shape the Trail', minutes: '5–6', focus: 'Adding, subtracting and multiplying polynomials',
+  { id: 'shape', n: 2, title: 'Polynomial Operations', short: 'Polynomial Operations', minutes: '5–6', focus: 'Adding, subtracting and multiplying polynomials',
     blurb: 'Combine profiles, then expand the factored equation to see its full structure.', graded: Object.keys(M2) },
-  { id: 'features', n: 3, title: 'Find the hidden features', short: 'Hidden Features', minutes: '6–7', focus: 'Zeros · multiplicity · building from zeros · Rational Zero Theorem',
+  { id: 'features', n: 3, title: 'Factoring, Roots and Zeros', short: 'Factoring, Roots and Zeros', minutes: '6–7', focus: 'Zeros · multiplicity · building from zeros · Rational Zero Theorem',
     blurb: 'Where does the profile cross the line, and does it cross or bounce?', graded: Object.keys(M3) },
-  { id: 'diagnostics', n: 4, title: 'The polynomial diagnostics center', short: 'Diagnostics Center', minutes: '5–6', focus: 'Synthetic and long division · Remainder and Factor Theorems',
+  { id: 'diagnostics', n: 4, title: 'Remainder and Factor Theorems', short: 'Remainder and Factor Theorems', minutes: '5–6', focus: 'Synthetic and long division · Remainder and Factor Theorems',
     blurb: 'Divide out a known factor and uncover the rest of the structure.', graded: Object.keys(M4) }
 ];
 export function questionKinds() {

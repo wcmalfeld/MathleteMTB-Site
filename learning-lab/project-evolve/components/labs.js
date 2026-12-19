@@ -257,7 +257,7 @@ export function dashboard(ctx, missions) {
 // ------------------------------------------------------------ the product lifecycle report (extension)
 export function lifecycleReport(ctx, missions, certified) {
   const P = ctx.progress, got = earnedBadges(P, missions), nid = uid('rn');
-  const head = el('p', { class: 'pev-report-h' }, `${projectName(P).toUpperCase()} — PRODUCT DEVELOPMENT REPORT`);
+  const head = el('p', { class: 'pev-report-h' }, `${projectName(P).toUpperCase()} — UNIT 6 REPORT`);
   const name = el('input', { class: 'ls-input', id: nid, maxlength: 40, value: P.getData('projectName', '') || '', placeholder: PRODUCT });
   name.addEventListener('input', () => { head.textContent = `${(name.value.trim() || PRODUCT).toUpperCase()} — PRODUCT DEVELOPMENT REPORT`; });
   name.addEventListener('change', () => P.setData('projectName', name.value.trim(), true));
@@ -273,6 +273,6 @@ export function lifecycleReport(ctx, missions, certified) {
         tableEl([0, 1, 2, 3, 4, 5].map(t => [t, money(V(t))]), ['Year', 'Modeled value']),
         figure({ kind: 'curves', x: [0, 6], y: [0, 6500], xLabel: 'Years t', series: [{ f: t => nv(V(t)), cls: 'pev-exp', label: 'V(t) = 6000(0.80)ᵗ' }] })])),
     el('ul', { class: 'dl-badges' }, missions.map(m => el('li', { class: got.has(m.id) ? 'is-earned' : '' }, (got.has(m.id) ? '★ ' : '☆ ') + m.badge))),
-    certified ? el('p', { class: 'pev-cert' }, 'CERTIFIED MTB PRODUCT INNOVATION ENGINEER') : null,
+    certified ? el('p', { class: 'pev-cert' }, 'UNIT 6 FINAL PASSED') : null,
     el('p', { class: 'ls-small' }, DATA_NOTE + ' ' + MARKET_NOTE));
 }

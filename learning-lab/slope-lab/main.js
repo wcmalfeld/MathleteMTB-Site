@@ -56,7 +56,7 @@ function onAttempt(r) {
     gameId: 'slope-lab',
     questionId: 'slope-lab:' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: old ? snapshot(old) : { title: 'Map the Line', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: old ? snapshot(old) : { title: 'Linear Relationships', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: String(r.answer),
     correctAnswer: old ? correctText(old) : r.correctAnswer,
     isCorrect: !!r.correct,
@@ -85,7 +85,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('slope-lab'), { ...acct, onPage: videoSpaces('slope-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-1/', label: 'Algebra 1' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Map the Line' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 1', href: '../../classes/algebra-1/' }, { label: 'Slope and Rate of Change', href: '../../classes/algebra-1/slope-and-rate-of-change/' }, { label: 'Linear Relationships' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['slope-lab']) : Promise.resolve({})).then(start, () => start({}));

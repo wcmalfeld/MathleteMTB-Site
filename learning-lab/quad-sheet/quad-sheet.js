@@ -62,7 +62,7 @@ const FT = S(FT_PER_IN), { PS, SQ, PU, UR, SU } = MIDDLE;
 function scalePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'qs-s-1', 'Lesson 1 · the sheet', 'Read the scale', objectives(ctx, ['Read a map scale like 1:24,000 and turn it into “1 inch = 2,000 feet”', 'Redraw the map at a different scale', 'Find real trail distances, including a loop and a diagonal, in feet and miles']),
+    act(ctx, 'qs-s-1', 'Lesson 1 · scale drawings', 'Read the scale', objectives(ctx, ['Read a map scale like 1:24,000 and turn it into “1 inch = 2,000 feet”', 'Redraw the map at a different scale', 'Find real trail distances, including a loop and a diagonal, in feet and miles']),
       Pa(HOOKS.scale), facts(SCALE_FACT), facts(TRAILS_FACT), wb(ctx, 'scale'), Qs(ctx, ['sd-scale-ft', 'sd-creek', 'sd-traverse'])),
     act(ctx, 'qs-s-2', 'Activity', 'The map table', wb(ctx, 'distances'),
       predict(ctx, 'loop', { prompt: `The loop looks about ${S(LOOP)} inches around on the sheet. How far is it on the ground?`, options: [{ id: '6000', text: 'About 6,000 ft', right: false }, { id: '12000', text: 'About 12,000 ft', right: true }, { id: '144000', text: 'About 144,000 ft', right: false }, { id: '6mi', text: 'About 6 miles', right: false }],
@@ -81,7 +81,7 @@ function scalePage(ctx) {
 function proportionPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'qs-p-1', 'Lesson 2 · the proportions', 'Matching things in matching places', objectives(ctx, ['Set up a proportion with matching units in matching places, and solve it', 'Use the triangle proportionality theorem and its converse', 'Use proportions in map problems, including the map’s accuracy standard']),
+    act(ctx, 'qs-p-1', 'Lesson 2 · proportional reasoning', 'Matching things in matching places', objectives(ctx, ['Set up a proportion with matching units in matching places, and solve it', 'Use the triangle proportionality theorem and its converse', 'Use proportions in map problems, including the map’s accuracy standard']),
       Pa(HOOKS.proportion), wb(ctx, 'proportion'), Qs(ctx, ['pr-setup', 'pr-solve-in', 'pr-solve-ft', 'pr-why-same'])),
     act(ctx, 'qs-p-2', 'Activity', 'The connector planner', wb(ctx, 'splitter'), notes(PARALLEL_NOTE),
       predict(ctx, 'middle', { prompt: `The Middle Line leaves Creek Climb ${S(PS)} in up from the trailhead (Creek Climb is ${S(PQ)} in long). How far along Return Run (${S(PR)} in long) does it meet it?`, options: [{ id: '1', text: `${S(PU)} in from the trailhead`, right: true }, { id: '06', text: `${S(PS)} in`, right: false }, { id: '15', text: `${S(UR)} in`, right: false }, { id: 'half', text: 'Halfway', right: false }],
@@ -101,14 +101,14 @@ function similarPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const d = PTS.P.map(v => v.mul(K));
   const out = [
-    act(ctx, 'qs-f-1', 'Lesson 3 · the pocket map', 'Prove it’s the same map', objectives(ctx, ['Decide whether two triangles or rectangles are similar', 'Find a missing side or angle of a similar figure', 'Describe the dilation and translation that carry the sheet onto the pocket map']),
-      Pa(HOOKS.similar), wb(ctx, 'similar'), el('p', { class: 'ls-small qs-recap' }, 'Recap from Unit 5: ', el('a', { href: '../halfturn/#dilate' }, 'Halfturn, dilations'), '.'), notes(ENLARGE_NOTE), Qs(ctx, ['sf-image-p', 'sf-image-r', 'sf-sequence'])),
+    act(ctx, 'qs-f-1', 'Lesson 3 · similar figures', 'Prove it’s the same map', objectives(ctx, ['Decide whether two triangles or rectangles are similar', 'Find a missing side or angle of a similar figure', 'Describe the dilation and translation that carry the sheet onto the pocket map']),
+      Pa(HOOKS.similar), wb(ctx, 'similar'), el('p', { class: 'ls-small qs-recap' }, 'Recap from Unit 5: ', el('a', { href: '../halfturn/#dilate' }, 'Unit 5, Transformations: dilations'), '.'), notes(ENLARGE_NOTE), Qs(ctx, ['sf-image-p', 'sf-image-r', 'sf-sequence'])),
     act(ctx, 'qs-f-2', 'Activity', 'The enlarger',
       predict(ctx, 'angle', { prompt: `On the pocket map, every trail is twice as long. What happens to the ${ANGLE_P}° angle at the trailhead?`, options: [{ id: 'same', text: `Stays ${ANGLE_P}°`, right: true }, { id: 'double', text: `Doubles to ${ANGLE_P * 2}°`, right: false }, { id: 'half', text: 'Halves', right: false }, { id: 'page', text: 'Depends on the page', right: false }],
         reveal: () => [explain('Worked example: the trailhead on the pocket map', [`Dilate: P${pt(PTS.P)} × ${S(K)} → ${pt(d)}.`, `Translate: ${pt(d)} + ${vec(MOVE)} → ${pt(POCKET.P)}.`, `Check: Creek Climb runs from ${pt(POCKET.P)} to Q′${pt(POCKET.Q)}, ${S(PQ.mul(K))} in long, twice ${S(PQ)} ✓; at 1:12,000 that’s ${S(toFt(PQ))} ft, the same trail ✓.`],
           `Every angle stays the same: the trailhead is still ${ANGLE_P}°.`), sim('Enlarger', enlarger(ctx)), ctx.note('key', 'angles stay, lengths × k', 'A dilation keeps every angle and multiplies every length by k. Stretching by two different factors isn’t a dilation.'),
           wb(ctx, 'missing'), Qs(ctx, ['sf-angle', 'sf-side', 'sf-window', 'sf-window-fit', 'sf-stretch'])] })),
-    act(ctx, 'qs-f-3', 'Activity', 'The loop tester', wb(ctx, 'testing'), el('p', { class: 'ls-small qs-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#similar' }, 'Panel Point, similar triangles'), '.'),
+    act(ctx, 'qs-f-3', 'Activity', 'The loop tester', wb(ctx, 'testing'), el('p', { class: 'ls-small qs-recap' }, 'Recap from Unit 3: ', el('a', { href: '../panel-point/#similar' }, 'Unit 3, Triangles: similar triangles'), '.'),
       sim('Loop tester', loopTester(ctx)), Qs(ctx, ['sf-test-upper', 'sf-test-spur', 'sf-k-upper', 'sf-upper-ft', 'sf-aa'])),
     kc(ctx, 'qs-f-4', ['kc-sf-1', 'kc-sf-2', 'kc-sf-3']),
     act(ctx, 'qs-f-5', 'Independent practice', 'Similar or not?', practiceBox()),
@@ -122,7 +122,7 @@ function factorsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const half = q(1, 2);
   const out = [
-    act(ctx, 'qs-c-1', 'Lesson 4 · paper and resin', 'Twice as big, twice the paper?', objectives(ctx, ['Find the scale factor between two maps or two models', 'Use the fact that perimeters scale by k and areas by k²', 'Use the fact that volumes scale by k³, and explain why an exaggerated model isn’t similar']),
+    act(ctx, 'qs-c-1', 'Lesson 4 · scale factors', 'Twice as big, twice the paper?', objectives(ctx, ['Find the scale factor between two maps or two models', 'Use the fact that perimeters scale by k and areas by k²', 'Use the fact that volumes scale by k³, and explain why an exaggerated model isn’t similar']),
       Pa(HOOKS.factors), wb(ctx, 'factor'), Qs(ctx, ['sc-k', 'sc-k-back', 'sc-perimeter', 'sc-area-window', 'sc-area-loop', 'sc-ground-area', 'sc-ground-sqmi', 'sc-ratio-area'])),
     act(ctx, 'qs-c-2', 'Activity', 'The print and resin bench', wb(ctx, 'volume'), facts(RELIEF_FACT),
       predict(ctx, 'resin', { prompt: 'A model twice as big each way: how much more resin?', options: [{ id: '2', text: 'Twice', right: false }, { id: '4', text: 'Four times', right: false }, { id: '8', text: 'Eight times', right: true }, { id: '1', text: 'The same', right: false }],
@@ -132,7 +132,7 @@ function factorsPage(ctx) {
           sim('Print and resin bench', resinBench(ctx)), notes(EXAGGERATION_NOTE, SOLID_NOTE), ctx.note('key', 'k, k², k³', 'Lengths grow by k, areas by k² and volumes by k³; stretching one direction breaks similarity.'),
           Qs(ctx, ['sc-true-height', 'sc-ridge-vol', 'sc-vol-half', 'sc-vol-double', 'sc-vol-k', 'sc-board-half', 'sc-exaggerated'])] })),
     act(ctx, 'qs-c-3', 'For Mara', 'Is the display model similar?',
-      writtenResponse(ctx, 'sc-write', { prompt: 'Write two or three sentences for Mara: is the exaggerated model similar to the ridge, and why can’t you use k³ for its resin? (Saved for your tutor and printed on your ride map.)', sample: 'No. Only the heights doubled, so there isn’t one scale factor in every direction. The k³ rule is for similar solids, so the volume just doubles: 6 cu in.' }),
+      writtenResponse(ctx, 'sc-write', { prompt: 'Write two or three sentences for Mara: is the exaggerated model similar to the ridge, and why can’t you use k³ for its resin? (Saved for your tutor and printed on your Unit 6 Report.)', sample: 'No. Only the heights doubled, so there isn’t one scale factor in every direction. The k³ rule is for similar solids, so the volume just doubles: 6 cu in.' }),
       ctx.note('key', 'careers', CAREERS)),
     kc(ctx, 'qs-c-4', ['kc-sc-1', 'kc-sc-2', 'kc-sc-3']),
     act(ctx, 'qs-c-5', 'Independent practice', 'Order check', practiceBox()),
@@ -170,33 +170,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Scale Drawings', ['f-sd-real', 'f-sd-mile
   ['Lesson 3', 'Similar Figures', ['f-sf-image', 'f-sf-missing', 'f-sf-test']], ['Lesson 4', 'Scale Factors', ['f-sc-k', 'f-sc-area', 'f-sc-volume']]];
 
 export const LAB = {
-  id: ID, title: 'Quad Sheet', eventPrefix: 'quad-sheet', rootClass: 'qs mtl dlp', noun: 'lab',
+  id: ID, title: 'Similarity and Scale', eventPrefix: 'quad-sheet', rootClass: 'qs mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 6 · Similarity and Scale',
-    lines: ['Quad Sheet:'], accent: 'The Cinder Ridge Ride Map',
+    lines: [], accent: 'Similarity and Scale',
     lede: 'Read the sheet. Set up the proportion. Enlarge the map. Order the paper and the resin.',
-    body: `You’re a volunteer mapper for the ${ALLIANCE.name}, a fictional trail group. ${ALLIANCE.coordinator}, its map coordinator, sends the jobs: four lessons take you from reading the 1:24,000 planning sheet to sizing a raised-relief model of the ridge, and you finish with the ${ALLIANCE.card}.`,
+    body: `You’re a volunteer mapper for the ${ALLIANCE.name}, a fictional trail group. ${ALLIANCE.coordinator}, its map coordinator, sends the jobs: four lessons take you from reading the 1:24,000 planning sheet to sizing a raised-relief model of the ridge, and you finish with the Unit 6 Report, your printable ${ALLIANCE.card}.`,
     enter: 'Open the planning sheet →', back: 'Back to the sheet →',
-    meta: 'Four lessons (about 2¾ hours in all) · a final with four rounds · the Pocket Ride Map · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours in all) · the Unit 6 Final, with four rounds · the Unit 6 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The map table', hook: 'Four lessons, one sheet. Each lesson earns a badge; all four unlock the final, Cinder Ridge Mapper.',
+  board: { title: 'The map table', hook: 'Four lessons, one sheet. Each lesson earns a badge; all four unlock the Unit 6 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your ride map', title: 'Cinder Ridge Pocket Ride Map', blurb: 'Two printable pages from your saved work: the map at 1:12,000 at actual size, then the trail legend, the scales and the relief-model card with your explanation.', hook: 'The map riders fold into a pocket.', page: ctx => [ctx.card(null, null, rideMap(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 6 Report', blurb: 'Two printable pages from your saved work: the map at 1:12,000 at actual size, then the trail legend, the scales and the relief-model card with your explanation.', hook: 'The map riders fold into a pocket.', page: ctx => [ctx.card(null, null, rideMap(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Cinder Ridge Mapper', blurb: 'A new set of sheets and models on your own: twelve questions, three from each lesson.',
+    title: 'Unit 6 Final', blurb: 'A new set of sheets and models on your own: twelve questions, three from each lesson.',
     hook: 'Mara sends a new batch of map jobs. Scales, proportions, enlargements and models: three questions from each lesson.',
-    lockedHook: 'Complete all four lessons to unlock Cinder Ridge Mapper.',
-    doneShort: 'Cinder Ridge Mapper', doneTitle: 'Cinder Ridge Mapper',
+    lockedHook: 'Complete all four lessons to unlock the Unit 6 Final.',
+    doneShort: 'Unit 6 Final', doneTitle: 'Unit 6 Final',
     doneLede: 'You read the sheet, set up the proportions, enlarged the map and sized the relief model.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next batch.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Cinder Ridge Mapper' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 6 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your ride map →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 6 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -204,7 +204,7 @@ export const LAB = {
     ctx.card('Written work', 'Is the exaggerated model similar?', el('p', { class: 'ls-p' }, ctx.progress.written('sc-write') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Circles.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my ride map', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 6 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 4`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

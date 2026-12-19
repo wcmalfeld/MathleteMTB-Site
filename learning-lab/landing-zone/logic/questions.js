@@ -26,7 +26,7 @@ export const ITEMS = [];
 const q = o => { ITEMS.push({ core: true, ...o }); };
 const e = o => { ITEMS.push({ core: false, bench: true, level: 'Engineer', ...o }); };
 
-// ================================================================ Lesson 1: Speed Trap (phys1.kinematics)
+// ================================================================ Lesson 1: Motion in One Dimension (phys1.kinematics)
 const T25 = r4(R25.trapT), T20 = r4(R20.trapT), T15 = r4(R15.trapT);
 const avg25 = 1 / T25;
 q({ id: 't-trap', L: 1, skill: 'average-velocity', level: 'Explore', type: 'quantity', unit: 'm/s',
@@ -105,7 +105,7 @@ q({ id: 'kc-t-4', L: 1, skill: 'instantaneous-velocity', level: 'Apply', type: '
   options: [['higher', true], ['lower', false, 'average-not-instant'], ['the same', false, 'average-not-instant'], ['impossible to compare', false, 'average-not-instant']],
   hints: ['Which way is the speed changing?', 'The average sits between the speed at the first gate and the second.', 'Speeding up: the end is the fastest.'], sol: 'Higher: the skier is speeding up, so the last instant is faster than the average.' });
 
-// ================================================================ Lesson 2: Lap Graphs (phys1.motion-graphs)
+// ================================================================ Lesson 2: Motion Graphs (phys1.motion-graphs)
 // inrun from the 20 m pole: s = ½ a t², v = a t (0–4.0 s); ramp 4.0–4.32 s
 const sAt = t => 0.5 * M.A_IN * t * t;
 q({ id: 'g-xt-shape', L: 2, skill: 'read-xt', level: 'Explore', type: 'choice',
@@ -164,7 +164,7 @@ q({ id: 'kc-g-3', L: 2, skill: 'sketch-graphs', level: 'Explore', type: 'choice'
   prompt: 'A level line on a v–t graph means…', options: [['a steady speed', true], ['standing still', false, 'graph-as-picture'], ['speeding up', false, 'wrong-graph'], ['a flat piece of snow', false, 'graph-as-picture']],
   hints: ['Read the height: the velocity.', 'Level: the velocity isn’t changing.', 'Zero slope: zero acceleration.'], sol: 'A steady speed (it’s only standing still if the line is at 0).' });
 
-// ================================================================ Lesson 3: Inrun to Run-out (phys1.accelerated-motion)
+// ================================================================ Lesson 3: Constant Acceleration and Free Fall (phys1.accelerated-motion)
 const vb15s = S(R15.vb), vl15fromShown = Math.sqrt(vb15s ** 2 - 2 * M.A_RAMP * M.RAMP), vl15s = S(vl15fromShown);
 q({ id: 'c-choose', L: 3, skill: 'kinematic-equations', level: 'Explore', type: 'choice',
   prompt: 'On the inrun you know v₀ = 0, a = 2.5 m/s² and the distance. You want the speed at the foot. No time is given. Which equation?',
@@ -229,7 +229,7 @@ q({ id: 'kc-c-3', L: 3, skill: 'multi-stage', level: 'Apply', type: 'choice', kc
   options: [['the speed at the end of stage 1 is the starting speed of stage 2', true], ['both stages have the same acceleration', false, 'one-stage'], ['both stages take the same time', false, 'one-stage'], ['the distances are equal', false, 'one-stage']],
   hints: ['Where do the stages meet?', 'What does the skier carry across?', 'Their speed.'], sol: 'The speed where they meet: stage 1’s final speed is stage 2’s v₀.' });
 
-// ================================================================ Lesson 4: Arrows at the Lip (phys1.vectors)
+// ================================================================ Lesson 4: Vectors (phys1.vectors)
 const inr = V.fromPolar(25, -M.TH), rmp = V.fromPolar(M.RAMP, M.TH), D25 = M.disp(25);
 const inxS = S(inr.x), inyS = S(inr.y), rxS = S(rmp.x), ryS = S(rmp.y), sumx = inxS + rxS, sumy = inyS + ryS;
 q({ id: 'v-scalar', L: 4, skill: 'scalars-vectors', level: 'Explore', type: 'multi',
@@ -290,7 +290,7 @@ q({ id: 'kc-v-3', L: 4, skill: 'resultant', level: 'Apply', type: 'quantity', un
   prompt: 'A displacement of 6.0 m across and 8.0 m down. Its size?', ans: 10, traps: [[14, 'added-components', 'Use Pythagoras.']],
   hints: ['√(6.0² + 8.0²).', '√100.', 'm.'], sol: '√(36 + 64) = 10 m.' });
 
-// ================================================================ Lesson 5: Landing Zones (phys1.projectile-motion)
+// ================================================================ Lesson 5: Projectile Motion (phys1.projectile-motion)
 const vl15S = S(R15.vl), L15 = K.launch(vl15S, M.TH), vx15 = S(L15.vx), vy15 = S(L15.vy);
 q({ id: 'z-indep', L: 5, skill: 'independence', level: 'Explore', type: 'choice',
   prompt: 'The crew films the air side-on at 50 frames per second. Every 5 frames (0.10 s), they mark the skier’s x. The gaps between those marks…',
@@ -822,9 +822,9 @@ export const ENGINEER_WRITTEN = { zones: ['e-z-model'] };
 export const CHALLENGE_IDS = Object.keys(CHAL);
 export const ENGINEER_MINUTES = { trap: 12, graphs: 12, inrun: 15, arrows: 10, zones: 18, challenge: 25 };
 
-// ================================================================ written answers (A7), saved for the Line Sheet
+// ================================================================ written answers (A7), saved for the Unit 2 Report
 const rubricOf = id => (ITEMS.find(it => it.id === id) || {}).rubric || '';
-const W = (id, label, sample) => { const it = ITEMS.find(x => x.id === id); return [id, { skills: [ideaOf(it)], label, prompt: it.prompt + ' (Saved for your tutor and printed on the Line Sheet.)', sample, rubric: rubricOf(id), engineer: !it.core }]; };
+const W = (id, label, sample) => { const it = ITEMS.find(x => x.id === id); return [id, { skills: [ideaOf(it)], label, prompt: it.prompt + ' (Saved for your tutor and printed on the Unit 2 Report.)', sample, rubric: rubricOf(id), engineer: !it.core }]; };
 export const WRITTEN = Object.fromEntries([
   W('t-write', 'Trap or lip? (Lesson 1)', 'Both are right, about different things. The trap measures an average: 1.00 m divided by the time between the gates is the average speed over the last metre of the ramp. The ramp keeps slowing the skier all the way across that metre, so at the lip itself, the instant at the end of it, they’re a little slower than the trap’s reading. One answer is an average over a stretch; the other is the speed at one moment. A car’s trip average and its speedometer disagree the same way.'),
   W('g-write', 'The lap’s story (Lesson 2)', 'Inrun: the v–t line rises in a straight line from zero, so the skier speeds up at a steady rate: the slope is the acceleration, and the triangle under the line is the inrun’s length. Ramp: the line falls a little, so the slope is negative (the ramp slows the skier) and the small area under it is the ramp’s length. Run-out: the line falls to zero; its slope is the run-out’s deceleration and the triangle under it is the stopping distance. Slope is acceleration; area is distance. As a coach I’d rather read v–t, because the speed, the acceleration and the distance are all on one graph.'),
@@ -839,11 +839,11 @@ export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k
 // ================================================================ missions
 const gradedIds = L => Object.keys(CORE[L - 1]);
 export const MISSIONS = [
-  { id: 'trap', n: 1, title: 'Speed Trap', short: 'Speed Trap', minutes: '35', focus: 'Motion in One Dimension', badge: 'Trap Reader', blurb: 'Read the speed trap at the lip, find the speed at the lip itself, and keep the signs straight up and down the inrun.', graded: gradedIds(1) },
-  { id: 'graphs', n: 2, title: 'Lap Graphs', short: 'Lap Graphs', minutes: '35', focus: 'Motion Graphs', badge: 'Lap Reader', blurb: 'Read the lap’s x–t, v–t and a–t graphs: chords, tangents, slopes and the area that says how far.', graded: gradedIds(2) },
-  { id: 'inrun', n: 3, title: 'Inrun to Run-out', short: 'Inrun to Run-out', minutes: '35', focus: 'Constant Acceleration and Free Fall', badge: 'Two-Stage Solver', blurb: 'Pick the right equation, carry the speed from the inrun up the takeoff ramp, size the run-out stop, and drop a snowball.', graded: gradedIds(3) },
-  { id: 'arrows', n: 4, title: 'Arrows at the Lip', short: 'Arrows at the Lip', minutes: '35', focus: 'Vectors', badge: 'Vector Builder', blurb: 'Split the inrun into components, add the inrun and the ramp, and see how much the velocity turns at the foot.', graded: gradedIds(4) },
-  { id: 'zones', n: 5, title: 'Landing Zones', short: 'Landing Zones', minutes: '35', focus: 'Projectile Motion', badge: 'Zone Finder', blurb: 'Predict where each start pole lands, on the deck, the landing slope or the flat bottom, and why the slope’s window is so narrow.', graded: gradedIds(5) }
+  { id: 'trap', n: 1, title: 'Motion in One Dimension', short: 'Motion in One Dimension', minutes: '35', focus: 'Motion in One Dimension', badge: 'Motion in One Dimension', blurb: 'Read the speed trap at the lip, find the speed at the lip itself, and keep the signs straight up and down the inrun.', graded: gradedIds(1) },
+  { id: 'graphs', n: 2, title: 'Motion Graphs', short: 'Motion Graphs', minutes: '35', focus: 'Motion Graphs', badge: 'Motion Graphs', blurb: 'Read the lap’s x–t, v–t and a–t graphs: chords, tangents, slopes and the area that says how far.', graded: gradedIds(2) },
+  { id: 'inrun', n: 3, title: 'Constant Acceleration and Free Fall', short: 'Constant Acceleration and Free Fall', minutes: '35', focus: 'Constant Acceleration and Free Fall', badge: 'Constant Acceleration and Free Fall', blurb: 'Pick the right equation, carry the speed from the inrun up the takeoff ramp, size the run-out stop, and drop a snowball.', graded: gradedIds(3) },
+  { id: 'arrows', n: 4, title: 'Vectors', short: 'Vectors', minutes: '35', focus: 'Vectors', badge: 'Vectors', blurb: 'Split the inrun into components, add the inrun and the ramp, and see how much the velocity turns at the foot.', graded: gradedIds(4) },
+  { id: 'zones', n: 5, title: 'Projectile Motion', short: 'Projectile Motion', minutes: '35', focus: 'Projectile Motion', badge: 'Projectile Motion', blurb: 'Predict where each start pole lands, on the deck, the landing slope or the flat bottom, and why the slope’s window is so narrow.', graded: gradedIds(5) }
 ];
 
 // ================================================================ independent practice (A6): new numbers, keys from the model

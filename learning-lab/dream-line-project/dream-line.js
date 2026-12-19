@@ -228,7 +228,7 @@ const tutorPanel = ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sectio
 
 // ================================================================ the results screen additions
 const reportExtra = (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four subtopics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-  nextUnit: 'Next in Algebra 1: Solving Equations and Inequalities, where these expressions become equations (The Dream Line Goes Pro).',
+  nextUnit: 'Next in Algebra 1: Unit 2, Solving Equations and Inequalities, where these expressions become equations.',
   park: parkMini(ctx, MISSION_LIST, { kicker: 'Your final park blueprint', edit: false }), buttons: { view: ['View my dream park', '#extension'] } });
 
 // ================================================================ the lab config
@@ -263,38 +263,38 @@ export function keepEarlierBadges(P) {
 }
 
 export const LAB = {
-  id: ID, title: 'The Dream Line Project', eventPrefix: 'dreamline', rootClass: 'dlp', noun: 'project',
+  id: ID, title: 'Foundations of Algebra', eventPrefix: 'dreamline', rootClass: 'dlp', noun: 'project',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Unit 1: Foundations of Algebra',
-    lines: ['The Dream', 'Line'], accent: 'Project',
+    lines: ['Foundations of'], accent: 'Algebra',
     lede: 'Every mountain biker has imagined their dream jump park. Now you get to build yours.',
     body: 'You’ve been given a piece of land, a construction crew and a blank canvas. Your mission is to create the ultimate mountain bike playground. You’ll need to design the features, organize the materials and use mathematics to bring your vision to life. Let’s get shaping.',
     enter: 'Start building →', back: 'Back to your park →',
-    meta: '35–50 minutes · four stages and a final certification · progress saves on this device',
+    meta: '35–50 minutes · four stages and the Unit 1 Final · progress saves on this device',
     // The owner's photo of a real dirt jump park (a web copy with no location data), in place of the drawn park.
     art: () => photoFigure({ src: '../../assets/photos/Alg1_Foundations/park-valley.jpg', width: 768, height: 1024, hero: true, cls: 'dlp-opening',
       alt: 'A dirt jump park full of earth jumps and landings in a mountain valley, with a rider in mid-air above the jumps and a Colorado flag beyond them' })
   },
   board: {
-    title: 'Your park and the build stages', hook: 'Design your park here, then work through the four build stages. Each stage earns a badge and lights up a landmark on your map; all four unlock the Final Algebra Certification.',
+    title: 'Your park and the build stages', hook: 'Design your park here, then work through the four build stages. Each stage earns a badge and lights up a landmark on your map; all four unlock the Unit 1 Final.',
     extra: ctx => el('div', null, photo('board'), ctx.card('Park studio', 'Design your dream line', parkStudio(ctx, MISSION_LIST)), tutorPanel(ctx)),
     refsNote: PLANNING_NOTE + ' ' + PHOTO_NOTE, refs: REFS
   },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => P.getData(KEPT, []).includes(m.id) })),
   migrate: keepEarlierBadges,
   extension: {
-    kicker: 'Your park', title: 'The finished park blueprint',
+    kicker: 'Your park', title: 'Unit 1 Report',
     blurb: 'Name your park, describe it, and see every feature with its build-plan expression and badges.',
     hook: 'Here’s the park your algebra planned. Give it a name and describe what its expression means.',
     page: ctx => [photo('finished'), ctx.card(null, null, finishedPark(ctx, MISSION_LIST))]
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Final Algebra Certification', blurb: 'Ten new questions across all four subtopics, on your own.',
+    title: 'Unit 1 Final', blurb: 'Ten new questions across all four subtopics, on your own.',
     hook: 'Your park is designed and planned. Show what you can do on your own: expressions, substitution, the order of operations and the properties of real numbers.',
-    lockedHook: 'Earn all four stage badges to unlock the Final Algebra Certification.',
-    doneShort: 'Certified park designer', doneTitle: 'Certified park designer',
+    lockedHook: 'Earn all four stage badges to unlock the Unit 1 Final.',
+    doneShort: 'Unit 1 Final passed', doneTitle: 'Unit 1 Final passed',
     doneLede: 'You described your park with variables, planned it by evaluating expressions, organized its materials with the order of operations, and used the properties of real numbers to simplify the builder’s calculations.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
     page: (ctx, F, key) => { const { q, card, para: Pa } = ctx; return [

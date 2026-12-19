@@ -4,7 +4,7 @@
 //    question "quad-sheet:<id>" (registered by the generated curriculum
 //    SQL from content/classes/activities.mjs). Practice sheets and final
 //    rounds send a question key, so new numbers count as new questions.
-//    Passing Cinder Ridge Mapper ends the session as completed.
+//    Passing the Unit 6 Final ends the session as completed.
 //    Signed out, nothing is sent and the lab works the same.
 //  - "← Geometry" goes to the course; "Exit" goes back to the page it came
 //    from (?from=classes/…, ski/classes/… or teacher-curriculum/…), or to
@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Quad Sheet', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Similarity and Scale', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('quad-sheet'), { ...acct, onPage: videoSpaces('quad-sheet'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/geometry/', label: 'Geometry' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Scale Drawings', href: '../../classes/geometry/scale-drawings/' }, { label: 'Quad Sheet' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Geometry', href: '../../classes/geometry/' }, { label: 'Scale Drawings', href: '../../classes/geometry/scale-drawings/' }, { label: 'Similarity and Scale' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['quad-sheet']) : Promise.resolve({})).then(start, () => start({}));

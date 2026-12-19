@@ -24,8 +24,8 @@ export function designSheet(ctx, cert) {
   const row = (...cells) => el('tr', null, el('th', { scope: 'row' }, voice(cells[0])), cells.slice(1).map((c, i) => el('td', { class: i === cells.length - 2 ? 'ls-small' : 'ms-mono' }, typeof c === 'string' ? voice(c) : c)));
   const tbl = (head, rows) => el('div', { class: 'ls-table-wrap' }, el('table', { class: 'ls-table ht-table' }, el('thead', null, el('tr', null, head.map(h => el('th', { scope: 'col' }, voice(h))))), el('tbody', null, rows)));
   return el('article', { class: 'ht-sheet' },
-    el('header', null, el('p', { class: 'ls-kicker' }, `${STUDIO.name} · design studio`), el('h2', { class: 'ls-h2' }, 'H6 design sheet'),
-      el('p', { class: 'ls-small' }, cert ? `H6 Design Certified: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+    el('header', null, el('p', { class: 'ls-kicker' }, `${STUDIO.name} · design studio`), el('h2', { class: 'ls-h2' }, 'Unit 5 Report'),
+      el('p', { class: 'ls-small' }, cert ? `Unit 5 Final passed: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'ht-sheet-draw' }, el('h3', { class: 'ls-h3' }, '1. The H6-160'),
       el('div', { class: 'ht-pair' }, rotorDrawing({ design: 'classic', ext: 92, label: 'The H6-160 Classic with its bolt circle.' }), rotorDrawing({ design: 'sweep', arrow: true, ext: 92, label: 'The H6-160 Sweep with its bolt circle and direction arrow.' })),
       el('p', { class: 'ls-small' }, `The Classic (left) and the Sweep (right). Bolt circle radius ${BOLT_R} mm on every size (given).`)),
@@ -42,5 +42,5 @@ export function designSheet(ctx, cert) {
       tbl(['Item', 'Your value', 'Where it came from'], [row('S2 seen from the other side', cell(saved(P, 'rf-seen-other-side')), 'your answer, Lesson 2'), row('Lines of symmetry', cell(saved(P, 'sy-sweep-lines')), 'your answer, Lesson 5'), row('Order (with the bolts)', cell(saved(P, 'sy-sweep-order-rotor')), 'your answer, Lesson 5')]),
       el('p', { class: 'ls-p ht-written' }, el('b', null, 'Why the Sweep keeps its arrow (your words): '), P.written('sy-write') || el('span', { class: 'ls-small' }, 'Not written yet (Lesson 5).'))),
     el('footer', { class: 'ht-notes' }, DISCLAIMERS.map(t => el('p', { class: 'ls-small' }, t))),
-    el('div', { class: 'ls-actions ht-noprint' }, button('Print the design sheet', () => window.print(), 'ls-btn--primary')));
+    el('div', { class: 'ls-actions ht-noprint' }, button('Print the Unit 5 Report', () => window.print(), 'ls-btn--primary')));
 }

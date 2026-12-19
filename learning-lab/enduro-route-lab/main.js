@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Enduro Route Intelligence Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Rational and Radical Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('enduro-route-lab'), { ...acct, onPage: videoSpaces('enduro-route-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Graphing Rational Functions', href: '../../classes/algebra-2/graphing-rational-functions/' }, { label: 'Enduro Route Intelligence Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Graphing Rational Functions', href: '../../classes/algebra-2/graphing-rational-functions/' }, { label: 'Rational and Radical Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['enduro-route-lab']) : Promise.resolve({})).then(start, () => start({}));

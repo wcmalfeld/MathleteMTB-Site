@@ -34,15 +34,15 @@ export function mount(target, opts = {}) {
     onComplete: s => { fire('complete', s); if (opts.onComplete) opts.onComplete(s); } });
 
   const status = el('p', { class: 'bl-status' });
-  const nav = el('nav', { class: 'bl-nav', 'aria-label': 'Berm Lab sections' });
+  const nav = el('nav', { class: 'bl-nav', 'aria-label': 'Banked Turns Lab sections' });
   const main = el('main', { class: 'bl-main', tabindex: '-1', id: 'bl-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'bl-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button([el('span', { class: 'bl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'Berm Lab', clears: 'your challenge answers, the hints you’ve seen, your saved experiments and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'bl-fresh');
+  const restart = button([el('span', { class: 'bl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'Banked Turns Lab', clears: 'your challenge answers, the hints you’ve seen, your saved experiments and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'bl-fresh');
   const root = el('div', { class: 'blab' },
     el('a', { class: 'bl-skip', href: '#bl-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lab'),
     el('header', { class: 'bl-top' }, el('div', { class: 'bl-wrap bl-top-row' },
       el('div', { class: 'bl-top-left' }, el('p', { class: 'bl-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), 'MTB'), back),
-      el('p', { class: 'bl-activity' }, 'Berm Lab'),
+      el('p', { class: 'bl-activity' }, 'Banked Turns Lab'),
       el('div', { class: 'bl-top-right' }, status, restart))),
     el('div', { class: 'bl-navbar' }, el('div', { class: 'bl-wrap' }, nav)),
     el('div', { class: 'bl-wrap' }, main));
@@ -65,7 +65,7 @@ export function mount(target, opts = {}) {
     page.appendChild(el('header', { class: 'bl-hero' },
       el('div', null,
         el('p', { class: 'bl-kicker' }, 'Mathlete MTB · Engineering Lab'),
-        el('h1', { class: 'bl-h1' }, 'Berm Lab'),
+        el('h1', { class: 'bl-h1' }, 'Banked Turns Lab'),
         el('p', { class: 'bl-lede' }, 'The science of cornering. Pick your line, set your speed, bank the berm, and watch the forces that get you round the turn.')),
       el('ul', { class: 'bl-try', 'aria-label': 'Things to try' },
         el('li', null, el('b', null, 'Try: '), 'switch Tight → Wide. What happens to the grip needed?'),
@@ -94,7 +94,7 @@ export function mount(target, opts = {}) {
     page.appendChild(el('header', { class: 'bl-section-head' },
       el('p', { class: 'bl-kicker' }, 'The Model'),
       el('h1', { class: 'bl-h2' }, 'The maths behind a berm'),
-      el('p', { class: 'bl-lede' }, 'Berm Lab runs on one simple model of a banked turn. Every number, arrow and graph in the lab comes from these equations and nothing else.')));
+      el('p', { class: 'bl-lede' }, 'Banked Turns Lab runs on one simple model of a banked turn. Every number, arrow and graph in the lab comes from these equations and nothing else.')));
     page.appendChild(el('ol', { class: 'bl-chain' },
       el('li', null, el('p', { class: 'bl-chain-eq' }, 'a = v² ÷ r'), el('p', null, 'Speed and the line’s radius set the acceleration toward the centre.')),
       el('li', null, el('p', { class: 'bl-chain-eq' }, 'F = m v² ÷ r'), el('p', null, 'Mass times that acceleration: the net inward force the berm and tires must supply.')),
@@ -102,7 +102,7 @@ export function mount(target, opts = {}) {
       el('li', null, el('p', { class: 'bl-chain-eq' }, 'μ = |f| ÷ N'), el('p', null, 'Whatever the berm can’t supply, friction must. Zero at the matched angle tan β = v²/(rg).'))));
     page.appendChild(el('div', { class: 'bl-explains' }, ['cornerRadius', 'speedKmh', 'centripetalAcceleration', 'netInwardForce', 'bermAngle', 'normalForce', 'frictionForce', 'gravity', 'requiredGrip', 'availableGrip', 'leanAngle', 'matchedSpeed', 'totalMass', 'turnTime', 'centrifugal'].map(k => el('section', { class: 'bl-explain-card' }, helpContent(k, 'h2')))));
     page.appendChild(el('section', { class: 'bl-honest', 'aria-labelledby': 'honest-h' }, helpContent('model', 'h2'),
-      el('p', { class: 'bl-note' }, 'Berm Lab is for learning maths and physics. It isn’t advice about how to ride, what equipment to use, or what speeds, angles or grip are safe.')));
+      el('p', { class: 'bl-note' }, 'Banked Turns Lab is for learning maths and physics. It isn’t advice about how to ride, what equipment to use, or what speeds, angles or grip are safe.')));
     page.appendChild(el('p', null, el('a', { class: 'bl-btn bl-btn--primary', href: '#challenges' }, 'Put it to work: the Challenge Arena →')));
     return page;
   }

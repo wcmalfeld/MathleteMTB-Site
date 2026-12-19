@@ -44,7 +44,7 @@ export function pressureSheet(ctx, cert) {
     el('div', { class: 'gtv-noprint' }, el('p', { class: 'ls-p' }, `One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white for ${STORY.first}’s race-day file.`),
       el('div', { class: 'ls-actions' }, button(`Print the ${STORY.report}`, () => window.print(), 'ls-btn--primary'))),
     el('header', null, el('p', { class: 'ls-kicker' }, `${STORY.team} · team mechanic`), el('h2', { class: 'ls-h2' }, `${STORY.report}: glacier to valley, what the fluids do`),
-      el('p', { class: 'ls-small' }, cert ? `Glacier Mechanic: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 8 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('section', { class: 'gtv-sp-question' },
       el('p', { class: 'ls-p' }, voice(`${STORY.first} asked: what does the tire gauge really say on the mountain, how does a squeeze stop the bike, and what does the fork’s oil do? ${STORY.rider} and the bike: ${MASS} kg (model). Start ${H_TOP.toLocaleString('en-US')} m, finish ${H_VAL.toLocaleString('en-US')} m (F2).`)),
       el('p', { class: 'ls-small ms-mono' }, voice(`Tire set to ${SET_BAR.toFixed(2)} bar gauge in the valley · brake: ${D_MASTER} mm master, ${D_CALIPER} mm caliper pistons, two a side; lever ${LEVER} : 1, finger ${FINGER} N (model) · damper: ${D_PISTON} mm piston, ${PORTS} ports of ${D_PORT} mm (model).`)),

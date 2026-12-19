@@ -126,7 +126,7 @@ export const HELP = {
   },
   model: {
     title: 'About this model',
-    plain: 'Berm Lab uses a simplified steady-state banked turn: a circular line at constant speed, one bank angle, rider and bike treated as a single body.',
+    plain: 'Banked Turns Lab uses a simplified steady-state banked turn: a circular line at constant speed, one bank angle, rider and bike treated as a single body.',
     equation: 'a = v²/r,  F = mv²/r,  θ = arctan(v²/rg),  μ = |f|/N',
     visual: 'bank',
     ski: 'Real cornering also depends on tire construction and pressure, soil and moisture, suspension, body position, bike-body separation, braking, changing berm shape and transient forces. The grip numbers are illustrative, not real tire data, and nothing here is riding or safety advice.',

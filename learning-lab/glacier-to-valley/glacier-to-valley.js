@@ -63,7 +63,7 @@ const T = STORY.first;
 function gatePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L1, a = contactPatch(W.F, W.P);
   const out = [
-    act(ctx, 'gtv-sg-1', 'Lesson 1 · start gate', 'Start Gate', objectives(ctx, ['Convert a pressure between kPa, bar and psi', 'Calculate a pressure, P = F ÷ A, and estimate a tire’s contact patch', 'Tell gauge pressure from absolute pressure', 'Calculate a density, ρ = m ÷ V, and use it to find a mass']),
+    act(ctx, 'gtv-sg-1', 'Lesson 1 · density and pressure', 'Density and Pressure', objectives(ctx, ['Convert a pressure between kPa, bar and psi', 'Calculate a pressure, P = F ÷ A, and estimate a tire’s contact patch', 'Tell gauge pressure from absolute pressure', 'Calculate a density, ρ = m ÷ V, and use it to find a mass']),
       Pa(HOOKS.gate), notes(SETUP_NOTE), facts(RACE_FACT), units(ctx), facts(UNITS_FACT), wb(ctx, 'units'), Qs(ctx, ['sg-bar-kpa', 'sg-psi', 'sg-psi-bar'])),
     act(ctx, 'gtv-sg-2', 'Activity', 'The patch bench', wb(ctx, 'pressure'), Qs(ctx, ['sg-pressure']), facts(PATCH_FACT), wb(ctx, 'patch'),
       predict(ctx, 'softer-patch', { prompt: 'Let some air out of a tire carrying the same load. The contact patch gets…',
@@ -89,7 +89,7 @@ function gatePage(ctx) {
 function squeezePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L2, push = W.finger * W.lever, am = circleArea(W.dm), ac = circleArea(W.dc);
   const out = [
-    act(ctx, 'gtv-sq-1', 'Lesson 2 · the squeeze', 'The Squeeze', objectives(ctx, ['State Pascal’s principle and use it to find a line pressure', 'Find the force multiplication of a hydraulic system from its piston areas', 'Explain the force–travel trade-off with volume in = volume out', 'Follow the brake chain from lever to tire, to the bike’s deceleration']),
+    act(ctx, 'gtv-sq-1', 'Lesson 2 · Pascal’s principle and hydraulic brakes', 'Pascal’s Principle and Hydraulic Brakes', objectives(ctx, ['State Pascal’s principle and use it to find a line pressure', 'Find the force multiplication of a hydraulic system from its piston areas', 'Explain the force–travel trade-off with volume in = volume out', 'Follow the brake chain from lever to tire, to the bike’s deceleration']),
       Pa(HOOKS.squeeze), notes(BRAKE_NOTE, SERVICE_NOTE), facts(BRAKE_FACT), units(ctx), wb(ctx, 'pascal'), Qs(ctx, ['sq-push', 'sq-master-area', 'sq-pressure', 'sq-pascal'])),
     act(ctx, 'gtv-sq-2', 'Activity', 'The brake bench', wb(ctx, 'advantage'),
       predict(ctx, 'smaller-master', { prompt: 'Swap the master piston for a smaller one. The clamp force, and the lever’s travel to clamp the pads…',
@@ -114,7 +114,7 @@ function squeezePage(ctx) {
 function liftPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L3, tM = nasaTemperature(W.h), pM = nasaPressure(W.h), v = volumeFromWeighing(W.clip.air, W.clip.water);
   const out = [
-    act(ctx, 'gtv-lf-1', 'Lesson 3 · the lift', 'The Lift', objectives(ctx, ['Use NASA’s model to find the air pressure at an altitude', 'Explain why a sealed tire’s gauge reading changes with altitude, and find the new reading', 'Use P = P₀ + ρgh, and say when it works', 'Find a part’s volume and density by weighing it in air and in water']),
+    act(ctx, 'gtv-lf-1', 'Lesson 3 · fluid statics, altitude, and buoyancy', 'Fluid Statics, Altitude, and Buoyancy', objectives(ctx, ['Use NASA’s model to find the air pressure at an altitude', 'Explain why a sealed tire’s gauge reading changes with altitude, and find the new reading', 'Use P = P₀ + ρgh, and say when it works', 'Find a part’s volume and density by weighing it in air and in water']),
       Pa(HOOKS.lift), notes(SETUP_NOTE, MODEL_NOTE), facts(AIR_FACT), units(ctx), wb(ctx, 'altitude'), Qs(ctx, ['lf-t-valley', 'lf-p-valley', 'lf-p-top', 'lf-drop', 'lf-why'])),
     act(ctx, 'gtv-lf-2', 'Activity', 'The lift ride', wb(ctx, 'lift'),
       predict(ctx, 'top-gauge', { prompt: 'A tire set in the valley rides the lift to 3,330 m. At the top, its gauge reads…',
@@ -145,7 +145,7 @@ const careers = () => el('div', { class: 'gtv-careers' }, el('p', { class: 'ls-s
 function forkPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), W = WORKED.L4, aP = circleArea(W.d), aO = W.n * circleArea(W.dp), r = aP / aO;
   const out = [
-    act(ctx, 'gtv-fk-1', 'Lesson 4 · the fork', 'The Fork', objectives(ctx, ['Use continuity, A₁v₁ = A₂v₂, and a flow rate, Q = Av', 'Say what viscosity is and what it changes', 'Explain why a damper pushes back harder on a faster hit', 'Use Bernoulli’s idea: where a fluid speeds up, its pressure drops']),
+    act(ctx, 'gtv-fk-1', 'Lesson 4 · fluid flow and damping', 'Fluid Flow and Damping', objectives(ctx, ['Use continuity, A₁v₁ = A₂v₂, and a flow rate, Q = Av', 'Say what viscosity is and what it changes', 'Explain why a damper pushes back harder on a faster hit', 'Use Bernoulli’s idea: where a fluid speeds up, its pressure drops']),
       Pa(HOOKS.fork), notes(SERVICE_NOTE), facts(DAMPER_FACT), units(ctx), wb(ctx, 'continuity'), Qs(ctx, ['fk-piston-a', 'fk-port-a', 'fk-ratio'])),
     act(ctx, 'gtv-fk-2', 'Activity', 'The damper bench',
       predict(ctx, 'close-port', { prompt: 'Close one of the four ports. At the same shaft speed, the oil in the other three goes…',
@@ -166,10 +166,10 @@ function forkPage(ctx) {
 
 // ================================================================ config
 const SECTIONS = {
-  gate: [['gtv-sg-1', 'Start Gate'], ['gtv-sg-2', 'Patch bench'], ['gtv-sg-3', 'Gauge, absolute and density'], ['gtv-sg-4', 'Knowledge check'], ['gtv-sg-5', 'Independent practice']],
-  squeeze: [['gtv-sq-1', 'The Squeeze'], ['gtv-sq-2', 'Brake bench'], ['gtv-sq-3', 'No free lunch'], ['gtv-sq-4', 'From pads to tire'], ['gtv-sq-5', 'Knowledge check'], ['gtv-sq-6', 'Independent practice']],
-  lift: [['gtv-lf-1', 'The Lift'], ['gtv-lf-2', 'Lift ride'], ['gtv-lf-3', 'Pressure with depth'], ['gtv-lf-4', 'Parts box'], ['gtv-lf-5', 'Knowledge check'], ['gtv-lf-6', 'Independent practice']],
-  fork: [['gtv-fk-1', 'The Fork'], ['gtv-fk-2', 'Damper bench'], ['gtv-fk-3', 'Viscosity and Bernoulli'], ['gtv-fk-4', 'Knowledge check'], ['gtv-fk-5', 'Independent practice']]
+  gate: [['gtv-sg-1', 'Density and Pressure'], ['gtv-sg-2', 'Patch bench'], ['gtv-sg-3', 'Gauge, absolute and density'], ['gtv-sg-4', 'Knowledge check'], ['gtv-sg-5', 'Independent practice']],
+  squeeze: [['gtv-sq-1', 'Pascal’s Principle and Hydraulic Brakes'], ['gtv-sq-2', 'Brake bench'], ['gtv-sq-3', 'No free lunch'], ['gtv-sq-4', 'From pads to tire'], ['gtv-sq-5', 'Knowledge check'], ['gtv-sq-6', 'Independent practice']],
+  lift: [['gtv-lf-1', 'Fluid Statics, Altitude, and Buoyancy'], ['gtv-lf-2', 'Lift ride'], ['gtv-lf-3', 'Pressure with depth'], ['gtv-lf-4', 'Parts box'], ['gtv-lf-5', 'Knowledge check'], ['gtv-lf-6', 'Independent practice']],
+  fork: [['gtv-fk-1', 'Fluid Flow and Damping'], ['gtv-fk-2', 'Damper bench'], ['gtv-fk-3', 'Viscosity and Bernoulli'], ['gtv-fk-4', 'Knowledge check'], ['gtv-fk-5', 'Independent practice']]
 };
 const WRITTEN_LABELS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.label]));
 const KINDS = questionKinds();
@@ -192,33 +192,33 @@ const opening = () => el('div', null, openingArt(), notes(RACE_NOTE, SETUP_NOTE)
 const FINAL_BY_LESSON = [['Lesson 1', 'Density and Pressure'], ['Lesson 2', 'Pascal’s Principle and Hydraulic Brakes'], ['Lesson 3', 'Fluid Statics, Altitude, and Buoyancy'], ['Lesson 4', 'Fluid Flow and Damping']]
   .map(([k, t], i) => [k, t, FINAL_IDS.filter(id => FINAL_LESSON[id] === i + 1)]);
 // The report's "needing more practice" list names a final item by its lesson and idea, not its id.
-const FINAL_LABELS = Object.fromEntries(FINAL_IDS.map(id => [id, { prompt: `Glacier Mechanic, ${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][0]} (${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][1]}): ${finalQuestions(1)[id].ideas.map(i => IDEAS[i] || i).join(', ')}` }]));
+const FINAL_LABELS = Object.fromEntries(FINAL_IDS.map(id => [id, { prompt: `Unit 8 Final, ${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][0]} (${FINAL_BY_LESSON[FINAL_LESSON[id] - 1][1]}): ${finalQuestions(1)[id].ideas.map(i => IDEAS[i] || i).join(', ')}` }]));
 
 export const LAB = {
-  id: ID, title: 'Glacier to Valley', eventPrefix: 'glacier-to-valley', rootClass: 'gtv mtl dlp', noun: 'lab',
+  id: ID, title: 'Fluids, Pressure, and Hydraulics', eventPrefix: 'glacier-to-valley', rootClass: 'gtv mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Physics · Unit 8 · Fluids, Pressure, and Hydraulics',
-    lines: ['Glacier to'], accent: 'Valley',
+    lines: ['Fluids, Pressure,'], accent: 'and Hydraulics',
     lede: 'Read the gauge. Squeeze the brake. Ride the lift. Follow the oil.',
     body: `You’re the team mechanic at ${STORY.team}. Race day starts on a glacier at 3,330 m and ends in the valley at 700 m. ${STORY.manager}, the team manager, has questions about everything that’s full of air or oil: the tire, the brakes and the fork. ${STORY.rider} rides. Four lessons, from the tire gauge to the damper’s oil, and you finish with the ${STORY.report}.`,
     enter: 'Open the team tent →', back: 'Back to the team tent →',
-    meta: 'Four lessons (about 2¾ hours with the final and the Pressure Sheet) · a final with four rounds · the Pressure Sheet · progress saves on this device',
+    meta: 'Four lessons (about 2¾ hours with the final and the Unit 8 Report) · a final with four rounds · the Unit 8 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The team tent', hook: 'Four lessons, one race. Each lesson earns a badge; all four unlock the final, Glacier Mechanic.',
+  board: { title: 'The team tent', hook: 'Four lessons, one race. Each lesson earns a badge; all four unlock the Unit 8 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: RACE_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
   extension: { kicker: 'Your report', title: STORY.report, blurb: 'One printable page from your saved work: the tire, the brake chain, the lift, the parts box, the damper, and your notes.', hook: `The sheet ${T} files for race day.`, page: ctx => [ctx.card(null, null, pressureSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Glacier Mechanic', blurb: 'New tires, brakes, mountains and dampers on your own: twelve questions across the four lessons. Every number answer needs its unit, unless it asks for a plain number.',
+    title: 'Unit 8 Final', blurb: 'New tires, brakes, mountains and dampers on your own: twelve questions across the four lessons. Every number answer needs its unit, unless it asks for a plain number.',
     hook: `${T} hands over a new set of numbers. Pressure, hydraulics, altitude, buoyancy and flow: twelve questions, three from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all four lessons to unlock Glacier Mechanic.',
-    doneShort: 'Glacier Mechanic', doneTitle: 'Glacier Mechanic',
+    lockedHook: 'Complete all four lessons to unlock the Unit 8 Final.',
+    doneShort: 'Unit 8 Final', doneTitle: 'Unit 8 Final',
     doneLede: 'You read the gauge, multiplied the squeeze, rode the lift and followed the oil.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Glacier Mechanic' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 8 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief), notes(SETUP_NOTE),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
       el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, `See your ${STORY.report} →`))
@@ -229,7 +229,7 @@ export const LAB = {
     ctx.card('Written work', 'The mechanic’s notes', Object.entries(WRITTEN).map(([id, w]) => [w.label, ctx.progress.written(id)])
       .map(([label, text]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, label)), el('p', { class: 'ls-p gtv-written' }, text || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four lessons', kinds: KINDS, questions: { ...QUESTIONS, ...FINAL_LABELS }, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
-      nextUnit: el('span', null, 'Next in Physics: Unit 9, ', el('a', { href: '../hot-rotor/' }, 'Hot Rotor'), ': the summit’s cold and the brake heat this lab left out.'), park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
+      nextUnit: el('span', null, 'Next in Physics: Unit 9, ', el('a', { href: '../hot-rotor/' }, 'Thermal Physics'), ': the summit’s cold and the brake heat this lab left out.'), park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
       revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: [`View the ${STORY.report}`, '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),

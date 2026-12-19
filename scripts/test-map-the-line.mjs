@@ -107,7 +107,7 @@ ok('An old saved answer (F3) loads in the kit’s progress and counts as f3', cr
 
 // ---- 8. Curriculum ----
 const act = ACTIVITIES.find(a => a.id === 'slope-lab'), model = loadClasses(), skillIds = new Set(model.skills.map(s => s.id));
-ok('Same activity id and route, now titled Map the Line', act && act.title === 'Map the Line' && act.route === 'learning-lab/slope-lab/' && act.tracking.gameId === 'slope-lab');
+ok('Same activity id and route, now titled Linear Relationships', act && act.title === 'Linear Relationships' && act.route === 'learning-lab/slope-lab/' && act.tracking.gameId === 'slope-lab');
 ok('Every question kind maps to real skills', Object.keys(K).every(k => (act.tracking.questions[k] || []).length && act.tracking.questions[k].every(s => skillIds.has(s))));
 ok('It covers all six topics and every skill of Unit 3', model.skills.filter(s => s.topic.unit.title === 'Linear Relationships' && s.topic.course.id === 'alg1').every(s => act.skills.includes(s.id)));
 ok('The original questions keep their wider skills (slope-intercept and writing equations)', act.skills.includes('alg1.slope-intercept-form.identify-m-and-b') && act.skills.includes('alg1.writing-linear-equations.from-two-points'));

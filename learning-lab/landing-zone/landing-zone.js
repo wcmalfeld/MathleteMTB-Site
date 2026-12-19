@@ -5,7 +5,7 @@
 // camera side on. Before anyone drops in, the crew wants to know how fast the
 // skier is at the lip and where each start pole lands. Five lessons (the
 // trap, the lap's graphs, the inrun and the run-out, the arrows, the landing
-// zones), then the Line Sheet.
+// zones), then the Unit 2 Report.
 //
 //   import { mount } from './landing-zone.js';
 //   mount(element, { studentId, storage, routing, backLink, courseLink, breadcrumb, onAttempt, onProgress, onComplete })
@@ -58,7 +58,7 @@ const wb = (ctx, key) => workbench(ctx, voiceAll(WORKBENCH[key]));
 const voicedExplain = ctx => (title, steps, meaning) => ctx.explain(voice(title), steps.map(voice), voice(meaning));
 const facts = t => el('p', { class: 'ls-small lzn-facts' }, voice(t));
 const recap = (t, href, label) => el('p', { class: 'ls-small lzn-recap' }, t, el('a', { href }, label), '.');
-// A short written answer. Saving it refreshes the page's live parts (a bench's status, the Lead Line Analyst note).
+// A short written answer. Saving it refreshes the page's live parts (a bench's status, the Unit 2 Challenge note).
 const write = (ctx, id) => {
   const w = writtenResponse(ctx, id, { prompt: WRITTEN[id].prompt, sample: WRITTEN[id].sample });
   const ta = w.querySelector && w.querySelector('textarea'), sample = w.querySelector && w.querySelector('details');
@@ -135,15 +135,15 @@ function bench(ctx, mid) {
   const status = ctx.live(() => { const b = benchState(ctx.progress, mid); return el('span', { class: 'ls-small lzn-bench-status' }, b.complete ? ` · ✓ all ${b.total} done` : ` · ${b.done} of ${b.total} done`); });
   return el('details', { class: 'ls-card lzn-bench', id: 'lzn-' + mid + '-e', open: ctx.level() === 'engineer' ? true : null },
     el('summary', null, el('span', { class: 'ls-level-tag lzn-tag-engineer' }, 'Engineer'), ' ', el('b', null, 'Engineer bench (optional)'), el('span', { class: 'ls-small' }, ` · about ${ENGINEER_MINUTES[mid]} min`), status),
-    el('p', { class: 'ls-p' }, 'Harder problems on the same jump. They don’t count toward this lesson’s badge or the final; finish all five benches and the Engineer challenge for the Lead Line Analyst badge.'),
+    el('p', { class: 'ls-p' }, 'Harder problems on the same jump. They don’t count toward this lesson’s badge or the final; finish all five benches and the Engineer challenge for the Unit 2 Challenge badge.'),
     Qs(ctx, ENGINEER[mid]), (ENGINEER_WRITTEN[mid] || []).map(id => write(ctx, id)));
 }
 
-// ================================================================ Lesson 1: Speed Trap
+// ================================================================ Lesson 1: Motion in One Dimension
 function trapPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), r = RUNS[20], avg = 1 / Number(r.trapT.toFixed(4)), half = Number(r.trapT.toFixed(4)) / 2;
   const out = [
-    act(ctx, 'lzn-t-1', 'Lesson 1 · speed trap', 'Speed Trap', objectives(ctx, ['Tell distance from displacement on the inrun and the run-out', 'Calculate an average velocity from the speed trap', 'Find the speed at one instant, at the lip, from the trap’s average', 'Calculate an acceleration, including the ramp’s negative one', 'Choose a positive direction and give each velocity its sign, and see a run from the filmer’s view']),
+    act(ctx, 'lzn-t-1', 'Lesson 1 · motion in one dimension', 'Motion in One Dimension', objectives(ctx, ['Tell distance from displacement on the inrun and the run-out', 'Calculate an average velocity from the speed trap', 'Find the speed at one instant, at the lip, from the trap’s average', 'Calculate an acceleration, including the ramp’s negative one', 'Choose a positive direction and give each velocity its sign, and see a run from the filmer’s view']),
       plainWords(ctx, 'trap'), Pa(HOOKS.trap), safety(), facts(GATES_FACT), units(ctx), wb(ctx, 'position'), wb(ctx, 'velocity')),
     act(ctx, 'lzn-t-2', 'Activity', 'The trap bench',
       predict(ctx, 'trap', { prompt: 'The trap’s two gates sit on the last metre of the takeoff ramp, and the ramp slows the skier the whole way. Which is bigger: the trap’s reading, or the speed at the lip itself?',
@@ -166,11 +166,11 @@ function trapPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 2: Lap Graphs
+// ================================================================ Lesson 2: Motion Graphs
 function graphsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), r = RUNS[20];
   const out = [
-    act(ctx, 'lzn-g-1', 'Lesson 2 · lap graphs', 'Lap Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, from a chord and from a tangent', 'Read velocity and acceleration from a velocity–time graph', 'Find a distance from the area under a velocity–time graph', 'Match the x–t, v–t and a–t graphs of one stretch of the lap']),
+    act(ctx, 'lzn-g-1', 'Lesson 2 · motion graphs', 'Motion Graphs', objectives(ctx, ['Read velocity from the slope of a position–time graph, from a chord and from a tangent', 'Read velocity and acceleration from a velocity–time graph', 'Find a distance from the area under a velocity–time graph', 'Match the x–t, v–t and a–t graphs of one stretch of the lap']),
       plainWords(ctx, 'graphs'), Pa(HOOKS.graphs), safety(), recap('Recap from Algebra 1: ', '../lift-line/', 'Lift Line, slope as a rate of change'), wb(ctx, 'xt'), wb(ctx, 'vt')),
     act(ctx, 'lzn-g-2', 'Activity', 'The graph bench',
       predict(ctx, 'areas', { prompt: `On v–t, the 20 m pole run’s inrun is a line from 0 up to ${N(r.vb)} m/s over ${N(r.tIn)} s. A slower run’s run-out is a line from ${N(V_OUT_SLOW)} m/s down to 0 over ${N(T_OUT_SLOW)} s. Which covers more ground?`,
@@ -192,11 +192,11 @@ function graphsPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 3: Inrun to Run-out
+// ================================================================ Lesson 3: Constant Acceleration and Free Fall
 function inrunPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), r = RUNS[20], d10 = 10 * 10 / (2 * A_IN), lip2 = 100 - 2 * A_RAMP * RAMP;
   const out = [
-    act(ctx, 'lzn-c-1', 'Lesson 3 · inrun to run-out', 'Inrun to Run-out', objectives(ctx, ['Choose the constant-acceleration equation that fits what you know and what you want', 'Solve a two-stage run by carrying the speed from the inrun up the takeoff ramp', 'Calculate a stopping distance on the run-out, and explain why it grows with the square of the speed', 'Solve free-fall problems with g = 9.8 m/s²']),
+    act(ctx, 'lzn-c-1', 'Lesson 3 · constant acceleration and free fall', 'Constant Acceleration and Free Fall', objectives(ctx, ['Choose the constant-acceleration equation that fits what you know and what you want', 'Solve a two-stage run by carrying the speed from the inrun up the takeoff ramp', 'Calculate a stopping distance on the run-out, and explain why it grows with the square of the speed', 'Solve free-fall problems with g = 9.8 m/s²']),
       plainWords(ctx, 'inrun'), Pa(HOOKS.inrun), safety(), units(ctx), wb(ctx, 'equations'), sim('Equation picker', equationPicker(ctx)), Qs(ctx, ['c-choose'])),
     act(ctx, 'lzn-c-2', 'Activity', 'The inrun bench',
       predict(ctx, 'higher', { prompt: 'Move the start from the 20 m pole to the 25 m pole: 5 m higher. Will the skier reach the lip about 5 m/s faster, about 1 m/s faster, or no faster?',
@@ -222,12 +222,12 @@ function inrunPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 4: Arrows at the Lip
+// ================================================================ Lesson 4: Vectors
 function arrowsPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const inrun = fromPolar(20, -TH), ramp = fromPolar(RAMP, TH), sum = add(inrun, ramp), sx = Number(N(sum.x)), sy = Number(N(sum.y).replace('−', '-'));
   const out = [
-    act(ctx, 'lzn-v-1', 'Lesson 4 · arrows at the lip', 'Arrows at the Lip', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into across and up-or-down components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and its direction from the horizontal']),
+    act(ctx, 'lzn-v-1', 'Lesson 4 · vectors', 'Vectors', objectives(ctx, ['Tell scalar and vector quantities apart', 'Split a displacement or a velocity into across and up-or-down components', 'Add vectors tip to tail and by components, and subtract them to find a change in velocity', 'Find a resultant’s size and its direction from the horizontal']),
       plainWords(ctx, 'arrows'), Pa(HOOKS.arrows), safety(), wb(ctx, 'scalars'), Qs(ctx, ['v-scalar']), recap('Recap from Geometry: ', '../panel-point/', 'Panel Point, right triangles and the Pythagorean theorem'), wb(ctx, 'components'), Qs(ctx, ['v-in-x', 'v-in-y'])),
     act(ctx, 'lzn-v-2', 'Activity', 'The vector board',
       predict(ctx, 'straight', { prompt: 'From the 25 m pole the skier skis 25.0 m down the inrun and 3.0 m up the ramp: 28.0 m in all. Is the straight line from the pole to the lip 28.0 m, shorter, or longer?',
@@ -250,14 +250,14 @@ function arrowsPage(ctx) {
   afterRender(); return out;
 }
 
-// ================================================================ Lesson 5: Landing Zones
+// ================================================================ Lesson 5: Projectile Motion
 function zonesPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx), r = RUNS[20];
   // Worked example 2 (A6): a start between two poles, 9.70 m/s, onto the slope; every step from the values shown.
   const v2 = 9.7, L2 = launch(v2, TH), vx = Number(L2.vx.toPrecision(3)), vy = Number(L2.vy.toPrecision(3)), m = Math.tan(SLOPE * RAD), mr = Number(m.toFixed(4));
   const A = G / 2, B = -(vy + mr * vx), C = mr * DECK, disc = B * B - 4 * A * C, tLate = (-B + Math.sqrt(disc)) / (2 * A), tEarly = (-B - Math.sqrt(disc)) / (2 * A);
   const out = [
-    act(ctx, 'lzn-z-1', 'Lesson 5 · landing zones', 'Landing Zones', objectives(ctx, ['Find the takeoff velocity’s components off the 18° lip', 'Explain why across and up-and-down motion in the air don’t affect each other', 'Calculate the time to the peak, the peak height and the airtime', 'Predict where a run lands: on the deck, the landing slope or the flat bottom', 'Explain how the lip speed moves the landing, and why the landing slope’s window is narrow']),
+    act(ctx, 'lzn-z-1', 'Lesson 5 · projectile motion', 'Projectile Motion', objectives(ctx, ['Find the takeoff velocity’s components off the 18° lip', 'Explain why across and up-and-down motion in the air don’t affect each other', 'Calculate the time to the peak, the peak height and the airtime', 'Predict where a run lands: on the deck, the landing slope or the flat bottom', 'Explain how the lip speed moves the landing, and why the landing slope’s window is narrow']),
       plainWords(ctx, 'zones'), Pa(HOOKS.zones), safety(), el('figure', { class: 'lzn-fig' }, tabletopArt({ win: 'jump', poles: false })), facts(SHAPE_FACT), facts(DRAG_FACT), facts(CAMERA_FACT), notes(MODEL_NOTE, LEAVES_OUT), units(ctx),
       wb(ctx, 'independence'), Qs(ctx, ['z-indep']), wb(ctx, 'takeoff'), Qs(ctx, ['z-comp-x', 'z-comp-y', 'z-strobe'])),
     act(ctx, 'lzn-z-2', 'Activity', 'The zone bench',
@@ -302,7 +302,7 @@ const run7Given = () => el('div', { class: 'ls-table-wrap' }, el('table', { clas
 function challengePage(ctx) {
   const out = [
     act(ctx, 'lzn-e-1', 'Engineer challenge · optional', `${CREW.run7}: from the start to the stop`, ctx.para(HOOKS.challenge), safety(), notes(SPEED_NOTE, MODEL_NOTE),
-      ctx.note('info', 'how this works', 'Eight parts and a note, all from the test-day sheet. It’s optional at every level and never counts toward a lesson badge or the final. Finish it and all five Engineer benches for the Lead Line Analyst badge.'),
+      ctx.note('info', 'how this works', 'Eight parts and a note, all from the test-day sheet. It’s optional at every level and never counts toward a lesson badge or the final. Finish it and all five Engineer benches for the Unit 2 Challenge badge.'),
       run7Given(), el('figure', { class: 'lzn-fig' }, tabletopArt()), units(ctx)),
     act(ctx, 'lzn-e-2', CREW.run7, 'From the trap to the touchdown', Qs(ctx, CHALLENGE_IDS.filter(id => id !== 'ch-stop'))),
     act(ctx, 'lzn-e-3', CREW.run7, 'The stop, and your note', Qs(ctx, ['ch-stop']), write(ctx, 'ch-write'), facts(LEAVES_OUT)),
@@ -316,19 +316,19 @@ function engineerCard(ctx) {
     el('p', { class: 'ls-small' }, `Level: ${name}. The benches and ${CREW.run7} are optional at every level and never count toward a badge or the final.`),
     el('ul', { class: 'lzn-eng-list' }, MISSIONS.map(m => { const b = benchState(P, m.id); return el('li', null, el('a', { href: '#' + m.id }, `Lesson ${m.n} bench`), `: ${b.done} of ${b.total}${b.complete ? ' ✓' : ''}`); }),
       el('li', null, el('a', { href: '#challenge' }, `Engineer challenge (${CREW.run7})`), `: ${c.done} of ${c.total} parts${c.note ? ', note written' : ''}${c.complete ? ' ✓' : ''}`)),
-    el('p', null, leadLineAnalyst(P) ? '★ Lead Line Analyst earned.' : `☆ Lead Line Analyst: finish all five benches and ${CREW.run7}.`));
+    el('p', null, leadLineAnalyst(P) ? '★ Unit 2 Challenge badge earned.' : `☆ Unit 2 Challenge: finish all five benches and ${CREW.run7}.`));
 }
 const CHALLENGE = { id: 'challenge', n: 6, optional: true, label: 'Engineer challenge', title: `Engineer challenge: ${CREW.run7}`, short: CREW.run7, minutes: String(ENGINEER_MINUTES.challenge),
-  focus: 'All five lessons, one new run', badge: 'Lead Line Analyst', blurb: 'Optional. Nobody wrote down the start pole: take Run 7 from the trap time to the stop.',
+  focus: 'All five lessons, one new run', badge: 'Unit 2 Challenge', blurb: 'Optional. Nobody wrote down the start pole: take Run 7 from the trap time to the stop.',
   graded: CHALLENGE_IDS, requires: P => challengeState(P).note, requiresNote: 'Write your note to Marlo (the last box) to finish.', page: challengePage };
 
 // ================================================================ config
 const SECTIONS = {
-  trap: [['lzn-t-1', 'Speed Trap'], ['lzn-t-2', 'Trap bench'], ['lzn-t-3', 'Acceleration and signs'], ['lzn-t-4', 'Knowledge check'], ['lzn-t-5', 'Independent practice'], ['lzn-trap-e', 'Engineer bench']],
-  graphs: [['lzn-g-1', 'Lap Graphs'], ['lzn-g-2', 'Graph bench'], ['lzn-g-3', 'Areas and matching'], ['lzn-g-4', 'Knowledge check'], ['lzn-g-5', 'Independent practice'], ['lzn-graphs-e', 'Engineer bench']],
-  inrun: [['lzn-c-1', 'Inrun to Run-out'], ['lzn-c-2', 'Inrun bench'], ['lzn-c-3', 'The run-out and the drop'], ['lzn-c-4', 'Knowledge check'], ['lzn-c-5', 'Independent practice'], ['lzn-inrun-e', 'Engineer bench']],
-  arrows: [['lzn-v-1', 'Arrows at the Lip'], ['lzn-v-2', 'Vector board'], ['lzn-v-3', 'A turn is a change'], ['lzn-v-4', 'Knowledge check'], ['lzn-v-5', 'Independent practice'], ['lzn-arrows-e', 'Engineer bench']],
-  zones: [['lzn-z-1', 'Landing Zones'], ['lzn-z-2', 'Zone bench'], ['lzn-z-3', 'Slope, flat and window'], ['lzn-z-4', 'Knowledge check'], ['lzn-z-5', 'Independent practice'], ['lzn-zones-e', 'Engineer bench']]
+  trap: [['lzn-t-1', 'Motion in One Dimension'], ['lzn-t-2', 'Trap bench'], ['lzn-t-3', 'Acceleration and signs'], ['lzn-t-4', 'Knowledge check'], ['lzn-t-5', 'Independent practice'], ['lzn-trap-e', 'Engineer bench']],
+  graphs: [['lzn-g-1', 'Motion Graphs'], ['lzn-g-2', 'Graph bench'], ['lzn-g-3', 'Areas and matching'], ['lzn-g-4', 'Knowledge check'], ['lzn-g-5', 'Independent practice'], ['lzn-graphs-e', 'Engineer bench']],
+  inrun: [['lzn-c-1', 'Constant Acceleration and Free Fall'], ['lzn-c-2', 'Inrun bench'], ['lzn-c-3', 'The run-out and the drop'], ['lzn-c-4', 'Knowledge check'], ['lzn-c-5', 'Independent practice'], ['lzn-inrun-e', 'Engineer bench']],
+  arrows: [['lzn-v-1', 'Vectors'], ['lzn-v-2', 'Vector board'], ['lzn-v-3', 'A turn is a change'], ['lzn-v-4', 'Knowledge check'], ['lzn-v-5', 'Independent practice'], ['lzn-arrows-e', 'Engineer bench']],
+  zones: [['lzn-z-1', 'Projectile Motion'], ['lzn-z-2', 'Zone bench'], ['lzn-z-3', 'Slope, flat and window'], ['lzn-z-4', 'Knowledge check'], ['lzn-z-5', 'Independent practice'], ['lzn-zones-e', 'Engineer bench']]
 };
 // The tutor panel files Engineer answers under their bench or Test Run 7, not under practice.
 const ENGINEER_OF = Object.fromEntries([...Object.entries(ENGINEER).flatMap(([m, ids]) => ids.map(id => [id, m])), ...CHALLENGE_IDS.map(id => [id, 'challenge'])]);
@@ -357,35 +357,35 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Motion in One Dimension', ['f-t-trap', 'f
   ['Lesson 4', 'Vectors', ['f-v-comp', 'f-v-mag', 'f-v-angle']], ['Lesson 5', 'Projectile Motion', ['f-z-peak', 'f-z-air', 'f-z-deck']]];
 
 export const LAB = {
-  id: ID, title: 'Landing Zone', eventPrefix: 'landing-zone', rootClass: 'lzn mtl dlp', noun: 'lab', brand: 'Ski',
+  id: ID, title: 'Kinematics: The Science of Motion', eventPrefix: 'landing-zone', rootClass: 'lzn mtl dlp', noun: 'lab', brand: 'Ski',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete Ski · Physics · Unit 2 · Kinematics',
-    lines: ['Landing'], accent: 'Zone',
+    lines: ['Kinematics:'], accent: 'The Science of Motion',
     lede: 'Read the trap. Graph the lap. Carry the speed. Draw the arrows. Find the landing.',
     body: `${CREW.park}’s crew has the test-day sheet for ${CREW.jump}: a speed trap at the lip, five start poles up the inrun and a camera side on. You’re the crew’s line analyst, and ${CREW.lead}, the crew lead, asks one question: before anyone drops in, how fast is the skier at the lip, and where does each start pole land? Five lessons take you from the trap to the landing zones, and you finish with the ${CREW.sheet}.`,
     enter: 'Open the test-day sheet →', back: 'Back to the test-day sheet →',
-    meta: 'Five lessons (about 3½ hours with the final and the Line Sheet; add about 1½ hours for the Engineer benches and challenge) · a final with four rounds · the Line Sheet · progress saves on this device',
+    meta: 'Five lessons (about 3½ hours with the final and the Unit 2 Report; add about 1½ hours for the Engineer benches and challenge) · a final with four rounds · the Unit 2 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The crew hut', hook: 'Five lessons, one jump. Each lesson earns a badge; all five unlock the final, Line Analyst. The Engineer benches and Test Run 7 are optional, for the Lead Line Analyst badge.',
+  board: { title: 'The crew hut', hook: 'Five lessons, one jump. Each lesson earns a badge; all five unlock the Unit 2 Final. The Engineer benches and Test Run 7 are optional, for the Unit 2 Challenge badge.',
     extra: ctx => el('div', null, engineerCard(ctx), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN_LABELS, questions: QUESTIONS, stageWord: 'Mission', groupOf: engineerGroup })), refsNote: FICTION_NOTE, refs: [...REFS, ...K_REFS] },
   levels: LEVELS,
   levelsNote: 'The lessons, their badges and the final are the same at every level. The level only changes which extra panels start open: “In plain words” at Explore, “Go deeper” and the Engineer bench at Engineer. Switch any time with the Level buttons at the top.',
   missions: [...MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })), { ...CHALLENGE, hook: HOOKS.challenge }],
-  extension: { kicker: 'Your report', title: 'Line Sheet', blurb: 'One printable page from your saved work: the trap, the lap’s graphs, the two stages, the arrows and the landing zones, with your notes for the crew; and an Engineer page for the benches and Test Run 7.', hook: `The sheet ${CREW.first} pins up in the crew hut.`, page: ctx => [ctx.card(null, null, lineSheet(ctx, certificate(ctx.progress), leadLineAnalyst(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 2 Report', blurb: 'One printable page from your saved work: the trap, the lap’s graphs, the two stages, the arrows and the landing zones, with your notes for the crew; and an Engineer page for the benches and Test Run 7.', hook: `The sheet ${CREW.first} pins up in the crew hut.`, page: ctx => [ctx.card(null, null, lineSheet(ctx, certificate(ctx.progress), leadLineAnalyst(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'Line Analyst', blurb: 'New skiers and new numbers on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
+    title: 'Unit 2 Final', blurb: 'New skiers and new numbers on your own: fifteen questions, three from each lesson. Every number answer needs its unit.',
     hook: `${CREW.first} hands over a new test-day sheet. The trap, the graphs, the stages, the arrows and the air: three questions from each lesson. Type each number with its unit, to three significant figures where it isn’t exact.`,
-    lockedHook: 'Complete all five lessons to unlock Line Analyst.',
-    doneShort: 'Line Analyst', doneTitle: 'Line Analyst',
+    lockedHook: 'Complete all five lessons to unlock the Unit 2 Final.',
+    doneShort: 'Unit 2 Final', doneTitle: 'Unit 2 Final',
     doneLede: 'You read the trap, graphed the lap, carried the speed, drew the arrows and found the landing zones.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next round.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Line Analyst' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 2 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Line Sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 2 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -393,12 +393,12 @@ export const LAB = {
     ctx.card('Written work', 'The analyst’s notes', Object.entries(WRITTEN).map(([id, w]) => el('div', null, el('p', { class: 'ls-small' }, el('b', null, w.label)), el('p', { class: 'ls-p' }, ctx.progress.written(id) || 'Not written yet.')))),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Physics: Forces and Newton’s Laws.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Line Sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View the Unit 2 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P),
     engineer: { benches: MISSIONS.filter(m => benchState(P, m.id).complete).length, challenge: challengeState(P).complete, leadLineAnalyst: leadLineAnalyst(P) } }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Level', (LEVELS.find(l => l.id === s.level) || LEVELS[1]).name], ['Engineer benches', `${(s.engineer || {}).benches || 0} of 5`],
-    ['Lead Line Analyst', (s.engineer || {}).leadLineAnalyst ? 'earned' : 'not yet'], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]
+    ['Unit 2 Challenge', (s.engineer || {}).leadLineAnalyst ? 'earned' : 'not yet'], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G2]) => [G2.label + ' slips', String((s.slips || {})[k] || 0)])]
 };
 MISSION_LIST = LAB.missions.filter(m => !m.optional);   // the five lessons: badges, the tutor's jumps, the report
 export const DISCLAIMER_LIST = [SAFETY_NOTE, SPEED_NOTE, FICTION_NOTE, MODEL_NOTE];

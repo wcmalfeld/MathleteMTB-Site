@@ -60,11 +60,11 @@ export function rideMap(ctx, cert) {
   const L = 'your answer, Lesson ';
   return el('article', { class: 'qs-ride' },
     el('div', { class: 'qs-noprint' }, el('p', { class: 'ls-p' }, 'Two Letter pages. Page 1 is the map at actual size: print at 100% (“Actual size”, not “Fit to page”), and its frame measures 8 × 10 in, placed ', voice(vec(MOVE)), ' in from the page’s lower-left corner: your translation from Lesson 3.'),
-      el('div', { class: 'ls-actions' }, button('Print the ride map', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 6 Report', () => window.print(), 'ls-btn--primary'))),
     el('section', { class: 'qs-page1' }, pocketMap()),
     el('section', { class: 'qs-page2' },
       el('header', null, el('p', { class: 'ls-kicker' }, `${ALLIANCE.name} · volunteer mapper`), el('h2', { class: 'ls-h2' }, `${ALLIANCE.card}: legend and relief card`),
-        el('p', { class: 'ls-small' }, cert ? `Cinder Ridge Mapper: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+        el('p', { class: 'ls-small' }, cert ? `Unit 6 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
       el('section', null, el('h3', { class: 'ls-h3' }, '1. The trails'),
         tbl(['Trail', 'Ground length', 'Where it came from'], [
           row('Creek Climb', cell(saved(P, 'sd-creek'), ' ft'), L + '1'), row('Ridge Traverse', cell(saved(P, 'sd-traverse'), ' ft'), L + '1'),

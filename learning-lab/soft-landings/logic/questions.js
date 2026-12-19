@@ -164,7 +164,7 @@ export const OBJECTIVES = [
   { id: 'spin', name: 'Center of Mass', ideas: TOPICS['phys1.center-of-mass'] }
 ];
 
-// ================================================================ Lesson 1: Moving Mass
+// ================================================================ Lesson 1: Momentum and Impulse
 const RAD = Math.PI / 180, cos20 = Math.cos(TAKEOFF_DEG * RAD), sin20 = Math.sin(TAKEOFF_DEG * RAD);
 const P10 = momentum(M, 10), A_vy = SHOWN.A_vy, B_speed = SHOWN.B_speed;
 const L1 = {
@@ -219,7 +219,7 @@ export function momentumPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 2: The Landing
+// ================================================================ Lesson 2: Impact Time and Force
 const B_below = SHOWN.B_below, B_perp = SHOWN.B_perp, C_vy = SHOWN.C_vy, C_peak = SHOWN.C_peak, B_efh = SHOWN.B_efh, C_efh = SHOWN.C_efh;
 const between = B_below - SLOPE_DEG, J_B = M * B_perp, J_A = M * A_vy, SNOW_A = J_A / DT + WEIGHT;
 const TRI = { peak: 1600, t: 0.25 }, TRAP = { peak: 2000, ramp: 0.05, hold: 0.1 };
@@ -295,7 +295,7 @@ export function landingPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 3: Run-out Bump
+// ================================================================ Lesson 3: Conservation of Momentum
 const vS = BUMP.v;
 const L3 = {
   'co-total': qty(STICK.p, 'kg·m/s', { ideas: ['conservation'], level: 'beginner', prompt: `The skier (${M} kg) glides at ${N(vS)} m/s towards the stopped ${SLED} kg sled. Total momentum, positive forward?`,
@@ -354,7 +354,7 @@ export function bumpPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ Lesson 4: Spin Check
+// ================================================================ Lesson 4: Center of Mass
 const B_vy = SHOWN.B_vy, peakB = peakHeight(B_vy), tPeakB = timeToPeak(B_vy);
 const L4 = {
   'cm-height': qty(COM_STAND, 'm', { ideas: ['find-com'], level: 'beginner', prompt: `Body ${MASS.body} kg with its center of mass ${N(COM.body)} m above the snow; skis and boots ${MASS.gear} kg at ${N(COM.gear)} m. The skier’s center of mass?`,
@@ -406,27 +406,27 @@ export function spinPractice(n) {
   }, 'v' + n);
 }
 
-// ================================================================ written answers (A7), saved for the Landing Report
+// ================================================================ written answers (A7), saved for the Unit 5 Report
 export const WRITTEN = {
-  'mo-write': { skills: ['momentum-vs-energy'], label: 'Same momentum, different energy (Lesson 1)', prompt: `${CREW.first} asks: “Two skiers have the same momentum. Why does stopping each one take the same impulse, but the lighter, faster one needs more room (a longer run-out or a deeper pad) to stop with the same push?” Explain with p and KE. Then reflect: where in skiing have you noticed mass and speed mattering differently? (Saved for your tutor and printed on the Landing Report.)`,
+  'mo-write': { skills: ['momentum-vs-energy'], label: 'Same momentum, different energy (Lesson 1)', prompt: `${CREW.first} asks: “Two skiers have the same momentum. Why does stopping each one take the same impulse, but the lighter, faster one needs more room (a longer run-out or a deeper pad) to stop with the same push?” Explain with p and KE. Then reflect: where in skiing have you noticed mass and speed mattering differently? (Saved for your tutor and printed on the Unit 5 Report.)`,
     // Spec addendum 1 (review B1): same p means the same impulse, but KE = p² ÷ 2m, so the lighter skier needs more distance for the same push.
     hints: ['What does stopping each one take: what has to change, and by how much?', 'Impulse is push × time; work is push × distance. Which one does each quantity decide?', 'Compare ½mv² for each skier: which number gets squared?'],
     sample: `The same momentum needs the same impulse to stop, so the same push for the same time. But KE = ½mv², and speed is squared, so the lighter, faster skier carries more energy: ${N(ke(50, 12))} J against ${N(ke(M, 8))} J at ${N(momentum(50, 12))} kg·m/s each. A push takes energy away over a distance, so with the same push the lighter skier needs ${N(ke(50, 12) / ke(M, 8))} times as far to stop. That’s why a run-out or a crash pad has to be sized for energy, not just momentum.` },
-  'im-write': { skills: ['landing-slope'], label: 'One metre per second, ten times harder (Lesson 2)', prompt: `${CREW.first} asks: “Run C was only 1 m/s faster off the lip than Run B. Why was it over ten times harder?” Explain with v⊥ and EFH. Then reflect: why would park designers care more about where you land than how far you fly? (Saved for your tutor and printed on the Landing Report.)`,
+  'im-write': { skills: ['landing-slope'], label: 'One metre per second, ten times harder (Lesson 2)', prompt: `${CREW.first} asks: “Run C was only 1 m/s faster off the lip than Run B. Why was it over ten times harder?” Explain with v⊥ and EFH. Then reflect: why would park designers care more about where you land than how far you fly? (Saved for your tutor and printed on the Unit 5 Report.)`,
     sample: `Run B landed on the slope, which runs only about ${N(between)}° steeper than its path, so only ${N(B_perp)} m/s pointed into the snow and the rest rode on along the slope: EFH ${N(B_efh)} m. Run C missed the slope and met flat snow, which has to stop all ${N(C_vy)} m/s of its downward motion: EFH ${N(C_efh)} m, the whole fall from its peak. EFH goes with v⊥², so that’s about ${N(C_efh / B_efh)} times as hard. Designers shape where you land because that’s what decides how much has to be stopped.` },
-  'co-write': { skills: ['collision-types'], label: 'Where did the energy go? (Lesson 3)', prompt: `${CREW.first} asks: “In the sticky bump, ${N(STICK.lost)} J went missing but the momentum didn’t. Where did the energy go, and why can’t momentum go missing the same way?” Then reflect: where have you seen a bump that bounced and one that stuck? (Saved for your tutor and printed on the Landing Report.)`,
+  'co-write': { skills: ['collision-types'], label: 'Where did the energy go? (Lesson 3)', prompt: `${CREW.first} asks: “In the sticky bump, ${N(STICK.lost)} J went missing but the momentum didn’t. Where did the energy go, and why can’t momentum go missing the same way?” Then reflect: where have you seen a bump that bounced and one that stuck? (Saved for your tutor and printed on the Unit 5 Report.)`,
     sample: `The ${N(STICK.lost)} J went into squashing the sled’s side and the skier’s legs, a bit of sound and a little heat. Momentum can’t disappear like that because the skier and the sled push on each other with equal and opposite forces for the same time, so the impulses cancel: what one loses, the other gains. A snowball that sticks to a jacket is a sticky bump; a ball bouncing off a wall is close to elastic.` },
-  'cm-write': { skills: ['com-in-air'], label: 'What does a spin change? (Lesson 4)', prompt: `${CREW.first} asks: “Then what does a spin change, if not the landing spot?” Explain with the center of mass. Then reflect: why do the research teams in F11 and F15 find a 180 and a switch 180 land with about the same force? (Saved for your tutor and printed on the Landing Report.)`,
+  'cm-write': { skills: ['com-in-air'], label: 'What does a spin change? (Lesson 4)', prompt: `${CREW.first} asks: “Then what does a spin change, if not the landing spot?” Explain with the center of mass. Then reflect: why do the research teams in F11 and F15 find a 180 and a switch 180 land with about the same force? (Saved for your tutor and printed on the Unit 5 Report.)`,
     sample: 'A spin turns the body’s parts around the center of mass, which changes how the skier faces and lands, but in the air only gravity acts from outside, so the center of mass follows the same parabola as a straight air. Where the skier comes down, and how fast into the snow, is set at takeoff. A 180 and a switch 180 off the same jump share that path, so it makes sense that their landing forces were about the same.' }
 };
 export const WRITTEN_SKILLS = Object.fromEntries(Object.entries(WRITTEN).map(([k, v]) => [k, v.skills]));
 
 // ================================================================ missions, bank, kinds
 export const MISSIONS = [
-  { id: 'momentum', n: 1, title: 'Moving Mass', short: 'Moving Mass', minutes: '35', focus: 'Momentum and Impulse', badge: 'Momentum Reader', blurb: 'The skier’s momentum off the kicker and its components, impulse as a change in momentum, and why momentum isn’t energy.', graded: Object.keys(L1) },
-  { id: 'landing', n: 2, title: 'The Landing', short: 'The Landing', minutes: '35', focus: 'Impact Time and Force', badge: 'Impact Analyst', blurb: 'The part of the velocity into the snow, equivalent fall height, the average force, force–time graphs, and why the landing slope is soft.', graded: Object.keys(L2) },
-  { id: 'bump', n: 3, title: 'Run-out Bump', short: 'Run-out Bump', minutes: '35', focus: 'Conservation of Momentum', badge: 'Bump Reconstructor', blurb: 'A slow bump with the gear sled: conservation of momentum, sticky and springy bumps, the energy lost, a push-off and a bump in two dimensions.', graded: Object.keys(L3) },
-  { id: 'spin', n: 4, title: 'Spin Check', short: 'Spin Check', minutes: '35', focus: 'Center of Mass', badge: 'Center Finder', blurb: 'Find the skier’s center of mass, see how it moves, and check whether a 360 or a grab can change its path through the air.', graded: Object.keys(L4) }
+  { id: 'momentum', n: 1, title: 'Momentum and Impulse', short: 'Momentum and Impulse', minutes: '35', focus: 'Momentum and Impulse', badge: 'Momentum and Impulse', blurb: 'The skier’s momentum off the kicker and its components, impulse as a change in momentum, and why momentum isn’t energy.', graded: Object.keys(L1) },
+  { id: 'landing', n: 2, title: 'Impact Time and Force', short: 'Impact Time and Force', minutes: '35', focus: 'Impact Time and Force', badge: 'Impact Time and Force', blurb: 'The part of the velocity into the snow, equivalent fall height, the average force, force–time graphs, and why the landing slope is soft.', graded: Object.keys(L2) },
+  { id: 'bump', n: 3, title: 'Conservation of Momentum', short: 'Conservation of Momentum', minutes: '35', focus: 'Conservation of Momentum', badge: 'Conservation of Momentum', blurb: 'A slow bump with the gear sled: conservation of momentum, sticky and springy bumps, the energy lost, a push-off and a bump in two dimensions.', graded: Object.keys(L3) },
+  { id: 'spin', n: 4, title: 'Center of Mass', short: 'Center of Mass', minutes: '35', focus: 'Center of Mass', badge: 'Center of Mass', blurb: 'Find the skier’s center of mass, see how it moves, and check whether a 360 or a grab can change its path through the air.', graded: Object.keys(L4) }
 ];
 export const QUESTIONS = { ...arrange(L1), ...arrange(L2), ...arrange(L3), ...arrange(L4) };
 export const PRACTICE = {

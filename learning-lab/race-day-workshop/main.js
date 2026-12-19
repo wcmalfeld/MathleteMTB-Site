@@ -28,7 +28,7 @@ function onAttempt(r) {
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
     // What Review My Mistakes shows: the question as asked, and its answer.
-    questionSnapshot: { title: 'Race-Day Workshop', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Equations and Inequalities', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,

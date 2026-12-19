@@ -27,7 +27,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Pump Track Profile Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Polynomial Functions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -58,7 +58,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('pump-track-lab'), { ...acct, onPage: videoSpaces('pump-track-lab'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../classes/algebra-2/', label: 'Algebra 2' },
-  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Polynomial Graphs', href: '../../classes/algebra-2/polynomial-graphs/' }, { label: 'Pump Track Profile Lab' }]
+  breadcrumb: [{ label: 'Courses', href: '../../classes/' }, { label: 'Algebra 2', href: '../../classes/algebra-2/' }, { label: 'Polynomial Graphs', href: '../../classes/algebra-2/polynomial-graphs/' }, { label: 'Polynomial Functions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['pump-track-lab']) : Promise.resolve({})).then(start, () => start({}));

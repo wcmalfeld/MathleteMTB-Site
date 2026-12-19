@@ -1,4 +1,4 @@
-// Media spaces in Jump Lab (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in the Projectile Motion Lab (jump-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'jump-lab', sport: 'mtb', unit: 'kinematics',
   spaces: [

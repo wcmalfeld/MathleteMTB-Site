@@ -161,7 +161,7 @@ const SECTIONS = {
   launch: [['ev-l-1', 'Launch waitlist'], ['ev-l-2', 'Growth table'], ['ev-l-3', 'Linear or exponential?'], ['ev-l-4', 'Growth factor'], ['ev-l-5', 'Write your own'], ['ev-l-6', 'Momentum simulator'], ['ev-l-kc', 'Knowledge check'], ['ev-l-7', 'More campaigns']],
   market: [['ev-m-1', 'Starting value'], ['ev-m-2', 'Depreciation table'], ['ev-m-3', 'Linear vs exponential'], ['ev-m-4', 'Target value'], ['ev-m-5', 'Change the rate'], ['ev-m-6', 'Model limitations'], ['ev-m-kc', 'Knowledge check'], ['ev-m-7', 'More listings']]
 };
-const WRITTEN = { 'explain-law': 'Product rule vs power of a power', 'explain-limits': 'Why the model is still useful', 'cert-explain': 'Certification: linear vs exponential' };
+const WRITTEN = { 'explain-law': 'Product rule vs power of a power', 'explain-limits': 'Why the model is still useful', 'cert-explain': 'Unit 6 Final: linear vs exponential' };
 const KINDS = questionKinds();
 const HOOKS = {
   prototype: 'Join the product design team: the maths of component scaling, from the calibration block to negative exponents.',
@@ -192,41 +192,41 @@ export function keepEarlierBadges(P) {
 const certified = P => !!P.getData('certified', null);
 
 export const LAB = {
-  id: ID, title: 'Project Evolve', eventPrefix: 'evolve', rootClass: 'pev mtl dlp', noun: 'lab',
+  id: ID, title: 'Exponents and Exponential Relationships', eventPrefix: 'evolve', rootClass: 'pev mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 1 · Exponents and Exponential Relationships',
-    lines: ['Project'], accent: 'Evolve',
+    lines: ['Exponents and', 'Exponential'], accent: 'Relationships',
     lede: 'Design it. Test it. Launch it. Track its life.',
     body: 'Welcome to Northline Cycles. You’re joining the team behind our next-generation gravity mountain bike, and your mission is to help us develop Project Switchback. You’ll begin in the prototype lab, where you’ll learn the mathematics behind dimensions and scaling. Then you’ll enter the engineering test lab, analyze enormous datasets and microscopic measurements, prepare the product launch and track how the bike’s modeled market value changes over time. Let’s build something worth riding.',
     enter: 'Enter the innovation lab →', back: 'Back to the innovation lab →',
-    meta: 'The MTB Innovation Lab · about 4 hours, over several sessions · four stages and the MTB Product Innovation Certification · progress saves on this device',
+    meta: 'About 4 hours, over several sessions · four stages and the Unit 6 Final · progress saves on this device',
     art: () => openingArt()
   },
-  board: { title: 'The innovation lab', hook: 'Four stages, one bike. Each earns a badge; all four unlock the MTB Product Innovation Certification.',
+  board: { title: 'The innovation lab', hook: 'Four stages, one bike. Each earns a badge; all four unlock the Unit 6 Final.',
     extra: ctx => el('div', null, dashboard(ctx, MISSION_LIST), sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS })), refsNote: DATA_NOTE + ' ' + MARKET_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: practiceFor[m.id], kept: P => (P.getData(KEPT, []) || []).includes(m.id) })),
   migrate: keepEarlierBadges,
-  extension: { kicker: 'Your project', title: 'Product Lifecycle Report', blurb: 'Your bike from prototype to used market: the expressions, test results, launch model and value model.', hook: 'Everything you worked out, in one report. Name your project.', page: ctx => [ctx.card(null, null, lifecycleReport(ctx, MISSION_LIST, certified(ctx.progress)))] },
+  extension: { kicker: 'Your project', title: 'Unit 6 Report', blurb: 'Your bike from prototype to used market: the expressions, test results, launch model and value model.', hook: 'Everything you worked out, in one report. Name your project.', page: ctx => [ctx.card(null, null, lifecycleReport(ctx, MISSION_LIST, certified(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: r => withFigs(finalQuestions(r)),
-    title: 'MTB Product Innovation Certification', blurb: `Twelve new questions, three per topic, on your own. Get ${PASS_MARK} right on the first try to pass (hints are fine).`,
+    title: 'Unit 6 Final', blurb: `Twelve new questions, three per topic, on your own. Get ${PASS_MARK} right on the first try to pass (hints are fine).`,
     hook: 'A new product cycle: simplify the design expressions, process the test data, model the launch and the used market.',
-    lockedHook: 'Earn all four stage badges to unlock the MTB Product Innovation Certification.',
-    doneShort: 'Certified innovation engineer', doneTitle: 'Certified MTB Product Innovation Engineer',
+    lockedHook: 'Earn all four stage badges to unlock the Unit 6 Final.',
+    doneShort: 'Unit 6 Final passed', doneTitle: 'Unit 6 Final: passed',
     doneLede: 'You simplified expressions with the exponent rules, handled huge and tiny measurements in scientific notation, and modeled a launch’s growth and a bike’s decay in value.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try a fresh round with new numbers.`,
-    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Certification' }); return [
+    page: (ctx, F, key) => { const { card } = ctx, A = id => Q(ctx, id, { def: F[id], key, kicker: 'Unit 6 Final' }); return [
       card('Part A', 'Exponent rules', A('fa-simplify'), A('fa-law'), A('fa-negative')),
       card('Part B', 'Scientific notation', A('fb-convert'), A('fb-op'), A('fb-compare')),
       card('Part C', 'Exponential growth', A('fc-model'), A('fc-eval'), A('fc-linexp')),
       card('Part D', 'Exponential decay', A('fd-model'), A('fd-eval'), A('fd-target'),
         writtenResponse(ctx, 'cert-explain', { prompt: 'In a sentence or two: how can you tell from a table whether a model is linear or exponential?', sample: 'If the same amount is added each step, the differences are equal and it’s linear. If each value is the previous one times the same factor, the ratios are equal and it’s exponential.' })),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Product Lifecycle Report →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 6 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The four topics', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS,
-    nextUnit: 'Next in Algebra 1: Polynomials and factoring.', park: null, retryLabel: 'Retry certification', buttons: { view: ['View project report', '#extension'] } }) },
+    nextUnit: 'Next in Algebra 1: Polynomials and factoring.', park: null, retryLabel: 'Retry the Unit 6 Final', buttons: { view: ['View the Unit 6 Report', '#extension'] } }) },
   tutor: P => { const T = tutorOf(P); return { reveal: T.reveal, adapt: T.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], named: !!(P.getData('projectName', '') || '').trim() }),
   stats: s => [['Badges', `${(s.badges || []).length} of 4`], ['Project named', s.named ? 'yes' : 'not yet']]

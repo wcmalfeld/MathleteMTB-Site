@@ -109,7 +109,7 @@
 .lzn .lzn-ls-jump { margin: 10px 0; }
 .lzn .lzn-ls-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .lzn .lzn-ls-block { padding: 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel); }
-/* Line Sheet rows: the label wraps, the answer keeps room for a value with its unit (a long label never squeezes the answer to one letter a line). */
+/* Unit 2 Report rows: the label wraps, the answer keeps room for a value with its unit (a long label never squeezes the answer to one letter a line). */
 .lzn .lzn-table th { white-space: normal; }
 .lzn .lzn-table td { min-width: 7.5em; }
 .lzn .lzn-ls--engineer .lzn-ls-grid { grid-template-columns: 1fr; }
@@ -174,7 +174,7 @@
 .lzn .lzn-plain li + li { margin-top: 4px; }
 .lzn .ms-level-block .ls-small { margin: 6px 16px 12px; }
 .lzn .lzn-eng-list { margin: 8px 0; padding-left: 18px; }
-/* the Line Sheet */
+/* the Unit 2 Report */
 .lzn .lzn-ls-top-notes { margin: 6px 0 10px; }
 .lzn .lzn-ls--engineer { margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--rule); }
 

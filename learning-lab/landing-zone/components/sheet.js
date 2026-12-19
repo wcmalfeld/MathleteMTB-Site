@@ -1,4 +1,4 @@
-// Landing Zone: the opening art and the Line Sheet (spec A9). One printable
+// Landing Zone: the opening art and the Unit 2 Report (spec A9). One printable
 // Letter page in black, filled only from the student's saved answers
 // (nothing on it is recalculated; given values are labelled as given): the
 // jump, the trap, the lap's graphs, the two stages, the arrows, the landing
@@ -34,7 +34,7 @@ export function lineSheet(ctx, cert, lead) {
   const engIds = [...Object.values(ENGINEER).flat(), ...CHALLENGE_IDS], engDone = engIds.some(id => saved(P, id)) || ENG_WRITTEN.some(id => String(P.written(id) || '').trim());
   const sheet = el('article', { class: 'lzn-ls' },
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.park} · line analyst`), el('h2', { class: 'ls-h2' }, `${CREW.sheet}: ${CREW.jump}`),
-      el('p', { class: 'ls-small' }, cert ? `Line Analyst: final ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
+      el('p', { class: 'ls-small' }, cert ? `Unit 2 Final: ${cert.right} of ${cert.total}, round ${cert.round}.` : 'Draft: the final isn’t passed yet.')),
     el('div', { class: 'lzn-ls-jump' }, tabletopArt({ label: `${CREW.jump}, side on and to scale: the five start poles, the inrun, the takeoff ramp with the speed trap, the deck, the knuckle, the landing slope and the flat bottom.` })),
     el('div', { class: 'lzn-notes lzn-ls-top-notes' }, [SAFETY_NOTE, SPEED_NOTE, FICTION_NOTE].map(t => el('p', { class: 'ls-small' }, voice(t)))),
     el('div', { class: 'lzn-ls-grid' },
@@ -52,7 +52,7 @@ export function lineSheet(ctx, cert, lead) {
   const benchRows = Object.entries(ENGINEER).map(([m, ids]) => ids.map(id => row(shortLabel(id), A(id)))).flat();
   const engineer = engDone ? el('article', { class: 'lzn-ls lzn-ls--engineer' },
     el('header', null, el('p', { class: 'ls-kicker' }, `${CREW.park} · Engineer page`), el('h2', { class: 'ls-h2' }, `Engineer benches and ${CREW.run7}`),
-      el('p', { class: 'ls-small' }, lead ? 'Lead Line Analyst: all five benches and Test Run 7 done.' : 'Lead Line Analyst: not yet (all five benches and Test Run 7 earn it).')),
+      el('p', { class: 'ls-small' }, lead ? 'Unit 2 Challenge: all five benches and Test Run 7 done.' : 'Unit 2 Challenge: not yet (all five benches and Test Run 7 earn it).')),
     el('div', { class: 'lzn-ls-grid' },
       block('The five benches', benchRows),
       block(CREW.run7, [row('Given', given(`trap ${RUN7.trap.toFixed(4)} s; second timing pair ${N(RUN7.outSpeed)} m/s`)), ...CHALLENGE_IDS.map(id => row(shortLabel(id), A(id)))])),
@@ -63,6 +63,6 @@ export function lineSheet(ctx, cert, lead) {
     : el('p', { class: 'ls-small lzn-noprint' }, 'The Engineer page appears here (and prints as a second page) once you’ve saved any Engineer bench or Test Run 7 work.');
   return el('div', null,
     el('div', { class: 'lzn-noprint' }, el('p', { class: 'ls-p' }, 'One Letter page, built from your saved answers: nothing is recalculated. Print it in black and white.'),
-      el('div', { class: 'ls-actions' }, button('Print the Line Sheet', () => window.print(), 'ls-btn--primary'))),
+      el('div', { class: 'ls-actions' }, button('Print the Unit 2 Report', () => window.print(), 'ls-btn--primary'))),
     sheet, engineer);
 }

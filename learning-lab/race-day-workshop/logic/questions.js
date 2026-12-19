@@ -545,15 +545,15 @@ function arrange(qs) {
 }
 export const QUESTIONS = arrange({ ...M1, ...M2, ...M3, ...EXT });
 export const MISSIONS = [
-  { id: 'suspension', n: 1, title: 'Dial in your suspension', short: 'Suspension Setup', minutes: '7–9',
+  { id: 'suspension', n: 1, title: 'Linear and Absolute Value Equations', short: 'Linear and Absolute Value Equations', minutes: '7–9',
     focus: 'Rearranging formulas · absolute value · compound inequalities',
     blurb: 'Check the sag on a race shock: millimetres, percentages, and how close to the target is close enough.',
     graded: Object.keys(M1) },
-  { id: 'timing', n: 2, title: 'Beat the clock', short: 'Race Timing', minutes: '5–6',
+  { id: 'timing', n: 2, title: 'Rational Equations', short: 'Rational Equations', minutes: '5–6',
     focus: 'Rational equations and inequalities',
     blurb: 'Section 1 is done. Work out how fast the rider has to go on the rest of the stage to hit the target.',
     graded: Object.keys(M2), practice: PRACTICE_IDS },
-  { id: 'survey', n: 3, title: 'Read the terrain', short: 'Trail Survey', minutes: '5–6',
+  { id: 'survey', n: 3, title: 'Radical Equations', short: 'Radical Equations', minutes: '5–6',
     focus: 'Radical equations · checking solutions',
     blurb: 'Find a climb’s elevation change from two distances, then debug an equation with a false answer.',
     graded: Object.keys(M3) }

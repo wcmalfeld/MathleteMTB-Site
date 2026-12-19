@@ -14,7 +14,7 @@ import { quantityText } from '../../lesson-kit/quantity.js';
 export { G, launch, airtime, touchdownOnLine, position, velocity, peakHeight, timeToPeak, vec, dot, mag, quantityText };
 
 // ---------------------------------------------------------------- the story (fictional; A4)
-export const CREW = { park: 'Cinder Peak Terrain Park', resort: 'Cinder Peak', lead: 'Marlo Senn', first: 'Marlo', jump: 'Tabletop 3', report: 'Landing Report', skier: 'the crew’s test skier' };
+export const CREW = { park: 'Cinder Peak Terrain Park', resort: 'Cinder Peak', lead: 'Marlo Senn', first: 'Marlo', jump: 'Tabletop 3', report: 'Unit 5 Report', skier: 'the crew’s test skier' };
 // The disclaimers (spec B6, word for word).
 export const SAFETY_NOTE = 'This lesson is physics, not instruction or safety advice. Real terrain-park features are designed, built and inspected by trained park crews. Never test a landing, a speed or a trick because of a calculation here.';
 export const EFH_NOTE = 'Equivalent fall height compares how hard landings are. The research values here describe specific jumps in specific studies; they aren’t a measure of what’s safe for you.';

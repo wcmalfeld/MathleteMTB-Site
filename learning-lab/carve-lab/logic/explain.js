@@ -78,7 +78,7 @@ export const HELP = {
   },
   model: {
     title: 'About this model',
-    plain: 'Carve Lab uses an idealized model: a pure carved turn on a rigid surface, at a constant speed, with the turn radius set only by the ski’s sidecut and edge angle.',
+    plain: 'Circular Motion Lab uses an idealized model: a pure carved turn on a rigid surface, at a constant speed, with the turn radius set only by the ski’s sidecut and edge angle.',
     equation: 'R = Rsc cos θ,   a = v²/R,   F = ma',
     visual: 'radius',
     ski: 'Real skiing is messier: skis flex, snow compresses and breaks away, skiers speed up and slow down, and most turns include some skidding. Use the model to understand relationships, not as advice for real skiing.',

@@ -1,4 +1,4 @@
-// Media spaces in Berm Lab (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in the Banked Turns Lab (berm-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'berm-lab', sport: 'mtb', unit: 'circular-motion-and-gravitation',
   spaces: [

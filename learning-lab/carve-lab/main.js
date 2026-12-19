@@ -22,7 +22,7 @@ function onAttempt(r) {
     questionId: 'carve-lab:' + r.questionId,
     questionKey: r.key || undefined,
     // What Review My Mistakes shows: the question as asked, and its answer.
-    questionSnapshot: { title: 'Carve Lab', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Circular Motion Lab', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,

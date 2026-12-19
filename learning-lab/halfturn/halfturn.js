@@ -65,7 +65,7 @@ const F180 = frontAt(180), S1 = SLOT.S1, K2 = KITE.K2, K3 = KITE.K3;
 function translatePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ht-t-1', 'Lesson 1 · the caliper', 'Slide the caliper out', objectives(ctx, ['Slide a point or a shape by a given amount', 'Write a translation as a rule, and tell which rules are translations', 'Describe a move with a vector, and find its length']),
+    act(ctx, 'ht-t-1', 'Lesson 1 · translations', 'Slide the caliper out', objectives(ctx, ['Slide a point or a shape by a given amount', 'Write a translation as a rule, and tell which rules are translations', 'Describe a move with a vector, and find its length']),
       Pa(HOOKS.translate), el('p', { class: 'ls-small ht-facts' }, voice(MOUNT_FACTS)), notes(CONVENTION_NOTE), wb(ctx, 'translation'), wb(ctx, 'vector')),
     act(ctx, 'ht-t-2', 'Activity', 'The caliper slide', wb(ctx, 'caliper'), notes(MOVE_NOTE),
       predict(ctx, 'slide', { prompt: 'The rotor grows from 160 to 180 mm. How far does the caliper need to slide out?', options: [{ id: '20', text: '20 mm', right: false }, { id: '10', text: '10 mm', right: true }, { id: '180', text: '180 mm', right: false }, { id: 'none', text: 'It doesn’t move', right: false }],
@@ -88,7 +88,7 @@ function reflectPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const x1 = reflect(S1, 'x-axis'), x2 = reflect(x1, 'y-axis');
   const out = [
-    act(ctx, 'ht-r-1', 'Lesson 2 · the other side', 'Is it the same rotor?', objectives(ctx, ['Reflect a point or a shape over a line, including the rotor seen from its other side', 'Use the rules for the x-axis, the y-axis, y = x and y = −x', 'Show that two reflections through the hub make a rotation']),
+    act(ctx, 'ht-r-1', 'Lesson 2 · reflections', 'Is it the same rotor?', objectives(ctx, ['Reflect a point or a shape over a line, including the rotor seen from its other side', 'Use the rules for the x-axis, the y-axis, y = x and y = −x', 'Show that two reflections through the hub make a rotation']),
       Pa(HOOKS.reflect), wb(ctx, 'reflection'), wb(ctx, 'otherSide'), rotorFigure({ design: 'sweep', arrow: true, flip: true, small: true, caption: 'The Sweep from its other side: the slots lean the other way, and the arrow points clockwise.' }),
       Qs(ctx, ['rf-seen-other-side', 'rf-x-axis', 'rf-rule-x', 'rf-rule-yx', 'rf-rule-ynx', 'rf-slope-flip', 'rf-direction'])),
     act(ctx, 'ht-r-2', 'Worked example', 'Two mirrors', wb(ctx, 'twoMirrors'),
@@ -108,7 +108,7 @@ function reflectPage(ctx) {
 function rotatePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ht-o-1', 'Lesson 3 · the bolts', 'Turn the wheel', objectives(ctx, ['Rotate a point or a shape about the hub', 'Use the rules for 90°, 180° and 270° counterclockwise rotations', 'Find the turns that carry the bolt pattern or a cutout pattern onto itself']),
+    act(ctx, 'ht-o-1', 'Lesson 3 · rotations', 'Turn the wheel', objectives(ctx, ['Rotate a point or a shape about the hub', 'Use the rules for 90°, 180° and 270° counterclockwise rotations', 'Find the turns that carry the bolt pattern or a cutout pattern onto itself']),
       Pa(HOOKS.rotate), el('p', { class: 'ls-small ht-facts' }, voice(ROTOR_FACTS)), notes(BOLT_NOTE), wb(ctx, 'rotation'), rotorFigure({ design: 'bolts', small: true, caption: 'The six bolt holes, numbered counterclockwise from bolt 1 on the right.' }),
       Qs(ctx, ['ro-bolt-angle', 'ro-b4', 'ro-quarter'])),
     act(ctx, 'ht-o-2', 'Activity', 'The turntable', wb(ctx, 'rotSym'),
@@ -130,7 +130,7 @@ function rotatePage(ctx) {
 function dilatePage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ht-d-1', 'Lesson 4 · three sizes', 'Scale it from the hub', objectives(ctx, ['Dilate a point or a shape from the hub or another centre', 'Find the scale factor between two rotor sizes', 'Explain what a dilation keeps and what it changes']),
+    act(ctx, 'ht-d-1', 'Lesson 4 · dilations', 'Scale it from the hub', objectives(ctx, ['Dilate a point or a shape from the hub or another centre', 'Find the scale factor between two rotor sizes', 'Explain what a dilation keeps and what it changes']),
       Pa(HOOKS.dilate), wb(ctx, 'dilation'), wb(ctx, 'scaleFactor'), Qs(ctx, ['di-k-180', 'di-k-203', 'di-k-back'])),
     act(ctx, 'ht-d-2', 'Activity', 'The size bench', kiteFigure(),
       predict(ctx, 'area', { prompt: 'Scale the Classic cutout from the 160 to the 180. Its area goes up by…', options: [{ id: 'k', text: '1.125 times', right: false }, { id: 'k2', text: 'about 1.27 times', right: true }, { id: 'ten', text: '10 mm²', right: false }, { id: 'same', text: 'It stays the same', right: false }],
@@ -149,7 +149,7 @@ function dilatePage(ctx) {
 function symmetryPage(ctx) {
   const { sim, para: Pa, practiceBox } = ctx, explain = voicedExplain(ctx);
   const out = [
-    act(ctx, 'ht-s-1', 'Lesson 5 · the arrow', 'Can Halfturn drop the arrow?', objectives(ctx, ['Find every line of symmetry of a rotor pattern or a badge', 'Find the order of rotational symmetry, with slots and bolts', 'Use symmetry to make a design choice']),
+    act(ctx, 'ht-s-1', 'Lesson 5 · symmetry', 'Can Halfturn drop the arrow?', objectives(ctx, ['Find every line of symmetry of a rotor pattern or a badge', 'Find the order of rotational symmetry, with slots and bolts', 'Use symmetry to make a design choice']),
       Pa(HOOKS.symmetry), wb(ctx, 'lines'), wb(ctx, 'order'), el('div', { class: 'ht-pair' }, rotorFigure({ design: 'classic', small: true, mirrors: [[0, ''], [30, ''], [60, ''], [90, ''], [120, ''], [150, '']], caption: `The Classic with its ${linesOf('classic')} mirror lines (dashed).` }), rotorFigure({ design: 'sweep', arrow: true, small: true, caption: 'The Sweep: no mirror line, so it carries an arrow.' })),
       featureTable('sweep'), Qs(ctx, ['sy-classic-lines', 'sy-classic-order', 'sy-bolts-lines', 'sy-sweep-lines', 'sy-sweep-order-slots', 'sy-sweep-order-rotor'])),
     act(ctx, 'ht-s-2', 'Activity', 'The pattern designer', wb(ctx, 'design'), el('p', { class: 'ls-small ht-facts' }, voice(ARROW_FACT)),
@@ -159,7 +159,7 @@ function symmetryPage(ctx) {
           sim('Pattern designer', patternDesigner(ctx)), ctx.note('key', 'the arrow rule', 'Order = the greatest common factor of the slot and bolt counts (when they’re lined up), and any slanted pattern needs an arrow.'),
           Qs(ctx, ['sy-why-arrow', 'sy-which', 'sy-design-tick', 'sy-design-8'])] })),
     act(ctx, 'ht-s-3', 'The badge and the brief', 'Write to marketing', Qs(ctx, ['sy-badge']),
-      writtenResponse(ctx, 'sy-write', { prompt: 'Marketing wants the Sweep sold without its arrow. Use symmetry to explain to them what could go wrong. (Saved for your tutor and printed on your design sheet.)', sample: 'The Sweep has rotational symmetry but no line of symmetry. Fitted the other way round, it’s its own mirror image, with the slots leaning the other way, so it isn’t the design we drew. The arrow shows which way it should turn with the wheel.' }),
+      writtenResponse(ctx, 'sy-write', { prompt: 'Marketing wants the Sweep sold without its arrow. Use symmetry to explain to them what could go wrong. (Saved for your tutor and printed on your Unit 5 Report.)', sample: 'The Sweep has rotational symmetry but no line of symmetry. Fitted the other way round, it’s its own mirror image, with the slots leaning the other way, so it isn’t the design we drew. The arrow shows which way it should turn with the wheel.' }),
       ctx.note('key', 'careers', CAREERS)),
     kc(ctx, 'ht-s-4', ['kc-sy-1', 'kc-sy-2', 'kc-sy-3']),
     act(ctx, 'ht-s-5', 'Independent practice', 'New patterns', practiceBox()),
@@ -199,33 +199,33 @@ const FINAL_BY_LESSON = [['Lesson 1', 'Translations', ['f-translate', 'f-vector'
   ['Lesson 4', 'Dilations', ['f-dilate', 'f-scale']], ['Lesson 5', 'Symmetry', ['f-line-sym', 'f-order']]];
 
 export const LAB = {
-  id: ID, title: 'Halfturn', eventPrefix: 'halfturn', rootClass: 'half mtl dlp', noun: 'lab',
+  id: ID, title: 'Transformations', eventPrefix: 'halfturn', rootClass: 'half mtl dlp', noun: 'lab',
   questions: QUESTIONS, kinds: KINDS, ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: { ...MISCONCEPTIONS, ...KIT_CODES },
   open: {
     kicker: 'Mathlete MTB · Geometry · Unit 5 · Transformations',
-    lines: ['Halfturn:'], accent: 'Design the H6 Rotor',
+    lines: ['Transformations:'], accent: 'Design the H6 Rotor',
     lede: 'Slide the caliper. Check the other side. Turn the bolts. Scale the design. Decide on the arrow.',
     body: `You’re a junior designer at ${STUDIO.name}, a fictional studio drawing the H6, a six-bolt disc rotor family in three sizes and two looks. Five lessons take you from sliding the caliper out for a bigger rotor to deciding which design needs a direction arrow, and you finish with the ${STUDIO.sheet}.`,
     enter: 'Open the design studio →', back: 'Back to the studio →',
-    meta: 'Five lessons (about 2½ hours in all) · a final with four rounds · the H6 design sheet · progress saves on this device',
+    meta: 'Five lessons (about 2½ hours in all) · a final with four rounds · the Unit 5 Report · progress saves on this device',
     art: opening
   },
-  board: { title: 'The design studio', hook: 'Five lessons, one rotor family. Each lesson earns a badge; all five unlock the final, H6 Design Certified.',
+  board: { title: 'The design studio', hook: 'Five lessons, one rotor family. Each lesson earns a badge; all five unlock the Unit 5 Final.',
     extra: ctx => sharedTutorPanel(ctx, { missions: MISSION_LIST, sections: SECTIONS, written: WRITTEN, questions: QUESTIONS, stageWord: 'Mission' }), refsNote: FICTION_NOTE + ' ' + AFFILIATION_NOTE, refs: REFS },
   missions: MISSIONS.map(m => ({ ...m, hook: HOOKS[m.id], page: PAGES[m.id], practice: PRACTICE[m.id] })),
-  extension: { kicker: 'Your design sheet', title: 'H6 design sheet', blurb: 'One printable page from your saved work: the H6-160 drawings, the sizes and caliper moves, the bolt pattern, the Sweep’s symmetry and your explanation.', hook: 'The page you hand to the studio lead.', page: ctx => [ctx.card(null, null, designSheet(ctx, certificate(ctx.progress)))] },
+  extension: { kicker: 'Your report', title: 'Unit 5 Report', blurb: 'One printable page from your saved work: the H6-160 drawings, the sizes and caliper moves, the bolt pattern, the Sweep’s symmetry and your explanation.', hook: 'The page you hand to the studio lead.', page: ctx => [ctx.card(null, null, designSheet(ctx, certificate(ctx.progress)))] },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, firstTry: true, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'H6 Design Certified', blurb: 'A new set of drawings on your own: ten questions, two from each lesson.',
+    title: 'Unit 5 Final', blurb: 'A new set of drawings on your own: ten questions, two from each lesson.',
     hook: 'The studio lead hands you a new set of drawings to check. Slides, mirrors, turns, sizes and symmetry: two questions from each lesson.',
-    lockedHook: 'Complete all five lessons to unlock H6 Design Certified.',
-    doneShort: 'H6 Design Certified', doneTitle: 'H6 Design Certified',
+    lockedHook: 'Complete all five lessons to unlock the Unit 5 Final.',
+    doneShort: 'Unit 5 Final', doneTitle: 'Unit 5 Final passed',
     doneLede: 'You slid the caliper, checked the other side, turned the bolts, scaled the design and decided on the arrow.',
     notYet: x => `${x.right} of ${x.total} right on the first try this round (the pass mark is ${PASS_MARK}). Look back at the solutions, then try the next set of drawings.`,
-    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'H6 Design Certified' }); return [
+    page: (ctx, Fq, key) => { const { card } = ctx, F = id => Q(ctx, id, { def: Fq[id], key, kicker: 'Unit 5 Final' }); return [
       el('p', { class: 'ms-brief' }, Fq.brief),
       ...FINAL_BY_LESSON.map(([k, t, ids]) => card(k, t, ids.map(F))),
-      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your design sheet →'))
+      el('p', { class: 'ls-small' }, el('a', { href: '#extension' }, 'See your Unit 5 Report →'))
     ]; }
   },
   report: { kicker: 'Session report', extra: (ctx, s) => el('div', null,
@@ -233,7 +233,7 @@ export const LAB = {
     ctx.card('Written work', 'Why the Sweep keeps its arrow', el('p', { class: 'ls-p' }, ctx.progress.written('sy-write') || 'Not written yet.')),
     reportBlocks(ctx, s, { objectives: OBJECTIVES, objectivesTitle: 'The five lessons', kinds: KINDS, questions: QUESTIONS, ideas: IDEAS, missions: MISSIONS, stageWord: 'Mission',
       nextUnit: 'Next in Geometry: Similarity and Scale.', park: el('nav', { class: 'ls-actions', 'aria-label': 'Revisit a mission' }, MISSIONS.map(m => el('a', { class: 'ls-btn ls-btn--quiet', href: '#' + m.id }, `Mission ${m.n}: ${m.short}`))),
-      revisitLabel: 'Mission board', retryLabel: 'Retry the certification', buttons: { view: ['View my design sheet', '#extension'] } })) },
+      revisitLabel: 'Mission board', retryLabel: 'Retry the Unit 5 Final', buttons: { view: ['View my Unit 5 Report', '#extension'] } })) },
   tutor: P => { const T2 = tutorOf(P); return { reveal: T2.reveal, adapt: T2.hints ? null : def => ({ ...def, hints: [] }) }; },
   summaryExtra: P => ({ badges: [...earnedBadges(P, MISSION_LIST)], modes: MODES.filter(([k]) => P.getData(k, null) !== null).map(([, n]) => n), slips: slipCounts(P) }),
   stats: s => [['Lessons completed', `${(s.badges || []).length} of 5`], ['Lab tools used', `${(s.modes || []).length} of ${MODES.length}`], ...Object.entries(SLIP_GROUPS).map(([k, G]) => [G.label + ' slips', String((s.slips || {})[k] || 0)])]

@@ -86,3 +86,13 @@ type, reload, phone width) passed 58/58 before release.
 - **Organization assignments and a tutor view of a student's experiments:**
   tutors see answers through the existing dashboards, but not saved setups.
   Both come with the multi-org plan's classes and assignments (Step 5).
+
+## Naming (2026-12-18)
+
+Owner rule: plain curriculum names, no themed ones. Display text only; the id `carve-lab`, its route, gameId `carve-lab`, question ids and storage keys are unchanged.
+
+| Old | New |
+|---|---|
+| Carve Lab (tool name: page title, header, h1, fresh-start name, tutor snapshot title, tools-config, tool card) | Circular Motion Lab |
+
+The five challenge titles (Sidecut Detective, Edge Angle Experiment, …) describe each task and are kept.

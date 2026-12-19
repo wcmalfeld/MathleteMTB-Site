@@ -1,4 +1,4 @@
-// Media spaces in Map the Line (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
+// Media spaces in Linear Relationships, Algebra 1 Unit 3 (slope-lab) (docs/MEDIA-SPACES.md). Data only: the fields are explained in ../spaces.js.
 export default {
   lab: 'slope-lab', sport: 'mtb',
   spaces: [

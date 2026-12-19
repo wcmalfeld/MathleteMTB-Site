@@ -4,7 +4,7 @@
 //    question "soft-landings:<id>" (registered by the generated curriculum
 //    SQL from content/classes/activities.mjs). Practice sheets and final
 //    rounds send a question key, so new numbers count as new questions.
-//    Passing Park Impact Analyst ends the session as completed. Signed out,
+//    Passing Unit 5 Final ends the session as completed. Signed out,
 //    nothing is sent and the lab works the same.
 //  - "← Physics" goes to the Mathlete Ski course; "Exit" goes back to the
 //    page it came from (?from=ski/classes/…, classes/… or teacher-curriculum/…),
@@ -28,7 +28,7 @@ function onAttempt(r) {
     gameId: GAME,
     questionId: GAME + ':' + r.questionId,
     questionKey: r.key || undefined,
-    questionSnapshot: { title: 'Soft Landings', prompt: r.prompt, answer: r.correctAnswer },
+    questionSnapshot: { title: 'Momentum, Impulse, and Collisions', prompt: r.prompt, answer: r.correctAnswer },
     studentAnswer: r.answer,
     correctAnswer: r.correctAnswer,
     isCorrect: !!r.correct,
@@ -59,7 +59,7 @@ function exitLink() {
 const start = acct => mount(document.getElementById('soft-landings'), { ...acct, onPage: videoSpaces('soft-landings'),
   onAttempt, onComplete, onReset, backLink: exitLink(),
   courseLink: { href: '../../ski/classes/physics/', label: 'Physics' },
-  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Momentum and Impulse', href: '../../ski/classes/physics/momentum-and-collisions/' }, { label: 'Soft Landings' }]
+  breadcrumb: [{ label: 'Mathlete Ski', href: '../../ski/' }, { label: 'Courses', href: '../../ski/classes/' }, { label: 'Physics', href: '../../ski/classes/physics/' }, { label: 'Momentum and Impulse', href: '../../ski/classes/physics/momentum-and-collisions/' }, { label: 'Momentum, Impulse, and Collisions' }]
 });
 const LS = window.MathleteLabState;
 (LS ? LS.open(['soft-landings']) : Promise.resolve({})).then(start, () => start({}));

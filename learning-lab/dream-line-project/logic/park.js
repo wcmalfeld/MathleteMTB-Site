@@ -89,10 +89,10 @@ export const increase = (featureId, k) => byId[featureId].hours * k;
 
 // The four stage landmarks that light up on the map as badges are earned.
 export const BADGES = [
-  { mission: 'blueprint', name: 'Blueprint Designer', landmark: 'Start tower' },
-  { mission: 'plan', name: 'Build Planner', landmark: 'Tool shed' },
-  { mission: 'materials', name: 'Materials Manager', landmark: 'Materials yard' },
-  { mission: 'toolkit', name: 'Master Shaper', landmark: 'Finish arch' }
+  { mission: 'blueprint', name: 'Variables and Expressions', landmark: 'Start tower' },
+  { mission: 'plan', name: 'Evaluating Expressions', landmark: 'Tool shed' },
+  { mission: 'materials', name: 'Order of Operations', landmark: 'Materials yard' },
+  { mission: 'toolkit', name: 'Properties of Real Numbers', landmark: 'Finish arch' }
 ];
 
 export { Frac, show };

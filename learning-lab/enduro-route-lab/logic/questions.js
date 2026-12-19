@@ -426,13 +426,13 @@ export function finalQuestions(roundNo) {
 // ================================================================ missions
 export const QUESTIONS = arrange(tidy({ ...M1, ...M2, ...M3, ...M4, ...EXT }));
 export const MISSIONS = [
-  { id: 'clock', n: 1, title: 'Beat the clock', short: 'Beat the Clock', minutes: '5–6', focus: 'Inverse variation · domain and range · asymptotes · transformations',
+  { id: 'clock', n: 1, title: 'Rational Equations', short: 'Rational Equations', minutes: '5–6', focus: 'Inverse variation · domain and range · asymptotes · transformations',
     blurb: 'How does average speed change the time for a 6 km stage, and why does it never drop below 8 minutes?', graded: Object.keys(M1) },
-  { id: 'console', n: 2, title: 'The stage timing console', short: 'Stage Timing Console', minutes: '6–7', focus: 'Rational expressions and operations · holes · rational equations',
+  { id: 'console', n: 2, title: 'Rational Expressions, Graphs and Asymptotes', short: 'Rational Expressions, Graphs and Asymptotes', minutes: '6–7', focus: 'Rational expressions and operations · holes · rational equations',
     blurb: 'Two sections at two speeds: combine them, compare them, and solve for a target time.', graded: Object.keys(M2) },
-  { id: 'survey', n: 3, title: 'Survey the line', short: 'Survey the Line', minutes: '5–6', focus: 'Radical functions · domain and range · radical equations · extraneous solutions',
+  { id: 'survey', n: 3, title: 'Radical Equations', short: 'Radical Equations', minutes: '5–6', focus: 'Radical functions · domain and range · radical equations · extraneous solutions',
     blurb: 'From a run and an elevation difference to the direct distance, and back again.', graded: Object.keys(M3) },
-  { id: 'wheel', n: 4, title: 'Wheel geometry lab', short: 'Wheel Geometry', minutes: '5–6', focus: 'Square-root graphs · transformations · rational exponents · cube roots',
+  { id: 'wheel', n: 4, title: 'Radical Functions', short: 'Radical Functions', minutes: '5–6', focus: 'Square-root graphs · transformations · rational exponents · cube roots',
     blurb: 'A wheel’s upper edge as a square-root function, and the transformations that move it.', graded: Object.keys(M4) }
 ];
 export function questionKinds() {

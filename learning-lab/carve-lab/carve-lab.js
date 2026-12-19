@@ -33,15 +33,15 @@ export function mount(target, opts = {}) {
     onComplete: s => { fire('complete', s); if (opts.onComplete) opts.onComplete(s); } });
 
   const status = el('p', { class: 'cl-status' });
-  const nav = el('nav', { class: 'cl-nav', 'aria-label': 'Carve Lab sections' });
+  const nav = el('nav', { class: 'cl-nav', 'aria-label': 'Circular Motion Lab sections' });
   const main = el('main', { class: 'cl-main', tabindex: '-1', id: 'cl-main' });
   const back = opts.backLink && opts.backLink.href ? el('a', { class: 'cl-back', href: opts.backLink.href }, el('span', { 'aria-hidden': 'true' }, '← '), opts.backLink.label || 'Back') : null;
-  const restart = button([el('span', { class: 'cl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'Carve Lab', clears: 'your challenge answers, the hints you’ve seen, your saved setups and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'cl-fresh');
+  const restart = button([el('span', { class: 'cl-fresh-ico', 'aria-hidden': 'true' }, FRESH_ICON), FRESH_START], () => { if (confirmFreshStart({ name: 'Circular Motion Lab', clears: 'your challenge answers, the hints you’ve seen, your saved setups and settings', ask: opts.confirm })) { progress.reset(); fire('reset', null); if (opts.onReset) opts.onReset(); go('simulator'); } }, 'cl-fresh');
   const root = el('div', { class: 'clab' },
     el('a', { class: 'cl-skip', href: '#cl-main', onclick: e => { e.preventDefault(); main.focus(); } }, 'Skip to the lab'),
     el('header', { class: 'cl-top' }, el('div', { class: 'cl-wrap cl-top-row' },
       el('div', { class: 'cl-top-left' }, el('p', { class: 'cl-logo' }, 'Mathlete', el('span', { 'aria-hidden': 'true' }, '.'), 'SKI'), back),
-      el('p', { class: 'cl-activity' }, 'Carve Lab'),
+      el('p', { class: 'cl-activity' }, 'Circular Motion Lab'),
       el('div', { class: 'cl-top-right' }, status, restart))),
     el('div', { class: 'cl-navbar' }, el('div', { class: 'cl-wrap' }, nav)),
     el('div', { class: 'cl-wrap' }, main));
@@ -64,7 +64,7 @@ export function mount(target, opts = {}) {
     page.appendChild(el('header', { class: 'cl-hero' },
       el('div', null,
         el('p', { class: 'cl-kicker' }, 'Mathlete Ski · Tuning Bench'),
-        el('h1', { class: 'cl-h1' }, 'Carve Lab'),
+        el('h1', { class: 'cl-h1' }, 'Circular Motion Lab'),
         el('p', { class: 'cl-lede' }, 'The science of turning. Tip the ski, change the speed, and watch the maths of a carved turn happen on the snow.')),
       el('ul', { class: 'cl-try', 'aria-label': 'Things to try' },
         el('li', null, el('b', null, 'Try: '), 'press ▶ Start turn, then tip the ski further. What happens to the line?'),
@@ -93,14 +93,14 @@ export function mount(target, opts = {}) {
     page.appendChild(el('header', { class: 'cl-section-head' },
       el('p', { class: 'cl-kicker' }, 'The Model'),
       el('h1', { class: 'cl-h2' }, 'The maths behind a carved turn'),
-      el('p', { class: 'cl-lede' }, 'Carve Lab runs on three equations. Every number, arrow and graph in the lab comes from these and nothing else.')));
+      el('p', { class: 'cl-lede' }, 'Circular Motion Lab runs on three equations. Every number, arrow and graph in the lab comes from these and nothing else.')));
     page.appendChild(el('ol', { class: 'cl-chain' },
       el('li', null, el('p', { class: 'cl-chain-eq' }, 'R = Rsc × cos θ'), el('p', null, 'The ski’s shape and how far it’s tipped set the size of the turn.')),
       el('li', null, el('p', { class: 'cl-chain-eq' }, 'a = v² ÷ R'), el('p', null, 'The speed and the size of the turn set the acceleration toward its centre.')),
       el('li', null, el('p', { class: 'cl-chain-eq' }, 'F = m × a'), el('p', null, 'The skier’s mass and that acceleration set the inward force the snow must supply.'))));
     page.appendChild(el('div', { class: 'cl-explains' }, ['sidecutRadius', 'edgeAngle', 'turnRadius', 'speed', 'centripetalAcceleration', 'gForce', 'skierMass', 'inwardForce', 'turnTime'].map(k => el('section', { class: 'cl-explain-card' }, helpContent(k, 'h2')))));
     page.appendChild(el('section', { class: 'cl-honest', 'aria-labelledby': 'honest-h' }, helpContent('model', 'h2'),
-      el('p', { class: 'cl-note' }, 'Carve Lab is for learning maths and physics. It isn’t advice about how to ski, what equipment to use, or what speeds or forces are safe.')));
+      el('p', { class: 'cl-note' }, 'Circular Motion Lab is for learning maths and physics. It isn’t advice about how to ski, what equipment to use, or what speeds or forces are safe.')));
     page.appendChild(el('p', null, el('a', { class: 'cl-btn cl-btn--primary', href: '#challenges' }, 'Put it to work: the Challenge Arena →')));
     return page;
   }

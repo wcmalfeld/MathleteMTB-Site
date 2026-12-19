@@ -150,19 +150,19 @@ const practiceFor = {
 };
 
 export const LAB = {
-  id: ID, title: 'Pump Track Profile Lab', eventPrefix: 'pumptrack', rootClass: 'ptl', noun: 'lab',
+  id: ID, title: 'Polynomial Functions', eventPrefix: 'pumptrack', rootClass: 'ptl', noun: 'lab',
   questions: QUESTIONS, kinds: questionKinds(), ideas: IDEAS, reportIdeas: REPORT_IDEAS, misconceptions: MISCONCEPTIONS,
   open: {
     kicker: 'Algebra 2 · Unit 5: Polynomial Functions',
-    lines: ['The Pump Track', 'Profile'], accent: 'Lab',
+    lines: ['Polynomial'], accent: 'Functions',
     lede: 'Your team has a new section of terrain to turn into a smooth, flowing pump track: rollers, dips and transitions. But how do you describe that shape mathematically?',
     body: 'Analyse the track profile, uncover its polynomial equation, and see how its structure sets its shape. Ready to shape the flow?',
     enter: 'Enter the lab →', back: 'Back to the lab →',
-    meta: '25–30 minutes · four missions and a final track analysis · progress saves on this device',
+    meta: '25–30 minutes · four missions and the Unit 5 Final · progress saves on this device',
     art: () => openingArt()
   },
   board: {
-    title: 'Mission stations', hook: 'Four stations: decode the flow line, shape it, find its hidden features, divide it apart. Finish all four to unlock the Final Track Analysis.',
+    title: 'Mission stations', hook: 'Four stations: decode the flow line, shape it, find its hidden features, divide it apart. Finish all four to unlock the Unit 5 Final.',
     refsNote: DISCLAIMER,
     refs: REFS
   },
@@ -179,10 +179,10 @@ export const LAB = {
   },
   final: {
     ids: FINAL_IDS, passMark: PASS_MARK, sets: FINAL_SETS.length, questions: finalQuestions,
-    title: 'The Final Track Analysis', blurb: 'A new section of track: features, zeros, standard form, division and the Remainder Theorem, on your own.',
+    title: 'Unit 5 Final', blurb: 'A new section of track: features, zeros, standard form, division and the Remainder Theorem, on your own.',
     hook: 'Your team has the polynomial model for a new section of pump track. Identify its features, find its roots, reconstruct the equation and explain its shape. This time, you’re the engineer.',
-    lockedHook: 'Finish all four missions to unlock the Final Track Analysis.',
-    doneShort: 'Pump track profile engineer', doneTitle: 'Pump track profile engineer',
+    lockedHook: 'Finish all four missions to unlock the Unit 5 Final.',
+    doneShort: 'Unit 5 Final passed', doneTitle: 'Unit 5 Final passed',
     doneLede: 'You analysed a polynomial track profile, identified its degree and end behavior, discovered its zeros, reconstructed its equation, and used polynomial division to uncover its structure.',
     notYet: x => `${x.right} of ${x.total} right this round. Look back at the solutions, then try a fresh round with a new track section.`,
     page: ({ q, card, para: P_ }, F, key) => [
@@ -194,7 +194,7 @@ export const LAB = {
       card('Challenge E', 'Use the Remainder Theorem', ['fe-g', 'fe-f'].map(id => q(id, { def: F[id], key, kicker: 'Challenge E' })))
     ]
   },
-  report: { kicker: 'Lab report' },
+  report: { kicker: 'Unit 5 Report' },
   summaryExtra: P => ({ independent: ['fb-zeros', 'fc-expand', 'fd-synth', 'fe-f'].filter(id => P.earned(id)).length, synthetic: ['d-synth', 'fd-synth'].filter(id => P.earned(id)).length }),
   stats: s => [['Independent solutions', String(s.independent)], ['Synthetic divisions right', `${s.synthetic} of 2`]]
 };
